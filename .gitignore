@@ -11,3 +11,7 @@ data/interim/
 *.log
 .env
 .DS_Store
+data/cache/
+web/playwright-report/
+web/test-results/
+web/blob-report/

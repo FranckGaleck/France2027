@@ -1,6 +1,8 @@
 .PHONY: help install check test lint valider data data-check perf robots agents-stats wasm
 
 UV ?= uv
+# Machine à mémoire limitée (WSL2 ~6 Go) : limiter la compilation Rust en parallèle.
+export CARGO_BUILD_JOBS ?= 4
 PY := $(UV) run python
 
 help: ## Liste des commandes

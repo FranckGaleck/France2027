@@ -16,7 +16,38 @@ OpenFisca (AGPL) gardé hors du code du jeu.
 
 ## Dépendances
 
-À compléter par `devops` (`cargo deny`, `pip-licenses`, `license-checker`).
+À compléter par `devops` (`cargo deny`, `pip-licenses`, `license-checker`). Les licences ci-dessous sont celles
+déclarées dans les métadonnées des paquets installés ; `conformite` les vérifie (T3). Les dépendances
+transitives seront contrôlées par outil (`license-checker`, `cargo deny`) en CI.
+
+### Web (`web/package.json`, dépendances directes)
+
+| Paquet | Version | Licence | Usage |
+| --- | --- | --- | --- |
+| preact | 11.3.0 | MIT | Interface |
+| @preact/signals | 2.12.0 | MIT | État réactif |
+| vite | 8.4.2 | MIT | Construction (dev) |
+| @preact/preset-vite | 2.10.6 | MIT | Plugin Vite (dev) |
+| typescript | 6.0.3 | Apache-2.0 | Compilation (dev) |
+| eslint, @eslint/js | 10.17.0, 10.0.1 | MIT | Lint (dev) |
+| typescript-eslint | 8.75.0 | MIT | Lint (dev) |
+| globals | 17.15.0 | MIT | Lint (dev) |
+| vitest | 5.1.2 | MIT | Tests unitaires (dev) |
+| @playwright/test | 1.66.0 | Apache-2.0 | Tests navigateurs (dev) |
+| @types/node | 22.x | MIT | Types (dev) |
+
+### Python (groupe dev)
+
+| Paquet | Version | Licence | Usage |
+| --- | --- | --- | --- |
+| maturin | 1.16.0 | MIT OR Apache-2.0 | Construction du module Python du moteur (dev) |
+
+### Outils Rust installés (hors dépôt, non redistribués)
+
+| Outil | Version | Licence (déclarée) | Usage |
+| --- | --- | --- | --- |
+| cargo-deny | 0.22.3 | MIT OR Apache-2.0 | Contrôle des licences Rust |
+| wasm-bindgen-cli | 0.2.130 | MIT OR Apache-2.0 | Liaisons WASM (version fixée par l'ADR 0003) |
 
 ## Vérification conformite (2026-12-13)
 

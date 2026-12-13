@@ -10,6 +10,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "maturin>=1.16.0",
     "pytest>=8.0",
     "ruff>=0.6",
 ]
