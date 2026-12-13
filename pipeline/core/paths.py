@@ -1,0 +1,17 @@
+"""Dossiers du projet.
+
+Porté d'Europe-Civilization (pipeline/core/paths.py, MIT, © Andrej Karpathy, © Mathieu Astruc et
+contributeurs). Les modules lisent ces chemins par attribut (`paths.CACHE`), pour que les tests
+puissent les rediriger vers un dossier temporaire.
+"""
+
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / "data"
+CACHE = DATA / "cache"  # téléchargements bruts, un dossier par source, avec manifest.json (non versionné)
+INTERIM = DATA / "interim"  # intermédiaires Parquet, un dossier par source (non versionné)
+JEU = DATA / "jeu"  # fichiers lus par le jeu (versionnés)
+PARAMS = ROOT / "params"
+REGISTRE_SOURCES = ROOT / "sources" / "registre.yaml"
+NOMENCLATURES = ROOT / "pipeline" / "nomenclatures"

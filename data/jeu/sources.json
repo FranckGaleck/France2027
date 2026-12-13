@@ -1,0 +1,113 @@
+{
+ "format": "france2027.sources",
+ "version_format": 1,
+ "sources": [
+  {
+   "id": "ign_admin_express",
+   "titre": "ADMIN EXPRESS COG CARTO PE 2025 (régions ; départements sans géométrie)",
+   "editeur": "IGN (Institut national de l'information géographique et forestière)",
+   "page": "https://www.data.gouv.fr/datasets/admin-express-admin-express-cog-admin-express-cog-carto-admin-express-cog-carto-pe-admin-express-cog-carto-plus-pe",
+   "licence": "Licence Ouverte 2.0 (Etalab)",
+   "mention": "Source : IGN, ADMIN EXPRESS COG CARTO PE, édition 2025-01-01",
+   "registre": "ign-admin-express-cog-carto-pe-2025",
+   "millesime": "ADMIN EXPRESS COG CARTO PE, édition 2025-01-01 (COG 2025)",
+   "description": "Contours généralisés des 18 régions au code officiel géographique 2025, en WGS 84, couche millésimée ADMINEXPRESS-COG-CARTO-PE.2025 du service WFS de la Géoplateforme ; table des départements et de leur région.",
+   "utilise_pour": [
+    "Contours des régions sur la carte",
+    "Région propriétaire de chaque case française",
+    "Codes COG de territoires.json",
+    "Rattachement des départements aux régions (IRCOM)"
+   ],
+   "fichiers": [
+    {
+     "chemin": "ADMINEXPRESS-COG-CARTO-PE.2025/departement_attributs.json",
+     "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&OUTPUTFORMAT=application/json&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:departement&PROPERTYNAME=code_insee,nom_officiel,code_insee_de_la_region",
+     "sha256": "fa23882ca4928eb388c94b548726104a7302e8d32d5e183c75d86aa4e3a6f88d",
+     "octets": 15125,
+     "recupere_le": "2026-12-13T22:26:16+00:00",
+     "empreinte_contenu": "0f920858613823286bab6f511f60f2c6e59eb974207c1cb5afadfcfd6b4c958f"
+    },
+    {
+     "chemin": "ADMINEXPRESS-COG-CARTO-PE.2025/region.geojson",
+     "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&OUTPUTFORMAT=application/json&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:region&SRSNAME=EPSG:4326",
+     "sha256": "27b5c26c31b1a2f6612946b99fd1200a607bfe52918cc48682cdfffca37e6b9a",
+     "octets": 772459,
+     "recupere_le": "2026-12-13T22:26:15+00:00",
+     "empreinte_contenu": "5e0153de6fb675ca788d372de5e76330357742c60a8e3b261e0a071061ef8434"
+    }
+   ]
+  },
+  {
+   "id": "natural_earth",
+   "titre": "Natural Earth 1:10m, Admin 0 – Countries",
+   "editeur": "Natural Earth",
+   "page": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+   "licence": "Domaine public",
+   "mention": "Made with Natural Earth (mention facultative)",
+   "registre": "natural-earth-admin0-10m-v5-1-2",
+   "millesime": "Natural Earth v5.1.2 (1:10m)",
+   "description": "Polygones des pays à l'échelle 1:10m, fichier figé à l'étiquette v5.1.2 du dépôt natural-earth-vector ; seule la couche de base des pays est utilisée.",
+   "utilise_pour": [
+    "Terre et mer hors de France sur la carte",
+    "Pays de chaque case voisine",
+    "Pays voisins de la Guyane dans son encart"
+   ],
+   "fichiers": [
+    {
+     "chemin": "v5.1.2/ne_10m_admin_0_countries.geojson",
+     "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson",
+     "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+     "octets": 13287234,
+     "recupere_le": "2026-12-13T22:26:17+00:00"
+    }
+   ]
+  },
+  {
+   "id": "insee_filosofi",
+   "titre": "Niveau de vie : comparaisons régionales (Filosofi), tableau TCRD_022",
+   "editeur": "Insee",
+   "page": "https://www.insee.fr/fr/statistiques/2012717",
+   "licence": "Licence Ouverte 2.0 (conditions générales de l'Insee, sauf mention contraire)",
+   "mention": "Source : Insee-DGFiP-Cnaf-Cnav-CCMSA, Fichier localisé social et fiscal (Filosofi)",
+   "registre": "insee-filosofi-tcrd022-regions",
+   "millesime": "Filosofi 2023 (tableau TCRD_022, onglet REG)",
+   "description": "Niveau de vie médian, 1er et 9e déciles par région, France métropolitaine et La Réunion, en euros par an et par unité de consommation.",
+   "utilise_pour": [
+    "Contrôle d'ordre de grandeur du calque de revenu (pas une marge de calage)"
+   ],
+   "fichiers": [
+    {
+     "chemin": "TCRD_022.xlsx",
+     "url": "https://www.insee.fr/fr/statistiques/fichier/2012717/TCRD_022.xlsx",
+     "sha256": "1331aa5469a0a54c519d21d80ea4168a211a1387cadbadb6b0c6daf9eb4e65a5",
+     "octets": 13138,
+     "recupere_le": "2026-12-13T22:26:18+00:00"
+    }
+   ]
+  },
+  {
+   "id": "dgfip_ircom",
+   "titre": "L'impôt sur le revenu par collectivité territoriale (IRCOM 2025, revenus 2024)",
+   "editeur": "DGFiP, Département des études et statistiques fiscales (DESF)",
+   "page": "https://www.data.gouv.fr/datasets/limpot-sur-le-revenu-par-collectivite-territoriale-ircom",
+   "licence": "Licence Ouverte (Etalab), identifiant fr-lo sur data.gouv.fr",
+   "mention": "Source : DGFiP, IRCOM 2025 (revenus 2024), mise à jour du 2026-05-26",
+   "registre": "dgfip-ircom-2025-revenus-2024",
+   "millesime": "IRCOM 2025, revenus 2024",
+   "description": "Nombre de foyers fiscaux, revenu fiscal de référence, impôt net, foyers imposés, salaires et pensions, par tranche de revenu fiscal de référence : France entière, régions, départements, communes.",
+   "utilise_pour": [
+    "Marges de calage et témoins de la population synthétique (par région et par tranche)",
+    "Totaux nationaux par tranche de revenu fiscal de référence"
+   ],
+   "fichiers": [
+    {
+     "chemin": "ircom-2025-revenus-2024.zip",
+     "url": "https://static.data.gouv.fr/resources/limpot-sur-le-revenu-par-collectivite-territoriale-ircom/20260526-131537/ircom-2025-revenus-2024.zip",
+     "sha256": "3df14c80f69afb76a8c6d1f13cd2fb9e861ba9e162bc1e516c6fb2ed77338b00",
+     "octets": 18181698,
+     "recupere_le": "2026-12-13T22:26:22+00:00"
+    }
+   ]
+  }
+ ]
+}

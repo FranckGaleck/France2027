@@ -36,6 +36,16 @@ transitives seront contrôlées par outil (`license-checker`, `cargo deny`) en C
 | @playwright/test | 1.66.0 | Apache-2.0 | Tests navigateurs (dev) |
 | @types/node | 22.x | MIT | Types (dev) |
 
+### Python (dépendances du pipeline)
+
+Ajoutées par `data-engineer` (T8, 2026-12-13) ; licences lues dans les métadonnées PyPI et dans le fichier
+`LICENSE` du paquet installé. À confirmer par `conformite`.
+
+| Paquet | Version | Licence | Usage |
+| --- | --- | --- | --- |
+| pyarrow | 26.0.1 | Apache-2.0 | Intermédiaires Parquet du pipeline (`data/interim/`) |
+| xlrd | 2.0.2 | BSD-3-Clause (© Stephen John Machin, Lingfo Pty Ltd) et licence BSD de même nature pour une partie ancienne (© David Giffin) | Lecture des tableaux `.xls` de l'IRCOM |
+
 ### Python (groupe dev)
 
 | Paquet | Version | Licence | Usage |

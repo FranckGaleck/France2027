@@ -1,0 +1,139 @@
+{
+ "format": "france2027.territoires",
+ "version_format": 1,
+ "niveau": "region",
+ "millesime_cog": 2025,
+ "nomenclature_nuts": "NUTS 2024",
+ "territoires": [
+  {
+   "id": "FR1",
+   "nom": "Île-de-France",
+   "nuts": "FR1",
+   "cog_regions": [
+    "11"
+   ],
+   "outre_mer": false
+  },
+  {
+   "id": "FRB",
+   "nom": "Centre-Val de Loire",
+   "nuts": "FRB",
+   "cog_regions": [
+    "24"
+   ],
+   "outre_mer": false
+  },
+  {
+   "id": "FRC",
+   "nom": "Bourgogne-Franche-Comté",
+   "nuts": "FRC",
+   "cog_regions": [
+    "27"
+   ],
+   "outre_mer": false
+  },
+  {
+   "id": "FRD",
+   "nom": "Normandie",
+   "nuts": "FRD",
+   "cog_regions": [
+    "28"
+   ],
+   "outre_mer": false
+  },
+  {
+   "id": "FRE",
+   "nom": "Hauts-de-France",
+   "nuts": "FRE",
+   "cog_regions": [
+    "32"
+   ],
+   "outre_mer": false
+  },
+  {
+   "id": "FRF",
+   "nom": "Grand Est",
+   "nuts": "FRF",
+   "cog_regions": [
+    "44"
+   ],
+   "outre_mer": false
+  },
+  {
+   "id": "FRG",
+   "nom": "Pays de la Loire",
+   "nuts": "FRG",
+   "cog_regions": [
+    "52"
+   ],
+   "outre_mer": false
+  },
+  {
+   "id": "FRH",
+   "nom": "Bretagne",
+   "nuts": "FRH",
+   "cog_regions": [
+    "53"
+   ],
+   "outre_mer": false
+  },
+  {
+   "id": "FRI",
+   "nom": "Nouvelle-Aquitaine",
+   "nuts": "FRI",
+   "cog_regions": [
+    "75"
+   ],
+   "outre_mer": false
+  },
+  {
+   "id": "FRJ",
+   "nom": "Occitanie",
+   "nuts": "FRJ",
+   "cog_regions": [
+    "76"
+   ],
+   "outre_mer": false
+  },
+  {
+   "id": "FRK",
+   "nom": "Auvergne-Rhône-Alpes",
+   "nuts": "FRK",
+   "cog_regions": [
+    "84"
+   ],
+   "outre_mer": false
+  },
+  {
+   "id": "FRL",
+   "nom": "Provence-Alpes-Côte d'Azur",
+   "nuts": "FRL",
+   "cog_regions": [
+    "93"
+   ],
+   "outre_mer": false
+  },
+  {
+   "id": "FRM",
+   "nom": "Corse",
+   "nuts": "FRM",
+   "cog_regions": [
+    "94"
+   ],
+   "outre_mer": false
+  },
+  {
+   "id": "FRY",
+   "nom": "Outre-mer",
+   "nuts": "FRY",
+   "cog_regions": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "06"
+   ],
+   "outre_mer": true
+  }
+ ]
+}

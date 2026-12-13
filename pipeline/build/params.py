@@ -1,0 +1,106 @@
+"""params.json : le registre des paramètres (params/registre/*.yaml et params/jeu/*.yaml) pour le moteur.
+
+Contrat : ADR 0003 D15 et docs/DATA_CONTRACTS.md. Une entrée par paramètre, avec tous les champs du
+YAML, `nature` toujours explicite (`monde` si absente), `fichier` (chemin du YAML relatif à params/),
+triée par `id`. `pipeline check` échoue si le fichier n'est pas à jour avec les YAML.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+from pathlib import Path
+
+import yaml
+from jsonschema import Draft202012Validator
+
+from ..core import paths
+from ..core.store import dumps_jeu, write_jeu
+
+REQUIRES: list[str] = []
+PRODUCES = ["params.json"]
+FORMAT = "france2027.params"
+SOUS_DOSSIERS = ("registre", "jeu")
+
+
+def _texte_dates(v):
+    if isinstance(v, (dt.date, dt.datetime)):
+        return v.isoformat()
+    if isinstance(v, dict):
+        return {k: _texte_dates(x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [_texte_dates(x) for x in v]
+    return v
+
+
+def _validateur() -> Draft202012Validator:
+    schema = json.loads((paths.ROOT / "schemas" / "parametre.schema.json").read_text(encoding="utf-8"))
+    return Draft202012Validator(schema)
+
+
+def construire() -> dict:
+    validateur = _validateur()
+    entrees, vus = [], {}
+    for sous in SOUS_DOSSIERS:
+        dossier = paths.PARAMS / sous
+        for chemin in sorted(dossier.glob("*.yaml")) if dossier.exists() else []:
+            contenu = yaml.safe_load(chemin.read_text(encoding="utf-8")) or []
+            for e in contenu if isinstance(contenu, list) else [contenu]:
+                e = _texte_dates(dict(e))
+                fichier = f"{sous}/{chemin.name}"
+                erreurs = [err.message for err in validateur.iter_errors(e)]
+                if erreurs:
+                    raise ValueError(f"{fichier} : paramètre {e.get('id')} invalide : {erreurs}")
+                if e["id"] in vus:
+                    raise ValueError(f"paramètre {e['id']} en double ({vus[e['id']]} et {fichier})")
+                vus[e["id"]] = fichier
+                e.setdefault("nature", "monde")
+                e["fichier"] = fichier
+                entrees.append(e)
+    entrees.sort(key=lambda e: e["id"])
+    return {"format": FORMAT, "version_format": 1, "parametres": entrees}
+
+
+def build() -> None:
+    write_jeu("params.json", construire())
+
+
+def check(jeu_dir: Path) -> list[tuple[str, str]]:
+    out: list[tuple[str, str]] = []
+    p = jeu_dir / "params.json"
+    if not p.exists():
+        return [("ECHEC", "params.json absent : lancer `python -m pipeline params`")]
+    d = json.loads(p.read_text(encoding="utf-8"))
+    if d.get("format") != FORMAT or d.get("version_format") != 1:
+        out.append(("ECHEC", f"params.json : format {d.get('format')!r} v{d.get('version_format')!r} inattendu"))
+        return out
+    params = d.get("parametres", [])
+    ids = [e.get("id") for e in params]
+    if ids != sorted(ids) or len(set(ids)) != len(ids):
+        out.append(("ECHEC", "params.json : identifiants non triés ou en double"))
+    validateur = _validateur()
+    for e in params:
+        if e.get("nature") not in ("monde", "legal", "jeu"):
+            out.append(("ECHEC", f"params.json : {e.get('id')} sans nature explicite"))
+        if not e.get("fichier"):
+            out.append(("ECHEC", f"params.json : {e.get('id')} sans fichier d'origine"))
+        brut = {k: v for k, v in e.items() if k != "fichier"}
+        for err in validateur.iter_errors(brut):
+            out.append(("ECHEC", f"params.json : {e.get('id')} : {err.message}"))
+    try:
+        attendu = dumps_jeu(construire())
+    except ValueError as exc:
+        out.append(("ECHEC", f"params/ : {exc}"))
+    else:
+        if p.read_text(encoding="utf-8") != attendu:
+            out.append(
+                (
+                    "ECHEC",
+                    "params.json n'est pas à jour avec params/registre et params/jeu : "
+                    "lancer `python -m pipeline params`",
+                )
+            )
+    if not any(n == "ECHEC" for n, _ in out):
+        natures = {n: sum(1 for e in params if e["nature"] == n) for n in ("monde", "legal", "jeu")}
+        out.append(("OK", f"params.json : {len(params)} paramètres à jour ({natures})"))
+    return out
