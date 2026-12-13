@@ -68,4 +68,6 @@ export interface InfoPartie {
   readonly empreinte: string;
   /** Empreinte hexadécimale du paquet de données. */
   readonly empreinteDonnees: string;
+  /** Millésime des revenus de la population (champ `millesime` de l'en-tête de `menages.json`, D15). */
+  readonly millesimeDonnees: number;
 }

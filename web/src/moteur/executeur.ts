@@ -3,6 +3,7 @@
 //
 // Séparé de `worker.ts` pour être testé sans navigateur (module WASM réel chargé par `initSync`, ou module factice).
 
+import { lireMillesime } from "./donnees";
 import { convertirErreur, ErreurMoteur } from "./erreurs";
 import type { Requete, RequeteDe, Reponse, Resultat, TypeRequete } from "./messages";
 import { estRequete } from "./messages";
@@ -71,7 +72,10 @@ function estPanique(e: unknown): boolean {
 
 export class ExecuteurMoteur {
   private partie: PartieWasm | null = null;
-  private donnees: DonneesBrutes | null = null;
+  /** Paquet en mémoire et son millésime (lu et vérifié au chargement). */
+  private donnees: { readonly octets: DonneesBrutes; readonly millesime: number } | null = null;
+  /** Millésime du paquet avec lequel la partie courante a été créée, chargée ou rejouée. */
+  private millesimePartie = 0;
   private baseDonnees: string | null = null;
   private horsService: string | null = null;
   private file: Promise<unknown> = Promise.resolve();
@@ -129,25 +133,33 @@ export class ExecuteurMoteur {
     return this.partie;
   }
 
-  private async exigerDonnees(): Promise<DonneesBrutes> {
+  private async exigerDonnees(): Promise<{ readonly octets: DonneesBrutes; readonly millesime: number }> {
     if (this.donnees !== null) return this.donnees;
     if (this.baseDonnees === null) {
       throw new ErreurMoteur("DONNEES_ABSENTES", "aucune donnée fournie et aucune URL de base configurée");
     }
-    this.donnees = await this.chargeur(this.baseDonnees);
+    const octets = await this.chargeur(this.baseDonnees);
+    this.donnees = { octets, millesime: lireMillesime(octets.menages) };
     return this.donnees;
   }
 
   /** Remplace la partie courante ; l'ancienne n'est libérée qu'une fois la nouvelle construite. */
-  private remplacer(nouvelle: PartieWasm): InfoPartie {
+  private remplacer(nouvelle: PartieWasm, millesime: number): InfoPartie {
     const ancienne = this.partie;
     this.partie = nouvelle;
+    this.millesimePartie = millesime;
     ancienne?.free();
     return this.info(nouvelle);
   }
 
   private info(p: PartieWasm): InfoPartie {
-    return { graine: p.graine(), mois: p.mois(), empreinte: p.empreinte(), empreinteDonnees: p.empreinteDonnees() };
+    return {
+      graine: p.graine(),
+      mois: p.mois(),
+      empreinte: p.empreinte(),
+      empreinteDonnees: p.empreinteDonnees(),
+      millesimeDonnees: this.millesimePartie,
+    };
   }
 
   private readonly gestionnaires: Gestionnaires = {
@@ -156,7 +168,7 @@ export class ExecuteurMoteur {
       return { versionMoteur: this.module.versionMoteur() };
     },
     fournirDonnees: (r) => {
-      this.donnees = r.donnees;
+      this.donnees = { octets: r.donnees, millesime: lireMillesime(r.donnees.menages) };
       return null;
     },
     chargerDonnees: async () => {
@@ -164,8 +176,8 @@ export class ExecuteurMoteur {
       return null;
     },
     creerPartie: async (r) => {
-      const d = await this.exigerDonnees();
-      return this.remplacer(new this.module.Partie(d.menages, d.params, d.territoires, r.graine));
+      const { octets: d, millesime } = await this.exigerDonnees();
+      return this.remplacer(new this.module.Partie(d.menages, d.params, d.territoires, r.graine), millesime);
     },
     appliquer: (r) => {
       this.exigerPartie().appliquer(JSON.stringify(r.commande));
@@ -178,12 +190,12 @@ export class ExecuteurMoteur {
     journal: () => analyser(this.exigerPartie().journal()) as EntreeJournal[],
     sauver: () => this.exigerPartie().sauver(),
     charger: async (r) => {
-      const d = await this.exigerDonnees();
-      return this.remplacer(this.module.Partie.charger(r.sauvegarde, d.menages, d.params, d.territoires));
+      const { octets: d, millesime } = await this.exigerDonnees();
+      return this.remplacer(this.module.Partie.charger(r.sauvegarde, d.menages, d.params, d.territoires), millesime);
     },
     rejouer: async (r) => {
-      const d = await this.exigerDonnees();
-      return this.remplacer(this.module.Partie.rejouer(r.sauvegarde, d.menages, d.params, d.territoires));
+      const { octets: d, millesime } = await this.exigerDonnees();
+      return this.remplacer(this.module.Partie.rejouer(r.sauvegarde, d.menages, d.params, d.territoires), millesime);
     },
     agregatsTerritoires: () => analyser(this.exigerPartie().agregatsTerritoires()) as AgregatTerritoire[],
     agregatNational: () => analyser(this.exigerPartie().agregatNational()) as AgregatNational,

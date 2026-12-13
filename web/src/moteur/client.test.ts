@@ -13,7 +13,7 @@ import { estRequete, TYPES_REQUETES } from "./messages";
 import type { DonneesBrutes } from "./types";
 
 const OCTETS: DonneesBrutes = {
-  menages: new Uint8Array([1]),
+  menages: new TextEncoder().encode('{"format":"france2027.menages","millesime":2024}'),
   params: new Uint8Array([2]),
   territoires: new Uint8Array([3]),
 };
@@ -139,7 +139,13 @@ describe("contrat de messages", () => {
   it("déroule une partie : création, commande, mois, journal, agrégats", async () => {
     const { client } = monter();
     const info = await client.creerPartie("ab12-cd34");
-    expect(info).toEqual({ graine: "AB12-CD34", mois: 0, empreinte: "e0", empreinteDonnees: "d0" });
+    expect(info).toEqual({
+      graine: "AB12-CD34",
+      mois: 0,
+      empreinte: "e0",
+      empreinteDonnees: "d0",
+      millesimeDonnees: 2024,
+    });
     await client.appliquer({ type: "FixerParametreLegal", id: "x.y", valeur: 0.1 });
     expect(await client.avancerMois()).toBe("e1");
     expect(await client.journal()).toEqual([{ mois: 0, commande: { type: "FixerParametreLegal", id: "x.y", valeur: 0.1 } }]);
@@ -198,6 +204,25 @@ describe("erreurs relayées", () => {
     expect((await erreurDe(client.charger(new Uint8Array([1])))).code).toBe("PAQUET_DIFFERENT");
     expect((await erreurDe(client.rejouer(new Uint8Array([1])))).code).toBe("REJEU_DIVERGENT");
     expect((await erreurDe(client.graineTexte(-1))).code).toBe("GRAINE_INVALIDE");
+  });
+
+  it("refuse un menages.json sans millésime (DONNEES_INVALIDES) et garde le paquet précédent", async () => {
+    const { client } = monter();
+    await client.fournirDonnees(OCTETS);
+    const sansMillesime = { ...OCTETS, menages: new TextEncoder().encode('{"format":"france2027.menages"}') };
+    const e = await erreurDe(client.fournirDonnees(sansMillesime));
+    expect(e.code).toBe("DONNEES_INVALIDES");
+    expect(e.detail).toContain("millesime");
+    expect((await client.creerPartie("0000-0001")).millesimeDonnees).toBe(2024);
+  });
+
+  it("lit le millésime aussi au chargement par URL", async () => {
+    const { module } = moduleFactice();
+    const executeur = new ExecuteurMoteur(module, () =>
+      Promise.resolve({ ...OCTETS, menages: new TextEncoder().encode('{"millesime":"2024"}') }),
+    );
+    const client = new ClientMoteur(canalMemoire(executeur), { baseDonnees: "http://exemple.invalid/" });
+    expect((await erreurDe(client.chargerDonnees())).code).toBe("DONNEES_INVALIDES");
   });
 
   it("refuse une opération sans partie (AUCUNE_PARTIE)", async () => {

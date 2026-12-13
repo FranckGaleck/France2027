@@ -67,6 +67,9 @@ describe.runIf(moteurConstruit)("pont du moteur sur le WASM réel (Node)", () =>
     expect(r.info.graine).toBe(reference.graine);
     expect(r.info.mois).toBe(reference.mois_final);
     expect(r.info.empreinteDonnees).toBe(reference.empreinte_donnees);
+    const enTete = JSON.parse(new TextDecoder().decode(fixtures.menages)) as { millesime: number };
+    expect(r.info.millesimeDonnees).toBe(enTete.millesime);
+    expect(r.info.millesimeDonnees).toBe(2024);
     expect(r.journal.length).toBeGreaterThan(0);
     expect(r.journal).toEqual(reference.journal);
     expect(r.empreintes).toEqual(reference.empreintes);

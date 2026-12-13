@@ -40,6 +40,26 @@ async function chargerFichier(base: string, nom: string, recuperer: Recuperer): 
 }
 
 /**
+ * Lit le millésime des revenus dans l'en-tête de `menages.json` (champ `millesime`, ADR 0003 D15). Simple lecture
+ * de métadonnée pour l'affichage : aucun calcul. Champ absent ou non entier : `DONNEES_INVALIDES`.
+ */
+export function lireMillesime(menages: Uint8Array): number {
+  let racine: unknown;
+  try {
+    racine = JSON.parse(new TextDecoder().decode(menages));
+  } catch (e) {
+    const cause = e instanceof Error ? e.message : String(e);
+    throw new ErreurMoteur("DONNEES_INVALIDES", `menages.json n'est pas du JSON lisible : ${cause}`);
+  }
+  const millesime =
+    typeof racine === "object" && racine !== null ? (racine as { millesime?: unknown }).millesime : undefined;
+  if (typeof millesime !== "number" || !Number.isInteger(millesime)) {
+    throw new ErreurMoteur("DONNEES_INVALIDES", "menages.json : champ `millesime` absent ou non entier (D15)");
+  }
+  return millesime;
+}
+
+/**
  * Charge `menages.json`, `params.json` et `territoires.json` depuis `base` (URL absolue de dossier, terminée par
  * `/`). Le premier fichier manquant lève `DONNEES_ABSENTES` avec son nom.
  */

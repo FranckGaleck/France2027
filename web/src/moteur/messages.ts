@@ -27,12 +27,13 @@ export interface ContratMoteur {
   initialiser: { parametres: { baseDonnees: string | null }; resultat: { versionMoteur: string } };
   /**
    * Fournit les octets du paquet (tests, banc) ; ils remplacent ceux déjà chargés pour les parties créées,
-   * chargées ou rejouées ensuite. Le moteur ne les valide qu'à la création de la partie.
+   * chargées ou rejouées ensuite. Le pont y lit le millésime de `menages.json` (`DONNEES_INVALIDES` s'il manque) ;
+   * le moteur valide le reste à la création de la partie.
    */
   fournirDonnees: { parametres: { donnees: DonneesBrutes }; resultat: null };
   /**
    * Charge les trois fichiers depuis `baseDonnees` s'ils ne sont pas déjà en mémoire (sinon le chargement a lieu
-   * à la première création de partie). Échec : `DONNEES_ABSENTES`.
+   * à la première création de partie). Échecs : `DONNEES_ABSENTES`, `DONNEES_INVALIDES` (millésime absent).
    */
   chargerDonnees: { parametres: Vide; resultat: null };
   /** Crée une partie (remplace et libère la précédente en cas de succès seulement). */
