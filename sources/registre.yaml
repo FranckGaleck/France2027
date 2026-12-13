@@ -282,3 +282,284 @@
   note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
   auteurs: EY
   annee: 2026
+# --- Sources de la fiche FIS-001 (barème de l'IR), proposées par eco-fiscalite (J0-T5), statut a_verifier ---
+- id: cgi-art-83
+  titre: 'Code général des impôts, article 83 (3°, déduction forfaitaire de 10 % pour frais professionnels), version applicable aux revenus de 2024'
+  url: https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006069577/
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Article cité par le BOFiP (BOI-RSA-BASE) et la brochure pratique DGFiP. Texte Légifrance non ouvert par l''auteur (accès automatisé refusé) ; identifiant LEGIARTI de la version en vigueur à relever par verificateur-sources.'
+  auteurs: 'République française'
+- id: cgi-art-157-bis
+  titre: 'Code général des impôts, article 157 bis (abattement des personnes âgées ou invalides), version applicable aux revenus de 2024'
+  url: https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006069577/
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Article cité par la brochure pratique DGFiP 2025, p. 360. Texte Légifrance non ouvert par l''auteur ; identifiant LEGIARTI à relever.'
+  auteurs: 'République française'
+- id: cgi-art-158
+  titre: 'Code général des impôts, article 158 (5-a, abattement de 10 % sur les pensions et retraites), version applicable aux revenus de 2024'
+  url: https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006069577/
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Article cité par le BOFiP (BOI-RSA-PENS-30-10-10). Texte Légifrance non ouvert par l''auteur ; identifiant LEGIARTI à relever.'
+  auteurs: 'République française'
+- id: cgi-art-193
+  titre: 'Code général des impôts, article 193 (détermination du revenu imposable et calcul de l''impôt), version applicable aux revenus de 2024'
+  url: https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006069577/
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Cité pour la règle d''arrondi à l''euro le plus proche (avec l''article 1657-1) par le BOI-IR-LIQ-20-20-40 § 50 et la brochure DGFiP 2025 p. 362. Texte Légifrance non ouvert par l''auteur.'
+  auteurs: 'République française'
+- id: cgi-art-194
+  titre: 'Code général des impôts, article 194 (nombre de parts du quotient familial), version applicable aux revenus de 2024'
+  url: https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006069577/
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Article cité par la brochure DGFiP 2025 p. 359 (tableau 1). Texte Légifrance non ouvert par l''auteur ; identifiant LEGIARTI et alinéas (I, II) à relever.'
+  auteurs: 'République française'
+- id: cgi-art-195
+  titre: 'Code général des impôts, article 195 (demi-parts supplémentaires, dont personnes seules ayant élevé un enfant), version applicable aux revenus de 2024'
+  url: https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006069577/
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Article cité par la brochure DGFiP 2025 p. 359-360 (195-1 a, b, e). Texte Légifrance non ouvert par l''auteur ; identifiant LEGIARTI à relever.'
+  auteurs: 'République française'
+- id: cgi-art-197
+  titre: 'Code général des impôts, article 197 (barème, plafonnement du quotient familial, réfaction outre-mer, décote), version applicable aux revenus de 2024'
+  url: https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006069577/
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Version issue de l''article 2 de la loi n° 2025-127 (revenus 2024) ; la version issue de l''article 4 de la loi n° 2026-103 vaut pour les revenus 2025. Texte Légifrance non ouvert par l''auteur (accès automatisé refusé) ; valeurs relevées sur le BOFiP et les brochures DGFiP ; identifiant LEGIARTI daté à relever.'
+  auteurs: 'République française'
+- id: cgi-art-1417
+  titre: 'Code général des impôts, article 1417 (IV, définition du revenu fiscal de référence)'
+  url: https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006069577/
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Sert à la définition de la sortie revenu_fiscal_reference_euros de FIS-001. Texte Légifrance non ouvert par l''auteur ; identifiant LEGIARTI à relever.'
+  auteurs: 'République française'
+- id: cgi-art-1657
+  titre: 'Code général des impôts, article 1657 (1, arrondi des bases et des cotisations à l''euro le plus proche ; 1 bis, seuil de mise en recouvrement)'
+  url: https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006069577/
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Cité par le BOI-IR-LIQ-20-20-40 § 50 et la brochure DGFiP 2025 p. 362. Texte Légifrance non ouvert par l''auteur ; identifiant LEGIARTI à relever.'
+  auteurs: 'République française'
+- id: lfi-2025-art-2
+  titre: 'Loi n° 2025-127 du 14 février 2025 de finances pour 2025, article 2 (indexation du barème de l''IR de 1,8 % pour les revenus 2024)'
+  url: https://www.vie-publique.fr/loi/295632-budget-2025-loi-du-14-fevrier-2025-de-finances-pour-2025
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'JORF n° 0039 du 15 février 2025. Référence de l''article (art. 2, I-A et B) et taux de 1,8 % relevés dans le BOI-IR-LIQ-20-10 version du 14/04/2025, § 40. Lien Légifrance (JORFTEXT) à relever par verificateur-sources.'
+  auteurs: 'Parlement'
+  annee: 2025
+- id: lfi-2026-art-4
+  titre: 'Loi n° 2026-103 du 19 février 2026 de finances pour 2026, article 4 (indexation du barème de l''IR de 0,9 % pour les revenus 2025)'
+  url: https://www.vie-publique.fr/loi/300444-budget-de-letat-2026-loi-de-finances-2026
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Variante de millésime (revenus 2025). Référence (art. 4, I-A et B) et taux de 0,9 % relevés dans le BOI-IR-LIQ-20-10 version du 07/04/2026, § 40, et dans l''actualité BOFiP ACTU-2026-00022. Lien Légifrance à relever.'
+  auteurs: 'Parlement'
+  annee: 2026
+- id: bofip-boi-ir-liq-20-10-2025
+  titre: 'BOI-IR-LIQ-20-10, IR - Liquidation - Calcul de l''impôt - Détermination de l''impôt brut (version du 14/04/2025, revenus 2024)'
+  url: https://bofip.impots.gouv.fr/bofip/2491-PGP.html/identifiant=BOI-IR-LIQ-20-10-20250414
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Ouvert par eco-fiscalite le 2026-12-13 ; § 1 et 10 (méthode du quotient, impôt brut arrondi), § 40 (barème des revenus 2024 : 11 497, 29 315, 83 823, 180 294 € ; 0, 11, 30, 41, 45 %).'
+  auteurs: 'DGFiP'
+  annee: 2025
+- id: bofip-boi-ir-liq-20-10-2026
+  titre: 'BOI-IR-LIQ-20-10, IR - Liquidation - Calcul de l''impôt - Détermination de l''impôt brut (version du 07/04/2026, revenus 2025)'
+  url: https://bofip.impots.gouv.fr/bofip/2491-PGP.html/identifiant=BOI-IR-LIQ-20-10-20260407
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Ouvert par eco-fiscalite le 2026-12-13 ; § 40 (barème des revenus 2025 : 11 600, 29 579, 84 577, 181 917 €). Variante de millésime.'
+  auteurs: 'DGFiP'
+  annee: 2026
+- id: bofip-boi-ir-liq-20-20-20
+  titre: 'BOI-IR-LIQ-20-20-20, plafonnement des effets du quotient familial (version du 07/04/2026)'
+  url: https://bofip.impots.gouv.fr/doctrine/BOI-IR-LIQ-20-20-20
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Ouvert par eco-fiscalite le 2026-12-13 ; § 20 (règle du double calcul), § 40, 70, 100, 150, 210 (montants des revenus 2025). Les montants 2024 sont pris dans l''aide-mémoire de la brochure DGFiP 2026.'
+  auteurs: 'DGFiP'
+  annee: 2026
+- id: bofip-boi-ir-liq-20-20-30
+  titre: 'BOI-IR-LIQ-20-20-30, décote prévue au 4 du I de l''article 197 du CGI (version du 07/04/2026)'
+  url: https://bofip.impots.gouv.fr/doctrine/BOI-IR-LIQ-20-20-30
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Ouvert par eco-fiscalite le 2026-12-13 ; § 1 et 40 (formule de la décote, 897 et 1 483 €, 45,25 %, revenus 2025).'
+  auteurs: 'DGFiP'
+  annee: 2026
+- id: bofip-boi-ir-liq-20-20-40
+  titre: 'BOI-IR-LIQ-20-20-40, corrections affectant le montant de l''impôt brut, autres corrections (règles d''arrondissement)'
+  url: https://bofip.impots.gouv.fr/doctrine/BOI-IR-LIQ-20-20-40
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Ouvert par eco-fiscalite le 2026-12-13 ; IV § 50 (arrondi de la base et de l''impôt à l''euro le plus proche, CGI art. 193 et 1657-1 ; abattements et décotes arrondis de même).'
+  auteurs: 'DGFiP'
+  annee: 2018
+- id: bofip-boi-bareme-000035
+  titre: 'BOI-BAREME-000035, barème des frais professionnels (déduction forfaitaire de 10 %, minimum et plafond)'
+  url: https://bofip.impots.gouv.fr/doctrine/BOI-BAREME-000035
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Ouvert par eco-fiscalite le 2026-12-13 (version du 17/02/2026) ; § 70 (minimum 504 et 509 €, plafond 14 426 et 14 555 € pour 2024 et 2025).'
+  auteurs: 'DGFiP'
+  annee: 2026
+- id: dgfip-brochure-ir-2025-calcul
+  titre: 'Brochure pratique impôt sur le revenu 2025 (revenus 2024), chapitre « Calcul de l''impôt », pages 359 à 372'
+  url: https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2025/pdf_som/21-calcul_impot_359a372.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Ouvert par eco-fiscalite le 2026-12-13 ; p. 359 tableau 1 (parts), p. 360-361 (abattements, plafonnement, tableau 5, décote, exemple « 2 145,99 € arrondi à 2 146 € »), p. 362 (outre-mer, arrondi, seuils), p. 363-368 (barèmes de lecture directe des revenus 2024, oracle des cas types).'
+  auteurs: 'DGFiP'
+  annee: 2025
+- id: dgfip-brochure-ir-2026-calcul
+  titre: 'Brochure pratique impôt sur le revenu 2026 (revenus 2025), chapitre « Calcul de l''impôt », pages 369 à 382'
+  url: https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/21-calcul_impot_369a382.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Ouvert par eco-fiscalite le 2026-12-13 ; p. 373-378 (barèmes de lecture directe des revenus 2025), p. 380-381 (fiche de calcul, ordre plafonnement, réductions complémentaires, outre-mer, décote, « droits simples »).'
+  auteurs: 'DGFiP'
+  annee: 2026
+- id: dgfip-brochure-ir-2026-aide-memoire
+  titre: 'Brochure pratique impôt sur le revenu 2026, aide-mémoire des années non prescrites (montants 2022 à 2025), pages 52 à 63'
+  url: https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2026/pdf_som/aide_memoire.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Ouvert par eco-fiscalite le 2026-12-13 ; p. 52 (plafonds du quotient familial, abattements de 10 % sur salaires et pensions), p. 61 (abattement des personnes âgées, seuil de recouvrement, outre-mer, décote, notes 66 à 69), colonnes 2024 et 2025.'
+  auteurs: 'DGFiP'
+  annee: 2026
+- id: dgfip-ir-deciles-rfr-part
+  titre: 'Impôt sur le revenu - répartition de l''impôt moyen par déciles de RFR par part (tableau PAR_003), onglets a2003 à a2024'
+  url: https://www.impots.gouv.fr/node/25518
+  type: donnees
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Ouvert par eco-fiscalite le 2026-12-13 (mise à jour du 07/04/2026). Onglet a2024 (6e émission des revenus 2024) - impôt au barème moyen par part, nombre de parts moyen, RFR moyen par part, par dixième. Candidat pour la cible d''IR-REC et sa répartition ; si la cible en est tirée, aucune marge de calage ne doit venir de ce tableau (ADR 0002-D3).'
+  auteurs: 'DGFiP'
+  annee: 2026
+- id: dgfip-ir-taux-marginal
+  titre: 'Impôt sur le revenu - nombre de foyers et montant de l''impôt net par taux marginal de taxation du barème, onglets 2019 à 2024'
+  url: https://www.impots.gouv.fr/node/25519
+  type: donnees
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Ouvert par eco-fiscalite le 2026-12-13. Onglet 2024 - foyers par tranche du quotient familial (hors 209 000 foyers au taux minimum). Candidat témoin hors calage pour IR-REC.'
+  auteurs: 'DGFiP'
+  annee: 2026
+- id: dgfip-statistiques-53-ir-2025
+  titre: 'DGFiP Statistiques n° 53, L''impôt sur le revenu 2025 - une progression de 1,0 %, comparable à l''inflation (novembre 2026)'
+  url: https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/0_publications/dgfip_statistiques/2026/num53_11/dgfip_stat_53_ir_2025.xlsx
+  type: donnees
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Ouvert par eco-fiscalite le 2026-12-13 (classeur et PDF du même dossier). Tableau 2 - impôt au barème total des revenus 2025 (3e émission, provisoire) et évolution sur 2024 ; encadrés 1 et 3 du PDF pour le calendrier et les définitions.'
+  auteurs: 'DGFiP'
+  annee: 2026
+- id: dgfip-ircom-2025-revenus-2024
+  titre: L'impôt sur le revenu par collectivité territoriale (IRCOM 2025, revenus 2024)
+  url: https://static.data.gouv.fr/resources/limpot-sur-le-revenu-par-collectivite-territoriale-ircom/20260526-131537/ircom-2025-revenus-2024.zip
+  type: donnees
+  licence: Licence Ouverte (Etalab), identifiant fr-lo sur data.gouv.fr
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  auteurs: DGFiP, Département des études et statistiques fiscales (DESF)
+  annee: 2026
+  note: 'Fichier du pipeline (source dgfip_ircom). Archive de 18 181 698 octets mise en ligne le 2026-05-26 sur
+    https://www.data.gouv.fr/datasets/limpot-sur-le-revenu-par-collectivite-territoriale-ircom ; millésime le plus
+    récent. Tableaux lus : national/national.xls (tranches de RFR, détail au-delà de 100 000 €, ligne DINR),
+    regional/*.xls (13 régions, DOM, B31), departemental/*.xls (bloc de tête), ircom_communes_complet_revenus_2024.xlsx ;
+    notice ircom2025_notice.pdf dans l''archive. Montants en milliers d''euros dans le fichier. Licence relevée par
+    conformite le 2026-12-13 (fr-lo, version 1.0).'
+- id: insee-filosofi-tcrd022-regions
+  titre: Niveau de vie en 2023, comparaisons régionales et départementales (Filosofi 2023), tableau TCRD_022
+  url: https://www.insee.fr/fr/statistiques/fichier/2012717/TCRD_022.xlsx
+  type: donnees
+  licence: Licence Ouverte 2.0 (conditions générales de l'Insee, https://www.insee.fr/fr/information/2008466)
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  auteurs: Insee
+  annee: 2026
+  note: 'Fichier du pipeline (source insee_filosofi). Page https://www.insee.fr/fr/statistiques/2012717, parue le
+    11/05/2026 ; onglet REG seul (médiane, 1er et 9e déciles du niveau de vie, France métropolitaine et La Réunion).
+    Insee republie le tableau sous la même adresse à chaque millésime : le sha256 du manifeste fige le fichier lu.
+    Filosofi 2022 n''a pas été produit (qualité des sources fiscales insuffisante selon l''Insee). Contrôle d''ordre
+    de grandeur seulement.'
+- id: ign-admin-express-cog-carto-pe-2025
+  titre: ADMIN EXPRESS COG CARTO PE 2025, couches région et département (service WFS de la Géoplateforme)
+  url: https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&OUTPUTFORMAT=application/json&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:region&SRSNAME=EPSG:4326
+  type: donnees
+  licence: Licence Ouverte 2.0 (Etalab)
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  auteurs: IGN
+  annee: 2025
+  note: 'Fichier du pipeline (source ign_admin_express). Couche millésimée ADMINEXPRESS-COG-CARTO-PE.2025 (édition
+    2025-01-01 selon le GetCapabilities du service), et non LATEST ; départements sans géométrie par
+    TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:departement&PROPERTYNAME=code_insee,nom_officiel,code_insee_de_la_region.
+    Fiche du produit : https://www.data.gouv.fr/datasets/admin-express-admin-express-cog-admin-express-cog-carto-admin-express-cog-carto-pe-admin-express-cog-carto-plus-pe
+    (licence lov2, relevée par conformite le 2026-12-13). Le sha256 du fichier change à chaque requête (horodatage
+    du service) ; le manifeste garde aussi l''empreinte du contenu.'
+- id: natural-earth-admin0-10m-v5-1-2
+  titre: Natural Earth 1:10m Cultural Vectors, Admin 0 – Countries (v5.1.2)
+  url: https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson
+  type: donnees
+  licence: Domaine public (https://www.naturalearthdata.com/about/terms-of-use/)
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  auteurs: Natural Earth
+  note: 'Fichier du pipeline (source natural_earth), figé à l''étiquette v5.1.2 du dépôt natural-earth-vector. Couche
+    de base des pays seulement (pas de couche de tiers). Les frontières contiennent des choix géopolitiques : tracés
+    contestés hors de France à soumettre à neutralite si l''interface les affiche.'
