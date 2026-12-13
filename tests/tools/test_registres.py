@@ -128,3 +128,145 @@ def test_mecanisme_code_avec_fiche_validee(tmp_path):
         "---\nid: FIS-001\nstatut: implementee\nparametres: [fiscal.exemple.taux]\n---\n", encoding="utf-8"
     )
     assert controler_tracabilite(racine).ok
+
+
+# --- Paramètres légaux et millésime (ADR 0003) ---
+
+PARAM_LEGAL = {
+    "id": "fiscal.ir.exemple.seuil",
+    "libelle": "Seuil d'exemple du barème",
+    "unite": "euros",
+    "centrale": 11000,
+    "basse": 11000,
+    "haute": 11000,
+    "distribution": "fixe",
+    "domaine_validite": "législation du millésime",
+    "statut": "source",
+    "nature": "legal",
+    "millesime": 2025,
+    "sources": [{"id": "etude-a", "page": "article 2"}],
+}
+
+
+def test_parametre_legal_valide(tmp_path):
+    racine = depot(tmp_path)
+    ecrire(racine / "sources/registre.yaml", [SOURCE_OK])
+    ecrire(racine / "params/registre/a.yaml", [PARAM_LEGAL])
+    assert controler_parametres(racine).ok
+
+
+def test_parametre_legal_sans_millesime(tmp_path):
+    racine = depot(tmp_path)
+    ecrire(racine / "sources/registre.yaml", [SOURCE_OK])
+    sans = {k: v for k, v in PARAM_LEGAL.items() if k != "millesime"}
+    ecrire(racine / "params/registre/a.yaml", [sans])
+    assert any("millesime" in e for e in controler_parametres(racine).erreurs)
+    ecrire(racine / "params/registre/a.yaml", [dict(sans, date_effet="2026-01-01")])
+    assert controler_parametres(racine).ok
+
+
+def test_parametre_legal_incertain(tmp_path):
+    racine = depot(tmp_path)
+    ecrire(racine / "sources/registre.yaml", [SOURCE_OK])
+    ecrire(racine / "params/registre/a.yaml", [dict(PARAM_LEGAL, haute=12000, distribution="triangulaire")])
+    erreurs = controler_parametres(racine).erreurs
+    assert any("distribution fixe" in e for e in erreurs)
+    assert any("basse = centrale = haute" in e for e in erreurs)
+
+
+def test_parametre_unite_inconnue(tmp_path):
+    racine = depot(tmp_path)
+    ecrire(racine / "sources/registre.yaml", [SOURCE_OK])
+    ecrire(racine / "params/registre/a.yaml", [dict(PARAM_OK, unite="euros_par_lune")])
+    assert not controler_parametres(racine).ok
+
+
+# --- Épisodes : références avec page, gel et non-circularité (ADR 0002 décision 3, ADR 0003) ---
+
+SOURCE_B = dict(SOURCE_OK, id="stat-b", titre="Statistiques B")
+SOURCE_C = dict(SOURCE_OK, id="stat-c", titre="Statistiques C")
+
+EPISODE_GELE = {
+    "id": "IR-X",
+    "titre": "Recettes d'exemple",
+    "grandeur": "Droits simples",
+    "definition": "Droits simples issus du barème, après quotient et décote, avant réductions et crédits.",
+    "millesime": 2024,
+    "cible": {"statut": "extraite", "basse": 97.0, "haute": 103.0, "unite": "Md€"},
+    "usage": "calibrage",
+    "jalon": 0,
+    "sources": [{"id": "etude-a", "tableau": "T1"}],
+    "marges_calage": [
+        {"id": "foyers_par_tranche_rfr", "grandeur": "Foyers par tranche", "source": {"id": "stat-b", "tableau": "T3"}}
+    ],
+    "temoins": [{"id": "foyers_imposables", "grandeur": "Foyers imposables", "source": {"id": "stat-c", "page": "12"}}],
+    "gele_le": "2026-12-14",
+}
+
+
+def ecrire_episode(racine: Path, episode: dict) -> None:
+    ecrire(racine / "sources/registre.yaml", [SOURCE_OK, SOURCE_B, SOURCE_C])
+    ecrire(racine / "validation/episodes/IR-X.yaml", episode)
+
+
+def test_episode_gele_valide(tmp_path):
+    racine = depot(tmp_path)
+    ecrire_episode(racine, EPISODE_GELE)
+    assert controler_episodes(racine).ok
+
+
+def test_episode_reference_objet_inconnue(tmp_path):
+    racine = depot(tmp_path)
+    ecrire_episode(racine, dict(EPISODE_GELE, sources=[{"id": "inconnue", "page": "3"}]))
+    assert any("inconnue absente" in e for e in controler_episodes(racine).erreurs)
+
+
+def test_episode_calibrage_extrait_non_gele(tmp_path):
+    racine = depot(tmp_path)
+    incomplet = {k: v for k, v in EPISODE_GELE.items() if k not in {"marges_calage", "temoins", "gele_le"}}
+    ecrire_episode(racine, incomplet)
+    erreurs = controler_episodes(racine).erreurs
+    assert any("marges_calage" in e for e in erreurs)
+    assert any("témoin" in e for e in erreurs)
+    assert any("gele_le" in e for e in erreurs)
+
+
+def test_episode_strict_seulement_au_jalon_courant(tmp_path):
+    racine = depot(tmp_path)
+    incomplet = {k: v for k, v in EPISODE_GELE.items() if k not in {"marges_calage", "temoins", "gele_le"}}
+    ecrire_episode(racine, dict(incomplet, jalon=1))
+    assert controler_episodes(racine).ok
+    (racine / "validation/jalon_courant.yaml").write_text("jalon_courant: 1\n", encoding="utf-8")
+    assert not controler_episodes(racine).ok
+
+
+def test_episode_source_sans_page(tmp_path):
+    racine = depot(tmp_path)
+    ecrire_episode(racine, dict(EPISODE_GELE, sources=["etude-a"]))
+    assert any("page ou tableau manquant" in e for e in controler_episodes(racine).erreurs)
+
+
+def test_episode_marge_sur_tableau_de_la_cible(tmp_path):
+    racine = depot(tmp_path)
+    marge = {"id": "recettes", "grandeur": "Recettes", "source": {"id": "etude-a", "tableau": "T1"}}
+    ecrire_episode(racine, dict(EPISODE_GELE, marges_calage=[marge]))
+    assert any("tableau de la cible" in e for e in controler_episodes(racine).erreurs)
+
+
+def test_episode_temoin_dans_les_marges(tmp_path):
+    racine = depot(tmp_path)
+    temoin = {"id": "foyers_par_tranche_rfr", "grandeur": "Foyers", "source": {"id": "stat-b", "tableau": "T3"}}
+    ecrire_episode(racine, dict(EPISODE_GELE, temoins=[temoin]))
+    erreurs = controler_episodes(racine).erreurs
+    assert any("figure aussi dans les marges" in e for e in erreurs)
+    assert any("tableau de calage" in e for e in erreurs)
+
+
+def test_episode_source_non_verifiee_en_mode_strict(tmp_path):
+    racine = depot(tmp_path)
+    ecrire(
+        racine / "sources/registre.yaml",
+        [SOURCE_OK, dict(SOURCE_B, statut="a_verifier", verifie_par=None, verifie_le=None), SOURCE_C],
+    )
+    ecrire(racine / "validation/episodes/IR-X.yaml", EPISODE_GELE)
+    assert any("non vérifiée" in e for e in controler_episodes(racine).erreurs)

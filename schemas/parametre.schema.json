@@ -1,19 +1,38 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Paramètre du registre",
+  "description": "Contrat entre le registre et le moteur : voir docs/adr/0003-architecture-moteur-j0.md, section « Paramètres ».",
   "type": "object",
   "required": ["id", "libelle", "unite", "centrale", "basse", "haute", "distribution", "domaine_validite", "statut", "sources"],
   "additionalProperties": false,
   "properties": {
     "id": {"type": "string", "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)+$"},
     "libelle": {"type": "string", "minLength": 5},
-    "unite": {"type": "string"},
+    "unite": {
+      "description": "Vocabulaire fermé : chaque unité correspond à un type du moteur (ADR 0003). Ajouter une unité demande un amendement de l'ADR.",
+      "enum": ["euros", "part", "points", "par_point", "sans_dimension", "parts_fiscales", "personnes", "annees", "mois"]
+    },
     "centrale": {"type": "number"},
     "basse": {"type": "number"},
     "haute": {"type": "number"},
     "distribution": {"enum": ["triangulaire", "normale_tronquee", "uniforme", "fixe"]},
     "domaine_validite": {"type": "string"},
     "statut": {"enum": ["source", "hypothese_de_jeu", "a_verifier"]},
+    "nature": {
+      "description": "monde : tiré dans le monde caché, immuable en partie (défaut si absent). legal : paramètre de la législation, dans l'état du moteur, modifiable par commande. jeu : équilibrage, ne touche pas aux équations.",
+      "enum": ["monde", "legal", "jeu"]
+    },
+    "millesime": {
+      "description": "Année à laquelle la valeur s'applique (revenus de l'année N pour un barème de la loi de finances N+1, année des données pour une valeur observée).",
+      "type": "integer",
+      "minimum": 1990,
+      "maximum": 2100
+    },
+    "date_effet": {
+      "description": "Date d'entrée en vigueur d'une valeur légale (AAAA-MM-JJ).",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
     "sources": {
       "type": "array",
       "items": {
