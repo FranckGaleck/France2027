@@ -509,3 +509,63 @@ par le moteur au J0.
 - Risques suivis : postcard ou serde qui changerait un octet (détecté par le fichier de référence) ; dérive de
   version entre `wasm-bindgen` et sa CLI (échec franc à la génération) ; taille de sauvegarde si la population
   grossit (mesurée par dev-perf au J1).
+
+## Amendements
+
+### A1 (2026-12-13) — Liquidation légale en arithmétique entière exacte (amende D7, D8, D10)
+
+Revue de la fiche FIS-001 (question 2 de la fiche). **Constat mesuré** : avec le barème 2024, pour `R` entier de 0
+à 399 999 € et `N` de 1 à 4 parts, le calcul en `f64` de la forme (8) de la fiche tombe sur 20 436 égalités
+exactes à ,50 € et en arrondit **2 705 à tort vers le bas** (exemple : `N = 2,5`, `R = 182 516`, valeur exacte
+37 668,50 €, donc 37 669 € légalement ; `f64` donne 37 668,499 999 999 99 et 37 668 €). Le défaut est donc
+fréquent et visible sur la cible IR-REC comme sur les cas types.
+
+**Décision.**
+
+1. **Quantification des paramètres légaux** (complète D8), contrôlée au chargement (`DonneesInvalides`) et à
+   `appliquer` (`ValeurHorsDomaine`), identique à la hausse et à la baisse : unité `euros` → euros entiers ;
+   `part` → multiple de 0,0001 (un centième de point) ; `parts_fiscales` → multiple de 0,25. Une valeur est
+   acceptée si `|x × q − k| ≤ 1e-9` pour l'entier `k` le plus proche (`q` = 1, 10 000 ou 4) ; l'état conserve
+   la valeur **canonique** `k / q` (division `f64` correctement arrondie), pour que deux hôtes qui envoient
+   `0.12` et `0.12000000000000001` produisent la même empreinte. Ces quanta sont ceux de la loi (taux publiés au
+   centième de point au plus, montants en euros, quarts de part).
+2. **Chaîne de liquidation en entiers** (complète D7) : toute étape qu'une fiche soumet à un arrondi légal se
+   calcule en entiers exacts, non en `f64` : montants en euros entiers, parts en quarts de part, taux en
+   dix-millièmes, produits et sommes intermédiaires en **millionièmes d'euro, type `i128`** (aucun dépassement
+   possible pour des montants inférieurs à 2^53 €, D7). L'ordre de sommation à l'intérieur d'une liquidation
+   devient indifférent. `f27_core` fournit : `Taux::en_dix_milliemes()`, `PartsFiscales::en_quarts()`,
+   `Euros::en_entier()` (qui refusent une valeur non quantifiée) et un arrondi entier
+   `Arrondi::appliquer_rationnel(numerateur: i128, denominateur: i128) -> i128` (dénominateur > 0, division
+   euclidienne ; `EuroLePlusProche` = ⌊(2n + d) / 2d⌋). Le résultat revient en `Euros` (entier exact en `f64`).
+   Les noms sont indicatifs ; le principe (aucun arrondi légal appliqué à un `f64` calculé) est le contrat.
+3. **Hors liquidation, rien ne change** : poids, agrégats, médianes, comportements et paramètres du monde
+   restent en `f64` selon D7 (somme ordonnée).
+4. **Cohérence entre paramètres légaux** (complète D10) : la fiche liste les contraintes (bornes croissantes,
+   séries indexées de même longueur, minimum ≤ plafond…) ; elles sont vérifiées au chargement et, à
+   `appliquer`, sur la législation **projetée** (législation courante + commandes en attente + nouvelle
+   commande). Une commande qui rendrait la législation incohérente est refusée (`ValeurHorsDomaine`) et
+   n'entre pas au journal ; `pas_mensuel` ne peut donc jamais échouer pour incohérence. Déplacer tout un barème
+   se fait dans l'ordre qui garde la cohérence ; une commande atomique sur plusieurs paramètres pourra être
+   ajoutée en fin d'énumération au J1.
+
+**Options écartées.** Arrondi intermédiaire au dix-millième d'euro puis arrondi légal (proposition de la fiche) :
+exact seulement si la valeur vraie est un multiple de 0,0001 € — faux dès qu'un taux au centième de point
+s'applique à des quarts de part (granularité 0,000 025 €) — et si l'erreur `f64` cumulée reste sous 0,000 05 €,
+borne non démontrée ; il faudrait de toute façon la quantification du point 1. Calcul en centimes : la valeur
+exacte a une granularité inférieure au centime. Crate décimale : une dépendance et un format de plus pour le
+même résultat que des entiers.
+
+**Conséquences.** dev-moteur ajoute les conversions et l'arrondi entier à `f27_core`, la quantification et la
+cohérence projetée à la validation des paramètres ; les tests comparent FIS-001 à une référence Python en
+`fractions.Fraction` sur une grille qui contient des égalités ,50. Le format de l'état ne change pas (les
+paramètres restent des `f64` typés), donc pas de nouvelle `version_format`.
+
+### A2 (2026-12-13) — Régularisations
+
+- **D12** : `ErreurMoteur` comprend aussi `CommandeInvalide` (code `COMMANDE_INVALIDE`) pour un JSON de commande
+  mal formé, ajoutée en fin d'énumération par dev-moteur.
+- **D8, unités de jeu** (capital politique, capacité administrative, places parlementaires) : **pas au J0**.
+  Aucune valeur du J0 ne les utilise, et une unité du schéma sans type dans `Unite` et `Valeur` ferait refuser
+  le paquet par le moteur. Elles arrivent au J1, par un amendement qui fixe en même temps l'unité du schéma, son
+  type dans `f27_core::unites` (ajout en fin d'énumération) et ses opérations permises, quand le document de
+  design du J1 a fixé ces ressources.
