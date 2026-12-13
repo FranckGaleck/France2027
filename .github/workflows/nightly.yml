@@ -6,6 +6,19 @@ on:
   workflow_dispatch:
 
 jobs:
+  detecter:
+    name: Détection des parties présentes
+    runs-on: ubuntu-latest
+    outputs:
+      validation: ${{ steps.d.outputs.validation }}
+      robots: ${{ steps.d.outputs.robots }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: d
+        run: |
+          echo "validation=$([ -f validation/runner.py ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "robots=$([ -f playtest/campagne.py ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
   sources:
     name: Liens des sources
     runs-on: ubuntu-latest
@@ -17,8 +30,9 @@ jobs:
 
   validation:
     name: Suite de validation complète
+    needs: detecter
+    if: needs.detecter.outputs.validation == 'true'
     runs-on: ubuntu-latest
-    if: ${{ hashFiles('validation/runner.py') != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
@@ -28,8 +42,9 @@ jobs:
 
   robots:
     name: Campagne de robots joueurs
+    needs: detecter
+    if: needs.detecter.outputs.robots == 'true'
     runs-on: ubuntu-latest
-    if: ${{ hashFiles('playtest/campagne.py') != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5

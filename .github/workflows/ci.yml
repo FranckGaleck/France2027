@@ -6,6 +6,19 @@ on:
     branches: [main]
 
 jobs:
+  detecter:
+    name: Détection des parties présentes
+    runs-on: ubuntu-latest
+    outputs:
+      moteur: ${{ steps.d.outputs.moteur }}
+      web: ${{ steps.d.outputs.web }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: d
+        run: |
+          echo "moteur=$([ -f engine/Cargo.toml ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "web=$([ -f web/package.json ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
   python:
     name: Registres, outils et Python
     runs-on: ubuntu-latest
@@ -21,8 +34,9 @@ jobs:
 
   moteur:
     name: Moteur Rust et WASM
+    needs: detecter
+    if: needs.detecter.outputs.moteur == 'true'
     runs-on: ubuntu-latest
-    if: ${{ hashFiles('engine/Cargo.toml') != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -39,8 +53,9 @@ jobs:
 
   web:
     name: Interface et déterminisme navigateurs
+    needs: detecter
+    if: needs.detecter.outputs.web == 'true'
     runs-on: ubuntu-latest
-    if: ${{ hashFiles('web/package.json') != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
