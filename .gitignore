@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+engine/target/
+web/node_modules/
+web/dist/
+data/raw/
+data/interim/
+*.log
+.env
+.DS_Store
