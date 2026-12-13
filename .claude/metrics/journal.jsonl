@@ -9,3 +9,4 @@
 {"type": "tache", "date": "2026-12-14", "jalon": 0, "tache": "J0-T6", "agent": "verificateur-sources", "version": "1", "modele": "opus", "domaine": "sources", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 0, "tache": "J0-T13", "agent": "dev-interface", "version": "1", "modele": "opus", "domaine": "interface", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 0, "tache": "J0-T15", "agent": "dev-carte", "version": "1", "modele": "sonnet", "domaine": "carte", "essais": 2, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 0, "tache": "J0-T7", "agent": "econometre", "version": "1", "modele": "opus", "domaine": "validation", "essais": 1, "verdict": "approuve"}

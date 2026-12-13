@@ -1,13 +1,210 @@
 id: IR-REC
 titre: Recettes de l'impôt sur le revenu à l'état initial
 reforme: Aucune (état initial)
-grandeur: Recettes de l'IR et répartition par décile
+grandeur: Impôt au barème (droits simples) des foyers fiscaux résidents, revenus 2024, et sa répartition informative par dixième de RFR par part
+definition: >-
+  Somme sur les 14 territoires du jeu (13 régions métropolitaines et les 5 régions d'outre-mer agrégées) de
+  l'« impôt au barème » publié par la DGFiP pour les revenus 2024, 6e émission (données définitives) :
+  pour chaque territoire, impôt au barème moyen par part × nombre de parts moyen × nombre de redevables, lus
+  à pleine précision dans l'onglet 2024 du tableau régional de la série PAR_003 (impots.gouv.fr, node/25521 à
+  node/25534). Champ : tous les foyers fiscaux résidents, imposés ou non (41 337 156 redevables, soit le total
+  d'IRCOM 41 635 259 moins les 298 023 non-résidents de la ligne DINR, à 80 foyers près) ; les non-résidents
+  (environ 0,96 Md€ d'impôt au barème, 1 % du total national) sont exclus, comme de la population du jeu.
+  Barème : loi n° 2025-127 du 14 février 2025, art. 2 (revenus 2024), paramètres de
+  params/registre/fiscalite_ir.yaml. Inclus : impôt du barème progressif au quotient familial, après
+  plafonnement du quotient familial et après décote. Exclus : impôt forfaitaire et impositions additionnelles
+  (PFU, prélèvements libératoires), CEHR, CDHR, réductions et crédits d'impôt (RICI), prélèvement à la source
+  et effets de caisse. Grandeur du modèle comparée : somme pondérée de la sortie ir_droits_simples_euros de
+  FIS-001 sur la population (agregat_national.ir_droits_simples_total_euros). Statut des points de définition
+  non écrits par la DGFiP : « après décote » est établi par inférence chiffrée (dans les dixièmes 4 de RFR par
+  part, l'impôt au barème publié vaut 5 à 9 € par part ou par foyer, contre 55 à 130 € par part avant décote
+  pour un quotient de 12 000 à 12 700 €) ; la réfaction outre-mer (au plus 0,4 Md€, l'impôt au barème des DOM
+  étant de 1,44 Md€) et l'impôt sur les revenus au quotient (absents du modèle au J0, effet non chiffré par
+  une source ouverte, de sens connu : le modèle est plus bas) restent non établis. IR-REC est un contrôle
+  comptable du barème et de la population, pas une validation indépendante : la population est calée sur les
+  revenus et les parts qui déterminent l'essentiel de l'impôt au barème, si bien que l'atteinte de la cible
+  montre la cohérence comptable du calcul et du calage, non la capacité prédictive du modèle (ADR 0002-D3).
+millesime: 2024
 cible:
-  statut: a_extraire
+  statut: extraite
+  basse: 94.979
+  haute: 100.854
   unite: Md€
-  texte: ± 3 % des recettes de l'année de départ
+  texte: >-
+    97,917 Md€ (97 916 768 935 €), ± 3 % : de 94,979 à 100,854 Md€. Bloquant au J0, jugé selon la règle de
+    docs/spec/60-validation.md (médiane d'un ensemble d'environ 30 populations à graines fixes dans la
+    fourchette, intervalle à 80 % qui la recoupe), valeur de la population versionnée rapportée à côté
+    (ADR 0002-D2). Repères non comparés : total national, non-résidents compris, 98,873 Md€ (DGFiP
+    Statistiques n° 53, déduit sur données exhaustives) et 98,843 Md€ (n° 41, 3e émission).
 usage: calibrage
 jalon: 0
-sources: []
+sources:
+- id: dgfip-ir-deciles-rfr-part-ile-de-france
+  tableau: onglet 2024, lignes « Moyenne pour l'ensemble » (nombre de parts moyen, impôt au barème moyen par part) et « Nombre de redevables »
+- id: dgfip-ir-deciles-rfr-part-centre-val-de-loire
+  tableau: onglet 2024, lignes « Moyenne pour l'ensemble » (nombre de parts moyen, impôt au barème moyen par part) et « Nombre de redevables »
+- id: dgfip-ir-deciles-rfr-part-bourgogne-franche-comte
+  tableau: onglet 2024, lignes « Moyenne pour l'ensemble » (nombre de parts moyen, impôt au barème moyen par part) et « Nombre de redevables »
+- id: dgfip-ir-deciles-rfr-part-normandie
+  tableau: onglet 2024, lignes « Moyenne pour l'ensemble » (nombre de parts moyen, impôt au barème moyen par part) et « Nombre de redevables »
+- id: dgfip-ir-deciles-rfr-part-hauts-de-france
+  tableau: onglet 2024, lignes « Moyenne pour l'ensemble » (nombre de parts moyen, impôt au barème moyen par part) et « Nombre de redevables »
+- id: dgfip-ir-deciles-rfr-part-grand-est
+  tableau: onglet 2024, lignes « Moyenne pour l'ensemble » (nombre de parts moyen, impôt au barème moyen par part) et « Nombre de redevables »
+- id: dgfip-ir-deciles-rfr-part-pays-de-la-loire
+  tableau: onglet 2024, lignes « Moyenne pour l'ensemble » (nombre de parts moyen, impôt au barème moyen par part) et « Nombre de redevables »
+- id: dgfip-ir-deciles-rfr-part-bretagne
+  tableau: onglet 2024, lignes « Moyenne pour l'ensemble » (nombre de parts moyen, impôt au barème moyen par part) et « Nombre de redevables »
+- id: dgfip-ir-deciles-rfr-part-nouvelle-aquitaine
+  tableau: onglet 2024, lignes « Moyenne pour l'ensemble » (nombre de parts moyen, impôt au barème moyen par part) et « Nombre de redevables »
+- id: dgfip-ir-deciles-rfr-part-occitanie
+  tableau: onglet 2024, lignes « Moyenne pour l'ensemble » (nombre de parts moyen, impôt au barème moyen par part) et « Nombre de redevables »
+- id: dgfip-ir-deciles-rfr-part-auvergne-rhone-alpes
+  tableau: onglet 2024, lignes « Moyenne pour l'ensemble » (nombre de parts moyen, impôt au barème moyen par part) et « Nombre de redevables »
+- id: dgfip-ir-deciles-rfr-part-provence-alpes-cote-d-azur
+  tableau: onglet 2024, lignes « Moyenne pour l'ensemble » (nombre de parts moyen, impôt au barème moyen par part) et « Nombre de redevables »
+- id: dgfip-ir-deciles-rfr-part-corse
+  tableau: onglet 2024, lignes « Moyenne pour l'ensemble » (nombre de parts moyen, impôt au barème moyen par part) et « Nombre de redevables »
+- id: dgfip-ir-deciles-rfr-part-outre-mer
+  tableau: onglet 2024, lignes « Moyenne pour l'ensemble » (nombre de parts moyen, impôt au barème moyen par part) et « Nombre de redevables »
+marges_calage:
+- id: foyers_territoire_tranche_rfr
+  grandeur: Nombre de foyers fiscaux par territoire et tranche de revenu fiscal de référence
+  niveau: 14 territoires × 8 tranches de RFR (0 à 10 000, 10 001 à 12 000, 12 001 à 15 000, 15 001 à 20 000, 20 001 à 30 000, 30 001 à 50 000, 50 001 à 100 000, plus de 100 000 €), 112 cellules
+  source:
+    id: dgfip-ircom-2025-revenus-2024
+    tableau: regional/*.xls, lignes par tranche (13 régions et DM) ; intermédiaire data/interim/dgfip_ircom/regions.parquet
+  tolerance: 0.01
+  note: >-
+    Fichier data/interim/dgfip_ircom/regions.parquet ; filtres niveau = "tranche" et zone_ircom ≠ "ET"
+    (non-résidents exclus) ; clé (territoire, rang) ; colonne nb_foyers ; bornes dans borne_basse_euros,
+    borne_basse_incluse, borne_haute_euros. Total : 41 337 236 foyers. Classement des foyers synthétiques par
+    revenu_fiscal_reference_euros (sortie de FIS-001). Règle fixée au gel : une cellule qui compte moins de
+    10 foyers synthétiques est fusionnée avec la tranche inférieure du même territoire, et la marge s'applique
+    à la cellule fusionnée ; toute fusion est écrite dans le rapport de calage.
+- id: rfr_territoire_tranche_rfr
+  grandeur: Revenu fiscal de référence total par territoire et tranche de RFR
+  niveau: mêmes 112 cellules
+  source:
+    id: dgfip-ircom-2025-revenus-2024
+    tableau: regional/*.xls, lignes par tranche (13 régions et DM) ; intermédiaire data/interim/dgfip_ircom/regions.parquet
+  tolerance: 0.01
+  note: >-
+    Même fichier, mêmes filtres et même règle de fusion ; colonne rfr_euros (euros entiers, convertis des
+    milliers d'euros publiés). Total : 1 367 900 281 454 € (1 375 058 914 454 € national moins 7 158 633 000 €
+    de non-résidents), égal à la somme des 14 lignes Total et des 112 cellules.
+- id: hauts_revenus_national
+  grandeur: Nombre de foyers et RFR total par tranche fine de RFR au-delà de 100 000 €, résidents
+  niveau: national, 17 tranches de 100 001 à 200 000 € jusqu'à plus de 9 000 000 €
+  source:
+    id: dgfip-ircom-2025-revenus-2024
+    tableau: national/national.xls, lignes « 100 001 à 200 000 » à « Plus de 9 000 000 » ; intermédiaire data/interim/dgfip_ircom/national.parquet
+  tolerance: 0.05
+  note: >-
+    Fichier data/interim/dgfip_ircom/national.parquet ; filtre niveau = "tranche" et borne_basse_euros ≥ 100 001
+    (rangs 8 à 25) ; colonnes nb_foyers et rfr_euros. Ces lignes comprennent les non-résidents, que la DGFiP ne
+    ventile pas au-delà de 100 000 € : on retire les 10 402 foyers et 3 143 665 619 € de RFR non-résidents de
+    la ligne « + de 100 000 » de la zone ET (regions.parquet, rang 7) au prorata de chaque tranche fine
+    (hypothèse de construction), ce qui ramène le total à 1 403 940 foyers et 291 015 766 679 €, égal à la somme
+    des 14 territoires. Sert au sur-échantillonnage des hauts revenus (ADR 0002-D4). Tolérance de 5 % : effectifs
+    synthétiques faibles dans les dernières tranches. Les cellules secrètes de national.parquet ne portent que
+    sur les colonnes des foyers imposés, non utilisées.
+- id: salaires_territoire
+  grandeur: Nombre de foyers déclarant des traitements et salaires, et montant total, par territoire
+  niveau: 14 territoires
+  source:
+    id: dgfip-ircom-2025-revenus-2024
+    tableau: regional/*.xls, ligne Total (13 régions et DM) ; intermédiaire data/interim/dgfip_ircom/regions.parquet
+  tolerance: 0.02
+  note: >-
+    Fichier data/interim/dgfip_ircom/regions.parquet ; filtres niveau = "total" et zone_ircom ≠ "ET" ;
+    colonnes nb_foyers_salaires et salaires_euros, comparées à salaires_declarant1_euros +
+    salaires_declarant2_euros (montants avant la déduction de 10 %, comme dans IRCOM).
+- id: pensions_territoire
+  grandeur: Nombre de foyers déclarant des pensions et retraites, et montant total, par territoire
+  niveau: 14 territoires
+  source:
+    id: dgfip-ircom-2025-revenus-2024
+    tableau: regional/*.xls, ligne Total (13 régions et DM) ; intermédiaire data/interim/dgfip_ircom/regions.parquet
+  tolerance: 0.02
+  note: >-
+    Même fichier et mêmes filtres ; colonnes nb_foyers_pensions et pensions_euros, comparées à
+    pensions_declarant1_euros + pensions_declarant2_euros (avant l'abattement de 10 %).
+- id: parts_par_dixieme_rfr_par_part
+  grandeur: Nombre de parts fiscales moyen par dixième national de RFR par part
+  niveau: national, dixièmes 2 à 10 (bornes publiées 1,97 ; 7,64 ; 11,25 ; 14,13 ; 16,88 ; 19,60 ; 22,77 ; 27,31 ; 35,88 k€ par part)
+  source:
+    id: dgfip-ir-deciles-rfr-part
+    tableau: onglet a2024, colonnes « Borne inférieure / supérieure du dixième de RFR par part » et « Nombre de parts moyen », lignes 1 à 10
+  tolerance: 0.02
+  note: >-
+    Valeurs publiées arrondies au centième : 1,86 ; 1,74 ; 1,67 ; 1,70 ; 1,59 ; 1,55 ; 1,55 ; 1,55 ; 1,60 parts
+    pour les dixièmes 2 à 10 (dixième 1 : 1,53, exclu des marges car son RFR est non significatif et il
+    concentre les non-résidents). Classement des foyers synthétiques par revenu_fiscal_reference_euros /
+    parts_fiscales (sorties de FIS-001) et bornes publiées ; la marge porte sur le rapport parts / foyers de
+    chaque dixième, pas sur son effectif (les effectifs découlent des marges de RFR). Tableau national,
+    non-résidents compris (0,7 % des foyers), distinct des 14 tableaux régionaux de la cible ; seule la colonne
+    des parts sert au calage, jamais la colonne d'impôt. C'est la seule source publiée des parts au
+    millésime 2024 : aucune publication de la DGFiP que j'ai ouverte (PAR_003 national et régionaux, taux
+    marginal, revenus catégoriels, régions et départements, IRCOM, n° 41, n° 53, tableaux des crédits et des
+    réductions) ne donne la situation familiale des foyers. La situation familiale, les enfants à charge et
+    les cases T et L entrent donc comme structure a priori, dont data-scientist documente et fait vérifier la
+    source avant usage ; ils ne sont contraints que par cette marge de parts.
+temoins:
+- id: foyers_taux_marginal_0
+  grandeur: Foyers dont le quotient (revenu net imposable / parts) est dans la tranche à 0 %
+  source:
+    id: dgfip-ir-taux-marginal
+    tableau: onglet 2024, colonne « Nombre de foyers », ligne « Inférieur ou égal à 11 497 € »
+  cible: {basse: 12475541, haute: 13788755, unite: foyers}
+  note: >-
+    Publié 13 132 148 foyers ; fourchette ± 5 %. Comparé à la sortie tranche_marginale = 1 de FIS-001, pondérée.
+    Les témoins par taux marginal sont hors calage (aucune marge n'en vient) et ont la même définition que
+    tranche_marginale (note 2 du tableau). Le tableau exclut 209 000 foyers au taux minimum, essentiellement
+    non-résidents, mais garde environ 89 000 foyers non-résidents (41 426 564 publiés contre 41 337 236
+    résidents) : biais de 0,7 % au plus, surtout dans cette tranche. Fourchettes fixées au gel, avant toute
+    construction, pour le bruit d'un échantillon de 5 000 foyers et cet écart de champ, plus larges dans les
+    tranches hautes à faible effectif. Informatif au J0 (ADR 0002-D2) : un témoin hors fourchette est consigné
+    dans le rapport de validation et expliqué par écrit avant la clôture du jalon.
+- id: foyers_taux_marginal_11
+  grandeur: Foyers dont le quotient est dans la tranche à 11 %
+  source:
+    id: dgfip-ir-taux-marginal
+    tableau: onglet 2024, colonne « Nombre de foyers », ligne « Supérieur à 11 497 € et inférieur ou égal à 29 315 € »
+  cible: {basse: 19884257, haute: 21977337, unite: foyers}
+  note: Publié 20 930 797 foyers ; fourchette ± 5 %. Sortie tranche_marginale = 2. Voir la note du témoin foyers_taux_marginal_0.
+- id: foyers_taux_marginal_30
+  grandeur: Foyers dont le quotient est dans la tranche à 30 %
+  source:
+    id: dgfip-ir-taux-marginal
+    tableau: onglet 2024, colonne « Nombre de foyers », ligne « Supérieur à 29 315 € et inférieur ou égal à 83 823 € »
+  cible: {basse: 6387269, haute: 7348793, unite: foyers}
+  note: Publié 6 868 031 foyers ; fourchette ± 7 %. Sortie tranche_marginale = 3. Voir la note du témoin foyers_taux_marginal_0.
+- id: foyers_taux_marginal_41
+  grandeur: Foyers dont le quotient est dans la tranche à 41 %
+  source:
+    id: dgfip-ir-taux-marginal
+    tableau: onglet 2024, colonne « Nombre de foyers », ligne « Supérieur à 83 823 € et inférieur ou égal à 180 294 € »
+  cible: {basse: 390701, haute: 477523, unite: foyers}
+  note: Publié 434 112 foyers ; fourchette ± 10 %. Sortie tranche_marginale = 4. Voir la note du témoin foyers_taux_marginal_0.
+- id: foyers_taux_marginal_45
+  grandeur: Foyers dont le quotient est dans la tranche à 45 %
+  source:
+    id: dgfip-ir-taux-marginal
+    tableau: onglet 2024, colonne « Nombre de foyers », ligne « Supérieur à 180 294 € »
+  cible: {basse: 52255, haute: 70697, unite: foyers}
+  note: Publié 61 476 foyers ; fourchette ± 15 %. Sortie tranche_marginale = 5. Voir la note du témoin foyers_taux_marginal_0.
+gele_le: '2026-12-13'
 mecanismes:
 - FIS-001
+note: >-
+  Gelé le 2026-12-13 par econometre (tâche J0-T7), avant la construction de la population : cible, marges et
+  témoins ne changent plus sans décision écrite. Usage calibrage maintenu (contrôle comptable du J0) ; aucun
+  épisode n'est déplacé entre calibrage et validation. Répartitions informatives, non bloquantes et hors
+  témoins : (1) impôt au barème moyen par part par dixième national de RFR par part, tableau
+  dgfip-ir-deciles-rfr-part, onglet a2024, colonne « Impôt au barème moyen par part » (décision du manager,
+  question 1 de FIS-001 ; même définition que la cible, mais non-résidents compris, valeurs arrondies à 10 €
+  par part, et même tableau que la marge de parts : ce n'est pas un test indépendant) ; (2) impôt au barème
+  par territoire, tiré des 14 tableaux de la cible. La répartition par tranche de RFR d'IRCOM est en impôt
+  net, autre définition : elle n'est pas comparée. Aucune grandeur d'impôt n'entre dans les marges.
+  Copies hors ligne pour la CI : validation/donnees/ (data-engineer).

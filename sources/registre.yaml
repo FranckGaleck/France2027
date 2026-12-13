@@ -512,19 +512,22 @@
   titre: 'Impôt sur le revenu - répartition de l''impôt moyen par déciles de RFR par part (tableau PAR_003), onglets a2003 à a2024'
   url: https://www.impots.gouv.fr/node/25518
   type: donnees
+  licence: Licence Ouverte Etalab 2.0
   statut: verifiee
   verifie_par: verificateur-sources
   verifie_le: '2026-12-13'
   note: 'Ouvert le 2026-12-13 : l''URL redirige vers le classeur nid_25518_ir_deciles_rfr_par_part.xlsx (mise à jour du 07/04/2026, onglets a2003 à a2024). Onglet a2024, 6e émission des revenus 2024 : ligne
     « Moyenne pour l''ensemble », impôt au barème moyen par part 1,45 k€, nombre de parts moyen 1,63 ; ligne « Nombre de foyers » 41,64 millions (valeurs arrondies, unités : millions et milliers d''euros).
     Le produit vaut environ 98,4 Md€. Le classeur ne définit pas l''« impôt au barème » (ni décote, ni outre-mer, ni quotient). Le total de 41,64 millions de foyers égale celui d''IRCOM, non-résidents compris
-    (298 023 foyers). Les moyennes par part sont des rapports de totaux (vérifié sur les dixièmes de l''Île-de-France). Licence : Etalab 2.0 (mentions légales d''impots.gouv.fr).'
+    (298 023 foyers). Les moyennes par part sont des rapports de totaux (vérifié sur les dixièmes de l''Île-de-France). Licence : Etalab 2.0 (mentions légales d''impots.gouv.fr). Rouvert par econometre le 2026-12-13 (sha256 59eebbdbfb0af568f6ab0ddd28cc30c76deaee95d62f5bf795c1cca130e1f307) : la colonne « Nombre de parts moyen » de l''onglet a2024 sert de marge de calage
+    d''IR-REC (dixièmes 2 à 10), la colonne « Impôt au barème moyen par part » de répartition informative ; la cible vient des 14 tableaux régionaux (node/25521 à 25534).'
   auteurs: 'DGFiP'
   annee: 2026
 - id: dgfip-ir-taux-marginal
   titre: 'Impôt sur le revenu - nombre de foyers et montant de l''impôt net par taux marginal de taxation du barème, onglets 2019 à 2024'
   url: https://www.impots.gouv.fr/node/25519
   type: donnees
+  licence: Licence Ouverte Etalab 2.0
   statut: verifiee
   verifie_par: verificateur-sources
   verifie_le: '2026-12-13'
@@ -538,6 +541,7 @@
   titre: 'DGFiP Statistiques n° 53, L''impôt sur le revenu 2025 - une progression de 1,0 %, comparable à l''inflation (novembre 2026)'
   url: https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/0_publications/dgfip_statistiques/2026/num53_11/dgfip_stat_53_ir_2025.xlsx
   type: donnees
+  licence: Licence Ouverte Etalab 2.0
   statut: verifiee
   verifie_par: verificateur-sources
   verifie_le: '2026-12-13'
@@ -548,6 +552,232 @@
     au tableau 2. Licence : Etalab 2.0.'
   auteurs: 'DGFiP'
   annee: 2026
+- id: dgfip-statistiques-41-ir-2024
+  titre: 'DGFiP Statistiques n° 41, L''impôt sur le revenu 2024 a été plus dynamique que les revenus (novembre 2025), classeur et PDF'
+  url: https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/0_publications/dgfip_statistiques/2025/num41_11/dgfip_stat_41.xlsx
+  type: donnees
+  licence: Licence Ouverte Etalab 2.0
+  statut: verifiee
+  verifie_par: econometre
+  verifie_le: '2026-12-13'
+  auteurs: DGFiP
+  annee: 2025
+  note: 'Ouvert le 2026-12-13 par econometre (classeur de 44 115 octets et PDF dgfip_stat_41.pdf du même dossier ; page de présentation
+    https://www.impots.gouv.fr/dgfip-statistiques-limpot-sur-le-revenu-2024-ete-plus-dynamique-que-les-revenus). Tableau 2, ligne « Total » : impôt au barème des revenus 2024 = 98 843 486 993 €,
+    3e émission (provisoire, « données arrêtées à septembre, hors reliquats ultérieurs »), champ « ensemble des foyers fiscaux déclarant l''IR » (non-résidents compris) ; impôt au barème moyen par foyer
+    par dixième de RFR par part (dixième 4 : 5,26 € ; dixième 5 : 95,54 €). Ni le classeur ni le PDF ne définissent l''impôt au barème au regard de la décote, de la réfaction outre-mer ou des revenus
+    au quotient. Usage : contrôle de cohérence du niveau national (98,84 Md€ en 3e émission contre 98,87 Md€ déduits du n° 53 sur données exhaustives) et argument chiffré pour « après décote »
+    (question 3 de FIS-001) ; ni cible ni marge d''IR-REC.'
+- id: dgfip-ir-deciles-rfr-part-auvergne-rhone-alpes
+  titre: Impôt sur le revenu - répartition de l'impôt moyen par dixièmes de RFR par part, région Auvergne-Rhône-Alpes (série PAR_003 régionale), onglets 2003 à 2024
+  url: https://www.impots.gouv.fr/node/25521
+  type: donnees
+  licence: Licence Ouverte Etalab 2.0
+  statut: verifiee
+  verifie_par: econometre
+  verifie_le: '2026-12-13'
+  auteurs: DGFiP
+  annee: 2026
+  note: 'Tableau régional de la série PAR_003 (Auvergne-Rhône-Alpes, territoire de jeu FRK). Ouvert le 2026-12-13 par econometre : l''URL redirige vers https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25521_ir_deciles_rfr_par_part_auvergne_rhone_alpes.xlsx
+    (133091 octets, sha256 dcae62e4656c96007999f1eefd42164d2ded38ed0d12bf3a4e00f16ad56f4fd9), onglets 2003 à 2024. Onglet 2024, 6e émission des revenus 2024, valeurs à pleine précision : ligne « Moyenne
+    pour l''ensemble », nombre de parts moyen 1.6510638269620632, impôt au barème moyen par part 1.505553996874093 k€ ; ligne « Nombre de redevables » 4895.204 milliers (tous les foyers, imposés ou non).
+    Produit : 12,1683 Md€ d''impôt au barème. Sert à la cible d''IR-REC (somme des 14 tableaux) ; aucune marge de calage ne doit en venir (ADR 0002-D3). Licence Ouverte Etalab 2.0 (mentions légales d''impots.gouv.fr,
+    rubrique « Droits de reproduction », lues le 2026-12-13) ; mention « Source : DGFiP ».'
+- id: dgfip-ir-deciles-rfr-part-bourgogne-franche-comte
+  titre: Impôt sur le revenu - répartition de l'impôt moyen par dixièmes de RFR par part, région Bourgogne-Franche-Comté (série PAR_003 régionale), onglets 2003 à 2024
+  url: https://www.impots.gouv.fr/node/25522
+  type: donnees
+  licence: Licence Ouverte Etalab 2.0
+  statut: verifiee
+  verifie_par: econometre
+  verifie_le: '2026-12-13'
+  auteurs: DGFiP
+  annee: 2026
+  note: 'Tableau régional de la série PAR_003 (Bourgogne-Franche-Comté, territoire de jeu FRC). Ouvert le 2026-12-13 par econometre : l''URL redirige vers https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25522_ir_deciles_rfr_par_part_bourgogne_franche_comte.xlsx
+    (128834 octets, sha256 f2264b691ccf6834d776480e3cede7bc3e46b2f7c1b1fbaac5a95ca4785e926a), onglets 2003 à 2024. Onglet 2024, 6e émission des revenus 2024, valeurs à pleine précision : ligne « Moyenne
+    pour l''ensemble », nombre de parts moyen 1.622381310463171, impôt au barème moyen par part 1.1431437276390628 k€ ; ligne « Nombre de redevables » 1674.2630000000001 milliers (tous les foyers, imposés
+    ou non). Produit : 3,1051 Md€ d''impôt au barème. Sert à la cible d''IR-REC (somme des 14 tableaux) ; aucune marge de calage ne doit en venir (ADR 0002-D3). Licence Ouverte Etalab 2.0 (mentions légales
+    d''impots.gouv.fr, rubrique « Droits de reproduction », lues le 2026-12-13) ; mention « Source : DGFiP ».'
+- id: dgfip-ir-deciles-rfr-part-bretagne
+  titre: Impôt sur le revenu - répartition de l'impôt moyen par dixièmes de RFR par part, région Bretagne (série PAR_003 régionale), onglets 2003 à 2024
+  url: https://www.impots.gouv.fr/node/25523
+  type: donnees
+  licence: Licence Ouverte Etalab 2.0
+  statut: verifiee
+  verifie_par: econometre
+  verifie_le: '2026-12-13'
+  auteurs: DGFiP
+  annee: 2026
+  note: 'Tableau régional de la série PAR_003 (Bretagne, territoire de jeu FRH). Ouvert le 2026-12-13 par econometre : l''URL redirige vers https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25523_ir_deciles_rfr_par_part_bretagne.xlsx
+    (133230 octets, sha256 3b3364c62277b63a5d720aa67f7e12a3f1981818ecd376339e4ac04174fe8a4b), onglets 2003 à 2024. Onglet 2024, 6e émission des revenus 2024, valeurs à pleine précision : ligne « Moyenne
+    pour l''ensemble », nombre de parts moyen 1.643497312055912, impôt au barème moyen par part 1.1053166470579319 k€ ; ligne « Nombre de redevables » 2087.283 milliers (tous les foyers, imposés ou non).
+    Produit : 3,7917 Md€ d''impôt au barème. Sert à la cible d''IR-REC (somme des 14 tableaux) ; aucune marge de calage ne doit en venir (ADR 0002-D3). Licence Ouverte Etalab 2.0 (mentions légales d''impots.gouv.fr,
+    rubrique « Droits de reproduction », lues le 2026-12-13) ; mention « Source : DGFiP ».'
+- id: dgfip-ir-deciles-rfr-part-centre-val-de-loire
+  titre: Impôt sur le revenu - répartition de l'impôt moyen par dixièmes de RFR par part, région Centre-Val de Loire (série PAR_003 régionale), onglets 2003 à 2024
+  url: https://www.impots.gouv.fr/node/25524
+  type: donnees
+  licence: Licence Ouverte Etalab 2.0
+  statut: verifiee
+  verifie_par: econometre
+  verifie_le: '2026-12-13'
+  auteurs: DGFiP
+  annee: 2026
+  note: 'Tableau régional de la série PAR_003 (Centre-Val de Loire, territoire de jeu FRB). Ouvert le 2026-12-13 par econometre : l''URL redirige vers https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25524_ir_deciles_rfr_par_part_centre_val_de_loire.xlsx
+    (133020 octets, sha256 dcd44ff792b41ac8707ee9444f4b866fe101a5e976c6e4b9cfdcd82242f25d6e), onglets 2003 à 2024. Onglet 2024, 6e émission des revenus 2024, valeurs à pleine précision : ligne « Moyenne
+    pour l''ensemble », nombre de parts moyen 1.6368043452348353, impôt au barème moyen par part 1.0506883660566038 k€ ; ligne « Nombre de redevables » 1552.045 milliers (tous les foyers, imposés ou non).
+    Produit : 2,6692 Md€ d''impôt au barème. Sert à la cible d''IR-REC (somme des 14 tableaux) ; aucune marge de calage ne doit en venir (ADR 0002-D3). Licence Ouverte Etalab 2.0 (mentions légales d''impots.gouv.fr,
+    rubrique « Droits de reproduction », lues le 2026-12-13) ; mention « Source : DGFiP ».'
+- id: dgfip-ir-deciles-rfr-part-corse
+  titre: Impôt sur le revenu - répartition de l'impôt moyen par dixièmes de RFR par part, région Corse (série PAR_003 régionale), onglets 2003 à 2024
+  url: https://www.impots.gouv.fr/node/25525
+  type: donnees
+  licence: Licence Ouverte Etalab 2.0
+  statut: verifiee
+  verifie_par: econometre
+  verifie_le: '2026-12-13'
+  auteurs: DGFiP
+  annee: 2026
+  note: 'Tableau régional de la série PAR_003 (Corse, territoire de jeu FRM). Ouvert le 2026-12-13 par econometre : l''URL redirige vers https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25525_ir_deciles_rfr_par_part_corse.xlsx
+    (132949 octets, sha256 5307e34d20c6b97a4fa0b698addab32563b826b51958970a202cc25eb9c79086), onglets 2003 à 2024. Onglet 2024, 6e émission des revenus 2024, valeurs à pleine précision : ligne « Moyenne
+    pour l''ensemble », nombre de parts moyen 1.5366322581236873, impôt au barème moyen par part 1.2786545474350337 k€ ; ligne « Nombre de redevables » 218.066 milliers (tous les foyers, imposés ou non).
+    Produit : 0,4285 Md€ d''impôt au barème. Sert à la cible d''IR-REC (somme des 14 tableaux) ; aucune marge de calage ne doit en venir (ADR 0002-D3). Licence Ouverte Etalab 2.0 (mentions légales d''impots.gouv.fr,
+    rubrique « Droits de reproduction », lues le 2026-12-13) ; mention « Source : DGFiP ».'
+- id: dgfip-ir-deciles-rfr-part-outre-mer
+  titre: Impôt sur le revenu - répartition de l'impôt moyen par dixièmes de RFR par part, région régions d'outre-mer (DOM) (série PAR_003 régionale), onglets 2003 à 2024
+  url: https://www.impots.gouv.fr/node/25526
+  type: donnees
+  licence: Licence Ouverte Etalab 2.0
+  statut: verifiee
+  verifie_par: econometre
+  verifie_le: '2026-12-13'
+  auteurs: DGFiP
+  annee: 2026
+  note: 'Tableau régional de la série PAR_003 (régions d''outre-mer (DOM), territoire de jeu FRY). Ouvert le 2026-12-13 par econometre : l''URL redirige vers https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25526_ir_deciles_rfr_par_part_regions_outre_mer.xlsx
+    (132682 octets, sha256 f618e9281f3bf335423e071331cb402ecbdb44c5e7affe723fe7bd9134cbd115), onglets 2003 à 2024. Onglet 2024, 6e émission des revenus 2024, valeurs à pleine précision : ligne « Moyenne
+    pour l''ensemble », nombre de parts moyen 1.6084801778858946, impôt au barème moyen par part 0.6817136161501015 k€ ; ligne « Nombre de redevables » 1315.45 milliers (tous les foyers, imposés ou non).
+    Produit : 1,4424 Md€ d''impôt au barème. Sert à la cible d''IR-REC (somme des 14 tableaux) ; aucune marge de calage ne doit en venir (ADR 0002-D3). Licence Ouverte Etalab 2.0 (mentions légales d''impots.gouv.fr,
+    rubrique « Droits de reproduction », lues le 2026-12-13) ; mention « Source : DGFiP ».'
+- id: dgfip-ir-deciles-rfr-part-grand-est
+  titre: Impôt sur le revenu - répartition de l'impôt moyen par dixièmes de RFR par part, région Grand Est (série PAR_003 régionale), onglets 2003 à 2024
+  url: https://www.impots.gouv.fr/node/25527
+  type: donnees
+  licence: Licence Ouverte Etalab 2.0
+  statut: verifiee
+  verifie_par: econometre
+  verifie_le: '2026-12-13'
+  auteurs: DGFiP
+  annee: 2026
+  note: 'Tableau régional de la série PAR_003 (Grand Est, territoire de jeu FRF). Ouvert le 2026-12-13 par econometre : l''URL redirige vers https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25527_ir_deciles_rfr_par_part_grand_est.xlsx
+    (132929 octets, sha256 e3111a60f32ddf2a33e3ead5daaf9e4ae70f7b35cbd4bb98161f0b19f775051f), onglets 2003 à 2024. Onglet 2024, 6e émission des revenus 2024, valeurs à pleine précision : ligne « Moyenne
+    pour l''ensemble », nombre de parts moyen 1.6379959899777081, impôt au barème moyen par part 1.3367969257238665 k€ ; ligne « Nombre de redevables » 3256.341 milliers (tous les foyers, imposés ou non).
+    Produit : 7,1303 Md€ d''impôt au barème. Sert à la cible d''IR-REC (somme des 14 tableaux) ; aucune marge de calage ne doit en venir (ADR 0002-D3). Licence Ouverte Etalab 2.0 (mentions légales d''impots.gouv.fr,
+    rubrique « Droits de reproduction », lues le 2026-12-13) ; mention « Source : DGFiP ».'
+- id: dgfip-ir-deciles-rfr-part-hauts-de-france
+  titre: Impôt sur le revenu - répartition de l'impôt moyen par dixièmes de RFR par part, région Hauts-de-France (série PAR_003 régionale), onglets 2003 à 2024
+  url: https://www.impots.gouv.fr/node/25528
+  type: donnees
+  licence: Licence Ouverte Etalab 2.0
+  statut: verifiee
+  verifie_par: econometre
+  verifie_le: '2026-12-13'
+  auteurs: DGFiP
+  annee: 2026
+  note: 'Tableau régional de la série PAR_003 (Hauts-de-France, territoire de jeu FRE). Ouvert le 2026-12-13 par econometre : l''URL redirige vers https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25528_ir_deciles_rfr_par_part_hauts_de_france.xlsx
+    (135314 octets, sha256 1ff7395dee09c3fc78e37bc5fc8cb2cc0ccfaa39360dc0770096f8e4eee98a0d), onglets 2003 à 2024. Onglet 2024, 6e émission des revenus 2024, valeurs à pleine précision : ligne « Moyenne
+    pour l''ensemble », nombre de parts moyen 1.6524243912930414, impôt au barème moyen par part 0.9982805132171912 k€ ; ligne « Nombre de redevables » 3468.582 milliers (tous les foyers, imposés ou non).
+    Produit : 5,7217 Md€ d''impôt au barème. Sert à la cible d''IR-REC (somme des 14 tableaux) ; aucune marge de calage ne doit en venir (ADR 0002-D3). Licence Ouverte Etalab 2.0 (mentions légales d''impots.gouv.fr,
+    rubrique « Droits de reproduction », lues le 2026-12-13) ; mention « Source : DGFiP ».'
+- id: dgfip-ir-deciles-rfr-part-ile-de-france
+  titre: Impôt sur le revenu - répartition de l'impôt moyen par dixièmes de RFR par part, région Île-de-France (série PAR_003 régionale), onglets 2003 à 2024
+  url: https://www.impots.gouv.fr/node/25529
+  type: donnees
+  licence: Licence Ouverte Etalab 2.0
+  statut: verifiee
+  verifie_par: econometre
+  verifie_le: '2026-12-13'
+  auteurs: DGFiP
+  annee: 2026
+  note: 'Tableau régional de la série PAR_003 (Île-de-France, territoire de jeu FR1). Ouvert le 2026-12-13 par econometre : l''URL redirige vers https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25529_ir_deciles_rfr_par_part_ile_de_france.xlsx
+    (133090 octets, sha256 d38227fa41f20ac4ddab31a4fdf7f91e38db1d891f54d0affc2718a0ac70f2bc), onglets 2003 à 2024. Onglet 2024, 6e émission des revenus 2024, valeurs à pleine précision : ligne « Moyenne
+    pour l''ensemble », nombre de parts moyen 1.646339260604341, impôt au barème moyen par part 2.6505671840536014 k€ ; ligne « Nombre de redevables » 7534.7210000000005 milliers (tous les foyers, imposés
+    ou non). Produit : 32,8795 Md€ d''impôt au barème. Sert à la cible d''IR-REC (somme des 14 tableaux) ; aucune marge de calage ne doit en venir (ADR 0002-D3). Licence Ouverte Etalab 2.0 (mentions légales
+    d''impots.gouv.fr, rubrique « Droits de reproduction », lues le 2026-12-13) ; mention « Source : DGFiP ».'
+- id: dgfip-ir-deciles-rfr-part-normandie
+  titre: Impôt sur le revenu - répartition de l'impôt moyen par dixièmes de RFR par part, région Normandie (série PAR_003 régionale), onglets 2003 à 2024
+  url: https://www.impots.gouv.fr/node/25530
+  type: donnees
+  licence: Licence Ouverte Etalab 2.0
+  statut: verifiee
+  verifie_par: econometre
+  verifie_le: '2026-12-13'
+  auteurs: DGFiP
+  annee: 2026
+  note: 'Tableau régional de la série PAR_003 (Normandie, territoire de jeu FRD). Ouvert le 2026-12-13 par econometre : l''URL redirige vers https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25530_ir_deciles_rfr_par_part_normandie.xlsx
+    (133092 octets, sha256 b85025b6591e241ff802c29e84ab78da3f7e38eca2a3479c6ee853bd269fc5ef), onglets 2003 à 2024. Onglet 2024, 6e émission des revenus 2024, valeurs à pleine précision : ligne « Moyenne
+    pour l''ensemble », nombre de parts moyen 1.6335138774519251, impôt au barème moyen par part 1.044911987830401 k€ ; ligne « Nombre de redevables » 1997.665 milliers (tous les foyers, imposés ou non).
+    Produit : 3,4098 Md€ d''impôt au barème. Sert à la cible d''IR-REC (somme des 14 tableaux) ; aucune marge de calage ne doit en venir (ADR 0002-D3). Licence Ouverte Etalab 2.0 (mentions légales d''impots.gouv.fr,
+    rubrique « Droits de reproduction », lues le 2026-12-13) ; mention « Source : DGFiP ».'
+- id: dgfip-ir-deciles-rfr-part-nouvelle-aquitaine
+  titre: Impôt sur le revenu - répartition de l'impôt moyen par dixièmes de RFR par part, région Nouvelle-Aquitaine (série PAR_003 régionale), onglets 2003 à 2024
+  url: https://www.impots.gouv.fr/node/25531
+  type: donnees
+  licence: Licence Ouverte Etalab 2.0
+  statut: verifiee
+  verifie_par: econometre
+  verifie_le: '2026-12-13'
+  auteurs: DGFiP
+  annee: 2026
+  note: 'Tableau régional de la série PAR_003 (Nouvelle-Aquitaine, territoire de jeu FRI). Ouvert le 2026-12-13 par econometre : l''URL redirige vers https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25531_ir_deciles_rfr_par_part_nouvelle_aquitaine.xlsx
+    (133068 octets, sha256 2304300f4321b476acf64410facfc3d7473a912b7aba4735fad4029ced4e2361), onglets 2003 à 2024. Onglet 2024, 6e émission des revenus 2024, valeurs à pleine précision : ligne « Moyenne
+    pour l''ensemble », nombre de parts moyen 1.5993279339866835, impôt au barème moyen par part 1.120509745056134 k€ ; ligne « Nombre de redevables » 3838.983 milliers (tous les foyers, imposés ou non).
+    Produit : 6,8797 Md€ d''impôt au barème. Sert à la cible d''IR-REC (somme des 14 tableaux) ; aucune marge de calage ne doit en venir (ADR 0002-D3). Licence Ouverte Etalab 2.0 (mentions légales d''impots.gouv.fr,
+    rubrique « Droits de reproduction », lues le 2026-12-13) ; mention « Source : DGFiP ».'
+- id: dgfip-ir-deciles-rfr-part-occitanie
+  titre: Impôt sur le revenu - répartition de l'impôt moyen par dixièmes de RFR par part, région Occitanie (série PAR_003 régionale), onglets 2003 à 2024
+  url: https://www.impots.gouv.fr/node/25532
+  type: donnees
+  licence: Licence Ouverte Etalab 2.0
+  statut: verifiee
+  verifie_par: econometre
+  verifie_le: '2026-12-13'
+  auteurs: DGFiP
+  annee: 2026
+  note: 'Tableau régional de la série PAR_003 (Occitanie, territoire de jeu FRJ). Ouvert le 2026-12-13 par econometre : l''URL redirige vers https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25532_ir_deciles_rfr_par_part_occitanie.xlsx
+    (133045 octets, sha256 86a2233c7295ae5761d3081301e582eabfeaa50787d3c5e57266060f4c5b3e96), onglets 2003 à 2024. Onglet 2024, 6e émission des revenus 2024, valeurs à pleine précision : ligne « Moyenne
+    pour l''ensemble », nombre de parts moyen 1.599348456652772, impôt au barème moyen par part 1.0764660832519248 k€ ; ligne « Nombre de redevables » 3822.309 milliers (tous les foyers, imposés ou non).
+    Produit : 6,5807 Md€ d''impôt au barème. Sert à la cible d''IR-REC (somme des 14 tableaux) ; aucune marge de calage ne doit en venir (ADR 0002-D3). Licence Ouverte Etalab 2.0 (mentions légales d''impots.gouv.fr,
+    rubrique « Droits de reproduction », lues le 2026-12-13) ; mention « Source : DGFiP ».'
+- id: dgfip-ir-deciles-rfr-part-pays-de-la-loire
+  titre: Impôt sur le revenu - répartition de l'impôt moyen par dixièmes de RFR par part, région Pays de la Loire (série PAR_003 régionale), onglets 2003 à 2024
+  url: https://www.impots.gouv.fr/node/25533
+  type: donnees
+  licence: Licence Ouverte Etalab 2.0
+  statut: verifiee
+  verifie_par: econometre
+  verifie_le: '2026-12-13'
+  auteurs: DGFiP
+  annee: 2026
+  note: 'Tableau régional de la série PAR_003 (Pays de la Loire, territoire de jeu FRG). Ouvert le 2026-12-13 par econometre : l''URL redirige vers https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25533_ir_deciles_rfr_par_part_pays_de_la_loire.xlsx
+    (133193 octets, sha256 6f24f1f8c36b662c511783968b6c4a77362c6a31b4190bed5c0720f7cd4000e4), onglets 2003 à 2024. Onglet 2024, 6e émission des revenus 2024, valeurs à pleine précision : ligne « Moyenne
+    pour l''ensemble », nombre de parts moyen 1.67410037065113, impôt au barème moyen par part 1.044749555770483 k€ ; ligne « Nombre de redevables » 2292.722 milliers (tous les foyers, imposés ou non).
+    Produit : 4,0100 Md€ d''impôt au barème. Sert à la cible d''IR-REC (somme des 14 tableaux) ; aucune marge de calage ne doit en venir (ADR 0002-D3). Licence Ouverte Etalab 2.0 (mentions légales d''impots.gouv.fr,
+    rubrique « Droits de reproduction », lues le 2026-12-13) ; mention « Source : DGFiP ».'
+- id: dgfip-ir-deciles-rfr-part-provence-alpes-cote-d-azur
+  titre: Impôt sur le revenu - répartition de l'impôt moyen par dixièmes de RFR par part, région Provence-Alpes-Côte d'Azur (série PAR_003 régionale), onglets 2003 à 2024
+  url: https://www.impots.gouv.fr/node/25534
+  type: donnees
+  licence: Licence Ouverte Etalab 2.0
+  statut: verifiee
+  verifie_par: econometre
+  verifie_le: '2026-12-13'
+  auteurs: DGFiP
+  annee: 2026
+  note: 'Tableau régional de la série PAR_003 (Provence-Alpes-Côte d''Azur, territoire de jeu FRL). Ouvert le 2026-12-13 par econometre : l''URL redirige vers https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25534_ir_deciles_rfr_par_part_provence_alpes_cote_d_azur.xlsx
+    (133315 octets, sha256 dc83db64f455b4d089efc45316d45e9c88ed165b030a6a19becb124bc387a388), onglets 2003 à 2024. Onglet 2024, 6e émission des revenus 2024, valeurs à pleine précision : ligne « Moyenne
+    pour l''ensemble », nombre de parts moyen 1.6057378967832927, impôt au barème moyen par part 1.4172322790359262 k€ ; ligne « Nombre de redevables » 3383.522 milliers (tous les foyers, imposés ou non).
+    Produit : 7,6999 Md€ d''impôt au barème. Sert à la cible d''IR-REC (somme des 14 tableaux) ; aucune marge de calage ne doit en venir (ADR 0002-D3). Licence Ouverte Etalab 2.0 (mentions légales d''impots.gouv.fr,
+    rubrique « Droits de reproduction », lues le 2026-12-13) ; mention « Source : DGFiP ».'
 - id: dgfip-ircom-2025-revenus-2024
   titre: L'impôt sur le revenu par collectivité territoriale (IRCOM 2025, revenus 2024)
   url: https://static.data.gouv.fr/resources/limpot-sur-le-revenu-par-collectivite-territoriale-ircom/20260526-131537/ircom-2025-revenus-2024.zip
