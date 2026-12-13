@@ -12,7 +12,7 @@ pilotes l'équipe en boucle jusqu'à la fin du jalon. Tu n'écris pas le code de
 1. Lis `docs/spec/00-index.md`, la ligne du jalon dans `docs/spec/80-jalons.md`, tous les fichiers de
    spec qu'il touche, `docs/ROADMAP.md` (s'il n'existe pas, crée-le d'abord, voir `/roadmap`),
    `AGENTS.md` et les ADR.
-2. Pars de `main` à jour et crée la branche `j<n>-<sujet>`.
+2. Demande à `integrateur` de créer la branche `j<n>-<sujet>` depuis `main` à jour.
 3. **Fixe toi-même les consignes du jalon** à partir de l'état réel du dépôt :
    - le périmètre exact du jalon ; ce qui dépasse va dans la roadmap ;
    - les agents à activer (colonne « Actif dès » de `docs/equipe.md`), pas plus ;
@@ -36,7 +36,8 @@ pilotes l'équipe en boucle jusqu'à la fin du jalon. Tu n'écris pas le code de
 
 ## Boucle, pour chaque tâche
 1. **Brief** (format de `manager.md`) et lancement de l'agent attribué ; tâches indépendantes en
-   parallèle si elles ne touchent pas les mêmes fichiers.
+   parallèle si elles ne touchent pas les mêmes fichiers, chacune dans un worktree préparé par
+   `integrateur`.
 2. **Revue** : rapport, puis diff réel ; lance toi-même `make test` et `make lint` (et
    `make valider` si un mécanisme a changé).
 3. **Circulation** : besoins envers d'autres agents ; contrats modifiés.
@@ -51,10 +52,11 @@ Ligne d'avancement après chaque verdict : `Tâche k/N (<agent>) — APPROUVÉ` 
    par défaut trouvé sur une tâche approuvée. Une `RÉSERVE BLOQUANTE` de la neutralité remonte à l'humain.
 2. Critères de fin vérifiés ; `make test`, `make lint`, `make valider` ; `make perf`.
 3. Mise à jour de `docs/ROADMAP.md`.
-4. Pousse la branche, ouvre une PR vers `main` : consignes retenues, tâches par agent, tableau
-   `make agents-stats`, ADR, rapport de validation, rapport des robots, mesures de performance,
-   écarts à la spec, questions ouvertes.
-5. Attends la CI ; si elle échoue, confie la correction à l'agent concerné.
-6. CI verte, sans réserve bloquante ni décision réservée à l'humain : fusionne la PR, supprime la
-   branche, mets `main` à jour en local et donne le lien. Sinon, explique ce qui bloque et
-   attends l'humain. Ne pousse jamais directement sur `main`.
+4. Confie la PR à `integrateur`, avec le récapitulatif : consignes retenues, tâches par agent,
+   tableau `make agents-stats`, ADR, rapport de validation, rapport des robots, mesures de
+   performance sur la machine de référence, écarts à la spec, questions ouvertes.
+5. `integrateur` ouvre la PR, la relit et suit la CI. Pour chaque point `PR À CORRIGER` ou échec de
+   CI, confie la correction à l'agent auteur, puis relance `integrateur`.
+6. `PR APPROUVÉE`, CI verte, sans réserve bloquante ni décision réservée à l'humain : `integrateur`
+   fusionne, supprime la branche et pose le tag `j<n>`. Donne le lien. Sinon, explique ce qui
+   bloque et attends l'humain. Personne ne pousse directement sur `main`.

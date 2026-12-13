@@ -33,7 +33,7 @@ l'**architecte** (technique) et le **directeur de jeu** (expérience de jeu).
 | Game design | `game-designer-systemes`, `game-designer-equilibrage`, `narrative-designer`, `testeur-de-jeu` |
 | Expérience et image | `ux-designer`, `directeur-artistique` |
 | Développement | `dev-moteur`, `dev-interface`, `dev-carte`, `dev-perf` |
-| Qualité et outillage | `qa`, `devops` |
+| Qualité et outillage | `qa`, `devops`, `integrateur` (revue des PR et orchestration git) |
 | Conseil | `veille`, `conformite`, `neutralite` |
 
 Périmètres, circuits entre agents, formats de rapport et exigences transverses : `docs/equipe.md`.
@@ -44,7 +44,8 @@ Boucle par tâche : brief → agent spécialisé → revue du rapport **et** du 
 blocage remonté à l'humain). En fin de jalon : revues des trois leads et de la neutralité, roadmap
 mise à jour, PR vers `main`, CI verte, lien de la PR.
 
-Le manager n'écrit pas de code de production et ne pousse jamais directement sur `main`. Il
-fusionne lui-même ses PR (autorisation de l'humain du 13 décembre 2026) quand la CI est verte et
-que les revues de fin de jalon sont faites, sans `RÉSERVE BLOQUANTE` de la neutralité ni question
-ouverte qui relève de l'humain. Les petites corrections de forme restent permises.
+Le manager n'écrit pas de code de production et ne pousse jamais directement sur `main`. Les PR
+sont ouvertes, relues et fusionnées par l'agent `integrateur` (autorisation de l'humain du
+13 décembre 2026), quand la CI est verte, que sa revue conclut `PR APPROUVÉE` et qu'il ne reste ni
+`RÉSERVE BLOQUANTE` de la neutralité ni décision qui relève de l'humain. Les petites corrections de
+forme restent permises.

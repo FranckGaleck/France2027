@@ -20,7 +20,7 @@ Le premier jalon jouable (J1) couvre la France en 13 régions plus l'outre-mer a
 | Stack | Moteur Rust → WASM et module Python ; interface TypeScript et Preact ; carte Canvas 2D reprise du dépôt ; pipeline et calibrage en Python | Déterminisme bit à bit, un seul moteur pour le jeu, les tests et le calibrage | Élevé : décision réexaminée à la fin du J0 |
 | LLM | Aucun dans le jeu : textes écrits à l'avance et assemblés par règles | Coût nul, jeu hors ligne, aucun texte incontrôlé | Faible : une interface reste prévue |
 | OpenFisca | Oracle de test hors du jeu, jamais embarqué | Licence AGPL | Faible |
-| Équipe | 32 agents définis, 14 actifs au J0, dont des game designers seniors, un vérificateur de sources et un ingénieur performance | Un jeu, pas seulement un modèle | Faible |
+| Équipe | 33 agents définis, 15 actifs au J0, dont des game designers seniors, un vérificateur de sources et un ingénieur performance | Un jeu, pas seulement un modèle | Faible |
 
 ### Ce qu'il te reste à trancher
 

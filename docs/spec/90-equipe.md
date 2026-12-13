@@ -60,7 +60,7 @@ L'équipe reprend le modèle d'Apollon (`docs/equipe.md`, `.claude/agents/`, `.c
 
 Un conflit entre plaisir de jeu et réalisme se tranche toujours dans le même sens : on peut simplifier l'affichage, regrouper, accélérer le temps, mais pas changer un résultat du moteur pour rendre une voie plus agréable. Si un résultat réaliste est frustrant, le directeur de jeu ajoute de l'information, des choix ou de la préparation, pas un bonus.
 
-Comme dans Apollon, un agent de conseil ou un économiste en Sonnet passe en Opus si `/bilan-agents` montre des erreurs répétées. Quatorze agents sont actifs au J0 ; les autres arrivent avec le jalon qui a besoin d'eux, pour épargner le budget de tokens partagé avec Apollon. L'ingénieur performance mesure tout sur ta machine, qui sert de référence au budget de performance.
+Comme dans Apollon, un agent de conseil ou un économiste en Sonnet passe en Opus si `/bilan-agents` montre des erreurs répétées. Quinze agents sont actifs au J0 (avec l'intégrateur) ; les autres arrivent avec le jalon qui a besoin d'eux, pour épargner le budget de tokens partagé avec Apollon. L'ingénieur performance mesure tout sur ta machine, qui sert de référence au budget de performance.
 
 ### Compétences attendues dans chaque prompt
 
@@ -213,3 +213,7 @@ Même fichier `.claude/metrics/journal.jsonl` et mêmes lignes `tache` et `defau
 - Neutralité : mêmes équations pour une hausse et une baisse ; vocabulaire descriptif.
 - Budgets de performance tenus.
 - Aucun appel réseau dans les tests ; adaptateurs factices pour tout LLM.
+
+### Ajout du 13 décembre 2026 : l'intégrateur
+
+Un 33ᵉ agent, `integrateur` (Opus, actif dès le J0), relit chaque PR comme un reviewer indépendant et orchestre git : branches, worktrees des tâches parallèles, conflits, PR, suivi de la CI, fusion, tags. C'est le seul agent qui ouvre et fusionne des PR. Détail : `.claude/agents/integrateur.md` et `docs/equipe.md`.
