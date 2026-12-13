@@ -1,0 +1,38 @@
+// Chaînes de la carte, en français, externalisées pour une traduction ultérieure (docs/spec/51).
+
+export const TEXTES = {
+  carteTitre: "Carte",
+  canvasEtiquette: "Carte de l'Europe de l'Ouest : revenu après impôt sur le revenu par région",
+  chargement: "Chargement de la carte…",
+  erreurCarte: "La carte n'a pas pu être chargée.",
+  calqueTitre: "Revenu après impôt sur le revenu, par foyer fiscal (sortie du modèle, J0)",
+  calqueSousTitre:
+    "Pas le revenu disponible au sens de l'Insee — impôt au barème, avant réductions et crédits ; revenus soumis au barème, hors PFU",
+  statistique: "Médiane par foyer fiscal",
+  unite: "€/an",
+  arrondi: "arrondi à 100 €",
+  millesime: "millésime",
+  millesimeInconnu: "millésime non communiqué",
+  source: "Source : sortie du modèle, fiche",
+  ficheNom: "FIS-001",
+  ficheLien: "https://github.com/FranckGaleck/France2027/blob/main/docs/mecanismes/FIS-001.md",
+  indisponible: "Données du modèle indisponibles",
+  indisponibleDetail:
+    "Le calque affiche uniquement des valeurs calculées par le modèle ; aucune valeur n'est inventée en leur absence.",
+  raisonMoteurAbsent: "le moteur n'est pas encore branché à la carte",
+  survolIndisponible: "Données du modèle indisponibles",
+  foyers: "foyers synthétiques",
+  medianeSansFoyer: "aucun foyer synthétique : médiane non définie",
+  paysVoisin: "Pays voisin, hors du périmètre du calque",
+  outreMerAgrege: "Outre-mer : valeur agrégée des cinq régions",
+  legendeBas: "valeur la plus basse",
+  legendeHaut: "valeur la plus haute",
+  tableauTitre: "Valeurs par région",
+  colRegion: "Région",
+  colValeur: "Médiane (€/an)",
+  colFoyers: "Foyers synthétiques",
+  zoomAvant: "Zoom avant",
+  zoomArriere: "Zoom arrière",
+  vueEnsemble: "Vue d'ensemble",
+  aideDeplacement: "Glisser pour déplacer, molette ou boutons pour zoomer ; flèches et + / − au clavier.",
+} as const;
