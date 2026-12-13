@@ -7,3 +7,4 @@
 {"type": "tache", "date": "2026-12-14", "jalon": 0, "tache": "J0-T8", "agent": "data-engineer", "version": "1", "modele": "opus", "domaine": "donnees", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 0, "tache": "J0-T11", "agent": "devops", "version": "1", "modele": "sonnet", "domaine": "outillage", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 0, "tache": "J0-T6", "agent": "verificateur-sources", "version": "1", "modele": "opus", "domaine": "sources", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 0, "tache": "J0-T13", "agent": "dev-interface", "version": "1", "modele": "opus", "domaine": "interface", "essais": 1, "verdict": "approuve"}
