@@ -1,0 +1,9 @@
+[project]
+name = "europeciv"
+version = "0.1.0"
+description = "Europe as a Civilization-style strategy map, built from open data (a port of usaciv)"
+requires-python = ">=3.11"
+dependencies = []  # standard library only, on purpose
+
+[tool.uv]
+package = false

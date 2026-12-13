@@ -1,0 +1,11 @@
+id: ARGENTINE-2024
+titre: Consolidation et désinflation en Argentine
+reforme: Programme Milei
+grandeur: Inflation, PIB, pauvreté sur 3 ans
+cible:
+  statut: qualitative
+  texte: inflation de plus de 200 % vers 30 % ; PIB -1,7 % en 2024, +4,4 % en 2025 ; pauvreté 28 % puis 32,3 %
+usage: validation_qualitative
+jalon: 5
+sources:
+- batimes-milei-3ans

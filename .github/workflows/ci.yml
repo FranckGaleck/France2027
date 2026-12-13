@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  detecter:
+    name: Détection des parties présentes
+    runs-on: ubuntu-latest
+    outputs:
+      moteur: ${{ steps.d.outputs.moteur }}
+      web: ${{ steps.d.outputs.web }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: d
+        run: |
+          echo "moteur=$([ -f engine/Cargo.toml ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "web=$([ -f web/package.json ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+  python:
+    name: Registres, outils et Python
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - run: make check
+      - run: uv run ruff check tools tests
+      - run: uv run ruff format --check tools tests
+      - name: Tests Python complets
+        run: uv run pytest
+
+  moteur:
+    name: Moteur Rust et WASM
+    needs: detecter
+    if: needs.detecter.outputs.moteur == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: engine
+      - run: cd engine && cargo fmt --all -- --check
+      - run: cd engine && cargo clippy --workspace -- -D warnings
+      - run: cd engine && cargo test --workspace
+      - run: cd engine && cargo build --workspace --target wasm32-unknown-unknown --release
+
+  web:
+    name: Interface et déterminisme navigateurs
+    needs: detecter
+    if: needs.detecter.outputs.web == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: cd web && npm ci
+      - run: cd web && npm run lint
+      - run: cd web && npm test
+      - run: cd web && npx playwright install --with-deps chromium firefox webkit
+      - run: cd web && npm run e2e

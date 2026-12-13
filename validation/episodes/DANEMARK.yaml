@@ -1,0 +1,14 @@
+id: DANEMARK
+titre: Régime fiscal préférentiel des étrangers au Danemark
+reforme: Taux forfaitaire pour les hauts revenus étrangers
+grandeur: Part des étrangers dans les hauts revenus
+cible:
+  statut: extraite
+  basse: 7.0
+  haute: 8.0
+  unite: '% du top 0,5 %'
+  texte: 7,5 % contre 4 % sans le régime
+usage: calibrage
+jalon: 5
+sources:
+- klss-2014

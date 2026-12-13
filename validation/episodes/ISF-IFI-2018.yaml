@@ -1,0 +1,12 @@
+id: ISF-IFI-2018
+titre: Remplacement de l'ISF par l'IFI et création du PFU
+reforme: ISF → IFI, PFU à 30 %
+grandeur: Coût budgétaire ; dividendes versés aux ménages ; investissement à 3 ans
+cible:
+  statut: a_extraire
+  texte: coût supérieur à 4 Md€ ; autres cibles à extraire du rapport final
+usage: validation
+jalon: 1
+sources:
+- france-strategie-isf-2023
+- vie-publique-isf-cout

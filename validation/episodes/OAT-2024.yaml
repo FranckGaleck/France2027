@@ -1,0 +1,9 @@
+id: OAT-2024
+titre: Instabilité politique 2024-2026 et écart de taux
+reforme: Censures, dissolutions, budgets non votés
+grandeur: Écart de taux France-Allemagne
+cible:
+  statut: a_extraire
+usage: calibrage
+jalon: 5
+sources: []

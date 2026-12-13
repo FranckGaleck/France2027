@@ -1,0 +1,11 @@
+id: DANEMARK-MODELE
+titre: Flexicurité et retraites par capitalisation
+reforme: Modèle danois
+grandeur: Emploi, chômage, actifs de retraite
+cible:
+  statut: a_extraire
+  texte: actifs de retraite de 206 % du PIB
+usage: calibrage
+jalon: 2
+sources:
+- ocde-pag-2025-actifs

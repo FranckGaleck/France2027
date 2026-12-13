@@ -1,0 +1,10 @@
+id: EMPLOI-PUB-GR-PT
+titre: Baisses d'emploi et de salaires publics en Grèce et au Portugal
+reforme: Consolidation en union monétaire
+grandeur: Chômage et PIB
+cible:
+  statut: a_extraire
+usage: validation
+jalon: 5
+sources:
+- bandeira-pappa-sajedi-vella-2016

@@ -1,0 +1,6 @@
+# Critères d'équilibrage, fixés et publiés par game-designer-equilibrage, validés par directeur-jeu.
+# Valeurs provisoires à confirmer au J1.
+parties_par_voie: 200
+aucune_strategie_dominante: true
+reussite_ambitions_par_voie_bien_jouee: {min: null, max: null}   # part des mondes cachés ; à fixer
+voies: [commune, sociale_democrate_danoise, socialiste_etat_stratege, liberale, souverainiste_autoritaire, statu_quo]

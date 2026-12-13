@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Source du registre",
+  "type": "object",
+  "required": ["id", "titre", "url", "type", "statut"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+    "titre": {"type": "string"},
+    "auteurs": {"type": "string"},
+    "annee": {"type": "integer"},
+    "url": {"type": "string", "pattern": "^https?://"},
+    "type": {"enum": ["article", "rapport", "donnees", "texte_legal", "presse", "these", "autre"]},
+    "licence": {"type": "string"},
+    "statut": {"enum": ["verifiee", "a_verifier", "refusee"]},
+    "verifie_par": {"type": ["string", "null"]},
+    "verifie_le": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "note": {"type": "string"}
+  }
+}

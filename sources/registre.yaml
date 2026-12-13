@@ -1,0 +1,284 @@
+# Registre des sources de France2027. Tenu par verificateur-sources (statuts) et econometre.
+# Une source n'est 'verifiee' qu'après ouverture du document et relevé de la page ou du tableau.
+- id: cabannes-houdre-landais-2014
+  titre: Comment le revenu imposable des ménages réagit-il à sa taxation ? Une estimation sur la période 1997-2004
+  url: https://www.insee.fr/fr/statistiques/fichier/2122577/ES467F.pdf
+  type: article
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  auteurs: Cabannes, Houdré, Landais
+  annee: 2014
+- id: sicsic-2023-ofce
+  titre: L'élasticité de l'offre de travail et des revenus dans la littérature
+  url: https://www.ofce.sciences-po.fr/pdf/revue/1-183OFCE.pdf
+  type: article
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  auteurs: Sicsic
+  annee: 2023
+- id: klss-2014
+  titre: 'Migration and Wage Effects of Taxing Top Earners: Evidence from the Foreigners'' Tax Scheme in Denmark'
+  url: https://www.nber.org/papers/w18885
+  type: article
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  auteurs: Kleven, Landais, Saez, Schultz
+  annee: 2014
+- id: klms-2020-jep
+  titre: 'Taxation and Migration: Evidence and Policy Implications'
+  url: https://stantcheva.scholars.harvard.edu/resource/klevenlandaismunozstantchevajepmigrationpdf
+  type: article
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  auteurs: Kleven, Landais, Muñoz, Stantcheva
+  annee: 2020
+- id: heckemeyer-overesch-2017
+  titre: 'Multinationals'' profit response to tax differentials: Effect size and shifting channels'
+  url: https://kups.ub.uni-koeln.de/21270
+  type: article
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  auteurs: Heckemeyer, Overesch
+  annee: 2017
+- id: beer-demooij-liu-2018
+  titre: 'International Corporate Tax Avoidance: A Review of the Channels, Magnitudes, and Blind Spots'
+  url: https://imf.org/~/media/Files/Publications/WP/2018/wp18168.ashx
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  auteurs: Beer, de Mooij, Liu
+  annee: 2018
+- id: demooij-ederveen-ce
+  titre: Corporate tax and foreign direct investment, meta-analysis
+  url: https://ec.europa.eu/economy_finance/publications/publication578_en.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  auteurs: de Mooij, Ederveen
+- id: mesange-2017
+  titre: 'Le modèle macroéconométrique Mésange : réestimation et nouveautés'
+  url: https://www.tresor.economie.gouv.fr/Articles/2017/05/12/le-modele-macroeconometrique-mesange-reestimation-et-nouveautes
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  auteurs: Insee, DG Trésor
+  annee: 2017
+- id: bandeira-pappa-sajedi-vella-2016
+  titre: 'Fiscal consolidation in a low inflation environment: pay cuts versus lost jobs'
+  url: https://www.bankofengland.co.uk/-/media/boe/files/working-paper/2016/fiscal-consolidation-in-a-low-inflation-environment-pay-cuts-versus-lost-jobs.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  auteurs: Bandeira, Pappa, Sajedi, Vella
+  annee: 2016
+- id: klein-martins-2024
+  titre: 'Long-run Effects of Austerity: An Analysis of Size Dependence and Persistence in Fiscal Multipliers'
+  url: https://eprints.whiterose.ac.uk/id/eprint/217872/8/Oxf%20Bull%20Econ%20Stat%20-%202024%20-%20Klein%20Martins%20-%20Long%E2%80%90run%20Effects%20of%20Austerity%20%20An%20Analysis%20of%20Size%20Dependence%20and%20Persistence.pdf
+  type: article
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  auteurs: Klein Martins
+  annee: 2024
+- id: tresor-logement-elasticite
+  titre: Élasticité de l'offre de logements en France (DG Trésor, rapporté par la Banque des Territoires)
+  url: https://www.banquedesterritoires.fr/logement-les-aides-publiques-pourraient-contribuer-la-hausse-des-prix-selon-le-tresor
+  type: presse
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  auteurs: DG Trésor
+- id: friggit-2021
+  titre: L'élasticité du prix des logements par rapport à leur nombre
+  url: https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/elasticite-prix-immobilier-nombre_cle093f5d.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  auteurs: Friggit (CGEDD)
+  annee: 2021
+- id: bdf-aides-logement
+  titre: 'Aides au logement : un moindre effet haussier sur les loyers si l''offre s''ajuste'
+  url: https://www.banque-france.fr/fr/publications-et-statistiques/publications/aides-au-logement-un-moindre-effet-haussier-sur-les-loyers-si-loffre-sajuste
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  auteurs: Banque de France
+- id: dubois-koubi-2016
+  titre: 'Relèvement de l''âge de départ à la retraite : quel impact sur l''activité des séniors de la réforme des
+    retraites de 2010 ?'
+  url: https://www.insee.fr/fr/statistiques/2121629
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  auteurs: Dubois, Koubi
+  annee: 2016
+- id: rabate-rochut-cor
+  titre: Impact de la réforme des retraites de 2010 sur l'activité des seniors en France
+  url: https://www.cor-retraites.fr/sites/default/files/2019-06/doc-3747.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  auteurs: Rabaté, Rochut
+- id: ipp-rapport-61-2025
+  titre: Impact de la réforme des retraites de 2010 sur l'équilibre financier de l'assurance chômage
+  url: https://www.ipp.eu/wp-content/uploads/2025/11/Synthese_rapport61.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  auteurs: Aubert, Bozio, Pedrono, Tô
+  annee: 2025
+- id: france-strategie-isf-2023
+  titre: Comité d'évaluation des réformes de la fiscalité du capital, rapport final
+  url: https://www.strategie.gouv.fr/sites/strategie.gouv.fr/files/atoms/files/fs-2023-rapport-isf-quatrieme_rapport_complet_17octobre.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  auteurs: France Stratégie
+  annee: 2023
+- id: vie-publique-isf-cout
+  titre: 'ISF : le coût de son remplacement'
+  url: https://www.vie-publique.fr/en-bref/291443-impot-de-solidarite-sur-la-fortune-isf-le-cout-de-son-remplacement
+  type: presse
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  auteurs: Vie-publique
+- id: france-strategie-cice-2020
+  titre: Évaluation du crédit d'impôt pour la compétitivité et l'emploi
+  url: https://www.vie-publique.fr/sites/default/files/rapport/pdf/276212.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  auteurs: France Stratégie
+  annee: 2020
+- id: bdf-bulletin-231-6
+  titre: Les politiques économiques ont contribué aux fortes créations d'emplois en France de 2016 à 2019
+  url: https://www.banque-france.fr/system/files/2023-01/bdf231-6_politiques-economiques.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  auteurs: Banque de France
+  annee: 2020
+- id: ring-2026-nber
+  titre: 'Taxing Entrepreneurial Wealth: Evidence from Norway, 2021–2025'
+  url: https://www.nber.org/papers/w35854
+  type: article
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  auteurs: Ring
+  annee: 2026
+- id: these-harvard-norvege
+  titre: Wealth tax avoidance in Norway (thèse, données administratives 2015-2022)
+  url: https://dash.harvard.edu/server/api/core/bitstreams/09b918d3-ec45-41e7-9ff5-4bfc92b4c80f/content
+  type: these
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+- id: an-qe-yachts-1902
+  titre: Question écrite n° 1902 (XVIIe législature) sur la taxe sur les yachts
+  url: https://questions.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE1902.pdf
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  auteurs: Assemblée nationale
+- id: batimes-milei-3ans
+  titre: Three years on, Milei's economic model under scrutiny
+  url: https://batimes.com.ar/news/economy/three-years-on-mileis-economic-model-under-scrutiny.phtml
+  type: presse
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  auteurs: Buenos Aires Times
+  annee: 2026
+- id: ocde-pag-2025-actifs
+  titre: Pensions at a Glance 2025, assets earmarked for retirement
+  url: https://www.oecd.org/en/publications/pensions-at-a-glance-2025_e40274c1-en/full-report/assets-earmarked-for-retirement_089c3f13
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  auteurs: OCDE
+  annee: 2025
+- id: insee-depenses-pensions-ue
+  titre: Dépenses de pensions dans l'Union européenne
+  url: https://www.insee.fr/fr/statistiques/2417714
+  type: donnees
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  auteurs: Insee
+- id: acemoglu-2025
+  titre: The simple macroeconomics of AI
+  url: https://dspace.mit.edu/handle/1721.1/166327
+  type: article
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  auteurs: Acemoglu
+  annee: 2025
+- id: brynjolfsson-canaries-2026
+  titre: Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence
+  url: https://digitaleconomy.stanford.edu/news/canariesaug26/
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  auteurs: Brynjolfsson, Chandar, Chen
+  annee: 2026
+- id: ey-pilier2-sbs-2026
+  titre: OECD releases side-by-side arrangement exempting US multinationals from most Pillar Two rules
+  url: https://taxnews.ey.com/news/2026-0115-breaking-tax-news-oecd-releases-side-by-side-arrangement-exempting-us-multinationals-from-most-pillar-two-global-minimum-tax-rules
+  type: presse
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  auteurs: EY
+  annee: 2026

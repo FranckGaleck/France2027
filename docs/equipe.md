@@ -1,0 +1,150 @@
+# Équipe d'agents France2027
+
+France2027 est développé par une équipe d'agents Claude Code. La session principale joue le
+**manager** ; les autres sont des sous-agents spécialisés qu'il lance tâche par tâche. Version
+longue, avec compétences et justification de chaque rôle : `docs/spec/90-equipe.md`.
+
+## Qui fait quoi
+
+| Agent | Rôle | Périmètre | Modèle | Actif dès |
+| --- | --- | --- | --- | --- |
+| `manager` | Lead produit : roadmap, consignes, découpage, routage, verdicts, journal, PR | `docs/ROADMAP.md`, `docs/adr/`, journal | Opus, effort élevé | J0 |
+| `architecte` | Lead technique : plans, contrats, modèle de données, revues | `docs/adr/` | Opus | J0 |
+| `directeur-jeu` | Lead de l'expérience : boucle, ressources, ton, verdict « est-ce amusant ? » | `docs/spec/design.md` | Opus | J0 |
+| `eco-macro` | Macro, stock-flux, entrées-sorties, mobilité, marchés financiers | `docs/mecanismes/MAC-*`, `OUV-*`, `FINM-*` | Opus | J1 |
+| `eco-fiscalite` | Fiscalité, finances publiques, dette | `docs/mecanismes/FIS-*`, `FIN-*` | Opus | J0 |
+| `eco-logement` | Logement, immobilier, patrimoine | `docs/mecanismes/LOG-*` | Sonnet | J1 |
+| `eco-travail` | Travail, retraites, protection sociale, composition de la dépense | `docs/mecanismes/TRA-*`, `RET-*`, `SOC-*` | Sonnet | J1 |
+| `eco-europe` | Droit économique de l'UE, commerce, coordination fiscale (OCDE, G20) | `docs/mecanismes/UE-*`, `MON-*` | Opus | J1 |
+| `eco-ia` | IA, automatisation, productivité, politique industrielle | `docs/mecanismes/IA-*`, `IND-*` | Opus | J4 |
+| `eco-comparee` | Expériences étrangères qui calibrent les arbres | `docs/cas/` | Sonnet | J1 |
+| `econometre` | Registre des paramètres, calibrage, suite de validation | `params/`, `validation/`, `calibrage/` | Opus | J0 |
+| `verificateur-sources` | Vérifie chaque source, valeur, page ; liens morts | `sources/`, `docs/sources/` | Opus | J0 |
+| `data-engineer` | Pipeline, contrats de données, état initial | `pipeline/`, `docs/DATA_CONTRACTS.md` | Opus | J0 |
+| `data-scientist` | Population synthétique, inférence écologique, analyse des robots | `pipeline/population/`, `analyses/` | Opus | J1 |
+| `politologue` | Opinion, électorats, partis, sondages | `docs/mecanismes/POL-*`, `OPI-*` | Opus | J1 |
+| `institutions-fr` | Constitution, procédure parlementaire, Conseil constitutionnel | `rules/institutions/` | Sonnet | J1 |
+| `institutions-ue` | Traités, Conseil de l'UE, infractions, articles 7 et 50 | `rules/ue/` | Sonnet | J1 |
+| `game-designer-systemes` | Arbres, ressources, décrets, crises, ambitions | `content/arbres/`, `content/decrets/`, `params/jeu/` | Opus | J1 |
+| `game-designer-equilibrage` | Équilibrage, difficulté, seuils des robots | `params/jeu/equilibrage.yaml`, `playtest/criteres.yaml` | Opus | J1 |
+| `narrative-designer` | Fragments de texte, événements, personnages fictifs | `content/textes/`, `events/` | Sonnet | J1 |
+| `testeur-de-jeu` | Robots joueurs, campagnes, rapports de jeu | `playtest/` | Sonnet | J1 |
+| `ux-designer` | Parcours, lisibilité, tutoriel, accessibilité | `docs/ux/`, `web/src/ui/prototypes/` | Opus | J1 |
+| `directeur-artistique` | Identité visuelle, carte, iconographie | `web/src/theme/`, `assets/` | Sonnet | J1 |
+| `dev-moteur` | Moteur Rust, WASM, Python, déterminisme, sauvegarde | `engine/` | Opus | J0 |
+| `dev-interface` | Écrans, composants, Web Worker | `web/src/` hors carte, thème, prototypes | Opus | J1 |
+| `dev-carte` | Carte, calques, rendu | `web/src/carte/` | Sonnet | J0 |
+| `dev-perf` | Profilage et optimisation ; budget tenu sur la machine de référence | `perf/` ; ailleurs sur brief | Opus | J0 |
+| `qa` | Tests transverses, déterminisme multi-navigateurs, non-régression | `tests/`, `web/e2e/` | Opus | J0 |
+| `devops` | CI, outillage, licences des dépendances, versions bureau | `.github/`, `Makefile`, `pyproject.toml` | Sonnet | J0 |
+| `veille` | Conseil : état de l'art | `docs/veille/` | Sonnet | J1 |
+| `conformite` | Conseil : licences, données, image, sondages, statut d'agent public | `docs/licenses.md` | Sonnet | J0 |
+| `neutralite` | Conseil avec réserve bloquante : symétrie, aucune voie gagnante par construction | `docs/neutralite/` | Opus | J0 |
+
+Un agent en Sonnet passe en Opus si `/bilan-agents` montre des erreurs répétées (décision humaine).
+
+## Trois leads
+
+| Sujet | Décide | Consulte |
+| --- | --- | --- |
+| Périmètre, priorités, ordre des tâches, roadmap | `manager` | `architecte`, `directeur-jeu` |
+| Architecture, contrats, technologies | `architecte` | `manager` |
+| Expérience de jeu, ressources, arbres, rythme | `directeur-jeu` | `manager`, `econometre` |
+| Contenu d'un mécanisme économique | l'économiste du domaine | `econometre`, `neutralite` |
+| Désaccord persistant | l'humain | — |
+
+Réalisme contre plaisir : on peut simplifier l'affichage, regrouper, accélérer le temps, jamais
+changer un résultat du moteur pour rendre une voie plus agréable. Un résultat frustrant appelle de
+l'information, des choix ou de la préparation, pas un bonus.
+
+## Circuits
+
+### Économiste → développeur → validation
+
+1. **Fiche** : l'économiste du domaine rédige `docs/mecanismes/<ID>.md` (gabarit `_gabarit.md`),
+   statut `brouillon`, avec les paramètres proposés.
+2. **Revue croisée**, en parallèle : `verificateur-sources` ouvre chaque source ; `econometre`
+   inscrit les paramètres au registre ; `neutralite` relit le cadrage ; `architecte` vérifie que
+   le mécanisme tient dans le modèle de données. Statut `validee` quand les quatre sont favorables.
+3. **Implémentation** : brief au développeur avec l'ID ; annotation `#[mecanisme("ID")]` ; les
+   propriétés attendues de la fiche deviennent des tests.
+4. **Validation** : `econometre` met à jour les épisodes et lance `/valider`.
+5. **Signature** : l'économiste lit le rapport et note `conforme` ou `écart` avec son diagnostic.
+6. **Traçabilité** : `tools/check_tracabilite.py` échoue en CI si un mécanisme est codé sans
+   fiche validée, si une fiche validée n'a pas de test, ou si un paramètre utilisé manque au registre.
+
+### Game design → moteur → robots
+
+1. `directeur-jeu` fixe l'intention (ce que le joueur doit ressentir et décider).
+2. `game-designer-systemes` la traduit en nœuds, décrets ou crises, exprimés en leviers du moteur.
+3. L'économiste du domaine et `eco-comparee` vérifient les effets annoncés ; `neutralite` relit.
+4. `dev-interface` et `ux-designer` construisent l'écran ; `directeur-artistique` fixe l'apparence.
+5. `testeur-de-jeu` lance les robots ; `game-designer-equilibrage` ajuste coûts, délais et
+   prérequis, jamais les équations.
+6. `directeur-jeu` rend son verdict sur l'expérience ; le manager sur la livraison.
+
+## Communication entre agents
+
+Les sous-agents ne se parlent pas directement : **le manager est le point de passage**.
+
+1. **Section « Besoins envers d'autres agents » du rapport** : le manager crée la tâche pour
+   l'agent concerné, puis renvoie le résultat au demandeur.
+2. **Consultation** : le manager demande à un agent de relire le travail d'un autre dans son domaine.
+3. **Contrats écrits** : fiches de mécanisme, schémas de `schemas/`, API publique du moteur
+   (`engine/crates/api`), `docs/DATA_CONTRACTS.md`. Un agent qui change un contrat le signale ;
+   le manager prévient ceux qui en dépendent.
+
+## Format commun du rapport
+
+```
+RAPPORT TÂCHE <n> — <agent>
+Résumé : <2 lignes>
+Fichiers modifiés : <liste>
+Tests ajoutés ou modifiés : <liste>
+Vérifications : make test <résultat> · make lint <résultat> · <autres>
+Contrats modifiés : <aucun / liste>
+Besoins envers d'autres agents : <aucun / agent → besoin>
+Écarts par rapport au brief : <aucun / liste justifiée>
+Questions : <aucune / liste>
+```
+
+Ajouts par famille :
+
+| Famille | Ajout |
+| --- | --- |
+| Économistes | Fiches ; paramètres proposés avec source et page ; incertitudes principales ; lecture selon les écoles |
+| Econometre et vérificateur | Paramètres et sources vérifiés (valeur, page, statut) ; sources refusées et pourquoi ; résultats de `/valider` |
+| Neutralité | Par fiche, nœud ou écran : `OK`, `RÉSERVE` ou `RÉSERVE BLOQUANTE`, passage en cause, correction |
+| Game design et testeur | Intention ; résultats des robots par voie ; stratégies dominantes ; abus trouvés ; ajustements |
+| UX et direction artistique | Parcours testés, frictions, captures avant et après |
+| Développeurs et performance | Fiches implémentées ; empreintes de déterminisme ; mesures du budget de performance |
+
+## Exigences transverses (tous les agents)
+
+- Déterminisme : aucune source d'aléa hors des flux du moteur, aucune dépendance à l'heure.
+- Traçabilité : aucun chiffre sans source ou sans étiquette `hypothese_de_jeu`.
+- Unités typées dans le moteur.
+- Neutralité : mêmes équations pour une hausse et une baisse ; aucune voie gagnante par construction.
+- Budgets de performance tenus sur la machine de référence (`perf/machine_reference.yaml`).
+- Aucun appel réseau dans les tests ; aucun LLM dans le jeu.
+
+## Performance des agents
+
+Chaque agent a une ligne `Version du prompt : n`. Après chaque verdict final, le manager ajoute une
+ligne au journal `.claude/metrics/journal.jsonl` :
+
+```json
+{"type": "tache", "date": "2027-01-10", "jalon": 0, "tache": "J0-T3", "agent": "dev-moteur", "version": "1", "modele": "opus", "domaine": "moteur", "essais": 2, "verdict": "approuve"}
+```
+
+`verdict` vaut `approuve` ou `escalade`. Un défaut trouvé plus tard sur une tâche approuvée ajoute :
+
+```json
+{"type": "defaut", "date": "2027-01-12", "tache": "J0-T3", "agent": "dev-moteur", "version": "1", "origine": "qa"}
+```
+
+`origine` vaut `qa`, `ci`, `validation`, `robots` ou `humain`. Un défaut trouvé par `/valider` sur
+une fiche déjà validée est imputé à l'économiste auteur. `make agents-stats` affiche, par agent et
+par version : tâches, taux d'approbation au premier essai, essais moyens, escalades, défauts et un
+score sur 100. `/bilan-agents` modifie le prompt des agents qui sous-performent, une modification
+par version, et compare après 5 tâches.

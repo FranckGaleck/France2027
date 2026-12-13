@@ -1,0 +1,15 @@
+id: NORVEGE-2022
+titre: Hausse de l'impôt sur la fortune norvégien
+reforme: Taux supérieur relevé, exit tax durcie
+grandeur: Départs de grandes fortunes ; recettes nettes
+cible:
+  statut: extraite
+  basse: 0
+  haute: 100
+  unite: départs attribuables aux réformes
+  texte: au plus 100 départs, concentrés dans le 0,1 % le plus riche
+usage: calibrage
+jalon: 4
+sources:
+- ring-2026-nber
+- these-harvard-norvege

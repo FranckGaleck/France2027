@@ -1,0 +1,53 @@
+name: Nuit
+
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+jobs:
+  detecter:
+    name: Détection des parties présentes
+    runs-on: ubuntu-latest
+    outputs:
+      validation: ${{ steps.d.outputs.validation }}
+      robots: ${{ steps.d.outputs.robots }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: d
+        run: |
+          echo "validation=$([ -f validation/runner.py ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "robots=$([ -f playtest/campagne.py ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+  sources:
+    name: Liens des sources
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - run: uv run python tools/check_sources.py --en-ligne
+
+  validation:
+    name: Suite de validation complète
+    needs: detecter
+    if: needs.detecter.outputs.validation == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: dtolnay/rust-toolchain@stable
+      - run: uv sync
+      - run: make valider
+
+  robots:
+    name: Campagne de robots joueurs
+    needs: detecter
+    if: needs.detecter.outputs.robots == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: dtolnay/rust-toolchain@stable
+      - run: uv sync
+      - run: make robots

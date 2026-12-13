@@ -1,0 +1,172 @@
+# Paramètres de départ tirés de la spec (docs/spec/02-elasticites-et-sources.md). Statut a_verifier.
+- id: comportement.eri.ensemble
+  libelle: Élasticité du revenu imposable au taux de rétention, ensemble des ménages
+  unite: sans_dimension
+  centrale: 0.02
+  basse: 0.0
+  haute: 0.1
+  distribution: triangulaire
+  domaine_validite: variations de taux marginal de quelques points
+  statut: a_verifier
+  sources:
+  - id: cabannes-houdre-landais-2014
+  verifie_par: null
+  verifie_le: null
+  note: Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.
+- id: comportement.eri.top1
+  libelle: Élasticité du revenu imposable au taux de rétention, 1 % le plus aisé
+  unite: sans_dimension
+  centrale: 0.25
+  basse: 0.1
+  haute: 0.5
+  distribution: triangulaire
+  domaine_validite: variations de taux marginal de quelques points
+  statut: a_verifier
+  sources:
+  - id: cabannes-houdre-landais-2014
+  - id: sicsic-2023-ofce
+  verifie_par: null
+  verifie_le: null
+  note: Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.
+- id: mobilite.hauts_revenus.etrangers
+  libelle: Élasticité de migration des hauts revenus étrangers au taux net
+  unite: sans_dimension
+  centrale: 1.7
+  basse: 1.5
+  haute: 2.0
+  distribution: triangulaire
+  domaine_validite: étrangers à hauts revenus, écart d'imposition moyen
+  statut: a_verifier
+  sources:
+  - id: klss-2014
+  verifie_par: null
+  verifie_le: null
+  note: Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.
+- id: mobilite.hauts_revenus.nationaux
+  libelle: Élasticité de migration des hauts revenus nationaux au taux net
+  unite: sans_dimension
+  centrale: 0.15
+  basse: 0.05
+  haute: 0.4
+  distribution: triangulaire
+  domaine_validite: résidents nationaux à hauts revenus
+  statut: a_verifier
+  sources:
+  - id: klms-2020-jep
+  verifie_par: null
+  verifie_le: null
+  note: Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.
+- id: mobilite.benefices.semi_elasticite
+  libelle: Semi-élasticité des bénéfices déclarés au taux d'IS
+  unite: par_point
+  centrale: 0.8
+  basse: 0.8
+  haute: 1.4
+  distribution: triangulaire
+  domaine_validite: filiales de multinationales
+  statut: a_verifier
+  sources:
+  - id: heckemeyer-overesch-2017
+  - id: beer-demooij-liu-2018
+  verifie_par: null
+  verifie_le: null
+  note: Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.
+- id: mobilite.ide.semi_elasticite
+  libelle: Semi-élasticité de l'investissement direct étranger au taux effectif
+  unite: par_point
+  centrale: -2.5
+  basse: -4.0
+  haute: -1.0
+  distribution: triangulaire
+  domaine_validite: investissements réels
+  statut: a_verifier
+  sources:
+  - id: demooij-ederveen-ce
+  verifie_par: null
+  verifie_le: null
+  note: Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.
+- id: macro.multiplicateur.depense.an1
+  libelle: Multiplicateur de dépense publique, première année, France
+  unite: sans_dimension
+  centrale: 1.0
+  basse: 0.5
+  haute: 1.5
+  distribution: triangulaire
+  domaine_validite: pas de taux plancher, écart de production modéré
+  statut: a_verifier
+  sources:
+  - id: mesange-2017
+  verifie_par: null
+  verifie_le: null
+  note: Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.
+- id: logement.offre.elasticite_prix
+  libelle: Élasticité-prix de l'offre de logements, moyenne France
+  unite: sans_dimension
+  centrale: 0.5
+  basse: 0.3
+  haute: 1.5
+  distribution: triangulaire
+  domaine_validite: par zone d'emploi
+  statut: a_verifier
+  sources:
+  - id: tresor-logement-elasticite
+  verifie_par: null
+  verifie_le: null
+  note: Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.
+- id: logement.prix.elasticite_nombre
+  libelle: Élasticité du prix des logements à leur nombre
+  unite: sans_dimension
+  centrale: -1.5
+  basse: -2.0
+  haute: -0.4
+  distribution: triangulaire
+  domaine_validite: comparaisons entre zones françaises
+  statut: a_verifier
+  sources:
+  - id: friggit-2021
+  verifie_par: null
+  verifie_le: null
+  note: Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.
+- id: logement.aides.capture_loyers
+  libelle: Part des aides au logement capturée par les loyers
+  unite: part
+  centrale: 0.6
+  basse: 0.5
+  haute: 0.8
+  distribution: triangulaire
+  domaine_validite: parc locatif privé
+  statut: a_verifier
+  sources:
+  - id: bdf-aides-logement
+  verifie_par: null
+  verifie_le: null
+  note: Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.
+- id: retraites.age_legal.effet_activite
+  libelle: Effet d'un recul de 2 ans de l'âge légal sur l'activité des personnes concernées
+  unite: points
+  centrale: 20.5
+  basse: 19.0
+  haute: 22.0
+  distribution: triangulaire
+  domaine_validite: réforme de 2010, générations concernées
+  statut: a_verifier
+  sources:
+  - id: dubois-koubi-2016
+  - id: rabate-rochut-cor
+  verifie_par: null
+  verifie_le: null
+  note: Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.
+- id: ia.ptf.gain_10ans
+  libelle: Gain de productivité globale des facteurs dû à l'IA sur 10 ans
+  unite: part
+  centrale: 0.0066
+  basse: 0.0
+  haute: 0.07
+  distribution: triangulaire
+  domaine_validite: scénario bas à scénario haut, à affiner
+  statut: a_verifier
+  sources:
+  - id: acemoglu-2025
+  verifie_par: null
+  verifie_le: null
+  note: Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.
