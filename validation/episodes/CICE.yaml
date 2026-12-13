@@ -1,0 +1,14 @@
+id: CICE
+titre: Crédit d'impôt pour la compétitivité et l'emploi
+reforme: Crédit de 4 puis 6 % de la masse salariale sous 2,5 SMIC
+grandeur: Emplois créés ou sauvegardés 2013-2016
+cible:
+  statut: extraite
+  basse: 50000
+  haute: 250000
+  unite: emplois
+usage: calibrage
+jalon: 1
+sources:
+- france-strategie-cice-2020
+- bdf-bulletin-231-6

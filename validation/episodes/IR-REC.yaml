@@ -1,0 +1,13 @@
+id: IR-REC
+titre: Recettes de l'impôt sur le revenu à l'état initial
+reforme: Aucune (état initial)
+grandeur: Recettes de l'IR et répartition par décile
+cible:
+  statut: a_extraire
+  unite: Md€
+  texte: ± 3 % des recettes de l'année de départ
+usage: calibrage
+jalon: 0
+sources: []
+mecanismes:
+- FIS-001

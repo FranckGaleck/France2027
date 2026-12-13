@@ -1,0 +1,13 @@
+# Partis du jeu. Option par défaut : partis fictifs calqués sur des familles politiques
+# (docs/spec/30-politique-institutions-partis.md). Le moteur ne connaît que les identifiants ;
+# les noms affichés vivent ici. Noms à choisir par narrative-designer, relus par neutralite et conformite.
+# La table de correspondance vers les partis réels (calibrage seulement) vit dans pipeline/, publique et sourcée.
+option: fictifs
+partis:
+  - {id: gauche_radicale, famille: gauche radicale, nom_affiche: "à nommer"}
+  - {id: sociale_democratie, famille: sociale-démocrate, nom_affiche: "à nommer"}
+  - {id: ecologistes, famille: écologiste, nom_affiche: "à nommer"}
+  - {id: centre_liberal, famille: centre libéral, nom_affiche: "à nommer"}
+  - {id: droite, famille: droite, nom_affiche: "à nommer"}
+  - {id: droite_nationale, famille: droite nationale, nom_affiche: "à nommer"}
+  - {id: souverainistes, famille: souverainiste, nom_affiche: "à nommer"}

@@ -1,0 +1,38 @@
+name: Nuit
+
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+jobs:
+  sources:
+    name: Liens des sources
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - run: uv run python tools/check_sources.py --en-ligne
+
+  validation:
+    name: Suite de validation complète
+    runs-on: ubuntu-latest
+    if: ${{ hashFiles('validation/runner.py') != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: dtolnay/rust-toolchain@stable
+      - run: uv sync
+      - run: make valider
+
+  robots:
+    name: Campagne de robots joueurs
+    runs-on: ubuntu-latest
+    if: ${{ hashFiles('playtest/campagne.py') != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: dtolnay/rust-toolchain@stable
+      - run: uv sync
+      - run: make robots

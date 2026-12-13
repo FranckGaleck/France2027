@@ -1,0 +1,8 @@
+# Machine de référence du budget de performance (docs/spec/50-moteur.md) : la machine de Franck.
+# À renseigner avant la fin du J0. En attendant : portable milieu de gamme, 4 cœurs.
+processeur: null
+coeurs: null
+memoire_go: null
+carte_graphique: null
+systeme: null
+navigateur: null

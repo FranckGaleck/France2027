@@ -1,0 +1,14 @@
+id: YACHTS-2018
+titre: Taxe sur les grands yachts
+reforme: Taxe créée avec l'IFI
+grandeur: Rendement contre prévision
+cible:
+  statut: extraite
+  basse: 0
+  haute: 100000
+  unite: € collectés en 2018
+  texte: 86 700 € pour 10 M€ prévus
+usage: validation
+jalon: 2
+sources:
+- an-qe-yachts-1902

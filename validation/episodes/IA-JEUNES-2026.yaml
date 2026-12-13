@@ -1,0 +1,11 @@
+id: IA-JEUNES-2026
+titre: Emploi des débutants dans les métiers exposés à l'IA
+reforme: Diffusion de l'IA générative
+grandeur: Écart d'emploi des 22-25 ans
+cible:
+  statut: qualitative
+  texte: environ 19 % sous la trajectoire des métiers peu exposés (États-Unis)
+usage: validation_qualitative
+jalon: 5
+sources:
+- brynjolfsson-canaries-2026

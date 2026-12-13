@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Épisode de validation",
+  "type": "object",
+  "required": ["id", "titre", "grandeur", "cible", "usage", "jalon", "sources"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^[A-Z0-9-]+$"},
+    "titre": {"type": "string"},
+    "reforme": {"type": "string"},
+    "annee_depart": {"type": "integer"},
+    "grandeur": {"type": "string"},
+    "cible": {
+      "type": "object",
+      "required": ["statut"],
+      "additionalProperties": false,
+      "properties": {
+        "statut": {"enum": ["a_extraire", "extraite", "qualitative"]},
+        "basse": {"type": "number"},
+        "haute": {"type": "number"},
+        "unite": {"type": "string"},
+        "texte": {"type": "string"}
+      }
+    },
+    "usage": {"enum": ["calibrage", "validation", "validation_qualitative"]},
+    "jalon": {"type": "integer", "minimum": 0, "maximum": 7},
+    "sources": {"type": "array", "items": {"type": "string"}},
+    "mecanismes": {"type": "array", "items": {"type": "string"}},
+    "note": {"type": "string"}
+  }
+}

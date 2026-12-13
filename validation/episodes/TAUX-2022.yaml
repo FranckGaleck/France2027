@@ -1,0 +1,9 @@
+id: TAUX-2022
+titre: Hausse des taux de la BCE en 2022-2023
+reforme: Choc de taux
+grandeur: Prix des logements anciens, transactions, mises en chantier
+cible:
+  statut: a_extraire
+usage: validation
+jalon: 1
+sources: []

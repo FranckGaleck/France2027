@@ -1,0 +1,15 @@
+id: RETR-2010
+titre: Âge légal de 60 à 62 ans
+reforme: Réforme des retraites de 2010
+grandeur: Activité des générations concernées ; report vers chômage et inactivité
+cible:
+  statut: extraite
+  basse: 19
+  haute: 22
+  unite: points d'activité
+usage: validation
+jalon: 1
+sources:
+- dubois-koubi-2016
+- rabate-rochut-cor
+- ipp-rapport-61-2025

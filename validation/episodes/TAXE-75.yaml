@@ -1,0 +1,9 @@
+id: TAXE-75
+titre: Contribution exceptionnelle sur les rémunérations au-delà de 1 M€
+reforme: Taxe à 75 % (2013-2014)
+grandeur: Rendement ; censure de la première version
+cible:
+  statut: a_extraire
+usage: validation
+jalon: 2
+sources: []

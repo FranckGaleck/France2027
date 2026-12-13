@@ -1,0 +1,9 @@
+id: TVA-RESTO
+titre: TVA de la restauration de 19,6 % à 5,5 % (2009)
+reforme: Baisse de TVA sectorielle
+grandeur: Répercussion sur les prix
+cible:
+  statut: a_extraire
+usage: calibrage
+jalon: 2
+sources: []
