@@ -1,0 +1,50 @@
+# Moteur de France2027 : voir docs/adr/0003-architecture-moteur-j0.md (D1, D13).
+[workspace]
+resolver = "3"
+members = [
+    "crates/core",
+    "crates/macros",
+    "crates/econ",
+    "crates/api",
+    "crates/wasm",
+    "crates/py",
+]
+# Sans `py` : `cargo build` et `cargo test` ne demandent ni interpréteur ni libpython (D1).
+default-members = [
+    "crates/core",
+    "crates/macros",
+    "crates/econ",
+    "crates/api",
+    "crates/wasm",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+f27-core = { path = "crates/core" }
+f27-macros = { path = "crates/macros" }
+f27-econ = { path = "crates/econ" }
+f27-api = { path = "crates/api" }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = { version = "1.0.154", features = ["float_roundtrip"] }
+# Formats figés : épinglés au patch près (D13).
+postcard = { version = "=1.2.0", default-features = false, features = ["alloc"] }
+libm = "=0.2.16"
+# Sortie fixée par la spécification de BLAKE3 ; `pure` évite tout code C à compiler.
+blake3 = { version = "1.8.2", default-features = false, features = ["pure"] }
+# Jamais haché (D4) : suit Cargo.lock.
+miniz_oxide = "0.8.9"
+wasm-bindgen = "=0.2.130"
+pyo3 = "0.30.1"
+rand_xoshiro = "0.7.0"
+
+# Pas d'optimisation flottante approchée : Rust n'en active aucune par défaut (D6).
+[profile.release]
+codegen-units = 1
+lto = "thin"
+opt-level = 3

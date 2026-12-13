@@ -3,3 +3,4 @@
 {"type": "tache", "date": "2026-12-13", "jalon": 0, "tache": "J0-T2", "agent": "architecte", "version": "1", "modele": "opus", "domaine": "architecture", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-13", "jalon": 0, "tache": "J0-T4", "agent": "directeur-jeu", "version": "1", "modele": "opus", "domaine": "game-design", "essais": 2, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-13", "jalon": 0, "tache": "J0-T5", "agent": "eco-fiscalite", "version": "1", "modele": "opus", "domaine": "fiscalite", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-13", "jalon": 0, "tache": "J0-T10", "agent": "dev-moteur", "version": "1", "modele": "opus", "domaine": "moteur", "essais": 1, "verdict": "approuve"}

@@ -1,0 +1,426 @@
+//! Paramètres du paquet (ADR 0003, D8) : unités du registre, natures, valeurs typées, tables.
+
+use std::collections::BTreeMap;
+
+use f27_core::ErreurMoteur;
+use f27_core::unites::{Annees, DureeMois, Euros, PartsFiscales, Personnes, Points, Ratio, Taux};
+use serde::{Deserialize, Serialize};
+
+/// Vocabulaire fermé des unités du registre (D8). Ordre des variantes gelé.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Unite {
+    Euros,
+    Part,
+    Points,
+    ParPoint,
+    SansDimension,
+    PartsFiscales,
+    Personnes,
+    Annees,
+    Mois,
+}
+
+impl Unite {
+    /// Unité depuis son nom dans le registre.
+    pub fn depuis_registre(nom: &str) -> Option<Unite> {
+        Some(match nom {
+            "euros" => Unite::Euros,
+            "part" => Unite::Part,
+            "points" => Unite::Points,
+            "par_point" => Unite::ParPoint,
+            "sans_dimension" => Unite::SansDimension,
+            "parts_fiscales" => Unite::PartsFiscales,
+            "personnes" => Unite::Personnes,
+            "annees" => Unite::Annees,
+            "mois" => Unite::Mois,
+            _ => return None,
+        })
+    }
+
+    /// Nom dans le registre.
+    pub fn nom(self) -> &'static str {
+        match self {
+            Unite::Euros => "euros",
+            Unite::Part => "part",
+            Unite::Points => "points",
+            Unite::ParPoint => "par_point",
+            Unite::SansDimension => "sans_dimension",
+            Unite::PartsFiscales => "parts_fiscales",
+            Unite::Personnes => "personnes",
+            Unite::Annees => "annees",
+            Unite::Mois => "mois",
+        }
+    }
+}
+
+/// Nature d'un paramètre (D8). Ordre des variantes gelé.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Nature {
+    Monde,
+    Legal,
+    Jeu,
+}
+
+impl Nature {
+    /// Nature depuis son nom dans le registre.
+    pub fn depuis_registre(nom: &str) -> Option<Nature> {
+        Some(match nom {
+            "monde" => Nature::Monde,
+            "legal" => Nature::Legal,
+            "jeu" => Nature::Jeu,
+            _ => return None,
+        })
+    }
+}
+
+/// Distribution d'un paramètre du monde caché. Ordre des variantes gelé.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Distribution {
+    Triangulaire,
+    NormaleTronquee,
+    Uniforme,
+    Fixe,
+}
+
+impl Distribution {
+    /// Distribution depuis son nom dans le registre.
+    pub fn depuis_registre(nom: &str) -> Option<Distribution> {
+        Some(match nom {
+            "triangulaire" => Distribution::Triangulaire,
+            "normale_tronquee" => Distribution::NormaleTronquee,
+            "uniforme" => Distribution::Uniforme,
+            "fixe" => Distribution::Fixe,
+            _ => return None,
+        })
+    }
+}
+
+/// Statut de vérification d'un paramètre. Ordre des variantes gelé.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Statut {
+    Source,
+    HypotheseDeJeu,
+    AVerifier,
+}
+
+impl Statut {
+    /// Statut depuis son nom dans le registre.
+    pub fn depuis_registre(nom: &str) -> Option<Statut> {
+        Some(match nom {
+            "source" => Statut::Source,
+            "hypothese_de_jeu" => Statut::HypotheseDeJeu,
+            "a_verifier" => Statut::AVerifier,
+            _ => return None,
+        })
+    }
+}
+
+/// Valeur d'un paramètre, portée par le type de son unité (D7). Ordre des variantes gelé.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+pub enum Valeur {
+    Euros(Euros),
+    Part(Taux),
+    Points(Points),
+    ParPoint(Ratio),
+    SansDimension(Ratio),
+    PartsFiscales(PartsFiscales),
+    Personnes(Personnes),
+    Annees(Annees),
+    Mois(DureeMois),
+}
+
+impl Valeur {
+    /// Valeur typée depuis un nombre exprimé dans l'unité du registre ; NaN et infinis refusés.
+    pub fn nouvelle(unite: Unite, x: f64) -> Result<Valeur, ErreurMoteur> {
+        Ok(match unite {
+            Unite::Euros => Valeur::Euros(Euros::nouveau(x)?),
+            Unite::Part => Valeur::Part(Taux::nouveau(x)?),
+            Unite::Points => Valeur::Points(Points::nouveau(x)?),
+            Unite::ParPoint => Valeur::ParPoint(Ratio::nouveau(x)?),
+            Unite::SansDimension => Valeur::SansDimension(Ratio::nouveau(x)?),
+            Unite::PartsFiscales => Valeur::PartsFiscales(PartsFiscales::nouveau(x)?),
+            Unite::Personnes => Valeur::Personnes(Personnes::nouveau(x)?),
+            Unite::Annees => Valeur::Annees(Annees::nouveau(x)?),
+            Unite::Mois => Valeur::Mois(DureeMois::nouveau(x)?),
+        })
+    }
+
+    /// Unité de la valeur.
+    pub fn unite(&self) -> Unite {
+        match self {
+            Valeur::Euros(_) => Unite::Euros,
+            Valeur::Part(_) => Unite::Part,
+            Valeur::Points(_) => Unite::Points,
+            Valeur::ParPoint(_) => Unite::ParPoint,
+            Valeur::SansDimension(_) => Unite::SansDimension,
+            Valeur::PartsFiscales(_) => Unite::PartsFiscales,
+            Valeur::Personnes(_) => Unite::Personnes,
+            Valeur::Annees(_) => Unite::Annees,
+            Valeur::Mois(_) => Unite::Mois,
+        }
+    }
+
+    /// Nombre brut dans l'unité du registre, pour l'export.
+    pub fn brute(&self) -> f64 {
+        match self {
+            Valeur::Euros(v) => v.valeur(),
+            Valeur::Part(v) => v.valeur(),
+            Valeur::Points(v) => v.valeur(),
+            Valeur::ParPoint(v) | Valeur::SansDimension(v) => v.valeur(),
+            Valeur::PartsFiscales(v) => v.valeur(),
+            Valeur::Personnes(v) => v.valeur(),
+            Valeur::Annees(v) => v.valeur(),
+            Valeur::Mois(v) => v.valeur(),
+        }
+    }
+}
+
+/// Contrôle de domaine d'une valeur légale, identique à la hausse et à la baisse (neutralité, D10) :
+/// valeur finie ; `part` dans [0, 1].
+pub fn verifier_domaine(id: &str, unite: Unite, x: f64) -> Result<(), ErreurMoteur> {
+    if !x.is_finite() {
+        return Err(ErreurMoteur::ValeurNonFinie {
+            contexte: format!("valeur du paramètre {id}"),
+        });
+    }
+    if unite == Unite::Part && !(0.0..=1.0).contains(&x) {
+        return Err(ErreurMoteur::ValeurHorsDomaine {
+            id: id.to_owned(),
+            valeur: x,
+            detail: "une part doit être comprise entre 0 et 1".to_owned(),
+        });
+    }
+    Ok(())
+}
+
+/// Paramètre du paquet sous forme canonique (D11) : ce que le moteur lit, sans libellés ni notes.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Parametre {
+    pub id: String,
+    pub nature: Nature,
+    pub distribution: Distribution,
+    pub statut: Statut,
+    pub millesime: Option<u16>,
+    pub centrale: Valeur,
+    pub basse: Valeur,
+    pub haute: Valeur,
+}
+
+/// Entrée d'une table de paramètres de l'état.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct EntreeParametre {
+    pub id: String,
+    pub valeur: Valeur,
+}
+
+/// Table de paramètres triée par identifiant (`legislation` ou `monde` de l'état).
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct TableParametres {
+    entrees: Vec<EntreeParametre>,
+}
+
+fn unite_inattendue(id: &str, attendue: &str, trouvee: Unite) -> ErreurMoteur {
+    ErreurMoteur::donnees(
+        "params.json",
+        format!(
+            "le paramètre {id} est en {} alors que le moteur attend {attendue}",
+            trouvee.nom()
+        ),
+    )
+}
+
+macro_rules! acces_type {
+    ($(#[$doc:meta])* $nom:ident, $type:ty, $($variante:ident)|+, $attendue:literal) => {
+        $(#[$doc])*
+        pub fn $nom(&self, id: &str) -> Result<$type, ErreurMoteur> {
+            match self.valeur(id) {
+                $(Some(Valeur::$variante(v)) => Ok(*v),)+
+                Some(autre) => Err(unite_inattendue(id, $attendue, autre.unite())),
+                None => Err(ErreurMoteur::ParametreInconnu { id: id.to_owned() }),
+            }
+        }
+    };
+}
+
+impl TableParametres {
+    /// Table depuis des entrées triées par identifiant strictement croissant.
+    pub fn nouvelle(entrees: Vec<EntreeParametre>) -> TableParametres {
+        assert!(
+            entrees.windows(2).all(|w| w[0].id < w[1].id),
+            "table de paramètres non triée"
+        );
+        TableParametres { entrees }
+    }
+
+    /// Entrées, dans l'ordre des identifiants.
+    pub fn entrees(&self) -> &[EntreeParametre] {
+        &self.entrees
+    }
+
+    /// Valeur d'un paramètre.
+    pub fn valeur(&self, id: &str) -> Option<&Valeur> {
+        self.entrees
+            .binary_search_by(|e| e.id.as_str().cmp(id))
+            .ok()
+            .map(|i| &self.entrees[i].valeur)
+    }
+
+    acces_type!(
+        /// Paramètre en euros.
+        euros,
+        Euros,
+        Euros,
+        "euros"
+    );
+    acces_type!(
+        /// Paramètre en part (fraction de 0 à 1).
+        taux,
+        Taux,
+        Part,
+        "part"
+    );
+    acces_type!(
+        /// Paramètre en points de pourcentage.
+        points,
+        Points,
+        Points,
+        "points"
+    );
+    acces_type!(
+        /// Paramètre sans dimension ou par point.
+        ratio,
+        Ratio,
+        SansDimension | ParPoint,
+        "sans_dimension ou par_point"
+    );
+    acces_type!(
+        /// Paramètre en parts fiscales.
+        parts_fiscales,
+        PartsFiscales,
+        PartsFiscales,
+        "parts_fiscales"
+    );
+    acces_type!(
+        /// Paramètre en personnes.
+        personnes,
+        Personnes,
+        Personnes,
+        "personnes"
+    );
+    acces_type!(
+        /// Paramètre en années.
+        annees,
+        Annees,
+        Annees,
+        "annees"
+    );
+    acces_type!(
+        /// Paramètre en mois.
+        duree_mois,
+        DureeMois,
+        Mois,
+        "mois"
+    );
+
+    /// Remplace la valeur d'un paramètre existant, dans son unité ; contrôle de domaine compris.
+    pub fn fixer(&mut self, id: &str, x: f64) -> Result<(), ErreurMoteur> {
+        let i = self
+            .entrees
+            .binary_search_by(|e| e.id.as_str().cmp(id))
+            .map_err(|_| ErreurMoteur::ParametreInconnu { id: id.to_owned() })?;
+        let unite = self.entrees[i].valeur.unite();
+        verifier_domaine(id, unite, x)?;
+        self.entrees[i].valeur = Valeur::nouvelle(unite, x)?;
+        Ok(())
+    }
+
+    /// Série indexée `<prefixe><k><suffixe>`, k = 1, 2, … contigus (D8). Un trou est une erreur ; une
+    /// série absente donne une liste vide.
+    pub fn serie_indexee(&self, prefixe: &str, suffixe: &str) -> Result<Vec<Valeur>, ErreurMoteur> {
+        let mut trouves: BTreeMap<u32, Valeur> = BTreeMap::new();
+        for e in &self.entrees {
+            let Some(milieu) = e.id.strip_prefix(prefixe).and_then(|r| r.strip_suffix(suffixe)) else {
+                continue;
+            };
+            let entier =
+                !milieu.is_empty() && milieu.bytes().all(|b| b.is_ascii_digit()) && !milieu.starts_with('0');
+            if let (true, Ok(k)) = (entier, milieu.parse::<u32>()) {
+                trouves.insert(k, e.valeur);
+            }
+        }
+        for (attendu, k) in (1u32..).zip(trouves.keys()) {
+            if *k != attendu {
+                return Err(ErreurMoteur::donnees(
+                    "params.json",
+                    format!("série {prefixe}<k>{suffixe} : indice {attendu} manquant"),
+                ));
+            }
+        }
+        Ok(trouves.into_values().collect())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn table() -> TableParametres {
+        let e = |id: &str, u: Unite, x: f64| EntreeParametre {
+            id: id.to_owned(),
+            valeur: Valeur::nouvelle(u, x).unwrap(),
+        };
+        TableParametres::nouvelle(vec![
+            e("a.serie.tranche_1.taux", Unite::Part, 0.0),
+            e("a.serie.tranche_2.taux", Unite::Part, 0.1),
+            e("a.serie.tranche_3.taux", Unite::Part, 0.3),
+            e("a.seuil", Unite::Euros, 1000.0),
+            e("b.trou.tranche_1.taux", Unite::Part, 0.1),
+            e("b.trou.tranche_3.taux", Unite::Part, 0.2),
+        ])
+    }
+
+    #[test]
+    fn acces_types() {
+        let t = table();
+        assert_eq!(t.euros("a.seuil").unwrap().valeur(), 1000.0);
+        assert_eq!(
+            t.euros("a.serie.tranche_1.taux").unwrap_err().code(),
+            "DONNEES_INVALIDES"
+        );
+        assert_eq!(t.taux("x.y").unwrap_err().code(), "PARAMETRE_INCONNU");
+    }
+
+    #[test]
+    fn series() {
+        let t = table();
+        let s = t.serie_indexee("a.serie.tranche_", ".taux").unwrap();
+        assert_eq!(
+            s.iter().map(Valeur::brute).collect::<Vec<_>>(),
+            vec![0.0, 0.1, 0.3]
+        );
+        assert!(t.serie_indexee("b.trou.tranche_", ".taux").is_err());
+        assert!(t.serie_indexee("c.absente.", ".taux").unwrap().is_empty());
+    }
+
+    #[test]
+    fn fixer_symetrique() {
+        let mut t = table();
+        t.fixer("a.serie.tranche_2.taux", 0.2).unwrap();
+        t.fixer("a.serie.tranche_2.taux", 0.05).unwrap();
+        assert_eq!(t.taux("a.serie.tranche_2.taux").unwrap().valeur(), 0.05);
+        assert_eq!(
+            t.fixer("a.serie.tranche_2.taux", 1.01).unwrap_err().code(),
+            "VALEUR_HORS_DOMAINE"
+        );
+        assert_eq!(
+            t.fixer("a.serie.tranche_2.taux", -0.01).unwrap_err().code(),
+            "VALEUR_HORS_DOMAINE"
+        );
+        assert_eq!(
+            t.fixer("a.seuil", f64::NAN).unwrap_err().code(),
+            "VALEUR_NON_FINIE"
+        );
+        t.fixer("a.seuil", 2000.0).unwrap();
+        t.fixer("a.seuil", 500.0).unwrap();
+    }
+}

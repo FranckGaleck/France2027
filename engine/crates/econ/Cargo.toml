@@ -1,0 +1,12 @@
+[package]
+name = "f27-econ"
+description = "Mécanismes économiques du moteur de France2027 (fonctions pures)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+f27-core.workspace = true
+f27-macros.workspace = true

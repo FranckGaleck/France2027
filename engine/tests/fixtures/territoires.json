@@ -1,0 +1,41 @@
+{
+  "format": "france2027.territoires",
+  "version_format": 1,
+  "niveau": "region",
+  "millesime_cog": 2025,
+  "nomenclature_nuts": "NUTS 2024",
+  "note": "Fixture de test, sans valeur économique : valeur fictive pour les tests du moteur.",
+  "territoires": [
+    {
+      "id": "FR1",
+      "nom": "Territoire de test A",
+      "nuts": "FR1",
+      "cog_regions": [
+        "11"
+      ],
+      "outre_mer": false
+    },
+    {
+      "id": "FRK",
+      "nom": "Territoire de test B",
+      "nuts": "FRK",
+      "cog_regions": [
+        "84"
+      ],
+      "outre_mer": false
+    },
+    {
+      "id": "FRY",
+      "nom": "Territoire de test outre-mer",
+      "nuts": "FRY",
+      "cog_regions": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "06"
+      ],
+      "outre_mer": true
+    }
+  ]
+}

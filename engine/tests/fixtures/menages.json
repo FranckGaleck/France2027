@@ -1,0 +1,139 @@
+{
+  "format": "france2027.menages",
+  "version_format": 1,
+  "millesime": 2024,
+  "graine_population": 1,
+  "methode": "Fixture de test, sans valeur économique : valeur fictive pour les tests du moteur.",
+  "menages": {
+    "id": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "territoire": [
+      "FR1",
+      "FR1",
+      "FRK",
+      "FRK",
+      "FRY",
+      "FR1"
+    ],
+    "poids": [
+      812.5,
+      1204.0,
+      95.25,
+      300.0,
+      50.0,
+      10.0
+    ]
+  },
+  "colonnes_foyers": [
+    {
+      "nom": "situation_familiale",
+      "type": "code",
+      "valeurs": [
+        "celibataire",
+        "marie_pacse",
+        "veuf",
+        "divorce"
+      ]
+    },
+    {
+      "nom": "personnes_a_charge",
+      "type": "entier"
+    },
+    {
+      "nom": "revenu_activite_euros",
+      "type": "euros_entiers"
+    },
+    {
+      "nom": "revenu_patrimoine_euros",
+      "type": "euros_entiers"
+    },
+    {
+      "nom": "invalidite",
+      "type": "booleen"
+    },
+    {
+      "nom": "quotite_travail",
+      "type": "reel"
+    }
+  ],
+  "foyers": {
+    "id": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "menage": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4,
+      5
+    ],
+    "situation_familiale": [
+      "celibataire",
+      "marie_pacse",
+      "veuf",
+      "celibataire",
+      "divorce",
+      "marie_pacse",
+      "celibataire"
+    ],
+    "personnes_a_charge": [
+      0,
+      2,
+      0,
+      1,
+      0,
+      3,
+      0
+    ],
+    "revenu_activite_euros": [
+      21000,
+      54000,
+      0,
+      15500,
+      32000,
+      18000,
+      412000
+    ],
+    "revenu_patrimoine_euros": [
+      0,
+      1200,
+      8000,
+      null,
+      0,
+      0,
+      95000
+    ],
+    "invalidite": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "quotite_travail": [
+      1.0,
+      0.8,
+      0.0,
+      0.5,
+      1.0,
+      1.0,
+      1.0
+    ]
+  }
+}

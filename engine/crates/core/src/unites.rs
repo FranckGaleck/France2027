@@ -1,0 +1,303 @@
+//! Unités typées (ADR 0003, D7).
+//!
+//! Chaque grandeur est un `f64` encapsulé, sans champ public, sans `Deref` et sans `Mul<f64>` : une
+//! addition d'euros et de taux ne compile pas. Les constructeurs refusent NaN et infinis ; la
+//! sérialisation et la désérialisation les refusent aussi (D4), ce qui rattrape une valeur devenue non
+//! finie au fil d'un calcul. `valeur()` sert à l'export et aux tests.
+
+use core::cmp::Ordering;
+use core::ops::{Add, AddAssign, Div, Mul, Neg, Sub, SubAssign};
+
+use serde::{Deserialize, Deserializer, Serialize, Serializer, de, ser};
+
+use crate::arrondi::Arrondi;
+use crate::erreur::ErreurMoteur;
+
+/// Plus grand entier exactement représentable en `f64` : 2^53.
+pub const ENTIER_EXACT_MAX: i64 = 1 << 53;
+
+macro_rules! unite {
+    ($(#[$doc:meta])* $nom:ident) => {
+        $(#[$doc])*
+        #[derive(Clone, Copy, Debug, PartialEq, PartialOrd)]
+        pub struct $nom(f64);
+
+        impl $nom {
+            /// Zéro de l'unité.
+            pub const ZERO: $nom = $nom(0.0);
+
+            /// Construit une valeur ; NaN et infinis sont refusés.
+            pub fn nouveau(valeur: f64) -> Result<Self, ErreurMoteur> {
+                if valeur.is_finite() {
+                    Ok($nom(valeur))
+                } else {
+                    Err(ErreurMoteur::ValeurNonFinie { contexte: concat!("construction de ", stringify!($nom)).to_owned() })
+                }
+            }
+
+            /// Valeur brute, pour l'export et la sérialisation.
+            #[inline]
+            pub fn valeur(self) -> f64 {
+                self.0
+            }
+
+            /// Vrai si la valeur est finie (un calcul peut avoir débordé).
+            #[inline]
+            pub fn est_fini(self) -> bool {
+                self.0.is_finite()
+            }
+
+            /// Ordre total IEEE 754, pour des tris déterministes.
+            #[inline]
+            pub fn total_cmp(&self, autre: &Self) -> Ordering {
+                self.0.total_cmp(&autre.0)
+            }
+
+            /// Plus petite des deux valeurs.
+            #[inline]
+            pub fn min(self, autre: Self) -> Self {
+                $nom(self.0.min(autre.0))
+            }
+
+            /// Plus grande des deux valeurs.
+            #[inline]
+            pub fn max(self, autre: Self) -> Self {
+                $nom(self.0.max(autre.0))
+            }
+        }
+
+        impl Serialize for $nom {
+            fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+                if !self.0.is_finite() {
+                    return Err(ser::Error::custom(concat!("valeur non finie dans ", stringify!($nom))));
+                }
+                s.serialize_f64(self.0)
+            }
+        }
+
+        impl<'de> Deserialize<'de> for $nom {
+            fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
+                let v = f64::deserialize(d)?;
+                if v.is_finite() {
+                    Ok($nom(v))
+                } else {
+                    Err(de::Error::custom(concat!("valeur non finie dans ", stringify!($nom))))
+                }
+            }
+        }
+
+        impl Add for $nom {
+            type Output = $nom;
+            #[inline]
+            fn add(self, autre: $nom) -> $nom {
+                $nom(self.0 + autre.0)
+            }
+        }
+
+        impl Sub for $nom {
+            type Output = $nom;
+            #[inline]
+            fn sub(self, autre: $nom) -> $nom {
+                $nom(self.0 - autre.0)
+            }
+        }
+
+        impl AddAssign for $nom {
+            #[inline]
+            fn add_assign(&mut self, autre: $nom) {
+                self.0 += autre.0;
+            }
+        }
+
+        impl SubAssign for $nom {
+            #[inline]
+            fn sub_assign(&mut self, autre: $nom) {
+                self.0 -= autre.0;
+            }
+        }
+
+        impl Neg for $nom {
+            type Output = $nom;
+            #[inline]
+            fn neg(self) -> $nom {
+                $nom(-self.0)
+            }
+        }
+    };
+}
+
+unite!(
+    /// Euros courants (unité de registre `euros`).
+    Euros
+);
+unite!(
+    /// Fraction de 0 à 1 (unité de registre `part`).
+    Taux
+);
+unite!(
+    /// Points de pourcentage (unité de registre `points`).
+    Points
+);
+unite!(
+    /// Grandeur sans dimension (unités de registre `sans_dimension` et `par_point`).
+    Ratio
+);
+unite!(
+    /// Nombre de parts de quotient familial (unité de registre `parts_fiscales`).
+    PartsFiscales
+);
+unite!(
+    /// Nombre de personnes (unité de registre `personnes`).
+    Personnes
+);
+unite!(
+    /// Poids de sondage : nombre d'unités représentées par une unité synthétique.
+    Poids
+);
+unite!(
+    /// Durée en années (unité de registre `annees`).
+    Annees
+);
+unite!(
+    /// Durée en mois (unité de registre `mois`) ; distinct de [`Mois`], indice de temps de la partie.
+    DureeMois
+);
+unite!(
+    /// Réel d'une colonne de type `reel` du paquet, sans unité déclarée : à typer par la fiche qui l'utilise.
+    Reel
+);
+
+impl Euros {
+    /// Montant entier du paquet de données (D7) ; refusé au-delà de 2^53 en valeur absolue.
+    pub fn depuis_entier(montant: i64) -> Result<Euros, ErreurMoteur> {
+        if montant.unsigned_abs() > ENTIER_EXACT_MAX as u64 {
+            return Err(ErreurMoteur::ValeurHorsDomaine {
+                id: "montant entier".to_owned(),
+                valeur: montant as f64,
+                detail: "au-delà de 2^53 euros en valeur absolue".to_owned(),
+            });
+        }
+        Ok(Euros(montant as f64))
+    }
+
+    /// Montant par part de quotient familial.
+    #[inline]
+    pub fn par_part(self, parts: PartsFiscales) -> Euros {
+        Euros(self.0 / parts.0)
+    }
+
+    /// Montant multiplié par un nombre de parts.
+    #[inline]
+    pub fn fois_parts(self, parts: PartsFiscales) -> Euros {
+        Euros(self.0 * parts.0)
+    }
+
+    /// Montant pondéré : total représenté par une unité synthétique de poids donné.
+    #[inline]
+    pub fn fois_poids(self, poids: Poids) -> Euros {
+        Euros(self.0 * poids.0)
+    }
+
+    /// Arrondi légal explicite.
+    #[inline]
+    pub fn arrondir(self, mode: Arrondi) -> Euros {
+        Euros(mode.appliquer(self.0))
+    }
+}
+
+impl Mul<Taux> for Euros {
+    type Output = Euros;
+    #[inline]
+    fn mul(self, taux: Taux) -> Euros {
+        Euros(self.0 * taux.0)
+    }
+}
+
+impl Mul<Ratio> for Euros {
+    type Output = Euros;
+    #[inline]
+    fn mul(self, ratio: Ratio) -> Euros {
+        Euros(self.0 * ratio.0)
+    }
+}
+
+impl Div<Euros> for Euros {
+    type Output = Ratio;
+    #[inline]
+    fn div(self, autre: Euros) -> Ratio {
+        Ratio(self.0 / autre.0)
+    }
+}
+
+/// Indice de mois depuis le début de la partie (0 à la création, D16).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(transparent)]
+pub struct Mois(pub u32);
+
+impl Mois {
+    /// Mois suivant.
+    #[inline]
+    pub fn suivant(self) -> Mois {
+        Mois(self.0 + 1)
+    }
+
+    /// Indice brut.
+    #[inline]
+    pub fn valeur(self) -> u32 {
+        self.0
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn non_finis_refuses_a_la_construction() {
+        assert!(Euros::nouveau(f64::NAN).is_err());
+        assert!(Taux::nouveau(f64::INFINITY).is_err());
+        assert!(Poids::nouveau(f64::NEG_INFINITY).is_err());
+        assert_eq!(
+            Euros::nouveau(-0.0).map(|e| e.valeur().to_bits()),
+            Ok((-0.0f64).to_bits())
+        );
+    }
+
+    #[test]
+    fn operations_typees() {
+        let revenu = Euros::nouveau(30_000.0).unwrap();
+        let taux = Taux::nouveau(0.11).unwrap();
+        let parts = PartsFiscales::nouveau(2.0).unwrap();
+        assert_eq!((revenu * taux).valeur(), 30_000.0 * 0.11);
+        assert_eq!(revenu.par_part(parts).valeur(), 15_000.0);
+        assert_eq!(revenu.par_part(parts).fois_parts(parts), revenu);
+        assert_eq!((revenu / revenu).valeur(), 1.0);
+        assert_eq!((revenu - revenu + revenu).valeur(), 30_000.0);
+        assert_eq!(
+            Euros::nouveau(10.5)
+                .unwrap()
+                .arrondir(Arrondi::EuroInferieur)
+                .valeur(),
+            10.0
+        );
+    }
+
+    #[test]
+    fn entiers_bornes() {
+        assert!(Euros::depuis_entier(ENTIER_EXACT_MAX).is_ok());
+        assert!(Euros::depuis_entier(-ENTIER_EXACT_MAX).is_ok());
+        assert!(Euros::depuis_entier(ENTIER_EXACT_MAX + 1).is_err());
+        assert!(Euros::depuis_entier(i64::MIN).is_err());
+    }
+
+    #[test]
+    fn serialisation_refuse_les_non_finis() {
+        let infini = Euros::nouveau(f64::MAX).unwrap() + Euros::nouveau(f64::MAX).unwrap();
+        assert!(!infini.est_fini());
+        assert!(postcard::to_allocvec(&infini).is_err());
+        let octets_nan = postcard::to_allocvec(&f64::NAN).unwrap();
+        assert!(postcard::from_bytes::<Euros>(&octets_nan).is_err());
+        let ok = postcard::to_allocvec(&Euros::nouveau(1.5).unwrap()).unwrap();
+        assert_eq!(ok, 1.5f64.to_le_bytes());
+    }
+}

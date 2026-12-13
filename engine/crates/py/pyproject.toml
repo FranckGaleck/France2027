@@ -1,0 +1,14 @@
+[build-system]
+requires = ["maturin>=1.16,<2"]
+build-backend = "maturin"
+
+[project]
+name = "france2027-moteur"
+description = "Moteur de France2027 (liaison PyO3)"
+requires-python = ">=3.12"
+license = "MIT"
+dynamic = ["version"]
+
+[tool.maturin]
+module-name = "france2027_moteur"
+features = ["pyo3/extension-module"]

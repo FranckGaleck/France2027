@@ -1,0 +1,288 @@
+//! Partie, commandes, pas mensuel, sauvegarde et rejeu (D9, D10, D12).
+
+mod commun;
+
+use commun::*;
+use f27_api::etat::ColonneSortie;
+use f27_api::{Empreinte, Graine, Mois, Partie, empreinte_etat, pas_mensuel};
+use f27_core::unites::Euros;
+use serde_json::{Value, json};
+
+const TAUX_2: &str = "test.bareme.tranche_2.taux";
+const SEUIL_2: &str = "test.bareme.tranche_2.seuil";
+
+/// Partie jouée : 5 mois, commandes aux mois 1 et 3.
+fn partie_jouee(graine: u64) -> Partie {
+    let mut p = partie(graine);
+    for k in 0..5 {
+        if k == 1 {
+            p.appliquer(fixer(TAUX_2, 0.12)).unwrap();
+        }
+        if k == 3 {
+            p.appliquer(fixer(SEUIL_2, 12_000.0)).unwrap();
+            p.appliquer(fixer(TAUX_2, 0.08)).unwrap();
+        }
+        p.avancer_mois().unwrap();
+    }
+    p
+}
+
+#[test]
+fn deux_parties_identiques_memes_empreintes() {
+    let a = partie_jouee(2027);
+    let b = partie_jouee(2027);
+    assert_eq!(a.empreintes(), b.empreintes());
+    assert_eq!(a.empreintes().len(), 6);
+    let distinctes: std::collections::BTreeSet<_> = a.empreintes().iter().collect();
+    assert_eq!(distinctes.len(), 6, "chaque mois a sa propre empreinte");
+}
+
+#[test]
+fn graine_differente_empreinte_differente() {
+    assert_ne!(partie(1).empreinte().unwrap(), partie(2).empreinte().unwrap());
+}
+
+#[test]
+fn pas_mensuel_pur() {
+    let p = partie(7);
+    let avant = p.etat().clone();
+    let cmds = [fixer(TAUX_2, 0.2)];
+    let s1 = pas_mensuel(p.etat(), &cmds, p.donnees()).unwrap();
+    let s2 = pas_mensuel(p.etat(), &cmds, p.donnees()).unwrap();
+    assert_eq!(p.etat(), &avant, "l'état d'entrée n'est pas modifié");
+    assert_eq!(empreinte_etat(&s1).unwrap(), empreinte_etat(&s2).unwrap());
+    assert_eq!(s1.mois, Mois(1));
+    assert_eq!(s1.legislation.taux(TAUX_2).unwrap().valeur(), 0.2);
+    // La dernière commande l'emporte pour un même identifiant.
+    let s3 = pas_mensuel(p.etat(), &[fixer(TAUX_2, 0.2), fixer(TAUX_2, 0.3)], p.donnees()).unwrap();
+    assert_eq!(s3.legislation.taux(TAUX_2).unwrap().valeur(), 0.3);
+    // pas_mensuel revalide les commandes qu'on lui passe directement.
+    assert_eq!(
+        pas_mensuel(p.etat(), &[fixer(TAUX_2, f64::NAN)], p.donnees())
+            .unwrap_err()
+            .code(),
+        "VALEUR_NON_FINIE"
+    );
+}
+
+#[test]
+fn empreinte_ne_change_qu_au_pas() {
+    let mut p = partie(7);
+    let e0 = p.empreinte().unwrap();
+    p.appliquer(fixer(TAUX_2, 0.2)).unwrap();
+    assert_eq!(p.empreinte().unwrap(), e0);
+    assert_eq!(p.en_attente().len(), 1);
+    let e1 = p.avancer_mois().unwrap();
+    assert_ne!(e1, e0);
+    assert!(p.en_attente().is_empty());
+    assert_eq!(p.journal(), &[(Mois(0), fixer(TAUX_2, 0.2))]);
+}
+
+#[test]
+fn commandes_refusees_hors_journal() {
+    let mut p = partie(7);
+    let code = |p: &mut Partie, c| p.appliquer(c).unwrap_err().code();
+    assert_eq!(code(&mut p, fixer("test.inconnu.x", 1.0)), "PARAMETRE_INCONNU");
+    assert_eq!(
+        code(&mut p, fixer("test.comportement.elasticite", 0.3)),
+        "PARAMETRE_NON_LEGAL"
+    );
+    assert_eq!(code(&mut p, fixer("test.jeu.rythme", 4.0)), "PARAMETRE_NON_LEGAL");
+    assert_eq!(code(&mut p, fixer(TAUX_2, f64::NAN)), "VALEUR_NON_FINIE");
+    assert_eq!(code(&mut p, fixer(TAUX_2, f64::INFINITY)), "VALEUR_NON_FINIE");
+    assert_eq!(
+        code(&mut p, fixer(SEUIL_2, f64::NEG_INFINITY)),
+        "VALEUR_NON_FINIE"
+    );
+    assert!(p.journal().is_empty());
+    assert!(p.en_attente().is_empty());
+}
+
+#[test]
+fn fixer_parametre_legal_symetrique() {
+    // Mêmes contrôles à la hausse et à la baisse (neutralité, D10).
+    let mut p = partie(7);
+    p.appliquer(fixer(TAUX_2, 0.1 + 0.05)).unwrap();
+    p.appliquer(fixer(TAUX_2, 0.1 - 0.05)).unwrap();
+    p.appliquer(fixer(TAUX_2, 1.0)).unwrap();
+    p.appliquer(fixer(TAUX_2, 0.0)).unwrap();
+    assert_eq!(
+        p.appliquer(fixer(TAUX_2, 1.0 + 1e-9)).unwrap_err().code(),
+        "VALEUR_HORS_DOMAINE"
+    );
+    assert_eq!(
+        p.appliquer(fixer(TAUX_2, -1e-9)).unwrap_err().code(),
+        "VALEUR_HORS_DOMAINE"
+    );
+    p.appliquer(fixer(SEUIL_2, 10_000.0 + 2_000.0)).unwrap();
+    p.appliquer(fixer(SEUIL_2, 10_000.0 - 2_000.0)).unwrap();
+    assert_eq!(p.journal().len(), 6);
+}
+
+#[test]
+fn etat_non_fini_refuse() {
+    let p = partie(7);
+    let mut etat = p.etat().clone();
+    let infini = Euros::nouveau(f64::MAX).unwrap() + Euros::nouveau(f64::MAX).unwrap();
+    etat.sorties.colonnes.push(ColonneSortie {
+        nom: "essai_euros".into(),
+        valeurs: vec![infini],
+    });
+    assert_eq!(empreinte_etat(&etat).unwrap_err().code(), "VALEUR_NON_FINIE");
+}
+
+#[test]
+fn sauver_charger_rejouer() {
+    let mut p = partie_jouee(2027);
+    // Une commande en attente au mois courant est conservée par la sauvegarde.
+    p.appliquer(fixer(TAUX_2, 0.2)).unwrap();
+    let octets_sav = p.sauver().unwrap();
+    assert_eq!(&octets_sav[..8], b"F2027SAV");
+    assert_eq!(&octets_sav[8..10], &1u16.to_le_bytes());
+
+    let c = Partie::charger(&octets_sav, donnees()).unwrap();
+    assert_eq!(c.empreintes(), p.empreintes());
+    assert_eq!(c.journal(), p.journal());
+    assert_eq!(c.en_attente(), p.en_attente());
+    assert_eq!(c.etat(), p.etat());
+
+    let r = Partie::rejouer(&octets_sav, donnees()).unwrap();
+    assert_eq!(r.empreintes(), p.empreintes());
+    assert_eq!(r.en_attente(), p.en_attente());
+
+    // Les trois parties continuent à l'identique.
+    let mut suites: Vec<Partie> = vec![p, c, r];
+    let e: Vec<Empreinte> = suites.iter_mut().map(|x| x.avancer_mois().unwrap()).collect();
+    assert!(e.windows(2).all(|w| w[0] == w[1]));
+    // Sauver est déterministe.
+    assert_eq!(suites[0].sauver().unwrap(), suites[1].sauver().unwrap());
+}
+
+/// Décompresse, applique `f` au corps postcard brut, recompresse.
+fn alterer_corps(sav: &[u8], f: impl FnOnce(&mut Vec<u8>)) -> Vec<u8> {
+    let mut brut = miniz_oxide::inflate::decompress_to_vec_zlib(&sav[10..]).unwrap();
+    f(&mut brut);
+    let mut sortie = sav[..10].to_vec();
+    sortie.extend(miniz_oxide::deflate::compress_to_vec_zlib(&brut, 6));
+    sortie
+}
+
+#[test]
+fn rejeu_divergent_detecte() {
+    let p = partie_jouee(2027);
+    let sav = p.sauver().unwrap();
+    // Les empreintes sont en fin de corps : 6 × 32 octets. On altère celle du mois 2.
+    let alteree = alterer_corps(&sav, |b| {
+        let n = b.len();
+        b[n - 6 * 32 + 2 * 32] ^= 1;
+    });
+    // charger ne relit que l'instantané : il accepte.
+    assert!(Partie::charger(&alteree, donnees()).is_ok());
+    match Partie::rejouer(&alteree, donnees()).unwrap_err() {
+        f27_api::ErreurMoteur::RejeuDivergent {
+            mois,
+            attendue,
+            obtenue,
+        } => {
+            assert_eq!(mois, 2);
+            assert_eq!(obtenue, p.empreintes()[2]);
+            assert_ne!(attendue, obtenue);
+        }
+        autre => panic!("erreur inattendue : {autre}"),
+    }
+}
+
+#[test]
+fn sauvegardes_refusees() {
+    let p = partie_jouee(2027);
+    let sav = p.sauver().unwrap();
+    let code = |o: &[u8]| Partie::charger(o, donnees()).unwrap_err().code();
+    let code_rejeu = |o: &[u8]| Partie::rejouer(o, donnees()).unwrap_err().code();
+
+    for version in [0u16, 2, 65535] {
+        let mut v = sav.clone();
+        v[8..10].copy_from_slice(&version.to_le_bytes());
+        assert_eq!(code(&v), "VERSION_INCOMPATIBLE");
+        assert_eq!(code_rejeu(&v), "VERSION_INCOMPATIBLE");
+    }
+    let mut magique = sav.clone();
+    magique[0] = b'X';
+    assert_eq!(code(&magique), "SAUVEGARDE_INVALIDE");
+    assert_eq!(code(&sav[..9]), "SAUVEGARDE_INVALIDE");
+    assert_eq!(code(&sav[..sav.len() - 5]), "SAUVEGARDE_INVALIDE");
+    let mut zlib = sav.clone();
+    let n = zlib.len();
+    zlib[n / 2] ^= 0xFF;
+    assert_eq!(code(&zlib), "SAUVEGARDE_INVALIDE");
+    // Instantané incohérent avec son empreinte : un bit du dernier poids de ménage.
+    let instantane = alterer_corps(&sav, |b| {
+        let cible = 10.0f64.to_le_bytes();
+        let i = b.windows(8).rposition(|w| w == cible).unwrap();
+        b[i] ^= 1;
+    });
+    assert_eq!(code(&instantane), "SAUVEGARDE_INVALIDE");
+    let trop = alterer_corps(&sav, |b| b.push(0));
+    assert_eq!(code(&trop), "SAUVEGARDE_INVALIDE");
+
+    // Paquet de données différent.
+    let mut m: Value = json(MENAGES);
+    m["foyers"]["revenu_activite_euros"][0] = json!(21001);
+    let autre = f27_api::Donnees::depuis_octets(&octets(&m), PARAMS, TERRITOIRES).unwrap();
+    assert_eq!(
+        Partie::charger(&sav, autre.clone()).unwrap_err().code(),
+        "PAQUET_DIFFERENT"
+    );
+    assert_eq!(
+        Partie::rejouer(&sav, autre).unwrap_err().code(),
+        "PAQUET_DIFFERENT"
+    );
+}
+
+#[test]
+fn agregats_sans_fis001() {
+    let p = partie(2027);
+    let t = p.agregats_territoires();
+    let ids: Vec<&str> = t.iter().map(|a| a.id.as_str()).collect();
+    assert_eq!(ids, ["FR1", "FRK", "FRY"]);
+    let nombres: Vec<u32> = t.iter().map(|a| a.foyers_synthetiques).collect();
+    assert_eq!(nombres, [3, 3, 1]);
+    // Un foyer prend le poids de son ménage : le ménage 3 (95,25) a deux foyers.
+    let poids: Vec<f64> = t.iter().map(|a| a.foyers_representes.valeur()).collect();
+    assert_eq!(poids, [812.5 + 1204.0 + 10.0, 95.25 + 95.25 + 300.0, 50.0]);
+    assert!(
+        t.iter()
+            .all(|a| a.revenu_apres_ir_median_euros.is_none() && a.ir_droits_simples_total_euros.is_none())
+    );
+
+    let n = p.agregat_national();
+    assert_eq!(n.foyers_synthetiques, 7);
+    assert_eq!(n.foyers_representes.valeur(), poids[0] + poids[1] + poids[2]);
+
+    let jt: Value = serde_json::from_str(&p.agregats_territoires_json().unwrap()).unwrap();
+    assert_eq!(
+        jt[0],
+        json!({"id": "FR1", "foyers_synthetiques": 3, "foyers_representes": 2026.5,
+               "revenu_apres_ir_median_euros": null, "ir_droits_simples_total_euros": null})
+    );
+    let jn: Value = serde_json::from_str(&p.agregat_national_json().unwrap()).unwrap();
+    assert!(jn.get("id").is_none());
+    let sf: Value = serde_json::from_str(&p.sorties_foyers_json().unwrap()).unwrap();
+    assert_eq!(sf["id"], json!([1, 2, 3, 4, 5, 6, 7]));
+    assert_eq!(sf["poids"][3], json!(95.25));
+    assert_eq!(sf.as_object().unwrap().len(), 2);
+}
+
+#[test]
+fn json_des_hotes() {
+    let p = partie_jouee(2027);
+    let e: Vec<String> = serde_json::from_str(&p.empreintes_json()).unwrap();
+    assert_eq!(e.len(), 6);
+    assert_eq!(e[5], p.empreinte().unwrap().hex());
+    let j: Value = serde_json::from_str(&p.journal_json()).unwrap();
+    assert_eq!(
+        j[0],
+        json!({"mois": 1, "commande": {"type": "FixerParametreLegal", "id": TAUX_2, "valeur": 0.12}})
+    );
+    assert_eq!(j.as_array().unwrap().len(), 3);
+    assert_eq!(Graine::depuis_u64(2027).unwrap().texte(), p.graine().texte());
+}
