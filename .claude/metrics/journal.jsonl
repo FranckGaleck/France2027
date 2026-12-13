@@ -1,3 +1,4 @@
 {"type": "tache", "date": "2026-12-13", "jalon": 0, "tache": "J0-T3", "agent": "conformite", "version": "1", "modele": "sonnet", "domaine": "conformite", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-13", "jalon": 0, "tache": "J0-T1", "agent": "devops", "version": "1", "modele": "sonnet", "domaine": "outillage", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-13", "jalon": 0, "tache": "J0-T2", "agent": "architecte", "version": "1", "modele": "opus", "domaine": "architecture", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-13", "jalon": 0, "tache": "J0-T4", "agent": "directeur-jeu", "version": "1", "modele": "opus", "domaine": "game-design", "essais": 2, "verdict": "approuve"}
