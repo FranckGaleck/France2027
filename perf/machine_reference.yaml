@@ -1,8 +1,22 @@
-# Machine de référence du budget de performance (docs/spec/50-moteur.md) : la machine de Franck.
-# À renseigner avant la fin du J0. En attendant : portable milieu de gamme, 4 cœurs.
-processeur: null
-coeurs: null
-memoire_go: null
-carte_graphique: null
-systeme: null
-navigateur: null
+# Machine de référence du budget de performance (docs/spec/50-moteur.md) : la machine de Franck,
+# relevée dans le gestionnaire des tâches le 13 décembre 2026.
+type: portable
+processeur: "Intel, modèle à préciser"      # à compléter (Gestionnaire des tâches > Processeur)
+memoire_go: 16                              # 13,7 Go utilisables par Windows
+gpu_integre: "Intel Iris Xe"
+gpu_dedie: "NVIDIA GeForce RTX 4060 Laptop, 8 Go"
+disque: "SSD NVMe"
+systeme: "Windows 11, développement sous WSL2"
+navigateur: null                            # à compléter
+
+# Conséquences pour les mesures (dev-perf) :
+# 1. Mesurer sur les deux processeurs graphiques. Un portable hybride lance souvent le navigateur sur
+#    l'Iris Xe : c'est le cas le plus défavorable, et c'est lui qui fixe le budget de 60 images/s.
+# 2. La mémoire est la vraie contrainte : 93 % de la RAM était déjà occupée au relevé (navigateur,
+#    WSL2, Claude Code). Le budget de 300 Mo pour le jeu est strict ; mesurer aussi avec WSL2 ouvert.
+# 3. Le calcul du moteur n'est pas un risque sur cette machine ; le chargement et la mémoire le sont.
+contraintes:
+  images_par_seconde_min: 60
+  memoire_jeu_mo_max: 300
+  chargement_initial_mo_max: 5
+  temps_avant_interaction_s_max: 3

@@ -37,6 +37,7 @@ longue, avec compétences et justification de chaque rôle : `docs/spec/90-equip
 | `dev-perf` | Profilage et optimisation ; budget tenu sur la machine de référence | `perf/` ; ailleurs sur brief | Opus | J0 |
 | `qa` | Tests transverses, déterminisme multi-navigateurs, non-régression | `tests/`, `web/e2e/` | Opus | J0 |
 | `devops` | CI, outillage, licences des dépendances, versions bureau | `.github/`, `Makefile`, `pyproject.toml` | Sonnet | J0 |
+| `integrateur` | Revue indépendante des PR ; branches, worktrees, conflits, PR, CI, fusion, tags | git et PR (contenu des fichiers : conflits seulement) | Opus | J0 |
 | `veille` | Conseil : état de l'art | `docs/veille/` | Sonnet | J1 |
 | `conformite` | Conseil : licences, données, image, sondages, statut d'agent public | `docs/licenses.md` | Sonnet | J0 |
 | `neutralite` | Conseil avec réserve bloquante : symétrie, aucune voie gagnante par construction | `docs/neutralite/` | Opus | J0 |
@@ -82,6 +83,16 @@ l'information, des choix ou de la préparation, pas un bonus.
 5. `testeur-de-jeu` lance les robots ; `game-designer-equilibrage` ajuste coûts, délais et
    prérequis, jamais les équations.
 6. `directeur-jeu` rend son verdict sur l'expérience ; le manager sur la livraison.
+
+### Git et PR
+
+1. Le manager approuve chaque tâche et la commite (`type(portée): description`).
+2. `integrateur` crée la branche du jalon, un worktree par tâche lancée en parallèle, rapatrie les
+   tâches approuvées et règle les conflits.
+3. En fin de jalon, `integrateur` ouvre la PR, la relit en entier comme un reviewer indépendant et
+   conclut `PR APPROUVÉE` ou `PR À CORRIGER` ; les corrections repartent vers les agents auteurs.
+4. CI verte, revue approuvée, pas de réserve bloquante ni de décision réservée à l'humain :
+   `integrateur` fusionne, supprime la branche et pose le tag `j<n>`.
 
 ## Communication entre agents
 
