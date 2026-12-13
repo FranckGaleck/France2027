@@ -2,6 +2,11 @@ MIT License
 
 Copyright (c) 2026 FranckGaleck and contributors
 
+Portions Copyright (c) 2026 Andrej Karpathy (usaciv, moteur et graphismes),
+Copyright (c) 2026 Mathieu Astruc and the europeciv contributors (Europe-Civilization,
+adaptation européenne), distribués sous licence MIT : voir
+third_party/europe-civilization/LICENSE.
+
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights

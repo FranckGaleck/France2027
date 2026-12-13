@@ -168,3 +168,11 @@ OpenFisca (AGPL) reste hors du code du jeu.
 3. Avant diffusion (hors périmètre J0, rappel) : conformité des partis (`content/partis.yaml`), absence de
    sondage réel, devoir de réserve et déclaration de cumul d'activités si le jeu devient rémunéré : décisions
    de l'humain, non évaluées ici.
+
+### Contrôle en CI (`make licences`, devops, 2026-12-13)
+
+- Rust : `engine/deny.toml` (liste d'autorisations ci-dessus, aucune exception). Npm : `license-checker-rseidelsohn`
+  lancé par `npx`, sans dépendance ajoutée. Python : `pip-licenses` lancé par `uvx`, sans dépendance ajoutée.
+- Exceptions par paquet, à valider par `conformite` : npm `caniuse-lite` (CC-BY-4.0) et `lightningcss*` (MPL-2.0,
+  fichiers non modifiés, dépendance de vite, outil de build non livré) ; Python `xlrd` (métadonnée « BSD » sans
+  variante, BSD-3-Clause lu dans le paquet) ; `typing_extensions` (PSF-2.0, permissive) est autorisée.

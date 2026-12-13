@@ -6,6 +6,7 @@ from pathlib import Path
 import yaml
 from registres import (
     RACINE,
+    annotations,
     controler_episodes,
     controler_parametres,
     controler_sources,
@@ -270,3 +271,14 @@ def test_episode_source_non_verifiee_en_mode_strict(tmp_path):
     )
     ecrire(racine / "validation/episodes/IR-X.yaml", EPISODE_GELE)
     assert any("non vérifiée" in e for e in controler_episodes(racine).erreurs)
+
+
+def test_annotations_ignore_dossiers_generes(tmp_path):
+    racine = depot(tmp_path)
+    ligne = '#[mecanisme("FIS-001")]\n'
+    (racine / "engine/src/lib.rs").write_text(ligne, encoding="utf-8")
+    for exclu in ("engine/target/debug", "web/src/node_modules/x", "web/src/moteur/pkg"):
+        (racine / exclu).mkdir(parents=True)
+        (racine / exclu / "bruit.rs").write_text('#[mecanisme("ZZZ-999")]\n', encoding="utf-8")
+    trouvees = annotations(racine)
+    assert set(trouvees) == {"FIS-001"}

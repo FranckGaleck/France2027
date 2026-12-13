@@ -20,6 +20,20 @@ make check
 claude            # puis /jalon 0
 ```
 
+### Prérequis locaux hors dépôt
+
+- **Rust** : `rustup` ; la chaîne est épinglée par `engine/rust-toolchain.toml` (cible `wasm32-unknown-unknown`
+  incluse). Outils : `cargo install wasm-bindgen-cli --version 0.2.130 --locked` (la même version que la dépendance
+  `wasm-bindgen`) et `cargo install cargo-deny --locked`.
+- **Compilateur C** (requis par maturin et par certaines dépendances) : `sudo apt install build-essential`. Sans les
+  droits administrateur, un contournement : un lien `cc` vers un compilateur existant dans `~/.local/bin`.
+- **Node 22** : `source ~/.nvm/nvm.sh && nvm use` (version dans `.nvmrc`), puis `cd web && npm ci`.
+- **Playwright** : `cd web && npx playwright install chromium firefox webkit`. WebKit exige des bibliothèques
+  système : `sudo npx playwright install-deps webkit`. Sans ces droits, extraire les bibliothèques dans un dossier
+  utilisateur et lancer les tests avec `LD_LIBRARY_PATH=$HOME/.local/pwlibs/usr/lib/x86_64-linux-gnu make e2e`.
+- Commandes utiles : `make wasm` (moteur en WebAssembly), `make py` (module Python, à relancer après chaque
+  `uv sync` qui le désinstalle), `make dev` (serveur de l'interface), `make e2e`, `make licences`.
+
 ## Licences
 
 Code sous licence MIT. Le code repris d'Europe-Civilization (`third_party/europe-civilization/`)

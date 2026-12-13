@@ -260,6 +260,8 @@ def charger_fiches(racine: Path = RACINE) -> dict[str, dict]:
 
 DOSSIERS_CODE = ("engine", "pipeline", "calibrage", "validation", "playtest", "web/src")
 EXTENSIONS_CODE = {".rs", ".py", ".ts", ".tsx"}
+# Dossiers générés ou tiers : jamais parcourus (compilation Rust, dépendances npm, environnements Python).
+DOSSIERS_EXCLUS = {"target", "node_modules", ".venv", "__pycache__", "pkg"}
 
 
 def annotations(racine: Path = RACINE) -> dict[str, list[Path]]:
@@ -270,6 +272,8 @@ def annotations(racine: Path = RACINE) -> dict[str, list[Path]]:
             continue
         for chemin in dossier.rglob("*"):
             if chemin.suffix not in EXTENSIONS_CODE or not chemin.is_file():
+                continue
+            if DOSSIERS_EXCLUS.intersection(chemin.relative_to(racine).parts):
                 continue
             for m in MOTIF_ANNOTATION.finditer(chemin.read_text(encoding="utf-8", errors="ignore")):
                 trouvees.setdefault(m.group(1) or m.group(2), []).append(chemin)
