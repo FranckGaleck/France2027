@@ -55,4 +55,6 @@ Ligne d'avancement après chaque verdict : `Tâche k/N (<agent>) — APPROUVÉ` 
    `make agents-stats`, ADR, rapport de validation, rapport des robots, mesures de performance,
    écarts à la spec, questions ouvertes.
 5. Attends la CI ; si elle échoue, confie la correction à l'agent concerné.
-6. CI verte : donne le lien de la PR. Ne pousse jamais sur `main`.
+6. CI verte, sans réserve bloquante ni décision réservée à l'humain : fusionne la PR, supprime la
+   branche, mets `main` à jour en local et donne le lien. Sinon, explique ce qui bloque et
+   attends l'humain. Ne pousse jamais directement sur `main`.

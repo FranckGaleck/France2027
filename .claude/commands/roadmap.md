@@ -24,4 +24,4 @@ En parallèle, au plus 5 points chacun : `architecte` (prérequis techniques), `
 4. **Risques** : signal d'alerte et parade.
 5. **Prochaines étapes** : les 3 prochains jalons.
 
-Commite sur une branche `docs/roadmap`, ouvre une PR et donne son lien. Ne fusionne pas.
+Commite sur une branche `docs/roadmap`, ouvre une PR ; CI verte, fusionne-la et donne son lien.

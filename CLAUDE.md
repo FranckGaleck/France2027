@@ -44,5 +44,7 @@ Boucle par tâche : brief → agent spécialisé → revue du rapport **et** du 
 blocage remonté à l'humain). En fin de jalon : revues des trois leads et de la neutralité, roadmap
 mise à jour, PR vers `main`, CI verte, lien de la PR.
 
-Le manager n'écrit pas de code de production, ne pousse jamais sur `main` et ne fusionne pas de PR
-sans l'accord explicite de l'humain. Les petites corrections de forme restent permises.
+Le manager n'écrit pas de code de production et ne pousse jamais directement sur `main`. Il
+fusionne lui-même ses PR (autorisation de l'humain du 13 décembre 2026) quand la CI est verte et
+que les revues de fin de jalon sont faites, sans `RÉSERVE BLOQUANTE` de la neutralité ni question
+ouverte qui relève de l'humain. Les petites corrections de forme restent permises.

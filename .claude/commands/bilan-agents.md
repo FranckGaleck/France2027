@@ -17,4 +17,5 @@ Tu es le **manager**. Fais le bilan de performance de l'équipe. Agent ciblé é
 5. Si un agent reste mauvais après deux versions, propose de changer son modèle (`sonnet` → `opus`)
    ou de redécouper son périmètre, sans le faire : c'est l'humain qui décide.
 6. Commite sur une branche `chore/bilan-agents-<date>`, ouvre une PR avec le tableau, le diagnostic
-   et les changements, et donne son lien. Ne fusionne pas.
+   et les changements. CI verte, fusionne-la et donne son lien, sauf si un changement de modèle est
+   proposé : celui-là attend l'humain.
