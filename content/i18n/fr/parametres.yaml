@@ -1,0 +1,229 @@
+# GÉNÉRÉ par `make i18n` (tools/i18n_generer.py) depuis le champ `libelle` de params/.
+# Ne s'édite jamais à la main (ADR 0008, point 1.4) : pour changer un libellé, modifier le registre.
+parametres:
+  comportement:
+    eri:
+      ensemble: Élasticité du revenu imposable au taux de rétention, ensemble des ménages
+      top1: Élasticité du revenu imposable au taux de rétention, 1 % le plus aisé
+  fiscal:
+    ir:
+      abattement_age:
+        montant_1: Abattement des personnes âgées, montant plein par personne éligible
+        montant_2: Abattement des personnes âgées, demi-montant par personne éligible
+        seuil_1: Abattement des personnes âgées, revenu net global maximal ouvrant droit au montant plein
+        seuil_2: Abattement des personnes âgées, revenu net global maximal ouvrant droit au demi-montant
+      abattement_pensions:
+        minimum: Abattement de 10 % sur les pensions, minimum par pensionné
+        plafond: Abattement de 10 % sur les pensions, plafond par foyer
+        taux: Abattement sur les pensions et retraites, taux
+      abattement_salaires:
+        minimum: Déduction forfaitaire de 10 % sur les salaires, minimum par personne
+        plafond: Déduction forfaitaire de 10 % sur les salaires, plafond par personne
+        taux: Déduction forfaitaire pour frais professionnels sur les traitements et salaires, taux
+      bareme:
+        tranche_1:
+          seuil: Barème de l'IR, borne inférieure de la tranche 1 (revenu imposable par part)
+          taux: Barème de l'IR, taux marginal de la tranche 1
+        tranche_2:
+          seuil: Barème de l'IR, borne inférieure de la tranche 2 (revenu imposable par part)
+          taux: Barème de l'IR, taux marginal de la tranche 2
+        tranche_3:
+          seuil: Barème de l'IR, borne inférieure de la tranche 3 (revenu imposable par part)
+          taux: Barème de l'IR, taux marginal de la tranche 3
+        tranche_4:
+          seuil: Barème de l'IR, borne inférieure de la tranche 4 (revenu imposable par part)
+          taux: Barème de l'IR, taux marginal de la tranche 4
+        tranche_5:
+          seuil: Barème de l'IR, borne inférieure de la tranche 5 (revenu imposable par part)
+          taux: Barème de l'IR, taux marginal de la tranche 5
+      decote:
+        plafond_couple: Décote, montant forfaitaire des couples soumis à imposition commune
+        plafond_personne_seule: Décote, montant forfaitaire des personnes seules (célibataires, divorcées, veuves)
+        taux: Décote, fraction de l'impôt retranchée du montant forfaitaire
+      outre_mer:
+        gmr:
+          plafond: Réfaction outre-mer, plafond pour la Guadeloupe, la Martinique et La Réunion
+          taux: Réfaction outre-mer, taux pour la Guadeloupe, la Martinique et La Réunion
+        guyane_mayotte:
+          plafond: Réfaction outre-mer, plafond pour la Guyane et Mayotte
+          taux: Réfaction outre-mer, taux pour la Guyane et Mayotte
+      qf:
+        majoration_ancien_parent_isole: Quotient familial, demi-part des personnes seules ayant élevé seules un
+          enfant pendant au moins cinq ans (case L)
+        majoration_enfant_rang_1_2: Quotient familial, majoration par enfant à charge pour chacun des deux premiers
+          enfants
+        majoration_enfant_rang_3_plus: Quotient familial, majoration par enfant à charge à partir du troisième
+        majoration_parent_isole: Quotient familial, demi-part des personnes vivant seules qui assument seules la
+          charge d'au moins un enfant (case T)
+        parts_base_couple: Quotient familial, parts de base d'un couple marié ou pacsé (et d'un veuf avec enfant
+          à charge)
+        parts_base_personne_seule: Quotient familial, parts de base d'une personne seule (célibataire, divorcée,
+          séparée, veuve sans enfant à charge)
+        plafond_ancien_parent_isole: Plafond de l'avantage procuré par la demi-part des personnes seules ayant élevé
+          un enfant (case L)
+        plafond_demi_part: Plafond de l'avantage en impôt procuré par chaque demi-part excédant les parts de base
+        plafond_parent_isole: Plafond de l'avantage procuré par les deux premières demi-parts d'un parent isolé
+          (case T)
+        reduction_complementaire_veuf: Réduction d'impôt complémentaire maximale des veufs ayant au moins un enfant
+          à charge en cas de plafonnement
+  ia:
+    ptf:
+      gain_10ans: Gain de productivité globale des facteurs dû à l'IA sur 10 ans
+  jeu:
+    arbres:
+      delai_preparation_intermediaire_mois: Délai de préparation d'un nœud intermédiaire, du déblocage au nœud prêt
+      delai_preparation_profond_mois: Délai de préparation d'un nœud profond, du déblocage au nœud prêt
+      delai_preparation_racine_mois: Délai de préparation d'un nœud racine, du déblocage au nœud prêt
+    calendrier:
+      decret_point_indice_mois: Mois civil de la carte de décret annuelle « point d'indice de la fonction publique »
+        (D2), effet au 1er janvier suivant
+      decret_smic_mois: Mois civil de la carte de décret annuelle « revalorisation du SMIC » (D1), effet au 1er
+        janvier suivant
+      demo_indice_fin: Indice du moteur où s'arrête la démo publique (ouverture du bilan d'étape, après le mois
+        de jeu 12)
+      depart_annee: Année civile du mois de jeu 1 (départ de la partie, lendemain de la présidentielle fictive)
+      depart_mois: Mois civil du mois de jeu 1 (1 = janvier ; 6 = juin)
+      mois_session_extraordinaire: Mois civil où le joueur peut ouvrir une session extraordinaire (une place à l'ordre
+        du jour)
+      texte_budgetaire_mois_depot: Mois civil du dépôt du texte budgétaire annuel (seul mois où il peut être déposé)
+      texte_budgetaire_mois_vote: Mois civil du vote (ou du 49.3) du texte budgétaire annuel ; entrée en vigueur
+        au 1er janvier suivant
+    capacite_administrative:
+      delai_gain_c3_mois: Délai entre le déblocage de C3 et l'arrivée de sa capacité
+      delai_gain_c4_mois: Délai entre le déblocage de C4 et l'arrivée de sa capacité
+      depart: Capacité administrative au lancement (points de dispositifs nouveaux que l'État peut mettre en place
+        en même temps)
+      duree_mise_en_oeuvre_intermediaire_mois: Durée d'occupation de la capacité par un instrument d'un nœud intermédiaire
+        pendant sa mise en œuvre
+      duree_mise_en_oeuvre_profond_mois: Durée d'occupation de la capacité par un instrument d'un nœud profond pendant
+        sa mise en œuvre
+      duree_mise_en_oeuvre_racine_mois: Durée d'occupation de la capacité par un instrument d'un nœud racine pendant
+        sa mise en œuvre
+      gain_noeud: Capacité ajoutée par chacun des nœuds C3 (numérisation) et C4 (recrutement) de l'arbre commun
+      occupation_circuit_nouveau: Occupation d'un instrument qui crée un dispositif avec un circuit de gestion nouveau
+      occupation_noeud_preparation: Occupation de tout nœud pendant son délai de préparation
+      occupation_reglage: Occupation d'un instrument qui modifie taux, montants, seuils, durées ou dates d'un dispositif
+        existant
+      occupation_regle_nouvelle: Occupation d'un instrument qui ajoute une règle ou une catégorie nouvelle à un
+        dispositif existant
+      plafond: Plafond de la capacité administrative au J1 (départ plus C3 plus C4)
+    capital_politique:
+      cout_49_3_base: Coût de base du recours au 49.3 sur un texte (hors composante de voix manquantes)
+      cout_49_3_plafond: Coût maximal du recours au 49.3 (base plus composante de voix manquantes)
+      cout_noeud_intermediaire: Coût de déblocage d'un nœud de rang intermédiaire (toutes les voies et l'arbre commun)
+      cout_noeud_profond: Coût de déblocage d'un nœud de rang profond (toutes les voies)
+      cout_noeud_racine: Coût de déblocage d'un nœud de rang racine (toutes les voies et l'arbre commun)
+      cout_session_extraordinaire: Coût de l'ouverture de la session extraordinaire de juillet (ouvre une place
+        à l'ordre du jour)
+      cout_texte_budgetaire_base: Coût de base du dépôt du texte budgétaire annuel ou de sa reprise (texte obligatoire)
+      cout_texte_loi_base: Coût de base du dépôt d'un texte de loi hors budget annuel (loi de finances rectificative
+        ou texte ordinaire), hors rejet prévu et ralliement
+      depart: Capital politique au lancement de la partie (indice 0, lendemain de la présidentielle fictive)
+      gain_mensuel_max: Gain mensuel de capital politique à la popularité la plus haute (borne haute de la fonction
+        popularité → gain)
+      gain_mensuel_min: Gain mensuel de capital politique à la popularité la plus basse (borne basse de la fonction
+        popularité → gain)
+      gain_objectifs_total: Gain total réparti entre les objectifs de lancement déclarés, versé une fois par objectif
+        atteint
+      gain_popularite_basse: Popularité publiée à laquelle le gain mensuel vaut gain_mensuel_min (borne basse de
+        la conversion)
+      gain_popularite_haute: Popularité publiée à partir de laquelle le gain mensuel vaut gain_mensuel_max (borne
+        haute de la conversion)
+      gain_texte_adopte: Gain ponctuel quand un texte est adopté par un vote (pas par le 49.3), quel que soit le
+        texte
+      plafond: Plafond du capital politique (empêche la thésaurisation ; les gains au-delà sont perdus)
+      plafond_apres_censure: Capital politique maximal après l'adoption d'une motion de censure (le capital devient
+        le minimum de sa valeur et de ce plafond)
+      plancher: Plancher du capital politique (aucune action ne le fait passer en dessous ; une action trop chère
+        est refusée)
+      ralliement_base: Coût minimal du ralliement d'un groupe sans concession (groupe le plus proche du texte)
+      ralliement_plafond: Coût maximal du ralliement d'un groupe sans concession
+      rejet_prevu_plafond_decret: Plafond de la composante de rejet prévu d'une option de décret
+      rejet_prevu_plafond_texte: Plafond de la composante de rejet prévu d'un texte (tout texte, toute mesure, tout
+        sens)
+    etudes:
+      delai_base_mois: Délai de rendu d'une étude d'évaluation sans le nœud C1 (mois entre le lancement et le rendu)
+      delai_c1_mois: Délai de rendu d'une étude d'évaluation avec le nœud C1 (mois entre le lancement et le rendu)
+    objectifs:
+      nombre_max: Nombre maximal d'objectifs de lancement que le joueur déclare
+    parlement:
+      duree_par_levier_supplementaire_mois: Allongement de l'examen d'un texte de loi par levier au-delà du premier
+        (hors session extraordinaire et crise K1)
+      duree_texte_budgetaire_reprise_mois: Durée d'examen du texte budgétaire de reprise déposé après une loi spéciale
+        sur le budget de l'État
+      duree_texte_court_mois: Durée d'examen d'un texte de loi en session extraordinaire de juillet ou pendant le
+        compte à rebours d'une crise K1
+      duree_texte_loi_base_mois: Durée d'examen d'un texte de loi à un levier, hors session extraordinaire et hors
+        crise K1 (mois de séance du dépôt au vote)
+      leviers_max_texte: Nombre maximal de leviers ou d'instruments dans un texte de loi hors budget annuel (loi
+        de finances rectificative ou texte ordinaire)
+      mois_sans_depot_apres_censure: Nombre de mois pendant lesquels aucun texte ne peut être déposé après l'adoption
+        d'une motion de censure
+      recours_49_3_par_texte: Nombre maximal de recours au 49.3 sur un même texte (texte budgétaire compris)
+      recours_49_3_texte_ordinaire_par_session: Nombre de recours au 49.3 permis par session pour les textes ordinaires
+        (les lois de finances n'y sont pas soumises)
+    places_ordre_du_jour:
+      session_extraordinaire: Places ouvertes par la session extraordinaire de juillet
+      session_ordinaire: Places pour les textes ordinaires en navette en même temps pendant la session ordinaire
+        (octobre à juin)
+      texte_budgetaire: Place réservée au texte budgétaire, hors des places ordinaires, du dépôt à l'adoption
+  logement:
+    aides:
+      capture_loyers: Part des aides au logement capturée par les loyers
+    offre:
+      elasticite_prix: Élasticité-prix de l'offre de logements, moyenne France
+    prix:
+      elasticite_nombre: Élasticité du prix des logements à leur nombre
+  macro:
+    multiplicateur:
+      depense:
+        an1: Multiplicateur de dépense publique, première année, France
+  mobilite:
+    benefices:
+      semi_elasticite: Semi-élasticité des bénéfices déclarés au taux d'IS
+    hauts_revenus:
+      etrangers: Élasticité de migration des hauts revenus étrangers au taux net
+      nationaux: Élasticité de migration des hauts revenus nationaux au taux net
+    ide:
+      semi_elasticite: Semi-élasticité de l'investissement direct étranger au taux effectif
+  politique:
+    assemblee_depart:
+      sieges:
+        centre_liberal: Sièges de la famille centre libéral dans l'Assemblée de départ
+        divers: Sièges du bloc sans famille (groupe hétérogène, non-inscrits, sièges vacants) dans l'Assemblée de
+          départ
+        droite: Sièges de la famille droite dans l'Assemblée de départ
+        droite_nationale: Sièges de la famille droite nationale dans l'Assemblée de départ
+        ecologistes: Sièges de la famille écologiste dans l'Assemblée de départ
+        gauche_radicale: Sièges de la famille gauche radicale dans l'Assemblée de départ
+        sociale_democratie: Sièges de la famille sociale-démocrate dans l'Assemblée de départ
+        souverainistes: Sièges de la famille souverainiste dans l'Assemblée de départ
+    mobilisation:
+      seuil: Seuil de rejet d'une base (perte perçue moyenne, en multiples de la perte de référence) qui déclenche
+        un appel à mobiliser, commun à toutes les bases
+    opinion:
+      aversion_perte: Coefficient d'aversion à la perte (une perte pèse lambda fois un gain égal) dans la perception
+        d'une mesure
+      horizon_rejet: Horizon h sur lequel la variation de revenu d'une mesure est perçue, à partir de sa date d'effet
+      perception_solde: Poids du solde public perçu (part du foyer dans la variation du solde, clé proportionnelle
+        au revenu) dans la variation perçue d'une mesure
+      perte_reference: Perte de référence (part du revenu disponible, après aversion à la perte) qui sert d'unité
+        d'intensité du rejet
+      retention_mensuelle_rejet: Part du stock de rejet (et du stock de gain perçu) d'une mesure qui subsiste d'un
+        mois au suivant
+      revenu_plancher: Plancher du revenu disponible de référence d'un foyer dans le calcul de la variation relative
+    popularite:
+      borne_basse: Borne basse de calcul de la popularité d'un segment
+      borne_haute: Borne haute de calcul de la popularité d'un segment
+      depart: Popularité de l'exécutif au départ (part des adultes satisfaits), au lendemain de la présidentielle
+        fictive
+      niveau_long_terme: Niveau vers lequel revient la popularité de l'exécutif sans mesure nouvelle (fin de l'état
+        de grâce)
+      retention_mensuelle_etat_de_grace: Part de l'écart entre la popularité structurelle et son niveau de long
+        terme qui subsiste d'un mois au suivant
+      sensibilite_solde_percu: Points de popularité d'un segment par unité de solde perçu des mesures (POL-001)
+    sondage:
+      taille_echantillon: Taille de l'échantillon du sondage mensuel de popularité (projection du modèle)
+  retraites:
+    age_legal:
+      effet_activite: Effet d'un recul de 2 ans de l'âge légal sur l'activité des personnes concernées

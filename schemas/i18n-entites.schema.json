@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Entités nommées d'une langue",
+  "description": "content/i18n/<langue>/entites.yaml (ADR 0008, point 4). nom est la forme nue ; genre, nombre et elision (grammaire de la langue) servent à calculer les formes defini, de, a et lieu ; formes écrit une surcharge. nom peut être null (à traduire) dans une langue en_cours. genre, nombre et elision sont obligatoires en fr (contrôlé par tools/check_i18n.py).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "partis": {"$ref": "#/$defs/categorie"},
+    "territoires": {"$ref": "#/$defs/categorie"},
+    "segments": {"$ref": "#/$defs/categorie"},
+    "institutions": {"$ref": "#/$defs/categorie"},
+    "personnages": {"$ref": "#/$defs/categorie"},
+    "ecoles": {"$ref": "#/$defs/categorie"}
+  },
+  "$defs": {
+    "categorie": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[A-Za-z0-9_]+$"},
+      "additionalProperties": {"$ref": "#/$defs/entite"}
+    },
+    "entite": {
+      "type": "object",
+      "required": ["nom"],
+      "additionalProperties": false,
+      "properties": {
+        "nom": {"type": ["string", "null"]},
+        "genre": {"enum": ["m", "f"]},
+        "nombre": {"enum": ["s", "p"]},
+        "elision": {"type": "boolean"},
+        "formes": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "defini": {"type": "string"},
+            "de": {"type": "string"},
+            "a": {"type": "string"},
+            "lieu": {"type": "string"}
+          }
+        }
+      }
+    }
+  }
+}

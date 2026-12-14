@@ -1,0 +1,180 @@
+parametres:
+  comportement:
+    eri:
+      ensemble: null
+      top1: null
+  fiscal:
+    ir:
+      abattement_age:
+        montant_1: null
+        montant_2: null
+        seuil_1: null
+        seuil_2: null
+      abattement_pensions:
+        minimum: null
+        plafond: null
+        taux: null
+      abattement_salaires:
+        minimum: null
+        plafond: null
+        taux: null
+      bareme:
+        tranche_1:
+          seuil: null
+          taux: null
+        tranche_2:
+          seuil: null
+          taux: null
+        tranche_3:
+          seuil: null
+          taux: null
+        tranche_4:
+          seuil: null
+          taux: null
+        tranche_5:
+          seuil: null
+          taux: null
+      decote:
+        plafond_couple: null
+        plafond_personne_seule: null
+        taux: null
+      outre_mer:
+        gmr:
+          plafond: null
+          taux: null
+        guyane_mayotte:
+          plafond: null
+          taux: null
+      qf:
+        majoration_ancien_parent_isole: null
+        majoration_enfant_rang_1_2: null
+        majoration_enfant_rang_3_plus: null
+        majoration_parent_isole: null
+        parts_base_couple: null
+        parts_base_personne_seule: null
+        plafond_ancien_parent_isole: null
+        plafond_demi_part: null
+        plafond_parent_isole: null
+        reduction_complementaire_veuf: null
+  ia:
+    ptf:
+      gain_10ans: null
+  jeu:
+    arbres:
+      delai_preparation_intermediaire_mois: null
+      delai_preparation_profond_mois: null
+      delai_preparation_racine_mois: null
+    calendrier:
+      decret_point_indice_mois: null
+      decret_smic_mois: null
+      demo_indice_fin: null
+      depart_annee: null
+      depart_mois: null
+      mois_session_extraordinaire: null
+      texte_budgetaire_mois_depot: null
+      texte_budgetaire_mois_vote: null
+    capacite_administrative:
+      delai_gain_c3_mois: null
+      delai_gain_c4_mois: null
+      depart: null
+      duree_mise_en_oeuvre_intermediaire_mois: null
+      duree_mise_en_oeuvre_profond_mois: null
+      duree_mise_en_oeuvre_racine_mois: null
+      gain_noeud: null
+      occupation_circuit_nouveau: null
+      occupation_noeud_preparation: null
+      occupation_reglage: null
+      occupation_regle_nouvelle: null
+      plafond: null
+    capital_politique:
+      cout_49_3_base: null
+      cout_49_3_plafond: null
+      cout_noeud_intermediaire: null
+      cout_noeud_profond: null
+      cout_noeud_racine: null
+      cout_session_extraordinaire: null
+      cout_texte_budgetaire_base: null
+      cout_texte_loi_base: null
+      depart: null
+      gain_mensuel_max: null
+      gain_mensuel_min: null
+      gain_objectifs_total: null
+      gain_popularite_basse: null
+      gain_popularite_haute: null
+      gain_texte_adopte: null
+      plafond: null
+      plafond_apres_censure: null
+      plancher: null
+      ralliement_base: null
+      ralliement_plafond: null
+      rejet_prevu_plafond_decret: null
+      rejet_prevu_plafond_texte: null
+    etudes:
+      delai_base_mois: null
+      delai_c1_mois: null
+    objectifs:
+      nombre_max: null
+    parlement:
+      duree_par_levier_supplementaire_mois: null
+      duree_texte_budgetaire_reprise_mois: null
+      duree_texte_court_mois: null
+      duree_texte_loi_base_mois: null
+      leviers_max_texte: null
+      mois_sans_depot_apres_censure: null
+      recours_49_3_par_texte: null
+      recours_49_3_texte_ordinaire_par_session: null
+    places_ordre_du_jour:
+      session_extraordinaire: null
+      session_ordinaire: null
+      texte_budgetaire: null
+  logement:
+    aides:
+      capture_loyers: null
+    offre:
+      elasticite_prix: null
+    prix:
+      elasticite_nombre: null
+  macro:
+    multiplicateur:
+      depense:
+        an1: null
+  mobilite:
+    benefices:
+      semi_elasticite: null
+    hauts_revenus:
+      etrangers: null
+      nationaux: null
+    ide:
+      semi_elasticite: null
+  politique:
+    assemblee_depart:
+      sieges:
+        centre_liberal: null
+        divers: null
+        droite: null
+        droite_nationale: null
+        ecologistes: null
+        gauche_radicale: null
+        sociale_democratie: null
+        souverainistes: null
+    mobilisation:
+      seuil: null
+    opinion:
+      aversion_perte: null
+      horizon_rejet: null
+      perception_solde: null
+      perte_reference: null
+      retention_mensuelle_rejet: null
+      revenu_plancher: null
+    popularite:
+      borne_basse: null
+      borne_haute: null
+      depart: null
+      niveau_long_terme: null
+      retention_mensuelle_etat_de_grace: null
+      sensibilite_solde_percu: null
+    sondage:
+      taille_echantillon: null
+  retraites:
+    age_legal:
+      effet_activite: null

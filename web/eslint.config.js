@@ -13,6 +13,37 @@ export default tseslint.config(
     },
   },
   {
+    // Texte en dur dans le JSX (ADR 0008, point 7.5) : toute chaîne affichée passe par une clé de traduction.
+    // Avertissement tant que l'interface existante n'est pas migrée (tâche J1-I18N-2), puis erreur.
+    files: ["src/**/*.tsx"],
+    ignores: ["src/i18n/**", "src/**/*.test.tsx"],
+    rules: {
+      "no-restricted-syntax": [
+        "warn",
+        {
+          selector: "JSXText[value=/\\S/]",
+          message: "Texte en dur dans le JSX : utiliser une clé de traduction, t(\"...\") (ADR 0008, point 7.5).",
+        },
+        {
+          selector: "JSXElement > JSXExpressionContainer > Literal[value=/[A-Za-z\\u00C0-\\u024F]/]",
+          message: "Chaîne en dur dans le JSX : utiliser une clé de traduction (ADR 0008, point 7.5).",
+        },
+        {
+          selector: "JSXAttribute[name.name=/^(aria-label|title|alt|placeholder)$/] > Literal",
+          message: "Attribut accessible en dur (aria-label, title, alt, placeholder) : utiliser une clé de traduction (ADR 0008, point 7.5).",
+        },
+        {
+          selector: "JSXAttribute[name.name=/^(aria-label|title|alt|placeholder)$/] > JSXExpressionContainer > Literal",
+          message: "Attribut accessible en dur (aria-label, title, alt, placeholder) : utiliser une clé de traduction (ADR 0008, point 7.5).",
+        },
+        {
+          selector: "JSXAttribute[name.name=/^(aria-label|title|alt|placeholder)$/] > JSXExpressionContainer > TemplateLiteral",
+          message: "Attribut accessible en dur (aria-label, title, alt, placeholder) : utiliser une clé de traduction (ADR 0008, point 7.5).",
+        },
+      ],
+    },
+  },
+  {
     // Déterminisme (ADR 0003, D6) : dans le pont du moteur, aucun calcul flottant du navigateur, aucune heure,
     // aucun aléa. Ailleurs dans web/, Math sert à la mise en forme et au dessin (hexagones de la carte), jamais à
     // calculer une grandeur économique. Le dossier généré src/moteur/pkg est ignoré (voir plus haut).
@@ -48,6 +79,15 @@ export default tseslint.config(
         {
           selector: "AssignmentExpression[operator='**=']",
           message: "Interdit dans src/moteur : l'opérateur **= (puissance du navigateur, D6).",
+        },
+        // Ordre de jeu indépendant de la langue (ADR 0008, point 5.2).
+        {
+          selector: "CallExpression[callee.property.name='localeCompare']",
+          message: "Interdit dans src/moteur : localeCompare dépend de la langue (ADR 0008, point 5.2).",
+        },
+        {
+          selector: "MemberExpression[object.name='Intl'][property.name='Collator']",
+          message: "Interdit dans src/moteur : Intl.Collator dépend de la langue (ADR 0008, point 5.2).",
         },
       ],
     },

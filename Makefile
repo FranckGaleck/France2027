@@ -1,4 +1,4 @@
-.PHONY: help install check test lint valider data data-check perf robots agents-stats wasm py dev e2e licences licences-rust licences-npm licences-python check-commits
+.PHONY: help install check test lint valider data data-check perf robots agents-stats wasm py dev e2e licences licences-rust licences-npm licences-python check-commits i18n i18n-squelette
 
 UV ?= uv
 # Machine à mémoire limitée (WSL2 ~6 Go) : limiter la compilation Rust en parallèle.
@@ -16,12 +16,19 @@ help: ## Liste des commandes
 install: ## Installe les dépendances Python
 	$(UV) sync
 
-check: ## Vérifications rapides : registres, traçabilité, tests des outils
+check: ## Vérifications rapides : registres, traçabilité, catalogues i18n, tests des outils
 	$(PY) tools/check_params.py
 	$(PY) tools/check_sources.py
 	$(PY) tools/check_tracabilite.py
 	$(PY) tools/check_criteres.py
+	$(PY) tools/check_i18n.py
 	$(UV) run pytest tests/tools
+
+i18n: ## Génère libellés fr des paramètres, types des clés (cles.gen.ts), catalogues compilés (build/i18n) et pseudo-langue xx
+	$(PY) tools/i18n_generer.py
+
+i18n-squelette: ## Ajoute dans les langues autres que fr les clés absentes, avec null (à traduire)
+	$(PY) tools/i18n_generer.py --squelette
 
 check-commits: ## Messages de commit de la branche (type(portée): description) depuis BASE (main par défaut)
 	$(PY) tools/check_commits.py $(or $(BASE),main) HEAD

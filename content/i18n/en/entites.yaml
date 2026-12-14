@@ -1,0 +1,8 @@
+# Entités nommées (ADR 0008, point 4). Rempli par narrative-designer (J1-I18N-4) ; les noms des partis attendent
+# le choix de l'humain (ADR 0006, point 12). En en, `make i18n-squelette` ajoute les identifiants de fr avec nom: null.
+partis: {}
+territoires: {}
+segments: {}
+institutions: {}
+personnages: {}
+ecoles: {}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Langues du jeu",
+  "description": "content/i18n/langues.yaml (ADR 0008, points 1.1 et 7.2). fr est la langue de référence. publiee : aucun null dans ses catalogues, proposée par le sélecteur du build public. en_cours : null permis (à traduire), repli sur fr à l'exécution.",
+  "type": "object",
+  "required": ["langues"],
+  "additionalProperties": false,
+  "properties": {
+    "langues": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"pattern": "^[a-z]{2}$"},
+      "additionalProperties": {
+        "type": "object",
+        "required": ["nom", "etat"],
+        "additionalProperties": false,
+        "properties": {
+          "nom": {"type": "string", "minLength": 1},
+          "etat": {"enum": ["publiee", "en_cours"]},
+          "reference": {"type": "boolean"}
+        }
+      }
+    }
+  }
+}

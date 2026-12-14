@@ -1,0 +1,4 @@
+# Écrans, boutons, messages, erreurs, refus et formats (ADR 0008, point 1.1). fr définit les clés.
+# Squelette : les écrans existants migrent ici dans la tâche J1-I18N-2 (carte/textes.ts, erreurs du moteur).
+langue:
+  nom: "Français"
