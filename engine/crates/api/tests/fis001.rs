@@ -976,28 +976,40 @@ fn variante_2025_par_commandes() {
     );
 }
 
-/// Appliquer +δ puis −δ rend exactement l'état et l'empreinte d'une partie sans commande.
+/// Appliquer +δ puis −δ, ou −δ puis +δ, rend exactement la législation de départ, puis l'état, les sorties
+/// et l'empreinte d'une partie sans commande au même mois : les deux ordres, pour chaque paramètre.
 #[test]
 fn symetrie_hausse_baisse() {
-    for (id, haut, bas) in [
-        (TAUX_2, 0.11 + 0.02, 0.11),
-        (SEUIL_2, 11_497.0 + 1_000.0, 11_497.0),
-        ("fiscal.ir.qf.plafond_demi_part", 1_791.0 - 500.0, 1_791.0),
-        ("fiscal.ir.qf.majoration_enfant_rang_1_2", 0.5 + 0.25, 0.5),
-        ("fiscal.ir.decote.taux", 0.4525 - 0.1, 0.4525),
+    for (id, depart, delta) in [
+        (TAUX_2, 0.11, 0.02),
+        (SEUIL_2, 11_497.0, 1_000.0),
+        ("fiscal.ir.qf.plafond_demi_part", 1_791.0, 500.0),
+        ("fiscal.ir.qf.majoration_enfant_rang_1_2", 0.5, 0.25),
+        ("fiscal.ir.decote.taux", 0.4525, 0.1),
     ] {
-        let mut temoin = partie(4);
-        let mut p = partie(4);
-        p.appliquer(fixer(id, haut)).unwrap();
-        p.avancer_mois().unwrap();
-        assert_ne!(p.sorties_foyers(), temoin.sorties_foyers(), "{id} : sans effet ?");
-        p.appliquer(fixer(id, bas)).unwrap();
-        p.avancer_mois().unwrap();
-        temoin.avancer_mois().unwrap();
-        temoin.avancer_mois().unwrap();
-        assert_eq!(p.etat().legislation, temoin.etat().legislation, "{id}");
-        assert_eq!(p.etat().sorties, temoin.etat().sorties, "{id}");
-        assert_eq!(p.empreinte().unwrap(), temoin.empreinte().unwrap(), "{id}");
+        for (ordre, signe) in [("+δ puis −δ", 1.0), ("−δ puis +δ", -1.0)] {
+            let mut temoin = partie(4);
+            let mut p = partie(4);
+            let legislation_depart = p.etat().legislation.clone();
+            p.appliquer(fixer(id, depart + signe * delta)).unwrap();
+            p.avancer_mois().unwrap();
+            assert_ne!(
+                p.sorties_foyers(),
+                temoin.sorties_foyers(),
+                "{id} ({ordre}) : sans effet ?"
+            );
+            p.appliquer(fixer(id, depart)).unwrap();
+            p.avancer_mois().unwrap();
+            temoin.avancer_mois().unwrap();
+            temoin.avancer_mois().unwrap();
+            assert_eq!(p.etat().legislation, legislation_depart, "{id} ({ordre})");
+            assert_eq!(p.etat(), temoin.etat(), "{id} ({ordre})");
+            assert_eq!(
+                p.empreinte().unwrap(),
+                temoin.empreinte().unwrap(),
+                "{id} ({ordre})"
+            );
+        }
     }
 }
 
