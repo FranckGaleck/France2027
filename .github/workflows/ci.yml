@@ -2,8 +2,12 @@ name: CI
 
 on:
   pull_request:
+    # labeled : l'étiquette `cloture-jalon` relance la CI avec la validation de clôture.
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   push:
     branches: [main]
+    # Tag de jalon (j0, j1, ...) : validation de clôture.
+    tags: ["j[0-9]*"]
 
 # Une exécution par branche : une nouvelle poussée annule la précédente.
 concurrency:
@@ -186,7 +190,10 @@ jobs:
       - run: uv sync
       - run: uv run maturin develop --release -m engine/crates/py/Cargo.toml
       # Échoue si un épisode bloquant du jalon courant est rouge sans décision écrite (validation/decisions.yaml).
-      - run: make valider
+      # Tag `j*` ou étiquette de PR `cloture-jalon` : --cloture, tout épisode du jalon est bloquant (docs/validation-ci.md).
+      - run: make valider VALIDER_ARGS="$ARGS_CLOTURE"
+        env:
+          ARGS_CLOTURE: ${{ (startsWith(github.ref, 'refs/tags/j') || contains(github.event.pull_request.labels.*.name, 'cloture-jalon')) && '--cloture' || '' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

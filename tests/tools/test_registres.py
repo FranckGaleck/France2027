@@ -7,6 +7,7 @@ import yaml
 from registres import (
     RACINE,
     annotations,
+    charger_parametres,
     controler_episodes,
     controler_parametres,
     controler_sources,
@@ -282,3 +283,50 @@ def test_annotations_ignore_dossiers_generes(tmp_path):
         (racine / exclu / "bruit.rs").write_text('#[mecanisme("ZZZ-999")]\n', encoding="utf-8")
     trouvees = annotations(racine)
     assert set(trouvees) == {"FIS-001"}
+
+
+def _param_jeu(ident: str, nature: str | None = "jeu") -> dict:
+    p = dict(PARAM_OK, id=ident, statut="hypothese_de_jeu", sources=[])
+    if nature:
+        p["nature"] = nature
+    return p
+
+
+def test_parametres_lit_registre_et_jeu(tmp_path):
+    racine = depot(tmp_path)
+    (racine / "params/jeu").mkdir()
+    ecrire(racine / "sources/registre.yaml", [SOURCE_OK])
+    ecrire(racine / "params/registre/a.yaml", [PARAM_OK])
+    ecrire(racine / "params/jeu/b.yaml", [_param_jeu("jeu.exemple.seuil")])
+    assert {p["id"] for _, p in charger_parametres(racine)} == {"fiscal.exemple.taux", "jeu.exemple.seuil"}
+    assert controler_parametres(racine).ok
+
+
+def test_parametre_doublon_entre_dossiers(tmp_path):
+    racine = depot(tmp_path)
+    (racine / "params/jeu").mkdir()
+    ecrire(racine / "params/registre/a.yaml", [PARAM_OK])
+    ecrire(racine / "params/jeu/b.yaml", [_param_jeu(PARAM_OK["id"])])
+    assert any("présent dans params/registre et params/jeu" in e for e in controler_parametres(racine).erreurs)
+
+
+def test_parametre_jeu_nature_incoherente(tmp_path):
+    racine = depot(tmp_path)
+    (racine / "params/jeu").mkdir()
+    ecrire(racine / "params/jeu/b.yaml", [_param_jeu("jeu.exemple.a", nature="monde")])
+    ecrire(racine / "params/registre/c.yaml", [_param_jeu("jeu.exemple.b")])
+    erreurs = controler_parametres(racine).erreurs
+    assert any("params/jeu est de nature jeu" in e for e in erreurs)
+    assert any("vit dans params/jeu" in e for e in erreurs)
+
+
+def test_episode_bloquant_des_et_livraisons(tmp_path):
+    racine = depot(tmp_path)
+    ecrire_episode(racine, dict(EPISODE_GELE, bloquant_des="J1-C5"))
+    assert controler_episodes(racine).ok
+    ecrire_episode(racine, dict(EPISODE_GELE, bloquant_des="bloc 5"))
+    assert not controler_episodes(racine).ok
+    ecrire_episode(racine, EPISODE_GELE)
+    texte = "jalon_courant: 0\nlivraisons: [J1-0, mauvais]\n"
+    (racine / "validation/jalon_courant.yaml").write_text(texte, encoding="utf-8")
+    assert any("mauvais" in e for e in controler_episodes(racine).erreurs)

@@ -73,21 +73,45 @@ def controler_sources(racine: Path = RACINE) -> Rapport:
     return rapport
 
 
+# Sous-dossiers de params/ lus ; même liste que pipeline/build/params.py (SOUS_DOSSIERS).
+SOUS_DOSSIERS_PARAMETRES = ("registre", "jeu")
+
+
 def charger_parametres(racine: Path = RACINE) -> list[tuple[Path, dict]]:
-    dossier = racine / "params" / "registre"
-    if not dossier.exists():
-        return []
+    """Paramètres de params/registre et params/jeu (comme pipeline/build/params.py)."""
     sortie = []
-    for chemin in sorted(dossier.glob("*.yaml")):
-        for entree in lire_yaml_liste(chemin):
-            sortie.append((chemin, entree))
+    for sous in SOUS_DOSSIERS_PARAMETRES:
+        dossier = racine / "params" / sous
+        if dossier.exists():
+            for chemin in sorted(dossier.glob("*.yaml")):
+                for entree in lire_yaml_liste(chemin):
+                    sortie.append((chemin, entree))
     return sortie
+
+
+def controler_dossiers_parametres(racine: Path = RACINE) -> Rapport:
+    """Refuse un doublon entre dossiers, une entrée de params/jeu non `jeu`, une entrée `jeu` hors de params/jeu."""
+    rapport = Rapport()
+    vus: dict[str, str] = {}
+    for chemin, p in charger_parametres(racine):
+        ident = p.get("id", "?")
+        dossier = chemin.parent.name
+        if ident in vus and vus[ident] != dossier:
+            rapport.ajouter(f"paramètre {ident} : présent dans params/{vus[ident]} et params/{dossier}")
+        vus.setdefault(ident, dossier)
+        nature = p.get("nature")
+        if dossier == "jeu" and nature != "jeu":
+            rapport.ajouter(f"paramètre {chemin.name}:{ident} : une entrée de params/jeu est de nature jeu")
+        if dossier != "jeu" and nature == "jeu":
+            rapport.ajouter(f"paramètre {chemin.name}:{ident} : une entrée de nature jeu vit dans params/jeu")
+    return rapport
 
 
 def controler_parametres(racine: Path = RACINE) -> Rapport:
     rapport = Rapport()
     validateur = charger_schema("parametre", racine)
     sources = charger_sources(racine)
+    rapport.erreurs.extend(controler_dossiers_parametres(racine).erreurs)
     vus: set[str] = set()
     for chemin, p in charger_parametres(racine):
         ident = p.get("id", "?")
@@ -142,6 +166,23 @@ def jalon_courant(racine: Path = RACINE) -> int:
         return 0
     contenu = yaml.safe_load(chemin.read_text(encoding="utf-8")) or {}
     return int(contenu.get("jalon_courant", 0))
+
+
+def controler_jalon_courant(racine: Path = RACINE) -> Rapport:
+    """`livraisons` : liste de références `J<n>-<bloc>` (vide par défaut)."""
+    rapport = Rapport()
+    chemin = racine / "validation" / "jalon_courant.yaml"
+    if not chemin.exists():
+        return rapport
+    contenu = yaml.safe_load(chemin.read_text(encoding="utf-8")) or {}
+    liv = contenu.get("livraisons", [])
+    if not isinstance(liv, list):
+        rapport.ajouter("jalon_courant.yaml : livraisons doit être une liste")
+        return rapport
+    for ref in liv:
+        if not isinstance(ref, str) or not re.fullmatch(r"J[0-9]+-[A-Za-z0-9-]+", ref):
+            rapport.ajouter(f"jalon_courant.yaml : livraison {ref!r} ne respecte pas J<n>-<bloc>")
+    return rapport
 
 
 def id_reference(ref: str | dict) -> str | None:
@@ -206,6 +247,7 @@ def controler_episodes(racine: Path = RACINE) -> Rapport:
     validateur = charger_schema("episode", racine)
     sources = charger_sources(racine)
     courant = jalon_courant(racine)
+    rapport.erreurs.extend(controler_jalon_courant(racine).erreurs)
     for chemin in sorted(dossier.glob("*.yaml")):
         for ep in lire_yaml_liste(chemin):
             ident = ep.get("id", chemin.stem)

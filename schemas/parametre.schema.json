@@ -10,7 +10,7 @@
     "libelle": {"type": "string", "minLength": 5},
     "unite": {
       "description": "Vocabulaire fermé : chaque unité correspond à un type du moteur (ADR 0003). Ajouter une unité demande un amendement de l'ADR.",
-      "enum": ["euros", "part", "points", "par_point", "sans_dimension", "parts_fiscales", "personnes", "annees", "mois"]
+      "enum": ["euros", "part", "points", "par_point", "sans_dimension", "parts_fiscales", "personnes", "annees", "mois", "entier", "booleen", "capital_politique", "capacite_administrative", "places_ordre_du_jour"]
     },
     "centrale": {"type": "number"},
     "basse": {"type": "number"},

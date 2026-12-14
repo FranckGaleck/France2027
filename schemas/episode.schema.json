@@ -36,6 +36,11 @@
   "properties": {
     "id": {"type": "string", "pattern": "^[A-Z0-9-]+$"},
     "titre": {"type": "string"},
+    "bloquant_des": {
+      "description": "Référence de la phase ou du bloc dont la PR rend l'épisode bloquant (par exemple J1-0 ou J1-C5), ajoutée à `livraisons` de validation/jalon_courant.yaml par cette PR. Absent : bloquant dès que son jalon est atteint.",
+      "type": "string",
+      "pattern": "^J[0-9]+-[A-Za-z0-9-]+$"
+    },
     "reforme": {"type": "string"},
     "annee_depart": {"type": "integer"},
     "grandeur": {"type": "string"},
