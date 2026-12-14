@@ -41,3 +41,4 @@
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-T0.2a", "agent": "conformite", "version": "1", "modele": "sonnet", "domaine": "conseil", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-T0.2b", "agent": "verificateur-sources", "version": "1", "modele": "sonnet", "domaine": "sources", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-A6", "agent": "directeur-jeu", "version": "1", "modele": "opus", "domaine": "design", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-T0.1b", "agent": "econometre", "version": "1", "modele": "opus", "domaine": "validation", "essais": 1, "verdict": "approuve"}

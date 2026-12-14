@@ -1,0 +1,242 @@
+id: IR-2020
+titre: Impôt au barème des revenus 2020, législation et population de 2020
+reforme: Aucune (année de revenus 2020 simulée avec la législation de 2020)
+annee_depart: 2020
+grandeur: Impôt au barème (droits simples) des foyers fiscaux résidents, revenus 2020, barème de la loi de finances pour 2021
+definition: >-
+  Impôt du barème progressif au quotient familial des foyers fiscaux résidents pour les revenus 2020, après
+  plafonnement du quotient familial et après décote, au sens de l'« impôt au barème » de la DGFiP (DGFiP
+  Statistiques n° 53, encadré 3 : barème progressif appliqué au quotient familial, hors impôt hors barème (PFU),
+  CEHR, CDHR et réductions et crédits d'impôt). Même définition et mêmes exclusions qu'IR-REC, sur le millésime
+  2020. Barème : loi n° 2020-1721 du 29 décembre 2020 de finances pour 2021, art. 2 (revenus 2020) ; paramètres
+  légaux du millésime 2020 de FIS-001, à inscrire dans params/ avant toute évaluation (liste dans le rapport de
+  la tâche J1-T0.1b). Champ : les foyers fiscaux résidents (39 623 359 foyers d'IRCOM 2021, soit le total
+  national de 39 887 586 moins les 264 227 non-résidents de la ligne DRESG) ; les non-résidents sont exclus,
+  comme de la population du jeu. Grandeur du modèle comparée : somme pondérée de la sortie
+  ir_droits_simples_euros de FIS-001 sur une population de 2020 (agregat_national.ir_droits_simples_total_euros),
+  calculée avec les paramètres légaux de 2020. Population de 2020 : construite par la même procédure que la
+  population de 2024 après la passe de correction d'IR-REC (même code, même plan de sondage, mêmes règles de
+  calage et de fusion, mêmes graines 1 à 30) ; seules changent les données d'entrée, remplacées par leur
+  millésime 2020 (marges ci-dessous ; structure a priori tirée de la déclaration n° 2042 des revenus 2020 du jeu
+  dgfip-ir-declarations-2042-nat, au lieu de celle de 2024). Aucun réglage propre à 2020 : tout écart de
+  procédure entre les deux millésimes est écrit avant le premier calcul de l'impôt de 2020 et approuvé par le
+  manager. Points de définition non écrits par la DGFiP, repris d'IR-REC : « après décote » (inférence
+  chiffrée d'IR-REC), réfaction outre-mer et revenus au quotient non établis (question 3 de FIS-001). Les
+  mêmes biais de définition s'appliquent donc aux deux épisodes.
+millesime: 2020
+cible:
+  statut: extraite
+  basse: 78.545
+  haute: 84.331
+  unite: Md€
+  texte: >-
+    81,438 Md€, fourchette de 78,545 à 84,331 Md€ (± 3 % comme IR-REC, élargis de ± 0,45 Md€ pour
+    l'incertitude de la cible déduite, soit ± 3,55 %). La cible n'est pas écrite telle quelle par la DGFiP :
+    ni DGFiP Statistiques n° 7 (revenus 2020) ni n° 14 (revenus 2021), ni les onglets 2020 des tableaux PAR_003,
+    ne publient l'impôt au barème de 2020. Elle est déduite de valeurs publiées. (1) Niveau national,
+    non-résidents compris : 82,104 Md€ = 101,704 Md€ (n° 53, tableau 2, ligne Total, impôt au barème des
+    revenus 2025) moins les variations annuelles de l'impôt au barème de 2021 à 2025 du graphique 1 du n° 53
+    (+4,8 ; +2,8 ; +2,513 ; +6,6596 ; +2,8274 Md€, somme 19,600 Md€). Deux routes de contrôle donnent 82,100 Md€
+    (niveau 2024 tiré de l'évolution de 2,8639 % du tableau 2 du n° 53) et 82,146 Md€ (n° 41, tableau 2 :
+    98,843 Md€ en 3e émission ; graphique 1 : +4,8 ; +2,8 ; +2,513 ; +6,585). (2) Non-résidents retirés :
+    0,667 Md€ = impôt net des non-résidents en 2020 (IRCOM 2021, national.xls, ligne DRESG : 664 776 milliers
+    d'euros) × 1,0026, rapport de l'impôt au barème à l'impôt net des non-résidents en 2024 (0,956 Md€ =
+    98,873 Md€ du n° 53 moins 97,917 Md€ de la cible d'IR-REC, rapportés aux 953 414 milliers d'euros d'impôt
+    net de la ligne DINR d'IRCOM 2025) ; hypothèse de construction. Incertitude de la cible déduite, fixée au
+    gel : ± 0,25 Md€ pour le chaînage (variations de 2021 et 2022 publiées au dixième de milliard ; révisions
+    entre 3e émission et données exhaustives, de 0,03 Md€ en 2024 ; écart de 0,04 Md€ entre les routes) et
+    ± 0,20 Md€ pour les non-résidents (± 30 %), additionnées. Contrôle d'ordre de grandeur, non comparé :
+    l'impôt net émis des revenus 2020 vaut 74,0 Md€ (n° 7, graphique 1) et 73,979 Md€ (IRCOM 2021) ; il est
+    plus bas que l'impôt au barème, puisqu'il retire les réductions et crédits d'impôt (14,55 Md€, n° 7,
+    tableau 3) et ajoute l'impôt hors barème et la CEHR. Règle de verdict : celle de docs/spec/60-validation.md,
+    sans changement (médiane des 30 populations à graines fixes dans la fourchette, intervalle [q10 ; q90] qui
+    la recoupe, quantiles « linear », bornes incluses ; validation/verdict.py).
+usage: validation
+jalon: 1
+sources:
+- id: dgfip-statistiques-53-ir-2025
+  tableau: classeur, onglet « Tableau 2 », ligne « Total » (impôt au barème 2025 et son évolution) ; onglet « Graphique 1 », colonne « Impôt au barème », lignes 2021 à 2025
+- id: dgfip-statistiques-41-ir-2024
+  tableau: classeur, onglet « Tableau 2 », ligne « Total » ; onglet « Graphique 1 », colonne « Impôt au barème », lignes 2021 à 2024 (route de contrôle)
+- id: dgfip-ircom-2021-revenus-2020
+  tableau: national.xls, lignes « Total » et « Dont non-résidents (DRESG) », colonnes « Nombre de foyers fiscaux » et « Impôt net (total) »
+- id: dgfip-ircom-2025-revenus-2024
+  tableau: national/national.xls, ligne DINR, colonne « Impôt net (total) » (rapport barème / net des non-résidents)
+- id: dgfip-statistiques-07-ir-2020
+  tableau: 'classeur, onglet « Graphique 1 », ligne 2020 (impôt net émis, contrôle d''ordre de grandeur) ; onglet « Tableau 3 », ligne « Crédits et réductions d''impôt : Total »'
+marges_calage:
+- id: foyers_territoire_tranche_rfr
+  grandeur: Nombre de foyers fiscaux par territoire et tranche de revenu fiscal de référence, revenus 2020
+  niveau: 14 territoires × 8 tranches de RFR (0 à 10 000, 10 001 à 12 000, 12 001 à 15 000, 15 001 à 20 000, 20 001 à 30 000, 30 001 à 50 000, 50 001 à 100 000, plus de 100 000 €), 112 cellules
+  source:
+    id: dgfip-ircom-2021-revenus-2020
+    tableau: regional.zip, regional/*.xls (13 régions et dom.xls), lignes par tranche, colonne « Nombre de foyers fiscaux » ; b31.xls (zone ET, non-résidents) exclu
+  tolerance: 0.01
+  note: >-
+    Même construction qu'IR-REC (mêmes tranches, même règle de fusion des cellules de moins de 10 foyers
+    synthétiques avec la tranche inférieure du même territoire, toute fusion écrite dans le rapport de calage).
+    Total des 14 zones : 39 623 359 foyers, égal au total national (39 887 586) moins la zone ET (264 227).
+    Copie hors ligne à créer par data-engineer (spécification du rapport de la tâche J1-T0.1b).
+- id: rfr_territoire_tranche_rfr
+  grandeur: Revenu fiscal de référence total par territoire et tranche de RFR, revenus 2020
+  niveau: mêmes 112 cellules
+  source:
+    id: dgfip-ircom-2021-revenus-2020
+    tableau: regional.zip, regional/*.xls (13 régions et dom.xls), lignes par tranche, colonne « Revenu fiscal de référence des foyers fiscaux » (milliers d'euros)
+  tolerance: 0.01
+  note: >-
+    Mêmes filtres et même règle de fusion. Total des 14 zones : 1 099 515 948,047 milliers d'euros, égal au
+    national (1 104 768 273,172) moins la zone ET (5 252 325,125).
+- id: hauts_revenus_national
+  grandeur: Nombre de foyers et RFR total par tranche fine de RFR au-delà de 100 000 €, résidents, revenus 2020
+  niveau: national, 18 tranches de 100 001 à 200 000 € jusqu'à plus de 9 000 000 €
+  source:
+    id: dgfip-ircom-2021-revenus-2020
+    tableau: national.xls, lignes « 100 001 à 200 000 » à « Plus de 9 000 000 », colonnes « Nombre de foyers fiscaux » et « Revenu fiscal de référence des foyers fiscaux »
+  tolerance: 0.05
+  note: >-
+    Lignes nationales, non-résidents compris : on retire les 7 283 foyers et 1 870 333,611 milliers d'euros de
+    RFR de la ligne « + de 100 000 » de la zone ET (b31.xls) au prorata de chaque tranche fine, comme pour
+    IR-REC (hypothèse de construction). Total après retrait : 923 564 foyers et 180 945 632,275 milliers
+    d'euros, égal à la somme des 14 zones. Les cellules « n.c. » (secret) ne portent que sur les colonnes des
+    foyers imposés, non utilisées. Mêmes effectifs synthétiques par tranche fine que la population de 2024.
+- id: salaires_territoire
+  grandeur: Nombre de foyers déclarant des traitements et salaires, et montant total, par territoire, revenus 2020
+  niveau: 14 territoires
+  source:
+    id: dgfip-ircom-2021-revenus-2020
+    tableau: regional.zip, regional/*.xls, ligne Total, colonnes « Traitements et salaires » (nombre de foyers concernés, montant)
+  tolerance: 0.02
+  note: Comparés à salaires_declarant1_euros + salaires_declarant2_euros (avant la déduction de 10 %), comme pour IR-REC.
+- id: pensions_territoire
+  grandeur: Nombre de foyers déclarant des pensions et retraites, et montant total, par territoire, revenus 2020
+  niveau: 14 territoires
+  source:
+    id: dgfip-ircom-2021-revenus-2020
+    tableau: regional.zip, regional/*.xls, ligne Total, colonnes « Retraites et pensions » (nombre de foyers concernés, montant)
+  tolerance: 0.02
+  note: Comparés à pensions_declarant1_euros + pensions_declarant2_euros (avant l'abattement de 10 %), comme pour IR-REC.
+temoins:
+- id: foyers_taux_marginal_0
+  grandeur: Foyers dont le quotient (revenu net imposable / parts) est dans la tranche à 0 % du barème 2020
+  source:
+    id: dgfip-ir-taux-marginal
+    tableau: onglet 2020, colonne « Nombre de foyers » (milliers), ligne « Inférieur ou égal à 10 084 € »
+  cible: {basse: 12454975, haute: 13767075, unite: foyers}
+  note: >-
+    Publié 13 111 milliers ; fourchette ± 5 % autour de 13 111 000 ± 500 (arrondi au millier). Sortie
+    tranche_marginale = 1 de FIS-001 avec les paramètres de 2020, pondérée. Le tableau exclut les foyers au taux
+    fixe (note 1 : 39 714 milliers publiés contre 39 887 586 foyers d'IRCOM), et garde environ 90 000
+    non-résidents (39 714 000 contre 39 623 359 résidents) : biais de 0,7 % au plus, surtout dans cette tranche.
+    Mêmes tolérances qu'IR-REC, élargies de l'arrondi. Informatif : un témoin hors fourchette est consigné dans
+    le rapport de validation et expliqué par écrit, sans changer le verdict de l'épisode.
+- id: foyers_taux_marginal_11
+  grandeur: Foyers dont le quotient est dans la tranche à 11 % du barème 2020
+  source:
+    id: dgfip-ir-taux-marginal
+    tableau: onglet 2020, colonne « Nombre de foyers » (milliers), ligne « Supérieur à 10 084 € et inférieur ou égal à 25 710 € »
+  cible: {basse: 18764875, haute: 20741175, unite: foyers}
+  note: Publié 19 753 milliers ; fourchette ± 5 % élargie de l'arrondi. Sortie tranche_marginale = 2. Voir la note de foyers_taux_marginal_0.
+- id: foyers_taux_marginal_30
+  grandeur: Foyers dont le quotient est dans la tranche à 30 % du barème 2020
+  source:
+    id: dgfip-ir-taux-marginal
+    tableau: onglet 2020, colonne « Nombre de foyers » (milliers), ligne « Supérieur à 25 710 € et inférieur ou égal à 73 516 € »
+  cible: {basse: 5915265, haute: 6806805, unite: foyers}
+  note: Publié 6 361 milliers ; fourchette ± 7 % élargie de l'arrondi. Sortie tranche_marginale = 3. Voir la note de foyers_taux_marginal_0.
+- id: foyers_taux_marginal_41
+  grandeur: Foyers dont le quotient est dans la tranche à 41 % du barème 2020
+  source:
+    id: dgfip-ir-taux-marginal
+    tableau: onglet 2020, colonne « Nombre de foyers » (milliers), ligne « Supérieur à 73 516 € et inférieur ou égal à 158 122 € »
+  cible: {basse: 382950, haute: 469150, unite: foyers}
+  note: Publié 426 milliers ; fourchette ± 10 % élargie de l'arrondi. Sortie tranche_marginale = 4. Voir la note de foyers_taux_marginal_0.
+- id: foyers_taux_marginal_45
+  grandeur: Foyers dont le quotient est dans la tranche à 45 % du barème 2020
+  source:
+    id: dgfip-ir-taux-marginal
+    tableau: onglet 2020, colonne « Nombre de foyers » (milliers), ligne « Supérieur à 158 122 € »
+  cible: {basse: 53125, haute: 73025, unite: foyers}
+  note: Publié 63 milliers ; fourchette ± 15 % élargie de l'arrondi. Sortie tranche_marginale = 5. Voir la note de foyers_taux_marginal_0.
+- id: foyers_sous_decile_2_rfr_par_part
+  grandeur: Part des foyers fiscaux dont le RFR par part est inférieur ou égal au 2e décile publié (6 357,7 €), revenus 2020
+  source:
+    id: dgfip-statistiques-07-ir-2020
+    tableau: classeur, onglet « Tableau 2 », ligne « 2 », colonne « Valeur du décile en 2020 (en €) »
+  cible: {basse: 17, haute: 23, unite: '%'}
+  note: >-
+    Valeur attendue 20 % par définition du décile (« 10 % de l'ensemble des foyers fiscaux, classés par niveau
+    de RFR par part fiscale »). Sortie du modèle : part pondérée des foyers dont revenu_fiscal_reference_euros /
+    parts_fiscales ≤ 6 357,7 €. Témoin des parts : aucune marge de parts n'existe pour 2020 (les onglets 2020 de
+    PAR_003 ne publient ni parts ni impôt au barème), si bien que les parts ne sont contraintes que par la
+    structure a priori ; ce témoin et les trois suivants sont les seuls contrôles publiés de la répartition des
+    parts. Champ de la source non-résidents compris (0,66 % des foyers, dont 59 % sous 10 000 € de RFR) ;
+    fourchette de ± 3 points ici, ± 2,5 points pour les déciles suivants. Informatif, comme les témoins
+    précédents.
+- id: foyers_sous_decile_5_rfr_par_part
+  grandeur: Part des foyers fiscaux dont le RFR par part est inférieur ou égal au 5e décile publié (14 089,4 €), revenus 2020
+  source:
+    id: dgfip-statistiques-07-ir-2020
+    tableau: classeur, onglet « Tableau 2 », ligne « 5 », colonne « Valeur du décile en 2020 (en €) »
+  cible: {basse: 47.5, haute: 52.5, unite: '%'}
+  note: Valeur attendue 50 %. Voir la note de foyers_sous_decile_2_rfr_par_part.
+- id: foyers_sous_decile_8_rfr_par_part
+  grandeur: Part des foyers fiscaux dont le RFR par part est inférieur ou égal au 8e décile publié (22 983,1 €), revenus 2020
+  source:
+    id: dgfip-statistiques-07-ir-2020
+    tableau: classeur, onglet « Tableau 2 », ligne « 8 », colonne « Valeur du décile en 2020 (en €) »
+  cible: {basse: 77.5, haute: 82.5, unite: '%'}
+  note: Valeur attendue 80 %. Voir la note de foyers_sous_decile_2_rfr_par_part.
+- id: foyers_sous_decile_9_rfr_par_part
+  grandeur: Part des foyers fiscaux dont le RFR par part est inférieur ou égal au 9e décile publié (30 508 €), revenus 2020
+  source:
+    id: dgfip-statistiques-07-ir-2020
+    tableau: classeur, onglet « Tableau 2 », ligne « 9 », colonne « Valeur du décile en 2020 (en €) »
+  cible: {basse: 87.5, haute: 92.5, unite: '%'}
+  note: Valeur attendue 90 %. Voir la note de foyers_sous_decile_2_rfr_par_part.
+- id: sommet_part_capital_pfu_rfr
+  grandeur: >-
+    Contrôle du sommet de validation : part des revenus du capital éligibles au PFU (cases 2DC, 2TR, 3VG, 3UA)
+    dans le RFR des foyers au-delà du 99,9e centile des parts fiscales classées par RFR par part (groupe G1),
+    revenus 2020
+  source:
+    id: france-strategie-pdv-dividendes-2020
+    page: p. 7, graphique 4 et sa « Lecture » (54 % en 2020, écrit)
+  cible: {basse: 52, haute: 56, unite: '%'}
+  note: >-
+    Même grandeur et même règle de mesure que validation/preenregistrement/IR-REC-sommet.md (§ 1 et § 5),
+    appliquées à la population de 2020 ; même millésime que la source, donc aucun transport (pas de § 3).
+    Fourchette de précision de la part vraie : 54 % ± 0,5 point (arrondi de la source ; 53,8 % lu en pixels)
+    ± 1 point de champ (non-résidents compris dans POTE : au-delà de 100 000 € de RFR, 0,78 % des foyers et
+    1,02 % du RFR en 2020, zone ET d'IRCOM 2021), soit 52,5 à 55,5 %, arrondie vers l'extérieur : 52 % à 56 %.
+    Poste mélangé (§ 4 du pré-enregistrement) : si le numérateur provient d'un poste dont α < 1, la borne
+    basse vaut 52 % × min(1, ᾱ / 0,96), ᾱ calculé par la règle du § 5 sur le relevé de 2020 ; avec la structure
+    actuelle (poste capitaux_et_plus_values, groupes K1 à K9 et V1 à V7), α₂₀₂₀ = 42 840 825 325 /
+    50 448 906 437 = 0,849192 (dgfip-ir-declarations-2042-nat, année 2020), d'où une borne basse de 45,998 %,
+    arrondie à 46 % : fourchette de 46 % à 56 %. Bruit d'échantillonnage couvert par la règle de verdict.
+    Jugé par la même règle que la cible (médiane des 30 graines et intervalle à 80 %). Statut : contrôle de
+    validation (décision du manager, § 11 du pré-enregistrement) ; il ne sert à aucun réglage de la population
+    de 2020 ni de 2024, et son résultat ne peut pas motiver de passe de correction. Un contrôle hors fourchette
+    est consigné et expliqué par écrit ; il ne change pas le verdict de l'épisode, qui porte sur la cible.
+gele_le: '2026-12-14'
+mecanismes:
+- FIS-001
+note: >-
+  Gelé le 2026-12-14 par econometre (tâche J1-T0.1b, ADR 0004, procédure de reprise d'IR-REC, point 4), avant
+  la passe de correction de la population, avant toute construction d'une population de 2020 et tout calcul de
+  l'impôt de 2020 : je n'ai lancé ni la population, ni le moteur, ni le calcul de l'impôt, et je n'ai lu aucune
+  sortie du modèle pour 2020. Cible, marges, témoins et contrôle du sommet ne changent plus sans décision écrite
+  dans validation/decisions.yaml. Usage validation : épisode de repli d'IR-REC, préparé sans avoir vu son
+  résultat ; il ne sert à aucun calibrage, et aucun épisode n'est déplacé entre calibrage et validation.
+  Statut bloquant : jalon 1, donc non évalué tant que validation/jalon_courant.yaml vaut 0 ; il reste non
+  bloquant jusqu'à la règle de la tâche T0.5 (« épisode bloquant à sa PR »), qui doit le couvrir avant que
+  jalon_courant passe à 1 (sans évaluateur, le runner le compterait alors comme un échec bloquant).
+  Préalables à l'évaluation, hors de ce fichier : (1) paramètres légaux du millésime 2020 de FIS-001 dans
+  params/, sourcés et vérifiés ; (2) chargement des paramètres et de la population par millésime dans le moteur
+  (aujourd'hui, engine/crates/api/src/donnees.rs refuse un paramètre légal d'un autre millésime que celui de
+  menages.json), décision de l'architecte ; (3) copies hors ligne des données de 2020 dans validation/donnees/
+  (data-engineer) ; (4) population de 2020 construite selon la définition ci-dessus ; (5) évaluateur
+  d'IR-2020 dans validation/runner.py (econometre). Différences avec IR-REC, écrites au gel : pas de marge de
+  parts (les onglets 2020 de PAR_003 ne publient que les bornes des déciles et l'impôt net moyen), d'où les
+  témoins de déciles de RFR par part ; cible déduite par chaînage, non lue dans un tableau, d'où sa fourchette
+  élargie. Aucune grandeur d'impôt n'entre dans les marges.

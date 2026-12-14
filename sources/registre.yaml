@@ -1002,3 +1002,38 @@
     pas trimestrielle. Version PDF : https://ofce.sciences-po.fr/blog2024/fr/2025/20251124_EA/post_revisions.fr.pdf.'
   auteurs: Aurissergues (OFCE)
   annee: 2025
+- id: dgfip-ircom-2021-revenus-2020
+  titre: L'impôt sur le revenu par collectivité territoriale (IRCOM 2021, revenus 2020)
+  url: https://static.data.gouv.fr/resources/limpot-sur-le-revenu-par-collectivite-territoriale-ircom/20220621-110528/ircom-2021-revenus-2020.zip
+  type: donnees
+  licence: Licence Ouverte (Etalab), identifiant fr-lo du jeu sur data.gouv.fr (relevé par l'API le 2026-12-14 ; à confirmer par conformite)
+  statut: verifiee
+  verifie_par: econometre
+  verifie_le: '2026-12-14'
+  auteurs: DGFiP, Département des études et statistiques fiscales (DESF)
+  annee: 2022
+  note: 'Ouvert le 2026-12-14 par econometre (tâche J1-T0.1b) : archive de 16 913 774 octets, sha256 e13e73e40daad86f8c4652d30d0e2d03ade35fa350c5fdee53f95aac54514849 ; sha1 a45d3e6a601bc86a071f8ea45e57fd32163a088f,
+    égal à la somme de contrôle publiée par l''API data.gouv.fr (ressource « IRCOM 2021 », mise en ligne le 2022-06-21, jeu limpot-sur-le-revenu-par-collectivite-territoriale-ircom). Membres :
+    national.xls, regional.zip (13 régions, dom.xls, b31.xls = zone ET, non-résidents), departemental.zip, ircom_communes_complet_revenus_2020.xlsx, notice_explicative_ircom_2020.pdf (non lue). Montants en
+    milliers d''euros. national.xls : 39 887 586 foyers, RFR 1 104 768 273,172 milliers d''euros, impôt net 73 979 120,524 milliers d''euros ; « Dont non-résidents (DRESG) » : 264 227 foyers, RFR 5 252 325,125,
+    impôt net 664 776,466 ; tranches fines au-delà de 100 000 € (18 lignes) ; cellules « n.c. » sur les seules colonnes des foyers imposés. Les 14 zones hors ET totalisent 39 623 359 foyers et 1 099 515 948,047
+    milliers d''euros, égaux au national moins ET ; ligne « + de 100 000 » de la zone ET : 7 283 foyers, 1 870 333,611. Même mise en page qu''IRCOM 2025 (8 tranches de RFR par zone). L''impôt d''IRCOM est de
+    l''impôt net, pas des droits simples. Sert aux marges et au retrait des non-résidents de l''épisode IR-2020. Contre-vérification par verificateur-sources demandée.'
+- id: dgfip-statistiques-07-ir-2020
+  titre: 'DGFiP Statistiques n° 7, L''impôt 2021 sur les revenus de 2020 s''élève à 74,0 milliards d''euros (mai 2022), classeur et PDF'
+  url: https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/0_publications/dgfip_statistiques/2022/num07_05/dgfip_statistiques_07_mai2022.xlsx
+  type: donnees
+  licence: À confirmer par conformite (publications DGFiP Statistiques n° 41 et n° 53 sous Licence Ouverte Etalab 2.0)
+  statut: verifiee
+  verifie_par: econometre
+  verifie_le: '2026-12-14'
+  auteurs: DGFiP
+  annee: 2022
+  note: 'Ouvert le 2026-12-14 par econometre (tâche J1-T0.1b) depuis la page https://www.impots.gouv.fr/dgfip-statistiques-limpot-sur-les-revenus-percus-en-2020 : classeur de 40 465 octets, sha256
+    09fb08439a263794dd139c3fc30c889d10d59f299faf1b72b14ed4e8a4092b67 ; PDF dgfip_statistiques_07_mai2022_2.pdf du même dossier, 4 pages, 1 477 724 octets, sha256 aa199dbded1a0b01f933a5075da815c19f9cd65b394241ed5db1ca6efc3f9f22.
+    Champ : ensemble des foyers fiscaux déclarant l''IR (non-résidents compris). Graphique 1 : montant d''émission de l''IR des revenus 2020 = 74,0 Md€ (impôt net, hors crédit d''impôt relatif au
+    prélèvement forfaitaire obligatoire) ; 17,9 millions de foyers imposés, 21,9 millions non imposés. Tableau 2 : déciles de RFR par part en 2020 (1 575,1 ; 6 357,7 ; 9 388,4 ; 11 770,2 ; 14 089,4 ;
+    16 333,1 ; 19 075,1 ; 22 983,1 ; 30 508 €), RFR par part moyen 16 891 € ; « un décile correspond ici à 10 % de l''ensemble des foyers fiscaux, classés par niveau de RFR par part fiscale ».
+    Tableau 3 : crédits et réductions d''impôt, total 14,55 Md€. Ne publie pas l''impôt au barème (ni le n° 14, revenus 2021, ouvert le même jour : sha256 du classeur
+    8fd44db2d08829acea955fdd7f567d13479ba6003e07d59f373dd3a7b67af601). Sert aux témoins de déciles et au contrôle d''ordre de grandeur de l''épisode IR-2020. Contre-vérification par
+    verificateur-sources demandée.'

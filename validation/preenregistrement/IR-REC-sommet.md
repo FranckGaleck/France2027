@@ -238,3 +238,74 @@ tester G1 sur une population jouet dont le résultat se calcule à la main, puis
    déclarée dès maintenant comme **contrôle de validation** d'IR-2020 : elle ne sert à aucun réglage.
 3. Après la passe, le README de la population dira si ce contrôle a servi à régler la forme du poste des
    capitaux ; dans ce cas, il n'est plus une vérification indépendante (comme C3 et C4).
+
+## 12. Erratum avant tout calcul (2026-12-14, econometre, tâche J1-T0.1c)
+
+Écrit avant tout calcul sur la population, après la vérification de `france-strategie-isf-2023` par
+verificateur-sources (commit 2aff4e5), sur décision du manager. Les § 1 à 11 restent tels quels. **Pour
+les valeurs qu'il change, seul ce paragraphe fait foi.** Le recalcul n'utilise que les formules et les
+entrées publiées du § 3, jamais le modèle.
+
+### 12.1 Corrections de lecture
+
+1. **Hypothèse x de la route B.** Mesurée en pixels sur le graphique 54a (p. 192, barre > 99,9), la part de
+   la hausse 2020-2021 due aux plus-values à abattement renforcé et aux intérêts vaut environ 0,09 à 0,10 :
+   environ 3,5 points sur 36,5 pour les plus-values renforcées, intérêts invisibles. Ma borne de 0,08 était
+   trop basse. **Nouvelle plage : x ∈ [0 ; 0,11]**, avec x = 0,095 au centre (la mesure). Raisons :
+   - la borne haute vaut la mesure haute (0,10) plus environ 0,01 de précision de lecture ;
+   - la borne basse reste 0, comme au § 3 (choix prudent, elle n'élargit que vers le bas).
+   La grille de la route B devient x ∈ {0 ; 0,095 ; 0,11} ; le reste de la grille ne change pas. On
+   obtient S₂₁ de 61,0 à 64,0 %, et 63,6 % au centre.
+2. **Masses de 2020 (§ 1).** Les valeurs « source : 23,6 / 4,2 / 11,4 / 3,7 » viennent de la note de 2022
+   (`france-strategie-pdv-dividendes-2020`, p. 2, graphique 1), pas du rapport final. Celui-ci donne
+   23,5 Md€ de dividendes en 2020 (p. 186, texte), et son tableau 26 (p. 190) n'a pas de colonne 2020.
+   Les valeurs de 2021 (33,5 / 4,2 / 19,3 / 5,7) viennent du rapport final, p. 186 (texte) et p. 190
+   (tableau 26). La concordance avec les cases 2DC, 2TR, 3VG et 3UA tient avec les deux sources : 23,62
+   contre 23,6 ou 23,5 Md€, soit moins de 0,15 Md€.
+3. **Les 62 % du § 7.** Pour 2021, la référence est le rapport final, p. 188, texte et graphique 53a, et non
+   le tableau 26. Le rapport ne donne pas de valeur écrite pour 2020. Celle de 2020 (62 %) est écrite dans
+   la note de 2022 (p. 3, texte).
+
+### 12.2 Recalcul de l'enveloppe (§ 3 et 4)
+
+| Route | Centre | Minimum | Maximum |
+| --- | --- | --- | --- |
+| A (2020), inchangée | 64,4 % | 57,4 % | 71,6 % |
+| B (2021), x corrigé | 64,8 % | 56,7 % | 71,9 % |
+
+Enveloppe des deux routes : **56,65 % à 71,86 %**. Valeur centrale : **64,6 %**, moyenne des deux centres
+(64 % au § 3).
+
+Fourchette, par la règle inchangée du § 4 (enveloppe, plus 1 point de champ de chaque côté, arrondie vers
+l'extérieur) : 55,65 à 72,86 %, soit **55 % à 73 %, inchangée**. Avec le poste mélangé (α < 1), la borne
+basse vaut toujours 55 % × min(1, ᾱ / 0,96), soit **50 % à 73 %** pour la structure actuelle. Le bloc
+`preenregistrement` de `validation/donnees/ir_rec_sommet.json` garde donc les mêmes bornes : 0,55 et 0,73,
+avec le même facteur de borne basse. Seuls les centres et les bornes de S₂₁ ci-dessus changent.
+
+Pouvoir de détection, à corriger dans le § 4 : autour du centre de 64,6 %, la fourchette de 50 à 73 % ne
+signale qu'un écart de plus de 8 points vers le haut ou de 15 points vers le bas.
+
+### 12.3 Limite ajoutée (§ 8)
+
+La route B suppose que deux éléments du rapport final concordent avec la grandeur du § 1, ce que le texte
+ne dit pas mot pour mot :
+
+- le groupe « 0,1 % des foyers » du graphique 54a est le groupe G1, c'est-à-dire le 0,1 % des parts classées
+  par RFR par part (la note de la p. 191 dit seulement que « les individus sont classés […] selon le montant
+  de revenu fiscal de référence par part fiscale ») ;
+- le revenu décomposé est le RFR.
+
+Si le groupe était le 0,1 % des foyers, ou le revenu le revenu déclaré, S₂₁ pourrait s'écarter d'environ un
+point. La fourchette n'en dépend presque pas. La route A seule donne 57,4 à 71,6 %, soit 56 à 73 % après la
+règle du § 4. Les bornes retenues (55 et 73 %) couvrent donc les deux lectures.
+
+## 13. Décisions du manager sur IR-2020 (2026-12-14, avant tout calcul)
+
+1. La cible chaînée d'IR-2020 (81,438 Md€, déduite de valeurs publiées par une formule écrite avant tout calcul,
+   deux routes de contrôle concordantes à 0,05 Md€ près) est acceptée comme cible de validation ; son incertitude
+   propre est incluse dans la fourchette.
+2. Le contrôle du sommet reste **informatif** dans IR-2020, comme les témoins : il est rapporté avec son propre
+   verdict, mais le verdict de l'épisode porte sur l'impôt seul.
+3. La préparation coûteuse d'IR-2020 (données hors ligne, 37 paramètres de 2020, chargement par millésime dans le
+   moteur, population de 2020) n'est lancée **que si IR-REC reste rouge** après T0.4. Le gel ci-dessus suffit à
+   garantir qu'IR-2020 est préparé sans avoir vu son résultat.
