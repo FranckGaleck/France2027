@@ -240,4 +240,10 @@ note: >-
   d'IR-2020 dans validation/runner.py (econometre). Différences avec IR-REC, écrites au gel : pas de marge de
   parts (les onglets 2020 de PAR_003 ne publient que les bornes des déciles et l'impôt net moyen), d'où les
   témoins de déciles de RFR par part ; cible déduite par chaînage, non lue dans un tableau, d'où sa fourchette
-  élargie. Aucune grandeur d'impôt n'entre dans les marges.
+  élargie. Aucune grandeur d'impôt n'entre dans les marges. Note du 2026-12-15 (econometre, J1-A3g), sans
+  changement de la cible, de la fourchette ni du texte gelé : la route de contrôle n° 41 écrite « 82,146 Md€ »
+  vaut 82,145487 Md€ d'après les valeurs publiées à pleine précision (98 843 486 993 € du tableau 2 moins
+  16,698 Md€ du graphique 1, validation/donnees/2020/ir_2020_cible.json), soit 82,145 Md€ à trois décimales ;
+  l'écart de 0,0005 Md€ vient d'un double arrondi au gel (82,145487 arrondi à 82,1455 puis à 82,146). Cette route
+  n'entre pas dans la cible (81,438 Md€) : la règle de gel est respectée. Tolérance acceptée pour les deux routes
+  de contrôle dans le constructeur : 0,001 Md€ (une unité de la dernière décimale écrite).
