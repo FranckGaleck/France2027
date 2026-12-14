@@ -2,9 +2,10 @@
 PRODUCES (fichiers écrits), build() et check(jeu_dir) → [(niveau, message)], niveau parmi OK, NOTE,
 ALERTE, ECHEC. Ordre fixe ; `RUN_LAST` place un constructeur à la fin. `population` suit `validation`,
 dont il lit les copies hors ligne (validation/donnees/).
-`ir_rec_sommet` écrit validation/donnees/ir_rec_sommet.json (contrôle du sommet d'IR-REC) depuis le cache."""
+`ir_rec_sommet` écrit validation/donnees/ir_rec_sommet.json (contrôle du sommet d'IR-REC) depuis le cache.
+`validation_2020` écrit validation/donnees/2020/ (épisode IR-2020, ADR 0005) depuis le cache."""
 
-from . import almanach, carte, ir_rec_sommet, params, population, territoires, validation
+from . import almanach, carte, ir_rec_sommet, params, population, territoires, validation, validation_2020
 
 BUILDERS = {
     "params": params,
@@ -12,6 +13,7 @@ BUILDERS = {
     "carte": carte,
     "validation": validation,
     "ir_rec_sommet": ir_rec_sommet,
+    "validation_2020": validation_2020,
     "population": population,
     "almanach": almanach,
 }

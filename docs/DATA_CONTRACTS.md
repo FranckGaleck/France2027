@@ -505,6 +505,63 @@ IRCOM, somme des 11 cases du complément de RFR du J0 = 94 955 813 546 € (vale
 | `nombre` | entier | déclarations | `nombre` | déclarations où la case est renseignée ; `null` si absent |
 | `montant` | entier | euros | `montant` | montant déclaré ; pour les cases d'effectifs (enfants 0CF, 0DJ…) un nombre de personnes, pour une case à cocher (2OP) le nombre de cases cochées, selon le libellé ; `null` si absent, jamais zéro |
 
+### Sources de validation (`SOURCES_VALIDATION`, hors de l'Almanach du jeu)
+
+Trois sources inscrites dans `pipeline/sources/__init__.py` sous `SOURCES_VALIDATION` : `fetch`, `process` et
+`python -m pipeline <source>` les connaissent (`BY_ID`), mais elles ne servent pas au jeu et `sources.json` ne les
+cite pas. Le constructeur `validation_2020` lit leurs fichiers bruts dans le cache ; leurs intermédiaires ne
+servent qu'au contrôle. Chaque fichier est figé par son sha256 (constante du module, égale à la note du registre
+quand elle en cite une) : un fichier republié fait échouer `process()`.
+
+#### `dgfip_ircom_2020/national` (28 lignes) et `dgfip_ircom_2020/regions` (135 lignes = 15 zones × 9)
+
+IRCOM 2021, revenus 2020 (`dgfip-ircom-2021-revenus-2020`, archive de 16 913 774 octets, sha256
+`e13e73e4…14849`). Mêmes colonnes que `dgfip_ircom/national` et `dgfip_ircom/regions` (`rang`, `tranche_libelle`,
+`niveau`, bornes, mesures, `cellules_secretes` ; `zone_ircom`, `libelle_zone`, `cog_region`, `territoire`), lues
+par les mêmes fonctions. Différence de mise en page : `national.xls` à la racine de l'archive, les tableaux
+régionaux dans l'archive incluse `regional.zip`. Zone `ET` (b31.xls, non-résidents) : `territoire` et
+`cog_region` null ; contrôlée égale à la ligne « Dont non-résidents (DRESG) » du national.
+
+#### `dgfip_stat_ir/valeurs` (34 lignes)
+
+Cellules lues dans les classeurs DGFiP Statistiques n° 7 (`dgfip-statistiques-07-ir-2020`), n° 41
+(`dgfip-statistiques-41-ir-2024`) et n° 53 (`dgfip-statistiques-53-ir-2025`) : graphique 1 (colonne « Impôt au
+barème » des n° 41 et 53 ; ligne 2020 du n° 7), tableau 2 (ligne « Total » des n° 41 et 53 ; déciles de 2020 du
+n° 7), tableau 3 du n° 7 (total des crédits et réductions d'impôt).
+
+| Colonne | Type | Unité | Libellé source | Description |
+| --- | --- | --- | --- | --- |
+| `publication` | entier | | | 7, 41 ou 53 |
+| `registre` | texte | | | entrée de `sources/registre.yaml` du classeur |
+| `fichier` | texte | | | classeur lu dans `data/cache/dgfip_stat_ir/` |
+| `onglet` | texte | | (nom de l'onglet) | `Graphique 1`, `Tableau 2`, `Tableau 3` |
+| `ligne` | texte | | (1re colonne utile) | année (`2025(**)`), décile, `Total`… tel que publié |
+| `entete` | texte | | (en-tête) | en-tête publié, et sous-en-tête pour le tableau 2 |
+| `valeur` | reel | voir `unite` | | valeur à pleine précision ; `null` pour « n.s. », jamais zéro |
+| `unite` | texte | | | `Md€`, `Md€ (variation sur un an)`, `euros`, `% (sur un an)`, `euros de RFR par part`. Le tableau 2 des n° 41 et 53 dit « Montant (en Md€) » mais la cellule contient des euros : `unite` vaut `euros` (contrôlé : montant ≥ 10⁹) |
+
+#### `dgfip_dvf/archives` (1 ligne par archive)
+
+Demandes de valeurs foncières (`dgfip-dvf`). **Le fichier brut ne quitte jamais `data/cache/dgfip_dvf/`**
+(ignoré par git) : il contient des données à caractère personnel (adresse, parcelle, prix de chaque mutation),
+sous les conditions générales d'utilisation de la DGFiP (aucune réidentification, aucune indexation ; usage
+limité à la transparence des marchés fonciers et immobiliers). L'intermédiaire ne décrit que l'archive, sans
+aucune valeur par bien. Archive du second semestre 2021 (`valeursfoncieres-2021-s2.txt.zip`, mise à jour du jeu du
+2026-10-12, 46 916 061 octets, sha256 `1ea3f6dde2502ce91597c9fa545e6d801b956faa081a59230ee4b5e8e1a6098d`, sha1
+égal à la somme publiée par data.gouv.fr `96e904ce…c97c896`), téléchargée le 2026-12-14 parce que le jeu ne garde
+que les cinq dernières années ; les CGU et la notice descriptive du jeu sont gardées à côté. Les agrégats de
+TAUX-2022 (par zone et par mois, avec un effectif minimal par cellule) viendront en phase C.
+
+| Colonne | Type | Unité | Libellé source | Description |
+| --- | --- | --- | --- | --- |
+| `fichier` | texte | | | archive dans `data/cache/dgfip_dvf/` |
+| `membre` | texte | | | fichier texte de l'archive |
+| `periode` | texte | | | `2021-S2` |
+| `lignes` | entier | lignes | | lignes de données (une par lot ou bien d'une mutation) |
+| `date_mutation_min` | texte | date ISO | `Date mutation` | plus ancienne date de mutation (contrôlée dans la période) |
+| `date_mutation_max` | texte | date ISO | `Date mutation` | plus récente date de mutation |
+| `colonnes` | texte | | (en-tête) | en-tête du fichier, champs séparés par une barre verticale |
+
 ### Colonnes disponibles pour les marges, la cible et les témoins (pour `econometre`, T7)
 
 | Besoin | Table | Colonnes | Remarque |
@@ -629,3 +686,46 @@ constructeur) ; si le cache existe, fichier identique octet pour
 octet à une reconstruction. Mesuré le 2026-12-14 : capital éligible au PFU 42 840 825 325 € (2020) et
 62 763 924 893 € (2021) ; salaires 1AJ + 1BJ 654 470 927 507 €, 681 272 000 000 € (1AJ et 1BJ de 2021 publiés en
 millions entiers) et 791 151 189 668 € ; 16,9 ko.
+
+### Données de validation de 2020 (`validation/donnees/2020/`, constructeur `pipeline/build/validation_2020.py`)
+
+Copies hors ligne de l'épisode `validation/episodes/IR-2020.yaml` (préalable 3), rangées selon l'ADR 0005
+(point 3) : **même nom et même format** que le fichier de 2024 pour un tableau publié dans les deux millésimes,
+avec `episode` = `IR-2020` ; les fichiers propres à IR-2020 portent l'année dans leur nom. Produites par
+`python -m pipeline validation_2020`, qui ne lit aucun intermédiaire : fichiers bruts du cache
+(`dgfip_ircom_2020`, `dgfip_stat_ir`, `dgfip_ir_stats` onglet 2020, `dgfip_ir_2042` export 2020, `dgfip_ircom`
+national), chacun après contrôle de son sha256, et `validation/donnees/ir_rec_cible.json`. Même en-tête que les
+fichiers de 2024 (`format`, `version_format`, `titre`, `episode`, `usage`, `provenance`, `extraction`, `colonnes`,
+`lignes`).
+
+| Fichier | Lignes | Colonnes | Usage dans IR-2020 |
+| --- | --- | --- | --- |
+| `ircom_regions.json` | 135 = 15 zones × 9 | celles de `ircom_regions.json` de 2024 | marges par territoire et tranche, salaires, pensions ; zone `ET` (non-résidents) gardée, `territoire` et `cog_region` null |
+| `ircom_national.json` | rangs 7 à 27 | celles de 2024 | marge des hauts revenus ; ligne `dont_non_residents` (DRESG) |
+| `taux_marginal_2020.json` | 5 tranches | celles de `taux_marginal_2024.json` | témoins (onglet 2020 du classeur nid_25519) ; nom daté comme celui de 2024 |
+| `decl2042_cases.json` | 170 cases, mêmes groupes et même ordre que 2024 | celles de 2024 | structure a priori de 2020 et contrôle du complément de RFR ; une case absente de l'export de 2020 a `libelle`, `nombre` et `montant` null (12 cases : 1AD à 1DD, 1PB à 1PE, 1BQ, 5SB, 5ZA, 5IX), listée dans `extraction` ; libellés de 2020 tels que publiés (158 diffèrent de 2024 : certaines cases ont changé de sens, à interpréter par eco-fiscalite) |
+| `dgfip_stat07_deciles_2020.json` | 10 : déciles 1 à 9, `moyenne` | `ligne`, `decile` (null pour la moyenne), `rfr_par_part_euros` | témoins de déciles de RFR par part (n° 7, tableau 2) |
+| `ir_2020_cible.json` | 20 valeurs publiées | `id`, `role`, `source`, `onglet`, `ligne`, `colonne`, `valeur`, `unite` | cible : valeurs du chaînage, plus un bloc `chainage` |
+
+`ir_2020_cible.json` : `role` vaut `chainage`, `route_controle`, `non_residents`, `champ` ou
+`ordre_de_grandeur` ; `source` renvoie à un objet de `provenance` (`n53`, `n41`, `n07`, `ircom2021`, `ircom2025`,
+`ir_rec` ; ce dernier désigne `validation/donnees/ir_rec_cible.json`, avec son sha256 et sans URL ni registre).
+Le bloc `chainage` (`renvoi`, `formule`, `valeurs_ecrites` {`valeur`, `texte`}, `fourchette`) est **recopié** du
+texte gelé de l'épisode ; le constructeur ne calcule aucune cible.
+
+Contrôles du `check()` (passent sans cache) : présence, format, titre, épisode, usage, ≤ 80 ko ; provenance
+complète, entrée du registre existante (`NOTE` si non vérifiée ou licence à confirmer), sha256 cité dans la note
+du registre quand elle en cite (`ALERTE` sinon), égal au manifeste du cache s'il existe ; clés = `colonnes`,
+mesures non nulles ; IRCOM : 15 zones × 9, somme des tranches = total (foyers, RFR, salaires, pensions), zone ET
+sans territoire, territoires = ceux du jeu, total national = somme des 15 zones, DRESG = zone ET, tranches
+> 100 000 € = sous-total ; taux marginal : tranches 1 à 5, taux 0 / 11 / 30 / 41 / 45 %, chaque effectif dans la
+fourchette de son témoin, libellé égal à celui du témoin (`ALERTE`) ; déclaration 2042 : cases et groupes de
+`CASES_2042`, case absente entièrement null et citée dans `extraction`, valeurs ≥ 0, salaires imposables + S1,
+S2, S4, S5 à 0,5 % des salaires d'IRCOM 2021 (`ALERTE` au-delà ; 0,728 % mesuré : à expliquer avant usage),
+`NOTE` des cases absentes et des libellés changés ; déciles : 1 à 9 strictement croissants, égaux aux valeurs
+écrites dans les témoins de l'épisode ; cible : bloc `chainage` identique au constructeur, fourchette égale à la
+cible gelée, chaque valeur écrite présente dans le texte de l'épisode, et le calcul écrit dans l'épisode, refait
+sur les valeurs publiées, redonne chaque valeur écrite à son arrondi (`ECHEC`, sauf pour une route de contrôle :
+`ALERTE`). Si le cache existe, fichiers identiques octet pour octet à une reconstruction. Mesuré le 2026-12-14 :
+102,2 ko au total ; cible refaite 81,4377 Md€ pour 81,438 écrit ; route de contrôle du n° 41 refaite
+82,1455 Md€ pour 82,146 écrit (`ALERTE`, écart d'arrondi de 0,0005 Md€ hors de la cible).

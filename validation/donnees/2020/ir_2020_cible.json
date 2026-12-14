@@ -1,0 +1,192 @@
+{
+ "format": "france2027.validation.ir_2020_cible",
+ "version_format": 1,
+ "titre": "Valeurs publiées du chaînage de la cible d'IR-2020 (n° 53, n° 41, IRCOM 2021 et 2025, cible d'IR-REC) et formule recopiée de l'épisode",
+ "episode": "IR-2020",
+ "usage": "cible",
+ "provenance": [
+  {
+   "id": "n53",
+   "registre": "dgfip-statistiques-53-ir-2025",
+   "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/0_publications/dgfip_statistiques/2026/num53_11/dgfip_stat_53_ir_2025.xlsx",
+   "sha256": "da182bc9fe100e5bfb60decd4b08b96eca05298411278ae845db041129592682",
+   "octets": 44791,
+   "fichier": "dgfip_stat_53_ir_2025.xlsx",
+   "onglet": "Tableau 2, Graphique 1"
+  },
+  {
+   "id": "n41",
+   "registre": "dgfip-statistiques-41-ir-2024",
+   "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/0_publications/dgfip_statistiques/2025/num41_11/dgfip_stat_41.xlsx",
+   "sha256": "0d7fd5b950231738da88f7f62827fbd41da8247dac6ca1f3d93812452a76a4f8",
+   "octets": 44115,
+   "fichier": "dgfip_stat_41.xlsx",
+   "onglet": "Tableau 2, Graphique 1"
+  },
+  {
+   "id": "n07",
+   "registre": "dgfip-statistiques-07-ir-2020",
+   "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/0_publications/dgfip_statistiques/2022/num07_05/dgfip_statistiques_07_mai2022.xlsx",
+   "sha256": "09fb08439a263794dd139c3fc30c889d10d59f299faf1b72b14ed4e8a4092b67",
+   "octets": 40465,
+   "fichier": "dgfip_statistiques_07_mai2022.xlsx",
+   "onglet": "Graphique 1, Tableau 3"
+  },
+  {
+   "id": "ircom2021",
+   "registre": "dgfip-ircom-2021-revenus-2020",
+   "url": "https://static.data.gouv.fr/resources/limpot-sur-le-revenu-par-collectivite-territoriale-ircom/20220621-110528/ircom-2021-revenus-2020.zip",
+   "sha256": "e13e73e40daad86f8c4652d30d0e2d03ade35fa350c5fdee53f95aac54514849",
+   "octets": 16913774,
+   "fichier": "ircom-2021-revenus-2020.zip",
+   "membre": "national.xls",
+   "onglet": "nat"
+  },
+  {
+   "id": "ircom2025",
+   "registre": "dgfip-ircom-2025-revenus-2024",
+   "url": "https://static.data.gouv.fr/resources/limpot-sur-le-revenu-par-collectivite-territoriale-ircom/20260526-131537/ircom-2025-revenus-2024.zip",
+   "sha256": "3df14c80f69afb76a8c6d1f13cd2fb9e861ba9e162bc1e516c6fb2ed77338b00",
+   "octets": 18181698,
+   "fichier": "ircom-2025-revenus-2024.zip",
+   "membre": "national/national.xls",
+   "onglet": "nat"
+  },
+  {
+   "id": "ir_rec",
+   "registre": null,
+   "url": null,
+   "sha256": "0af3227485acc08d27d956bec752029e27131e99fcc327d95e38058446a0e2f8",
+   "octets": 10550,
+   "fichier": "validation/donnees/ir_rec_cible.json",
+   "onglet": "lignes",
+   "note": "cible gelée d'IR-REC (validation/episodes/IR-REC.yaml) : somme du fichier, dont la provenance cite les 14 classeurs PAR_003 régionaux et leurs entrées du registre"
+  }
+ ],
+ "extraction": "Valeurs publiées à pleine précision, dans l'unité de la colonne unite : n° 53 et n° 41, tableau 2, ligne « Total », colonne « Impôt au barème » (l'en-tête dit « Montant (en Md€) », la cellule contient des euros) et graphique 1, colonne « Impôt au barème » (variations annuelles en Md€) ; IRCOM 2021, lignes « Total » et « Dont non-résidents (DRESG) » ; IRCOM 2025, ligne DINR ; cible d'IR-REC, somme de validation/donnees/ir_rec_cible.json ; contrôles d'ordre de grandeur du n° 7. Le bloc chainage recopie la formule et les valeurs écrites de l'épisode : aucune n'est calculée ici.",
+ "colonnes": {
+  "id": "identifiant de la valeur, cité par le bloc chainage",
+  "role": "« chainage » (entre dans la formule de la cible), « route_controle » (routes de contrôle du niveau), « non_residents » (retrait des non-résidents), « champ » (effectifs du champ) ou « ordre_de_grandeur » (contrôle non comparé)",
+  "source": "identifiant de l'objet de provenance (n53, n41, n07, ircom2021, ircom2025, ir_rec)",
+  "onglet": "onglet ou membre lu",
+  "ligne": "libellé publié de la ligne",
+  "colonne": "en-tête publié de la colonne",
+  "valeur": "valeur publiée, pleine précision, dans l'unité de la colonne unite",
+  "unite": "unité de la valeur"
+ },
+ "chainage": {
+  "renvoi": "validation/episodes/IR-2020.yaml, cible.texte (gelé le 2026-12-14 par econometre) ; valeurs recopiées sans modification, aucune recalculée par ce constructeur",
+  "formule": [
+   "niveau_2020_national_md = n53_t2_total_bareme / 1e9 − Σ n53_g1_bareme_2021 … n53_g1_bareme_2025",
+   "route_controle_evolution_md = n53_t2_total_bareme / 1e9 / (1 + n53_t2_total_evolution / 100) − Σ n53_g1_bareme_2021 … n53_g1_bareme_2024",
+   "route_controle_n41_md = n41_t2_total_bareme / 1e9 − Σ n41_g1_bareme_2021 … n41_g1_bareme_2024",
+   "niveau_2024_n53_md = n53_t2_total_bareme / 1e9 / (1 + n53_t2_total_evolution / 100)",
+   "bareme_nr_2024_md = niveau_2024_n53_md − ir_rec_cible / 1e9",
+   "rapport_bareme_net_nr_2024 = bareme_nr_2024_md / (ircom2025_dinr_impot_net / 1e9), arrondi à 1,0026 (hypothèse de construction de l'épisode)",
+   "non_residents_2020_md = ircom2021_dresg_impot_net / 1e9 × 1,0026",
+   "cible_md = niveau_2020_national_md − non_residents_2020_md",
+   "basse = cible_md × 0,97 − 0,45 ; haute = cible_md × 1,03 + 0,45 (± 3 % comme IR-REC, élargis de 0,25 Md€ pour le chaînage et de 0,20 Md€ pour les non-résidents), arrondies au millième"
+  ],
+  "valeurs_ecrites": {
+   "niveau_2025_n53_md": {
+    "valeur": 101.704,
+    "texte": "101,704 Md€"
+   },
+   "somme_variations_2021_2025_md": {
+    "valeur": 19.6,
+    "texte": "19,600 Md€"
+   },
+   "niveau_2020_national_md": {
+    "valeur": 82.104,
+    "texte": "82,104 Md€"
+   },
+   "route_controle_evolution_md": {
+    "valeur": 82.1,
+    "texte": "82,100 Md€"
+   },
+   "route_controle_n41_md": {
+    "valeur": 82.146,
+    "texte": "82,146 Md€"
+   },
+   "niveau_2024_n41_md": {
+    "valeur": 98.843,
+    "texte": "98,843 Md€"
+   },
+   "evolution_2025_n53_pct": {
+    "valeur": 2.8639,
+    "texte": "2,8639 %"
+   },
+   "impot_net_nr_2020_keuros": {
+    "valeur": 664776,
+    "texte": "664 776 milliers"
+   },
+   "niveau_2024_n53_md": {
+    "valeur": 98.873,
+    "texte": "98,873 Md€"
+   },
+   "cible_ir_rec_md": {
+    "valeur": 97.917,
+    "texte": "97,917 Md€"
+   },
+   "bareme_nr_2024_md": {
+    "valeur": 0.956,
+    "texte": "0,956 Md€"
+   },
+   "impot_net_nr_2024_keuros": {
+    "valeur": 953414,
+    "texte": "953 414 milliers"
+   },
+   "rapport_bareme_net_nr_2024": {
+    "valeur": 1.0026,
+    "texte": "1,0026"
+   },
+   "non_residents_2020_md": {
+    "valeur": 0.667,
+    "texte": "0,667 Md€"
+   },
+   "cible_md": {
+    "valeur": 81.438,
+    "texte": "81,438 Md€"
+   },
+   "incertitude_chainage_md": {
+    "valeur": 0.25,
+    "texte": "0,25 Md€"
+   },
+   "incertitude_non_residents_md": {
+    "valeur": 0.2,
+    "texte": "0,20 Md€"
+   },
+   "elargissement_md": {
+    "valeur": 0.45,
+    "texte": "0,45 Md€"
+   }
+  },
+  "fourchette": {
+   "basse": 78.545,
+   "haute": 84.331,
+   "unite": "Md€"
+  }
+ },
+ "lignes": [
+  {"id": "n53_t2_total_bareme", "role": "chainage", "source": "n53", "onglet": "Tableau 2", "ligne": "Total", "colonne": "Impôt au barème / Montant (en Md€)", "valeur": 101704203623.0, "unite": "euros"},
+  {"id": "n53_t2_total_evolution", "role": "route_controle", "source": "n53", "onglet": "Tableau 2", "ligne": "Total", "colonne": "Impôt au barème / Évolution (en %)", "valeur": 2.8638705396177633, "unite": "% (sur un an)"},
+  {"id": "n53_g1_bareme_2021", "role": "chainage", "source": "n53", "onglet": "Graphique 1", "ligne": "2021", "colonne": "Impôt au barème", "valeur": 4.800000000000011, "unite": "Md€ (variation sur un an)"},
+  {"id": "n53_g1_bareme_2022", "role": "chainage", "source": "n53", "onglet": "Graphique 1", "ligne": "2022", "colonne": "Impôt au barème", "valeur": 2.799999999999997, "unite": "Md€ (variation sur un an)"},
+  {"id": "n53_g1_bareme_2023", "role": "chainage", "source": "n53", "onglet": "Graphique 1", "ligne": "2023", "colonne": "Impôt au barème", "valeur": 2.512999999999991, "unite": "Md€ (variation sur un an)"},
+  {"id": "n53_g1_bareme_2024", "role": "chainage", "source": "n53", "onglet": "Graphique 1", "ligne": "2024", "colonne": "Impôt au barème", "valeur": 6.6596197930000045, "unite": "Md€ (variation sur un an)"},
+  {"id": "n53_g1_bareme_2025", "role": "chainage", "source": "n53", "onglet": "Graphique 1", "ligne": "2025(**)", "colonne": "Impôt au barème", "valeur": 2.8273802070000045, "unite": "Md€ (variation sur un an)"},
+  {"id": "n41_t2_total_bareme", "role": "route_controle", "source": "n41", "onglet": "Tableau 2", "ligne": "Total", "colonne": "Impôt au barème / Montant (en Md€)", "valeur": 98843486993.0, "unite": "euros"},
+  {"id": "n41_g1_bareme_2021", "role": "route_controle", "source": "n41", "onglet": "Graphique 1", "ligne": "2021", "colonne": "Impôt au barème", "valeur": 4.8, "unite": "Md€ (variation sur un an)"},
+  {"id": "n41_g1_bareme_2022", "role": "route_controle", "source": "n41", "onglet": "Graphique 1", "ligne": "2022", "colonne": "Impôt au barème", "valeur": 2.8, "unite": "Md€ (variation sur un an)"},
+  {"id": "n41_g1_bareme_2023", "role": "route_controle", "source": "n41", "onglet": "Graphique 1", "ligne": "2023", "colonne": "Impôt au barème", "valeur": 2.512999999999991, "unite": "Md€ (variation sur un an)"},
+  {"id": "n41_g1_bareme_2024", "role": "route_controle", "source": "n41", "onglet": "Graphique 1", "ligne": "2024(**)", "colonne": "Impôt au barème", "valeur": 6.585000000000008, "unite": "Md€ (variation sur un an)"},
+  {"id": "ircom2021_total_foyers", "role": "champ", "source": "ircom2021", "onglet": "national.xls", "ligne": "Total", "colonne": "Nombre de foyers fiscaux", "valeur": 39887586, "unite": "foyers fiscaux"},
+  {"id": "ircom2021_dresg_foyers", "role": "champ", "source": "ircom2021", "onglet": "national.xls", "ligne": "Dont non-résidents (DRESG)", "colonne": "Nombre de foyers fiscaux", "valeur": 264227, "unite": "foyers fiscaux"},
+  {"id": "ircom2021_dresg_impot_net", "role": "non_residents", "source": "ircom2021", "onglet": "national.xls", "ligne": "Dont non-résidents (DRESG)", "colonne": "Impôt net (total)*", "valeur": 664776466, "unite": "euros (milliers d'euros publiés × 1 000)"},
+  {"id": "ircom2021_total_impot_net", "role": "ordre_de_grandeur", "source": "ircom2021", "onglet": "national.xls", "ligne": "Total", "colonne": "Impôt net (total)*", "valeur": 73979120524, "unite": "euros (milliers d'euros publiés × 1 000)"},
+  {"id": "ircom2025_dinr_impot_net", "role": "non_residents", "source": "ircom2025", "onglet": "national/national.xls", "ligne": "Dont non-résidents (DINR)", "colonne": "Impôt net (total)*", "valeur": 953414438, "unite": "euros (milliers d'euros publiés × 1 000)"},
+  {"id": "ir_rec_cible", "role": "non_residents", "source": "ir_rec", "onglet": "lignes", "ligne": "somme des 14 territoires", "colonne": "redevables_milliers × 1 000 × parts_moyen × impot_bareme_moyen_par_part_keuros × 1 000", "valeur": 97916768935, "unite": "euros"},
+  {"id": "n07_g1_emission_2020", "role": "ordre_de_grandeur", "source": "n07", "onglet": "Graphique 1", "ligne": "2020", "colonne": "Montant d'émission IR (en milliards d'euros)", "valeur": 74.0, "unite": "Md€"},
+  {"id": "n07_t3_rici_total", "role": "ordre_de_grandeur", "source": "n07", "onglet": "Tableau 3", "ligne": "Crédits et réductions d'impôt : Total (*)", "colonne": "Montants accordés (en Md€)", "valeur": 14.55, "unite": "Md€"}
+ ]
+}
