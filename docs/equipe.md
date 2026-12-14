@@ -121,7 +121,7 @@ RAPPORT TÂCHE <n> — <agent>
 Résumé : <2 lignes>
 Fichiers modifiés : <liste>
 Tests ajoutés ou modifiés : <liste>
-Vérifications : make test <résultat> · make lint <résultat> · <autres>
+Vérifications : make check <résultat> · tests ciblés ou make test (développeurs) <résultat> · make lint <résultat> · params consommés modifiés : <non / liste>
 Contrats modifiés : <aucun / liste>
 Besoins envers d'autres agents : <aucun / agent → besoin>
 Écarts par rapport au brief : <aucun / liste justifiée>
@@ -138,6 +138,24 @@ Ajouts par famille :
 | Game design et testeur | Intention ; résultats des robots par voie ; stratégies dominantes ; abus trouvés ; ajustements |
 | UX et direction artistique | Parcours testés, frictions, captures avant et après |
 | Développeurs et performance | Fiches implémentées ; empreintes de déterminisme ; mesures du budget de performance |
+
+## Tests, worktrees et CI (décision de l'humain du 2026-12-14)
+
+- **Agents développeurs** (`dev-*`, `data-engineer`, `data-scientist` pour le pipeline, `devops`) :
+  pendant le travail, seulement les tests ciblés de ce qu'ils modifient (`cargo test -p <crate>`,
+  `pytest <dossier>`, `vitest <fichier>`) ; `make test` complet une seule fois, juste avant le rapport.
+  Un agent qui ne touche pas `web/` ne lance pas les tests web.
+- **Agents de spécification et de conseil** (`eco-*`, `econometre`, `politologue`, `institutions-*`,
+  `neutralite`, `conformite`, `veille`, `verificateur-sources`, `directeur-jeu`, `game-designer-*`,
+  `narrative-designer`, `designer-evenements`, `ux-designer`, `architecte`, `etude-marche`,
+  `marketing`) : `make check` seulement, jamais `make test` ni de build. S'ils modifient un fichier de
+  `params/` déjà lu par le moteur ou le pipeline, ils l'écrivent dans le rapport (« params consommés
+  modifiés ») et le manager lance `make test` à l'intégration.
+- **Le manager ou `qa`** lance `make test` complet sur l'arbre intégré avant chaque commit approuvé.
+- **Worktrees** : `make worktree-init` prépare un worktree en réutilisant les caches npm et cargo.
+- **CI** : aucun `Monitor` sur une commande déjà terminée ; un agent qui attend la CI rend la main au
+  lieu d'attendre.
+- **Identité git** : aucun agent ne la modifie (`AGENTS.md`).
 
 ## Exigences transverses (tous les agents)
 
