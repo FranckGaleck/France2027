@@ -348,6 +348,14 @@ function Legende({ carte, calque }: { carte: CarteDonnees | null; calque: Result
     <aside class="carte__legende" aria-label="Légende">
       <h2>{TEXTES.calqueTitre}</h2>
       <p class="carte__soustitre">{TEXTES.calqueSousTitre}</p>
+      <details class="carte__biais">
+        <summary>{TEXTES.biaisTitre}</summary>
+        <ul>
+          {TEXTES.biais.map((b) => (
+            <li key={b}>{b}</li>
+          ))}
+        </ul>
+      </details>
       {calque?.etat === "ok" && echelle ? (
         <div>
           <p>
@@ -359,6 +367,7 @@ function Legende({ carte, calque }: { carte: CarteDonnees | null; calque: Result
             <span title={TEXTES.legendeBas}>{formaterNombre(arrondi100(echelle.min))}</span>
             <span title={TEXTES.legendeHaut}>{formaterNombre(arrondi100(echelle.max))}</span>
           </div>
+          <p class="carte__precision" data-testid="legende-precision">{TEXTES.precision}</p>
         </div>
       ) : calque ? (
         <div class="carte__indispo" data-testid="legende-indisponible">
@@ -369,7 +378,7 @@ function Legende({ carte, calque }: { carte: CarteDonnees | null; calque: Result
       ) : null}
       <p class="carte__source">
         {TEXTES.source}{" "}
-        <a href={TEXTES.ficheLien} target="_blank" rel="noreferrer">
+        <a href={TEXTES.ficheLien}>
           {TEXTES.ficheNom}
         </a>
       </p>

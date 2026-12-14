@@ -8,6 +8,15 @@ export const TEXTES = {
   calqueTitre: "Revenu après impôt sur le revenu, par foyer fiscal (sortie du modèle, J0)",
   calqueSousTitre:
     "Pas le revenu disponible au sens de l'Insee — impôt au barème, avant réductions et crédits ; revenus soumis au barème, hors PFU",
+  precision:
+    "Population synthétique de 5 000 foyers : un écart de moins d'environ 1 000 € entre deux régions n'est pas significatif.",
+  biaisTitre: "Biais connus",
+  biais: [
+    "L'impôt retranché est celui du barème, avant réductions et crédits d'impôt : le revenu des foyers qui en bénéficient est minoré.",
+    "Les revenus imposés au prélèvement forfaitaire unique, et cet impôt, sont hors du calcul : le revenu des foyers qui perçoivent surtout des revenus du capital est minoré.",
+    "Les revenus exonérés (heures supplémentaires, prime de partage de la valeur, salaires d'impatriés, micro-entrepreneurs au versement libératoire) sont hors du calcul : le revenu des foyers concernés est minoré.",
+    "Les revenus des micro-entrepreneurs au régime micro et des détenteurs de capital sont pris nets de leurs abattements propres : leur revenu affiché est minoré.",
+  ],
   statistique: "Médiane par foyer fiscal",
   unite: "€/an",
   arrondi: "arrondi à 100 €",
@@ -15,7 +24,8 @@ export const TEXTES = {
   millesimeInconnu: "millésime non communiqué",
   source: "Source : sortie du modèle, fiche",
   ficheNom: "FIS-001",
-  ficheLien: "https://github.com/FranckGaleck/France2027/blob/main/docs/mecanismes/FIS-001.md",
+  // Fiche servie avec le build (vite.config.ts), chemin relatif à la page.
+  ficheLien: "fiches/FIS-001.html",
   indisponible: "Données du modèle indisponibles",
   indisponibleDetail:
     "Le calque affiche uniquement des valeurs calculées par le modèle ; aucune valeur n'est inventée en leur absence.",

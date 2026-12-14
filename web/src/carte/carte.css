@@ -20,3 +20,6 @@
 .carte__legende th, .carte__legende td { text-align: left; padding: 2px 4px; border-bottom: 1px solid #dde1e5; font-weight: normal; }
 .carte__legende td { text-align: right; font-variant-numeric: tabular-nums; }
 @media (max-width: 800px) { .carte { flex-direction: column; height: auto; } .carte__zone { height: 60vh; flex: none; } .carte__legende { flex: none; max-width: none; } }
+.carte__biais { margin: 0 0 0.8rem; font-size: 0.85rem; }
+.carte__biais ul { margin: 0.3rem 0 0; padding-left: 1.2rem; }
+.carte__precision { margin: 0.4rem 0; font-size: 0.85rem; color: #3c4650; }

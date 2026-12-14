@@ -84,7 +84,15 @@ test.describe("avec les données du modèle (data/jeu/menages.json)", () => {
     await expect(page.getByTestId("legende-echelle")).toBeVisible();
     await expect(page.getByText(/arrondi à 100 €, millésime 2024/)).toBeVisible();
     await expect(page.getByTestId("legende-indisponible")).toHaveCount(0);
-    await expect(page.getByRole("link", { name: "FIS-001" })).toHaveAttribute("href", /docs\/mecanismes\/FIS-001\.md$/);
+    await expect(page.getByTestId("legende-precision")).toContainText("n'est pas significatif");
+    await page.getByText("Biais connus").click();
+    await expect(page.getByText(/avant réductions et crédits d'impôt/)).toBeVisible();
+    await expect(page.getByText(/prélèvement forfaitaire unique/)).toBeVisible();
+    // La fiche est servie avec le build, sans réseau externe.
+    const fiche = await page.request.get(new URL("fiches/FIS-001.html", page.url()).href);
+    expect(fiche.ok()).toBe(true);
+    expect(await fiche.text()).toContain("FIS-001");
+    await expect(page.getByRole("link", { name: "FIS-001" })).toHaveAttribute("href", /^fiches\/FIS-001\.html$|\/fiches\/FIS-001\.html$/);
   });
 
   test("le survol d'une région donne son nom, sa médiane en €/an et ses foyers synthétiques", async ({ page }) => {
@@ -107,7 +115,7 @@ test.describe("sans données du modèle (menages.json en 404)", () => {
     await expect(page.getByTestId("legende-indisponible")).toContainText("Données du modèle indisponibles");
     await expect(page.getByTestId("legende-echelle")).toHaveCount(0);
     await expect(page.getByRole("heading", { name: TITRE_CALQUE })).toBeVisible();
-    await expect(page.getByRole("link", { name: "FIS-001" })).toHaveAttribute("href", /docs\/mecanismes\/FIS-001\.md$/);
+    await expect(page.getByRole("link", { name: "FIS-001" })).toHaveAttribute("href", /^fiches\/FIS-001\.html$|\/fiches\/FIS-001\.html$/);
   });
 
   test("le survol d'une région indique que les données sont indisponibles", async ({ page }) => {
