@@ -1,0 +1,339 @@
+# Contrôle du rendement d'un point (ou d'une unité) des leviers de la démo « Budget 2028 ».
+# Spécification : validation/specifications/rendement-d-un-point.md (règle de mesure, verdict, règle de la CI).
+#
+# Gelé le 2026-12-14 par econometre (tâche J1-B10), AVANT tout calcul du rendement d'un point dans le moteur :
+# aucune sortie du moteur sur un point de barème, de CSG, de TVA, d'IS, d'allègement, de carbone, de point
+# d'indice ou de minima n'a été produite ni lue avant ce gel. Après le commit, les références, les facteurs de
+# transport et les marges ne changent plus que par décision écrite dans validation/decisions.yaml, avec la
+# raison ; une valeur de source corrigée par verificateur-sources se remplace par la même voie, la règle
+# (marge, transport) restant celle-ci.
+#
+# Champs d'un contrôle :
+#   levier, unite             : ce que l'on fait varier, et de combien (une unité, dans les deux sens).
+#   grandeur                  : ce que le moteur doit mesurer, exactement comme la source (définition).
+#   references                : valeurs publiées (source du registre, page ou tableau, millésime).
+#   valeur_par_unite          : référence ramenée à une unité, avec son calcul écrit.
+#   transport                 : passage du millésime de la référence (m) au millésime de l'état initial du moteur
+#                               (m0) : croissance annuelle admise de l'assiette g dans [g_bas ; g_haut] ;
+#                               n = m0 − m ; facteurs (1 + g_bas)^n et (1 + g_haut)^n, le plus petit
+#                               appliqué à la borne basse et le plus grand à la borne haute.
+#   marge_methode             : écart relatif admis pour les différences de méthode (statique contre constaté,
+#                               champ, lecture d'un graphique, composite), appliqué après le transport.
+#   fourchette_au_millesime   : [basse, haute] au millésime m, marge comprise, avant transport.
+#   asymetrie_max             : écart relatif maximal entre |effet(+1)| et |effet(−1)| (neutralité).
+#   statut                    : evaluable | ordre_de_grandeur | non_evaluable.
+#   pouvoir                   : ce que le contrôle détecte et ne détecte pas.
+format: france2027.validation.rendement_point
+version_format: 1
+gele_le: '2026-12-14'
+gele_par: econometre
+tache: J1-B10
+regle_verdict: >-
+  Ensemble des membres (graines 1 à 30 pour la population ; membres de l'ensemble du moteur pour les blocs
+  macro) : la médiane de l'effet mesuré pour +1 unité est dans la fourchette transportée et l'intervalle
+  [q10 ; q90] la recoupe (docs/spec/60-validation.md, validation/verdict.py) ; même règle pour la valeur absolue
+  de l'effet de −1 unité ; écart relatif des médianes |effet(+1)| et |effet(−1)| au plus asymetrie_max. Les
+  trois conditions font « réussi » ; sinon « échec ». Si l'ensemble est dégénéré (effet mécanique identique
+  dans tous les membres), la règle s'applique à la valeur unique.
+controles:
+  # ------------------------------------------------------------------ barème de l'impôt sur le revenu
+  - id: RDT-IR-T5
+    levier: Barème de l'IR, taux de la tranche 5 (45 %, au-delà de 180 294 € par part, revenus 2024)
+    unite: 1 point de taux (0,01), les autres paramètres inchangés
+    grandeur: >-
+      Variation des droits simples de l'IR (sortie ir_droits_simples_euros de FIS-001, somme pondérée des foyers
+      de la population, résidents) sur l'état initial, sans aucun effet de comportement ; c'est la grandeur de la
+      source : supplément d'impôt constaté sur les revenus déclarés de 2012, tranche par tranche, sans
+      réestimation des revenus.
+    references:
+      - source: an-rapport-information-2172-2014
+        page: p. 51 (texte, « Premiers résultats ») et p. 52 (tableau « Ventilation de l'imposition supplémentaire … par décile de RFR »)
+        millesime: 2012
+        valeur: 343.6
+        unite: M€ pour 4 points (création de la tranche à 45 % au-delà de 150 000 € par part ; 57 659 foyers)
+    valeur_par_unite:
+      valeur: 85.9
+      unite: M€ par point
+      calcul: '343,6 / 4 = 85,9 M€ (rendement linéaire de la tranche : base au-delà du seuil × taux).'
+    transport:
+      methode: >-
+        Facteur explicite de 2012 à 2024 (le seuil est indexé, les foyers de la tranche sont publiés les deux
+        années). Borne basse : (61 476 / 57 659) × (180 294 / 150 000) = 1,2815, soit autant de foyers que publié
+        en 2024 et une base moyenne au-delà du seuil qui croît comme le seuil. Borne haute : 2,0, hypothèse de
+        contrôle écrite ici, qui admet une base moyenne par foyer croissant jusqu'à 56 % plus vite que le seuil
+        sur 12 ans (3,8 % par an au-dessus de l'indexation).
+      millesime_cible: 2024
+      facteur_bas: 1.2815
+      facteur_haut: 2.0
+      sources_facteur:
+        - {source: an-rapport-information-2172-2014, page: 'p. 51 (57 659 foyers, seuil de 150 000 € par part)'}
+        - {source: dgfip-ir-taux-marginal, page: 'onglet 2024, ligne « Supérieur à 180 294 € », 61 476 foyers'}
+        - {source: lfi-2025-art-2, page: 'seuil de la tranche 5 (180 294 €), déjà au registre fiscalite_ir.yaml'}
+    marge_methode: 0.10
+    fourchette_millesime_cible: {basse: 99.0, haute: 189.0, unite: M€ par point, millesime: 2024}
+    calcul_fourchette: 85,9 × 1,2815 × 0,90 = 99,1 → 99 ; 85,9 × 2,0 × 1,10 = 189,0 → 189 (arrondis vers l'extérieur).
+    asymetrie_max: 0.02
+    statut: evaluable
+    pouvoir: >-
+      Détecte un rendement inférieur de plus de 40 % ou supérieur de plus de 10 % au centre transporté (environ
+      140 M€). Un écart de facteur 2 à 3 vers le bas est détecté.
+
+  - id: RDT-IR-T2
+    levier: Barème de l'IR, taux de la tranche 2 (11 %)
+    unite: 1 point de taux (0,01), décote et autres paramètres inchangés
+    grandeur: >-
+      Variation des droits simples de l'IR sur l'état initial, sans comportement, décote appliquée par FIS-001.
+    references:
+      - source: fipeco-reformes-quinquennat-2022
+        page: p. 7 (section H) et p. 9 (tableau « L'impact budgétaire en 2022 … », ligne « Réforme du barème de l'impôt sur le revenu », − 5,4 Md€)
+        millesime: 2020
+        valeur: 5.4
+        unite: Md€ pour la réforme de la loi de finances pour 2020 (taux de 14 % à 11 %, décote, seuils), chiffrage du RESF annexé au PLF 2022 cité par la source
+    valeur_par_unite:
+      valeur: 1.8
+      unite: Md€ par point (composite)
+      calcul: '5,4 / 3 = 1,8 Md€. Chiffrage composite : la réforme change aussi la décote et les seuils (Fipeco, p. 7-8).'
+    transport:
+      g_bas: 0.0
+      g_haut: 0.06
+      justification: revenus imposables nominaux de la tranche, 0 à 6 % par an (hypothèse de contrôle).
+    marge_methode: 0.35
+    fourchette_au_millesime: {basse: 1.17, haute: 2.43, unite: Md€ par point, millesime: 2020}
+    calcul_fourchette: '1,8 × 0,65 = 1,17 ; 1,8 × 1,35 = 2,43 ; au millésime 2024 (n = 4) : 1,17 à 2,43 × 1,06^4 = 3,07.'
+    asymetrie_max: 0.10
+    statut: ordre_de_grandeur
+    pouvoir: >-
+      Chiffrage composite : ne détecte qu'un écart de plus d'environ 35 % ; à remplacer par un chiffrage d'un
+      point de la seule tranche (recherche demandée à verificateur-sources et eco-fiscalite) ; jusque-là,
+      « réussi » vaut seulement « ordre de grandeur tenu ».
+
+  - id: RDT-IR-T3
+    levier: Barème de l'IR, taux de la tranche 3 (30 %)
+    unite: 1 point de taux
+    grandeur: Variation des droits simples de l'IR sur l'état initial, sans comportement.
+    references: []
+    statut: non_evaluable
+    pouvoir: >-
+      Aucun chiffrage publié d'un point de la seule tranche à 30 % trouvé le 2026-12-14 (rapports d'application
+      des mesures fiscales, Fipeco, Sénat, Trésor). Tant qu'aucune référence n'est gelée par décision écrite
+      avant calcul, le contrôle ne peut pas être « réussi ».
+
+  - id: RDT-IR-T4
+    levier: Barème de l'IR, taux de la tranche 4 (41 %)
+    unite: 1 point de taux
+    grandeur: Variation des droits simples de l'IR sur l'état initial, sans comportement.
+    references: []
+    statut: non_evaluable
+    pouvoir: Comme RDT-IR-T3 (aucun chiffrage publié d'un point de la tranche à 41 % trouvé).
+
+  # ------------------------------------------------------------------ CSG
+  - id: RDT-CSG
+    levier: CSG, ensemble des taux (activité, remplacement, patrimoine et placement, jeux)
+    unite: 1 point sur chaque taux
+    grandeur: >-
+      Valeur du point de CSG au sens de la DSS : rendement de la CSG augmenté des exonérations, rapporté aux
+      taux en vigueur, toutes assiettes (précisions méthodologiques de l'indicateur 1.4.1) ; effet statique.
+    references:
+      - source: dss-repss-financement-placss-2024
+        page: p. 31 (indicateur 1.4.1, texte et graphique 1) ; p. 32 (précisions méthodologiques)
+        millesime: 2024
+        valeur: 17.6
+        unite: Md€ par point
+      - source: fipeco-impot-revenu-csg-2026
+        page: p. 5 (« Une hausse d'un point de l'ensemble des taux de la CSG aurait rapporté 18 Md€ en 2025 »)
+        millesime: 2025
+        valeur: 18.0
+        unite: Md€ par point
+    valeur_par_unite: {valeur: 17.6, unite: Md€ par point, calcul: valeur publiée (2024) ; 18,0 en 2025.}
+    transport: {g_bas: 0.0, g_haut: 0.05, justification: 'assiette des revenus, nominale, 0 à 5 % par an ; base 2024 pour la borne basse, 2025 pour la borne haute.'}
+    marge_methode: 0.05
+    fourchette_au_millesime: {basse: 16.72, haute: 18.9, unite: Md€ par point, millesime: '2024 (basse) et 2025 (haute)'}
+    calcul_fourchette: 17,6 × 0,95 = 16,72 (2024) ; 18,0 × 1,05 = 18,9 (2025).
+    asymetrie_max: 0.02
+    statut: evaluable
+    pouvoir: Détecte un écart de plus de 5 % à la valeur du point publiée.
+
+  # ------------------------------------------------------------------ TVA
+  - id: RDT-TVA-NORMAL
+    levier: TVA, taux normal (20 %), taux réduits inchangés
+    unite: 1 point de taux
+    grandeur: >-
+      Variation de la TVA nette théorique (modèle de la DG Trésor : TVA collectée après droits à déduction),
+      statique, sans effet sur la consommation. Deux définitions publiées : brute (8,9 Md€) et nette de la TVA
+      payée par les administrations publiques (rapport net/brut de tous les taux : 11,5 / près de 14). Le moteur
+      déclare la sienne ; la fourchette correspondante s'applique.
+    references:
+      - source: fipeco-tva-2026
+        page: p. 3 (« une hausse de 1 point rapporte environ 8,9 Md€ pour le taux de droit commun (20 %) … le rendement net pour celles-ci est de 11,5 Md€ »)
+        millesime: 2025
+        valeur: 8.9
+        unite: Md€ par point (brut des APU)
+      - source: tresor-eco-371-tva-2025
+        page: graphique de la ventilation par taux (non ouvert ; 7,5 Md€ pour le taux de 20 % et 11,4 Md€ pour tous les taux, lus dans un extrait de recherche, à vérifier)
+        millesime: 2025
+        valeur: 7.5
+        unite: Md€ par point (net des APU, à vérifier)
+    valeur_par_unite:
+      valeur: 8.9
+      unite: Md€ par point (brut) ; 7,31 Md€ (net, = 8,9 × 11,5 / 14)
+      calcul: net = 8,9 × 11,5 / 14 = 7,31 ; la valeur de 7,5 du Trésor, si elle est vérifiée, est dans la fourchette nette.
+    transport: {g_bas: 0.0, g_haut: 0.05, justification: 'emplois taxables nominaux, 0 à 5 % par an.'}
+    marge_methode: 0.07
+    fourchette_au_millesime:
+      brut: {basse: 8.28, haute: 9.52, unite: Md€ par point, millesime: 2025}
+      net_des_apu: {basse: 6.80, haute: 8.03, unite: Md€ par point, millesime: 2025}
+    calcul_fourchette: brut 8,9 × 0,93 = 8,28 et 8,9 × 1,07 = 9,52 ; net 7,31 × 0,93 = 6,80 et 7,5 × 1,07 = 8,03.
+    asymetrie_max: 0.02
+    statut: evaluable
+    pouvoir: Détecte un écart de plus de 7 % ; la définition (brute ou nette) doit être celle du moteur.
+
+  # ------------------------------------------------------------------ IS
+  - id: RDT-IS
+    levier: Impôt sur les sociétés, taux normal
+    unite: 1 point de taux
+    grandeur: Variation statique du produit de l'IS (taux réduit des PME inchangé), sans effet de comportement.
+    references:
+      - source: fipeco-reformes-quinquennat-2022
+        page: p. 1 (section A, « Le coût budgétaire de cette mesure est de 11 Md€ en 2022 selon le rapport économique, social et financier ») et p. 9 (tableau, − 11,1 Md€)
+        millesime: 2022
+        valeur: 11.1
+        unite: Md€ pour la baisse du taux normal de 33,33 % à 25 % (8,33 points)
+    valeur_par_unite: {valeur: 1.332, unite: Md€ par point, calcul: '11,1 / 8,333 = 1,332 Md€.'}
+    transport: {g_bas: -0.05, g_haut: 0.05, justification: 'bénéfices imposables, volatils : − 5 à + 5 % par an.'}
+    marge_methode: 0.25
+    fourchette_au_millesime: {basse: 1.0, haute: 1.665, unite: Md€ par point, millesime: 2022}
+    calcul_fourchette: 1,332 × 0,75 = 0,999 → 1,0 ; 1,332 × 1,25 = 1,665.
+    asymetrie_max: 0.02
+    statut: evaluable
+    pouvoir: >-
+      Large (± 25 %) : chiffrage d'une baisse de 8,3 points sur une base mouvante (calendrier 2018-2022). Ne
+      détecte qu'un écart grossier.
+
+  # ------------------------------------------------------------------ allègements de cotisations
+  - id: RDT-ALLEG-MALADIE
+    levier: Réduction du taux de la cotisation patronale d'assurance maladie sur les salaires éligibles (« bandeau maladie »)
+    unite: 1 point de réduction de taux
+    grandeur: >-
+      Coût statique de la réduction (exonération, ensemble des régimes), au sens du tableau des exonérations de la
+      Commission des comptes de la Sécurité sociale ; seuil d'éligibilité de l'année de la référence.
+    references:
+      - source: dss-repss-financement-placss-2024
+        page: p. 46 (indicateur 1.6.1, tableau 1, ligne « Réduction de 6 points de la cotisation patronale d'assurance maladie des salariés », 26,4 Md€ en 2024)
+        millesime: 2024
+        valeur: 26.4
+        unite: Md€ pour 6 points
+    valeur_par_unite: {valeur: 4.40, unite: Md€ par point, calcul: '26,4 / 6 = 4,40 Md€.'}
+    transport: {g_bas: 0.0, g_haut: 0.05, justification: 'masse salariale éligible, nominale, 0 à 5 % par an.'}
+    marge_methode: 0.10
+    fourchette_au_millesime: {basse: 3.96, haute: 4.84, unite: Md€ par point, millesime: 2024}
+    calcul_fourchette: 4,40 × 0,90 = 3,96 ; 4,40 × 1,10 = 4,84.
+    asymetrie_max: 0.02
+    statut: evaluable
+    pouvoir: >-
+      Détecte un écart de plus de 10 %. Si le seuil d'éligibilité du moteur diffère de celui de 2024 (2,5 SMIC),
+      le contrôle se fait au seuil de 2024.
+
+  - id: RDT-ALLEG-RG
+    levier: Réduction générale dégressive des cotisations patronales (montant)
+    unite: 1 % du coefficient maximal de la réduction générale, paramètres de dégressivité inchangés
+    grandeur: Coût statique de la réduction générale, ensemble des régimes.
+    references:
+      - source: dss-repss-financement-placss-2024
+        page: p. 46 (indicateur 1.6.1, tableau 1, ligne « Réduction générale dégressive sur les bas salaires », 39,4 Md€ en 2024)
+        millesime: 2024
+        valeur: 39.4
+        unite: Md€
+    valeur_par_unite: {valeur: 0.394, unite: Md€ pour 1 %, calcul: '39,4 × 1 % = 0,394 Md€ (proportionnalité du coût au coefficient).'}
+    transport: {g_bas: 0.0, g_haut: 0.05, justification: 'masse salariale éligible, nominale.'}
+    marge_methode: 0.10
+    fourchette_au_millesime: {basse: 0.355, haute: 0.433, unite: Md€ pour 1 %, millesime: 2024}
+    calcul_fourchette: 0,394 × 0,90 = 0,355 ; 0,394 × 1,10 = 0,433.
+    asymetrie_max: 0.02
+    statut: evaluable
+    pouvoir: Contrôle de niveau (le coût total de la réduction générale) plus que de rendement marginal.
+
+  # ------------------------------------------------------------------ carbone et énergie
+  - id: RDT-CARBONE
+    levier: Composante carbone des accises sur les énergies (euros par tonne de CO2)
+    unite: + 10 € par tonne de CO2
+    grandeur: Variation statique du produit des accises sur les produits énergétiques, sans effet sur les volumes.
+    references:
+      - source: senat-rapport-general-108-2017-t3-a11
+        page: section III (« devrait dégager un rendement de 3,7 milliards d'euros » en 2018 ; hausse de la composante carbone de 30,5 à 44,6 € par tonne et de la part fixe du gazole de 2,6 centimes par litre)
+        millesime: 2018
+        valeur: 3.7
+        unite: Md€ pour + 14,1 €/t et + 2,6 c€/l de gazole (composite)
+      - source: fipeco-reformes-quinquennat-2022
+        page: p. 8 (section I, « Le rendement budgétaire de cette mesure devait être de 14 Md€ à partir de 2022 », trajectoire de 30,50 à 86,20 € par tonne avec la convergence gazole-essence)
+        millesime: 2022
+        valeur: 14.0
+        unite: Md€ pour + 55,7 €/t et la convergence gazole-essence (composite, prévision)
+    valeur_par_unite:
+      valeur: 2.51
+      unite: Md€ pour 10 €/t, borne haute (la convergence du gazole y est comprise)
+      calcul: >-
+        3,7 / 14,1 × 10 = 2,62 ; 14 / 55,7 × 10 = 2,51. Les deux chiffrages comprennent la hausse du gazole :
+        ce sont des bornes hautes de la seule composante carbone. Borne basse fixée ici à la moitié de la plus
+        petite (hypothèse de contrôle : la convergence ne pèse pas plus de la moitié de la hausse).
+    transport: {g_bas: -0.03, g_haut: 0.0, justification: 'volumes d’énergies fossiles taxées, en baisse : − 3 à 0 % par an.'}
+    marge_methode: 0.05
+    fourchette_au_millesime: {basse: 1.26, haute: 2.75, unite: Md€ pour 10 €/t, millesime: 2018}
+    calcul_fourchette: 2,51 × 0,5 = 1,26 ; 2,62 × 1,05 = 2,75.
+    asymetrie_max: 0.02
+    statut: ordre_de_grandeur
+    pouvoir: >-
+      Chiffrages composites (composante carbone et gazole) : fourchette d'un facteur 2,2. Ne détecte qu'un écart
+      grossier ; à remplacer par un chiffrage de la seule composante (recherche demandée).
+
+  # ------------------------------------------------------------------ emploi public
+  - id: RDT-POINT-INDICE
+    levier: Valeur du point d'indice de la fonction publique (trois versants)
+    unite: + 1 %
+    grandeur: Coût brut en année pleine pour les employeurs publics des trois versants, sans retour fiscal ni social.
+    references:
+      - source: senat-avis-134-2023-t5-fonction-publique
+        page: 'section B (« Une forte hausse de la masse salariale … »), tableau du coût des mesures de revalorisation du point d''indice (hausse de 3,5 % du 1er juillet 2022 : 3,6 Md€ FPE, 2,4 FPT, 1,6 FPH, total 7,6 Md€ en année pleine)'
+        millesime: 2023
+        valeur: 7.6
+        unite: Md€ pour + 3,5 %
+    valeur_par_unite: {valeur: 2.171, unite: Md€ pour + 1 %, calcul: '7,6 / 3,5 = 2,171 Md€.'}
+    transport: {g_bas: 0.0, g_haut: 0.04, justification: 'masse indiciaire, 0 à 4 % par an.'}
+    marge_methode: 0.10
+    fourchette_au_millesime: {basse: 1.954, haute: 2.389, unite: Md€ pour + 1 %, millesime: 2023}
+    calcul_fourchette: 2,171 × 0,90 = 1,954 ; 2,171 × 1,10 = 2,389.
+    asymetrie_max: 0.02
+    statut: evaluable
+    pouvoir: 'Détecte un écart de plus de 10 % (valeurs du tableau lues sur une page web dont la mise en forme est dégradée : à vérifier).'
+
+  - id: RDT-EMPLOI-PUBLIC
+    levier: Effectifs de la fonction publique
+    unite: 10 000 équivalents temps plein
+    grandeur: Coût brut en année pleine (rémunérations et cotisations employeur, pensions comprises).
+    references: []
+    statut: non_evaluable
+    pouvoir: >-
+      Aucun coût moyen d'un ETP tiré d'une source publiée et ouverte n'a été extrait le 2026-12-14 (pistes : rapport
+      annuel sur l'état de la fonction publique, annexe « Jaune » des effectifs). Non évaluable tant qu'aucune
+      référence n'est gelée.
+
+  # ------------------------------------------------------------------ minima sociaux
+  - id: RDT-MINIMA
+    levier: Revalorisation de l'ensemble des minima sociaux (montants forfaitaires)
+    unite: + 1 %
+    grandeur: Dépense d'allocations supplémentaire, statique (effectifs inchangés), au sens du tableau 1 de la DREES.
+    references:
+      - source: drees-minima-sociaux-2025-fiche-07
+        page: p. 78 (fiche 07, tableau 1, ligne « Ensemble », 31 625 M€ en 2023 ; ligne « RSA », 12 218 M€)
+        millesime: 2023
+        valeur: 31.625
+        unite: Md€ (dépense totale)
+    valeur_par_unite: {valeur: 0.316, unite: Md€ pour + 1 %, calcul: '31,625 × 1 % = 0,316 Md€ ; RSA seul : 0,122 Md€.'}
+    transport: {g_bas: 0.0, g_haut: 0.06, justification: 'dépense nominale, 0 à 6 % par an.'}
+    marge_methode: 0.05
+    fourchette_au_millesime: {basse: 0.300, haute: 0.332, unite: Md€ pour + 1 %, millesime: 2023}
+    calcul_fourchette: 0,316 × 0,95 = 0,300 ; 0,316 × 1,05 = 0,332.
+    asymetrie_max: 0.02
+    statut: evaluable
+    pouvoir: >-
+      Contrôle de niveau de la dépense (effet mécanique proportionnel). Ne teste pas les effets sur le non-recours
+      ni sur l'emploi.

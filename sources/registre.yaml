@@ -2228,3 +2228,118 @@
     fin 2025 ; encours de la dette négociable fin 2025 = 2 737 Md€. Sert à fin.dette.maturite_moyenne (FIN-001).'
   auteurs: Agence France Trésor
   annee: 2026
+- id: an-rapport-information-2172-2014
+  titre: Rapport d'information n° 2172 sur l'application des mesures fiscales contenues dans les lois de finances (commission des finances de l'Assemblée nationale)
+  url: https://www.assemblee-nationale.fr/14/pdf/rap-info/i2172.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Relevé par econometre le 2026-12-14 (tâche J1-B10), PDF téléchargé (866 985 octets, sha256 07f6e88915e0ec0b755c88d50b444f7c737adaa852424d5e468f9a95e380178f ; page du PDF = page imprimée).
+    P. 51, « Premiers résultats » de la création de la tranche à 45 % (LFI 2013, art. 3, au-delà de 150 000 € par part, revenus 2012) : évaluation préalable 320 M€ pour environ 50 000 contribuables ;
+    rendement effectif 344 M€ en 2013 pour 57 659 foyers, supplément moyen 5 959 €. P. 52, tableau « Ventilation de l''imposition supplémentaire … par décile de RFR » (source DLF) : total 343,6 M€,
+    57 659 foyers. Sert au contrôle RDT-IR-T5 (validation/specifications/rendement-d-un-point.yaml). À vérifier par verificateur-sources.'
+  auteurs: Rabault (rapporteure générale)
+  annee: 2014
+- id: fipeco-reformes-quinquennat-2022
+  titre: Les principales réformes fiscales du quinquennat (Fipeco, commentaire d'actualité du 27 janvier 2022)
+  url: https://www.fipeco.fr/pdf/Mesures%20fiscales.pdf
+  type: article
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Relevé par econometre le 2026-12-14 (tâche J1-B10), PDF de 9 pages (sha256 66192bb723a4bf2aff8876733d5d2d4bc97c6d61d3aeafefde25117cf6b30648). Source secondaire qui cite le RESF annexé au
+    PLF 2022. P. 1 (section A) : baisse du taux normal de l''IS de 33,3 % à 25 %, coût de 11 Md€ en 2022 selon le RESF ; p. 7 (section H) : réforme du barème de l''IR de la LFI 2020, coût de 5,4 Md€ ;
+    p. 8 (section I) : composante carbone de 30,50 € (2017) à 86,20 € par tonne (2022) programmée par la LFI 2018, rendement prévu de 14 Md€ à partir de 2022, hausse 2018 des carburants pour 2,4 Md€,
+    hausses 2019 à 2022 annulées par la LFI 2019 ; p. 9, tableau « L''impact budgétaire en 2022 des principales mesures fiscales du quinquennat » (IS − 11,1 ; barème de l''IR − 5,4 ; fiscalité
+    énergétique + 2,4 Md€). Le RESF du PLF 2022 (source primaire) reste à ouvrir.'
+  auteurs: Ecalle
+  annee: 2022
+- id: fipeco-impot-revenu-csg-2026
+  titre: L'impôt sur le revenu et la CSG (Fipeco, fiche de l'encyclopédie IV-7, version du 1er juin 2026)
+  url: https://www.fipeco.fr/pdf/IR-CSG.pdf
+  type: article
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Relevé par econometre le 2026-12-14 (tâche J1-B10), PDF (402 174 octets, sha256 f71601271be95a7efaef3ee53663bea605e280a4542ff9de95b3555d2a338a71). P. 5 : « Une hausse d''un point de
+    l''ensemble des taux de la CSG aurait rapporté 18 Md€ en 2025 » ; produit de la CSG de 157 Md€ en 2025 ; tableau du rendement par assiette (activité 111, remplacement 28, capital 18, autres 1 Md€ ;
+    source CCSS). Fiche mise à jour en continu : la version lue est datée du 1er juin 2026. Sert au contrôle RDT-CSG.'
+  auteurs: Ecalle
+  annee: 2026
+- id: fipeco-tva-2026
+  titre: La taxe sur la valeur ajoutée (Fipeco, fiche de l'encyclopédie IV-9, version du 15 juin 2026)
+  url: https://www.fipeco.fr/pdf/TVA.pdf
+  type: article
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Relevé par econometre le 2026-12-14 (tâche J1-B10), PDF (364 666 octets, sha256 904b8b4190d0f4b96a9ef9d94891dac420ca9f16445eb429a523a49deb0946ae). P. 3 : « Selon une étude de 2025 de la
+    direction générale du trésor, une hausse de 1 point rapporte environ 8,9 Md€ pour le taux de droit commun (20 %), 1,9 Md€ pour le taux réduit de 10 %, 2,4 Md€ pour le taux réduit de 5,5 % et
+    0,4 Md€ pour le taux super-réduit de 2,1 %, soit près de 14 Md€ si tous les taux sont majorés. Une partie de la TVA étant payée par des administrations publiques, le rendement net pour celles-ci est
+    de 11,5 Md€. » Source secondaire de tresor-eco-371-tva-2025. Sert au contrôle RDT-TVA-NORMAL.'
+  auteurs: Ecalle
+  annee: 2026
+- id: tresor-eco-371-tva-2025
+  titre: Analyse de la composition des recettes de TVA (Trésor-Éco n° 371, septembre 2025)
+  url: https://www.tresor.economie.gouv.fr/Articles/2025/09/25/analyse-de-la-composition-des-recettes-de-tva
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'NON OUVERT par econometre le 2026-12-14 (tâche J1-B10) : la page et le PDF (https://www.tresor.economie.gouv.fr/Articles/c462ac7f-76db-4c33-9bb3-dcc6886ed898/files/f4d0d1ac-fc61-4cf3-ab3f-094385b218bd)
+    répondent par une coupure de connexion. Un extrait de moteur de recherche attribue à la note un rendement net d''un point de tous les taux de 11,4 Md€ en 2025 et environ 7,5 Md€ pour le taux de 20 %
+    (graphique) : valeurs à relever dans le document. Source primaire de fipeco-tva-2026 (p. 3). Auteur cité par l''extrait : M. Gesta (à vérifier).'
+  auteurs: Direction générale du Trésor
+  annee: 2025
+- id: dss-repss-financement-placss-2024
+  titre: Rapport d'évaluation des politiques de sécurité sociale, annexe 1 Financement, projet de loi d'approbation des comptes de la sécurité sociale 2024
+  url: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/922276/file/PLACSS%202024%20Annexe%201%20-%20REPSS%20Financement%202025.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Relevé par econometre le 2026-12-14 (tâche J1-B10), PDF (3 865 099 octets, sha256 c582bca3e9dc3bfbe791a479c7ad4a73cb8f2798f3598aa4080e8d010cc4f04f ; page imprimée = page du PDF − 2).
+    P. 31 (indicateur 1.4.1 « Valeurs du point de CSG et des points de cotisation du régime général ») : « La valeur d''un point de contribution sociale généralisée (CSG) … affectée au régime général
+    enregistrée en 2024 est de 17,6 Md€ (cf. Graphique 1) après 16,9 Md€ en 2023 » ; point de cotisation vieillesse plafonnée 6,2, déplafonnée 7,1, maladie et famille 10,4 Md€. P. 32 (précisions
+    méthodologiques) : valeur du point = rendement constaté augmenté des exonérations, rapporté aux taux en vigueur (DSS). P. 46 (indicateur 1.6.1, tableau 1, source CCSS de mai 2024) : en 2024,
+    allègements généraux 77,6 Md€, réduction générale dégressive 39,4, réduction de 6 points de la cotisation patronale d''assurance maladie des salariés 26,4, baisse du taux d''allocations familiales
+    des salariés 9,6, total des exonérations 88,9 Md€. Sert aux contrôles RDT-CSG, RDT-ALLEG-MALADIE et RDT-ALLEG-RG. À vérifier : le périmètre de la valeur du point (« affectée au régime général »).'
+  auteurs: Direction de la sécurité sociale
+  annee: 2025
+- id: senat-rapport-general-108-2017-t3-a11
+  titre: Projet de loi de finances pour 2018, Écologie, développement et mobilité durables (rapport général n° 108, 2017-2018, tome III, annexe 11, volume 1)
+  url: https://www.senat.fr/rap/l17-108-311-1/l17-108-311-13.html
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Lu par econometre le 2026-12-14 (tâche J1-B10), page HTML de la section III (« Une fiscalité énergétique "punitive" … ») : la hausse de la composante carbone de 30,5 à 44,6 € par tonne de CO2,
+    avec une hausse de la part fixe de la TICPE de 2,6 centimes par litre de gazole par an de 2018 à 2021, « devrait dégager un rendement de 3,7 milliards d''euros » en 2018. Tableaux en image, non
+    relevés. Chiffrage composite (carbone et gazole). Sert au contrôle RDT-CARBONE.'
+  auteurs: Husson (rapporteur)
+  annee: 2017
+- id: senat-avis-134-2023-t5-fonction-publique
+  titre: Projet de loi de finances pour 2024, Fonction publique (avis n° 134, 2023-2024, tome V, commission des lois du Sénat)
+  url: https://www.senat.fr/rap/a23-134-5/a23-134-51.html
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Lu par econometre le 2026-12-14 (tâche J1-B10), page HTML de la section B (« Une forte hausse de la masse salariale de l''État … ») : hausse de 1,5 % du point d''indice au 1er juillet 2023,
+    coût en année pleine de 1,5 Md€ pour le versant de l''État ; tableau du coût des revalorisations, mise en forme dégradée dans la page lue : hausse de 3,5 % du 1er juillet 2022, 3,6 Md€ (FPE), 2,4
+    (FPT), 1,6 (FPH), total 7,6 Md€ en année pleine. Valeurs du tableau à relever sur le PDF. Sert au contrôle RDT-POINT-INDICE.'
+  auteurs: Di Folco (rapporteure)
+  annee: 2023
+- id: drees-minima-sociaux-2025-fiche-07
+  titre: Minima sociaux et prestations de solidarité, édition 2025, fiche 07 « Les dépenses d'allocations » (DREES, Panoramas)
+  url: https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2007%20-%20Les%20d%C3%A9penses%20d%27allocations.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Relevé par econometre le 2026-12-14 (tâche J1-B10), PDF (sha256 a08b0c9c12cb0a1b4617761f98480fdee6cef643fd791a1b5fdcf436acaf61f8 ; un premier téléchargement direct a rendu 244 octets, la
+    copie lue est celle du second). P. 78, tableau 1 « Nombre d''allocataires fin 2023 et dépenses d''allocations par minimum social en 2023 » : RSA 12 218 M€, AAH 12 717, minimum vieillesse 4 109,
+    ASS 1 727, ensemble 31 625 M€ (1,1 % du PIB). Sert au contrôle RDT-MINIMA.'
+  auteurs: DREES
+  annee: 2025
