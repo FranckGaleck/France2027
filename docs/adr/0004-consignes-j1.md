@@ -1,7 +1,7 @@
 # ADR 0004 — Consignes du jalon 1 « Budget 2028 » (première partie : décisions de l'humain et reprise d'IR-REC)
 
-- Statut : acceptée (partie 1) ; le plan complet du J1 sera ajouté en partie 2 après les consultations
-  de l'architecte et du directeur de jeu, et soumis à l'accord de l'humain.
+- Statut : partie 1 acceptée ; partie 2 (plan) validée par l'architecte et le directeur de jeu, soumise à l'accord
+  de l'humain.
 - Date : 2026-12-14
 - Auteur : manager
 - Références : `docs/spec/80-jalons.md`, `docs/spec/design.md` §15, `docs/ROADMAP.md` (prérequis du J1),
@@ -39,3 +39,120 @@
 6. **Condition d'exposition** (neutralité R1, directeur de jeu) : le levier du barème de l'IR, le PFU,
    le régime des impatriés et les gagnants et perdants par décile ou par région ne sont montrés aux
    testeurs qu'avec IR-REC vert, ou avec le biais chiffré du sommet affiché.
+
+## Partie 2 — Plan du J1
+
+Validé par l'architecte et le directeur de jeu (`PLAN VALIDÉ`, 14/12/2026). Changements depuis la v1 : tous les points de l'architecte (1 à 7, contenu de A4a) et du directeur de jeu (1 à 8)
+sont repris ; ils portent sur l'ordre, pas sur le périmètre.
+
+### Critères de fin (80-jalons.md, modifiés par l'humain le 14/12)
+Partie de 3 ans jouable sans erreur (robots et partie interne) ; ISF-IFI-2018, CICE, RETR-2010, TAUX-2022 verts ;
+invariants comptables verts ; 200 parties de robots sans stratégie dominante ; 5 testeurs extérieurs finissent sans aide
+le tutoriel et la première année (juin 2027 à mai 2028, mois 1 à 12, ~2 h) et donnent ≥ 7/10 ; budget de performance tenu.
+
+### Règles transverses
+- Épisodes et CI : `jalon_courant` passe à 1 à la fin de la phase 0, mais chaque épisode du J1 n'est bloquant qu'à
+  partir de la PR qui le livre (champ par épisode, ou décision écrite dans `validation/decisions.yaml` qui expire au tag
+  `j1`) ; fixé par econometre et devops avant la première PR intermédiaire.
+- Population : `menages.json` verrouillé pendant la phase 0 ; ensuite une seule reconstruction groupée (pensions,
+  situation familiale, contrôle d'âge ; segments si pas déjà ajoutés en B0), jugée sur des contrôles hors impôt ; IR-REC
+  (ou IR-2020) relancé en non-régression, rapporté, jamais retouché ; `banc_j0.json` régénéré dans le même commit (A3).
+- Contenu prioritaire : ce que jouent les testeurs (mois 1 à 12) passe avant ce qui ne sert qu'aux années 2 et 3.
+- PR : une PR par phase, et une PR par bloc en phase C ; tag `j1` sur la dernière.
+
+### Phase 0 — Reprise d'IR-REC (en cours ; ADR 0004)
+- T0.1 econometre : contrôle du sommet pré-enregistré (en cours) → commit avant tout calcul.
+- T0.2 data-engineer : données du contrôle dans `validation/donnees/` (si besoin).
+- T0.3 data-scientist : une passe de correction de la population.
+- T0.4 econometre : revalidation ; si rouge, IR-REC → calibrage, épisode distinct IR-2020 ou QF-2013.
+- T0.5 manager + econometre + devops : `jalon_courant` → 1 avec la règle « épisode bloquant à sa PR » ; décision écrite
+  si un épisode reste rouge.
+
+### Calendrier
+Indice 0 du moteur = création de la partie ; mois 1 = juin 2027 ; date de départ = paramètre de nature `jeu` (A4a).
+
+### Phase A — Contrats et cadrage (en parallèle de la phase 0)
+1. A6 directeur-jeu : amendement de design.md §5, §6.4 (atelier de loi par étapes) et §11 à §13 (première année = mois 1
+   à 12 ; bilan d'étape au mois 12 : écart au statu quo, révélation du monde caché après le questionnaire ; P1, P2, P3,
+   P7, P12 recalés).
+2. A7 game-designer-equilibrage : `playtest/criteres.yaml` publié juste après A6 (avant toute partie interne).
+3. A3 econometre : squelette de `JEU-001` (conseillers, estimations provisoires, études) ; puis cibles gelées des 4
+   épisodes du J1 (sources, marges, témoins) avant tout calibrage.
+4. A4a architecte, après A6 et le squelette de JEU-001 : amendement A4a de l'ADR 0003 (calendrier et trimestre agrégé des
+   trois mois ; `Etat` v2 et flux `monde`, `chocs`, `estimation`, `ensemble` ; estimations provisoires pures sans
+   lecture du monde caché ; ensemble pur par membre ; `Lot` et refus structurés, `bornes(id)` ; unités de jeu ;
+   politique de versions des sauvegardes).
+5. A2 devops : CI (`F2027_EXIGER_MOTEUR` sur le job web, artefact Playwright, règle des épisodes par PR, types de
+   commit), prérequis hors dépôt, port et dossier de build configurables, `wasm-opt`.
+6. A5 ux-designer : parcours du J1 et maquettes, dont le script du tutoriel (juin à décembre 2027), l'écran de
+   lancement, le tableau de bord, l'atelier de loi avec bandeau de coût, les pauses, « Pourquoi ce chiffre ? ».
+7. A8 directeur-artistique : palette neutre, échelle séquentielle à classes, échelle divergente neutre.
+8. A4b architecte (avant la phase C) : contrats macro (branches, blocs, territoires), corrélations par école dans le
+   monde caché, cache des foyers de FIS-001.
+
+### Phase B — Tranche verticale : les mois du tutoriel sur un levier (barème de l'IR, test interne)
+- B0 data-scientist (après la phase 0) : colonne `segment` (~30 segments) dérivée des variables existantes, sans
+  repondération ni nouveau tirage (l'impôt ne bouge pas par construction ; sinon ce serait une seconde passe sur IR-REC).
+- B1 politologue : fiches `POL-` (rejet prévu par segment, horizon h, aversion à la perte, popularité → capital
+  politique, Assemblée de départ sourcée, seuil de mobilisation).
+- B2 game-designer-systemes : ressources du J1 en `params/jeu/` ; avec neutralite, choix de la paire de textes de
+  juillet.
+- B3 dev-moteur : boucle mensuelle selon A4a, ressources, file parlementaire minimale, commande atomique et refus,
+  tirage indépendant du monde caché, ensemble (bandes dégénérées en B : effet mécanique étiqueté) et test
+  « parallèle = séquentiel ».
+- B4 dev-interface : tableau de bord, atelier de loi du barème par étapes, avancer d'un mois, « Pourquoi ce chiffre ? »,
+  étiquette d'effet mécanique testée hausse et baisse, télémétrie de test hors moteur (P7, P8) : côté hôte (Worker ou interface), n'écrit rien dans `Etat` ni dans le journal,
+  désactivée par défaut, aucun appel réseau dans les tests ; B8 vérifie la même empreinte avec et sans télémétrie.
+- B5 dev-carte : carte branchée sur la partie, domaine fixe, classes, sélecteur de calque, curseur temporel.
+- B6 narrative-designer : fragments des mois de juin à décembre 2027 pour la tranche.
+- B7 testeur-de-jeu : partie interne de la tranche avec les seuils publiés ; premier robot (statu quo).
+- B8 qa : non-régression et déterminisme de la tranche.
+- B9 dev-perf : mesure en fin de B (pas mensuel, ensemble, 200 parties de 36 mois avec prévisions aux seuls points de
+  décision).
+- B10 (conditionnelle, tombe si IR-REC est vert) : econometre chiffre le biais du sommet par tranche et par décile,
+  ux-designer et dev-interface l'affichent avec « gagnants et perdants », neutralite valide.
+- Humain, fin de B : recrutement de 2 testeurs pilotes (tutoriel seul, après la conception de la première année) et
+  des 5 testeurs du critère (phase E).
+
+### Phase C — Modèle économique, ordonné par apparition dans les mois 1 à 12 (une PR par bloc)
+- Reconstruction groupée de la population (data-scientist) et données (data-engineer : 5 blocs voisins, macro,
+  logement, emploi).
+- Ordre des fiches, chacune selon le circuit fiche → revues → code → validation :
+  1. paire de juillet (cœur `MAC-`, allègements `TRA-`) : fiches en tête ; son code passe dans la PR du cœur macro ou après ;
+  2. cœur macro stock-flux 10 branches, `FIN-` finances publiques, règles européennes de base en bornes (eco-europe,
+     institutions-ue) ;
+  3. leviers du budget (CSG, TVA, IS, PFU, taxe immobilière, successions, emploi public, minima, investissement public) ;
+  4. `POL-` complet et Parlement simplifié (institutions-fr), SMIC (D1) ;
+  5. travail, retraites (RETR-2010), logement (TAUX-2022), mobilité 3 flux ;
+  6. ce qui ne sert qu'aux années 2 et 3 (D10 courbe des taux, extensions).
+- Monde caché complet (corrélations) ; invariants comptables (qa et econometre) ; validation des 4 épisodes, chacun
+  bloquant à sa PR.
+
+### Phase D — Jeu de la première année (en parallèle de C, dès la fin de B ; code seulement avec fiche validée)
+- Règle de l'architecte : fiches, YAML et fragments avancent en parallèle ; le code des décrets et crises ne remplit
+  que les sections d'`Etat` prévues par A4a (aucun changement de disposition sans amendement) et n'est intégré qu'après la
+  fusion du bloc de C dont il lit les variables.
+- game-designer-systemes : 7 nœuds communs, décrets annuels ou récurrents, crises K1 et K3 d'abord ; puis deux voies
+  partielles (6 nœuds), nœuds de réserve, K2, autres décrets.
+- narrative-designer : fragments des mois 1 à 12 (dont janvier à mai 2028 non guidés), puis le reste des 300.
+- dev-interface : écran de lancement (famille, objectifs), arbres, décrets, crises, tutoriel complet, bilan d'étape.
+- neutralite : arbres, décrets, crises, textes (tableau 9.4).
+- Pilote de 2 testeurs sur le tutoriel (hors des 5).
+
+### Phase E — Robots, équilibrage, testeurs
+- testeur-de-jeu : robots v1 par voie et statu quo, 200 parties de 3 ans, partie interne complète, abus.
+- game-designer-equilibrage : ajustements des échelles communes, validés par directeur-jeu.
+- 5 testeurs extérieurs sur le tutoriel et la première année : protocole, télémétrie, questionnaire.
+
+### Phase F — Clôture
+qa, dev-perf, revues de fin (architecte, directeur-jeu, neutralite), ROADMAP, PR finale, tag `j1`.
+
+### Agents activés
+Colonne « Actif dès J1 » de `docs/equipe.md`, par phase ; `veille` et `eco-ia` non activés sauf besoin ponctuel ;
+`conformite` pour chaque source ou dépendance nouvelle.
+
+### Points pour l'humain
+- Recrutement de 2 testeurs pilotes et de 5 testeurs extérieurs (fin de la phase B).
+- Vérifications sur Légifrance (CGI art. 1417 IV, articles du barème, liens JORFTEXT des lois 2025-127 et 2026-103).
+- Mesure graphique manuelle de `perf/rapport-j0.md` (facultative).
+- Budget de tokens : le J1 est estimé à 7 à 9 semaines ; une phase à la fois, avec un point d'étape à chaque PR de phase.
