@@ -93,3 +93,4 @@
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-A4b", "agent": "architecte", "version": "1", "modele": "opus", "domaine": "architecture", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-B2b", "agent": "game-designer-systemes", "version": "1", "modele": "opus", "domaine": "jeu", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-ADR-REPORT", "agent": "architecte", "version": "1", "modele": "opus", "domaine": "architecture", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-N4", "agent": "neutralite", "version": "1", "modele": "opus", "domaine": "conseil", "essais": 1, "verdict": "approuve"}
