@@ -1214,6 +1214,21 @@
    "fichier": "jeu/calendrier.yaml"
   },
   {
+   "id": "jeu.calendrier.demo_indice_fin",
+   "libelle": "Indice du moteur où s'arrête la démo publique (ouverture du bilan d'étape, après le mois de jeu 12)",
+   "unite": "entier",
+   "centrale": 12,
+   "basse": 12,
+   "haute": 12,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ; égal à l'indice d'ouverture du bilan d'étape (design §11.1 et §12.1) ; strictement inférieur à la durée de la partie interne et des robots (36), qui ne lisent pas ce paramètre",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "ADR 0006, point 1 (la démo couvre le tutoriel et la première année, et s'arrête au mois 12). Lu par l'interface de la démo pour ne proposer que « Terminer » au bilan et ouvrir l'écran de fin ; le moteur continue de simuler 36 mois pour les robots et la partie interne. Un nœud n'est jouable dans la démo que s'il peut être prêt avant cet indice (params/jeu/perimetre/demo.yaml ; annexe j1-perimetre-demo §5.2).",
+   "fichier": "jeu/calendrier.yaml"
+  },
+  {
    "id": "jeu.calendrier.depart_annee",
    "libelle": "Année civile du mois de jeu 1 (départ de la partie, lendemain de la présidentielle fictive)",
    "unite": "entier",
@@ -2189,9 +2204,9 @@
    "id": "politique.assemblee_depart.sieges.centre_liberal",
    "libelle": "Sièges de la famille centre libéral dans l'Assemblée de départ",
    "unite": "entier",
-   "centrale": 161,
-   "basse": 161,
-   "haute": 161,
+   "centrale": 124,
+   "basse": 124,
+   "haute": 124,
    "distribution": "fixe",
    "domaine_validite": "État initial du scénario de juin 2027 ; indépendant de la famille du joueur",
    "statut": "hypothese_de_jeu",
@@ -2207,6 +2222,7 @@
    ],
    "verifie_par": null,
    "verifie_le": null,
+   "note": "Critère unique de POL-003, appliqué sans exception (S1-a) : deux groupes dont le parti principal est codé libéral par ParlGov (89 et 35 sièges). Le groupe dont le parti est codé conservateur par ParlGov (37 sièges) va en droite. Variante V3 (CHES avant ParlGov, pour tous les partis) : 161.",
    "fichier": "registre/politique.yaml"
   },
   {
@@ -2238,9 +2254,9 @@
    "id": "politique.assemblee_depart.sieges.droite",
    "libelle": "Sièges de la famille droite dans l'Assemblée de départ",
    "unite": "entier",
-   "centrale": 64,
-   "basse": 64,
-   "haute": 64,
+   "centrale": 101,
+   "basse": 101,
+   "haute": 101,
    "distribution": "fixe",
    "domaine_validite": "État initial du scénario de juin 2027 ; indépendant de la famille du joueur",
    "statut": "hypothese_de_jeu",
@@ -2256,7 +2272,7 @@
    ],
    "verifie_par": null,
    "verifie_le": null,
-   "note": "Critère unique de POL-003 (réserve S1) : 47 sièges d'un groupe classé conservateur, plus 17 sièges d'un groupe sans classification externe vérifiée, classé par son orientation déclarée. Variante obligatoire V1 : 47.",
+   "note": "Critère unique de POL-003 (réserve S1), appliqué sans exception (S1-a) : 47 et 37 sièges de deux groupes dont le parti principal est codé conservateur par ParlGov, plus 17 sièges d'un groupe absent de ParlGov et de CHES, classé par son orientation déclarée. Variante obligatoire V1 : 84 ; variante V3 (CHES avant ParlGov) : 64.",
    "fichier": "registre/politique.yaml"
   },
   {
@@ -2306,6 +2322,7 @@
    ],
    "verifie_par": null,
    "verifie_le": null,
+   "note": "Critère unique de POL-003 : un groupe dont le parti principal est codé verts et écologistes par ParlGov et par CHES. Famille ajoutée au choix de départ de la démo (ADR 0006, point 8), sans traitement propre. Règle 3 (parti principal à plus de la moitié des membres) à chiffrer sur an-rattachement-financier-deputes.",
    "fichier": "registre/politique.yaml"
   },
   {
@@ -2415,7 +2432,7 @@
    "sources": [
     {
      "id": "brown-imai-vieider-camerer-2024",
-     "page": "résumé, p. 485 (moyenne 1,955, intervalle à 95 % [1,820 ; 2,102])"
+     "page": "annexe en ligne de l'AEA, tableau C.1, p. 18, modèle M2 (moyenne de population 1,955, intervalle de crédibilité bayésien à 95 % [1,820 ; 2,102])"
     },
     {
      "id": "tversky-kahneman-1992"
@@ -2426,7 +2443,7 @@
    ],
    "verifie_par": null,
    "verifie_le": null,
-   "note": "Centrale : moyenne de la méta-analyse de Brown et al. (2024), résumé lu par le politologue le 2026-12-14 sur la page de l'AEA, à vérifier dans le texte par verificateur-sources. Les bornes 1,5 et 2,5 élargissent l'intervalle de la moyenne (hypothèse de jeu) pour le transfert des choix en laboratoire à la perception d'une mesure publique (POL-001, Limites). Une fois la source vérifiée, statut source pour la centrale, bornes documentées comme hypothèse de jeu.",
+   "note": "Centrale : moyenne de population de la méta-analyse de Brown et al. (2024), source verifiee par verificateur-sources le 2026-12-14 dans l'annexe en ligne (tableau C.1, p. 18, modèle M2 ; le texte principal n'est pas ouvert, d'où l'abandon de la référence « résumé, p. 485 »). L'intervalle [1,820 ; 2,102] est un intervalle de crédibilité de la moyenne, pas la dispersion des individus (hétérogénéité entre études τ = 0,743). Les bornes 1,5 et 2,5 élargissent cet intervalle (hypothèse de jeu) pour le transfert des choix en laboratoire à la perception d'une mesure publique (POL-001, Limites) ; d'où le statut a_verifier maintenu sur l'ensemble, à trancher par econometre (centrale sourcée, bornes de jeu).",
    "fichier": "registre/politique.yaml"
   },
   {
@@ -2455,24 +2472,36 @@
   },
   {
    "id": "politique.opinion.perception_solde",
-   "libelle": "Poids du solde public perçu (part par adulte de la variation du solde) dans la variation perçue d'une mesure",
+   "libelle": "Poids du solde public perçu (part du foyer dans la variation du solde, clé proportionnelle au revenu) dans la variation perçue d'une mesure",
    "unite": "sans_dimension",
-   "centrale": 0,
+   "centrale": 0.5,
    "basse": 0,
-   "haute": 0,
-   "distribution": "fixe",
-   "domaine_validite": "Phase B seulement (barème de l'IR). Même terme pour une hausse et pour une baisse du déficit (POL-001, équation 1 bis)",
+   "haute": 1,
+   "distribution": "triangulaire",
+   "domaine_validite": "Même terme pour une hausse et pour une baisse du déficit (POL-001, équation 1 bis). N'agit qu'avec la variation du solde du lot J1-C3 (FIN-) et la fenêtre à comportements, prix et emploi ; sans effet en phase B, où la variation du solde n'est pas fournie au terme (réserve P1-b)",
    "statut": "hypothese_de_jeu",
    "nature": "monde",
    "sources": [
     {
+     "id": "brender-drazen-2006-wp",
+     "page": "tableau 2 (p. 41 du PDF), colonnes 2 et 5 ; tableau 6 (p. 45), colonnes 1 et 4 ; tableau 7 (p. 46), colonnes 1 et 3 ; tableau 5 (p. 44) et p. 15 imprimée"
+    },
+    {
+     "id": "barro-1974"
+    },
+    {
+     "id": "buchanan-wagner-1977"
+    },
+    {
+     "id": "alesina-perotti-tavares-1998",
+     "page": "p. 198-199 (article p. 197-248)"
+    },
+    {
+     "id": "bansak-bechtel-margalit-2021",
+     "page": "figure 1"
+    },
+    {
      "id": "brender-drazen-2008"
-    },
-    {
-     "id": "alesina-perotti-tavares-1998"
-    },
-    {
-     "id": "bansak-bechtel-margalit-2021"
     }
    ],
    "mecanismes": [
@@ -2480,7 +2509,7 @@
    ],
    "verifie_par": null,
    "verifie_le": null,
-   "note": "Réserve P1 (neutralité, 2026-12-15 ; levée sur la forme, maintenue sur la valeur) : valeur provisoire, asymétrie connue (une hausse du déficit n'est pas perçue comme une perte, une baisse pas comme un gain). Clé par défaut proportionnelle au revenu (P1-a). alpha > 0 seulement dans le même lot que la fenêtre à comportements de J1-C3 (P1-b). Phase C : triangulaire symétrique sur [0 ; alpha_haut] (mode au milieu, choix d'ignorance), alpha_haut = rapport des coefficients du solde et du revenu d'une même régression électorale, sinon repli 1 (équivalence ricardienne) en hypothèse de jeu (P1-c, POL-001). POL-001 ne passe pas validee avant.",
+   "note": "Réserve P1 (neutralité ; forme levée, valeur traitée par la tâche J1-B1d, levée à prononcer par neutralite). Règle P1-c de POL-001 appliquée telle qu'écrite avant la lecture des coefficients. alpha_bas = 0 : signe appuyé par Alesina et al. 1998 (les consolidations ne sont pas sanctionnées), Bansak et al. 2021 (préférence déclarée pour l'austérité) et Brender et Drazen 2006 (aucun groupe de pays où le déficit aide à la réélection) ; borne de l'illusion fiscale (Buchanan et Wagner 1977). alpha_haut : le rapport beta_solde / beta_revenu de Brender et Drazen 2006, dans l'échantillon fixé par la règle (pays développés), n'a pas de borne haute finie à 90 % : le coefficient de la croissance y est négatif et non significatif (- 3,077, p = 0,615 ; - 0,092, p = 0,988). Repli écrit de la règle : alpha_haut = 1, équivalence ricardienne (Barro 1974), en hypothèse de jeu. Mode 0,5 : milieu de [0 ; 1], choix d'ignorance de la règle P1-c (aucune source ne situe la perception moyenne). Contrôle (non utilisé pour la valeur) : seul échantillon où le rapport est borné, démocraties anciennes, échantillon élargi (tableau 6, colonne 4) : 0,72, intervalle à 90 % [0,08 ; 3,71] par les bornes des deux coefficients ; le mode 0,5 est dans cet intervalle. ACTIVATION (P1-b) : alpha > 0 n'entre en jeu que dans le même lot que la fenêtre à comportements, prix et emploi de J1-C3, qui fournit aussi la variation du solde (FIN-). Jusqu'à la fusion de ce lot, le moteur ne fournit pas la variation du solde au terme 1 bis : la valeur tirée de alpha reste sans effet, et l'asymétrie de la phase B (une hausse du déficit n'est pas perçue) demeure, avec la mention « réserve P1 ». POL-001 ne passe pas validee avant la levée de P1 par neutralite.",
    "fichier": "registre/politique.yaml"
   },
   {
