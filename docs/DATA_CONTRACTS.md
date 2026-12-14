@@ -34,7 +34,7 @@ chaque fichier porté le mentionne en tête.
 | `make data` = `uv run python -m pipeline all` | fetch, process, build, puis check |
 | `make data-check` = `uv run python -m pipeline check` | `check()` de chaque constructeur ; un `ECHEC` fait échouer |
 | `python -m pipeline <source>` | fetch + process d'une source (`dgfip_ircom`, `dgfip_ir_stats`, `dgfip_ir_2042`, `insee_filosofi`, `ign_admin_express`, `natural_earth`) |
-| `python -m pipeline <constructeur>` | build d'un constructeur (`params`, `territoires`, `carte`, `validation`, `population`, `almanach`) ; `params` ne lit que `params/` ; `validation` écrit `validation/donnees/` ; `population` (= l'ancienne commande `python -m pipeline population`) ne lit que des fichiers versionnés |
+| `python -m pipeline <constructeur>` | build d'un constructeur (`params`, `territoires`, `carte`, `validation`, `ir_rec_sommet`, `population`, `almanach`) ; `params` ne lit que `params/` ; `validation` écrit `validation/donnees/` ; `ir_rec_sommet` écrit `validation/donnees/ir_rec_sommet.json` depuis le cache de `dgfip_ir_2042` ; `population` (= l'ancienne commande `python -m pipeline population`) ne lit que des fichiers versionnés |
 | `python -m pipeline fetch\|process\|build [noms]`, `list` | étapes séparées |
 | `--offline` | aucun accès réseau : un fichier absent du cache lève une erreur |
 
@@ -67,7 +67,12 @@ table intermédiaire : nom, type, unité, libellé exact de la source, descripti
 départements → régions. Une source qui réunit plusieurs classeurs (`dgfip_ir_stats`) inscrit l'entrée du
 registre de chacun dans son manifeste (`registre`, et `page` : l'adresse node/<n> qui redirige vers le fichier).
 `dgfip_ir_2042` refuse dans `process()` un export dont le sha256 diffère de celui de la note du registre (le
-portail peut republier le jeu ; un nouvel export repasse par verificateur-sources).
+portail peut republier le jeu ; un nouvel export repasse par verificateur-sources). Son `fetch()` télécharge
+aussi, une fois, les exports des revenus 2020 et 2021 (`ir-declarations-2042-nat-2020.json`, 144 655 octets,
+sha256 `504e0553…66b5` ; `ir-declarations-2042-nat-2021.json`, 193 110 octets, sha256 `cd4409d7…03b6` ; même
+requête, `annee=date'2020'` et `date'2021'` ; empreintes complètes figées dans `HISTORIQUE`). `process()` ne les
+lit pas : ils ne servent qu'au constructeur `ir_rec_sommet` (contrôle de validation), n'ont pas d'intermédiaire et
+ne figurent pas dans l'Almanach, qui ne cite que les fichiers des données du jeu.
 
 ### Constructeurs (`pipeline/build/*.py`)
 
@@ -84,6 +89,7 @@ ci-dessous (`population` après `params`, `territoires` et `validation`, dont il
 | `territoires` | `territoires.json` | 14 territoires, ordre, codes COG et noms contre la couche IGN, à jour avec la nomenclature |
 | `carte` | `carte.json` | longueurs, bornes, cohérence pays/territoire, chaque territoire et encart a des cases, cadres d'encart sans terre de la carte principale, contours de chaque région, taille ≤ 1,5 Mo |
 | `validation` | `validation/donnees/*.json` (hors `data/jeu/`), 9 fichiers | voir « Données de validation » : en-tête de provenance, entrées du registre, valeurs de la cible égales à celles relevées dans le registre, sommes des tranches = totaux, cible et témoins dans les fourchettes gelées d'IR-REC, contrôles hors impôt du diagnostic (RFR par part, cases 2042, foyers imposés), à jour avec les intermédiaires, ≤ 80 ko par fichier |
+| `ir_rec_sommet` | `validation/donnees/ir_rec_sommet.json` (hors `data/jeu/`) | voir « `ir_rec_sommet.json` » : provenances (a) à (d) complètes et sous Licence Ouverte 2.0, empreinte citée dans la note du registre (`ALERTE` sinon), série publiée identique au pré-enregistrement, masses en euros entiers, recoupées avec le pré-enregistrement et `decl2042_cases.json`, bloc `preenregistrement` cohérent (`ALERTE` s'il est en attente), à jour avec le cache, ≤ 80 ko |
 | `population` | `menages.json` | voir « `menages.json` » : taille, contrat D15 et colonnes de FIS-001, cohérence de la fiche, graine 1, chaque marge d'IR-REC recalculée depuis le fichier dans sa tolérance gelée, chargement par le moteur, RFR et parts identiques à ceux du moteur |
 | `almanach` (dernier) | `sources.json` | licence, mention, millésime, entrée du registre, sha256 identiques au manifeste du cache, fichiers = fichiers utilisés, taille ≤ 0,1 Mo |
 
@@ -554,3 +560,61 @@ identiques à la liste du constructeur, chaque case dans un seul groupe, valeurs
 imposés : 15 zones × 9 lignes, somme des tranches = total, chaque ligne présente dans `ircom_regions.json`
 avec au plus autant de foyers imposés que de foyers (et de RFR). Si les intermédiaires et le cache existent, les fichiers doivent être
 identiques octet pour octet à une reconstruction (sinon `ECHEC` : relancer `python -m pipeline validation`).
+
+### `ir_rec_sommet.json` (constructeur `pipeline/build/ir_rec_sommet.py`)
+
+Données du contrôle du sommet d'IR-REC, selon le § 10 de `validation/preenregistrement/IR-REC-sommet.md`.
+Usage : « contrôle du sommet pré-enregistré (jamais une marge) ». Produit par `python -m pipeline ir_rec_sommet`,
+qui ne lit aucun intermédiaire : les trois exports de la déclaration n° 2042 (2020, 2021, 2024) sont lus dans
+`data/cache/dgfip_ir_2042/` après contrôle de leur sha256 ; les valeurs de France Stratégie sont des constantes du
+module, recopiées du pré-enregistrement (ce sont des nombres lus dans des PDF). Même en-tête que les autres fichiers
+du dossier (`format` = `france2027.validation.ir_rec_sommet`, `version_format`, `titre`, `episode`, `usage`,
+`provenance`, `extraction`, `colonnes`, `lignes`), plus un bloc `preenregistrement`.
+
+**Provenance** : six objets, d'identifiants `a`, `b`, `c` (publications de France Stratégie : `registre`, `titre`,
+`auteur`, `date`, `url` officielle sur strategie-plan.gouv.fr, `sha256`, `octets`, `fichier`, `pages`, `usage`,
+`licence`, `mention`, et pour `b` et `c` une `copie_dila` {`url`, `sha256`, `octets`, `note`} sur vie-publique.fr ;
+`b` et `c` ont en plus une liste `valeurs` des nombres cités, sans ligne dans le tableau) et `d2020`, `d2021`,
+`d2024` (exports de l'API : `registre`, `url`, `sha256`, `octets`, `fichier`, `recupere_le`, `onglet`, `filtre`,
+`licence`, `mention`). Aucun texte, aucune légende ni aucun graphique n'est copié (docs/licenses.md).
+
+**Lignes** (27) : 13 lignes `serie_publiee` (part S au-delà de 99,9 de 2017 à 2020 ; neuf centièmes de 99 à 99,9
+en 2020) et 14 lignes `masse_2042` (2DC, 2TR, 3VG, 3UA, 1AJ, 1BJ pour 2020 et 2021 ; 1AJ et 1BJ pour 2024).
+
+| Colonne | Unité et sens |
+| --- | --- |
+| `bloc` | `serie_publiee` ou `masse_2042` |
+| `annee` | année des revenus |
+| `groupe` | centiles de parts classées par RFR par part (`> 99,9` = G1, `99-99,1` … `99,8-99,9`) ou code de la case |
+| `libelle` | libellé publié de la case dans l'export de l'année ; `null` pour la série |
+| `valeur` | pourcent du RFR (série, recopiée sans arrondi) ou euros entiers (masse, telle que publiée) |
+| `unite` | `pourcent du RFR` ou `euros` |
+| `nombre` | déclarations où la case est renseignée ; `null` pour la série |
+| `nature` | `ecrit` (nombre écrit dans la source ou dans l'export) ou `lecture_graphique` (relevé en pixels par econometre) |
+| `precision` | demi-largeur d'incertitude dans l'unité de `valeur` (0,5 point pour la série) ; `null` si non publiée |
+| `source` | identifiant de provenance |
+| `page` | page imprimée et élément de la source ; `null` pour un export |
+
+**Bloc `preenregistrement`** : valeurs du texte du pré-enregistrement (non de la source), recopiées sans
+modification (§ 4, inchangées par l'erratum du § 12, commit d98d5f9 ; renvoi aux § 4, 10, 12 et 13), en fraction :
+`statut` (`recopie` ; `en_attente` si le constructeur n'a pas de valeurs, les champs suivants valant alors `null`),
+`renvoi`, `fourchette_s` {`basse` 0,55, `haute` 0,73, `bornes_incluses`}, `borne_basse_mesure` {`facteur` 0,55,
+`alpha_reference` 0,96, `formule`, `structure_actuelle` {`alpha` 0,872083, `borne_basse` 0,50}} (borne basse
+appliquée quand le poste des capitaux est mélangé, § 4), `enveloppe_transportee` {`basse` 0,5665, `haute` 0,7186,
+`centre` 0,646} (§ 12.2, pour information).
+
+Contrôles du `check()` (passent sans cache) : format, titre, épisode, usage ; provenances `a`, `b`, `c`, `d2020`,
+`d2021`, `d2024` dans cet ordre, champs complets, sha256 et taille valides, licence Licence Ouverte 2.0, entrée du
+registre existante, empreinte (officielle ou copie) citée dans sa note (`ALERTE` sinon : à reporter par
+verificateur-sources), sha256 des exports égal au manifeste du cache s'il existe ; clés de chaque ligne =
+`colonnes` ; série identique aux valeurs du constructeur, en pourcent, dans ]0, 100[, G1 de 2017 à 2020 avec 2020
+`ecrit`, centièmes de 2020 croissants, dans [7 ; 25] ± 0,5 et sous G1 ; masses : cases et années attendues, en
+euros, entiers positifs, chaque case du capital égale à 0,005 Md€ près aux valeurs du § 1 du pré-enregistrement,
+1AJ + 1BJ à 0,05 Md€ près des 654,5 / 681,3 / 791,2 Md€ du § 2, 1AJ et 1BJ de 2024 identiques à
+`decl2042_cases.json` ; bloc `preenregistrement` présent avec renvoi (`ALERTE` s'il est en attente ; s'il est
+recopié : 0 < basse < haute < 1, facteur ≤ basse, borne basse de la structure actuelle = facteur × min(1, α /
+α_ref) arrondie au centième, enveloppe ± 1 point dans la fourchette et centre dans l'enveloppe, bloc identique au
+constructeur) ; si le cache existe, fichier identique octet pour
+octet à une reconstruction. Mesuré le 2026-12-14 : capital éligible au PFU 42 840 825 325 € (2020) et
+62 763 924 893 € (2021) ; salaires 1AJ + 1BJ 654 470 927 507 €, 681 272 000 000 € (1AJ et 1BJ de 2021 publiés en
+millions entiers) et 791 151 189 668 € ; 16,9 ko.

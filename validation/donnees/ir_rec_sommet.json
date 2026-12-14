@@ -1,0 +1,208 @@
+{
+ "format": "france2027.validation.ir_rec_sommet",
+ "version_format": 1,
+ "titre": "Contrôle du sommet d'IR-REC : part des revenus du capital éligibles au PFU dans le RFR au-delà du 99,9e centile des parts (France Stratégie, 2017 à 2020) et masses de la déclaration n° 2042 (2020, 2021, 2024)",
+ "episode": "IR-REC",
+ "usage": "contrôle du sommet pré-enregistré (jamais une marge)",
+ "provenance": [
+  {
+   "id": "a",
+   "registre": "france-strategie-pdv-dividendes-2020",
+   "titre": "Les gros dividendes se sont maintenus en 2020, les plus-values mobilières sont en repli (Point de vue)",
+   "auteur": "Clément Dherbécourt, France Stratégie",
+   "date": "2022-10-20",
+   "url": "https://www.strategie-plan.gouv.fr/files/files/Publications/Points%20de%20vue/2022-10-20%20-%20Point%20de%20vue%20Gros%20dividendes%20-%20Plus-values/FS-2022-PDV_Distribution%20dividendes%20en%202020_20oct.pdf",
+   "sha256": "9470859437bf1a620e1a9ebe73f3c3da20ad2ed6e02b4e2f7b2d1d558caea4e1",
+   "octets": 834704,
+   "fichier": "FS-2022-PDV_Distribution dividendes en 2020_20oct.pdf",
+   "pages": "p. 7, graphique 4 (page du PDF = page imprimée)",
+   "usage": "série publiée : part S au-delà du 99,9e centile des parts, 2017 à 2020, et par centième de 99 à 99,9 en 2020 (lignes serie_publiee)",
+   "licence": "Licence Ouverte 2.0 (Etalab), mentions légales de https://www.strategie-plan.gouv.fr/mentions-legales",
+   "mention": "Source : France Stratégie, Les gros dividendes se sont maintenus en 2020, les plus-values mobilières sont en repli, 20 octobre 2022, licence Ouverte 2.0"
+  },
+  {
+   "id": "b",
+   "registre": "france-strategie-fiscalite-capital-3e-rapport-2021",
+   "titre": "Comité d'évaluation des réformes de la fiscalité du capital, troisième rapport",
+   "auteur": "France Stratégie",
+   "date": "2021-10",
+   "url": "https://www.strategie-plan.gouv.fr/files/files/Publications/2021/1014%20Reforme%20de%20la%20fiscalit%C3%A9%20du%20capital/fs-2021-troisieme_rapport-fiscalite_du_capital-octobre.pdf",
+   "sha256": "27feff4dd33bf2aa8e7759d914ca6f5a5d0a42a80511d1a8cd20b1631bcd4031",
+   "octets": 4285134,
+   "fichier": "fs-2021-troisieme_rapport-fiscalite_du_capital-octobre.pdf",
+   "copie_dila": {
+    "url": "https://www.vie-publique.fr/files/rapport/pdf/281944.pdf",
+    "sha256": "0803fbc4f94dde1291fce67e75697570801d130e1407fcd038b315db8736b817",
+    "octets": 4338744,
+    "note": "copie de la DILA (vie-publique.fr) lue par econometre ; licence de la copie non établie (docs/licenses.md) : seules quelques valeurs chiffrées sont reprises, l'URL officielle de France Stratégie est citée"
+   },
+   "pages": "p. 81 (page 83 du PDF, dans les deux fichiers), graphique 9, sa note et le texte de la page",
+   "usage": "définition de S : dénominateur = RFR, numérateur = revenus du capital taxables au PFU ; profil de 2017 à 2019 (pas de ligne : valeurs ci-dessous)",
+   "valeurs": [
+    {
+     "grandeur": "S au-delà du 99,9e centile",
+     "annee": 2017,
+     "valeur_pourcent": 45,
+     "nature": "ecrit"
+    },
+    {
+     "grandeur": "S au-delà du 99,9e centile",
+     "annee": 2018,
+     "borne_basse_pourcent": 55,
+     "nature": "ecrit"
+    },
+    {
+     "grandeur": "S au-delà du 99,9e centile",
+     "annee": 2019,
+     "borne_basse_pourcent": 55,
+     "nature": "ecrit"
+    }
+   ],
+   "licence": "Licence Ouverte 2.0 (Etalab), mentions légales de https://www.strategie-plan.gouv.fr/mentions-legales",
+   "mention": "Source : France Stratégie, Comité d'évaluation des réformes de la fiscalité du capital, troisième rapport, octobre 2021, licence Ouverte 2.0"
+  },
+  {
+   "id": "c",
+   "registre": "france-strategie-isf-2023",
+   "titre": "Comité d'évaluation des réformes de la fiscalité du capital, rapport final",
+   "auteur": "France Stratégie",
+   "date": "2023-10",
+   "url": "https://www.strategie-plan.gouv.fr/files/files/Publications/Rapport/fs-2023-rapport-isf-quatrieme_rapport_complet_17octobre_2.pdf",
+   "sha256": "054482853fde6777a88a6da92427b66da13e9ab447b5e81b225a8de1b698a8df",
+   "octets": 7761754,
+   "fichier": "fs-2023-rapport-isf-quatrieme_rapport_complet_17octobre_2.pdf",
+   "copie_dila": {
+    "url": "https://www.vie-publique.fr/files/rapport/pdf/292639.pdf",
+    "sha256": "fe3d8a87c4a8a5046a7771eff96ed63fc2c65eeada506e41166077eda2ce519e",
+    "octets": 7764613,
+    "note": "copie de la DILA (vie-publique.fr) lue par econometre ; licence de la copie non établie (docs/licenses.md) : seules quelques valeurs chiffrées sont reprises, l'URL officielle de France Stratégie est citée"
+   },
+   "pages": "p. 191, texte, et p. 192, graphique 54a (page du PDF = page imprimée dans la copie DILA, page imprimée + 2 dans le fichier officiel)",
+   "usage": "décomposition de la hausse du revenu du 0,1 % le plus aisé (foyers classés par RFR par part) de 2020 à 2021, route B du transport (pas de ligne : valeurs ci-dessous)",
+   "valeurs": [
+    {
+     "grandeur": "hausse du revenu du 0,1 % le plus aisé, 2020 à 2021",
+     "valeur_pourcent": 37,
+     "nature": "ecrit"
+    },
+    {
+     "grandeur": "part de cette hausse due aux plus-values mobilières de droit commun",
+     "valeur_pourcent": 44,
+     "nature": "ecrit"
+    },
+    {
+     "grandeur": "part de cette hausse due aux dividendes",
+     "valeur_pourcent": 36,
+     "nature": "ecrit"
+    }
+   ],
+   "licence": "Licence Ouverte 2.0 (Etalab), mentions légales de https://www.strategie-plan.gouv.fr/mentions-legales",
+   "mention": "Source : France Stratégie, Comité d'évaluation des réformes de la fiscalité du capital, rapport final, octobre 2023, licence Ouverte 2.0"
+  },
+  {
+   "id": "d2020",
+   "registre": "dgfip-ir-declarations-2042-nat",
+   "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/ir-declarations-2042-nat/exports/json?where=annee=date'2020'",
+   "sha256": "504e0553a9052c86517adfa6dd8c9b1041fbb10bf630cf35898d2de74c9a66b5",
+   "octets": 144655,
+   "fichier": "ir-declarations-2042-nat-2020.json",
+   "recupere_le": "2026-12-14T07:22:26+00:00",
+   "onglet": "export JSON",
+   "filtre": "annee = 2020",
+   "licence": "Licence Ouverte Etalab 2.0 (clause générale du portail data.economie.gouv.fr)",
+   "mention": "DGFiP, Impôt sur le revenu : les déclarations nationales, data.economie.gouv.fr, mise à jour du 07/04/2026"
+  },
+  {
+   "id": "d2021",
+   "registre": "dgfip-ir-declarations-2042-nat",
+   "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/ir-declarations-2042-nat/exports/json?where=annee=date'2021'",
+   "sha256": "cd4409d7d388f96b4f0d7dfc7f689197227ca1c27c8718dc6a632c3237bf03b6",
+   "octets": 193110,
+   "fichier": "ir-declarations-2042-nat-2021.json",
+   "recupere_le": "2026-12-14T07:22:26+00:00",
+   "onglet": "export JSON",
+   "filtre": "annee = 2021",
+   "licence": "Licence Ouverte Etalab 2.0 (clause générale du portail data.economie.gouv.fr)",
+   "mention": "DGFiP, Impôt sur le revenu : les déclarations nationales, data.economie.gouv.fr, mise à jour du 07/04/2026"
+  },
+  {
+   "id": "d2024",
+   "registre": "dgfip-ir-declarations-2042-nat",
+   "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/ir-declarations-2042-nat/exports/json?where=annee=date'2024'",
+   "sha256": "f61726323b78350fc69036a140f7895f5a87c392844229b291ce09ce5502d157",
+   "octets": 185819,
+   "fichier": "ir-declarations-2042-nat-2024.json",
+   "recupere_le": "2026-12-14T01:44:46+00:00",
+   "onglet": "export JSON",
+   "filtre": "annee = 2024",
+   "licence": "Licence Ouverte Etalab 2.0 (clause générale du portail data.economie.gouv.fr)",
+   "mention": "DGFiP, Impôt sur le revenu : les déclarations nationales, data.economie.gouv.fr, mise à jour du 07/04/2026"
+  }
+ ],
+ "extraction": "Lignes serie_publiee : valeurs de la source (a) recopiées du § 2 de validation/preenregistrement/IR-REC-sommet.md sans arrondi (54 % écrit pour 2020 au-delà de 99,9 ; les autres en lecture du graphique par econometre, en pixels sur un rendu à 260 dpi ; la même lecture donne 53,8 % pour le 54 % écrit). Lignes masse_2042 : exports JSON de l'API (provenances d2020, d2021, d2024), montants et nombres tels que publiés. 1AJ et 1BJ de 2021 sont publiés en millions entiers d'euros (six zéros finals, comme 1AS et 9AB de la même année) : constat, non écrit par la source. Le libellé publié de 3UA diffère selon l'année (2020 : « après abattement », abrégé ; 2021 et 2024 : « avant abattement ») ; les montants sont copiés tels quels, sans interprétation. Les quatre cases du capital de 2024 sont dans decl2042_cases.json. Bloc preenregistrement : valeurs du texte du pré-enregistrement (non de la source), recopiées sans modification.",
+ "colonnes": {
+  "bloc": "« serie_publiee » (part S publiée par France Stratégie) ou « masse_2042 » (case de la déclaration n° 2042, France entière, non-résidents compris)",
+  "annee": "année des revenus",
+  "groupe": "serie_publiee : groupe de parts fiscales classées par RFR par part, en centiles (« > 99,9 » = G1, « 99-99,1 » … « 99,8-99,9 ») ; masse_2042 : code de la case",
+  "libelle": "masse_2042 : libellé publié de la case dans l'export de l'année ; serie_publiee : null (aucun texte de la source n'est copié)",
+  "valeur": "serie_publiee : pourcent du RFR du groupe ; masse_2042 : euros",
+  "unite": "« pourcent du RFR » ou « euros »",
+  "nombre": "masse_2042 : déclarations où la case est renseignée ; serie_publiee : null",
+  "nature": "« ecrit » (nombre écrit dans la source : texte, lecture du graphique, ou export de l'API) ou « lecture_graphique » (valeur relevée en pixels sur le graphique par econometre)",
+  "precision": "demi-largeur de l'incertitude de lecture ou d'arrondi, dans l'unité de valeur (0,5 point : arrondi au point ou lecture à 111 pixels pour 10 points) ; null si la source ne la donne pas",
+  "source": "identifiant de l'objet de provenance (a, b, c, d2020, d2021, d2024)",
+  "page": "page imprimée et élément de la source ; null pour un export de l'API"
+ },
+ "preenregistrement": {
+  "statut": "recopie",
+  "renvoi": "validation/preenregistrement/IR-REC-sommet.md, § 4 et § 10, erratum du § 12 (d98d5f9) et décisions du § 13",
+  "fourchette_s": {
+   "basse": 0.55,
+   "haute": 0.73,
+   "bornes_incluses": true
+  },
+  "borne_basse_mesure": {
+   "facteur": 0.55,
+   "alpha_reference": 0.96,
+   "formule": "0,55 × min(1, ᾱ / 0,96)",
+   "structure_actuelle": {
+    "alpha": 0.872083,
+    "borne_basse": 0.5
+   }
+  },
+  "enveloppe_transportee": {
+   "basse": 0.5665,
+   "haute": 0.7186,
+   "centre": 0.646
+  }
+ },
+ "lignes": [
+  {"bloc": "serie_publiee", "annee": 2017, "groupe": "> 99,9", "libelle": null, "valeur": 45, "unite": "pourcent du RFR", "nombre": null, "nature": "lecture_graphique", "precision": 0.5, "source": "a", "page": "p. 7, graphique 4"},
+  {"bloc": "serie_publiee", "annee": 2018, "groupe": "> 99,9", "libelle": null, "valeur": 58, "unite": "pourcent du RFR", "nombre": null, "nature": "lecture_graphique", "precision": 0.5, "source": "a", "page": "p. 7, graphique 4"},
+  {"bloc": "serie_publiee", "annee": 2019, "groupe": "> 99,9", "libelle": null, "valeur": 56, "unite": "pourcent du RFR", "nombre": null, "nature": "lecture_graphique", "precision": 0.5, "source": "a", "page": "p. 7, graphique 4"},
+  {"bloc": "serie_publiee", "annee": 2020, "groupe": "> 99,9", "libelle": null, "valeur": 54, "unite": "pourcent du RFR", "nombre": null, "nature": "ecrit", "precision": 0.5, "source": "a", "page": "p. 7, graphique 4, lecture sous le graphique"},
+  {"bloc": "serie_publiee", "annee": 2020, "groupe": "99-99,1", "libelle": null, "valeur": 7.2, "unite": "pourcent du RFR", "nombre": null, "nature": "lecture_graphique", "precision": 0.5, "source": "a", "page": "p. 7, graphique 4"},
+  {"bloc": "serie_publiee", "annee": 2020, "groupe": "99,1-99,2", "libelle": null, "valeur": 8.1, "unite": "pourcent du RFR", "nombre": null, "nature": "lecture_graphique", "precision": 0.5, "source": "a", "page": "p. 7, graphique 4"},
+  {"bloc": "serie_publiee", "annee": 2020, "groupe": "99,2-99,3", "libelle": null, "valeur": 8.6, "unite": "pourcent du RFR", "nombre": null, "nature": "lecture_graphique", "precision": 0.5, "source": "a", "page": "p. 7, graphique 4"},
+  {"bloc": "serie_publiee", "annee": 2020, "groupe": "99,3-99,4", "libelle": null, "valeur": 9.6, "unite": "pourcent du RFR", "nombre": null, "nature": "lecture_graphique", "precision": 0.5, "source": "a", "page": "p. 7, graphique 4"},
+  {"bloc": "serie_publiee", "annee": 2020, "groupe": "99,4-99,5", "libelle": null, "valeur": 10.6, "unite": "pourcent du RFR", "nombre": null, "nature": "lecture_graphique", "precision": 0.5, "source": "a", "page": "p. 7, graphique 4"},
+  {"bloc": "serie_publiee", "annee": 2020, "groupe": "99,5-99,6", "libelle": null, "valeur": 12.1, "unite": "pourcent du RFR", "nombre": null, "nature": "lecture_graphique", "precision": 0.5, "source": "a", "page": "p. 7, graphique 4"},
+  {"bloc": "serie_publiee", "annee": 2020, "groupe": "99,6-99,7", "libelle": null, "valeur": 14.9, "unite": "pourcent du RFR", "nombre": null, "nature": "lecture_graphique", "precision": 0.5, "source": "a", "page": "p. 7, graphique 4"},
+  {"bloc": "serie_publiee", "annee": 2020, "groupe": "99,7-99,8", "libelle": null, "valeur": 18.1, "unite": "pourcent du RFR", "nombre": null, "nature": "lecture_graphique", "precision": 0.5, "source": "a", "page": "p. 7, graphique 4"},
+  {"bloc": "serie_publiee", "annee": 2020, "groupe": "99,8-99,9", "libelle": null, "valeur": 24.6, "unite": "pourcent du RFR", "nombre": null, "nature": "lecture_graphique", "precision": 0.5, "source": "a", "page": "p. 7, graphique 4"},
+  {"bloc": "masse_2042", "annee": 2020, "groupe": "2DC", "libelle": "Revenus ouvrant droit a abat. - Div.", "valeur": 23615952365, "unite": "euros", "nombre": 8146101, "nature": "ecrit", "precision": null, "source": "d2020", "page": null},
+  {"bloc": "masse_2042", "annee": 2020, "groupe": "2TR", "libelle": "Placement rev fixe sans abbat.", "valeur": 4165397514, "unite": "euros", "nombre": 9179420, "nature": "ecrit", "precision": null, "source": "d2020", "page": null},
+  {"bloc": "masse_2042", "annee": 2020, "groupe": "3VG", "libelle": "gains cessions taxable bareme", "valeur": 11365987509, "unite": "euros", "nombre": 137189, "nature": "ecrit", "precision": null, "source": "d2020", "page": null},
+  {"bloc": "masse_2042", "annee": 2020, "groupe": "3UA", "libelle": "PV apres abt dirig.PME (1ERE PV)", "valeur": 3693487937, "unite": "euros", "nombre": 9928, "nature": "ecrit", "precision": null, "source": "d2020", "page": null},
+  {"bloc": "masse_2042", "annee": 2020, "groupe": "1AJ", "libelle": "Salaires - vous", "valeur": 510379071646, "unite": "euros", "nombre": 21767195, "nature": "ecrit", "precision": null, "source": "d2020", "page": null},
+  {"bloc": "masse_2042", "annee": 2020, "groupe": "1BJ", "libelle": "Salaires - du conjoint", "valeur": 144091855861, "unite": "euros", "nombre": 6318015, "nature": "ecrit", "precision": null, "source": "d2020", "page": null},
+  {"bloc": "masse_2042", "annee": 2021, "groupe": "2DC", "libelle": "Dividendes ouvrant droit à abattement", "valeur": 33559344428, "unite": "euros", "nombre": 8587628, "nature": "ecrit", "precision": null, "source": "d2021", "page": null},
+  {"bloc": "masse_2042", "annee": 2021, "groupe": "2TR", "libelle": "Produits de placement à revenu fixe sans abattement", "valeur": 4175599012, "unite": "euros", "nombre": 9838721, "nature": "ecrit", "precision": null, "source": "d2021", "page": null},
+  {"bloc": "masse_2042", "annee": 2021, "groupe": "3VG", "libelle": "Plus-value sans application d'abattement", "valeur": 19294883162, "unite": "euros", "nombre": 179182, "nature": "ecrit", "precision": null, "source": "d2021", "page": null},
+  {"bloc": "masse_2042", "annee": 2021, "groupe": "3UA", "libelle": "Plus-value avant abattement", "valeur": 5734098291, "unite": "euros", "nombre": 13020, "nature": "ecrit", "precision": null, "source": "d2021", "page": null},
+  {"bloc": "masse_2042", "annee": 2021, "groupe": "1AJ", "libelle": "Salaires - Déclarant 1", "valeur": 530999000000, "unite": "euros", "nombre": 22085600, "nature": "ecrit", "precision": null, "source": "d2021", "page": null},
+  {"bloc": "masse_2042", "annee": 2021, "groupe": "1BJ", "libelle": "Salaires - Déclarant 2", "valeur": 150273000000, "unite": "euros", "nombre": 6352099, "nature": "ecrit", "precision": null, "source": "d2021", "page": null},
+  {"bloc": "masse_2042", "annee": 2024, "groupe": "1AJ", "libelle": "Salaires - Déclarant 1", "valeur": 616007685378, "unite": "euros", "nombre": 22920099, "nature": "ecrit", "precision": null, "source": "d2024", "page": null},
+  {"bloc": "masse_2042", "annee": 2024, "groupe": "1BJ", "libelle": "Salaires - Déclarant 2", "valeur": 175143504290, "unite": "euros", "nombre": 6401545, "nature": "ecrit", "precision": null, "source": "d2024", "page": null}
+ ]
+}

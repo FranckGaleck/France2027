@@ -34,6 +34,30 @@ SHA256 = "f61726323b78350fc69036a140f7895f5a87c392844229b291ce09ce5502d157"  # n
 LIGNES_ATTENDUES = 1213
 MILLESIME = "DGFiP, déclarations n° 2042 nationales, revenus 2024 (mise à jour du 07/04/2026)"
 
+
+def url_export(annee: int) -> str:
+    """Export JSON du jeu filtré sur une année de revenus (même requête pour chaque année)."""
+    return (
+        "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/ir-declarations-2042-nat/exports/json"
+        f"?where=annee=date'{annee}'"
+    )
+
+
+# Exports des revenus 2020 et 2021, lus seulement par le constructeur ir_rec_sommet (contrôle du sommet d'IR-REC,
+# validation/preenregistrement/IR-REC-sommet.md, § 10) : ils ne servent pas aux données du jeu, et process() ne
+# les lit pas (l'Almanach ne les cite donc pas). Téléchargés une fois le 2026-12-14 ; sha256 figés ici, à reporter
+# dans la note du registre par verificateur-sources.
+HISTORIQUE: dict[int, tuple[str, str]] = {
+    2020: (
+        "ir-declarations-2042-nat-2020.json",
+        "504e0553a9052c86517adfa6dd8c9b1041fbb10bf630cf35898d2de74c9a66b5",
+    ),
+    2021: (
+        "ir-declarations-2042-nat-2021.json",
+        "cd4409d7d388f96b4f0d7dfc7f689197227ca1c27c8718dc6a632c3237bf03b6",
+    ),
+}
+
 # Contrôles relevés dans la note du registre (vérifiée le 2026-12-14).
 SITUATIONS = ("0AM", "0AO", "0AC", "0AD", "0AV")
 FOYERS_IRCOM = 41_635_259
@@ -51,7 +75,7 @@ def _entier(v, champ: str, case: str) -> int | None:
     return int(x)
 
 
-def lire_export(texte: str) -> list[dict]:
+def lire_export(texte: str, annee_attendue: int = ANNEE) -> list[dict]:
     """Export JSON (liste d'objets annee, nom, libelle, nombre, montant) → lignes de la table `cases`."""
     brut = json.loads(texte)
     if not isinstance(brut, list) or not brut:
@@ -62,8 +86,8 @@ def lire_export(texte: str) -> list[dict]:
         if manquants:
             raise ValueError(f"export 2042 : ligne {k} sans {sorted(manquants)}")
         annee = str(r["annee"])[:4]
-        if annee != str(ANNEE):
-            raise ValueError(f"export 2042 : ligne {k} de l'année {r['annee']!r}, {ANNEE} attendue")
+        if annee != str(annee_attendue):
+            raise ValueError(f"export 2042 : ligne {k} de l'année {r['annee']!r}, {annee_attendue} attendue")
         case = str(r["nom"]).strip().upper()
         if not re.fullmatch(r"[0-9A-Z]{3,4}", case):
             raise ValueError(f"export 2042 : code de case {r['nom']!r} inattendu")
@@ -140,6 +164,10 @@ class DgfipIr2042(Source):
 
     def fetch(self, force: bool = False) -> None:
         self.download(URL, FICHIER, force=force, extra=lambda _p: {"registre": REGISTRE, "page": PAGE})
+        for annee, (fichier, _sha) in HISTORIQUE.items():
+            self.download(
+                url_export(annee), fichier, force=force, extra=lambda _p: {"registre": REGISTRE, "page": PAGE}
+            )
 
     def process(self) -> Resultat:
         from ..core import fetch as f
