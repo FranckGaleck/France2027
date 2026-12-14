@@ -1220,3 +1220,536 @@ non sur un mécanisme de jeu sans fiche.
 - **data-engineer et devops** : vocabulaire d'unités du schéma (point 14) ; contrôle `cargo metadata` et contrôle
   textuel `acces_test` dans `make check` ; feature `acces-test` dans la configuration maturin seulement.
 - **manager** : budgets de `50-moteur.md` (point 18) ; prévenir les agents listés en tête de cet amendement.
+
+### A4b (2026-12-14) — Revue de B3a et contrats du cœur macro minimal de la démo, J1-C1 (amende A4a, points 3, 4, 5, 9, 10, 13, 17, 18 et 20 ; complète D11 et D15)
+
+**Contexte.** Il y a deux sources :
+- la revue technique du socle B3a (commit 1704e00, rapport de `dev-moteur`) ;
+- la réorientation produit de l'ADR 0006 : la démo s'arrête au mois 12, l'exposition des leviers est commandée par
+  la validation (point 6), et le levier carbone/énergie est en effet mécanique (point 7).
+
+J1-C1 est sur le chemin critique de la démo. Il est restreint au cœur minimal décrit par la consultation
+d'`econometre` : `FIN-`, `MAC-` stock-flux à 4 secteurs, `TRA-` calé sur le CICE.
+
+Lecteurs : `dev-moteur`, `eco-macro`, `eco-fiscalite`, `eco-travail`, `econometre`, `data-engineer`,
+`politologue`, `dev-interface`, `devops`, `qa`, `dev-perf`, `neutralite`. Les noms de types et de fonctions sont
+des contrats, sauf mention « indicatif ». Une variable économique citée ici l'est à titre de structure : sa
+définition, son équation et sa valeur relèvent de la fiche.
+
+#### Partie 1 — Revue technique de B3a : décisions
+
+**1. `uniforme_ouverte` : écart accepté (amende A4a, point 5).**
+- Nouvelle forme : `uniforme_ouverte(x) = ((x >> 12) + 0,5) × 2⁻⁵²`, à valeurs dans [2⁻⁵³, 1 − 2⁻⁵³].
+- La forme d'A4a était fausse. Pour `x >> 11 = 2⁵³ − 1`, `2⁵³ − 0,5` n'est pas représentable sur 53 bits : il
+  s'arrondit au pair, à 2⁵³, et le tirage vaut 1,0. `phi_inv` échoue alors.
+- La nouvelle forme est exacte : 52 bits plus une demie tiennent dans la mantisse.
+- La queue de la normale est bornée à environ ±8,2 σ, sans conséquence.
+- Les vecteurs de test de `alea` figent la forme.
+
+**2. Types de données déplacés dans `f27-econ` : accepté (amende A4a, points 3 et 4).**
+- `TableParametres`, `Population`, `Sorties`, `Territoire` et le branchement de FIS-001 vivent dans `f27-econ` ;
+  `f27-api` les réexporte. La colonne « crate » du tableau du point 3 se lit ainsi.
+- La règle devient générale : **les types et les fonctions pures de l'économie vivent dans `f27-econ`**, dont
+  `EtatMacro` et `trimestre` (point 11). `f27-api` ne garde que les enveloppes à champs privés (`MondeCache`,
+  `EconomieReelle`), qui contiennent des valeurs de ces types.
+- `f27-econ` dépend de `f27-core` et `f27-macros` seulement : jamais de `f27-conseil`, ni de `f27-api`, ni d'une
+  future `f27-polit`. Le contrôle `cargo metadata` de `make check` est étendu à cette règle (`devops`).
+
+**3. `contexte_prevision(&Etat, &Donnees)` : accepté (amende A4a, point 4).**
+- Le paquet est public. La fonction n'y lit que des données publiques :
+  - les lois marginales de `P` et les territoires ;
+  - depuis A4b, dans `macro.json` (point 15) : le scénario exogène, les branches et la table des segments.
+- Elle ne lit dans le paquet aucune valeur tirée.
+- La liste des sections copiées change, voir le point 8 et le point 14.
+
+**4. Prix nuls, `LancerEtude` toujours refusé, `Deposer` sans adoption : écarts provisoires acceptés pour B3a.**
+Chacun a un responsable et une échéance :
+
+| Écart | Fermé par | Échéance |
+| --- | --- | --- |
+| Prix nuls | `dev-moteur` (B3b) : parts `base`, `capacite` et `places` lues dans `params/jeu/ressources.yaml` (B2). `rejet_prevu` vaut 0 pour tout lot, dans les deux sens, tant que POL-001 n'est pas `validee` (valeur de α, réserve P1). `DATA_CONTRACTS.md` le dit. | B3b ; POL-001 pour `rejet_prevu` |
+| `LancerEtude` refusé | Format des questions (point 23) ; la première question existe dès qu'un paramètre de `P` lu par un mécanisme implémenté porte `question_etude` | J1-C1 |
+| `Deposer` sans adoption | Procédure minimale de B3b (`dev-moteur`, avec `institutions-fr`) : dépôt, vote à la date du calendrier de `params/jeu/calendrier.yaml`, adoption ou rejet, date d'effet, inscription dans `historique` | B3b, **avant la PR de J1-C1** : le texte budgétaire de la démo en dépend |
+
+**5. `INDICE_BILAN` et `INDICE_FIN` : à sortir de `f27-core` vers `params/jeu/` (B3b).**
+- Ce sont des valeurs de conception du jeu : le mandat de 5 ans du J2 porte la fin à 60.
+- Deux paramètres, comme la date de départ (A4a, point 1) : `jeu.calendrier.indice_bilan` (12) et
+  `jeu.calendrier.indice_fin` (36). Unité `entier`, statut `hypothese_de_jeu`, inscrits par
+  `game-designer-systemes`.
+- Ils sont exigés à la création, sinon `DonneesInvalides`, avec le contrôle `0 < indice_bilan ≤ indice_fin`.
+- L'écart est toléré jusqu'à B3b, car il ne bloque pas J1-C1.
+
+**6. Bandes dégénérées en B : accepté (ADR 0004, B3), avec une condition de sortie.**
+- Une série de `Prevision` qui ne dépend d'aucun paramètre de `P` garde `nature: "mecanique_avant_comportements"`
+  et des bandes égales.
+- Dès J1-C1, les séries macro portent `nature: "prevision_ensemble"`.
+- Un test échoue si toutes les séries `prevision_ensemble` d'une prévision `Ans3` de la base ont `bas = haut`
+  à tous les points (ensemble inerte par erreur).
+
+**7. `bornes` par dichotomie : accepté sous contrat.**
+- La dichotomie sur la grille du pas est exacte si l'ensemble admissible d'un paramètre, les autres étant fixés,
+  est un **intervalle**.
+- Le contrat devient donc une règle des fiches : toute contrainte de cohérence est **convexe par coordonnée**.
+  Cela couvre :
+  - les bornes de domaine et les bornes légales ;
+  - l'ordre entre paramètres ;
+  - les inégalités linéaires entre paramètres.
+- La fiche le déclare dans sa section « Contraintes de cohérence ». Une contrainte d'une autre forme exige un
+  amendement avant d'être codée : les unions d'intervalles ne sont pas au contrat.
+- Une contrainte s'évalue sans microsimulation ni `trimestre` : la dichotomie fait au plus 64 évaluations, dans
+  le budget de 0,1 s.
+- Si le brouillon est lui-même refusé, `bornes` rend ce refus, sans intervalle.
+- Test de propriété (`dev-moteur`) :
+  - sur des plages réduites, toute la grille de `[min − 10 q, max + 10 q]` contre `evaluer_lot` ;
+  - ailleurs, des points tirés au hasard.
+
+**8. Aveuglement résiduel : oui, une clé dérivée est nécessaire (amende A4a, points 4, 5 et 9).**
+
+*Le défaut.* `ContextePrevision` porte la graine, et `f27-conseil` appelle `tirage_indexe(graine, …)`. Un code
+des conseillers peut donc recalculer :
+- `z*`, avec `Epsilon{id}` sur le flux `monde` ;
+- les **chocs réels futurs**, avec `Choc{t, type}` sur le flux `chocs`.
+
+La frontière de crate n'empêche ni l'un ni l'autre.
+
+*La décision.*
+- **`CleConseillers([u8; 32])`** (`f27-core`) vaut BLAKE3 en dérivation de clé, avec le contexte
+  `"france2027 2026-12 cle conseillers"`, sur `graine.to_le_bytes()`. On ne peut pas en retrouver la graine.
+- **`tirage_conseillers(cle: &CleConseillers, nom_flux, &Cle) -> Xoshiro256pp`** : même construction que
+  `tirage_indexe` (A4a, point 5), avec le contexte `"france2027 2026-12 tirage indexe conseillers"` et
+  `cle.0` à la place de la graine.
+- Elle ne sert qu'à trois variantes :
+  - `Membres` et `ChocMembre`, sur le flux `ensemble` ;
+  - `Provisoire`, sur le flux `estimation`.
+- `tirage_indexe(graine, …)` reste réservé au côté réel (`api::reel`, création de l'état) : `Epsilon` (`monde`),
+  `Choc` (`chocs`), `Revision` et `Etude` (`estimation`).
+- `ContextePrevision.graine` est remplacé par `cle_conseillers`.
+- `f27-api` dérive la clé et la passe aux fonctions de `f27-conseil` (création des conseillers, retirage de
+  l'étape 10, estimations de l'étape 11).
+- `f27-conseil` ne nomme plus ni `Graine`, ni `tirage_indexe`. Un contrôle textuel de `make check` (`devops`)
+  refuse ces deux noms sous `engine/crates/conseil/`. Cargo unifie les fonctionnalités dans un même build : le
+  compilateur ne peut donc pas l'imposer seul.
+- Robots : `make check` refuse aussi, sous `playtest/robots/`, toute création de `Partie` et tout import du
+  module du moteur. Le robot reçoit le JSON de `vue_joueur` et rend des commandes ; c'est le harnais qui tient
+  la `Partie` (A4a, point 4).
+- La graine affichée dans `vue_joueur` (code de partie) reste une limite acceptée d'un jeu sans serveur (ADR 0004,
+  partie 3, point 2).
+- **Conséquence** : les tirages de l'ensemble et les estimations provisoires changent, donc les empreintes aussi.
+  La disposition de `Cle` ne change pas ; la version reste « `main` + 1 » sur la branche.
+- **À faire avant que `qa` fige les références de la tâche J1-Q2**, sinon elles seraient à refaire.
+
+**9. Clôture avec des commandes en attente : non voulu (amende A4a, point 13).**
+
+*Le défaut.* Après `Terminer` à l'indice 12, les commandes rangées au même indice restent au journal sans jamais
+être appliquées ni payées. Cela contredit « coût affiché = coût payé » et rend le journal trompeur.
+
+*Les règles.*
+- **`Terminer` est refusé si la file d'attente n'est pas vide.** Le motif est nouveau, en fin de liste :
+  `COMMANDES_EN_ATTENTE`, avec la contrainte `calendrier.terminer`. Invariant : toute commande du journal autre
+  que `Terminer` est appliquée et son prix est débité.
+- **À `indice_fin`**, seul `Terminer` est accepté. Toute autre commande est refusée par `HORS_CALENDRIER`
+  (contrainte `calendrier.fin`). `avancer_mois` rend `ErreurMoteur::Refus` avec le même motif : le mois
+  `indice_fin + 1` n'est jamais simulé.
+- **À `indice_bilan`**, le bilan s'ouvre dès l'arrivée, avant toute décision du mois suivant. Le joueur choisit
+  `Terminer` (file vide) ou « Continuer ». S'il continue, il ne termine plus à cet indice, et aucune commande
+  d'annulation n'est nécessaire.
+
+*La démo*, qui s'arrête au mois 12 :
+- c'est le même moteur et le même paquet ;
+- le build de démo de l'hôte ouvre le bilan à l'indice 12 et n'offre que `Terminer`, puis l'écran qui renvoie
+  vers Steam ;
+- c'est une restriction de produit, côté hôte : elle est la même pour toutes les familles, ne change ni l'état ni
+  aucun résultat, et le bilan, la révélation et l'écart au statu quo sont calculés à l'indice 12 comme dans le jeu
+  complet ;
+- les robots de 36 mois tournent sur le même moteur ;
+- `dev-interface` porte le drapeau de build, et un test Playwright vérifie qu'aucune commande n'est émise à
+  l'indice 12 en démo.
+
+#### Partie 2 — Contrats du cœur macro de J1-C1
+
+**10. Périmètre et fiches.**
+
+| Fiche | Rédacteur, relecteurs | Contenu minimal |
+| --- | --- | --- |
+| `MAC-001` cœur stock-flux | `eco-macro` ; `econometre`, `eco-fiscalite`, `neutralite`, architecte | 4 secteurs (ménages, entreprises, administrations, reste du monde) ; consommation par segment ; dépense publique typée (types de `20-modele-economique.md`) ; emploi par la productivité ; prix simples avec répercussion de la TVA, des accises et des cotisations ; fuite par les importations ; chocs ; variables publiées |
+| `FIN-001` finances publiques | `eco-fiscalite` ; `econometre`, `eco-macro`, `neutralite`, architecte | Comptes de l'État et des administrations de sécurité sociale (APUL en bloc exogène pour retrouver le solde et la dette au sens de Maastricht) ; recettes par impôt (base × taux, IR par FIS-001, point 18) ; dépenses par type ; solde ; dette ; taux apparent ; prime de risque (point 21) ; base de référence indexée (point 22) ; levier carbone (point 20) |
+| `TRA-001` allègements et emploi | `eco-macro` ; `eco-travail`, `econometre`, `neutralite`, architecte | Allègements par tranche de salaire, puis coût du travail, puis emploi salarié marchand ; calage sur l'épisode CICE |
+
+Hors J1-C1 :
+- **10 branches** : en données seulement (point 15). Elles ne servent qu'à la ventilation affichée (carte « ce qui
+  a bougé »), étiquetée `simplification_de_jeu`. Aucune variable publiée ni aucune sortie validée n'en dépend, et
+  aucun tableau entrées-sorties n'est propagé.
+- Blocs étrangers : un seul reste du monde, exogène, plus des chocs.
+- Logement, retraites, mobilité : J1-C4 et J1b.
+- Leviers CSG, IS, minima et indexation : J1-C2.
+
+**11. Module et signature de `trimestre` (complète A4a, points 2 et 20).**
+
+```rust
+// f27_econ::coeur — signatures de contrat (MAC-001, FIN-001, TRA-001)
+pub struct ParametresCoeur { /* typé, résolu une fois par identifiant depuis θ (P) et reglages */ }
+pub struct EtatMacro { /* stocks et retards, tous observables (point 12) */ }
+pub struct ExogenesTrimestre { /* scénario du paquet : demande mondiale, prix importés et de l'énergie, taux allemand */ }
+pub struct ChocsTrimestre { /* un réel par type de choc (point 16), déjà multiplié par son écart-type */ }
+pub struct EntreesTrimestre<'a> {
+    pub t: TrimestreCivil,
+    pub legislations: [&'a TableParametres; 3],   // mois 1, 2, 3 de t ; poids 1/3 chacun (A4a, point 2)
+    pub instabilite: [Ratio; 3],                   // POL-, valeur au début de chaque mois (point 21)
+    pub exogenes: &'a ExogenesTrimestre,
+}
+pub struct ComptesTrimestre { /* flux par (émetteur, récepteur, opération), recettes par impôt (base, taux,
+    montant, montant mécanique), variables publiées (point 13), agrégats par segment pour POL- */ }
+pub fn trimestre(p: &ParametresCoeur, etat: &EtatMacro, e: &EntreesTrimestre, chocs: &ChocsTrimestre,
+                 population: &Population, segments: &TableSegments)
+    -> Result<(EtatMacro, ComptesTrimestre), ErreurMoteur>;
+```
+
+- **Une seule fonction pour le réel et pour chaque membre** (A4a, point 2) :
+  - `api::reel` l'appelle avec `θ*` et `Choc{t, type}` ;
+  - `prevoir_membre` l'appelle avec `θ_m` et `ChocMembre{m, t, type}`.
+- `ParametresCoeur::depuis(lois, theta, reglages)` résout chaque identifiant **à la construction**. Un identifiant
+  manquant donne `DonneesInvalides` au chargement, jamais dans la boucle. Aucune recherche par chaîne dans
+  `trimestre`.
+- **Législation du trimestre** :
+  - un effet linéaire dans un paramètre (base × taux, montant de dépense) se calcule sur la moyenne des trois
+    valeurs mensuelles ;
+  - un effet non linéaire (FIS-001, allègements par tranche) est la moyenne des trois évaluations ;
+  - une législation identique sur plusieurs mois n'est évaluée qu'une fois.
+- **Flux** : montants **trimestriels** en euros courants (`Euros`). Les volumes sont en euros de l'année de base du
+  paquet, avec le type nouveau `EurosVolume`. Les prix sont des indices, de type `IndicePrix`, qui valent 1 au
+  trimestre de base. Ces types s'ajoutent en fin de `f27_core::unites`, sans opération croisée avec `Euros`
+  (A4a, point 14).
+- **Simultanéité** : la résolution dans le trimestre est **explicite**, en forme fermée ou par récurrence avec les
+  retards d'un trimestre.
+  - Un point fixe n'est permis que si la fiche le justifie : Gauss-Seidel dans l'ordre des variables, arrêt à
+    l'écart relatif 1e-12, plafond de 50 itérations, puis `CalculNumerique` (jamais de résultat silencieux).
+  - Ce sont des constantes numériques, pas économiques.
+- **Décomposition par canal au J1** : deux couches seulement.
+  - La couche « mécanique » est formée des recettes et dépenses aux bases du trimestre précédent, avec la
+    législation nouvelle.
+  - La couche « total » est le résultat bouclé.
+  - Les canaux de `20-modele-economique.md` viennent plus tard.
+
+**12. `EtatMacro` observable, publication et recalage (amende A4a, points 4, 8 et 12).**
+- Chaque champ d'`EtatMacro` est une grandeur que la comptabilité nationale publie, ou qui se déduit de grandeurs
+  publiées. Liste indicative, que la fiche fixe :
+  - dette par sous-secteur des administrations ;
+  - patrimoine financier net des ménages, des entreprises et du reste du monde ;
+  - taux apparent de la dette ;
+  - indices des prix ;
+  - salaire moyen par tête ;
+  - emplois (salarié marchand, public, non salarié) et population active ;
+  - productivité tendancielle ;
+  - PIB et ses composantes en volume ;
+  - les quatre derniers trimestres du solde public, du PIB en valeur et des prix, pour les taux annuels.
+- **Aucune variable latente** n'entre dans `EtatMacro` : ni état d'un processus de choc, ni anticipation non
+  publiée. C'est la condition d'A4a, point 4.
+- Publication, à l'étape 6 du pas :
+  - `publications` reçoit les variables publiées `y⁽¹⁾` (point 13) ;
+  - `publications.etat_publie_depart` reçoit l'`EtatMacro` réel de `t`, avec son trimestre.
+- Le recalage (étape 7) fait partir les membres de cet état.
+- *Simplification* : les conseillers disposent des comptes détaillés de `t` dès la publication. Si
+  `jeu.publication.revisions_actives` vaut 1, le bruit de révision ne touche que les variables affichées. Le
+  joueur ne voit pas `etat_publie_depart`, et un écart de révision se lirait au mieux un trimestre avant `y⁽²⁾`.
+  Le gain serait nul pour un humain et faible pour un robot. C'est noté dans JEU-001.
+- À l'indice 0 : `economie.etat` = `publications.etat_publie_depart` = `macro.json.etat_depart` (point 15).
+
+**13. Variables publiées au J1.** Ce sont les identifiants stables du tableau de bord (JEU-001, section 3) :
+
+| Identifiant | Unité | Grandeur (définition exacte dans la fiche) |
+| --- | --- | --- |
+| `pib.croissance_trimestrielle` | `part` | Volume, `t` sur `t − 1` |
+| `chomage.taux` | `part` | Au sens du BIT, moyenne du trimestre |
+| `prix.inflation` | `part` | Glissement annuel de l'indice des prix à la consommation |
+| `apu.solde_part_pib` | `part` | Au sens de Maastricht, cumul de 4 trimestres sur le PIB de 4 trimestres |
+| `apu.dette_part_pib` | `part` | Au sens de Maastricht, fin de trimestre, sur le PIB de 4 trimestres |
+| `taux.prime_de_risque` | `part` | Écart entre l'OAT et le Bund à 10 ans, moyenne du trimestre |
+
+- Une variable n'est publiée qu'une fois sa fiche implémentée : la liste peut grandir, en fin seulement.
+- `VariablesPubliees` est un vecteur dans l'ordre de ce tableau. Le même type sert aux `y*` réels, aux `y⁽¹⁾`, aux
+  `ê` et aux projections des membres.
+
+**14. Sections d'`Etat` touchées (A4a, point 3) : aucune section nouvelle, champs ajoutés en fin.**
+
+| Section | Ajout |
+| --- | --- |
+| 4 `legislation` | Paramètres légaux de C1 : taux de TVA, cotisations et allègements, accise carbone, dépenses par type, emploi public. Inscrits par `eco-fiscalite`, avec millésime |
+| 5 `reglages` | Paramètres `monde` fixes de C1 : écarts-types des chocs, parts de comptes, maturité moyenne… |
+| 7 `monde_cache` | Plus d'identifiants dans `P` ; disposition inchangée |
+| 10 `economie` (privée) | `etat: EtatMacro` du dernier trimestre réel ; `trimestres: Vec<(TrimestreCivil, VariablesPubliees)>` réels, qui servent à `y⁽²⁾`, à la révélation et à l'écart au statu quo |
+| 11 `publications` | `etat_publie_depart: (TrimestreCivil, EtatMacro)` ; `y⁽¹⁾`, `y⁽²⁾` et `ê` des variables du point 13 |
+| 12 `conseillers` | Projections par membre du trimestre en cours (`VariablesPubliees`), pour C2 (A4a, point 8, étape 5) |
+| 17 `opinion` | `instabilite: Ratio` (point 21), propriétaire `POL-` |
+
+- `contexte_prevision` copie en plus :
+  - la partie publique de la section 17 (`instabilite`) ;
+  - les données publiques de `macro.json` (point 3).
+- Elle ne copie plus la section 2 (graine), mais `cle_conseillers` (point 8). Le point 4 d'A4a se lit ainsi.
+
+**15. Paquet : 4e fichier `macro.json` (complète D11 et D15 ; A4a, point 20).**
+- Le format est `france2027.macro`, `version_format` 1. Il est construit par `data-engineer` (pipeline) et lu par
+  le moteur en octets, comme les trois autres.
+- L'empreinte du paquet l'inclut. Le contrat détaillé est dans `docs/DATA_CONTRACTS.md` (section « API du
+  moteur », entrées du cœur macro). Il contient :
+  - `millesime` et `trimestre_depart`, qui est le trimestre qui précède celui du départ ;
+  - `etat_depart`, les champs nommés d'`EtatMacro` ;
+  - `historique_initial` : au moins 8 trimestres jusqu'à `trimestre_depart`, chacun marqué `observe` ou
+    `scenario` (ADR 0004, partie 3, point 3) ;
+  - `scenario_exogene` : un `ExogenesTrimestre` par trimestre, de `trimestre_depart + 1` jusqu'à 52 trimestres
+    au moins (partie de 36 mois plus horizon de 10 ans) ;
+  - `branches` : 10 branches, avec valeur ajoutée, emploi et rémunérations ; part de chaque territoire dans
+    l'emploi de la branche ;
+  - `segments` : une ligne par segment de `menages.json`, dans le même ordre, avec les parts de consommation
+    utiles aux fiches, dont l'énergie fossile (point 20).
+- Le moteur refuse un paquet sans `macro.json`, ou dont le millésime diffère de celui de `menages.json` (D8).
+  Le refus est `DonneesInvalides`.
+- Les valeurs de comptabilité nationale sont des **données sourcées** du pipeline, avec la colonne `source`.
+  Les coefficients de comportement sont des **paramètres** de `params/`.
+- **Paquet de validation 2012** pour le CICE (ADR 0005 : `validation/paquets/2012/`). Il contient :
+  - `macro.json` de 2012, avec un départ en janvier 2013 : 12 trimestres couvrent 2013 à 2015 ;
+  - les paramètres légaux de C1 pour 2012 ;
+  - pour FIS-001, la population et la législation de l'IR du paquet 2020, ramenées aux revenus de 2012 par
+    l'indice de revenu nominal (point 18).
+
+  Ce dernier choix est un biais déclaré de l'épisode : la structure des revenus est celle de 2020.
+  `econometre` fixe, **avant tout calcul**, l'écart de verdict qui exigerait une population de 2012
+  (`data-scientist`, procédure d'ADR 0005).
+
+**16. Chocs (A4a, points 5 et 20).**
+- Les chocs sont i.i.d. par trimestre et par type : aucun état de processus, donc rien de latent dans l'état. La
+  persistance vient des retards du modèle.
+- Les types de J1-C1 ont des identifiants stables : `macro.demande`, `macro.productivite`,
+  `macro.prix_importes`. La valeur d'un choc est `σ_type × N(Choc{t, type})` pour le réel, et
+  `σ_type × N(ChocMembre{m, t, type})` pour un membre : c'est la même loi.
+- Les `σ_type` sont des paramètres `monde` à distribution `fixe` (`reglages`), avec leur source (`eco-macro`).
+- Ajouter un type de choc ne change aucun autre tirage.
+- Les chocs d'énergie de K2 sont hors de la démo.
+
+**17. Invariants comptables vérifiés à chaque pas.**
+- Ils sont vérifiés dans `trimestre`, donc pour le réel **et** pour chaque membre.
+- Une violation est un bogue de modèle, sans repli. Elle donne la nouvelle variante
+  `ErreurMoteur::InvariantComptable { invariant, trimestre, ecart }`, de code `INVARIANT_COMPTABLE`, ajoutée en
+  fin après `CalculNumerique`.
+- La tolérance est relative : `|écart| ≤ 1e-9 ×` PIB nominal du trimestre (constante numérique de `f27-core`).
+
+| Id | Invariant |
+| --- | --- |
+| `I1` | Matrice des flux : chaque flux est un `Flux { de: Secteur, vers: Secteur, operation, montant }` ; aucun autre chemin n'écrit un flux (structurel, vérifié par le type) |
+| `I2` | La somme des capacités et besoins de financement des 4 secteurs est nulle |
+| `I3` | Pour chaque secteur, la variation du patrimoine financier net est égale à sa capacité de financement (aucune réévaluation au J1) |
+| `I4` | PIB en valeur = C + G + I + X − M |
+| `I5` | Recettes des administrations = somme des recettes par impôt (base × taux, chacune calculée une fois) = somme par sous-secteur |
+| `I6` | Dette (Maastricht) : `t` = `t − 1` moins la capacité de financement des administrations (aucun ajustement stock-flux au J1) |
+| `I7` | Emploi total = salarié marchand + public + non salarié ; chômeurs = population active − emploi, et ce nombre est positif ou nul |
+
+- `qa` et `econometre` ajoutent un épisode « invariants » à `make valider` : 36 mois sur 20 graines, avec et
+  sans une mesure dans chaque sens, sur tous les membres.
+
+**18. FIS-001 dans le trimestre, budget de temps et replis (amende A4a, point 18).**
+
+*FIS-001 dans le trimestre.*
+- FIS-001 est évalué sur la population du paquet. Les colonnes de revenu sont multipliées par l'**indice de revenu
+  nominal** du membre (ou du réel) depuis le départ, un indice par source de revenu si la fiche en distingue, et
+  arrondies à l'euro (A1). La législation du mois s'applique ensuite.
+- C'est exact, sans paramètre nouveau. Le glissement des tranches quand le barème n'est pas indexé apparaît de
+  lui-même, à la hausse comme à la baisse.
+- La simplification est que la distribution ne se déforme pas. FIN-001 la déclare.
+- Les agrégats par segment (revenu disponible, impôt) sont sommés dans l'ordre des foyers (D7).
+
+*Coût.*
+- Une passe de FIS-001 par législation distincte, par trimestre et par membre. La partie macro est négligeable,
+  quelques milliers d'opérations.
+- `T_q` reste donc celui d'A4a : environ 4 ms en WASM.
+- Les verdicts du point 18 d'A4a tiennent :
+  - prévision `Ans3` : 1,4 s sur un Worker, 0,4 s avec K = 4 ;
+  - `Ans10` : 1,4 s avec K = 4 ;
+  - pas complet : 0,15 à 0,3 s.
+
+*Budget de J1-C1*, mesuré par `dev-perf` dans la PR de C1 :
+- `T_q` ≤ 6 ms en WASM ;
+- pas complet ≤ 0,5 s au 95e centile ;
+- prévision `Ans3` ≤ 2 s avec K = 2 ;
+- épisode CICE ≤ 60 s en natif.
+
+*Replis, dans l'ordre*, si un budget est dépassé de plus de 20 % (`50-moteur.md`) :
+1. Mémoïsation de FIS-001 hors état, par `(empreinte de la sous-table FIS-001, indices de revenu)`. Elle ne
+   change aucun résultat.
+2. Changement de modèle, avec fiche et amendement : l'IR d'un membre est l'IR réel du trimestre multiplié par le
+   rapport des indices du membre et du réel à une élasticité sourcée. On n'a plus qu'une passe de FIS-001 par
+   trimestre et par législation.
+3. Replis 3 et 4 d'A4a, point 18.
+
+Jamais de réduction de `M`.
+
+**19. Leviers exposés (ADR 0006, point 6).**
+
+*Donnée.* `params/jeu/leviers.yaml` (schéma `schemas/leviers.schema.json`, `data-engineer`). Le constructeur
+`params` le recopie dans `params.json`, sous la clé racine `leviers`. Chaque entrée contient :
+- `id` ;
+- `parametres`, les identifiants légaux que le levier déplace ;
+- `fiche` ;
+- `episode`, l'identifiant d'épisode ou `null` ;
+- `biais`, une clé de texte du biais affiché, ou `null` ;
+- `etiquette`, parmi `valide`, `calibre_non_valide`, `effet_mecanique`, `simplification_de_jeu` ;
+- `expose` (booléen).
+
+Un paramètre légal ne figure que dans un levier au plus.
+
+*Moteur.*
+- Un `Lot` porté par une commande du joueur (`Deposer`, et plus tard les décrets) qui touche un paramètre hors
+  d'un levier `expose: true` est refusé :
+  - motif `PARAMETRE_NON_MODIFIABLE`, contrainte `levier.ferme` ;
+  - même `detail` à la hausse et à la baisse.
+- `bornes` rend ce même refus.
+- `vue_joueur` porte `leviers`, la liste des seuls leviers exposés, avec leurs paramètres et leur étiquette. Un
+  levier fermé en est **absent**.
+- La valeur en vigueur des paramètres reste dans `legislation`, car le droit en vigueur est public.
+- `FixerParametreLegal` (banc et validation) n'est pas soumis aux leviers, et l'interface ne l'émet jamais. Le
+  contrôle eslint ou textuel est fait par `devops` sur `web/src/` hors des tests. Une partie dont le journal en
+  contient porte `"banc": true` dans `vue_joueur`, et l'écran de partage l'affiche.
+
+*Contrôle en CI* (`tools/leviers.py`, `devops`) :
+- `make check` contrôle le schéma, l'existence des paramètres et des fiches, et l'unicité.
+- Après `make valider`, dans le job de validation, sur le rapport du commit courant
+  (`validation/rapports/<commit>.json`), pour chaque levier `expose: true` :
+  - (a) la fiche a le statut `validee`, `implementee` ou `validee-donnees` ;
+  - (b) l'épisode est vert, ou `biais` n'est pas `null` et son texte existe dans `content/` ;
+  - (c) les deux sens sont réglables : `bornes(id, base)` donne `min < valeur_courante < max` pour chaque
+    paramètre (liaison Python).
+- Un levier exposé qui échoue fait échouer la CI. On ne le ferme pas en silence : c'est le manager qui change
+  `expose`, par commit.
+
+**20. Levier carbone/énergie en effet mécanique (ADR 0006, point 7) : il vit dans `FIN-001`.**
+- C'est un impôt de la table des recettes : base × taux. Le taux est `fiscal.energie.carbone.taux`, dans l'unité
+  nouvelle `euros_par_tonne_co2`. La base est formée des émissions taxables des ménages et des entreprises
+  (`tonnes_co2`), lues dans `macro.json`.
+- La base est **constante en volume**, sans réponse de comportement des émissions : c'est l'« effet mécanique ».
+- L'incidence sur les prix passe par le même bloc de répercussion que la TVA (`MAC-001`), comme un impôt sur les
+  produits.
+- La charge par segment se calcule avec la part de l'énergie fossile dans la consommation du segment
+  (`macro.json.segments`).
+- Mêmes équations à la hausse et à la baisse.
+- L'unité `tonnes_co2` s'ajoute aussi, en fin. Le produit `tonnes_co2 × euros_par_tonne_co2` donne des `Euros`.
+  Ce sont les seules opérations croisées permises.
+- Exposition : le levier n'a pas d'épisode dans la démo, car CARBONE-2018 est au J2. Il n'est donc exposable
+  qu'avec un `biais` affiché (« les émissions ne réagissent pas au prix »). **Décision du manager, avec la
+  neutralité.**
+
+**21. Indice d'instabilité : calculé par `POL-`, converti par `FIN-001`.**
+- **Calcul** (fiche `POL-`, `politologue`) :
+  - indice mensuel dans [0, 1], fonction des seuls événements politiques publics (censures, recours au 49.3,
+    gouvernements renversés, loi spéciale…) ;
+  - mêmes équations pour la montée et la décrue ;
+  - rangé en fin de la section 17 (`opinion.instabilite`), calculé à l'étape 12 du pas.
+- **Conversion** (`FIN-001`, dans `trimestre`) : la prime de risque est une fonction de la dette, du solde, de
+  l'instabilité et de paramètres de `P`, qui peuvent faire l'objet d'études.
+  - `trimestre` reçoit la valeur au **début** de chacun des trois mois : celle de l'état avant l'étape 12. L'ordre
+    du pas d'A4a ne change donc pas.
+- L'indice est public et déterministe, et les membres reçoivent les mêmes valeurs : aucun enjeu d'aveuglement.
+- Dans une prévision, les mois futurs gardent la dernière valeur connue. Les conseillers ne prévoient pas les
+  événements politiques.
+- Tant que la fiche `POL-` n'est pas implémentée, l'entrée vaut 0 pour tous les mois, et `DATA_CONTRACTS.md` le
+  dit.
+
+**22. Base de référence indexée (ADR 0004, partie 3, point 15).**
+- Les paramètres légaux portent un champ facultatif `indexation`, parmi `prix`, `smic` et `aucune` (défaut).
+  `eco-fiscalite` le renseigne. Le schéma est tenu par `data-engineer`.
+- `Partie::base_de_reference() -> Lot` (publique) est une fonction pure de l'état et de la prévision de base `Ans3`
+  (en cache, ou calculée). Chaque paramètre indexé « prix » est multiplié par `1 + π̂`, puis ramené à son pas (A1).
+  - `π̂` est la médiane, sur les membres, de l'inflation annuelle de l'année civile du texte budgétaire, dans la
+    **référence** de la prévision de base, à législation constante. Il n'y a donc pas de circularité.
+  - L'indexation « smic » suit la règle de la fiche du SMIC (D1, J1-C3). En attendant, elle est refusée au
+    chargement.
+- Ne rien déposer et déposer `base_de_reference()` donnent la même législation et le même rejet prévu. Le robot
+  statu quo dépose ce lot.
+
+**23. Points renvoyés par A4a, point 20.**
+- **Corrélations `C`.**
+  - Elles sont tenues dans `params/ecoles/correlations.yaml` : paires `{a, b, rho, statut, sources}`, avec
+    `a < b` par identifiant, `hypothese_de_jeu` documentée.
+  - `params.json` les recopie sous `correlations`. `C` = I, plus ces entrées.
+  - La factorisation de Cholesky est faite au chargement. Un échec donne `DonneesInvalides`, et non
+    `CalculNumerique`, car c'est une donnée.
+  - Le fichier est vide (C = I) tant qu'`econometre` et `eco-macro` n'ont rien proposé. Ce n'est pas bloquant
+    pour la démo.
+- **Loi normale tronquée** : toujours refusée au J1. Les fiches de C1 emploient la loi triangulaire ou la loi
+  uniforme.
+- **Questions d'étude.**
+  - Un paramètre de `P` porte un champ facultatif `question_etude: "<id>"` dans le registre. Une question est
+    l'ensemble des paramètres qui portent le même identifiant ; la liste des questions est triée.
+  - Le moteur lit ce champ dans `params.json`.
+  - Un contrôle de `make check` vérifie que chaque paramètre de `P` lu par un mécanisme implémenté a une
+    `question_etude`, ou figure dans les exclusions de JEU-001 (règle d'inscription, symétrique pour toutes les
+    voies).
+- **`V_C2` et `L_v`** : champ facultatif `localisation_c2: [identifiants du point 13]` sur un paramètre de `P`.
+  `L_v` est l'ensemble des paramètres qui citent `v`, et `V_C2` l'ensemble des `v` cités. Les valeurs sont dans
+  `MAC-001` et `FIN-001`.
+- **Bornes légales** (`rules/bornes.yaml`, par exemple les taux minimaux de la directive TVA) :
+  - entrées `{parametre, min, max, id_contrainte, source}`, recopiées dans `params.json` sous `bornes_legales` ;
+  - lues par `evaluer_lot` et `bornes`, avec un refus `HORS_BORNE` qui cite `id_contrainte` ;
+  - ce sont des intervalles, donc le point 7 tient ;
+  - les valeurs viennent de J1-C2, avec `eco-europe` et `institutions-ue`.
+- **Cache des foyers et empreinte incrémentale** : non requis au J1-C1 (point 18) ; on mesure d'abord.
+
+**24. `Prevision` en niveaux et chemin de la validation (amende A4a, point 9).**
+- Chaque point de `Prevision` porte en plus `reference: {mediane, bas, haut}`, qui sont les **niveaux** de la
+  référence par membre. Ils sont nécessaires :
+  - à la base de référence (point 22) ;
+  - aux trajectoires du tableau de bord ;
+  - à la validation.
+- Les champs d'effet ne changent pas.
+- **Validation** : `f27_api::validation::contexte_programme(donnees, graine, programme: Vec<ApplicationConnue>)`.
+  - Cette fonction existe seulement avec la fonctionnalité `acces-test`, donc en Python.
+  - Elle construit l'état de création et range le programme daté, par exemple les étapes du CICE et de son
+    financement, dans `base_connue`.
+  - L'évaluateur appelle `prevoir_membre(·, m, Lot::base(), Ans3)` pour m = 1…M, sur le contexte avec programme
+    et sur le contexte sans programme. L'écart par membre se calcule en niveaux, avec les mêmes `ChocMembre` : ce
+    sont des nombres aléatoires communs.
+- Il n'y a ni chemin de calcul propre à la validation, ni commande nouvelle.
+
+**25. Tests imposés (en plus d'A4a, point 19).**
+
+| Test | Qui | Critère |
+| --- | --- | --- |
+| Clé des conseillers | `dev-moteur`, `devops` | Aucun `Graine` ni `tirage_indexe` sous `crates/conseil/` ; dérivation de `cle_conseillers` figée par des vecteurs de test ; remplacer `monde_cache` et les chocs réels (accès de test) laisse `contexte_prevision` identique au bit près |
+| Clôture | `dev-moteur` | `Terminer` avec une file non vide est refusé par `COMMANDES_EN_ATTENTE` ; à `indice_fin`, toute commande autre que `Terminer` et `avancer_mois` sont refusés par `HORS_CALENDRIER` ; chaque commande du journal, sauf `Terminer`, est payée |
+| Invariants | `dev-moteur`, `qa`, `econometre` | `I1` à `I7` sur le réel et les 30 membres, 36 mois, 20 graines, mesure à la hausse et à la baisse |
+| Symétrie | `dev-moteur`, `neutralite` | Pour chaque paramètre légal de C1, les mesures `+δ` et `−δ` passent par le même code ; un test vérifie que la réponse de premier ordre est opposée à la tolérance près, sauf non-linéarité déclarée par la fiche |
+| Leviers | `devops`, `dev-moteur` | Un paramètre fermé est refusé par `levier.ferme`, avec le même texte dans les deux sens ; il est absent de `vue_joueur.leviers` ; `tools/leviers.py` échoue sur un levier exposé sans fiche validée, sans épisode vert ou sans biais, ou sans ses deux sens |
+| Aveuglement de C1 | `dev-moteur` | Les tests d'A4a, point 19, sont étendus à `trimestre` : `EtatMacro` publié identique entre deux mondes cachés jusqu'à la première publication |
+| Parallèle = séquentiel | `dev-moteur`, `qa` | Inchangé, avec les séries macro ; empreinte de prévision ajoutée au banc des six hôtes |
+
+#### Partie 3 — Découpage de J1-C1 (ordre d'exécution)
+
+| # | Tâche | Agent | Dépend de | Critère d'acceptation |
+| --- | --- | --- | --- | --- |
+| C1-0 | Corrections de B3a : clé des conseillers (point 8) et clôture (point 9) | `dev-moteur` | — | Tests « clé des conseillers » et « clôture » verts ; **fusionnée avant le gel des références de `qa` (J1-Q2)** |
+| C1-1 | Fiches `MAC-001` et `TRA-001` | `eco-macro` (TRA-001 relu par `eco-travail`) | — | Statut `revue`, puis `validee` après les relectures (`econometre`, `eco-fiscalite`, `neutralite`, architecte) ; chaque équation trouve sa place dans la signature du point 11 ; `EtatMacro` sans variable latente ; au plus 25 paramètres nouveaux dans `P` (`P` ≤ 150, A4a, point 6) ; chaque valeur inscrite au registre avec une source ou `hypothese_de_jeu` ; chocs (point 16), variables publiées (point 13), `localisation_c2` et `question_etude` renseignés ; résolution explicite ou point fixe justifié ; mêmes équations à la hausse et à la baisse (asymétrie éventuelle de la répercussion de la TVA : sourcée, déclarée, relue par `neutralite`) |
+| C1-2 | Fiche `FIN-001` et paramètres légaux de C1 | `eco-fiscalite` (avec `politologue` pour l'entrée d'instabilité) | C1-1 en `revue` | Statut `validee` ; table des impôts base × taux ; IR par l'indice de revenu (point 18) ; APUL exogène ; prime de risque (point 21) ; carbone (point 20) ; champ `indexation` des paramètres légaux ; `params/jeu/leviers.yaml` initial, **tous `expose: false`** ; recettes de l'année de départ rapportées par grand impôt contre les comptes publiés (TVA, cotisations, IR), écart attendu dans ± 3 % ou expliqué |
+| C1-3 | `macro.json` du jeu (départ en 2027, trimestres antérieurs marqués `scenario`) et du paquet de validation 2012 | `data-engineer` (hors des quatre agents nommés, **nécessaire**) | C1-1 et C1-2 en `revue` | Contrat de `DATA_CONTRACTS.md` tenu ; `make data-check` vert ; sources au registre, vérifiées par `verificateur-sources` ; comptes de départ qui satisfont `I2` à `I7` |
+| C1-4 | Implémentation : `f27_econ::coeur`, sections 10, 11, 12 et 17, publication et recalage, invariants, `Prevision` en niveaux, `base_de_reference`, leviers dans le moteur, questions, `contexte_programme`, indices de calendrier en paramètres (point 5) | `dev-moteur` (`dev-perf` pour la mesure) | C1-0 ; C1-1 et C1-2 `validee` ; C1-3 | `make test`, `make lint` et `make valider` verts ; tests du point 25 ; budget du point 18 mesuré et consigné ; annotations `#[mecanisme("MAC-001")]`… ; formes JSON à jour dans `DATA_CONTRACTS.md` ; `version_format` « `main` + 1 » |
+| C1-5 | Épisode CICE et épisode « invariants » ; questions d'étude de JEU-001 ; proposition de `C` (facultative) | `econometre` | C1-4 | CICE évalué selon la règle de `60-validation.md` sur le paquet 2012, avec le chemin du point 24 : vert, ou rouge écrit sans retouche de la cible ; seuil de sensibilité à la population de 2012 fixé avant le calcul (point 15) ; invariants verts ; la liste des leviers exposables est proposée au manager, qui seul change `expose` |
+
+**Points pour le manager.**
+1. C1-0 passe avant le gel des références de J1-Q2.
+2. C1-3 demande `data-engineer`.
+3. L'exposition du levier carbone sans épisode (point 20) relève du manager, avec la neutralité.
+4. L'entrée d'instabilité demande un complément de fiche `POL-` (`politologue`).
+5. Le drapeau de build de la démo revient à `dev-interface` (point 9).
+6. La valeur de `jeu.publication.revisions_actives` pour la démo est à fixer par `econometre`, avec le directeur de
+   jeu (point 12).
+
+**Conséquences.**
+- Pour `dev-moteur`, `eco-macro`, `eco-fiscalite`, `data-engineer` et `econometre` : les tâches C1-0 à C1-5 ci-dessus.
+- Pour `devops` :
+  - les contrôles textuels du point 8 (sous `crates/conseil/` et `playtest/robots/`) ;
+  - la règle de dépendance de `f27-econ` (point 2) ;
+  - `tools/leviers.py` (point 19) ;
+  - le contrôle de `FixerParametreLegal` sous `web/src/`.
+- Pour `game-designer-systemes` : `jeu.calendrier.indice_bilan` et `indice_fin` (point 5).
+- Pour `politologue` : l'indice d'instabilité dans une fiche `POL-` (point 21).
+- Pour `dev-interface` :
+  - le drapeau de build de la démo (point 9) ;
+  - `vue_joueur.leviers` et `banc` (point 19) ;
+  - les niveaux de `Prevision` (point 24).
+- Pour `qa` : les références J1-Q2 sont régénérées après C1-0.

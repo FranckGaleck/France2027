@@ -766,7 +766,7 @@ l'interface, Python, robots). Règles communes :
   civil est `{"annee": 2027, "trimestre": 2}`.
 * **Empreintes** : 64 caractères hexadécimaux minuscules.
 * Les octets binaires (`contextePrevision`, résultats par membre) sont du postcard opaque : l'hôte les
-  transporte sans les lire.
+  transporte sans les lire. Depuis A4b (point 8), le contexte porte `cle_conseillers` et non la graine.
 * **Paramètres de jeu lus par le moteur** (`params.json`, nature `jeu`, unité `entier`) :
   `jeu.calendrier.depart_annee` (2000 à 2100) et `jeu.calendrier.depart_mois` (1 à 12) sont **exigés** à la
   création d'une partie (`DONNEES_INVALIDES` sinon, sans valeur de repli) ; `jeu.publication.delai_trimestres`,
@@ -774,6 +774,18 @@ l'interface, Python, robots). Règles communes :
   `quantile_haut` (`part`) règlent l'ensemble : sans eux, l'ensemble est vide et une prévision est refusée
   (`PREVISION_INCOHERENTE`). Unités nouvelles du registre : `entier`, `booleen` (0 ou 1),
   `capital_politique`, `capacite_administrative`, `places_ordre_du_jour` (entiers exacts).
+* **Ajouts d'A4b** (ADR 0003-A4b ; à coder en B3b et J1-C1) :
+  * `jeu.calendrier.indice_bilan` (12) et `jeu.calendrier.indice_fin` (36), unité `entier`, exigés à la
+    création, avec `0 < indice_bilan ≤ indice_fin` (point 5). Ils remplacent les constantes `INDICE_BILAN` et
+    `INDICE_FIN` de `f27-core`.
+  * Champs facultatifs lus en plus sur une entrée de `params.json` (`data-engineer` les ajoute au schéma et à la
+    section `params.json`) :
+    * `question_etude` (identifiant de question, paramètres de `P` seulement) ;
+    * `localisation_c2` (liste d'identifiants de variables publiées) ;
+    * `indexation` (`prix`, `smic` ou `aucune`, paramètres légaux seulement ; `smic` est refusé tant que la fiche
+      du SMIC n'est pas implémentée).
+  * Clés racines nouvelles de `params.json` : `leviers`, `correlations` et `bornes_legales` (forme ci-dessous,
+    section « Entrées du cœur macro »).
 
 ### `Lot` (entrée et sortie)
 
@@ -799,7 +811,7 @@ l'interface, Python, robots). Règles communes :
 | `FixerParametreLegal` | `id`, `valeur` | Commande de banc du J0 (erreurs du J0 conservées) |
 | `Deposer` | `lot` | Le texte entre dans la file parlementaire au pas ; prix débité au pas |
 | `LancerEtude` | `question` | Étude lancée au pas (rang et mois de rendu fixés au pas) |
-| `Terminer` | — | Clôture (indices 12, 36, ou après une défaite) ; n'ajoute aucune empreinte |
+| `Terminer` | — | Clôture (indices `indice_bilan` et `indice_fin`, ou après une défaite) ; n'ajoute aucune empreinte. **A4b** : refusée par `COMMANDES_EN_ATTENTE` si une commande attend dans la file ; à `indice_fin`, c'est la seule commande acceptée (les autres et `avancerMois` : `HORS_CALENDRIER`, contrainte `calendrier.fin`) |
 
 ### `Prix` (sortie de `appliquer`, `prix`, `prixImmediat`)
 
@@ -817,6 +829,8 @@ l'interface, Python, robots). Règles communes :
 * Le prix rendu par `appliquer` est celui qui est rangé au journal et débité au pas, à l'unité près.
 * B3a : aucune fiche `POL-` ni valeur de B2 n'est encore validée ; toutes les composantes valent 0. La forme
   ne changera pas quand elles seront remplies.
+* A4b, point 4 : en B3b, `base`, `capacite` et `places` sont lus dans `params/jeu/ressources.yaml`. `rejet_prevu`
+  vaut 0 pour tout lot, dans les deux sens, tant que POL-001 n'est pas `validee`.
 
 ### `Refus` (erreur de code `REFUS`)
 
@@ -831,7 +845,9 @@ WASM : message `REFUS: ` suivi de ce JSON ; Python : attribut `refus` (un `dict`
 
 * `motif` (liste fermée, ajouts en fin) : `HORS_BORNE`, `INCOHERENCE`, `PARAMETRE_INCONNU`,
   `PARAMETRE_NON_MODIFIABLE`, `RESSOURCE_INSUFFISANTE`, `CAPACITE_ETUDES_PLEINE`, `QUESTION_INCONNUE`,
-  `HORS_CALENDRIER`, `LOT_VIDE`, `PARTIE_TERMINEE`.
+  `HORS_CALENDRIER`, `LOT_VIDE`, `PARTIE_TERMINEE`, puis `COMMANDES_EN_ATTENTE` (A4b, point 9).
+* Levier fermé (A4b, point 19) : `PARAMETRE_NON_MODIFIABLE` avec `contrainte: "levier.ferme"`, même `detail` à la
+  hausse et à la baisse ; `bornes` rend ce même refus.
 * `contrainte` : identifiant stable de la règle (`unite.part`, `unite.positif`, `quantum`,
   `coherence.FIS-001`, `calendrier.terminer`…) ; `detail` : phrase en français pour le débogage.
 * `admissible` : intervalle rendu par `bornes` pour ce paramètre avec ce brouillon (`HORS_BORNE` et
@@ -896,6 +912,9 @@ WASM : message `REFUS: ` suivi de ce JSON ; Python : attribut `refus` (un `dict`
   de type 7 (`quantile_bas`, `quantile_haut` lus dans les réglages) sur les membres, dans l'ordre 1 à M.
 * Phase B : seul l'effet mécanique de FIS-001 existe ; tous les membres donnent la même valeur et les bandes
   sont dégénérées (`bas = mediane = haut`), étiquetées `mecanique_avant_comportements`.
+* **A4b, point 24 (J1-C1)** : chaque point porte en plus `"reference": {"mediane": …, "bas": …, "haut": …}`, qui
+  sont les **niveaux** de la référence (lot de base) sur les membres. Les champs d'effet sont inchangés. Les séries
+  macro (identifiants du tableau des variables publiées ci-dessous) portent `nature: "prevision_ensemble"`.
 * `previsionEnCache` rend `null` si la prévision n'est pas en cache.
 * Résultat par membre : octets opaques ; `resumeMembre(octets)` rend
   `{"m": 1, "empreinte_contexte": "…", "empreinte_lot": "…", "horizon": "Ans3"}`.
@@ -916,6 +935,10 @@ WASM : message `REFUS: ` suivi de ce JSON ; Python : attribut `refus` (un `dict`
 
 * Lecture **publique** : ne dépend pas du monde caché (A4a, point 4). `date` et `trimestre` sont ceux du mois
   de jeu `mois + 1`.
+* **Ajouts d'A4b** (point 19) :
+  * `"leviers": [{"id": "…", "parametres": ["…"], "etiquette": "effet_mecanique"}]`, qui liste les **seuls**
+    leviers exposés : un levier fermé en est absent ;
+  * `"banc": false`, qui vaut `true` si le journal contient une commande `FixerParametreLegal`.
 
 ### Journal (sortie de `journal`)
 
@@ -961,9 +984,94 @@ la phase D, base `Ans10`). Une variante s'intègre après la base de son horizon
 | `terminer`, `estTerminee` | — | `Prix` ; booléen |
 | `revelation`, `ecartReelStatuQuo` | — | JSON ci-dessus |
 | `bancMath` (fonction libre) | — | `{"sorties": [...], "empreinte": "…"}`, référence `engine/tests/reference/banc_math.json` |
+| `baseDeReference` (A4b, point 22) | — | `Lot` (`TexteBudgetaire`) : législation en vigueur, avec les paramètres indexés « prix » multipliés par `1 + π̂` |
 
 L'accès de test au monde caché (`acces_test_monde_cache`, JSON `{"ids", "z", "theta"}`) n'existe que dans le
 module Python construit avec la fonction `acces-test` ; il n'est jamais compilé en WASM.
+
+### Entrées du cœur macro (ADR 0003-A4b, J1-C1)
+
+Section fixée par l'architecte. `data-engineer` en reporte les fichiers dans le tableau « Fichiers du jeu » et
+dans `make data-check` quand il les construit.
+
+**`macro.json`** (`format: "france2027.macro"`, `version_format` 1) : 4e fichier du paquet, inclus dans son
+empreinte, lu en octets. Constructeur `macro` (`pipeline/build/macro.py`). Il existe un `macro.json` pour le jeu
+(`data/jeu/`) et un pour chaque paquet de validation qui en a besoin (`validation/paquets/2012/`, épisode CICE).
+
+```json
+{"format": "france2027.macro", "version_format": 1, "millesime": 2026,
+ "trimestre_depart": {"annee": 2027, "trimestre": 1},
+ "etat_depart": {"…": "champs nommés d'EtatMacro (MAC-001, FIN-001), unités du registre"},
+ "historique_initial": [
+   {"trimestre": {"annee": 2025, "trimestre": 2}, "nature": "observe",
+    "valeurs": [{"id": "pib.croissance_trimestrielle", "valeur": 0.003}]},
+   {"trimestre": {"annee": 2027, "trimestre": 1}, "nature": "scenario", "valeurs": ["…"]}],
+ "scenario_exogene": [{"trimestre": {"annee": 2027, "trimestre": 2}, "valeurs": [{"id": "…", "valeur": 0.0}]}],
+ "branches": [{"id": "…", "libelle": "…", "valeur_ajoutee_euros": 0, "emploi": 0, "remunerations_euros": 0,
+               "part_emploi_territoire": [0.0]}],
+ "segments": [{"segment": "…", "part_energie_fossile": 0.0}],
+ "sources": [{"champ": "etat_depart.…", "id": "…", "tableau": "…"}]}
+```
+
+* `millesime` : égal à celui de `menages.json`, sinon `DONNEES_INVALIDES` (D8). Un paquet sans `macro.json` est
+  refusé à partir de J1-C1.
+* `trimestre_depart` : trimestre qui précède celui du départ (`jeu.calendrier.depart_*`), sinon
+  `DONNEES_INVALIDES` (A4a, point 12).
+* `etat_depart` : chaque champ d'`EtatMacro`, nommé ; aucun champ manquant ni inconnu. Montants **trimestriels**
+  en euros courants ; volumes en euros de l'année de base du paquet ; indices de prix égaux à 1 au trimestre de
+  base. Les comptes de départ satisfont les invariants `I2` à `I7`, contrôlés par `make data-check`.
+* `historique_initial` : au moins 8 trimestres consécutifs, qui finissent à `trimestre_depart`. Les variables sont
+  celles du tableau ci-dessous. `nature` vaut `observe` (valeur publiée) ou `scenario` (ADR 0004, partie 3,
+  point 3) ; l'interface affiche cette marque.
+* `scenario_exogene` : un objet par trimestre, consécutifs, de `trimestre_depart + 1` à au moins 52 trimestres
+  plus loin. Identifiants fixés par MAC-001 (demande mondiale, prix importés et de l'énergie, taux allemand à
+  10 ans…).
+* `branches` : 10 branches, dans l'ordre de la nomenclature retenue par MAC-001 ; `part_emploi_territoire` est
+  dans l'ordre des territoires de `territoires.json`, et sa somme vaut 1. Elles ne servent qu'à la ventilation
+  affichée (`simplification_de_jeu`).
+* `segments` : une ligne par segment, dans l'ordre de la liste `valeurs` de la colonne `segment` de
+  `menages.json`. Les colonnes sont fixées par les fiches.
+* Toute valeur a une source (`sources`, entrée de `sources/registre.yaml`) ou le statut `scenario`.
+
+**Variables publiées** (identifiants stables, ordre de `VariablesPubliees`, ajouts en fin) :
+
+| Identifiant | Unité | Grandeur (définition exacte dans la fiche) |
+| --- | --- | --- |
+| `pib.croissance_trimestrielle` | `part` | Volume, `t` sur `t − 1` |
+| `chomage.taux` | `part` | Au sens du BIT, moyenne du trimestre |
+| `prix.inflation` | `part` | Glissement annuel de l'indice des prix à la consommation |
+| `apu.solde_part_pib` | `part` | Au sens de Maastricht, cumul de 4 trimestres |
+| `apu.dette_part_pib` | `part` | Au sens de Maastricht, fin de trimestre |
+| `taux.prime_de_risque` | `part` | Écart entre l'OAT et le Bund à 10 ans, moyenne du trimestre |
+
+**Clés ajoutées à `params.json`** (construites par `params` depuis `params/`) :
+
+```json
+{"leviers": [{"id": "allegements_cotisations", "parametres": ["…"], "fiche": "TRA-001", "episode": "CICE",
+              "biais": null, "etiquette": "valide", "expose": false}],
+ "correlations": [{"a": "…", "b": "…", "rho": -0.3, "statut": "hypothese_de_jeu", "sources": []}],
+ "bornes_legales": [{"parametre": "…", "min": 0.15, "max": null, "id_contrainte": "ue.directive_tva.taux_normal_min",
+                     "source": {"id": "…", "page": "…"}}]}
+```
+
+* `leviers` (depuis `params/jeu/leviers.yaml`) :
+  * `etiquette` vaut `valide`, `calibre_non_valide`, `effet_mecanique` ou `simplification_de_jeu` ;
+  * un paramètre légal appartient à un levier au plus ;
+  * `expose` n'est changé que par le manager ;
+  * contrôle `tools/leviers.py` en CI contre `validation/rapports/<commit>.json` (A4b, point 19).
+* `correlations` (depuis `params/ecoles/correlations.yaml`) : `a < b` (ordre des octets), paramètres de `P`,
+  `|rho| < 1`. Une liste vide donne C = I. Si `C` n'est pas définie positive : `DONNEES_INVALIDES`.
+* `bornes_legales` (depuis `rules/bornes.yaml`) : `min` et `max` sont dans l'unité du paramètre, ou `null`.
+  `evaluer_lot` et `bornes` les lisent et refusent par `HORS_BORNE`, avec `contrainte` égale à `id_contrainte`.
+
+**Unités ajoutées** (en fin) : `tonnes_co2` et `euros_par_tonne_co2` (levier carbone, A4b, point 20). Les types
+internes `EurosVolume` et `IndicePrix` ne sont pas des unités du registre.
+
+**Instabilité** (A4b, point 21) : `trimestre` reçoit `opinion.instabilite` au début de chacun des trois mois. Tant
+que la fiche `POL-` n'est pas implémentée, cette entrée vaut 0.
+
+**Erreur ajoutée** : `INVARIANT_COMPTABLE` (`{invariant, trimestre, ecart}`), à la suite de `CALCUL_NUMERIQUE`. C'est
+un bogue de modèle, sans repli.
 
 ### Sauvegarde, version de format 2
 
