@@ -14,7 +14,7 @@ Le jeu n'embarque aucun LLM. Les textes (avis des centres d'études, discours, r
 1. **Fragments à trous** : chaque texte est une suite de fragments avec des emplacements que le moteur remplit (`{pib_an1}`, `{segment_le_plus_perdant}`). Aucun chiffre n'est écrit à la main.
 2. **Sélection par contexte** : chaque fragment a des conditions (sens et ampleur d'un effet, canal dominant, école du locuteur, popularité) et un poids ; le générateur tire les fragments compatibles avec la graine de la partie.
 3. **Grilles d'école** : un centre d'études keynésien commente d'abord le canal de demande et le bas de la fourchette, un centre libéral le canal d'offre ; tous citent les mêmes chiffres.
-4. **Format** : fichiers `content/textes/*.yaml` pour les fragments et Ink (langage de narration à embranchements d'inkle, licence MIT) pour les événements à choix multiples.
+4. **Format** : fichiers `content/textes/*.yaml` pour les fragments et, pour les événements à choix multiples, YAML sans texte, textes par langue dans les catalogues (ADR 0008, point 6).
 5. **Volume visé** : 300 fragments au J1, environ 3 000 à la bêta, écrits par l'agent narration, relus par la neutralité et testés automatiquement (chaque fragment doit pouvoir apparaître, aucun emplacement ne reste vide).
 
 Une interface `FournisseurDeTexte` reste dans le code : un moddeur pourrait y brancher un LLM plus tard. Ce n'est pas dans la roadmap.

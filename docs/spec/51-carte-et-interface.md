@@ -33,4 +33,4 @@ Chaque calque a une légende avec sa source ou la mention « sortie du modèle �
 - Une information complexe, une entrée simple : chaque écran a un résumé en une ligne et un détail à la demande.
 - Les incertitudes sont toujours visibles : jamais un chiffre de prévision sans sa bande.
 - Couleurs de partis neutres et accessibles (contrastes contrôlés, palette lisible par les daltoniens) ; aucun code couleur ne qualifie un camp de « bon » ou « mauvais ».
-- Langue : français d'abord, chaînes externalisées pour une traduction ultérieure.
+- Langue : français d'abord, toutes les chaînes par clé de traduction (ADR 0008).

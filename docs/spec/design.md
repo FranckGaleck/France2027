@@ -947,9 +947,12 @@ B10 livré, noté dans le fichier de session), « Terminer » seul au bilan.
 
 - **Questionnaires** Q-A, Q-B, Q-C : questions à texte fixe (tableau 13.2). Q-B se remplit **avant** la
   révélation (décision de l'humain), Q-C après.
-- **Télémétrie de test** : côté hôte (Worker ou interface), désactivée par défaut, écrite dans un fichier
-  local, jamais lue par le moteur, rien dans `Etat` ni dans le journal ; même empreinte d'état avec et sans
-  télémétrie (B8) ; aucun appel réseau.
+- **Télémétrie de test** : côté hôte (Worker ou interface), désactivée par défaut, écrite dans un fichier local,
+  jamais lue par le moteur, rien dans `Etat` ni dans le journal ; même empreinte d'état avec et sans télémétrie
+  (B8) ; aucun appel réseau. Elle n'existe que dans le build de test. La version publique peut porter une
+  **télémétrie publique** distincte, facultative, désactivée par défaut, envoyée à un collecteur dans l'Union
+  européenne. Elle ne contient ni la famille politique ni les choix de leviers, et ses champs sont fixés par
+  l'ADR 0007, point 6. Elle ne sert jamais à juger les critères P1 à P12 (ADR 0007).
 - **Journal des commandes** de la sauvegarde, déjà tenu pour le rejeu, analysé après la session (le rejeu
   dans le moteur donne la sorte de chaque mois).
 - **Feuille d'observation** : interventions de l'observateur et blocages déclarés, horodatés sur l'horloge de
