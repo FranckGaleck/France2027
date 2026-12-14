@@ -125,3 +125,5 @@
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-DIF2b", "agent": "architecte", "version": "1", "modele": "opus", "domaine": "architecture", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-Q2c", "agent": "qa", "version": "1", "modele": "opus", "domaine": "qualite", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-DIF1b", "agent": "ux-designer", "version": "1", "modele": "opus", "domaine": "ux", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-DIF-1", "agent": "dev-interface", "version": "1", "modele": "opus", "domaine": "interface", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-OPS1", "agent": "devops", "version": "1", "modele": "sonnet", "domaine": "outillage", "essais": 1, "verdict": "approuve"}
