@@ -28,3 +28,8 @@
 {"type": "tache", "date": "2026-12-14", "jalon": 0, "tache": "J0-C1", "agent": "eco-fiscalite", "version": "1", "modele": "opus", "domaine": "fiscalite", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 0, "tache": "J0-C2C4", "agent": "data-scientist", "version": "1", "modele": "opus", "domaine": "donnees", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 0, "tache": "J0-T14b", "agent": "econometre", "version": "1", "modele": "opus", "domaine": "validation", "essais": 1, "verdict": "approuve"}
+{"type": "defaut", "date": "2026-12-14", "jalon": 0, "tache": "J0-T12", "agent": "dev-moteur", "trouve_par": "architecte", "description": "convention d'arrondi de B codée avant d'être écrite dans la fiche (régularisée en 9f4ebc9)"}
+{"type": "defaut", "date": "2026-12-14", "jalon": 0, "tache": "J0-T12", "agent": "dev-moteur", "trouve_par": "architecte", "description": "commande refusée au rejeu sort en VALEUR_HORS_DOMAINE au lieu de REJEU_DIVERGENT (partie.rs:166)"}
+{"type": "defaut", "date": "2026-12-14", "jalon": 0, "tache": "J0-T9", "agent": "data-scientist", "trouve_par": "architecte", "description": "seconde implémentation Python des équations 1 à 7 de FIS-001, comparée au moteur seulement dans make data-check"}
+{"type": "defaut", "date": "2026-12-14", "jalon": 0, "tache": "J0-T15", "agent": "dev-carte", "trouve_par": "architecte", "description": "lien absolu vers la fiche sur GitHub main (textes.ts:18), hors ligne inutilisable et identifiant GitHub affiché"}
+{"type": "defaut", "date": "2026-12-14", "jalon": 0, "tache": "J0-T13", "agent": "dev-interface", "trouve_par": "architecte", "description": "page de banc incluse dans le build de production (vite.config.ts:15)"}

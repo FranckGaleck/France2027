@@ -159,6 +159,21 @@ tranche, dont la moyenne est publiée, place le reste de ses foyers trop près d
   couples (36,0 %) dépasse le relevé 2042 (31,4 %), celle des divorcés est un peu plus basse (15,6 % contre
   16,4 %), à parts moyennes égales (1,631 contre 1,63 publié). L'âge de 65 ans et plus est une hypothèse sans source
   (n'agit que sous 28 170 € de revenu net global).
+- **Complément de RFR trop concentré au sommet** (sens connu) : il fait 55 % du RFR au dernier centième et
+  80 % au dernier millième, contre environ 40 % et 65 % pour l'assiette au prélèvement forfaitaire tirée de
+  PAR_003 (indicateur indicatif, `validation/diagnostics/IR-REC-2026-12-14.md`, section 5.3). Le poste des
+  capitaux garde la forme du J0 (pente 1,5, estimée), qu'aucun contrôle hors impôt ne permet de vérifier.
+  Effets relevés par la validation : le décile 10 est sous-imposé (−8,6 %), les tranches à 41 % et 45 %
+  comptent trop peu de foyers, l'Île-de-France est sous-imposée de 16,8 %. Une hausse ou une baisse des
+  tranches hautes aurait donc un effet mécanique **sous-estimé**.
+- **Trop de couples** (sens connu) : 36,0 % des foyers de la population corrigée (graine 1, après calage),
+  contre 31,4 % relevés dans la déclaration n° 2042, soit environ 15 % de trop en effectif. Les leviers liés
+  au couple (demi-part, parts de base d'un couple) seraient donc **surévalués** d'environ 15 % en effectif
+  de foyers touchés.
+- **Contrôles C3 et C4 non indépendants** : la forme du couple et la loi de la première tranche ont été
+  choisies sur une grille d'après ces contrôles (médiane des graines 1 à 8). Leur respect n'est donc pas une
+  vérification indépendante de la population ; seuls l'impôt et les témoins, jamais regardés pendant ce
+  choix, le sont.
 - **Complément de RFR** : tous les foyers sont traités sans option pour le barème (case 2OP, annexe § 5) ;
   les revenus au quotient restent dans le résidu au barème (annexe § 4) ; cotisations d'épargne retraite
   prises pour leur montant versé (borne haute du montant déduit, annexe note h) ; part des non-résidents
