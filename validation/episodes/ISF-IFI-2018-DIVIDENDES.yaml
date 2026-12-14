@@ -1,0 +1,59 @@
+id: ISF-IFI-2018-DIVIDENDES
+titre: Création du PFU en 2018, hausse des dividendes versés aux ménages
+reforme: >-
+  Même script que ISF-IFI-2018 (législation de 2017 reconduite dans la référence ; IFI et PFU de la loi de finances
+  pour 2018 dans la variante). L'effet testé est celui du PFU sur les dividendes ; l'IFI reste dans la variante,
+  comme dans l'année observée.
+annee_depart: 2017
+millesime: 2017
+grandeur: Hausse des dividendes déclarés par les ménages en 2018 causée par le PFU
+definition: >-
+  Écart, en 2018, des dividendes déclarés à l'impôt sur le revenu par les foyers fiscaux (montants de la source :
+  fichiers POTE de la DGFiP, calculs de France Stratégie), entre la variante et la référence, en milliards d'euros.
+  Grandeur du moteur : dividendes reçus par les ménages de la population en 2018, variante moins référence, sur le
+  même champ que les montants déclarés. Contrefactuel : même moteur, même graine, même monde, législation de 2017
+  reconduite ; écart membre par membre.
+cible:
+  statut: extraite
+  basse: 4.5
+  haute: 9.0
+  unite: Md€
+  texte: >-
+    Cible déduite de deux affirmations publiées dans le même rapport (France Stratégie, 2023), sans autre
+    hypothèse. (1) La hausse observée des dividendes versés aux ménages en 2018 vaut environ 9 Md€ : le rapport
+    écrit qu'une hausse causale de 2 à 3 Md€ représente « entre 22 % et 33 % de la hausse observée », et 3,5 Md€
+    « 39 % » (p. 216), soit 9,1 ; 9,1 et 9,0 Md€. (2) « Le comité, dans le rapport de 2021, considère que plus de
+    la moitié de la hausse des dividendes intervenue en 2018 a été causée par l'instauration du PFU » (p. 216).
+    D'où la borne basse 4,5 Md€ (moitié de 9 Md€) et la borne haute 9,0 Md€ (totalité de la hausse observée ; le
+    comité écrit aussi que la hausse « pourrait ne pas être exclusivement due à l'instauration du PFU », p. 15).
+    Les équipes de recherche n'ont pas pu estimer d'ordre de grandeur macroéconomique (p. 13) : la fourchette est
+    celle du jugement du comité, pas d'une estimation économétrique. Règle de verdict de 60-validation.md sans
+    changement.
+usage: validation
+jalon: 1
+bloquant_des: J1-C2
+sources:
+- id: france-strategie-isf-2023
+  page: p. 216, 2e et 3e paragraphes (hausse observée implicite et jugement du comité) ; p. 13-15 (avis du comité et encadré sur l'identification)
+temoins:
+- id: niveau_dividendes_2013_2020
+  grandeur: Dividendes déclarés par les ménages, niveau moyen avant et après la réforme
+  source:
+    id: france-strategie-isf-2023
+    page: p. 13, 1er paragraphe de « Sur la mise en place du PFU »
+  note: >-
+    « Environ 23 milliards d'euros » par an de 2018 à 2020, « contre 14 milliards de 2013 à 2017 ». Niveaux à
+    retrouver dans la référence et la variante, informatif.
+- id: concentration_hausse_panel
+  grandeur: Part de la hausse 2018-2019 due aux foyers dont les dividendes avaient chuté en 2013
+  source:
+    id: france-strategie-isf-2023
+    page: p. 15, 1er tiret
+  note: Sur 7 Md€ de hausse dans le panel, 2 Md€ viennent de ces foyers ; informatif, non comparé.
+gele_le: '2026-12-14'
+note: >-
+  Gel J1-A3c (econometre, 2026-12-14), avant tout calibrage et sans calcul du modèle. Cible déduite (comme
+  IR-2020) : la déduction est écrite ci-dessus et ne sera plus modifiée. Blocs : PFU et barème de l'impôt sur le
+  revenu (FIS-), réponse des dividendes à leur taxation (FIS-, comportement micro), distribution des entreprises
+  (MAC-) ; population : dividendes par foyer. Devient bloquant à la livraison J1-C2 (champ bloquant_des ; leviers du budget,
+  dont le PFU).

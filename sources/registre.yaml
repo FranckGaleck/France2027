@@ -1045,3 +1045,89 @@
     Tableau 3 : crédits et réductions d''impôt, total 14,55 Md€. Ne publie pas l''impôt au barème (ni le n° 14, revenus 2021, ouvert le même jour : sha256 du classeur
     8fd44db2d08829acea955fdd7f567d13479ba6003e07d59f373dd3a7b67af601). Sert aux témoins de déciles et au contrôle d''ordre de grandeur de l''épisode IR-2020. Contre-vérification par
     verificateur-sources demandée.'
+- id: tepp-2020-cice-rapport-vi
+  titre: 'Les effets du CICE sur l''emploi, la masse salariale et l''activité : approfondissements et extensions pour la période 2013-2016 (rapport final n° VI pour France Stratégie, 11 septembre 2020)'
+  url: https://www.strategie-plan.gouv.fr/files/files/Publications/2020/CICE/cice_francestrategie_rapport_vi_tepp_11092020.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Ouvert par econometre le 2026-12-14 (79 pages, 1 253 510 octets, sha256 f269924cb3c4ba62afd60e0e7ac27bea656ba99f360c6b51e587dd3aa24fdc21 ; page du PDF = page imprimée). Relevés, à vérifier par verificateur-sources
+    : p. 4, montant du CICE « plus de 10 milliards d''€ en 2013 », « près de 20 milliards d''euros chaque année entre 2014 et 2016 » ; p. 24, tableau 3, emplois créés ou sauvegardés (quatrième quartile seulement,
+    comparé au premier) : 115 395 (2014), 104 420 (2014-2015), 99 195 (2014-2016) ; p. 74, mêmes ordres de grandeur en conclusion. Cité par les épisodes CICE (marge, témoin).'
+  auteurs: Gilles, L'Horty, Mihoubi (TEPP)
+  annee: 2020
+- id: france-strategie-cice-2020-cp
+  titre: 'Évaluation du CICE : France Stratégie publie une synthèse des travaux d''approfondissement (communiqué de presse du 1er septembre 2020)'
+  url: https://www.strategie.gouv.fr/files/files/Presse/CP%202020/2020-09-01_Evaluation%20du%20CICE%20%3B%20France%20Strat%C3%A9gie%20publie%20une%20synth%C3%A8se%20des%20travaux%20d%27approfondissement.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Ouvert par econometre le 2026-12-14 (3 pages, 503 932 octets, sha256 e18e7282c1ebe61d3e7f878d520524b9ff9aca4a6f38b2c458f5aaeab2527d25). Relevés p. 2 : effet micro-économétrique « 100 000 emplois environ
+    » ; effet macro-sectoriel direct « près de 200 000 » ; avec bouclage intersectoriel « 400 000 » ; avec financement « de l''ordre de 160 000 ». Le rapport de synthèse lui-même (copie DILA
+    https://www.vie-publique.fr/sites/default/files/rapport/pdf/276212.pdf, entrée france-strategie-cice-2020) n''a pas pu être téléchargé : la copie DILA est protégée contre les clients automatiques.'
+  auteurs: France Stratégie
+  annee: 2020
+- id: ofce-wp-2018-30-ducoudre-yol
+  titre: Évaluation de l'impact du CICE par une méthode hybride et utilisation de l'information macro-sectorielle (document de travail de l'OFCE n° 2018-30)
+  url: https://www.ofce.sciences-po.fr/pdf/dtravail/OFCEWP2018-30.pdf
+  type: article
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Non ouvert par econometre. Source d''origine de la fourchette « 110 000 emplois (hypothèse basse) à 281 000 emplois (hypothèse haute) entre 2013 et 2015, avec financement partiel », lue dans
+    bdf-bulletin-231-6, p. 3, encadré 1. À ouvrir avant tout calibrage sur CICE : tableau des deux hypothèses, horizon exact (fin ou moyenne de 2015), scénario de financement, champ de l''emploi.'
+  auteurs: Ducoudré, Yol (OFCE)
+  annee: 2018
+- id: insee-ipla-indicateur
+  titre: Indice des prix des logements anciens (Notaires-Insee), indicateur et séries de la BDM
+  url: https://www.insee.fr/fr/metadonnees/source/indicateur/p1643/revision-donnees
+  type: donnees
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Non ouvert par econometre. Séries trimestrielles en base 100 en 2015 (France, Île-de-France, province) dans la BDM de l''Insee ; identifiants des séries à relever par data-engineer selon la spécification
+    validation/specifications/TAUX-2022-donnees.md. Cité par l''épisode TAUX-2022.'
+  auteurs: Insee, notaires
+- id: sdes-sitadel-series-mensuelles
+  titre: Logements autorisés et commencés, nombre et surfaces, séries mensuelles (données estimées), Sit@del2
+  url: https://www.data.gouv.fr/datasets/689c42f628fdf2cb0222b772/
+  type: donnees
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Non ouvert par econometre (relevé par recherche le 2026-12-14). Séries nationales, régionales (régions de 2016) et départementales des logements commencés, en données brutes et CVS-CJO. Cité par
+    l''épisode TAUX-2022-CHANTIERS ; extraction selon validation/specifications/TAUX-2022-donnees.md.'
+  auteurs: SDES
+- id: dgfip-dvf
+  titre: Demandes de valeurs foncières (DVF)
+  url: https://www.data.gouv.fr/fr/datasets/demandes-de-valeurs-foncieres/
+  type: donnees
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Non ouvert par econometre. Mutations à titre onéreux, hors Alsace-Moselle et Mayotte. Cité par l''épisode TAUX-2022-TRANSACTIONS comme source de la ventilation par territoire ; extraction selon
+    validation/specifications/TAUX-2022-donnees.md.'
+  auteurs: DGFiP
+- id: bce-taux-directeurs
+  titre: Key ECB interest rates
+  url: https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html
+  type: donnees
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Non ouvert par econometre. Dates et niveaux des taux directeurs de la BCE (première hausse en juillet 2022, première baisse en juin 2024, à vérifier). Calendrier de la réforme simulée par TAUX-2022.'
+  auteurs: Banque centrale européenne
+- id: loi-2010-1330-retraites
+  titre: Loi n° 2010-1330 du 9 novembre 2010 portant réforme des retraites
+  url: https://www.legifrance.gouv.fr/loda/id/JORFTEXT000023022127
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Non ouvert par econometre ; identifiant JORFTEXT à vérifier. Calendrier de l''âge d''ouverture des droits par génération (complété par la loi de financement de la sécurité sociale pour 2012, qui accélère
+    le relèvement) : à relever par verificateur-sources pour les épisodes RETR-2010. Ordre de grandeur lu dans ipp-rapport-61-2025, p. 2-3 : 4 à 5 mois par génération, AOD de 61 ans et 7 mois pour la génération
+    1954.'
+  auteurs: République française
+  annee: 2010

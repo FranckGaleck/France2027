@@ -53,6 +53,7 @@ cible:
     la recoupe, quantiles « linear », bornes incluses ; validation/verdict.py).
 usage: validation
 jalon: 1
+bloquant_des: J1-IR2020
 sources:
 - id: dgfip-statistiques-53-ir-2025
   tableau: classeur, onglet « Tableau 2 », ligne « Total » (impôt au barème 2025 et son évolution) ; onglet « Graphique 1 », colonne « Impôt au barème », lignes 2021 à 2025

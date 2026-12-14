@@ -1,0 +1,36 @@
+id: TAUX-2022-TRANSACTIONS
+titre: Hausse des taux de la BCE en 2022-2023, transactions de logements anciens
+reforme: Même scénario que TAUX-2022 (trajectoire observée des taux de 2022T2 à 2024T2 en exogènes).
+annee_depart: 2022
+millesime: 2022
+grandeur: Variation du nombre de transactions de logements anciens cumulé sur 12 mois entre fin 2022T2 et fin 2024T2, France
+definition: >-
+  Variation relative (en %) du nombre de transactions de logements anciens cumulé sur les douze mois qui finissent
+  au 2e trimestre 2022 et au 2e trimestre 2024, France, série nationale publiée (clé transactions_anciens_france
+  de la spécification de données). Grandeur du moteur : variation relative, sur la même fenêtre, du nombre de
+  transactions de logements anciens du bloc logement, sommé sur les territoires. Même nature que TAUX-2022
+  (trajectoire observée, pas de variante dans le verdict ; variante « taux gelés » rapportée).
+cible:
+  statut: a_extraire
+  texte: >-
+    Règle gelée le 2026-12-14, identique à celle de TAUX-2022 : fourchette [0,5 v ; 1,5 v] autour de la variation
+    observée v ; « même signe ou nulle » si |v| < 2 %. Si la série nationale n'est publiée qu'en graphique, la
+    cible reste a_extraire et l'épisode n'est pas évalué ; il n'est pas remplacé par une lecture de graphique sans
+    décision écrite.
+usage: validation
+jalon: 1
+bloquant_des: J1-C4
+sources:
+- id: insee-ipla-indicateur
+  tableau: à préciser ; série nationale des transactions à identifier et à inscrire au registre par data-engineer (clé transactions_anciens_france)
+temoins:
+- id: transactions_dvf_regions
+  grandeur: Variation des ventes de logements par région, cumul sur 12 mois, fin 2022T2 à fin 2024T2
+  source:
+    id: dgfip-dvf
+    tableau: fichiers semestriels ou annuels, comptage selon la spécification (clé transactions_dvf_regions)
+  note: Ventilation territoriale rapportée par région du moteur ; hors Alsace-Moselle et Mayotte, absents de DVF.
+note: >-
+  Gel de la règle J1-A3c (econometre, 2026-12-14). Blocs et PR bloquante : comme TAUX-2022 (livraison J1-C4, champ bloquant_des).
+  La source de la cible est provisoirement l'indicateur Notaires-Insee, qui reprend la série nationale des
+  transactions ; data-engineer inscrit la source d'origine.

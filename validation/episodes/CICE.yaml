@@ -1,14 +1,131 @@
 id: CICE
 titre: Crédit d'impôt pour la compétitivité et l'emploi
-reforme: Crédit de 4 puis 6 % de la masse salariale sous 2,5 SMIC
-grandeur: Emplois créés ou sauvegardés 2013-2016
+reforme: >-
+  Création du CICE au 1er janvier 2013 : crédit d'impôt sur les sociétés (ou sur le revenu) égal à 4 % des
+  rémunérations de l'année 2013 inférieures ou égales à 2,5 SMIC, porté à 6 % au 1er janvier 2014, versé en
+  année A+1 (bdf-bulletin-231-6, p. 3, encadré 1). Le script de l'épisode fixe le taux du crédit à 0 (référence)
+  ou à 4 % puis 6 % (variante) sur l'assiette des salaires ≤ 2,5 SMIC, et applique dans les deux simulations le
+  même scénario de financement partiel que l'évaluation retenue (à relever dans ofce-wp-2018-30-ducoudre-yol
+  avant tout calibrage). Les hausses de 2017 (7 %) et la baisse de 2018 (6 %) sont hors de l'horizon testé.
+annee_depart: 2012
+millesime: 2012
+grandeur: Emplois créés ou sauvegardés par le CICE à l'horizon 2015, évaluation macroéconomique avec financement partiel
+definition: >-
+  Écart d'emploi total en France (nombre d'emplois) entre l'économie simulée avec le CICE et la même économie sans
+  le CICE, à l'horizon 2015, toutes choses égales par ailleurs, avec le financement partiel de l'évaluation de
+  Ducoudré et Yol (OFCE, 2018), méthode « hybride » : simulation du modèle macroéconomique (bouclage compris)
+  nourrie des élasticités micro-économétriques. C'est la seule évaluation publiée dont la définition est celle
+  que le moteur produit (effet macroéconomique bouclé, financement compris). Contrefactuel : la référence est
+  le même moteur, même graine, même monde, sans le crédit d'impôt, avec le même scénario de financement
+  partiel que l'évaluation ; l'écart variante moins référence est calculé membre par membre de l'ensemble
+  (nombres aléatoires communs). Points à fixer par lecture du document de travail avant tout calibrage, sans
+  changer la fourchette : horizon exact (fin 2015 ou moyenne annuelle 2015), champ de l'emploi (total ou salarié
+  marchand), contenu du financement partiel. Hors champ : les estimations micro-économétriques (équilibre
+  partiel, entreprises pérennes, quatrième quartile comparé au premier), qui ne mesurent pas la même grandeur et
+  ne sont que des témoins.
 cible:
   statut: extraite
-  basse: 50000
-  haute: 250000
+  basse: 110000
+  haute: 281000
   unite: emplois
+  texte: >-
+    Fourchette publiée reprise telle quelle : « de l'ordre de 110 000 emplois (hypothèse basse) à 281 000 emplois
+    (hypothèse haute) entre 2013 et 2015 », effet du CICE avec financement partiel (Ducoudré et Yol, 2018, cité
+    par la Banque de France, bulletin 231/6, p. 3, encadré 1). Écart à la spécification : 60-validation.md
+    donne « 50 000 à 250 000 emplois » ; aucune des sources ouvertes (bulletin de la Banque de France,
+    communiqué de France Stratégie de 2020, rapport VI du TEPP) ne publie cette fourchette, qui n'est donc pas
+    retenue (décision écrite du manager demandée pour corriger la ligne de la spécification). Règle de verdict
+    de 60-validation.md sans changement.
 usage: calibrage
 jalon: 1
+bloquant_des: J1-C1
 sources:
-- france-strategie-cice-2020
-- bdf-bulletin-231-6
+- id: bdf-bulletin-231-6
+  page: p. 3 du PDF, encadré 1, « Les évaluations de l'impact du CICE », 3e paragraphe
+- id: ofce-wp-2018-30-ducoudre-yol
+  tableau: à relever (tableau des hypothèses basse et haute) ; source d'origine, non ouverte
+marges_calage:
+- id: montant_cice
+  grandeur: Montant annuel du CICE (créance des entreprises)
+  niveau: plus de 10 Md€ en 2013 ; près de 20 Md€ par an en 2014 et 2015
+  source:
+    id: tepp-2020-cice-rapport-vi
+    page: p. 4, introduction, 1er paragraphe
+  tolerance: 0.1
+  note: >-
+    Taille du choc mécanique : le crédit simulé sur l'assiette des salaires ≤ 2,5 SMIC de la population et du bloc
+    entreprises doit retrouver ces montants à 10 % près avant toute lecture de l'effet sur l'emploi. Document
+    distinct de celui de la cible : pas de circularité (ADR 0002, décision 3).
+temoins:
+- id: emploi_ofce_2020_avec_financement
+  grandeur: Emplois créés par le CICE, évaluation macroéconométrique de l'OFCE pour France Stratégie, après financement, 2013-2017
+  source:
+    id: france-strategie-cice-2020-cp
+    page: p. 2, dernier paragraphe
+  cible:
+    basse: 160000
+    haute: 160000
+    unite: emplois
+  note: >-
+    Valeur centrale publiée sans intervalle (« de l'ordre de 160 000 ») ; même chiffre dans bdf-bulletin-231-6,
+    p. 3. Horizon 2017, différent de la cible : comparaison informative. Le communiqué la dit « particulièrement
+    fragile statistiquement ».
+- id: emploi_ofce_2020_sans_financement
+  grandeur: Emplois créés par le CICE, même évaluation, hors effets du financement, 2013-2017
+  source:
+    id: france-strategie-cice-2020-cp
+    page: p. 2, dernier paragraphe
+  cible:
+    basse: 400000
+    haute: 400000
+    unite: emplois
+  note: Variante du moteur sans financement (déficit) ; valeur centrale publiée sans intervalle.
+- id: emploi_micro_tepp
+  grandeur: Emplois créés ou sauvegardés, estimation micro-économétrique, entreprises les plus bénéficiaires (quatrième quartile) comparées aux moins bénéficiaires, 2014-2016
+  source:
+    id: tepp-2020-cice-rapport-vi
+    page: p. 24, tableau 3, ligne « 2014-2016 »
+  cible:
+    basse: 99195
+    haute: 99195
+    unite: emplois
+  note: >-
+    Équilibre partiel, sans bouclage ni démographie des entreprises : grandeur différente de la cible, attendue
+    en dessous de l'effet bouclé. Sert à lire l'effet direct de la demande de travail du bloc entreprises.
+- id: salaires_qualitatif
+  grandeur: Effet du CICE sur les salaires
+  source:
+    id: bdf-bulletin-231-6
+    page: p. 3, encadré 1, 2e paragraphe (synthèse du comité de suivi)
+  note: >-
+    Qualitatif : « robustesse d'un effet à la hausse du CICE sur les salaires ». Le moteur doit produire un effet
+    positif sur les salaires des branches traitées.
+- id: investissement_qualitatif
+  grandeur: Effet du CICE sur l'investissement
+  source:
+    id: bdf-bulletin-231-6
+    page: p. 3, encadré 1, 2e paragraphe
+  note: >-
+    Qualitatif : « difficulté à trouver un effet significatif sur l'investissement ». Pas de fourchette publiée ;
+    règle de lecture à fixer par le manager (par exemple : l'intervalle à 80 % du moteur contient 0 à l'horizon
+    2015), sans quoi le témoin est seulement rapporté.
+- id: taux_de_marge_qualitatif
+  grandeur: Effet du CICE sur le taux de marge des entreprises
+  source:
+    id: ofce-wp-2018-30-ducoudre-yol
+    tableau: à relever ; non ouvert
+  note: >-
+    Selon la présentation de l'étude par l'OFCE (non ouverte, à vérifier), l'hypothèse haute fait baisser le taux
+    de marge, ce que les auteurs jugent peu compatible avec l'objet du CICE ; l'hypothèse basse le reconstitue.
+    À extraire du document de travail.
+gele_le: '2026-12-14'
+note: >-
+  Gel J1-A3c (econometre, 2026-12-14), avant tout calibrage et sans aucun calcul du modèle. Blocs dont dépend
+  l'épisode : cœur macro stock-flux avec bouclage et emploi par branche (MAC-), coût du travail et demande de
+  travail près du SMIC (TRA-, allègements de la paire de juillet), finances publiques et financement (FIN-),
+  crédit d'impôt (FIS-) ; population : salaires par niveau relatif au SMIC. Devient bloquant à la livraison J1-C1
+  (champ bloquant_des ; cœur macro stock-flux, finances publiques, paire de juillet ; ADR 0004, partie 3, point 7).
+  Sources de la cible, de la marge et des témoins encore au statut a_verifier : tant qu'elles ne sont pas
+  vérifiées, le contrôle strict de tools/registres.py (calibrage à cible extraite, jalon ≤ jalon courant) échoue
+  dès que jalon_courant passe à 1. Usage calibrage conservé (60-validation.md) : la répartition entre calibrage
+  et validation ne change pas.

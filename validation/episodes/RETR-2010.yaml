@@ -1,15 +1,68 @@
 id: RETR-2010
-titre: Âge légal de 60 à 62 ans
-reforme: Réforme des retraites de 2010
-grandeur: Activité des générations concernées ; report vers chômage et inactivité
+titre: Âge légal de 60 à 62 ans (réforme des retraites de 2010), activité des seniors
+reforme: >-
+  Loi n° 2010-1330 du 9 novembre 2010 : l'âge d'ouverture des droits (AOD) passe progressivement de 60 à 62 ans
+  pour les générations nées à partir de 1951, de 4 à 5 mois par génération (accélération par la loi de
+  financement de la sécurité sociale pour 2012), et l'âge d'annulation de la décote de 65 à 67 ans (calendrier
+  par génération à relever dans loi-2010-1330-retraites ; ordre de grandeur dans ipp-rapport-61-2025, p. 2-3 :
+  AOD de 61 ans et 7 mois pour la génération 1954). Le script fixe l'AOD par génération au calendrier de la loi
+  (variante) ou à 60 ans pour toutes les générations (référence) ; les autres règles (durée d'assurance,
+  carrières longues) suivent la législation effective dans les deux simulations.
+annee_depart: 2010
+millesime: 2010
+grandeur: Écart de taux d'activité entre 60 ans et l'AOD des salariés du privé des générations touchées
+definition: >-
+  Différence de taux d'activité (emploi plus chômage au sens du BIT, en points), aux âges compris entre 60 ans et
+  l'âge d'ouverture des droits de leur génération, entre les salariés touchés par le relèvement de l'AOD et ceux
+  qui ne le sont pas, à âge et autres caractéristiques égaux, sur 2008 à 2014 (Dubois et Koubi, Insee, G2016/08).
+  Champ de la source, repris par le moteur : salariés du secteur privé des générations 1949 à 1952 (enquête
+  Emploi), hors personnes ayant commencé à travailler avant 18 ans (carrières longues), hors bénéficiaires de
+  l'AAH et invalides, hors dispenses de recherche d'emploi. Grandeur du moteur : taux d'activité moyen, sur les
+  trimestres de 2011 à 2014 où les générations 1951 et 1952 ont entre 60 ans et leur AOD, de la variante moins la
+  référence, sur ce champ. Contrefactuel : même moteur, même graine, même monde, AOD maintenu à 60 ans pour toutes
+  les générations ; écart calculé membre par membre (nombres aléatoires communs).
 cible:
   statut: extraite
   basse: 19
   haute: 22
-  unite: points d'activité
+  unite: points de taux d'activité
+  texte: >-
+    « Le taux d'activité des salariés impactés par la réforme, entre 2008 et 2014, serait entre 19 et 22 points
+    plus élevé que celui des salariés non impactés » (Dubois et Koubi, 2016, résumé, p. 2). Estimation globale :
+    20,5 points (p. 28 ; femmes 21,5, hommes 19). Fourchette publiée reprise telle quelle. Règle de verdict de
+    60-validation.md sans changement.
 usage: validation
 jalon: 1
+bloquant_des: J1-C4
 sources:
-- dubois-koubi-2016
-- rabate-rochut-cor
-- ipp-rapport-61-2025
+- id: dubois-koubi-2016
+  page: p. 2 imprimée (p. 3 du PDF G2016-08.pdf), résumé ; p. 28-29 imprimées, tableau 5 (estimation globale)
+temoins:
+- id: decomposition_hommes
+  grandeur: Décomposition du surcroît d'activité des hommes à 60 ans (emploi et chômage)
+  source:
+    id: dubois-koubi-2016
+    page: p. 33 imprimée (p. 34 du PDF), commentaire des tableaux 7 et 8
+  note: >-
+    Hommes à 60 ans : surcroît d'activité de 24 points, dont + 17 points d'emploi et + 7 points de chômage
+    (de 4 % à 11 %) ; inactivité hors retraite de 11 % à 14 %. Femmes : activité + 22 points.
+- id: emploi_chomage_cnav_60_ans
+  grandeur: Effet d'un an de relèvement de l'AOD (60 à 61 ans) sur les états à 60 ans, générations 1951 à 1953, régime général
+  source:
+    id: rabate-rochut-cor
+    tableau: tableau 7, p. 21 imprimée (p. 23 du PDF doc-3747.pdf)
+  note: >-
+    Emploi + 13,5 points (écart-type 0,8), chômage + 13,3 (0,6), maladie + 1,4 (0,3), invalidité + 5,9 (0,3),
+    inactivité + 4,4 (0,5), retraite − 40,2 (0,3). Champ et définitions différents (données de la Cnav, état
+    annuel) : informatif.
+gele_le: '2026-12-14'
+note: >-
+  Gel J1-A3c (econometre, 2026-12-14), avant tout calibrage et sans calcul du modèle. Les autres grandeurs de la
+  spécification (emploi ; report vers le chômage indemnisé ; coût pour l'assurance chômage) sont gelées dans
+  RETR-2010-EMPLOI et RETR-2010-CHOMAGE, parce que leur champ (échantillon interrégimes, non-éligibles aux
+  carrières longues, 60 à 62 ans) diffère de celui-ci. Blocs dont dépend l'épisode : retraites, âge légal par
+  génération et carrières longues (RET-), marché du travail des seniors, chômage et assurance chômage (TRA-) ;
+  population : âge et génération, statut d'activité, secteur privé, pensions individuelles (reconstruction
+  groupée de la phase C). Devient bloquant à la livraison J1-C4 (champ bloquant_des ; travail, retraites). Risque : avec
+  5 000 ménages, les salariés du privé de 60 à 61 ans des générations 1951-1952 sont peu nombreux dans la
+  population ; la dispersion d'échantillonnage du moteur devra être mesurée avant le verdict.
