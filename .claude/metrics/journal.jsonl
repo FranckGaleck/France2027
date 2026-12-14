@@ -65,3 +65,4 @@
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-IF-B2", "agent": "institutions-fr", "version": "1", "modele": "opus", "domaine": "institutions", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-IR2020-3", "agent": "data-engineer", "version": "1", "modele": "opus", "domaine": "donnees", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-B0", "agent": "data-scientist", "version": "1", "modele": "opus", "domaine": "donnees", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-IR2020-2", "agent": "eco-fiscalite", "version": "1", "modele": "opus", "domaine": "fiscalite", "essais": 1, "verdict": "approuve"}

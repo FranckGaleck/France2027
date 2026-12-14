@@ -1363,3 +1363,160 @@
     à confirmer par relevé manuel ; identifiant LEGITEXT non vérifié.'
   auteurs: République française
   annee: 2001
+- id: bofip-boi-ir-liq-20-10-2021
+  titre: 'BOI-IR-LIQ-20-10, IR - Liquidation - Calcul de l''impôt - Détermination de l''impôt brut (version du 30/03/2021, revenus 2020)'
+  url: https://bofip.impots.gouv.fr/bofip/2491-PGP.html/identifiant=BOI-IR-LIQ-20-10-20210330
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Ouvert le 2026-12-14 par eco-fiscalite (tâche J1-IR2020-2) ; à vérifier par verificateur-sources. § 1 et 10 : méthode du quotient, impôt brut arrondi. § 40 : barème des revenus 2020 (tranches
+    n''excédant pas 10 084 € à 0 %, 10 084 à 25 710 € à 11 %, 25 710 à 73 516 € à 30 %, 73 516 à 158 122 € à 41 %, au-delà 45 %) ; remarque : indexation de 0,2 % par l''article 2 de la loi n° 2020-1721
+    du 29 décembre 2020. Annexe docs/mecanismes/annexes/FIS-001-millesime-2020.md. Licence à relever (même site que bofip-boi-ir-liq-20-10-2025).'
+  auteurs: DGFiP
+  annee: 2021
+- id: bofip-boi-ir-liq-20-20-20-2021
+  titre: 'BOI-IR-LIQ-20-20-20, IR - Liquidation - Plafonnement des effets du quotient familial (version du 30/03/2021, revenus 2020)'
+  url: https://bofip.impots.gouv.fr/bofip/2494-PGP.html/identifiant=BOI-IR-LIQ-20-20-20-20210330
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Ouvert le 2026-12-14 par eco-fiscalite (tâche J1-IR2020-2) ; à vérifier par verificateur-sources. Revenus 2020 : § 40, 1 570 € par demi-part ; § 70, 3 704 € pour la part du premier enfant
+    des parents isolés ; § 100, 938 € (case L) ; § 150, 1 565 € (réduction complémentaire des invalides et anciens combattants) ; § 210, 1 748 € (réduction complémentaire des veufs). Exemple du § 20 :
+    5,5 parts, 130 000 €, impôt plafonné 14 457 €.'
+  auteurs: DGFiP
+  annee: 2021
+- id: bofip-boi-ir-liq-20-20-30-2021
+  titre: 'BOI-IR-LIQ-20-20-30, IR - Liquidation - Décote prévue au 4 du I de l''article 197 du CGI (version du 30/03/2021, revenus 2020)'
+  url: https://bofip.impots.gouv.fr/bofip/2495-PGP.html/identifiant=BOI-IR-LIQ-20-20-30-20210330
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Ouvert le 2026-12-14 par eco-fiscalite (tâche J1-IR2020-2) ; à vérifier par verificateur-sources. § 1 : seuils 1 722 € et 2 849 € (« 1/45,25 % de 779 euros et […] de 1 289 euros ») ; § 10
+    et 30 : décote après plafonnement et, outre-mer, après la réfaction ; § 40 : 779 € (célibataires, divorcés, veufs), 1 289 € (imposition commune), 45,25 % ; § 70 : plafond de 779 € pour les veufs
+    gardant le quotient conjugal ; § 80 à 100 (réduction de 20 %) retirés.'
+  auteurs: DGFiP
+  annee: 2021
+- id: bofip-boi-ir-liq-20-20-30-2020
+  titre: 'BOI-IR-LIQ-20-20-30, IR - Liquidation - Décote et réduction d''impôt prévues au 4 du I de l''article 197 du CGI (version du 15/05/2020, revenus 2019)'
+  url: https://bofip.impots.gouv.fr/bofip/2495-PGP.html/identifiant=BOI-IR-LIQ-20-20-30-20200515
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Ouvert le 2026-12-14 par eco-fiscalite (tâche J1-IR2020-2) ; à vérifier par verificateur-sources. Revenus 2019 : § 40, décote 1 208 € ou 1 990 € moins les trois quarts de l''impôt ; remarque
+    du § 40 : la loi n° 2019-1479 (art. 2, I, 3°, b, deuxième alinéa) fixe, à partir des revenus 2020, 777 € ou 1 286 € et 45,25 %. § 80 à 100 : réduction de 20 % sous condition de revenus (21 249 €
+    et 42 498 €, zone dégressive à partir de 19 176 € et 38 352 €) ; remarque du § 80 : abrogée à partir de l''imposition des revenus de 2020 (même article, troisième alinéa). Établit que la structure
+    de FIS-001 vaut à partir des revenus 2020 et non avant.'
+  auteurs: DGFiP
+  annee: 2020
+- id: bofip-boi-ir-base-40-2021
+  titre: 'BOI-IR-BASE-40, IR - Base d''imposition - Abattements spéciaux pour personnes âgées, invalides ou enfants à charge ayant fondé un foyer distinct (version du 30/03/2021, revenus 2020)'
+  url: https://bofip.impots.gouv.fr/bofip/2036-PGP.html/identifiant=BOI-IR-BASE-40-20210330
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Ouvert le 2026-12-14 par eco-fiscalite (tâche J1-IR2020-2) ; à vérifier par verificateur-sources. § 60 : revenu net global n''excédant pas 15 340 €, abattement de 2 448 € (4 896 € si les deux
+    conjoints remplissent les conditions) ; entre 15 340 € et 24 690 €, 1 224 € (2 448 €) ; au-delà de 24 690 €, aucun abattement.'
+  auteurs: DGFiP
+  annee: 2021
+- id: bofip-boi-bareme-000035-2021
+  titre: 'BOI-BAREME-000035, barème des frais professionnels (version du 04/05/2021, colonnes 2019 et 2020)'
+  url: https://bofip.impots.gouv.fr/bofip/10855-PGP.html/identifiant=BOI-BAREME-000035-20210504
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Ouvert le 2026-12-14 par eco-fiscalite (tâche J1-IR2020-2) ; à vérifier par verificateur-sources. § 70 : déduction forfaitaire de 10 %, minimum 441 € et plafond 12 627 € (colonne 2019), 442 €
+    et 12 652 € (colonne 2020). Recoupé sur la version du 23/05/2022 (identifiant BOI-BAREME-000035-20220523, § 70 : 442 € et 12 652 € en 2020 ; 448 € et 12 829 € en 2021).'
+  auteurs: DGFiP
+  annee: 2021
+- id: dgfip-brochure-ir-2021-calcul
+  titre: 'Brochure pratique impôt sur le revenu 2021 (revenus 2020), chapitre « Calcul de l''impôt », pages 351 à 364 (copie archivée)'
+  url: http://web.archive.org/web/20240716014125/https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2021/pdf_som/21-calcul_impot_351a364.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Ouvert le 2026-12-14 par eco-fiscalite (tâche J1-IR2020-2) ; à vérifier par verificateur-sources. L''URL d''origine sur impots.gouv.fr répond 404 (brochure retirée du site) : copie de la Wayback
+    Machine, SHA-256 dcec128d33ef542d64d0a64f65298b35467603d702df7a39516e68e20528ad02. p. 351 tableau 1 (parts) ; p. 352 (abattement des personnes âgées 2 448 / 1 224 €, seuils 15 340 / 24 690 € ;
+    plafond 1 570 € ; 1 565 €) ; p. 353 (1 748, 3 704, 938 € ; tableau 5 du barème ; décote 779 / 1 289 €, 45,25 % ; exemples) ; p. 354 (outre-mer 30 % plafonné à 2 450 €, 40 % à 4 050 € ; arrondis ;
+    tableaux 6 et 7) ; p. 355 à 360 : barèmes de lecture directe, recalculés à l''identique avec les paramètres de 2020 (558 lignes, 3 315 cellules, aucun écart ; annexe FIS-001-millesime-2020.md, § 3) ;
+    p. 361 à 364 : fiche de calcul n° 2041-FDC (déduction de 10 % 442 / 12 652 €, pensions 394 / 3 858 € ; ordre des corrections p. 363). Les tableaux 6 et 7 s''écartent de 1 à 5 € des barèmes de
+    lecture directe (annexe, § 3).'
+  auteurs: DGFiP
+  annee: 2021
+- id: dgfip-brochure-ir-2021-salaires
+  titre: 'Brochure pratique impôt sur le revenu 2021 (revenus 2020), chapitre « Traitements et salaires », pages 91 à 118 (copie archivée)'
+  url: http://web.archive.org/web/20220302172406/https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2021/pdf_som/06-traitements_salaires_91a118.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Ouvert le 2026-12-14 par eco-fiscalite (tâche J1-IR2020-2) ; à vérifier par verificateur-sources. URL d''origine en 404 ; copie de la Wayback Machine, SHA-256
+    9a7910a5716be32b658fc2f6b35720259022c8ca1fc1874b46d6270538b2777b. p. 110 : déduction forfaitaire de 10 %, minimum 442 €, maximum 12 652 € pour chaque membre du foyer.'
+  auteurs: DGFiP
+  annee: 2021
+- id: dgfip-brochure-ir-2021-pensions
+  titre: 'Brochure pratique impôt sur le revenu 2021 (revenus 2020), chapitre « Pensions, retraites et rentes viagères », pages 119 à 124 (copie archivée)'
+  url: http://web.archive.org/web/20220302052102/https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2021/pdf_som/07-pensions_119a124.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Ouvert le 2026-12-14 par eco-fiscalite (tâche J1-IR2020-2) ; à vérifier par verificateur-sources. URL d''origine en 404 ; copie de la Wayback Machine, SHA-256
+    701599b8c489929f6ee2bd28d55badd59b70dd8b32aded049de75e20f254073a. p. 121 : abattement de 10 % au minimum de 394 € par titulaire de pensions, au plus 3 858 € par foyer.'
+  auteurs: DGFiP
+  annee: 2021
+- id: dgfip-brochure-ir-2021-aide-memoire
+  titre: 'Brochure pratique impôt sur le revenu 2021, aide-mémoire des années non prescrites (montants 2017 à 2020), pages 55 à 66 (copie archivée)'
+  url: http://web.archive.org/web/20220308060031/https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2021/pdf_som/aide_memoire.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Ouvert le 2026-12-14 par eco-fiscalite (tâche J1-IR2020-2) ; à vérifier par verificateur-sources. URL d''origine en 404 ; copie de la Wayback Machine, SHA-256
+    cfd4b2add4e8f9ce5c277c6be2b4501bc9253da76d8610b23b124f80eaf8aa0b. p. 55 (colonnes 2017 à 2020) : plafonds du quotient familial 1 570, 3 704, 938 € ; réductions complémentaires 1 565 et 1 748 € ;
+    déduction de 10 % 442 / 12 652 € ; pensions 394 / 3 858 €. p. 65 : abattement des personnes âgées 15 340 / 2 448 €, 24 690 / 1 224 € ; outre-mer 2 450 et 4 050 € ; décote (note 6 : 779 € ou
+    1 289 € et 45,25 % ; notes 3 à 5 : 3/4 pour 2017 à 2019).'
+  auteurs: DGFiP
+  annee: 2021
+- id: dgfip-brochure-ir-2021-nouveautes
+  titre: 'Brochure pratique impôt sur le revenu 2021 (revenus 2020), « Principales nouveautés », pages 47 à 54 (copie archivée)'
+  url: http://web.archive.org/web/20220302052309/https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2021/pdf_som/nouveautes.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Ouvert le 2026-12-14 par eco-fiscalite (tâche J1-IR2020-2) ; à vérifier par verificateur-sources. URL d''origine en 404 ; copie de la Wayback Machine, SHA-256
+    7234f75b770b0183c3d3f99fbaf4536fcec3240a20f18e7c7c5f285af32fa168. p. 47 : taux de 14 % ramené à 11 %, décote modifiée, réduction d''impôt sous condition de revenu supprimée (LF 2020) ; heures
+    supplémentaires du 16/03 au 10/07/2020 exonérées dans la limite de 7 500 € (2e LFR 2020, art. 4) ; prime exceptionnelle de pouvoir d''achat ; majoration des revenus non adhérents à un CGA fixée
+    à 20 % pour les revenus 2020 (LF 2021, art. 34).'
+  auteurs: DGFiP
+  annee: 2021
+- id: lfi-2021-art-2
+  titre: 'Loi n° 2020-1721 du 29 décembre 2020 de finances pour 2021, article 2 (indexation de 0,2 % du barème de l''IR et des seuils associés pour les revenus 2020)'
+  url: https://www.legifrance.gouv.fr/
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Non ouvert par eco-fiscalite (tâche J1-IR2020-2, 2026-12-14) : Légifrance répond 403 avec une page de défi Cloudflare ; rien n''a été contourné. L''URL du registre est la page d''accueil :
+    identifiant JORFTEXT à relever à la main. Référence et taux d''indexation vérifiés indirectement sur bofip-boi-ir-liq-20-10-2021 (remarque du § 40). Valeurs à relever : annexe
+    docs/mecanismes/annexes/FIS-001-millesime-2020.md, § 6.'
+  auteurs: Parlement
+  annee: 2020
+- id: lfi-2020-art-2
+  titre: 'Loi n° 2019-1479 du 28 décembre 2019 de finances pour 2020, article 2 (taux de 11 %, nouvelle décote, abrogation de la réduction de 20 % à partir des revenus 2020)'
+  url: https://www.legifrance.gouv.fr/
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Non ouvert par eco-fiscalite (tâche J1-IR2020-2, 2026-12-14) : Légifrance refuse l''accès automatisé ; rien n''a été contourné. Identifiant JORFTEXT à relever. Contenu cité d''après
+    bofip-boi-ir-liq-20-20-30-2020 (remarques des § 40 et § 80 : I, 3°, b, deuxième et troisième alinéas) et dgfip-brochure-ir-2021-nouveautes, p. 47.'
+  auteurs: Parlement
+  annee: 2019
