@@ -149,6 +149,8 @@ dans l'ordre du fichier. Montants : euros courants **entiers**, annuels, revenus
 * **Ordre** : ménages triés par territoire (ordre de `territoires.json`), puis RFR recalculé croissant, puis
   rang de tirage ; `id` attribués dans cet ordre. Foyers dans l'ordre des ménages. Le moteur refuse un
   fichier non trié par `id` ou par `(menage, id)`.
+* **Borne des montants** : le moteur refuse (`DonneesInvalides`) toute colonne `euros_entiers` d'un foyer
+  au-delà de 2^49 € en valeur absolue (borne technique de FIS-001, ADR 0003-A3).
 * **Aucun `null`** : toutes les colonnes sont des entrées de FIS-001 ; aucune n'est imputée au sens du
   pipeline, mais les colonnes sans marge publiée (situation, enfants, âge, partage entre déclarants,
   complément de RFR) suivent la structure a priori de `pipeline/population/structure_a_priori.yaml`,

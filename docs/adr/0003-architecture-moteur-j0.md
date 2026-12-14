@@ -62,7 +62,7 @@ Un utilitaire Python hors du module (par exemple `validation/moteur.py`) lit `da
 - Aucun `f64` nu dans l'état : chaque flottant est porté par un type unitaire (D7).
 - L'ordre des champs et des variantes est **gelé** par version de format : on n'ajoute une variante d'énumération
   qu'à la fin ; tout autre changement de `Etat` ou `Commande` incrémente `version_format` (D9) et ajoute une
-  fonction de migration testée.
+  fonction de migration testée. (Point de départ de la règle : la fusion du J0, voir A3.)
 - Contenu de `Etat` au J0 : `mois: Mois`, `graine: Graine`, `flux` (états des générateurs, D5), `legislation`
   (paramètres légaux, D8), `monde` (paramètres du monde et de jeu, D8), `population` (ménages et foyers, copiés
   du paquet à la création), `sorties` (résultats par foyer de FIS-001). Les agrégats ne sont pas dans l'état : ils
@@ -83,7 +83,8 @@ Un utilitaire Python hors du module (par exemple `validation/moteur.py`) lit `da
   `avancer_mois` ; la partie conserve la liste `empreintes[k]` (état au mois k, k = 0 à mois courant).
 - Fichier de référence unique `engine/tests/reference/partie_j0.json` (graine, journal de commandes, empreinte
   attendue à chaque mois, empreinte du banc `libm`) lu par `cargo test`, pytest et Playwright. Toute
-  modification de ce fichier est justifiée dans le message de commit.
+  modification de ce fichier est justifiée dans le message de commit. (Amendé par A3 : deux fichiers de
+  référence, de rôles distincts.)
 
 ### D5. Aléa : graine de partie et flux nommés
 
@@ -569,3 +570,46 @@ paramètres restent des `f64` typés), donc pas de nouvelle `version_format`.
   le paquet par le moteur. Elles arrivent au J1, par un amendement qui fixe en même temps l'unité du schéma, son
   type dans `f27_core::unites` (ajout en fin d'énumération) et ses opérations permises, quand le document de
   design du J1 a fixé ces ressources.
+
+### A3 (2026-12-14) — Régularisations de fin du J0 (amende D3, D4, D7, D9, D15)
+
+Revue technique de fin du J0. Trois écarts au contrat ont été introduits pendant le jalon sans amendement. Ils
+sont acceptés et écrits ici.
+
+1. **Point de départ du format v1 (D3, D9).** Pendant le J0, les sorties de l'état sont devenues des colonnes
+   typées (`ValeursSortie` : `Euros`, `PartsFiscales`, `Entier`, commit 5ebeaaf). Les octets postcard de `Etat`
+   ont donc changé, sans incrément de `version_format`. C'est accepté pour trois raisons : aucune sauvegarde v1
+   n'existait hors de la branche du jalon ; `main` n'avait pas de moteur ; la sauvegarde de référence
+   `engine/tests/sauvegardes/partie_j0_v1.sav` a été régénérée dans le même commit. Le JSON des hôtes ne change
+   pas (D12) : chaque colonne reste un tableau de nombres. **Le format v1 est celui de `Etat`, `Commande` et
+   `CorpsSauvegarde` à la fusion du J0 sur `main`.** À partir de cette fusion, la règle de D3 s'applique sans
+   exception : tout changement de la disposition de ces types passe en v2. Une sauvegarde de référence déjà
+   fusionnée n'est jamais régénérée ; une nouvelle version ajoute son propre fichier `partie_j0_vN.sav`. La
+   politique de migration pendant le développement (migrer ou refuser par `VersionIncompatible`) sera fixée
+   au début du J1, par amendement, avant le premier changement de `Etat`.
+2. **Deux fichiers de référence (D4).** « Fichier de référence unique » devient : deux fichiers, de rôles
+   distincts, lus par tous les hôtes.
+
+   | Fichier | Rôle | Données | Change quand |
+   | --- | --- | --- | --- |
+   | `engine/tests/reference/partie_j0.json` | Référence de contrat : empreintes mois par mois, banc `libm` | Fixtures `engine/tests/fixtures/` | Le moteur, le format de l'état ou les fixtures changent |
+   | `tests/determinisme/banc_j0.json` (qa) | Déterminisme entre hôtes (natif, Python, Node, Chromium, Firefox, WebKit) sur 24 mois, avec refus, sauvegardes et reprises | Paquet de jeu réel `data/jeu/` | En plus des cas précédents, quand `data/jeu/` change |
+
+   Règles. Toute modification de l'un des deux fichiers est justifiée dans le message de commit. Une
+   modification de `banc_j0.json` sans changement de `data/jeu/` ni de `engine/` dans le même commit est
+   suspecte et doit être expliquée. Une divergence entre hôtes ne se corrige **jamais** en régénérant un
+   fichier de référence : c'est un défaut du moteur ou de la chaîne. Une divergence imputable à la chaîne WASM
+   relève de la condition de révision 2 de l'ADR 0001.
+3. **Borne technique des montants d'entrée de FIS-001 (D7, D15).** D7 refuse les montants de plus de 2^53 en
+   valeur absolue. FIS-001 est plus strict : chaque montant d'entrée d'un foyer (`salaires_*`, `pensions_*`,
+   `autres_revenus_nets_euros`, `charges_deductibles_euros`, `complement_rfr_euros`) est refusé au-delà de
+   **2^49 €** en valeur absolue (`MONTANT_ENTREE_MAX`, `engine/crates/econ/src/fis001.rs`), avec
+   `DonneesInvalides` au chargement de `menages.json`. Avec cette borne, toute somme de la liquidation reste
+   sous 2^53 et revient en `Euros` sous forme d'entier exact. C'est une borne technique, pas une valeur
+   économique, donc elle n'a pas sa place dans `params/`. Elle est la même pour tout foyer et dans les deux
+   sens. Elle figure aussi dans `docs/DATA_CONTRACTS.md` (section `menages.json`) et dans le domaine de
+   validité de FIS-001. Un mécanisme qui a besoin d'une autre borne la déclare dans sa fiche et dans cet ADR.
+4. **Index.** `docs/adr/README.md` liste désormais les ADR acceptés et leurs amendements.
+
+**Conséquences.** Aucun changement de code ni d'empreinte. À la fusion du J0, le manager prévient
+`dev-moteur`, `qa`, `data-scientist` et `data-engineer` des points 1 à 3.

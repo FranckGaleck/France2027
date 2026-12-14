@@ -1,4 +1,10 @@
 # Décisions d'architecture et de conception (ADR)
 
-Un fichier par décision : `NNNN-<sujet>.md` avec Contexte, Décision, Alternatives, Conséquences.
-Décision attendue en fin de J0 : `0001-moteur-rust-ou-typescript.md` (voir `docs/spec/52-stack.md`).
+Un fichier par décision : `NNNN-<sujet>.md` avec Contexte, Décision, Alternatives, Conséquences. Une décision
+acceptée ne se réécrit pas : elle s'amende (section « Amendements », `An`) ou est remplacée par un nouvel ADR.
+
+| ADR | Sujet | Statut | Amendements |
+| --- | --- | --- | --- |
+| [0001](0001-moteur-rust-ou-typescript.md) | Moteur en Rust ou en TypeScript (point de décision de fin du J0) : Rust maintenu | acceptée (2026-12-14) | — |
+| [0002](0002-consignes-j0.md) | Consignes et arbitrages du jalon 0 (décisions 1 à 16) | accepté (2026-12-13) | Décisions 13 à 16 du 2026-12-14 (premier verdict d'IR-REC, clôture avec IR-REC en échec) |
+| [0003](0003-architecture-moteur-j0.md) | Architecture du moteur au J0 : crates, déterminisme, sauvegarde, API et contrats de données (D1 à D16) | accepté (2026-12-13) | A1 liquidation en entiers exacts ; A2 régularisations (`CommandeInvalide`, unités de jeu) ; A3 régularisations de fin du J0 (format v1 à la fusion, deux fichiers de référence, borne de 2^49 € des entrées de FIS-001) |
