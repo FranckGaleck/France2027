@@ -9,6 +9,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import importlib
+import json
 import os
 from pathlib import Path
 
@@ -260,7 +261,37 @@ def test_moteur_charge_la_population(pop1):
             raise
         pytest.skip("module france2027_moteur non construit (make py)")
     jeu = RACINE / "data/jeu"
-    partie = moteur.Partie(
-        pop1.octets(), (jeu / "params.json").read_bytes(), (jeu / "territoires.json").read_bytes(), 1
-    )
+    params, territoires = (jeu / "params.json").read_bytes(), (jeu / "territoires.json").read_bytes()
+    partie = moteur.Partie(pop1.octets(), params, territoires, 1)
     assert partie.mois() == 0
+
+    # Agrégats présents et non nuls pour les 14 territoires, dans l'ordre de territoires.json.
+    ordre = [t["id"] for t in json.loads(territoires)["territoires"]]
+    agr = json.loads(partie.agregats_territoires())
+    assert [a["id"] for a in agr] == ordre and len(ordre) == 14
+    champs = (
+        "foyers_synthetiques",
+        "foyers_representes",
+        "revenu_apres_ir_median_euros",
+        "ir_droits_simples_total_euros",
+    )
+    for a in agr:
+        for champ in champs:
+            assert a[champ] is not None and a[champ] > 0, (a["id"], champ, a[champ])
+    assert sum(a["foyers_synthetiques"] for a in agr) == 5000
+
+    # Total national = somme des territoires, dans l'ordre de territoires.json, au bit près (ADR 0003-D7).
+    nat = json.loads(partie.agregat_national())
+    for champ in ("foyers_synthetiques", "foyers_representes", "ir_droits_simples_total_euros"):
+        total = 0.0 if champ != "foyers_synthetiques" else 0
+        for a in agr:
+            total += a[champ]
+        assert nat[champ] == total, champ
+    assert nat["revenu_apres_ir_median_euros"] is not None and nat["revenu_apres_ir_median_euros"] > 0
+
+    # Empreinte des données stable d'un chargement à l'autre, et égale pour le fichier versionné (mêmes octets).
+    empreinte = partie.empreinte_donnees()
+    assert moteur.Partie(pop1.octets(), params, territoires, 1).empreinte_donnees() == empreinte
+    assert moteur.Partie(pop1.octets(), params, territoires, 2).empreinte_donnees() == empreinte
+    versionne = (jeu / "menages.json").read_bytes()
+    assert moteur.Partie(versionne, params, territoires, 1).empreinte_donnees() == empreinte
