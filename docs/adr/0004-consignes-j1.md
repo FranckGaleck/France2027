@@ -242,3 +242,14 @@ Colonne « Actif dès J1 » de `docs/equipe.md`, par phase ; `veille` et `eco-ia
      - aucune personne réelle ;
      - mêmes règles pour toutes les familles ;
      - aucun effet de jeu hors du moteur.
+14. **Mini-version « Paradox » du J1** (décision du manager, sur la note du directeur de jeu, design.md §17.6).
+   - **Retenue en deux temps** :
+     - **(a) tranche B** : la ministre des Comptes publics, personnage fictif, est la voix du budget. Cela représente une douzaine de fragments en B6, un emplacement de portrait en B4 et un nom dans le contenu. Elle n'obéit à aucune règle de jeu ;
+     - **(b) phase C, après J1-C1** : le choix de l'hypothèse de croissance au dépôt (prudente, centrale ou volontariste), jugé en avril sur le trimestre publié. Une seule règle, de gain moyen nul pour un joueur sans information, nouvelle fiche JEU- courte.
+   - **Compensation** :
+     - D9 (réquisition) passe au J3, avec K3 ;
+     - D10 (maturité des émissions) passe au J2.
+   - **Critères de plaisir** : `playtest/criteres.yaml` passe en v3. Il prend comme critères prioritaires P0a (finir), P0b (vouloir rejouer) et P0c (rejouer pour de vrai), selon le §17.7 de design.md.
+   - **Relectures à faire** :
+     - par neutralite : la note §17 et la mini-version ;
+     - par conformite : les noms des personnages (homonymes).
