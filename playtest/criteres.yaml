@@ -41,8 +41,8 @@ regle_de_priorite: >-
   correction qui sert P0 passe par les échelles communes (params/jeu/) ou par l'interface, jamais par une
   règle propre à une voie, une famille ou un sens
 validation:
-  directeur_jeu: en_attente
-  date: null
+  directeur_jeu: a_corriger
+  date: '2026-12-14'
 
 historique:
 - version: 1

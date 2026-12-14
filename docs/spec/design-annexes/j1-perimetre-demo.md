@@ -356,3 +356,481 @@ Le chiffre ne doit donc jamais être écrit dans un texte : il vient du moteur.
 5. **D2 sans repli** dans la démo ; première carte en décembre si D2 manque (§3).
 6. **Déclencheur de D8** par une publication hors de la bande (§3).
 7. **Écran de fin** : ordre des éléments et place de l'invitation Steam (§7.2).
+
+### 10.1 Validation du directeur de jeu (tâche J1-DJ2, 2026-12-14)
+
+- Auteur : `directeur-jeu` (version du prompt 1). Base : B2b (commit 1058780), POL-003 après le reclassement du
+  Mouvement démocrate (commit 068def1), ADR 0006, `docs/ROADMAP.md` du 2026-12-14.
+- Question posée : la démo donne-t-elle envie de rejouer ? Les règles du jeu ne changent pas : une décision
+  validée ici ne touche aucun paramètre économique et ne crée aucune règle propre à une voie ou à une famille.
+
+**Intention.** La démo vend une promesse : « je comprends ce que mes choix ont fait, et je veux voir ce qu'un
+autre choix aurait fait ». Tout ce qui est payé pendant les 12 mois doit donc être visible : soit son effet,
+soit, avant le paiement, la date à laquelle il arrivera. Un nœud payé sans effet visible est acceptable. Un
+nœud payé sans que le joueur sache que son effet tombe après la fin est un piège.
+
+| # | Décision | Verdict | Conditions (à la charge de) |
+| --- | --- | --- | --- |
+| 1 | L3 à la place de L5 ; fenêtre de 12 mois (§5.2, §5.3) | **OK** | (a) L3 est le miroir exact de SD3 : même rang, même place, même date. L5, prêt à l'indice 16, aurait laissé la voie libérale avec un nœud payable mais inutilisable. (b) L'indice au plus tôt est recalculé par un test, jamais à la main (`qa`, §9). (c) Le texte `demo.noeud.effet_apres_fin` découle d'une règle générale, et non d'une note par nœud. Le moteur compare la date du premier effet d'un nœud ou d'une mesure à `jeu.calendrier.demo_indice_fin`, de la même façon pour tous. Les nœuds prêts à l'indice 9 (C2, C5, C6, SD3, L3) entrent dans un texte voté à l'indice 11 au plus tôt. Aucun résultat publié ne les montre pendant la démo (`dev-interface`, `qa`) |
+| 2 | Réserves de démo : SD3 → trajectoire de l'emploi public, L3 → trajectoire de la CSG (§5.3) | **OK** | (a) Les deux réserves sont du même type que celles du design (§9.3) : forme pluriannuelle d'un levier sûr, réglable dans les deux sens, sans fiche nouvelle. Elles suivent la même règle de repli pour les deux voies. (b) Lisibilité : quand un nœud passe en réserve, sa carte affiche l'instrument réellement ouvert **avant** le déblocage, en première ligne, avec `demo.noeud.reserve`. Le nom du nœud ne suffit plus à dire ce qu'on achète (« Formation tout au long de la vie » qui ouvre l'emploi public) (`ux-designer`). (c) Chaque passage en réserve est publié dans les notes de version (déjà prévu) ; relecture par `neutralite` |
+| 3 | C3 et C7 jouables malgré un effet en fin de démo (§5.1) | **OK** | (a) Le texte `effet_apres_fin` apparaît sur la carte du nœud avant le paiement, pas seulement dans le bandeau qui suit (`ux-designer`). (b) L'écran 2 du bilan d'étape (« Ce que l'année a fait ») range à part les nœuds et les mesures dont l'effet tombe après la fin, avec leur date et la projection des conseillers. Le joueur voit alors ce qu'il a préparé, pas un achat perdu (`ux-designer`, sans règle nouvelle). (c) Écart à mesurer, sans le corriger : dans la démo, C4 rend sa capacité dans l'année et C3 non. Le choix C3-C4 y penche vers C4 pour toutes les voies de la même façon. C'est le choix lent du design, rendu visible par (a) |
+| 4 | Pas de voie écologiste ; les familles n'ont pas de voie propre (§6.1) | **OK** | (a) Conforme à l'ADR 0006, point 8, et à la décision de l'humain rappelée par le brief : arbres ouverts à toutes les familles, mêmes règles. (b) Risque d'expérience, pas de neutralité : un joueur qui choisit la famille écologiste peut ne rien trouver de climatique dans la démo. Le levier carbone est fermé aujourd'hui, et le moteur n'a pas de variable d'émissions. La parade est d'ouvrir le levier carbone pour tous et dans les deux sens. Le manager l'inscrit comme priorité du gel, au même rang que le barème, sans bonus ni contenu propre (`manager`, `econometre`). (c) L'écran des objectifs dit, sans adjectif, ce que la démo ne mesure pas (les émissions). Texte à écrire par `narrative-designer`, relu par `neutralite`. (d) Noms des voies : la ligne `demo.arbre.ouvert_a_toutes` suffit pour la démo. Je garde des noms de doctrine, qui disent au joueur ce qu'il achète, sauf avis contraire de `neutralite` |
+| 5 | D2 sans repli ; D1 première carte du tutoriel si D2 manque (§3) | **OK** | (a) Novembre reste un mois de budget, donc sans temps mort, même sans carte de décret. (b) D1 n'a pas d'option sous la règle légale. Si D1 devient la première carte, le tutoriel présente cette asymétrie du droit comme une leçon : le droit borne les options. Elle ne doit pas passer pour un défaut (`ux-designer`). (c) T6.2 déplacé au mois 7 allonge le dernier mois guidé, donc P7c est à surveiller (55 à 85 min). (d) D2 est la meilleure première carte (deux sens, coût visible) : sa fiche est à faire passer avant le gel (`manager`) |
+| 6 | Déclencheur de D8 : publication hors de la bande (§3) | **OK, avec une précision de règle** | (a) Le déclencheur répond à une surprise, sans seuil nouveau ; c'est juste. Une hausse prévue (TVA, carbone) ne déclenche pas la carte, et l'aide passe alors par un texte. (b) **Précision** (vaut aussi pour D3) : la bande de référence est celle que le tableau de bord affichait pour cette publication juste avant qu'elle ne sorte. Le signal du moteur est le même que celui de l'indicateur signalé hors bande (événement `indicateur_hors_bande`). La carte cite cet écart, pour que le joueur voie pourquoi elle arrive (`game-designer-systemes`, `dev-moteur`). (c) À rapporter dans la campagne de fumée, sans seuil : la fréquence de D3 et de D8 par robot, avec et sans C2. Une bande resserrée par C2 ne doit pas multiplier les cartes (`testeur-de-jeu`) |
+| 7 | Écran de fin : « Rejouer ce monde » et « Autre monde » en tête, bloc Steam discret en dernier (§7.2) | **OK** | (a) L'ordre sert P0b : rien ne passe avant les deux boutons. Steam n'apparaît qu'à la fin, sans fenêtre surgissante, et son lien ne transmet rien. (b) Les deux boutons suivent l'ordre de Q-C1 (« rejouer ce monde », puis « un autre monde »). (c) Les mentions restent visibles sans défilement, à la résolution de référence, sur une ligne courte en pied d'écran. Une capture de l'écran doit les porter, même si le bloc complet reste en dernier (`ux-designer`). (d) Dans la version de test, Q-C1 et Q-C2 sont posées entre la révélation et l'écran de fin, avant tout clic sur ses boutons (correction K3 des critères, §10.2) |
+
+**Reclassement du Mouvement démocrate : effet sur la famille écologiste.**
+
+- **Verdict : difficulté acceptable, sans parade propre.**
+  - Elle découle d'une règle unique, appliquée sans exception (POL-003, règle 1).
+  - Le moteur la calcule par la même fonction pour les sept familles.
+  - L'écran de lancement l'affiche : sièges, voix manquantes, nombre minimal de groupes à rallier.
+  - Elle reste dans l'éventail déjà accepté : la famille souverainiste part de 0 siège et doit aussi rallier
+    3 groupes.
+- **Le chiffre « 3 contre 2 » est un indicateur de taille, pas de difficulté réelle.**
+  - Il ne compte que les sièges. Par proximité, la famille sociale-démocrate (67 sièges) a aussi besoin de trois
+    familles pour une majorité vraisemblable.
+  - La difficulté réelle est le coût de ralliement. L'écran de lancement doit donc afficher, dès la phase C,
+    l'écart de coût de ralliement moyen par famille (design §6.1, déjà demandé).
+  - Une famille minoritaire passera plus souvent par le 49.3. C'est le jeu d'un gouvernement minoritaire, une
+    expérience à part entière, pas un défaut.
+- **Un accord de non-censure ne change pas le compte.**
+  - Pour éviter une censure (289 voix pour), il faut que des groupes totalisant 289 sièges moins ceux du joueur
+    ne la votent pas. C'est le même nombre de voix que pour une majorité. Le minimum de groupes ne change donc
+    pas, tant que le bloc `divers` compte.
+  - Un tel accord changerait seulement le prix : s'abstenir coûte moins que soutenir.
+  - Il n'est pas demandé pour la démo. Si on l'envisage, c'est un mécanisme pour toutes les familles, dans J1-C3
+    (Parlement simplifié), justifié par les institutions (`institutions-fr`, `politologue`,
+    `game-designer-systemes`), jamais dimensionné pour compenser une famille.
+- **Parade d'information (recommandée, la même pour toutes les familles).** Quand la règle de vote du bloc
+  `divers` sera écrite (POL-003, S2), l'écran de lancement affiche deux nombres calculés par le moteur :
+  - les groupes à rallier pour une majorité ;
+  - les groupes dont il faut éviter le vote d'une censure.
+
+  Les deux peuvent différer si `divers` s'abstient. C'est une information, pas une règle.
+
+**Critères de plaisir vérifiés sur ce périmètre.**
+- P0b : ordre de l'écran de fin (décision 7).
+- P5 : aucun coût caché, grâce au texte `effet_apres_fin` affiché avant le paiement (décisions 1 et 3) et à la
+  réserve affichée avant le déblocage (décision 2).
+- P8 : D3 et D8 nourrissent les mois 8 à 12 sans seuil nouveau (décision 6).
+- P10a : 11 à 13 nœuds jouables (C5 et C6 sous condition), donc 2 nœuds par testeur restent atteignables.
+- P11 : aucune voie et aucun texte propres à une famille.
+
+**Verdict sur B2b : PLAN VALIDÉ**, sous les conditions du tableau. Aucune ne change une règle de l'annexe, sauf
+la précision de la bande de référence de D3 et D8 (décision 6). Ces conditions vont à `ux-designer`, `qa`,
+`dev-interface`, `neutralite` et `manager`. Le statut de `params/jeu/perimetre/demo.yaml` et de cette annexe
+(`proposition`) passe à `validee` par le manager, après la relecture des textes par `neutralite`.
+
+### 10.2 Critères de plaisir v3 (`playtest/criteres.yaml`, commit 1484e50) : à corriger
+
+La v3 date d'avant l'ADR 0006. Ses critères prioritaires (P0a, P0b, P0c) et la règle des seuils (q = 0,2) sont
+justes, et je ne demande aucun changement de seuil. Elle ne suit pas encore la démo et l'Assemblée de POL-003.
+Corrections à porter dans une v4 par `game-designer-equilibrage`, avant toute session de pilote et toute campagne
+de calibrage. Aucun résultat n'existe encore, donc la règle de publication le permet.
+
+| # | Correction | Raison |
+| --- | --- | --- |
+| K1 | **Conséquences et jalons.** `bloquant_fin_j1` est devenu ambigu : le J1 est maintenant la démo, et la clôture passe au J1b. Les critères R1 à R7 (200 graines, 36 mois) vont au J1b, avec la campagne (ADR 0006, conséquences). R4a reste couvert pour la démo par « invariants verts ». Il faut aussi trancher par écrit, à la ROADMAP, le cas de P1 à P4 : la ROADMAP ne cite que P0a et P0b comme critères de passage des testeurs, alors que la v3 rend P1 à P4 bloquants. **Ma recommandation** : P3 (autonomie) et P4 (lisibilité) restent bloquants pour la démo. Une démo publique n'a pas d'observateur, donc l'autonomie conditionne P0a, et la lisibilité est la promesse du jeu. P1 (chaque testeur à 7 ou plus) et P2 (avant la révélation) passent en `correction` : P0b mesure l'envie de rejouer après la révélation, et un minimum par testeur sur 5 testeurs est trop bruité pour bloquer seul. Le schéma doit distinguer les deux jalons (`architecte`, `devops`) | Contrat de passage du J1 sans contradiction avec la ROADMAP |
+| K2 | **Famille des robots.** Aucune règle ne fixe la famille jouée par le robot statu quo ni par les robots de voie (« même règle que les robots de voie » renvoie à une règle absente). Or, depuis POL-003, le ralliement et le 49.3 dépendent de la famille, donc les seuils des objectifs aussi. Règle à écrire avant la campagne de calibrage : les sept familles tournent sur les graines, selon une liste fixée et versionnée. La rotation est la même pour tous les robots, pour garder l'appariement. Chaque objectif a **un seul seuil**, calculé sur l'ensemble des familles, et les résultats sont rapportés par famille. Le statu quo du bilan d'étape (« France tendancielle ») joue la famille du joueur sur la même graine | Sans cette règle, les seuils dépendent d'un choix de famille non écrit (risque N5) |
+| K3 | **Ordre du protocole.** Q-C1 et Q-C2 sont posées entre la révélation et l'écran de fin (§7), avant tout clic. L'événement `rejouer` de l'écran de fin ne compte que pour P0c. Seconde séance : la partie est close après la révélation, donc on remplace « il reprend sa sauvegarde » par « il rejoue ce monde (code de partie) ou commence une autre partie ». Pour l'événement `rejouer`, on remplace « nouvelle partie » par « autre monde », comme à l'écran de fin et dans Q-C1 | Le bloc Steam et les boutons ne doivent pas influencer P0b ; vocabulaire unique |
+| K4 | **Famille des testeurs.** Choix libre, sans présélection, comme pour le public. La famille est lue dans le journal et écrite dans le rapport des testeurs (données de test locales, avec consentement ; l'ADR 0006, point 11, vise la télémétrie publique : `conformite` et `neutralite` le confirment). Aucun critère par famille, car l'effectif est trop petit | Lire un échec de P0a ou de P11 en connaissant la famille jouée |
+| K5 | **Calibrage du statu quo, chemin critique de la démo.** L'écran des objectifs affiche les seuils et « environ 1 monde sur 5 ». La campagne de calibrage (200 graines, 36 mois) reste donc dans le J1, même si les campagnes d'évaluation passent au J1b. La démo publique n'affiche que des seuils calculés dans les conditions de validité. Un seuil provisoire, calculé avant la levée de P1, n'est jamais montré au public | Aucun chiffre provisoire présenté comme une règle |
+| K6 | **Signal de fumée, sans seuil.** Fréquence des cartes D3 et D8 par robot, avec et sans C2 (§10.1, décision 6) | C2 ne doit pas multiplier les cartes |
+
+**Verdict sur les critères v3 : À CORRIGER** (K1 à K6). Le champ `validation.directeur_jeu` passe à
+`a_corriger`. Je validerai la v4 si K1 à K5 y sont repris. K6 peut rester dans le plan de la campagne de fumée.
+
+---
+
+## 11. Périmètre « drame » de la démo (tâche J1-DJ3)
+
+- Auteur : `directeur-jeu` (version du prompt 2, références du genre), 2026-12-14.
+- Statut : décisions de l'humain, mises en forme et bornées ici. Structure à écrire par `designer-evenements`
+  (`content/evenements/`), textes par `narrative-designer`, relecture par `neutralite` et `conformite`.
+- **Décisions de l'humain** :
+  - une dizaine d'événements à choix passent du J2 à la démo ;
+  - une grève ;
+  - un scandale ou une démission possible pour la ministre des Comptes publics, Aurélie Vantrenne (ADR 0006,
+    point 18) ;
+  - des étiquettes de prudence regroupées : une mention discrète par écran, le détail dans « Pourquoi ce
+    chiffre ? ».
+- Le gel du 15 février 2027 ne bouge pas.
+
+### 11.1 Intention et règles communes
+
+**Intention.** La démo raconte aujourd'hui une année de budget. Elle doit raconter **une histoire différente
+à chaque partie** (Paradox) :
+- des imprévus déclenchés par l'état du pays ;
+- une ministre qui a un caractère ;
+- des promesses qui engagent (Suzerain).
+
+Chaque histoire reste explicable par la cascade des causes (Democracy 4). Le test : après sa partie, le joueur
+raconte « ma ministre a sauté en avril » ou « la grève de janvier m'a fait reculer », pas seulement « j'ai
+monté la CSG ».
+
+**Règles communes**, pour tous les événements :
+
+1. **Aucun effet hors du moteur.** Un choix agit de l'une de ces façons :
+   - par une commande qui existe déjà : étude, brouillon de l'atelier, texte de loi, retrait d'une mesure,
+     option de décret ;
+   - par une ressource de jeu (`params/jeu/`) ;
+   - par un mécanisme couvert par une fiche validée.
+
+   Un choix sans effet calculable reste un choix de récit, présenté comme tel. Il n'apporte ni bonus ni malus
+   écrit.
+2. **Déclencheur public.** Le déclencheur ne lit que la vue publique : calendrier, publications, bandes des
+   conseillers, rejet prévu, état des textes et des ressources. Un tirage éventuel vient du flux
+   `evenements` du moteur (tirages indexés, A4a). Chaque événement a un délai minimal entre deux occurrences.
+3. **Symétrie.** Chaque événement a :
+   - soit un miroir (même probabilité, même ampleur, même coût dans la situation inverse) ;
+   - soit une règle de déclenchement qui ne dépend ni du sens d'une mesure, ni de la voie, ni de la famille.
+4. **Rythme.** Au plus **un événement à choix par mois**, en plus des décrets. Si deux déclencheurs tombent le
+   même mois :
+   - l'ordre de priorité du §11.3 s'applique ;
+   - l'autre événement attend le mois suivant si sa condition tient encore, sinon il tombe.
+
+   Visée : 4 à 6 événements par partie sur les 10 possibles, pour que deux parties diffèrent. Chaque événement
+   fait une pause (motif `evenement`) et se lit en moins d'une minute, ce que P7a doit tenir.
+5. **Coût visible.** Le bandeau de coût s'affiche pour chaque choix, comme pour toute action (P5). Aucun choix
+   n'est présélectionné.
+6. **Personnages.** Le seul personnage nommé est la ministre (ADR 0006, point 18). Les groupes, les syndicats et
+   les institutions (Cour des comptes, Haut Conseil des finances publiques, agences) sont nommés par leur
+   fonction, jamais par une personne réelle.
+
+### 11.2 Le socle : le système d'événements
+
+Ce socle n'est pas un événement, mais tout en dépend. **Coût : M à L, une fois.**
+
+Ce que le moteur expose (besoins de `dev-moteur`, schéma par `architecte`, ADR 0008 : YAML sans texte) :
+- l'état des événements : actif, en attente, délais minimaux, engagements en cours avec leur échéance ;
+- l'évaluation des déclencheurs sur la vue publique, à chaque avance de mois ;
+- le flux de tirages `evenements` ;
+- la commande « choisir l'option *k* de l'événement *e* », journalisée et rejouable ;
+- le motif de pause `evenement` ;
+- la lecture des conséquences d'un choix dans le bandeau, par le même calcul que l'atelier.
+
+**Coupe-circuit** : si le socle n'est pas fusionné le **18 janvier 2027** (4 semaines avant le gel, comme la
+règle de la ministre, ADR 0006, point 9), le drame se réduit à E3 (démission d'avril, §17.6 du design, déjà
+prévue) et à E4 sous sa forme de crise K3, si POL-004 est prête.
+
+### 11.3 Les dix événements
+
+Ordre de priorité de production. Le même ordre tranche les conflits d'un même mois.
+
+| # | Événement | Mois de la démo | Coût | Priorité |
+| --- | --- | --- | --- | --- |
+| E4 | Mobilisation sociale (grève) | 8 à 12 en général, dès le mois 4 si un texte est adopté en juillet | M | 1 |
+| E2 | Mise en cause de la ministre | 3 à 11 | S à M | 1 |
+| E3 | Démission de la ministre (suite d'E2, ou §17.6 en avril) | 11, ou un mois après E2 | S (règle déjà au §17.6) | 1 |
+| E1 | Rapport de la Cour des comptes sur les finances publiques | 2 | S | 1 |
+| E6 | Un groupe rallié demande une concession | 5 ou 6, pendant l'examen du budget ; ou pendant tout texte | M | 2 |
+| E7 | Recettes plus fortes ou plus faibles que prévu | 2, 5, 8, 11 (mois de résultats) | S à M | 2 |
+| E5 | Avis du Haut Conseil des finances publiques sur l'hypothèse | 5, après le dépôt | S | 2 |
+| E8 | Une agence de notation change sa perspective | 2, 5, 8, 11 | S | 3 |
+| E9 | Engagement public avant un décret salarial | 5 (avant D2) et 6 (avant D1) | L | 3 |
+| E10 | Fermeture d'un site industriel | 8 à 12 | M | 3 |
+
+**Ce qu'on coupe si le temps manque**, dans cet ordre :
+1. E10 ;
+2. E9 ;
+3. E8 ;
+4. E5.
+
+**Plancher** : le socle, plus E1, E2, E3, E4, E6 et E7, soit six événements. Sous ce plancher, la décision de
+couper revient à l'humain.
+
+**Ce qui tient avant le gel.** Les priorités 1 et 2 réutilisent des commandes et des publications qui existent
+ou sont déjà prévues au J1 : atelier, études, retrait, décrets, publications, ralliement de J1-C3, règle de la
+ministre du §17.6. Seuls E4 (sous sa forme simplifiée) et E9 demandent une règle nouvelle.
+- Estimation : environ 15 à 20 jours-agent pour les priorités 1 et 2, socle compris, répartis entre
+  `designer-evenements`, `narrative-designer`, `dev-moteur`, `dev-interface` et `qa`.
+- Condition : le socle commence la première semaine de janvier.
+
+#### E1 — Rapport de la Cour des comptes (mois 2, juillet 2027)
+
+- **Intention.** Premier imprévu de la partie, dans le tutoriel. Il apprend les études et le brouillon
+  d'octobre. Un constat extérieur sur les finances publiques ouvre l'année.
+- **Déclencheur.** Calendrier (mois 2). Le contenu se remplit à partir de la vue publique : déficit prévu par les
+  conseillers, comparé à la trajectoire de la base de référence, avec sa bande.
+- **Choix.**
+  1. Commander une étude sur une question de finances publiques (commande d'étude, sans capital, une place
+     d'étude).
+  2. Ouvrir le brouillon d'octobre maintenant (atelier, sans coût).
+  3. Prendre acte (aucun effet).
+- **Le moteur expose** :
+  - le déficit prévu et sa bande ;
+  - l'écart à la trajectoire de référence ;
+  - les commandes d'étude et de brouillon.
+- **Miroir.** Le constat se lit dans les deux sens (au-dessus ou au-dessous de la trajectoire), avec le même
+  texte à trous.
+- **Emprunt au genre.** Democracy 4 : un rapport rattaché à un chiffre lisible. Paradox : un événement de calendrier
+  qui annonce la saison du budget.
+
+#### E2 — Mise en cause de la ministre (mois 3 à 11)
+
+- **Intention.** Donner un visage et une fragilité au gouvernement. Le joueur choisit entre loyauté et sécurité.
+- **Déclencheur.**
+  - Tirage mensuel du flux `evenements`, avec une probabilité commune (`params/jeu/`, `hypothese_de_jeu`).
+  - La probabilité ne dépend ni de la famille, ni de la voie, ni du trait de la ministre, ni de sa politique.
+  - Au plus une fois par partie, et jamais le mois d'un vote budgétaire.
+- **Sujet.** Il est tiré dans la liste fermée du design (§17.1) : conflit d'intérêts, usage de fonds publics,
+  déclaration de patrimoine incomplète, cumul de fonctions. La mise en cause porte sur la **conduite** seulement,
+  jamais sur une opinion ou sur la politique menée.
+- **Choix.**
+  1. **La soutenir** : coût en capital politique (`params/jeu/`). Le risque reste ouvert : une suite E2b
+     (« nouvelles révélations ») peut tomber dans les 3 mois, avec la même probabilité commune. Elle propose
+     les mêmes choix, à un coût plus élevé.
+  2. **La remplacer** : remaniement. Il coûte du capital (coût commun du remaniement, §17.1). La successeure ou
+     le successeur arrive avec l'autre trait (prudent ou volontariste, §17.6) et en prend la recommandation.
+  3. **Demander une enquête interne** : la décision est reportée d'un mois, sans coût. Le mois suivant, l'issue
+     est tirée par le même flux : sans suite, ou retour aux choix 1 et 2.
+- **Le moteur expose** :
+  - l'état de la ministre (en poste, trait, mise en cause ouverte) ;
+  - le coût de chaque choix ;
+  - le tirage de l'issue.
+
+  Un effet sur la popularité demande la fiche `POL-` de choc d'opinion non économique (§17.1). Sans elle,
+  validée au gel, l'effet porte **seulement sur le capital**. Ce sera écrit en « simplification de jeu »,
+  dans « Pourquoi ce chiffre ? ».
+- **Miroir.** Il n'y a pas d'événement inverse. La symétrie tient par l'indépendance : même probabilité et mêmes
+  choix pour toutes les familles et toutes les politiques. `conformite` contrôle le nom (aucun homonyme public).
+- **Emprunt au genre.** Crusader Kings : l'événement de personnage, avec l'enquête qui laisse planer le risque.
+  Suzerain : défendre quelqu'un engage pour la suite (E2b).
+
+#### E3 — Démission de la ministre (mois 11, ou suite d'E2)
+
+- **Intention.** Payer en avril un choix fait en octobre, ou la suite d'une affaire. C'est la scène que le
+  joueur racontera.
+- **Déclencheur.**
+  - Règle du §17.6 : le joueur a écarté la recommandation de la ministre, et son hypothèse n'est pas tenue à la
+    publication d'avril.
+  - Ou E2b : de nouvelles révélations, si le joueur a choisi de la soutenir. La démission tombe alors un mois
+    après.
+- **Choix.** Une démission ne se refuse pas. Le joueur choisit le profil du successeur parmi deux noms de la
+  réserve commune, avec le trait que fixe la règle. Si aucun choix ne change rien, l'écran ne présente qu'un
+  bouton « Nommer ». Il n'y a pas de faux choix.
+- **Le moteur expose** :
+  - la règle du §17.6 ;
+  - le calcul « l'hypothèse recommandée aurait-elle échoué ? » ;
+  - l'arrivée du successeur.
+
+  Aucun coût de ressource supplémentaire pour la démission du §17.6 (pas de double peine). Après E2b, le coût
+  est celui du remaniement.
+- **Miroir.** Même règle pour toutes les hypothèses et toutes les familles (§17.6, gain moyen nul).
+- **Emprunt au genre.** Suzerain : le personnage se souvient de ce qu'il avait recommandé. Paradox : une chaîne
+  sur plusieurs mois (octobre → avril).
+
+#### E4 — Mobilisation sociale : la grève (mois 8 à 12 en général)
+
+- **Intention.** La réforme a un prix dans la rue, pas seulement au Parlement. Le joueur choisit entre tenir,
+  amender et reculer.
+- **Deux formes, selon l'état de POL-004 au gel :**
+  - **K3 simplifiée**, si les sept assiettes et le calibrage A, B, C de POL-004 sont prêts. Le seuil est unique et
+    commun à toutes les bases. La forme de la mobilisation dépend de la base (grève, ou blocages et
+    manifestations), jamais de la mesure. Le reste suit la fiche.
+  - **Grève scénarisée**, sinon. Elle demande une fiche `JEU-` courte, relue par `neutralite`, qui remplace la
+    mention « K3 absent ».
+    - **Déclencheur** : l'entrée en vigueur d'une mesure dont la composante de rejet prévu dépasse un seuil
+      commun (`params/jeu/`, `hypothese_de_jeu`, fixé par `game-designer-equilibrage` avant toute partie). Ce
+      seuil est le même pour toutes les mesures et les deux sens. C'est le chiffre que le joueur a vu dans le
+      bandeau au dépôt.
+    - **Qui se mobilise** : les segments qui portent la plus grande part du rejet, lus dans la décomposition
+      publique du rejet prévu.
+    - **Forme** : une journée de grève et de manifestations, la même pour tous les segments, puisque les bases
+      ne sont pas construites.
+    - Le bandeau du dépôt l'annonce déjà : « Au-delà de ⟨seuil⟩, une mobilisation est probable. »
+- **Choix**, les mêmes dans les deux formes.
+  1. **Tenir** : coût en capital politique, par une fonction commune du rejet prévu (`params/jeu/`).
+  2. **Amender** : l'atelier s'ouvre avec la mesure préremplie ; un texte court s'applique, aux coûts
+     ordinaires.
+  3. **Suspendre** : retrait de la mesure. Un retrait coûte comme une adoption (design §6.1) : le moteur calcule le
+     rejet de ceux qui perdent au retrait.
+- **Le moteur expose** :
+  - la décomposition du rejet prévu par segment ;
+  - le seuil commun et l'état de la mesure ;
+  - les commandes « amender » et « retirer ».
+- **Limite.** Dans la forme scénarisée, la grève n'a **aucun effet sur la production**, car aucune fiche ne le
+  porte. C'est une « simplification de jeu », écrite dans « Pourquoi ce chiffre ? ». Avec K3, l'effet suit
+  POL-004.
+- **Miroir.** Le déclencheur ne lit que l'ampleur du rejet, quel que soit le sens de la mesure. Une baisse de
+  dépense qui fait des perdants mobilise comme une hausse d'impôt qui en fait autant.
+- **Emprunt au genre.** Democracy 4 : les groupes réagissent de façon prévisible une fois compris, et le seuil se
+  lit au dépôt. Suzerain : céder ou tenir engage les mois suivants.
+
+#### E5 — Avis du Haut Conseil des finances publiques (mois 5, après le dépôt)
+
+- **Condition.** La règle de l'hypothèse (§17.6) est livrée. Sinon, E5 sort de la démo.
+- **Intention.** Donner un second regard public sur le pari d'octobre, avant qu'il ne soit jugé.
+- **Déclencheur.** Dépôt du texte budgétaire, avec une hypothèse choisie. L'avis situe l'hypothèse par rapport à
+  la médiane des conseillers, sans adjectif : « au-dessus », « au niveau » ou « au-dessous ».
+- **Choix.**
+  1. Maintenir.
+  2. Revenir à l'hypothèse centrale. L'enjeu est recalculé par la règle du §17.6, le gain moyen reste nul, et ce
+     choix n'apporte aucune information nouvelle.
+  3. Commander une étude sur la croissance (place d'étude).
+- **Le moteur expose** : la position de l'hypothèse dans la distribution des conseillers (déjà au bandeau), et le
+  recalcul de l'enjeu.
+- **Miroir.** Même avis dans les deux sens.
+- **Emprunt au genre.** Suzerain : l'engagement public, mis à l'épreuve avant son échéance.
+
+#### E6 — Un groupe rallié demande une concession (mois 5 ou 6, et tout texte)
+
+- **Condition.** Le ralliement et les positions des groupes (J1-C3) sont livrés.
+- **Intention.** Négocier, pas seulement payer. C'est le cœur d'une Assemblée sans majorité.
+- **Déclencheur.** Un texte en examen pour lequel le joueur a rallié un groupe. La concession demandée est le
+  déplacement d'un levier du texte vers la position du groupe (POL-003, phase C). L'ampleur est fixée par la
+  même règle pour tous les groupes.
+- **Choix.**
+  1. **Accepter** : le texte est modifié par la commande d'amendement, et le rejet prévu est recalculé.
+  2. **Refuser** : le soutien du groupe est recalculé, et le décompte des voix prévu change.
+  3. **Contre-proposer la moitié** : coût en capital (`params/jeu/`) ; le groupe accepte ou non, par un tirage du
+     flux dont la probabilité dépend de la distance.
+- **Le moteur expose** :
+  - positions et distances ;
+  - la commande d'amendement ;
+  - le décompte des voix prévu avec sa bande.
+- **Miroir.** N'importe quel groupe, dans le sens de sa position. Une même distance donne la même demande.
+- **Emprunt au genre.** Suzerain : la négociation et la promesse. Democracy 4 : le groupe dit ce qu'il veut, et
+  pourquoi.
+
+#### E7 — Recettes plus fortes ou plus faibles que prévu (mois de résultats)
+
+- **Intention.** La bonne surprise est aussi un choix. C'est le pendant, côté recettes, de D3 (dépense) et de D8
+  (prix).
+- **Déclencheur.** Recettes publiées hors de la bande affichée juste avant la publication, dans un sens ou dans
+  l'autre (même règle que D3 et D8, §10.1, décision 6).
+- **Choix.**
+  1. Laisser jouer : aucun effet.
+  2. Préparer un texte rectificatif : atelier, coûts ordinaires.
+  3. Affecter l'écart, si la règle de C7 est prête : règle d'affectation.
+- **Le moteur expose** : les recettes publiées et leur bande, et la décomposition de l'écart par impôt dans la
+  cascade.
+- **Miroir.** Plus-values et moins-values, même seuil, mêmes choix.
+- **Emprunt au genre.** Democracy 4 : un chiffre qui bouge et sa cause en un clic. Paradox : un événement de
+  conjoncture.
+
+#### E8 — Une agence change sa perspective (mois de résultats)
+
+- **Intention.** Avertir avant K1, ou récompenser une trajectoire par un signal public, sans effet propre.
+- **Déclencheur.** Taux de l'OAT publié hors de sa bande, dans un sens ou dans l'autre.
+- **Choix.**
+  1. Présenter une trajectoire : brouillon d'un texte de programmation, ou C7 s'il est prêt.
+  2. Commander une étude sur la dette.
+  3. Ne rien dire.
+- **Le moteur expose** :
+  - le taux publié et sa bande ;
+  - le risque de tension prévu par les conseillers (fiche `FIN-` de K1).
+
+  L'agence elle-même **n'a aucun effet** : aucune fiche ne modélise la notation. C'est écrit dans « Pourquoi
+  ce chiffre ? ».
+- **Miroir.** Perspective abaissée ou relevée, même seuil.
+- **Emprunt au genre.** Hearts of Iron : l'alerte qui précède la crise et laisse le temps de se préparer.
+
+#### E9 — Engagement public avant un décret salarial (mois 5 et 6)
+
+- **Condition.** Une règle d'engagement est écrite et validée avant le 18 janvier. Sinon, E9 sort.
+- **Intention.** Une promesse qu'on paie plus tard.
+- **Déclencheur.** Calendrier : un mois avant D2, puis un mois avant D1. Les deux parties d'une négociation
+  présentent leur demande dans le même événement, l'une à la hausse, l'autre au maintien.
+- **Choix.**
+  1. S'engager sur l'option de l'une.
+  2. S'engager sur l'option de l'autre.
+  3. Ne pas s'engager.
+- **Engagement.** Un engagement est un état du moteur, avec son échéance. Ne pas le tenir au décret coûte du
+  capital, selon une règle commune à tous les engagements (`params/jeu/`). Le tenir ne rapporte rien de plus que
+  l'option elle-même : sans contrepartie, s'engager n'est jamais dominant. La contrepartie reste à définir avec
+  `game-designer-systemes`. Sans elle, E9 n'est qu'un choix de récit.
+- **Miroir.** Les deux demandes sont dans le même événement.
+- **Emprunt au genre.** Suzerain : la promesse dont on se souvient.
+
+#### E10 — Fermeture d'un site industriel (mois 8 à 12)
+
+- **Condition.** La carte « ce qui a bougé » montre l'emploi par département.
+- **Intention.** Ramener la carte au centre, avec un visage local.
+- **Déclencheur.** Emploi publié en baisse hors de la bande dans un département.
+- **Choix.** Ils sont nationaux, puisque le J1 n'a pas de production régionale :
+  1. Médiation : capital seul, effet de récit.
+  2. Inscrire une enveloppe d'investissement public au prochain texte.
+  3. Ne rien faire.
+- **Miroir.** Ouverture d'un site, sur une hausse hors de la bande.
+- **Emprunt au genre.** Victoria : l'événement local qui donne chair à une statistique.
+- **Coupé en premier**, parce que ses choix n'ont pas d'effet local.
+
+### 11.4 Étiquettes de prudence (règle pour `ux-designer`)
+
+Les étiquettes « effet mécanique », « calibré, non validé », « simplification de jeu » et « biais connu » ne
+s'empilent plus sur les chiffres. La règle :
+
+1. **Une seule mention par écran.**
+   - Elle est discrète : une ligne de texte, pas d'icône seule, contraste AA, toujours visible, jamais au
+     survol.
+   - Elle a toujours la même place, par exemple en pied de la zone des chiffres.
+   - Elle ne paraît que si l'écran montre au moins un chiffre qui porte une réserve.
+   - Elle nomme la réserve dominante de l'écran, puis renvoie au détail. Gabarit :
+     « ⟨Effets mécaniques seulement⟩ : précautions de lecture dans « Pourquoi ce chiffre ? » ».
+   - Elle s'ouvre au clic ou au clavier sur la liste des chiffres de l'écran, avec la réserve de chacun.
+2. **Le détail est au premier niveau de « Pourquoi ce chiffre ? »**, en tête, avant la cascade :
+   - le statut du chiffre ;
+   - la phrase de la réserve ;
+   - le lien vers la fiche.
+
+   Il est donc toujours à un clic du chiffre, ce qui tient P4b (au plus 3 clics du tableau de bord).
+3. **Ce que la règle ne déplace pas :**
+   - **un biais affiché au titre de R1** (design §11.4). C'est une condition d'exposition de la neutralité, pas
+     une étiquette. Sa forme courte reste **là où le chiffre se lit**, et son détail va dans « Pourquoi ce
+     chiffre ? » ;
+   - l'état d'un levier ou d'un nœud fermé (`demo.levier.*`, `demo.noeud.*`), qui explique une commande
+     désactivée ;
+   - les phrases « Simplification de jeu » qu'`institutions-fr` a placées sur une procédure (49.3, loi
+     spéciale), qui décrivent une règle et pas un chiffre ;
+   - les mentions de l'écran de fin et de la page Méthode.
+4. **Neutralité.**
+   - La mention et ses phrases sont les mêmes quels que soient le levier, le sens, la voie et la famille.
+   - Une réserve ne disparaît jamais d'un chiffre parce qu'elle gênerait sa lecture.
+   - `neutralite` valide la forme. Elle peut demander de remonter une réserve au niveau du chiffre, jamais
+     d'en retirer une.
+5. **Contrôle** (`qa`) :
+   - au plus une mention par écran ;
+   - tout chiffre qui porte une réserve l'a au premier niveau de « Pourquoi ce chiffre ? » ;
+   - les biais au titre de R1 restent affichés au chiffre.
+
+### 11.5 Ce que ce périmètre emprunte au genre, et ce qui lui manque encore
+
+| Référence | Emprunté | Manque encore (après la démo) |
+| --- | --- | --- |
+| Paradox | Événements déclenchés par l'état du pays (E1, E4, E7, E8, E10) ; chaînes sur plusieurs mois (E2 → E2b → E3 ; octobre → avril) ; histoire différente d'une partie à l'autre, avec 4 à 6 événements sur 10 | Modificateurs temporaires affichés avec leur durée (un engagement d'E9 en serait le premier) ; plusieurs personnages avec traits et loyauté (J3) |
+| Democracy 4 | Chaque déclencheur est un chiffre public, et sa cause est à un clic ; groupes aux réactions prévisibles (seuil de mobilisation lu au dépôt) | Graphe des causes visible d'un coup d'œil, au-delà de la cascade d'un chiffre |
+| Suzerain | Défendre ou lâcher la ministre ; le pari d'octobre jugé en avril ; la concession au groupe rallié (E6) | Des personnages qui se souviennent d'une promesse au-delà d'un événement : c'est la règle d'engagement d'E9, à écrire |
+
+### 11.6 Effet sur les critères de plaisir
+
+- **P0b et S2.** La question Q-C2 (« Qu'est-ce qui vous donnerait envie d'y revenir ? ») dira si les événements
+  comptent. `panel-joueurs` le lit avant les testeurs : pour chaque profil, quel événement il raconte après sa
+  partie.
+- **P7a et P8.** Un événement au plus par mois, lisible en moins d'une minute. Les mois 8 à 12 gagnent E4, E7 et
+  E8, ce qui réduit le risque de temps mort.
+- **P5.** Chaque choix a son bandeau, et E4 est annoncé au dépôt.
+- **P11.** Aucun déclencheur ne lit le sens d'une mesure ni la famille. `neutralite` relit chaque événement avant
+  qu'il soit `valide`.
+- À ajouter à la v4 des critères : les événements reçus par partie, par robot et par famille, rapportés sans seuil
+  dans la campagne de fumée.
+
+### 11.7 Besoins à relayer (par le manager)
+
+| Agent | Besoin |
+| --- | --- |
+| `designer-evenements` | Structure des 10 événements dans `content/evenements/`, dans l'ordre de priorité : déclencheurs, délais, choix, suites, fiche de symétrie |
+| `narrative-designer` | Textes, dont la ministre (E2, E3), avec les mots descriptifs du §11.1 |
+| `dev-moteur`, `architecte` | Socle du §11.2 avant le 18 janvier 2027 ; commandes amender et retirer ; flux `evenements` |
+| `game-designer-systemes`, `game-designer-equilibrage` | Fiche `JEU-` de la grève scénarisée ; seuil commun ; coûts de soutien, de remaniement et de contre-proposition (`params/jeu/`) ; règle d'engagement d'E9 |
+| `politologue` | Fiche `POL-` du choc d'opinion non économique (E2), si elle tient avant le gel ; positions des groupes pour E6 (J1-C3) |
+| `ux-designer` | Règle du §11.4 ; motif de pause `evenement` ; place des événements dans le tutoriel (E1 au mois 2) |
+| `neutralite`, `conformite` | Relecture de chaque événement ; contrôle du nom de la ministre et des successeurs ; forme des étiquettes (§11.4) |
+| `panel-joueurs` | Chaque démo interne lue sous les 4 profils, avec la question « quel événement racontez-vous ? » |
+| `manager` | ROADMAP : 10 événements, la grève et la ministre passent du J2 au J1 ; coupe-circuit du 18 janvier ; ordre de coupe du §11.3 |
+
+**Verdict sur ce périmètre : PLAN VALIDÉ**, sous trois conditions :
+- le socle est fusionné avant le 18 janvier 2027 ;
+- l'ordre de coupe est respecté ;
+- aucun événement n'entre sans la relecture de `neutralite`.
