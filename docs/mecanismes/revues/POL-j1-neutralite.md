@@ -253,3 +253,133 @@ Corrections non bloquantes, dans les fiches :
 | M1 à M3 | politologue, verificateur-sources | Poids égaux par section, libellés par la perte, 1963 hors section C, canaux des formes sourcés | calibrage de σ ; phase D |
 | S1 | politologue, data-engineer | Un seul critère de classement ; UDR en `droite` faute de source contraire ; variante obligatoire | `validee` de POL-003 |
 | S2 à S4 | politologue, directeur-jeu, data-engineer | Position de `divers` tirée des scrutins ; résultats par voie pour chaque variante ; page archivée | phase C |
+
+---
+
+## Deuxième passage (J1-N-POL2, 2026-12-15, fiches du commit d3ea2d0)
+
+**Verdict global : réserve S1 levée ; réserve P1 levée sur la forme, maintenue sur la valeur de α** (elle bloque
+le passage de POL-001 à `validee` et toute campagne qui compte pour R1, R2 ou R7, comme l'encadré de la fiche le
+dit déjà ; elle ne bloque ni B3 ni la PR du J1 tant que la fiche reste `brouillon` avec α = 0 déclaré). Aucune
+nouvelle réserve bloquante.
+
+| Fiche | Verdict du deuxième passage |
+| --- | --- |
+| POL-001 | **P1 levée sur la forme** ; maintenue sur la valeur (bloquante pour `validee`) ; réserves non bloquantes P1-a à P1-c ; P2 à P4 acceptées comme limites connues |
+| POL-002 | **OK** (Q1 traitée) |
+| POL-003 | **OK, S1 levée** ; réserves non bloquantes S1-a à S1-c (vérifications de la table) |
+| POL-004 | **OK** (appel déterministe neutre ; M1 à M3 traitées) ; deux précisions (M5, M6) |
+
+### POL-001 : équation 1 bis
+
+**Forme : conforme, P1 levée sur la forme.** Le terme `α · ΔS · c_i` est le même pour une hausse et une baisse du
+déficit ; le test « miroir du solde » le vérifie au bit près pour tout α ; α est un paramètre `monde`, tiré dans
+le monde caché et dans chaque membre, donc la médiane des conseillers portera l'incertitude au lieu de la
+trancher. L'encadré, les limites et le tableau B3 / phase C disent exactement ce qui reste. La valeur α = 0 de la
+phase B reste une asymétrie connue, non sourcée : c'est ce qui maintient la réserve sur la valeur.
+
+**Faut-il permettre α < 0 ? Non par défaut ; la rédaction actuelle convient.** α mesure la perception du solde
+**en lui-même**, comme une charge ou un allègement futur. Les gains d'une expansion (emploi, revenus) et les pertes
+d'une consolidation (effet récessif) passent déjà par `Δ_i` dans la fenêtre `[d, d + h]` de la phase C. Une
+borne basse négative compterait deux fois ces effets de revenu, dans un seul sens. La borne α_bas = 0, « sauf
+source qui établit une perception inverse » du solde lui-même, net des effets de revenu, est donc neutre.
+
+**P1-a (non bloquante), la clé par adulte n'est pas neutre entre publics.** Avec `c_i = a_i / Σ w a`, chaque adulte
+porte la même part de `ΔS` en euros, rapportée à son revenu : la perception relative du solde est la plus forte
+pour les bas revenus (jusqu'au plancher `Y_min`) et la plus faible pour les hauts revenus. C'est une hypothèse
+d'incidence (une dette remboursée par une capitation), et elle change le coût relatif des voies : une baisse
+d'impôt non financée concentrée sur les hauts revenus fait percevoir une perte surtout aux ménages modestes ; une
+consolidation par une hausse d'impôt sur les hauts revenus fait percevoir un gain surtout aux ménages modestes.
+« Dette par habitant » est un cadrage courant du débat public, mais ce n'est pas une source sur la perception.
+**Correction** : clé par défaut **proportionnelle au revenu** (`c_i = a_i max(Y_i, Y_min) / Σ_k w_k a_k max(Y_k, Y_min)`,
+à écrire exactement par politologue), qui donne à chaque foyer le même terme relatif et n'ajoute aucune hypothèse
+de répartition ; la clé par adulte devient une variante de sensibilité des robots (résultats par voie), ou la
+clé par défaut si une source sur la perception la soutient.
+
+**P1-b (non bloquante, condition d'activation).** α > 0 ne doit entrer **que dans le même lot** que la fenêtre
+`[d, d + h]` avec comportements, prix et emploi (`J1-C3`). Activé plus tôt, avec un `Δ_i` encore mécanique, il
+ferait payer à une expansion la charge perçue de la dette sans lui créditer ses effets de revenu, et
+n'imputerait pas à une consolidation ses effets récessifs : une asymétrie dans l'autre sens. Ajouter cette
+condition au tableau B3 / phase C.
+
+**P1-c (non bloquante), forme de la distribution.** La fiche annonce une triangulaire sur `[0 ; α_haut]` sans dire
+où est le mode. C'est le mode qui fixe la médiane des conseillers, donc le coût affiché : mode en 0, il rejoue
+l'illusion fiscale ; mode en α_haut, la sanction des déficits. Le mode doit être justifié par une source ; à
+défaut, une triangulaire symétrique (mode au milieu), écrite comme choix d'ignorance. Les sources citées pour
+α_haut mesurent des effets électoraux, pas un coefficient de perception dans cette unité : la conversion doit être
+écrite (méthode et calcul) ou α_haut reste `hypothese_de_jeu` avec sa fourchette.
+
+**P2 à P4 : acceptées comme limites connues.** P2 a sa barrière (aucun levier de prestations ou de CSG avant `Y`
+complet, `Y_min` sourcé et le test des déciles) ; P3 a son test de couverture, qui interdit d'offrir un levier à
+rejet nul par omission ; P4 est traité en partie par la suppression du plafond par foyer (une seule saturation, dans
+la conversion), le jugement de `u` sur des pertes concentrées des deux côtés restant en phase C. Le cas type
+chiffré, les nouvelles propriétés (proportionnalité, miroir du solde, couverture) et les trois faits affichés au
+joueur sont conformes.
+
+### POL-002
+
+**OK.** « Coefficients sourcés » ; l'évaluation du pays (dont la dette) précède toute campagne qui compte pour R1,
+R2 ou R7 ; la décomposition « usure du mandat / vos mesures » est descriptive. « État de grâce » reste dans la
+fiche ; à l'écran, « usure du mandat » et « période qui suit l'élection » conviennent.
+
+### POL-003 : critère unique et table
+
+**S1 levée.** Le critère de l'accord électoral est supprimé ; un seul critère, dans un ordre fixe pour tous
+(ParlGov, sinon CHES, sinon orientation déclarée publiée au Journal officiel) ; l'UDR va à `droite` par la règle 2
+faute de classification ; la variante V1 (UDR en `droite_nationale`) et la variante V2 (voix du premier tour, une
+règle unique pour les deux alliances de 2024) sont obligatoires, avec des résultats par voie. La table de l'annexe
+somme bien à 577 (161, 120, 87, 67, 64, 39, 0, et 39 pour `divers`).
+
+Vérifications à faire avant `validee` (non bloquantes, `verificateur-sources` et `politologue`) :
+
+- **S1-a, codes ParlGov de chaque parti.** La colonne est « à vérifier ». Point sensible : ParlGov distingue
+  « démocratie chrétienne » et « conservateurs », que la correspondance fusionne vers `droite`. Si le Mouvement
+  démocrate y est codé démocrate-chrétien (héritage de l'UDF), la règle l'enverrait en `droite`, pas en
+  `centre_liberal` (écart de 37 sièges). La règle s'applique alors **sans exception** : si le résultat paraît
+  faux, on change la correspondance des familles pour tous les partis, jamais le classement d'un seul groupe.
+  Même contrôle pour Horizons (parti récent) et pour la France insoumise.
+- **S1-b, correspondance complète.** ParlGov a d'autres familles (agrarien, enjeu unique, sans famille), et
+  aucune n'est l'équivalent de `souverainistes`. Écrire ce que deviennent ces familles (passage à CHES, puis à la
+  règle 2), et écrire dans la fiche que `souverainistes` ne peut recevoir de sièges que par la règle 2 : un parti
+  souverainiste classé par ParlGov ou CHES irait ailleurs. Sans effet sur la répartition de 2024 (aucun groupe
+  concerné), mais avec un effet possible sur V2 (nuance « droite souverainiste » du ministère, à vérifier) et sur
+  le modèle de vote du J3.
+- **S1-c, règle 3 appliquée à chaque groupe.** La règle « sans parti majoritaire → `divers` » est appliquée à
+  LIOT ; elle doit l'être de la même façon, chiffres à l'appui, à GDR (part des membres du PCF), à Horizons &
+  Indépendants et à LFI-NFP. Ajouter à l'annexe le nombre de membres du parti principal de chaque groupe.
+
+L'écran de lancement (sièges, voix manquantes, groupes à rallier au minimum pour chaque famille, phrase
+« Simplification de jeu » sur la dissolution) est descriptif et conforme.
+
+### POL-004 : appel déterministe
+
+**OK, le choix est neutre.** Le seuil `σ*` est unique, caché, le même pour toutes les bases, toutes les mesures et
+les deux sens ; l'appel ne dépend que de `J_b` ; il n'y a plus de tirage propre à un mois ; le risque affiché `k_b`
+sur 30 vient des conseillers, sans monde caché (test d'aveuglement). La perte d'imprévu est écrite comme
+simplification, avec la règle réelle remplacée. Retarder K3 jusqu'aux sept assiettes est acté.
+
+- **M5 (précision), réarmement.** Un appel par franchissement : une base déjà au-dessus de `σ*` ne rappelle pas
+  quand on lui ajoute des pertes. La règle est la même pour toutes les bases, mais elle ouvre un abus symétrique,
+  « concentrer les pertes sur une base déjà mobilisée ». L'ajouter à la liste de `testeur-de-jeu` (design §13.3).
+- **M6 (vocabulaire du bandeau).** Avec `k_b = 1`, « près du seuil de mobilisation » surestime le risque. Écrire
+  simplement : « ⟨k_b⟩ conseillers sur 30 prévoient un appel à mobiliser des ⟨base⟩ après ce texte. »
+- **M1 à M3 : traitées.** Poids de 1/2 par section, sections nommées par ce que la base perd, 1963 sorti des
+  contre-exemples et gardé comme donnée, assiettes corrigées seulement avec une source et écart restant publié,
+  canaux des formes à sourcer. La forme « blocages et manifestations (au sens de la campagne publique) » des
+  organisations patronales est acceptable tant que son canal de coût est sourcé (M3).
+
+### Vocabulaire
+
+Les corrections du premier passage sont faites (« cadeau », « le mal est fait », « effet honnête », « réformes
+dans l'autre sens », « faibles »). Rien de nouveau à signaler.
+
+### Corrections attendues (deuxième passage)
+
+| Réf. | Destinataire | Correction | Avant |
+| --- | --- | --- | --- |
+| P1 (valeur) | politologue, eco-macro, verificateur-sources | Fourchette sourcée de α | `validee` de POL-001 ; campagnes R1, R2, R7 |
+| P1-a | politologue | Clé proportionnelle au revenu par défaut ; clé par adulte en variante, ou sourcée | phase C |
+| P1-b | politologue, architecte | α > 0 seulement avec la fenêtre à comportements (`J1-C3`) | phase C |
+| P1-c | politologue | Mode de la triangulaire justifié ; conversion d'α_haut écrite | phase C |
+| S1-a à S1-c | verificateur-sources, politologue | Codes ParlGov vérifiés, règle appliquée sans exception ; familles non correspondantes et `souverainistes` ; règle 3 chiffrée pour chaque groupe | `validee` de POL-003 |
+| M5, M6 | testeur-de-jeu, ux-designer | Abus « base déjà mobilisée » ; texte du bandeau | phase D |
