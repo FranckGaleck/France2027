@@ -53,7 +53,8 @@
   - id: brender-drazen-2006-wp
     page: >-
       tableau 2 (p. 41 du PDF), colonnes 2 et 5 ; tableau 6 (p. 45), colonnes 1 et 4 ; tableau 7 (p. 46), colonnes 1
-      et 3 ; tableau 5 (p. 44) et p. 15 imprimée
+      et 3 ; tableau 5 (p. 44) ; définitions p. 10, 11, 29 et 30 imprimées ; tableaux A-2 et A-3 (p. 36-39 du PDF) et
+      tableau 1 (p. 40 du PDF) pour x̄
   - id: barro-1974
   - id: buchanan-wagner-1977
   - id: alesina-perotti-tavares-1998
@@ -66,22 +67,33 @@
   verifie_par: null
   verifie_le: null
   note: >-
-    Réserve P1 (neutralité ; forme levée, valeur traitée par la tâche J1-B1d, levée à prononcer par neutralite).
-    Règle P1-c de POL-001 appliquée telle qu'écrite avant la lecture des coefficients. alpha_bas = 0 : signe appuyé
-    par Alesina et al. 1998 (les consolidations ne sont pas sanctionnées), Bansak et al. 2021 (préférence déclarée
-    pour l'austérité) et Brender et Drazen 2006 (aucun groupe de pays où le déficit aide à la réélection) ; borne
-    de l'illusion fiscale (Buchanan et Wagner 1977). alpha_haut : le rapport beta_solde / beta_revenu de Brender et
-    Drazen 2006, dans l'échantillon fixé par la règle (pays développés), n'a pas de borne haute finie à 90 % : le
-    coefficient de la croissance y est négatif et non significatif (- 3,077, p = 0,615 ; - 0,092, p = 0,988). Repli
-    écrit de la règle : alpha_haut = 1, équivalence ricardienne (Barro 1974), en hypothèse de jeu. Mode 0,5 : milieu
-    de [0 ; 1], choix d'ignorance de la règle P1-c (aucune source ne situe la perception moyenne). Contrôle (non
-    utilisé pour la valeur) : seul échantillon où le rapport est borné, démocraties anciennes, échantillon élargi
-    (tableau 6, colonne 4) : 0,72, intervalle à 90 % [0,08 ; 3,71] par les bornes des deux coefficients ; le mode
-    0,5 est dans cet intervalle. ACTIVATION (P1-b) : alpha > 0 n'entre en jeu que dans le même lot que la fenêtre à
-    comportements, prix et emploi de J1-C3, qui fournit aussi la variation du solde (FIN-). Jusqu'à la fusion de ce
-    lot, le moteur ne fournit pas la variation du solde au terme 1 bis : la valeur tirée de alpha reste sans effet,
-    et l'asymétrie de la phase B (une hausse du déficit n'est pas perçue) demeure, avec la mention « réserve P1 ».
-    POL-001 ne passe pas validee avant la levée de P1 par neutralite.
+    P1 levée sur la valeur par neutralite (tâche J1-N4, docs/neutralite/revue-alpha-p1.md) ; réserve d'exposition
+    P1-d, BLOQUANTE : le rejet prévu n'est pas montré au public avant la fusion de J1-C3 et la campagne appariée
+    (valeur inscrite, V-alpha0, V-haute). Règle P1-c de POL-001 appliquée telle qu'écrite avant la lecture des
+    coefficients ; valeur inscrite inchangée. alpha_bas = 0 : signe appuyé par Alesina et al. 1998 (les
+    consolidations ne sont pas sanctionnées), Bansak et al. 2021 (préférence déclarée pour l'austérité) et Brender
+    et Drazen 2006 (aucun groupe de pays où le déficit aide à la réélection) ; borne de l'illusion fiscale (Buchanan
+    et Wagner 1977). alpha_haut : la source ne borne pas alpha_haut. Dans les pays développés (échantillon fixé par
+    la règle), le solde pèse sur la réélection et la croissance n'y a pas d'effet mesurable (GDPPC_gr - 3,077,
+    p = 0,615 ; - 0,092, p = 0,988), et ce rapport est compatible avec des valeurs supérieures à 1. Le plafond 1 est
+    un choix théorique (équivalence ricardienne, Barro 1974), en hypothèse de jeu ; les données ne le soutiennent
+    pas, elles vont du côté d'un alpha >= 1. Mode 0,5 : milieu de [0 ; 1], choix d'ignorance de la règle P1-c.
+    UNITÉS (J1-VS3) : BALCH_term est une variation de niveau du solde de l'administration centrale en points de PIB
+    (moyenne des années -1 et -2 moins moyenne des années -3 et -4, année d'élection exclue : fenêtre fixe de quatre
+    ans) ; GDPPC_gr est une croissance annuelle moyenne sur x années en fonction. Le rapport beta_solde / beta_revenu
+    sous-estime alpha d'un facteur d'environ x, que la source ne donne pas. x̄ = 4 ans, hypothèse de jeu dérivée de
+    la source : médiane des 157 écarts entre élections successives des 23 pays développés du tableau A-3 (164 et 180
+    élections, comme au tableau 1) ; moyenne 4,16 sur tous les écarts, 3,68 sur les écarts de 5 ans au plus ;
+    médiane 4 aussi sur les 74 pays. x̄ ne sert qu'à la variante haute. Contrôle (non utilisé pour la valeur) : seul
+    échantillon où le rapport est borné, démocraties anciennes, échantillon élargi (tableau 6, colonne 4) : 0,72
+    (environ 2,9 converti par x̄) ; borne par les extrêmes des coefficients [0,08 ; 3,71] (pas un intervalle à 90 %
+    du rapport ; à titre indicatif, covariance supposée nulle : delta [- 0,03 ; 1,47], Fieller [0,13 ; 2,36]).
+    VARIANTES DES ROBOTS (condition C2, plan apparié sur les mêmes graines et les mêmes mondes, seul le tirage
+    d'alpha change) : V-alpha0, alpha = 0 fixe, pour mesurer, sans faire échouer le critère ; V-haute, triangulaire
+    [0 ; 14,84] (x̄ x 3,71), mode 7,42 par la même règle. ACTIVATION (P1-b) : alpha > 0 n'entre en jeu que dans le
+    même lot que la fenêtre à comportements, prix et emploi de J1-C3, qui fournit aussi la variation du solde
+    (FIN-). Jusque-là, le moteur ne fournit pas la variation du solde au terme 1 bis : la valeur tirée de alpha
+    reste sans effet, et l'asymétrie de la phase B demeure, avec la mention « réserve P1 ».
 - id: politique.opinion.horizon_rejet
   libelle: Horizon h sur lequel la variation de revenu d'une mesure est perçue, à partir de sa date d'effet
   unite: annees

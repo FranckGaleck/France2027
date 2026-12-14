@@ -1670,27 +1670,39 @@
   titre: 'How Do Budget Deficits and Economic Growth Affect Reelection Prospects? Evidence from a Large Cross-Section of Countries (version de travail)'
   url: https://ageconsearch.umn.edu/record/275705/files/13-2006.pdf
   type: article
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-14'
   note: >-
     Foerder Institute for Economic Research et Sackler Institute of Economic Studies (Tel Aviv), Working Paper n° 13-2006,
     août 2006, 56 pages ; copie AgEcon Search, SHA-256 e2d5c76d11aaae74f9c71251c33af4287435372195b388c735c9c47dff214bb9.
-    Texte lu par verificateur-sources le 2026-12-14 (tâche J1-V1 : p. 15 et tableau 5, relevés dans la note de
-    brender-drazen-2008), retéléchargé et relu par politologue le 2026-12-14 (tâche J1-B1d), même empreinte. Les
-    coefficients des tableaux 2, 6 et 7 ci-dessous n'ont été relevés que par politologue : statut a_verifier jusqu'à
-    leur contrôle. Version de travail de brender-drazen-2008 (AER 98(5), texte publié
-    non ouvert) : ses grandeurs ne valent pas pour l'article publié sans relecture. Échantillon de 74 pays,
-    1960-2003, modèles probit de la réélection. Relevés utilisés par POL-001 (valeur de α, règle P1-c) : tableau 2
-    (p. 41 du PDF), colonnes 2 et 5 (pays développés, échantillons étroit et élargi) : BALCH_term 11,339 (p = 0,026)
-    et 7,172 (p = 0,108) ; GDPPC_gr − 3,077 (p = 0,615) et − 0,092 (p = 0,988). Tableau 6 (p. 45 du PDF), colonnes 1
-    et 4 (démocraties anciennes) : BALCH_term*old 10,709 (p = 0,018) et 7,392 (p = 0,042) ; GDPPC_gr*old 6,330
-    (p = 0,170) et 10,204 (p = 0,011). Tableau 7 (p. 46 du PDF), colonnes 1 et 3 (démocraties anciennes et
-    développées) : GDPPC_gr − 1,128 (p = 0,850) et 0,818 (p = 0,887). Tableau 5 (p. 44 du PDF) et texte p. 15
-    imprimée : + 1 point de solde de l'administration centrale rapporté au PIB sur le mandat = + 2,92 à 4,72 points
-    de probabilité de réélection selon le groupe et l'échantillon (« 3-4.5 » dans le texte) ; effet de la
-    croissance non significatif à 10 % dans les pays développés. Seules les valeurs p sont publiées, ni les écarts
-    types ni les covariances. Ce sont des effets sur la probabilité de réélection, pas une perte perçue par foyer.
+    Texte lu par verificateur-sources le 2026-12-14 (tâche J1-V1 : p. 15 et tableau 5) ; retéléchargé et relu par
+    politologue (tâche J1-B1d) ; coefficients, valeurs p, pages, rapport 0,72 et borne [0,08 ; 3,71] contrôlés par
+    verificateur-sources le 2026-12-14 (tâche J1-VS3, PDF ouvert, même empreinte) : tous exacts. Version de travail de
+    brender-drazen-2008 (AER 98(5), texte publié non ouvert) : ses grandeurs ne valent pas pour l'article publié sans
+    relecture. Échantillon de 74 pays, 1960-2003, modèles probit de la réélection du chef de l'exécutif.
+    DÉFINITIONS (corrigées après J1-VS3) : BALCH_term = moyenne du solde de l'administration centrale (en points de
+    PIB) des années -1 et -2 avant l'élection, moins celle des années -3 et -4, année d'élection exclue (p. 10
+    imprimée ; annexe I, p. 29 imprimée) : fenêtre fixe de quatre ans, variation de niveau. GDPPC_gr = croissance
+    annuelle moyenne du PIB réel par habitant sur les x années en fonction du dirigeant (p. 11 et p. 30 imprimées) ;
+    la source ne donne pas x. Les deux variables ne sont pas dans la même unité : le rapport de leurs coefficients
+    sous-estime le poids d'un point de solde rapporté à un point de niveau de revenu d'un facteur d'environ x. Les
+    notes des tableaux disent « deficit », mais le signe est celui du solde : un coefficient positif de BALCH_term
+    veut dire qu'un solde amélioré aide à la réélection (p. 11 imprimée). Relevés utilisés par POL-001 (valeur de
+    alpha, règle P1-c) : tableau 2 (p. 41 du PDF), colonnes 2 et 5 (pays développés, échantillons étroit et élargi) :
+    BALCH_term 11,339 (p = 0,026) et 7,172 (p = 0,108) ; GDPPC_gr - 3,077 (p = 0,615) et - 0,092 (p = 0,988).
+    Tableau 6 (p. 45 du PDF), colonnes 1 et 4 (démocraties anciennes) : BALCH_term*old 10,709 (p = 0,018) et 7,392
+    (p = 0,042) ; GDPPC_gr*old 6,330 (p = 0,170) et 10,204 (p = 0,011) ; rapport 0,72 en colonne 4, borne par les
+    extrêmes des coefficients [0,08 ; 3,71] (ce n'est pas un intervalle à 90 % du rapport ; à titre indicatif, avec
+    une covariance supposée nulle : méthode delta [- 0,03 ; 1,47], Fieller [0,13 ; 2,36]). Tableau 7 (p. 46 du PDF),
+    colonnes 1 et 3 (démocraties anciennes et développées) : GDPPC_gr - 1,128 (p = 0,850) et 0,818 (p = 0,887).
+    Tableau 5 (p. 44 du PDF) et texte p. 15 imprimée : + 1 point de PIB de variation du solde de l'administration
+    centrale (BALCH_term) = + 2,92 à 4,72 points de probabilité de réélection selon le groupe et l'échantillon
+    (« 3-4.5 » dans le texte) ; effet de la croissance non significatif à 10 % dans les pays développés. Tableaux A-2,
+    A-3 (p. 36-39 du PDF) et 1 (p. 40 du PDF) : 23 pays développés, 164 élections (échantillon étroit) et 180
+    (élargi) ; POL-001 en tire x̄ = 4 ans (médiane des écarts entre élections successives), calcul dérivé en
+    hypothèse de jeu. Seules les valeurs p sont publiées, ni les écarts types ni les covariances. Ce sont des effets
+    sur la probabilité de réélection, pas une perte perçue par foyer.
   auteurs: Brender, Drazen
   annee: 2006
 - id: buchanan-wagner-1977
