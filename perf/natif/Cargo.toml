@@ -1,0 +1,18 @@
+# Banc natif du budget de performance (perf/mesurer.py). Hors du workspace du moteur : il n'en change
+# aucun fichier et dépend de la façade f27-api par chemin. Profil de publication identique à engine/Cargo.toml.
+[package]
+name = "f27-perf-natif"
+version = "0.0.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+f27-api = { path = "../../engine/crates/api" }
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+opt-level = 3
+
+[workspace]

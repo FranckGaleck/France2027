@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>France2027 — banc de performance du moteur (Web Worker)</title>
+  </head>
+  <body>
+    <p id="etat">banc en cours…</p>
+    <script type="module">
+      // Le banc tourne dans un Web Worker module, comme le moteur du jeu (web/src/moteur/worker.ts).
+      const options = JSON.parse(new URLSearchParams(location.search).get("options") ?? "{}");
+      const worker = new Worker("./banc_worker.mjs", { type: "module" });
+      worker.onmessage = (e) => {
+        window.__resultat = e.data;
+        document.getElementById("etat").textContent = "fini";
+        worker.terminate();
+      };
+      worker.onerror = (e) => {
+        window.__resultat = { erreur: String(e.message ?? e) };
+      };
+      worker.postMessage(options);
+    </script>
+  </body>
+</html>

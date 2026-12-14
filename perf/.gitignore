@@ -1,0 +1,3 @@
+# Produits du harnais de performance (perf/mesurer.py) : reconstruits à chaque mesure.
+.construction/
+natif/target/

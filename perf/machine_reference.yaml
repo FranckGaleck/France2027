@@ -1,7 +1,10 @@
 # Machine de référence du budget de performance (docs/spec/50-moteur.md) : la machine de Franck,
 # relevée dans le gestionnaire des tâches le 13 décembre 2026.
 type: portable
-processeur: "Intel, modèle à préciser"      # à compléter (Gestionnaire des tâches > Processeur)
+processeur: "Intel Core i5-13500H (13e génération, 16 processeurs logiques)"
+# Lu sous WSL2 par dev-perf le 14 décembre 2026 (/proc/cpuinfo : « 13th Gen Intel(R) Core(TM) i5-13500H »,
+# 16 processeurs logiques ; WSL2 présente une topologie virtuelle de 8 cœurs × 2 fils, sans distinguer cœurs
+# performants et économes). WSL2 voit 6,6 Go de mémoire : plafond de la VM, pas la RAM du portable.
 memoire_go: 16                              # 13,7 Go utilisables par Windows
 gpu_integre: "Intel Iris Xe"
 gpu_dedie: "NVIDIA GeForce RTX 4060 Laptop, 8 Go"
