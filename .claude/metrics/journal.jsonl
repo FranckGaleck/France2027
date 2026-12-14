@@ -113,3 +113,4 @@
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-B10", "agent": "econometre", "version": "1", "modele": "opus", "domaine": "validation", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-B4a", "agent": "dev-interface", "version": "1", "modele": "opus", "domaine": "interface", "essais": 1, "verdict": "approuve"}
 {"type": "defaut", "date": "2026-12-14", "jalon": 1, "tache": "J1-B2b", "agent": "game-designer-systemes", "trouve_par": "neutralite", "description": "Périmètre de la démo sans la règle 4 de D2 (levier dont plus de la moitié de l'effet tombe sur le dernier décile) : impot_fortune et CSG exposables sans R1 (réserve bloquante N1, J1-N5)"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-EV1", "agent": "designer-evenements", "version": "1", "modele": "opus", "domaine": "jeu", "essais": 1, "verdict": "approuve"}
