@@ -1035,7 +1035,8 @@ WASM : message `REFUS: ` suivi de ce JSON ; Python : attribut `refus` (un `dict`
  "etudes": {"en_cours": [], "rendues": []},
  "publications": {"historique_initial": [], "publiees": [], "provisoires": []},
  "conseillers": {"membres": 30, "revision": 0},
- "agregat_national": {"…": "comme agregatNational"}}
+ "agregat_national": {"…": "comme agregatNational"},
+ "objectifs": [{"id": "…", "atteint": false, "mois_atteint": null}]}
 ```
 
 * Lecture **publique** : ne dépend pas du monde caché (A4a, point 4). `date` et `trimestre` sont ceux du mois
@@ -1045,6 +1046,15 @@ WASM : message `REFUS: ` suivi de ce JSON ; Python : attribut `refus` (un `dict`
     leviers exposés : un levier fermé en est absent ;
   * `"banc": false`, qui vaut `true` si le journal contient une commande `FixerParametreLegal`.
 * **Ajouts d'A5** (point 8) : `"cartes": {…}` et `"faits": […]`, forme dans « Socle des cartes » ci-dessous.
+* **Ajout de l'ADR 0010-A1** (point 5) : `"objectifs"`, état des objectifs de lancement.
+  * Un élément par objectif déclaré au lancement, dans l'ordre de déclaration. La liste est vide tant que la
+    section 21 (`lancement`) n'est pas remplie.
+  * `atteint` passe à `true` au premier mois où le moteur mesure l'objectif atteint, sur une valeur publiée : c'est
+    le mois où il verse le gain ponctuel de capital. Il ne revient jamais à `false`.
+  * `mois_atteint` : indice de ce mois (entier), ou `null`.
+  * Rangé en section 21 (`objectifs: Vec<(IdObjectif, Option<Mois>)>`, en fin de `Lancement`). Lecture publique,
+    couverte par le test d'aveuglement.
+  * Les états « en cours » et « manqué » de l'écran de bilan se déduisent de `atteint` et de `terminee`.
 
 ### Journal (sortie de `journal`)
 
@@ -1131,7 +1141,8 @@ empreinte, lu en octets. Constructeur `macro` (`pipeline/build/macro.py`). Il ex
   en euros courants ; volumes en euros de l'année de base du paquet ; indices de prix égaux à 1 au trimestre de
   base. Les comptes de départ satisfont les invariants `I2` à `I7`, contrôlés par `make data-check`.
 * `historique_initial` : au moins 8 trimestres consécutifs, qui finissent à `trimestre_depart`. Les variables sont
-  celles du tableau ci-dessous. `nature` vaut `observe` (valeur publiée) ou `scenario` (ADR 0004, partie 3,
+  celles du tableau ci-dessous, sauf les dérivées de publication (`pib.croissance_annuelle`), que le moteur calcule
+  à la création et que `macro.json` ne porte pas. `nature` vaut `observe` (valeur publiée) ou `scenario` (ADR 0004, partie 3,
   point 3) ; l'interface affiche cette marque.
 * `scenario_exogene` : un objet par trimestre, consécutifs, de `trimestre_depart + 1` à au moins 52 trimestres
   plus loin. Identifiants fixés par MAC-001 (demande mondiale, prix importés et de l'énergie, taux allemand à
@@ -1153,6 +1164,22 @@ empreinte, lu en octets. Constructeur `macro` (`pipeline/build/macro.py`). Il ex
 | `apu.solde_part_pib` | `part` | Au sens de Maastricht, cumul de 4 trimestres |
 | `apu.dette_part_pib` | `part` | Au sens de Maastricht, fin de trimestre |
 | `taux.prime_de_risque` | `part` | Écart entre l'OAT et le Bund à 10 ans, moyenne du trimestre |
+| `pib.croissance_annuelle` | `part` | Volume, `t` sur `t − 4` ; dérivée de publication (ADR 0010-A1, point 4) |
+
+**Dérivées de publication** (ADR 0010-A1, point 4). `pib.croissance_annuelle` n'a ni tirage ni révision propres. Le
+moteur la calcule par une seule fonction de `f27-conseil` :
+`Π_{k = 3, 2, 1, 0} (1 + g_{t−k}) − 1`, où `g` est `pib.croissance_trimestrielle` **de la même série**.
+* Le produit se fait dans cet ordre, en `Ratio`.
+* La même fonction sert pour chaque série :
+  * la série réelle `y*` ;
+  * les publications : pour chaque trimestre, la valeur en vigueur, `y⁽²⁾` si elle est publiée, sinon `y⁽¹⁾` ;
+  * les provisoires `ê` ;
+  * les projections des membres : publications jusqu'à `t`, projection ensuite ;
+  * l'historique initial : chaque trimestre précédé de trois autres, soit 5 valeurs pour 8 trimestres.
+* Nature : `observe` si les quatre valeurs trimestrielles le sont, sinon `scenario`.
+* Aucune clé de tirage `Revision` ni `Provisoire` pour elle : les tirages des autres variables ne changent pas.
+* Hors de `V_C2`. Présente dans `VueJoueur.publications` et dans `Prevision` (`nature: "prevision_ensemble"`).
+* Livrée par J1-C1-4.
 
 **Clés ajoutées à `params.json`** (construites par `params` depuis `params/`) :
 
@@ -1475,15 +1502,19 @@ contenu (ADR 0010, point 3.5). Le `N` du code est égal au `N` du chemin ; sinon
 * `BILAN_V1` (au plus 6 identifiants, fixés par le directeur de jeu) : identifiants du tableau « Variables publiées »
   ou ressources de `VueJoueur`, lus au dernier mois dans les publications **publiées**. Aucune autre source n'est
   permise.
+* **`BILAN_V1` = [`pib.croissance_annuelle`, `chomage.taux`, `prix.inflation`, `apu.dette_part_pib`]**, dans cet
+  ordre, soit `n = 4` (annexe `j1-perimetre-demo.md` §12.2 ; ADR 0010-A1, point 3). Aucune ressource. Toute autre
+  liste crée la version `2`.
 * **Texte** : `1` (version), puis les octets en base 32 de Crockford (bits de poids fort d'abord, complétés par des
   zéros jusqu'à un multiple de 5, sans symbole de remplissage), puis 2 symboles de contrôle.
   * Contrôle : `c = (Σ_{i ≥ 0} (i + 1) × b_i) mod 1021` sur la suite `b = [1, o_0, o_1, …]`, écrit sur 10 bits.
-  * Longueur exacte : `1 + ⌈8 × (1 + 2n) / 5⌉ + 2` symboles pour `n` indicateurs, soit 24 pour `n = 6`.
+  * Longueur exacte : `1 + ⌈8 × (1 + 2n) / 5⌉ + 2` symboles pour `n` indicateurs, soit **18 pour `BILAN_V1`**
+    (`n = 4`) et 24 pour la borne `n = 6`. Le fragment le plus long fait alors 47 caractères, sous la borne de 80.
 * **Rejet** : version inconnue, longueur inexacte, bits de remplissage non nuls, contrôle faux, `issue > 1`,
   `mois > 12`.
 * Forme décodée, gardée dans l'en-tête de sauvegarde et le classement local :
-  `{"version": 1, "issue": "mois_12", "mois": 12, "valeurs": [{"id": "chomage.taux", "valeur": 734}]}`, où `valeur`
-  vaut `null` pour `−32 768`.
+  `{"version": 1, "issue": "mois_12", "mois": 12, "valeurs": [{"id": "pib.croissance_annuelle", "valeur": 80},
+  {"id": "chomage.taux", "valeur": 734}, …]}`, où `valeur` vaut `null` pour `−32 768`.
 
 ### Graines des défis hebdomadaires et prédéfinis
 
@@ -1502,16 +1533,37 @@ contenu (ADR 0010, point 3.5). Le `N` du code est égal au `N` du chemin ; sinon
 
 `"defi": null` ou
 `{"nature": "lien" | "hebdo" | "predefini", "code": "B28-7-0000-01ZB", "bilan_annonce": {…} | null,
-"semaine": "2027-W19" | null, "id_defi": "…" | null}`.
+"semaine": "2027-W19" | null, "id_defi": "…" | null, "critere": "objectifs:dette_sous_seuil" | null}`.
 
-C'est l'hôte qui le tient, hors du fichier du moteur.
+C'est l'hôte qui le tient, hors du fichier du moteur. `critere` (ADR 0010-A1, point 2) est le critère de
+classement choisi au début de l'essai, ou `null` si l'essai n'est rangé dans aucun classement.
 
 ### IndexedDB `france2027`, version 2
 
 * `sauvegardes` et `meta` : sans changement (ADR 0007, point 2.1).
-* `defis` (ajouté) : clé `cle`, qui vaut `code` ou `code|semaine`. Valeur :
-  `{"cle", "nature", "code", "semaine", "meilleur": <bilan décodé>, "essais": 3, "derniere_partie_le": "<date ISO lue par l'hôte>"}`.
-  Rien n'est envoyé.
+* `defis` (ajouté ; forme de l'ADR 0010-A1, point 2) : clé `cle = code + "|" + (semaine ou "-") + "|" + critere`.
+  * `critere` (ASCII) : `objectifs:<id>[+<id>]`, les objectifs déclarés triés dans l'ordre des octets, ou
+    `procedure:<id_defi>`. Les critères sont une liste fermée, en données. Aucun critère ne porte sur un indicateur
+    seul ni sur une ressource.
+  * Valeur :
+
+    ```json
+    {"cle": "B28-7-Y47R-2GES|2027-W19|objectifs:dette_sous_seuil", "nature": "hebdo",
+     "code": "B28-7-Y47R-2GES", "semaine": "2027-W19", "id_defi": null,
+     "critere": "objectifs:dette_sous_seuil", "prochain_numero": 4,
+     "essais": [{"numero": 3, "issue": "mois_12", "mois": 12, "objectifs_declares": ["dette_sous_seuil"],
+                 "reussi": true, "departage": [7], "bilan": {"…": "bilan décodé"},
+                 "joue_le": "<date ISO lue par l'hôte>"}]}
+    ```
+
+  * `departage` : liste d'entiers, comparée dans l'ordre lexicographique, la plus petite d'abord (un critère où
+    « plus grand vaut mieux » range l'opposé). `reussi` et `departage` sont rendus par `evaluerCritere`, qui ne lit
+    que la `VueJoueur` du dernier mois et le journal.
+  * **Classement calculé à la lecture**, jamais rangé : essais réussis par `departage` croissant, puis par `numero`
+    décroissant ; puis les autres, par `numero` décroissant. `joue_le` ne sert qu'à l'affichage, jamais à l'ordre.
+  * `bilan` : le bilan affiché à la fin de l'essai (forme décodée de `BILAN_V1`), pour la carte comparée seulement.
+  * Au plus 100 essais par clé : au-delà, l'essai de plus petit `numero` est retiré.
+  * Aucune version 2 n'a été publiée : cette forme remplace la précédente sans migration. Rien n'est envoyé.
 
 ### `versions.json` et `versions-anterieures.json`
 

@@ -1,10 +1,12 @@
 # ADR 0010 — Diffusion : mobile, carte de fin partageable, lien « fais mieux que moi », défi hebdomadaire
 
-- Statut : accepté (2026-12-14)
+- Statut : accepté (2026-12-14) ; amendé par A1 (2026-12-14, tâche J1-DIF2b : décisions J1-DJ4 et ADR 0006, points 35
+  et 36)
 - Auteur : architecte (tâche J1-DIF2), consulté : manager
 - Lecteurs qui en dépendent : `dev-interface`, `devops`, `qa`, `dev-perf`, `ux-designer`, `directeur-jeu`,
   `directeur-artistique`, `neutralite`, `conformite`, `veille`, `dev-moteur` (point 1.6 seulement)
-- Amende : ADR 0007, points 1, 1.2, 2.1, 2.2, 2.3, 3.1, 3.3, 4.1, 4.3, 6.3 et 7.2 (détail au point 6).
+- Amende : ADR 0007, points 1, 1.2, 2.1, 2.2, 2.3, 3.1, 3.3, 4.1, 4.3, 6.3 et 7.2 (détail au point 6) ; par A1,
+  ADR 0003-A4b, point 13 (variable publiée `pib.croissance_annuelle`), et le contrat de `VueJoueur` (`objectifs`).
 - Références : ADR 0006 (points 27 à 31, décisions de l'humain du 2026-12-14), ADR 0003 (D5, D6 ; A4a-9, A4a-18),
   ADR 0007, ADR 0008, `docs/spec/50-moteur.md` (budget de performance), `docs/spec/design-annexes/j1-perimetre-demo.md`
   §7, `perf/historique.jsonl`, `perf/machine_reference.yaml`.
@@ -48,7 +50,8 @@ navigateur (`perf/historique.jsonl` : « non mesurable ici »). Les chiffres du 
 1.2. **Estimation des temps sur téléphone** (non mesurée, à remplacer par J1-DIF-PERF).
 
 Méthode : les temps de la machine de référence (ADR 0003, A4a-18 et A4b ; `perf/historique.jsonl`) sont multipliés
-par un rapport de vitesse en WebAssembly sur un seul fil :
+par un rapport de vitesse en WebAssembly sur un seul fil (appareils de référence amendés par A1, point 7 : Android
+haut de gamme réel, Android bas de gamme simulé) :
 - **iPhone récent** (A15 à A18, Safari iOS 17 ou plus récent) : 1 à 1,5 fois plus lent que le cœur performant du
   i5-13500H ;
 - **Android de milieu de gamme** (grands cœurs Cortex-A78 ou A715 à environ 2,5 GHz, par exemple Exynos 1380 ou
@@ -145,10 +148,12 @@ ne s'en sert pas : le profil suffit.
      `engine/` ou `web/`. Lancés en profil `mobile` avec K = 2 : `banc_math`, partie de référence de 13 mois et
      empreinte de prévision, identiques à la référence. Ce contrôle vérifie le profil, la mise en page et les
      gestes tactiles. Il **ne vérifie pas** le code machine ARM, car l'émulation utilise le moteur de bureau.
-  2. **Tâche `macos-latest` (Apple Silicon, arm64)** : le même banc sous WebKit et Chromium. C'est en CI ce qu'il y a
-     de plus proche de JavaScriptCore sur iOS et de V8 sur Android ARM64. Elle tourne la nuit, et sur les PR qui
-     touchent `engine/` ou `web/src/moteur/`.
-  3. **Campagne sur appareils réels**, avant chaque version publique et **bloquante pour elle** :
+  2. **Retiré par A1, point 6 (ADR 0006, point 36 : pas de CI macOS en continu).** ~~Tâche `macos-latest`
+     (Apple Silicon, arm64) : le même banc sous WebKit et Chromium. C'est en CI ce qu'il y a de plus proche de
+     JavaScriptCore sur iOS et de V8 sur Android ARM64. Elle tourne la nuit, et sur les PR qui touchent `engine/`
+     ou `web/src/moteur/`.~~
+  3. **Campagne sur appareils réels**, avant chaque version publique et **bloquante pour elle** (appareils amendés
+     par A1, point 7) :
      - le `banc.html` du build de test, servi sur le réseau local, ouvert sur les deux téléphones de référence ;
      - empreintes identiques à la référence ;
      - résultats dans `perf/historique.jsonl`.
@@ -156,7 +161,7 @@ ne s'en sert pas : le profil suffit.
      Ce n'est pas un test de `make test` : la règle « aucun appel réseau dans les tests » est respectée.
 
 1.8. **Critères « la partie complète tient sur mobile »**, jugés pour chaque plateforme (iOS, Android) sur son
-téléphone de référence :
+téléphone de référence (pour Android, répartition amendée par A1, point 7) :
 - banc de déterminisme identique (point 1.7, contrôle 3) ;
 - prévision `Ans3` au plus 5 s au 95e centile, avec le K retenu ;
 - pas complet au plus 3 s au 95e centile ;
@@ -248,7 +253,7 @@ Un bouton dont la capacité manque n'est pas affiché.
 - Un QR code du lien est possible : une bibliothèque MIT d'environ 20 ko, calculée localement. C'est un choix du
   directeur artistique, pas une exigence.
 
-### 3. Lien « fais mieux que moi » (A2)
+### 3. Lien « fais mieux que moi » (A2), dit « lien de défi » depuis A1
 
 3.1. **Code de partie** : `<S>-<N>-<GGGG>-<GGGG>`, par exemple `B28-7-0000-01ZB`.
 - `S` : code du scénario, pris dans une liste fermée du build (`web/src/partage/scenarios.ts`). Exemple : `B28`
@@ -292,7 +297,8 @@ Un bouton dont la capacité manque n'est pas affiché.
 3.4. **Bilan de l'auteur dans le lien : facultatif, déclaré, liste fermée.**
 - **Contenu** :
   - l'issue (mois 12 atteint ou défaite K1) et le mois atteint ;
-  - au plus 6 indicateurs publics, lus dans les **publications publiées** de `VueJoueur` au dernier mois.
+  - au plus 6 indicateurs publics, lus dans les **publications publiées** de `VueJoueur` au dernier mois
+    (`BILAN_V1` fixé à 4 indicateurs par A1, point 3).
 
   La liste des indicateurs est fixée par le directeur de jeu, dans l'ordre de `BILAN_V1`
   (`web/src/partage/bilan.ts`). Chaque identifiant vient du tableau des variables publiées de
@@ -321,7 +327,7 @@ Un bouton dont la capacité manque n'est pas affiché.
   local.
 - Après lecture, `history.replaceState` remplace le fragment par sa forme canonique.
 
-3.6. **Neutralité, à trancher par le directeur de jeu et `neutralite`.** « Mieux » suppose un ordre entre deux bilans
+3.6. **Neutralité, à trancher par le directeur de jeu et `neutralite`.** (Tranché : A1, point 1.) « Mieux » suppose un ordre entre deux bilans
 macroéconomiques. Or « moins de dette » ou « moins de chômage » n'est pas un mieux neutre. Recommandation de
 l'architecte :
 - la comparaison montre les deux bilans côte à côte, **sans verdict** ;
@@ -357,6 +363,7 @@ export interface Partage {
   du moteur (ADR 0007, point 2.2) : la comparaison survit à un rechargement.
 - IndexedDB passe en version 2 et ajoute le magasin `defis` : classement local, de clé `code` (ou `code` et
   `semaine`), avec le meilleur bilan, le nombre d'essais et une date lue par l'hôte. Rien n'est envoyé.
+  (Clé et contenu remplacés par A1, point 2 : la clé porte le critère, le magasin garde les essais.)
 
 4.2. **Graine hebdomadaire, sans serveur.**
 - `semaine` est la semaine ISO 8601 de la date **UTC**, au format `AAAA-Wss` (par exemple `2027-W19`). Elle est
@@ -392,7 +399,7 @@ export interface Partage {
   graine n'est choisie à la main.
 - Les objectifs sont des données, relues par `neutralite`. L'hôte les évalue sur `VueJoueur` et le journal
   seulement.
-- Score et classement : voir le point 3.6.
+- Score et classement : voir le point 3.6, tranché par A1, point 1 ; critères et évaluation : A1, points 1 et 2.
 
 ### 5. Télémétrie (amende l'ADR 0007, point 6.3, sous réserve de la revue de `neutralite` et `conformite`)
 
@@ -468,11 +475,11 @@ Préalables, hors du découpage demandé :
 | Tâche | Agent | Contenu | Critères d'acceptation | Dépend de |
 | --- | --- | --- | --- | --- |
 | **J1-DIF-1** | `dev-interface` | **Écran d'accueil mobile (point 1.9) en premier** ; `Hote.profil`, `Hote.partage`, `Hote.horloge` (web, et bouchons pour le bureau) ; K = 2 en profil mobile ; ordre des calculs du point 1.5 ; sauvegarde à `visibilitychange` ; `WebAssembly.Module` compilé une fois et transmis aux Workers | vitest : profil, capacités simulées, horloge injectée ; même empreinte et même `Prevision` en profil `mobile` et `large` ; aucun `Date` hors de `Hote.horloge` pour un usage de jeu ; `make test` et `make lint` verts | J1-HOTE-1 |
-| **J1-DIF-2** | `dev-interface` | `web/src/partage/` : `code.ts` (code de partie, `lireLienDefi`, compatibilité avec `versions-anterieures.json`), `bilan.ts` (codage du point 3.4), `hebdo.ts` (semaine ISO et graines) ; route `#/defi/` ; `EnteteSauvegarde.defi` ; magasin `defis` | vecteurs du point 4.2 ; aller-retour code, lien et bilan ; fuzz de `lireLienDefi` (10 000 chaînes aléatoires ou mutées : aucune exception, aucun rendu du contenu, rejet de tout écart) ; tableau du point 3.3 couvert cas par cas | J1-DIF-1 ; `BILAN_V1` du directeur de jeu |
+| **J1-DIF-2** (dépendances complétées par A1, point 8) | `dev-interface` | `web/src/partage/` : `code.ts` (code de partie, `lireLienDefi`, compatibilité avec `versions-anterieures.json`), `bilan.ts` (codage du point 3.4), `hebdo.ts` (semaine ISO et graines) ; route `#/defi/` ; `EnteteSauvegarde.defi` ; magasin `defis` | vecteurs du point 4.2 ; aller-retour code, lien et bilan ; fuzz de `lireLienDefi` (10 000 chaînes aléatoires ou mutées : aucune exception, aucun rendu du contenu, rejet de tout écart) ; tableau du point 3.3 couvert cas par cas | J1-DIF-1 ; `BILAN_V1` du directeur de jeu |
 | **J1-DIF-3** | `dev-interface` | `web/src/partage/carte/` : `modeleCarte` pur, `dessinerCarte` aux deux formats, génération anticipée, trois actions, polices | `modeleCarte` : instantanés JSON ; règle eslint et test : aucun accès à la révélation depuis `partage/` ; canvas libérés ; génération du vertical en moins de 500 ms sur la machine de référence | J1-DIF-1 ; polices ; contenu de la carte |
-| **J1-DIF-4** | `devops` | Projets Playwright `chromium-mobile` et `webkit-mobile` ; tâche `macos-latest` arm64 (nuit, et PR sur `engine/` ou `web/src/moteur/`) ; contrôle d'absence de `relaxed-simd` dans le `.wasm` ; maximum de mémoire WASM au build (avec `dev-moteur`) ; champ `wasm` de `versions.json` et `versions-anterieures.json` dans le build ; redirection racine qui garde le fragment ; CSP `blob:` ; polices dans le contrôle des licences ; projet Chromium avec CPU ralenti (CDP) comme signal de régression mobile | CI verte sur les nouveaux projets ; le contrôle `relaxed-simd` échoue sur un `.wasm` piégé ; la redirection racine garde `#/defi/…` (test) ; empreinte inchangée avec le maximum de mémoire | J1-HOTE-2 |
-| **J1-DIF-5** | `qa` | Déterminisme en profil mobile (banc, partie de 13 mois, prévision avec K = 1 et 2) sur les projets mobiles et sur arm64 ; défi de bout en bout : deux contextes de navigateur, même code, même empreinte initiale et même empreinte après 13 mois d'un même journal ; compatibilité entre deux builds `N` et `N + 1` simulés ; aucune requête pendant le partage ; tests visuels de la carte par projet, avec tolérance ; URL piégées (HTML, très longues, champ en trop) sans effet visible | Tout identique à la référence ; aucune requête hors du serveur local ; aucun contenu d'URL à l'écran | J1-DIF-2, 3 et 4 |
-| **J1-DIF-PERF** | `dev-perf` | Mesures sur les deux téléphones réels : pas, pas complet, `Ans3` avec K = 1 à 4, `Ans10`, mémoire de pointe sur 12 mois, temps avant interaction en 4G simulée, génération de la carte ; facteur de ralentissement du CPU de la CI calibré sur l'Android réel ; K du profil mobile fixé | Tableau du point 1.2 remplacé par des mesures dans `perf/historique.jsonl` ; **verdict « tient » ou « repli », par plateforme, selon les critères du point 1.8**, remis au manager au plus tard le 1er février 2027 (avant le gel du 15 février) | J1-DIF-1 ; téléphones achetés par l'humain |
+| **J1-DIF-4** (remplacée par A1, point 8) | `devops` | Projets Playwright `chromium-mobile` et `webkit-mobile` ; tâche `macos-latest` arm64 (nuit, et PR sur `engine/` ou `web/src/moteur/`) ; contrôle d'absence de `relaxed-simd` dans le `.wasm` ; maximum de mémoire WASM au build (avec `dev-moteur`) ; champ `wasm` de `versions.json` et `versions-anterieures.json` dans le build ; redirection racine qui garde le fragment ; CSP `blob:` ; polices dans le contrôle des licences ; projet Chromium avec CPU ralenti (CDP) comme signal de régression mobile | CI verte sur les nouveaux projets ; le contrôle `relaxed-simd` échoue sur un `.wasm` piégé ; la redirection racine garde `#/defi/…` (test) ; empreinte inchangée avec le maximum de mémoire | J1-HOTE-2 |
+| **J1-DIF-5** (amendée par A1, point 8 : sans arm64) | `qa` | Déterminisme en profil mobile (banc, partie de 13 mois, prévision avec K = 1 et 2) sur les projets mobiles et sur arm64 ; défi de bout en bout : deux contextes de navigateur, même code, même empreinte initiale et même empreinte après 13 mois d'un même journal ; compatibilité entre deux builds `N` et `N + 1` simulés ; aucune requête pendant le partage ; tests visuels de la carte par projet, avec tolérance ; URL piégées (HTML, très longues, champ en trop) sans effet visible | Tout identique à la référence ; aucune requête hors du serveur local ; aucun contenu d'URL à l'écran | J1-DIF-2, 3 et 4 |
+| **J1-DIF-PERF** (remplacée par A1, point 8) | `dev-perf` | Mesures sur les deux téléphones réels : pas, pas complet, `Ans3` avec K = 1 à 4, `Ans10`, mémoire de pointe sur 12 mois, temps avant interaction en 4G simulée, génération de la carte ; facteur de ralentissement du CPU de la CI calibré sur l'Android réel ; K du profil mobile fixé | Tableau du point 1.2 remplacé par des mesures dans `perf/historique.jsonl` ; **verdict « tient » ou « repli », par plateforme, selon les critères du point 1.8**, remis au manager au plus tard le 1er février 2027 (avant le gel du 15 février) | J1-DIF-1 ; téléphones achetés par l'humain |
 
 Ordre de priorité, si le temps manque avant le gel :
 1. J1-DIF-1, pour l'écran d'accueil mobile ;
@@ -484,16 +491,259 @@ Cet ordre suit celui de l'humain (carte, lien, mobile) tout en gardant le repli 
 
 ## Points pour l'humain
 
-1. **Deux téléphones de référence** : un Android de milieu de gamme récent et un iPhone sous iOS 17 ou plus récent,
-   à acheter ou prêter avant mi-janvier. Sans eux, le critère du point 1.8 ne peut pas être jugé, et le mobile reste
-   au repli du point 1.9.
-2. **Coût de la tâche `macos-latest`** de la CI : les minutes macOS comptent dix fois sur un dépôt privé. Elle est
-   limitée à la nuit et aux PR qui touchent le moteur.
+1. *(Réglé par l'ADR 0006, point 35 ; voir A1, point 7.)* **Deux téléphones de référence** : un Android de
+   milieu de gamme récent et un iPhone sous iOS 17 ou plus récent, à acheter ou prêter avant mi-janvier. Sans eux,
+   le critère du point 1.8 ne peut pas être jugé, et le mobile reste au repli du point 1.9.
+2. *(Réglé par l'ADR 0006, point 36 : tâche retirée ; voir A1, point 6.)* **Coût de la tâche `macos-latest`** de
+   la CI : les minutes macOS comptent dix fois sur un dépôt privé. Elle est limitée à la nuit et aux PR qui touchent
+   le moteur.
 
 ## Conditions de révision
 
 - J1-DIF-PERF mesure qu'une plateforme ne tient pas avec K ≤ 4 : repli du point 1.9 pour cette plateforme, sans
-  amendement ; un ensemble réduit reste exclu.
+  amendement ; un ensemble réduit reste exclu. (Pour Android, si seul le profil bas de gamme simulé échoue : A1,
+  point 7.)
 - Le directeur de jeu veut une donnée du monde caché sur la carte, ou un champ de plus dans le bilan du lien : il
   faut amender cet ADR, avec la revue de `neutralite`.
 - Un bilan vérifiable par rejeu (point 3.4) est demandé : nouvel ADR.
+
+## Amendements
+
+### A1 (2026-12-14) — Classements, magasin `defis`, `BILAN_V1`, croissance annuelle, objectifs ; téléphones de référence et CI sans macOS
+
+**Contexte.** Tâche J1-DIF2b. Deux sources :
+- les décisions du directeur de jeu sur la diffusion (`docs/spec/design-annexes/j1-perimetre-demo.md` §12, commit
+  a64535d, tâche J1-DJ4), dont la liste « Changements à reporter → architecte » (§12.7) ;
+- les décisions de l'humain du 2026-12-14 (ADR 0006, points 35 et 36) : téléphones de référence, et pas de CI macOS
+  en continu.
+
+Les points de l'ADR que cet amendement change portent un renvoi vers lui. Le reste de l'ADR est inchangé.
+
+**Décisions.**
+
+1. **Point 3.6 tranché : comparaison sans verdict ; un classement ne suit qu'un critère déclaré ou de procédure.**
+   - La carte comparée montre les deux bilans côte à côte, avec une colonne « Écart » aux mots neutres. Le jeu ne
+     range jamais deux bilans macroéconomiques l'un par rapport à l'autre, et aucune couleur ne porte de sens.
+   - Un classement n'existe que selon l'un de ces deux critères :
+     - **(a) l'objectif de lancement déclaré par le joueur**, affiché en tête du classement (« classé selon votre
+       objectif : ⟨objectif⟩ »). La réussite est mesurée par le moteur (point 5) ;
+     - **(b) un fait de procédure** (budget adopté par un vote, douze mois sans censure adoptée…), dont le **taux de
+       réussite par famille** est affiché sur la carte du défi. Ce taux est mesuré par les robots sur toutes les
+       voies, robot du statu quo compris.
+   - **Jamais** sur un indicateur macroéconomique seul, jamais sur `capital_politique` ni sur une autre ressource.
+   - Le classement est **local** (magasin `defis`). Un essai n'est rangé qu'avec les essais du **même critère** :
+     changer de critère ouvre un autre classement.
+   - **Les critères sont des données**, en liste fermée, relues par `neutralite`, avec les défis prédéfinis (point
+     4.3). Chacun a un identifiant `critere` (forme au point 2).
+   - **Évaluation** : une fonction pure de l'hôte, `evaluerCritere(critere, vue, journal) → {reussi, departage}`,
+     dans `web/src/partage/`. Elle ne lit que la `VueJoueur` du dernier mois et le journal (point 4.3). `departage`
+     est une liste d'entiers, comparée dans l'ordre lexicographique, la plus petite d'abord : un critère où « plus
+     grand vaut mieux » range l'opposé de la valeur (par exemple `−ecart_voix`). Aucun flottant, aucune date.
+   - **Ce que chaque défaut du §12.3 lit**, sur les contrats actuels :
+
+     | Critère | Lu dans | Manque |
+     | --- | --- | --- |
+     | Objectif de lancement | `VueJoueur.objectifs` (point 5) | le champ, livré par la tâche de la section 21 |
+     | « Par la voie du vote » | fait `texte.issue` (`nature = TexteBudgetaire`, `issue = adopte`, `ecart_voix`) | rien |
+     | « Douze mois debout » | issue et mois ; faits `censure.vote` ; `parlement.textes[].lot` et faits `texte.issue` (textes adoptés qui changent un levier, recours au 49.3 par `adopte_sans_vote`) | le fait `censure.vote` (tâche de la censure) |
+     | « Votre cap » | comme l'objectif de lancement | idem |
+
+   - **Un défi n'est proposé que si chaque type de fait qu'il lit est livré par le moteur du build.** Un type de fait
+     absent de `VueJoueur.faits` peut vouloir dire « pas encore codé » aussi bien que « rien ne s'est passé » (ADR
+     0003-A5, règle de rétention). Sans cette règle, « sans censure adoptée » serait vrai par construction dans un
+     build sans la censure. Le moteur expose donc la liste des types livrés (`typesFaitsLivres()`, WASM et Python,
+     liste fixe du build). Chaque défi déclare ses `faits_requis` en données, et un test vérifie l'inclusion pour
+     chaque défi proposé. À livrer au J1b, avec les défis.
+   - **Vocabulaire** : « lien de défi » remplace « lien « fais mieux que moi » » dans l'interface et dans la suite de
+     cet ADR. Les identifiants du code (`lireLienDefi`, `CodeDefi`, la route `#/defi/`) sont déjà neutres et ne
+     changent pas. Le titre de l'ADR garde son nom d'origine.
+
+2. **Magasin `defis` (amende les points 4.1 et 4.3).**
+   - **Clé** : `cle = code + "|" + (semaine ou "-") + "|" + critere`. Le critère fait partie de la clé.
+   - **`critere`**, en ASCII :
+     - `objectifs:<id>[+<id>]` : les objectifs déclarés, triés dans l'ordre des octets ;
+     - ou `procedure:<id_defi>`.
+
+     *Proposition de l'architecte, à confirmer par le directeur de jeu* : avec deux objectifs déclarés, l'essai
+     réussit si les deux sont atteints, et le mois d'atteinte est le plus tardif des deux.
+   - **Valeur** : les essais, pas un « meilleur bilan ». Chaque essai garde :
+     - son numéro d'ordre ;
+     - l'issue et le mois atteint ;
+     - les objectifs déclarés ;
+     - le résultat du critère (`reussi`, `departage`) ;
+     - le bilan affiché (forme décodée de `BILAN_V1`), pour la carte comparée seulement ;
+     - la date lue par l'hôte, pour l'affichage seulement.
+
+     La forme exacte est au `DATA_CONTRACTS.md`, section « Hôte ».
+   - **Classement calculé à la lecture**, jamais rangé :
+     1. les essais réussis d'abord, par `departage` croissant, puis par numéro décroissant (l'essai le plus récent) ;
+     2. puis les autres, par numéro décroissant.
+
+     **L'ordre ne lit jamais la date** : `Hote.horloge` suit l'horloge de l'appareil, que le joueur peut changer. Le
+     numéro est un compteur du magasin (`prochain_numero`).
+   - **Borne** : au plus 100 essais par clé. Au-delà, l'essai de plus petit numéro est retiré.
+   - IndexedDB reste en **version 2**. Aucune version 2 n'a été publiée : il n'y a rien à migrer.
+   - `EnteteSauvegarde.defi` gagne `critere`. Un défi en cours garde ainsi son critère à travers un rechargement, et
+     l'essai est rangé sous la bonne clé à la fin de la partie.
+
+3. **`BILAN_V1` fixé (point 3.4).**
+   - `BILAN_V1 = [pib.croissance_annuelle, chomage.taux, prix.inflation, apu.dette_part_pib]`, dans cet ordre.
+   - Le bilan fait **18 symboles** : `1 + ⌈8 × (1 + 2 × 4) / 5⌉ + 2`. Le fragment le plus long fait 47 caractères
+     (`#/defi/`, un code de 21 caractères au plus, `/`, le bilan), sous la borne de 80.
+   - Les quatre identifiants sont des variables publiées : le bilan ne lit aucune ressource. `capital_politique` et
+     `taux.prime_de_risque` en sortent.
+   - La borne de 6 indicateurs du point 3.4 reste la borne du format. Toute autre liste crée la version `2`, et la
+     version `1` reste lisible.
+   - La phrase de l'écran de partage (« 4 chiffres publiés de votre année ») est un texte d'`ux-designer`, que le
+     format rend vrai mot pour mot.
+
+4. **`pib.croissance_annuelle` : publié par le moteur, comme une dérivée de publication (amende ADR 0003-A4b,
+   point 13).**
+   - **Définition** : croissance du PIB en volume, `t` sur `t − 4`. 7e variable publiée, ajoutée en fin de
+     `VariablesPubliees`, unité `part`.
+   - **Une seule formule, appliquée à une série** : `Π_{k = 3, 2, 1, 0} (1 + g_{t−k}) − 1`, où `g` est
+     `pib.croissance_trimestrielle` de la même série.
+     - Le produit se fait dans cet ordre fixe, du trimestre le plus ancien au plus récent, en `Ratio`. Le résultat
+       est donc le même au bit près dans tous les moteurs.
+     - L'identité est exacte pour des volumes chaînés : `Y_t / Y_{t−4} = Π Y_{t−k} / Y_{t−k−1}`. Elle ne demande ni
+       paramètre ni source nouvelle.
+   - **La même fonction**, dans `f27-conseil`, sert partout :
+     - la série réelle `y*` (section 10) ;
+     - les publications : pour chaque trimestre, la valeur en vigueur au moment du calcul (`y⁽²⁾` si elle est publiée,
+       sinon `y⁽¹⁾`), comme le fait l'Insee quand il publie un glissement annuel avec la dernière version de la
+       série ;
+     - les estimations provisoires `ê` ;
+     - les projections des membres : publications jusqu'au trimestre `t`, projection ensuite ;
+     - l'historique initial.
+   - **Aucun tirage propre.** Pas de clé `Revision{v, t}` ni `Provisoire{v, t, n}` pour cette variable, et pas
+     d'écart-type de révision : son bruit et sa révision viennent de ceux de la croissance trimestrielle. Les tirages
+     des six autres variables ne changent pas.
+   - **Nature d'une valeur** : `observe` si les quatre valeurs trimestrielles le sont ; `scenario` sinon.
+   - **Historique initial** : le moteur la calcule à la création, depuis `historique_initial` de `macro.json`, pour
+     chaque trimestre précédé de trois autres. Avec 8 trimestres, 5 valeurs existent, dont celle de
+     `trimestre_depart`, qui sert à la variation « depuis le lancement » de la carte. `macro.json` ne change pas :
+     `data-engineer` n'a rien à faire.
+   - Elle n'entre pas dans `V_C2`, et ne change rien à C2.
+   - Elle figure dans `VueJoueur.publications` (historique, publiées, provisoires) et dans `Prevision` (série macro,
+     `nature: "prevision_ensemble"`).
+   - **Aveuglement inchangé** : les sorties publiques la calculent sur des séries publiques. Le test d'aveuglement
+     d'A4a la couvre sans changement.
+   - **Pourquoi le moteur, et pas l'hôte** :
+     - une seule définition pour le tableau de bord, les robots (dont `VueJoueur` est la seule entrée) et la carte ;
+     - l'hôte devrait savoir quelle version de chaque trimestre est en vigueur (historique, publiées, provisoires), et
+       recopier en TypeScript une règle de JEU-001 ;
+     - un chiffre du bilan est un chiffre de jeu : D6 interdit tout calcul de jeu dans le JavaScript.
+   - **Fiches** : une ligne dans le tableau « Variables publiées » de MAC-001 (`eco-macro`). Une ligne dans le tableau
+     du §3 de JEU-001 (son auteur) : publication au mois de résultats, estimation provisoire oui, révision « héritée
+     de la croissance trimestrielle (identité) ». Ces lignes ne demandent aucune revue économique nouvelle : aucun
+     mécanisme, aucun paramètre.
+   - **Tâche** : dans **J1-C1-4** (`dev-moteur`), qui code `VariablesPubliees`. Ce n'est pas dans EV-M1 (point 8).
+
+5. **État des objectifs de lancement dans `VueJoueur`** (contrat de `VueJoueur`, ADR 0003-A4a, point 4).
+   - `VueJoueur.objectifs` : `[{"id", "atteint", "mois_atteint"}]`, dans l'ordre de déclaration au lancement. La
+     liste est vide tant que la section 21 (`lancement`) n'est pas remplie.
+   - `atteint` passe à `true` au premier mois où le moteur mesure l'objectif atteint, sur une valeur publiée. C'est
+     le mois où il verse le gain ponctuel de capital (design §6.1, « versé une seule fois par objectif »). Il ne
+     repasse jamais à `false`. `mois_atteint` est l'indice de ce mois, ou `null`.
+   - **Rangé dans l'état**, section 21, en fin de `Lancement` : `objectifs: Vec<(IdObjectif, Option<Mois>)>`. C'est
+     la même donnée qui empêche de verser le gain deux fois. Aucune section nouvelle.
+   - Lecture publique : la mesure ne lit que des publications. Le test d'aveuglement la couvre.
+   - Les états « en cours » et « manqué » de l'écran de bilan se déduisent de `atteint` et de `terminee`. Un état
+     « atteint puis perdu » n'est pas décidé ici. Si le directeur de jeu le veut, il faut ajouter un champ en fin de
+     contrat, sans casser celui-ci.
+   - **Tâche** : la tâche du moteur qui remplit la section 21 (commande de lancement, mesure des objectifs, gain
+     ponctuel ; phase D, `dev-moteur`). Elle n'a pas encore d'identifiant dans le découpage : le manager la nomme.
+     L'écran de bilan en a besoin aussi : ce n'est pas un coût propre à la diffusion.
+
+6. **Pas de CI macOS en continu (ADR 0006, point 36).**
+   - Le contrôle 2 du point 1.7 (tâche `macos-latest` arm64, la nuit et sur les PR du moteur) est **retiré**.
+     Aucune tâche de CI ne tourne sur macOS ni sur ARM.
+   - **WebKit** reste testé sous Linux par Playwright (projets `webkit` et `webkit-mobile`), à chaque PR qui touche
+     `engine/` ou `web/`.
+   - **Le déterminisme sur ARM** repose désormais sur trois appuis :
+     1. les garanties du point 1.7 : flottants IEEE sans contraction en FMA, `libm`, aucun calcul de jeu dans le
+        JavaScript, et le contrôle d'absence de `relaxed-simd`, qui tourne sous Linux et reste dans la CI ;
+     2. la campagne sur appareils réels (contrôle 3 du point 1.7), sur ARM64 sous V8 (Android) et sous
+        JavaScriptCore (iPhone). Elle est **bloquante avant chaque version publique**, et faite une première fois
+        avec J1-DIF-PERF ;
+     3. *recommandation, à la discrétion du manager* : le workflow macOS lancé à la main avant chaque version Steam
+        (build de la version de bureau) peut lancer aussi le banc de déterminisme dans la vue web du build. Ce n'est
+        qu'une étape de quelques minutes du même job, sans aucune tâche continue en plus.
+   - **Risque accepté** : une divergence propre à ARM (défaut d'un compilateur JIT, par exemple) n'apparaît plus à
+     chaque PR. Elle apparaît à la campagne qui précède une version, avant toute publication.
+   - Le build macOS manuel relève de la tâche d'empaquetage de bureau (`devops`, J1b, ADR 0007), pas de J1-DIF-4.
+
+7. **Téléphones de référence et bas de gamme simulé (ADR 0006, point 35 ; amende les points 1.2, 1.7 et 1.8, et le
+   point 7 pour `perf/machine_reference.yaml`).**
+   - **Appareils réels** :
+     - un Android **haut de gamme** sous Chrome, fourni par l'humain ;
+     - un iPhone sous Safari (iOS 17 ou plus récent), que l'humain trouve d'ici la mi-janvier 2027.
+
+     C'est l'humain qui les manipule : `dev-perf` prépare le protocole et la page `banc.html`, et l'humain les lance.
+   - **Android bas de gamme simulé** : un profil d'émulation de Chromium, `android-bas-de-gamme`.
+     - Écran étroit et tactile, profil `mobile`, K = 2.
+     - Processeur ralenti par CDP (`Emulation.setCPUThrottlingRate`), **sur la page et sur chaque Worker**. Chaque
+       Worker est une cible CDP distincte, à rattacher par `Target.setAutoAttach`. Sans cela, la prévision, qui tourne
+       dans les Workers, ne serait pas ralentie, et la mesure serait fausse.
+     - Réseau 4G lente simulé.
+     - Le facteur `f_bas` est fixé par `dev-perf` dans `perf/machine_reference.yaml`, avec sa source : il décrit
+       l'écart de vitesse entre la machine de référence et un téléphone bas de gamme nommé.
+     - Limites, assumées : l'émulation ne reproduit ni la mémoire d'un petit téléphone, ni la mise à mort d'un
+       onglet, ni le code machine ARM. Ces critères restent jugés sur les appareils réels.
+   - **Estimations du point 1.2** : la colonne « Android milieu de gamme » reste une estimation. L'Android haut de
+     gamme est attendu entre cette colonne et celle de l'iPhone. J1-DIF-PERF remplace le tableau par des mesures,
+     sur les deux appareils réels et sous le profil simulé.
+   - **Critères du point 1.8, par plateforme** :
+     - **iOS** : tous les critères, sur l'iPhone ;
+     - **Android** : tous les critères sur l'Android haut de gamme. En plus, sous le profil `android-bas-de-gamme`,
+       sur la machine de référence, les trois critères de temps : pas complet au plus 3 s et prévision `Ans3` au plus
+       5 s au 95e centile, temps avant interaction au plus 5 s.
+   - **Si seul le profil simulé échoue** :
+     1. `dev-perf` essaie d'abord K = 3 ou 4 et l'ordre des calculs (point 1.5), sans changer aucun résultat ;
+     2. s'il échoue encore, le verdict remonte à l'humain, sans repli d'office : choisir entre le repli pour tout
+        Android et une démo plus lente sur bas de gamme est une décision de produit.
+
+     Le verdict est consigné dans `perf/historique.jsonl`.
+   - **En CI**, le profil d'émulation est un projet Playwright, `chromium-bas-de-gamme`, à chaque PR qui touche
+     `engine/` ou `web/` :
+     - **déterminisme** : banc, partie de 13 mois et empreinte de prévision avec K = 2, identiques à la référence ;
+       c'est un contrôle strict ;
+     - **temps** : ils servent de signal de régression. Ils sont divisés par le temps du banc sans ralentissement,
+       mesuré dans le même job, parce que les machines de la CI n'ont pas toutes la même vitesse. Le job échoue au-delà
+       d'une marge fixée par `dev-perf`.
+
+     L'ancien « projet Chromium avec CPU ralenti » de J1-DIF-4 devient ce projet.
+
+8. **Découpage modifié** (remplace les lignes J1-DIF-4 et J1-DIF-PERF, amende J1-DIF-2 et J1-DIF-5, ajoute deux
+   lignes).
+
+| Tâche | Agent | Contenu | Critères d'acceptation | Dépend de |
+| --- | --- | --- | --- | --- |
+| **J1-C1-4** (ajout) | `dev-moteur` | `pib.croissance_annuelle` (point 4) : fonction unique dans `f27-conseil`, 7e entrée de `VariablesPubliees`, valeurs dérivées de l'historique initial, présence dans `VueJoueur.publications` et `Prevision` | Identité vérifiée au bit près sur l'historique, les publications et les membres (produit des quatre valeurs trimestrielles de la même série) ; aucune clé de tirage nouvelle : les tirages des six autres variables sont inchangés ; règle de nature (`observe` ou `scenario`) testée ; test d'aveuglement vert ; même formule à la hausse et à la baisse | C1-4 lui-même ; lignes de MAC-001 et JEU-001 (point 4) |
+| **Section 21** (à nommer par le manager) | `dev-moteur` | `VueJoueur.objectifs` et leur rangement en section 21 (point 5) ; méthode `typesFaitsLivres()` (point 1), si elle n'est pas faite avec les défis au J1b | `atteint` ne revient jamais à `false` ; `mois_atteint` égal au mois du gain de capital, versé une seule fois ; test d'aveuglement vert ; forme du `DATA_CONTRACTS.md` | Liste et seuils des objectifs (`params/jeu/`) |
+| **J1-DIF-2** (dépendance ajoutée) | `dev-interface` | Inchangé, plus `critere` dans `EnteteSauvegarde.defi` et la forme du magasin `defis` du point 2 (sans classement) | Inchangés ; `BILAN_V1` à 4 identifiants, bilan de 18 symboles ; aller-retour du bilan avec des valeurs `null` (`−32 768`) | J1-DIF-1 ; **`pib.croissance_annuelle` publié** (J1-C1-4) : sinon J1-DIF-2 attend (annexe §12.1) |
+| **J1-DIF-4** (remplacée) | `devops` | Projets Playwright `chromium-mobile` et `webkit-mobile` (Linux) ; projet `chromium-bas-de-gamme` (point 7 : CPU ralenti sur la page et sur chaque Worker, réseau 4G simulé, facteur lu dans `perf/machine_reference.yaml`) ; contrôle d'absence de `relaxed-simd` dans le `.wasm` ; maximum de mémoire WASM au build (avec `dev-moteur`) ; champ `wasm` de `versions.json` et `versions-anterieures.json` dans le build ; redirection racine qui garde le fragment ; CSP `blob:` ; polices dans le contrôle des licences. **Aucune tâche macOS ni arm64** | CI verte sur les nouveaux projets ; le contrôle `relaxed-simd` échoue sur un `.wasm` piégé ; la redirection racine garde `#/defi/…` (test) ; empreinte inchangée avec le maximum de mémoire ; sous `chromium-bas-de-gamme`, empreintes identiques à la référence, et banc **dans un Worker** au moins `f_bas / 2` fois plus lent que sans ralentissement (preuve que les Workers sont ralentis) | J1-HOTE-2 ; `f_bas` provisoire de `dev-perf` (une valeur par défaut documentée suffit pour commencer) |
+| **J1-DIF-5** (amendée) | `qa` | Inchangé, sauf : le déterminisme en profil mobile se vérifie sur `chromium-mobile`, `webkit-mobile` et `chromium-bas-de-gamme`, **sans arm64** | Inchangés | J1-DIF-2, 3 et 4 |
+| **J1-DIF-PERF** (remplacée) | `dev-perf` | Protocole et `banc.html` pour l'humain ; mesures sur l'Android haut de gamme et l'iPhone : banc de déterminisme, pas, pas complet, `Ans3` avec K = 1 à 4, `Ans10`, mémoire de pointe sur 12 mois, onglet tué ou non, temps avant interaction en 4G simulée, génération de la carte ; mêmes mesures de temps sous `android-bas-de-gamme` ; `f_bas` fixé et sourcé ; marge de régression de `chromium-bas-de-gamme` ; K du profil mobile fixé | Tableau du point 1.2 remplacé par des mesures dans `perf/historique.jsonl` ; **verdict « tient » ou « repli », par plateforme, selon le point 1.8 amendé par le point 7**, remis au manager au plus tard le 1er février 2027 (avant le gel du 15 février) ; empreintes des appareils réels identiques à la référence | J1-DIF-1 ; iPhone trouvé par l'humain (mi-janvier) ; séances de mesure de l'humain sur ses appareils |
+| **J1-DIF-6** (J1b, ajoutée) | `dev-interface` | Défis et classements : critères en données, `evaluerCritere`, classement à la lecture (points 1 et 2), contrôle des `faits_requis` | Classement identique quelle que soit la date de l'appareil ; aucun critère sur un indicateur seul ni sur une ressource (test sur les données) ; un défi dont un type de fait manque n'est pas proposé ; `neutralite` relit les critères et les taux par famille | Section 21 ; `typesFaitsLivres()` ; taux de réussite par famille et par voie (robots) ; seuils de `game-designer-equilibrage` |
+
+   **Pourquoi `pib.croissance_annuelle` va dans J1-C1-4, et pas dans EV-M1 ni dans une tâche à part** :
+   - EV-M1 est le socle des cartes (sections 19, faits, étape 12 bis), sur le chemin critique, avec le coupe-circuit
+     du 18 janvier. Elle ne touche pas aux publications. `VariablesPubliees` n'existe qu'avec C1-4 : mettre la
+     variable dans EV-M1 ferait dépendre EV-M1 de C1-4 pour une demi-journée de travail étranger à son objet.
+   - C1-4 code `VariablesPubliees`, la publication, les provisoires et les projections. Ajouter une entrée calculée
+     par une fonction de quelques lignes y coûte **0,25 à 0,5 jour**, tests compris, et aucune régénération de
+     référence en plus : C1-4 change déjà la disposition de l'état.
+   - **Repli** : si C1-4 est fusionnée sans elle, une tâche J1-C1-4b (`dev-moteur`, 0,5 jour) l'ajoute avant
+     J1-DIF-2, avec une régénération des références de `qa`. C'est le seul cas où une tâche à part se justifie.
+
+9. **Conséquences pour les autres documents** (le propriétaire reporte ; cet amendement fait foi en attendant) :
+   - `docs/DATA_CONTRACTS.md` : reporté dans la même tâche (variables publiées, `VueJoueur.objectifs`, bilan
+     annoncé, `EnteteSauvegarde.defi`, magasin `defis`) ;
+   - MAC-001 (`eco-macro`) et JEU-001 (son auteur) : une ligne chacune (point 4) ;
+   - `perf/machine_reference.yaml` (`dev-perf`) : les deux appareils réels de l'ADR 0006, point 35, et le profil
+     `android-bas-de-gamme` avec `f_bas` et sa source (remplace le point 7 de cet ADR : « Android de milieu de
+     gamme ») ;
+   - `docs/spec/50-moteur.md` (manager) : la colonne « Téléphone de référence » du point 7 vaut pour l'iPhone et
+     l'Android haut de gamme ; les trois critères de temps valent aussi pour le profil simulé ;
+   - `docs/ux/` (`ux-designer`) : déjà listé au §12.7 de l'annexe ; rien de plus ici.
