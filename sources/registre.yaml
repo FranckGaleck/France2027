@@ -866,3 +866,88 @@
     retrouvé (mise à jour 07/04/2026). L''URL du registre répond par une redirection 302 vers /explore/assets/ir-declarations-2042-nat/ (page servie). Le jeu ne précise pas son champ : « non-résidents
     compris » est déduit de l''égalité de la somme 0AM à 0AV avec le total d''IRCOM (41 635 259 foyers, dont 298 023 non-résidents, soit 0,72 %), pas écrit par la source. La pièce jointe
     brochure_revenus_2024.pdf est la brochure pratique de la déclaration, sans méthode statistique.'
+- id: dgfip-brochure-ir-2025-divers
+  titre: 'Brochure pratique impôt sur le revenu 2025 (revenus 2024), chapitre « Prélèvement à la source et divers », pages 313 à 326'
+  url: https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2025/pdf_som/17-divers_313a326.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Ouvert par eco-fiscalite le 2026-12-14 (tâche C1 ; PDF de 14 pages, sha256 0fc1024d0ae0c946a1f69ce385a99dcb7481f397e2a3a3abefc04718a44e03f0). p. 324-325 : système du quotient, exemple chiffré et
+    « Précision » (le RFR retient le revenu exceptionnel pour son montant divisé par le coefficient). p. 326 : « Revenu fiscal de référence (CGI, art. 1417, IV ; BOI-IF-TH-10-50-30-20) », liste des
+    éléments ajoutés au montant net des revenus retenus pour l''impôt, et note 6 (revenus soumis au barème et revenus et plus-values imposés à un taux proportionnel, sauf exit tax). Sert à
+    l''annexe docs/mecanismes/annexes/FIS-001-rfr.md ; aucune valeur de paramètre n''en dépend.'
+  auteurs: 'DGFiP'
+  annee: 2025
+- id: dgfip-brochure-ir-2025-salaires
+  titre: 'Brochure pratique impôt sur le revenu 2025 (revenus 2024), chapitre « Traitements et salaires », pages 83 à 112'
+  url: https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2025/pdf_som/06-traitements_salaires_83a112.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Ouvert par eco-fiscalite le 2026-12-14 (sha256 8f2f61e21547e7ac335554817ed7b9ff5829b39706192eba40a07af04f794f62). p. 97 et p. 111 : impatriés, montant exonéré retenu pour le RFR (1DY, 1EY) ;
+    p. 104 : heures supplémentaires et RTT exonérées (1GH à 1JH, plafond de 7 500 €) et pourboires (1PB à 1PE) retenus pour le RFR ; p. 105 : prime de partage de la valeur ; p. 111 : 1AQ, 1BQ,
+    1SM, 1DN ; p. 112 : salaires et pensions exonérés de source étrangère (1AC à 1DC, 1AH) retenus après déduction de 10 % ou frais réels.'
+  auteurs: 'DGFiP'
+  annee: 2025
+- id: dgfip-brochure-ir-2025-pensions
+  titre: 'Brochure pratique impôt sur le revenu 2025 (revenus 2024), chapitre « Pensions, retraites et rentes viagères », pages 113 à 118'
+  url: https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2025/pdf_som/07-pensions_113a118.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Ouvert par eco-fiscalite le 2026-12-14 (sha256 af982ead875aff7ecc079ab3dd92140905b70b99b1dd1eb4132730dc4e5b0007). p. 114 : prestations de retraite en capital au taux forfaitaire de 7,5 % (1AT à 1DT),
+    abattement spécifique de 10 % non plafonné, montant à retirer de 1AS ; capital de PER au barème sans abattement (1AI à 1DI) ; produits de PER en capital au PFU (2TZ).'
+  auteurs: 'DGFiP'
+  annee: 2025
+- id: dgfip-brochure-ir-2025-rcm
+  titre: 'Brochure pratique impôt sur le revenu 2025 (revenus 2024), chapitre « Revenus des valeurs et capitaux mobiliers », pages 119 à 134'
+  url: https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2025/pdf_som/08-RCM_119a134.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Ouvert par eco-fiscalite le 2026-12-14 (sha256 caa084bd34f8d5c6c79618faa6e5499d3d55970e94fbf96e1d6734b4a80d65e7). p. 121 : revenus au prélèvement libératoire retenus pour le RFR (2DH, 2XX) et
+    formulaire 2042 (2DH, 2CH, 2UU, 2VV, 2WW, 2XX, 2YY, 2ZZ, 2DC, 2FU, 2TS, 2TR, 2OP) ; p. 123 : 2DC (abattement de 40 % sur option seulement), 2FU ; p. 127 : produits des versements antérieurs au
+    27.9.2017 soumis au barème, abattement de 4 600 / 9 200 € et son ordre d''imputation ; p. 128 : 2DH retenu pour le RFR, 2UU réparti en 2VV et 2WW ; p. 132 : 2EE retenu pour le seul RFR ;
+    p. 133 : 2DM retenu pour le RFR.'
+  auteurs: 'DGFiP'
+  annee: 2025
+- id: dgfip-brochure-ir-2025-plus-values
+  titre: 'Brochure pratique impôt sur le revenu 2025 (revenus 2024), chapitre « Plus-values et gains divers », pages 135 à 152'
+  url: https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2025/pdf_som/09-plus_values_135a152.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Ouvert par eco-fiscalite le 2026-12-14 (sha256 20e8d857cb238e5f8e5929fe7c7d2dcb0f1c7313e2fc310faa1dec34f2393168). p. 136 : 3VG avant abattement ; plus-values des dirigeants et à abattement
+    renforcé déclarées uniquement en 3UA, pas en 3VG ; p. 138 : abattement de droit commun (3SG) non appliqué pour le RFR ; p. 139 : 3UA avant abattement, 3VA, 3SL, abattements non appliqués
+    pour le RFR ; p. 141 : 3VC, 3VQ, 3SE retenus pour le RFR ; p. 142 : 3WE ; p. 143 : plus-value en report (art. 150-0 B ter) non retenue pour le RFR de l''année de l''apport ; p. 144 : 3WN, 3XN
+    retenus pour le RFR ; p. 152 : 3VZ retenu, 3VW non retenu.'
+  auteurs: 'DGFiP'
+  annee: 2025
+- id: dgfip-brochure-ir-2025-non-salaries
+  titre: 'Brochure pratique impôt sur le revenu 2025 (revenus 2024), chapitre « Revenus des professions non salariées », pages 157 à 178'
+  url: https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2025/pdf_som/11-revenus_non_salaries_157a178.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Ouvert par eco-fiscalite le 2026-12-14 (sha256 88c78f0c915803fa967cd9c3ca61bbe2338e071eaae925181609062231302e65). p. 158 : formulaire, « Revenus exonérés régimes zonés article 1417, IV, b » (5KN,
+    5KB…) ; p. 159 : plafond d''éligibilité au versement libératoire (RFR 2022 ≤ 27 478 € par part), recettes 5TA à 5VE, bénéfice après abattements micro retenu pour le RFR ; p. 162 : 5HB à 5JB
+    et 5XA à 5ZA retenus pour le RFR.'
+  auteurs: 'DGFiP'
+  annee: 2025
+- id: bofip-boi-if-th-10-50-30-20
+  titre: 'BOI-IF-TH-10-50-30-20, taxe d''habitation, conditions de ressources : revenu fiscal de référence (version du 22/12/2020), II-B § 100 et suivants'
+  url: https://bofip.impots.gouv.fr/bofip/5934-PGP.html
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Cité par la brochure IR 2025 p. 326 comme référence du RFR. Page ouverte par eco-fiscalite le 2026-12-14 : identifiant BOI-IF-TH-10-50-30-20-20201222 relevé, mais la section II-B (§ 100 à 330)
+    n''est pas servie au lecteur automatique ; le § 1 renvoie au BOI-IR-RFR « en cours de rédaction ». Liste des éléments à vérifier par verificateur-sources ou un humain.'
+  auteurs: 'DGFiP'
+  annee: 2020
