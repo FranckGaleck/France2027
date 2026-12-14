@@ -55,30 +55,30 @@
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-T0.4", "agent": "econometre", "version": "1", "modele": "opus", "domaine": "validation", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-T0.5a", "agent": "devops", "version": "1", "modele": "sonnet", "domaine": "outillage", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-A3c", "agent": "econometre", "version": "1", "modele": "opus", "domaine": "validation", "essais": 1, "verdict": "approuve"}
-{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-A3d", "agent": "verificateur-sources", "version": "1", "modele": "sonnet", "domaine": "sources", "essais": 1, "verdict": "approuve"}
-{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-C0a", "agent": "conformite", "version": "1", "modele": "sonnet", "domaine": "conseil", "essais": 1, "verdict": "approuve"}
-{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-IR2020-1", "agent": "architecte", "version": "1", "modele": "opus", "domaine": "architecture", "essais": 1, "verdict": "approuve"}
-{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-A3e", "agent": "econometre", "version": "1", "modele": "opus", "domaine": "validation", "essais": 1, "verdict": "approuve"}
-{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-A3f", "agent": "verificateur-sources", "version": "1", "modele": "sonnet", "domaine": "sources", "essais": 1, "verdict": "approuve"}
-{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-B2", "agent": "game-designer-systemes", "version": "1", "modele": "opus", "domaine": "game-design", "essais": 1, "verdict": "approuve"}
-{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-B1", "agent": "politologue", "version": "1", "modele": "opus", "domaine": "politique", "essais": 1, "verdict": "approuve"}
-{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-IF-B2", "agent": "institutions-fr", "version": "1", "modele": "opus", "domaine": "institutions", "essais": 1, "verdict": "approuve"}
-{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-IR2020-3", "agent": "data-engineer", "version": "1", "modele": "opus", "domaine": "donnees", "essais": 1, "verdict": "approuve"}
-{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-B0", "agent": "data-scientist", "version": "1", "modele": "opus", "domaine": "donnees", "essais": 1, "verdict": "approuve"}
-{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-IR2020-2", "agent": "eco-fiscalite", "version": "1", "modele": "opus", "domaine": "fiscalite", "essais": 1, "verdict": "approuve"}
-{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-Q1", "agent": "qa", "version": "1", "modele": "sonnet", "domaine": "qualite", "essais": 1, "verdict": "approuve"}
-{"type": "defaut", "date": "2026-12-15", "jalon": 1, "tache": "J1-jalon-courant", "agent": "manager", "trouve_par": "data-engineer", "description": "passage de jalon_courant à 1 sans lancer tests/validation : test_selection_du_depot_au_j0 cassé"}
-{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-DJ-B2", "agent": "directeur-jeu", "version": "1", "modele": "opus", "domaine": "direction-jeu", "essais": 1, "verdict": "approuve"}
-{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-A3g", "agent": "econometre", "version": "1", "modele": "opus", "domaine": "validation", "essais": 1, "verdict": "approuve"}
-{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-N-B2", "agent": "neutralite", "version": "1", "modele": "opus", "domaine": "conseil", "essais": 1, "verdict": "approuve"}
-{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-IR2020-3b", "agent": "data-engineer", "version": "1", "modele": "opus", "domaine": "donnees", "essais": 1, "verdict": "approuve"}
-{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-DJ-PDX", "agent": "directeur-jeu", "version": "1", "modele": "opus", "domaine": "direction-jeu", "essais": 1, "verdict": "approuve"}
-{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-B1", "agent": "politologue", "version": "1", "modele": "opus", "domaine": "politique", "essais": 2, "verdict": "approuve"}
-{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-B2", "agent": "game-designer-systemes", "version": "1", "modele": "opus", "domaine": "game-design", "essais": 2, "verdict": "approuve"}
-{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-N-PDX+POL2", "agent": "neutralite", "version": "1", "modele": "opus", "domaine": "conseil", "essais": 1, "verdict": "approuve"}
-{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-B1c", "agent": "politologue", "version": "1", "modele": "opus", "domaine": "politique", "essais": 1, "verdict": "approuve"}
-{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-DJ-PDX", "agent": "directeur-jeu", "version": "1", "modele": "opus", "domaine": "direction-jeu", "essais": 2, "verdict": "approuve"}
-{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-V1", "agent": "verificateur-sources", "version": "1", "modele": "sonnet", "domaine": "sources", "essais": 1, "verdict": "approuve"}
-{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-A7d", "agent": "game-designer-equilibrage", "version": "1", "modele": "opus", "domaine": "equilibrage", "essais": 1, "verdict": "approuve"}
-{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-B3a", "agent": "dev-moteur", "version": "1", "modele": "opus", "domaine": "moteur", "essais": 1, "verdict": "approuve"}
-{"type": "defaut", "date": "2026-12-15", "jalon": 1, "tache": "J1-B2-commit", "agent": "manager", "trouve_par": "dev-moteur", "description": "commit 13970e8 a emporté des renommages git mv indexés par dev-moteur : moteur non compilable à HEAD entre 13970e8 et le commit de B3a"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-A3d", "agent": "verificateur-sources", "version": "1", "modele": "sonnet", "domaine": "sources", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-C0a", "agent": "conformite", "version": "1", "modele": "sonnet", "domaine": "conseil", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-IR2020-1", "agent": "architecte", "version": "1", "modele": "opus", "domaine": "architecture", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-A3e", "agent": "econometre", "version": "1", "modele": "opus", "domaine": "validation", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-A3f", "agent": "verificateur-sources", "version": "1", "modele": "sonnet", "domaine": "sources", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-B2", "agent": "game-designer-systemes", "version": "1", "modele": "opus", "domaine": "game-design", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-B1", "agent": "politologue", "version": "1", "modele": "opus", "domaine": "politique", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-IF-B2", "agent": "institutions-fr", "version": "1", "modele": "opus", "domaine": "institutions", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-IR2020-3", "agent": "data-engineer", "version": "1", "modele": "opus", "domaine": "donnees", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-B0", "agent": "data-scientist", "version": "1", "modele": "opus", "domaine": "donnees", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-IR2020-2", "agent": "eco-fiscalite", "version": "1", "modele": "opus", "domaine": "fiscalite", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-Q1", "agent": "qa", "version": "1", "modele": "sonnet", "domaine": "qualite", "essais": 1, "verdict": "approuve"}
+{"type": "defaut", "date": "2026-12-14", "jalon": 1, "tache": "J1-jalon-courant", "agent": "manager", "trouve_par": "data-engineer", "description": "passage de jalon_courant à 1 sans lancer tests/validation : test_selection_du_depot_au_j0 cassé"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-DJ-B2", "agent": "directeur-jeu", "version": "1", "modele": "opus", "domaine": "direction-jeu", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-A3g", "agent": "econometre", "version": "1", "modele": "opus", "domaine": "validation", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-N-B2", "agent": "neutralite", "version": "1", "modele": "opus", "domaine": "conseil", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-IR2020-3b", "agent": "data-engineer", "version": "1", "modele": "opus", "domaine": "donnees", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-DJ-PDX", "agent": "directeur-jeu", "version": "1", "modele": "opus", "domaine": "direction-jeu", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-B1", "agent": "politologue", "version": "1", "modele": "opus", "domaine": "politique", "essais": 2, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-B2", "agent": "game-designer-systemes", "version": "1", "modele": "opus", "domaine": "game-design", "essais": 2, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-N-PDX+POL2", "agent": "neutralite", "version": "1", "modele": "opus", "domaine": "conseil", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-B1c", "agent": "politologue", "version": "1", "modele": "opus", "domaine": "politique", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-DJ-PDX", "agent": "directeur-jeu", "version": "1", "modele": "opus", "domaine": "direction-jeu", "essais": 2, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-V1", "agent": "verificateur-sources", "version": "1", "modele": "sonnet", "domaine": "sources", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-A7d", "agent": "game-designer-equilibrage", "version": "1", "modele": "opus", "domaine": "equilibrage", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-B3a", "agent": "dev-moteur", "version": "1", "modele": "opus", "domaine": "moteur", "essais": 1, "verdict": "approuve"}
+{"type": "defaut", "date": "2026-12-14", "jalon": 1, "tache": "J1-B2-commit", "agent": "manager", "trouve_par": "dev-moteur", "description": "commit 13970e8 a emporté des renommages git mv indexés par dev-moteur : moteur non compilable à HEAD entre 13970e8 et le commit de B3a"}

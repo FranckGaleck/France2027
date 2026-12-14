@@ -37,5 +37,5 @@ decisions:
       montrés aux testeurs extérieurs qu'avec IR-REC vert ou avec le biais chiffré du sommet affiché
       (design.md §11.4, tâche B10 ; un IR-2020 vert ne lève pas cette condition).
     par: humain (sur recommandation du manager)
-    le: '2026-12-15'
+    le: '2026-12-14'
     reference: docs/adr/0004-consignes-j1.md (partie 1 point 4, partie 3 point 6) ; docs/neutralite/revue-phase-a-j1.md (D1)

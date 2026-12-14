@@ -1,5 +1,17 @@
 ## Jalons et critères de fin
 
+> **Réorientation du 2026-12-14 (ADR 0006).** L'ordre et le contenu des jalons sont remplacés par `docs/ROADMAP.md`.
+> Voici le découpage :
+> - **J1** : démo web « Budget 2028 », publique début mai 2027 ; mois 1 à 12 ; épisodes CICE et IR-2020 ; critères P0.
+> - **J1b** : clôture du J1, années 2 et 3, ISF-IFI-2018, RETR-2010, TAUX-2022, page Steam, démo de bureau pour le Next Fest de juin.
+> - **J2** : arc du mandat (élection, partis, ministres, événements).
+> - **J3** : largeur fiscale et sociale.
+> - **J4** : accès anticipé payant.
+> - **Ensuite** : mises à jour et extensions (IA, Europe complète, marchés, retraites par génération, modding).
+>
+> Le tableau ci-dessous est conservé comme référence du contenu à répartir. Ses critères de validation restent ceux
+> des mécanismes concernés, quel que soit leur nouveau jalon.
+
 Huit jalons mènent à une bêta publique en un an environ, à raison d'une dizaine d'heures de supervision par semaine. Le J1 est la seule promesse ferme : un jeu jouable, petit, validé sur quatre épisodes. Chaque jalon suivant ajoute de la profondeur sans casser la suite de validation.
 
 | Jalon | Contenu | Critères de fin | Durée estimée |

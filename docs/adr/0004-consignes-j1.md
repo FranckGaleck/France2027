@@ -197,14 +197,14 @@ Colonne « Actif dès J1 » de `docs/equipe.md`, par phase ; `veille` et `eco-ia
    - **Témoins qualitatifs** (investissement pour CICE et ISF) : règle de lecture « l'intervalle à 80 % de l'effet
      contient 0 » ; rapportés, jamais bloquants.
    - Les sources nouvelles des épisodes sont vérifiées par verificateur-sources avant que `jalon_courant` passe à 1.
-9. **Décisions de l'humain du 15 décembre 2026** : (a) réserve bloquante D1 de la neutralité appliquée — design.md
+9. **Décisions de l'humain du 14 décembre 2026** : (a) réserve bloquante D1 de la neutralité appliquée — design.md
    §11.4 ne permet plus de lever la condition R1 par IR-2020 ; seul IR-REC vert ou le biais chiffré affiché (B10, désormais
    obligatoire) l'autorisent ; (b) décision écrite couvrant IR-REC rouge au J1 (`validation/decisions.yaml`) ; (c) phase B
    et préparation d'IR-2020 lancées en parallèle.
 10. **CICE, champ de la cible** : la cible est l'emploi **salarié marchand** en niveau 2015, 111 000 à 281 000 (OFCE,
    document de travail 2018-30, tableau 12, p. 26), qui est la grandeur écrite par la source d'origine ; la fourchette de
    110 000 citée par la Banque de France est un arrondi. Correction faite avant tout calibrage.
-11. **Décision de l'humain du 15 décembre 2026 : le plaisir de jeu passe avant le réalisme quand ils divergent.**
+11. **Décision de l'humain du 14 décembre 2026 : le plaisir de jeu passe avant le réalisme quand ils divergent.**
    - **Compromis permis.** Une règle peut être simplifiée ou stylisée si cela rend le jeu plus lisible, plus rythmé ou plus amusant :
      - procédure parlementaire et institutions ;
      - calendrier, délais et nombre d'étapes ;
@@ -224,7 +224,7 @@ Colonne « Actif dès J1 » de `docs/equipe.md`, par phase ; `veille` et `eco-ia
    « la défaite est commune : perdre la présidentielle »). Une censure renverse le Gouvernement, pas le joueur : le texte
    tombe, un nouveau Premier ministre est nommé (délai de formation d'un mois), la partie continue (design.md §15, J1).
    La dissolution (art. 12) n'est pas modélisée au J1 et va à la roadmap.
-13. **Orientation de l'humain du 15 décembre 2026 : un « Paradox moderne », pas une simulation exacte.**
+13. **Orientation de l'humain du 14 décembre 2026 : un « Paradox moderne », pas une simulation exacte.**
    - **Principe.** Le réalisme sert la crédibilité des conséquences ; il n'interdit pas les choix ambitieux.
    - **Critère prioritaire du J1** : un testeur extérieur finit sa partie et veut rejouer.
    - **Place de la validation.**
