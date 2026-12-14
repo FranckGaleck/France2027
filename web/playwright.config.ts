@@ -1,6 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const port = "4173";
+// Port de vite preview configurable (F2027_PORT_E2E) pour lancer deux suites locales en parallèle ;
+// le dossier de build suit F2027_DIST (lu par vite.config.ts, build et preview).
+const port = process.env["F2027_PORT_E2E"] ?? "4173";
 
 export default defineConfig({
   testDir: "tests/e2e",

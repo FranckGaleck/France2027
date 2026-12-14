@@ -33,5 +33,6 @@
 
 - Python 3.12 géré par uv ; `uv.lock` versionné. Rust édition 2024. TypeScript strict.
 - Fichiers de contenu en YAML, validés par les schémas de `schemas/`.
-- Messages de commit : `type(portée): description` (feat, fix, docs, test, chore, refactor, perf).
+- Messages de commit : `type(portée): description` (feat, fix, docs, test, chore, refactor, perf), portée
+  obligatoire ; la CI s'écrit `chore(ci)` ; contrôle : `make check-commits`.
 - Un agent ne modifie un fichier hors de son périmètre que si son brief le prévoit.

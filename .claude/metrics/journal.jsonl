@@ -35,3 +35,5 @@
 {"type": "defaut", "date": "2026-12-14", "jalon": 0, "tache": "J0-T13", "agent": "dev-interface", "version": "1", "trouve_par": "architecte", "description": "page de banc incluse dans le build de production (vite.config.ts:15)"}
 {"type": "defaut", "date": "2026-12-14", "jalon": 0, "tache": "J0-T15", "agent": "dev-carte", "version": "1", "trouve_par": "integrateur", "description": "test e2e carte.spec.ts:44 lit le canvas avant la mise en page finale (rouge en CI chromium et webkit)"}
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-A8", "agent": "directeur-artistique", "version": "1", "modele": "sonnet", "domaine": "interface", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-T0.1", "agent": "econometre", "version": "1", "modele": "opus", "domaine": "validation", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-A2", "agent": "devops", "version": "1", "modele": "sonnet", "domaine": "outillage", "essais": 1, "verdict": "approuve"}

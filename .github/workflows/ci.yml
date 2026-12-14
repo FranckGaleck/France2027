@@ -39,10 +39,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Historique complet : le contrôle des messages lit base..head.
+          fetch-depth: 0
       - uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
       - run: uv sync
+      # Seuls les commits de la PR sont contrôlés (pas l'historique de main) ; les fusions sont ignorées.
+      - name: "Messages de commit (type(portée) : description)"
+        if: github.event_name == 'pull_request'
+        run: >
+          uv run python tools/check_commits.py
+          ${{ github.event.pull_request.base.sha }} ${{ github.event.pull_request.head.sha }}
       - run: make check
       - name: Lint Python
         run: |
@@ -131,13 +140,32 @@ jobs:
         with:
           name: moteur-wasm
           path: web/src/moteur/pkg
+      - name: Le paquet WASM du moteur est présent
+        run: |
+          for f in moteur.js moteur_bg.wasm; do
+            test -s "web/src/moteur/pkg/$f" || { echo "::error::web/src/moteur/pkg/$f absent ou vide : le job moteur n'a pas livré le paquet WASM"; exit 1; }
+          done
       - run: cd web && npm ci
       - run: cd web && npm run lint
-      - run: cd web && npm test
+      # Le moteur est exigé : la garde de web/src/moteur/integration.test.ts échoue au lieu d'être sautée.
+      - name: Tests vitest (moteur exigé)
+        run: cd web && npm test
+        env:
+          F2027_EXIGER_MOTEUR: "1"
       - name: Navigateur Playwright
         run: cd web && npx playwright install --with-deps ${{ matrix.navigateur }}
       - name: Tests de bout en bout
         run: cd web && npx playwright test --project=${{ matrix.navigateur }}
+      - name: Résultats Playwright (traces, captures) en cas d'échec
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-${{ matrix.navigateur }}
+          path: |
+            web/test-results/
+            web/playwright-report/
+          if-no-files-found: ignore
+          retention-days: 3
 
   valider:
     name: Validation économique rapide

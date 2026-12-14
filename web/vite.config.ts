@@ -35,7 +35,8 @@ export default defineConfig({
   publicDir: "../data/jeu",
   build: {
     target: "es2022",
-    outDir: "dist",
+    // Dossier de build configurable (F2027_DIST) : deux suites e2e locales ne partagent pas le même dist.
+    outDir: process.env["F2027_DIST"] ?? "dist",
     // Deux pages : le jeu et le banc de déterminisme (pont du moteur, T13 ; banc complet de qa, T16).
     rolldownOptions: { input: { index: page("index.html"), banc: page("banc.html") } },
   },

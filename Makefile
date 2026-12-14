@@ -1,4 +1,4 @@
-.PHONY: help install check test lint valider data data-check perf robots agents-stats wasm py dev e2e licences licences-rust licences-npm licences-python
+.PHONY: help install check test lint valider data data-check perf robots agents-stats wasm py dev e2e licences licences-rust licences-npm licences-python check-commits
 
 UV ?= uv
 # Machine à mémoire limitée (WSL2 ~6 Go) : limiter la compilation Rust en parallèle.
@@ -22,11 +22,14 @@ check: ## Vérifications rapides : registres, traçabilité, tests des outils
 	$(PY) tools/check_tracabilite.py
 	$(UV) run pytest tests/tools
 
+check-commits: ## Messages de commit de la branche (type(portée): description) depuis BASE (main par défaut)
+	$(PY) tools/check_commits.py $(or $(BASE),main) HEAD
+
 test: check ## Tous les tests disponibles (sans réseau)
 	@if [ -f engine/Cargo.toml ]; then cd engine && cargo test; fi
 	@$(MAKE) --no-print-directory py
 	F2027_EXIGER_MOTEUR=1 $(UV) run --no-sync pytest
-	@if [ -f web/package.json ]; then $(MAKE) --no-print-directory wasm && cd web && npm test --silent; fi
+	@if [ -f web/package.json ]; then $(MAKE) --no-print-directory wasm && cd web && F2027_EXIGER_MOTEUR=1 npm test --silent; fi
 
 lint: ## Linters disponibles
 	$(UV) run ruff check $(DOSSIERS_PY)
@@ -66,6 +69,7 @@ py: ## Compile et installe le module Python du moteur (maturin develop)
 dev: wasm ## Serveur de développement de l'interface (wasm puis vite)
 	cd web && npm run dev
 
+# Deux suites e2e locales en parallèle : F2027_PORT_E2E=4174 F2027_DIST=dist-b make e2e (défauts : 4173, dist).
 e2e: wasm ## Tests navigateurs Playwright (chromium, firefox, webkit)
 	cd web && npm run e2e
 
