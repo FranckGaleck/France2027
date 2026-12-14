@@ -1139,6 +1139,666 @@
    "fichier": "registre/elasticites_initiales.yaml"
   },
   {
+   "id": "jeu.arbres.delai_preparation_intermediaire_mois",
+   "libelle": "Délai de préparation d'un nœud intermédiaire, du déblocage au nœud prêt",
+   "unite": "mois",
+   "centrale": 6,
+   "basse": 6,
+   "haute": 6,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ; racine < intermédiaire < profond ; commun à tous les arbres",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §7 et §9.",
+   "fichier": "jeu/arbres.yaml"
+  },
+  {
+   "id": "jeu.arbres.delai_preparation_profond_mois",
+   "libelle": "Délai de préparation d'un nœud profond, du déblocage au nœud prêt",
+   "unite": "mois",
+   "centrale": 9,
+   "basse": 9,
+   "haute": 9,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ; racine < intermédiaire < profond ; commun à tous les arbres",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §9.",
+   "fichier": "jeu/arbres.yaml"
+  },
+  {
+   "id": "jeu.arbres.delai_preparation_racine_mois",
+   "libelle": "Délai de préparation d'un nœud racine, du déblocage au nœud prêt",
+   "unite": "mois",
+   "centrale": 3,
+   "basse": 3,
+   "haute": 3,
+   "distribution": "fixe",
+   "domaine_validite": "Entier > 0 ; racine < intermédiaire < profond ; commun à tous les arbres",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §7 et §8. Le nœud occupe jeu.capacite_administrative.occupation_noeud_preparation pendant ce délai.",
+   "fichier": "jeu/arbres.yaml"
+  },
+  {
+   "id": "jeu.calendrier.decret_point_indice_mois",
+   "libelle": "Mois civil de la carte de décret annuelle « point d'indice de la fonction publique » (D2), effet au 1er janvier suivant",
+   "unite": "entier",
+   "centrale": 11,
+   "basse": 11,
+   "haute": 11,
+   "distribution": "fixe",
+   "domaine_validite": "Entier de 1 à 12",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "Décret de novembre du tutoriel (T6.2), choix J1-B2 accepté par directeur-jeu (annexe §8). Repli si la fiche de D2 (rémunération par agent, nouvelle) n'est pas validée : D4 (règles de crédit immobilier) au même mois. Infobulle « Simplification de jeu » : « Dans la réalité, il est revalorisé le plus souvent en juillet, après une négociation salariale. »",
+   "fichier": "jeu/calendrier.yaml"
+  },
+  {
+   "id": "jeu.calendrier.decret_smic_mois",
+   "libelle": "Mois civil de la carte de décret annuelle « revalorisation du SMIC » (D1), effet au 1er janvier suivant",
+   "unite": "entier",
+   "centrale": 12,
+   "basse": 12,
+   "haute": 12,
+   "distribution": "fixe",
+   "domaine_validite": "Entier de 1 à 12",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §10.2 (D1 en décembre).",
+   "fichier": "jeu/calendrier.yaml"
+  },
+  {
+   "id": "jeu.calendrier.depart_annee",
+   "libelle": "Année civile du mois de jeu 1 (départ de la partie, lendemain de la présidentielle fictive)",
+   "unite": "entier",
+   "centrale": 2027,
+   "basse": 2027,
+   "haute": 2027,
+   "distribution": "fixe",
+   "domaine_validite": "Entier de 2000 à 2100 (contrôle du moteur, A4a point 1)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "Scénario du J1 (design.md §11.1, ADR 0004, Calendrier). Ne prétend pas décrire un calendrier réel : la présidentielle de départ est fictive.",
+   "fichier": "jeu/calendrier.yaml"
+  },
+  {
+   "id": "jeu.calendrier.depart_mois",
+   "libelle": "Mois civil du mois de jeu 1 (1 = janvier ; 6 = juin)",
+   "unite": "entier",
+   "centrale": 6,
+   "basse": 6,
+   "haute": 6,
+   "distribution": "fixe",
+   "domaine_validite": "Entier de 1 à 12 (contrôle du moteur, A4a point 1)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "Juin 2027 : mois 1 ; juillet 2027 (mois 2) est la première session extraordinaire ; le bilan d'étape s'ouvre à l'indice 12 (début de juin 2028) ; la partie du J1 s'arrête à l'indice 36.",
+   "fichier": "jeu/calendrier.yaml"
+  },
+  {
+   "id": "jeu.calendrier.mois_session_extraordinaire",
+   "libelle": "Mois civil où le joueur peut ouvrir une session extraordinaire (une place à l'ordre du jour)",
+   "unite": "entier",
+   "centrale": 7,
+   "basse": 7,
+   "haute": 7,
+   "distribution": "fixe",
+   "domaine_validite": "Entier de 1 à 12, hors des mois de la session ordinaire",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.3. Simplification du J1 : l'article 29 de la Constitution permet une session extraordinaire à d'autres dates ; le jeu ne l'ouvre qu'en juillet. Conséquence : aucun texte en séance en août et en septembre ; un texte en cours reprend à la session suivante (annexe §3.3). Infobulle « Simplification de jeu » : « Dans la réalité, elle peut être convoquée à d'autres dates ; le jeu l'ouvre en juillet. »",
+   "fichier": "jeu/calendrier.yaml"
+  },
+  {
+   "id": "jeu.calendrier.texte_budgetaire_mois_depot",
+   "libelle": "Mois civil du dépôt du texte budgétaire annuel (seul mois où il peut être déposé)",
+   "unite": "entier",
+   "centrale": 10,
+   "basse": 10,
+   "haute": 10,
+   "distribution": "fixe",
+   "domaine_validite": "Entier de 1 à 12, strictement avant jeu.calendrier.texte_budgetaire_mois_vote",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §4 (dépôt en octobre ; septembre sert au cadrage). Règle de jeu, pas de droit (institutions-fr, ligne 3a) : la LOLF fixe un dépôt au plus tard le premier mardi d'octobre. Infobulle « Simplification de jeu » : « Dans la réalité, le budget est déposé au plus tard le premier mardi d'octobre, souvent fin septembre. »",
+   "fichier": "jeu/calendrier.yaml"
+  },
+  {
+   "id": "jeu.calendrier.texte_budgetaire_mois_vote",
+   "libelle": "Mois civil du vote (ou du 49.3) du texte budgétaire annuel ; entrée en vigueur au 1er janvier suivant",
+   "unite": "entier",
+   "centrale": 12,
+   "basse": 12,
+   "haute": 12,
+   "distribution": "fixe",
+   "domaine_validite": "Entier de 1 à 12",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §4 (examen en novembre, vote ou 49.3 en décembre, entrée en vigueur au 1er janvier). Sans texte adopté en décembre : loi spéciale sur le budget de l'État au 1er janvier (annexe §6). Infobulles « Simplification de jeu » : « Les lectures successives des deux assemblées sont résumées en un seul vote. » et « Budget de l'État et budget de la Sécurité sociale sont deux textes ; le jeu les réunit. »",
+   "fichier": "jeu/calendrier.yaml"
+  },
+  {
+   "id": "jeu.capacite_administrative.delai_gain_c3_mois",
+   "libelle": "Délai entre le déblocage de C3 et l'arrivée de sa capacité",
+   "unite": "mois",
+   "centrale": 12,
+   "basse": 12,
+   "haute": 12,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ délai de préparation d'un nœud racine",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §8 (C3 : capacité 12 mois après le déblocage, payée une fois).",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capacite_administrative.delai_gain_c4_mois",
+   "libelle": "Délai entre le déblocage de C4 et l'arrivée de sa capacité",
+   "unite": "mois",
+   "centrale": 6,
+   "basse": 6,
+   "haute": 6,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ délai de préparation d'un nœud racine ; inférieur à jeu.capacite_administrative.delai_gain_c3_mois",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §8 (C4 : 6 mois, mais dépense récurrente).",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capacite_administrative.depart",
+   "libelle": "Capacité administrative au lancement (points de dispositifs nouveaux que l'État peut mettre en place en même temps)",
+   "unite": "capacite_administrative",
+   "centrale": 6,
+   "basse": 6,
+   "haute": 6,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ jeu.capacite_administrative.occupation_circuit_nouveau",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.2 (10). Essai 2 de J1-B2 : 6, orientation 4 du directeur de jeu (annexe §9.3). Avec 10, la jauge restait presque vide pendant la première année. Avec 6, un joueur engagé dans une voie, quelle qu'elle soit, rencontre une file d'attente pendant la deuxième année. La capacité ne se consomme pas : elle s'occupe et se libère. game-designer-equilibrage l'ajustera ; l'écart publié du design §9.4 (8 points de mise en œuvre contre 4) pèse davantage avec 6, et R1 et R2 par voie diront s'il faut changer l'échelle commune (0, 2, 4), jamais un nœud.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capacite_administrative.duree_mise_en_oeuvre_intermediaire_mois",
+   "libelle": "Durée d'occupation de la capacité par un instrument d'un nœud intermédiaire pendant sa mise en œuvre",
+   "unite": "mois",
+   "centrale": 6,
+   "basse": 6,
+   "haute": 6,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ; racine < intermédiaire < profond",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.2.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capacite_administrative.duree_mise_en_oeuvre_profond_mois",
+   "libelle": "Durée d'occupation de la capacité par un instrument d'un nœud profond pendant sa mise en œuvre",
+   "unite": "mois",
+   "centrale": 9,
+   "basse": 9,
+   "haute": 9,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ; racine < intermédiaire < profond",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.2.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capacite_administrative.duree_mise_en_oeuvre_racine_mois",
+   "libelle": "Durée d'occupation de la capacité par un instrument d'un nœud racine pendant sa mise en œuvre",
+   "unite": "mois",
+   "centrale": 3,
+   "basse": 3,
+   "haute": 3,
+   "distribution": "fixe",
+   "domaine_validite": "Entier > 0 ; racine < intermédiaire < profond ; commun à tous les arbres",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.2 (3, 6 ou 9 mois selon le rang). Un levier de base qui occupe de la capacité (aucun au J1 : tous relèvent de « réglage ») suivrait la durée racine (règle J1-B2, annexe §2.6).",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capacite_administrative.gain_noeud",
+   "libelle": "Capacité ajoutée par chacun des nœuds C3 (numérisation) et C4 (recrutement) de l'arbre commun",
+   "unite": "capacite_administrative",
+   "centrale": 3,
+   "basse": 3,
+   "haute": 3,
+   "distribution": "fixe",
+   "domaine_validite": "Entier > 0 ; la même valeur pour C3 et C4 (même capacité, chemins différents, design §8)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.2 et §8. Seule source de capacité au J1. La dépense réelle de C3 et C4 passe par le moteur (investissement public, emploi public), pas par ce fichier.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capacite_administrative.occupation_circuit_nouveau",
+   "libelle": "Occupation d'un instrument qui crée un dispositif avec un circuit de gestion nouveau",
+   "unite": "capacite_administrative",
+   "centrale": 4,
+   "basse": 4,
+   "haute": 4,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ; reglage ≤ regle_nouvelle ≤ circuit_nouveau ; ≤ jeu.capacite_administrative.depart",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.2.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capacite_administrative.occupation_noeud_preparation",
+   "libelle": "Occupation de tout nœud pendant son délai de préparation",
+   "unite": "capacite_administrative",
+   "centrale": 1,
+   "basse": 1,
+   "haute": 1,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 0 ; le même pour tout nœud de tout arbre",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.2 et §7.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capacite_administrative.occupation_reglage",
+   "libelle": "Occupation d'un instrument qui modifie taux, montants, seuils, durées ou dates d'un dispositif existant",
+   "unite": "capacite_administrative",
+   "centrale": 0,
+   "basse": 0,
+   "haute": 0,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 0 ; reglage ≤ regle_nouvelle ≤ circuit_nouveau ; critère unique pour tous les instruments",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.2, critère unique. Les leviers de base et les deux textes de juillet relèvent de ce cas.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capacite_administrative.occupation_regle_nouvelle",
+   "libelle": "Occupation d'un instrument qui ajoute une règle ou une catégorie nouvelle à un dispositif existant",
+   "unite": "capacite_administrative",
+   "centrale": 2,
+   "basse": 2,
+   "haute": 2,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ; reglage ≤ regle_nouvelle ≤ circuit_nouveau",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.2.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capacite_administrative.plafond",
+   "libelle": "Plafond de la capacité administrative au J1 (départ plus C3 plus C4)",
+   "unite": "capacite_administrative",
+   "centrale": 12,
+   "basse": 12,
+   "haute": 12,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ; égal à depart + 2 × gain_noeud (contrôle de cohérence au chargement)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.2 (16). Essai 2 de J1-B2 : 12 = 6 + 3 + 3 (orientation 4 du directeur de jeu).",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.cout_49_3_base",
+   "libelle": "Coût de base du recours au 49.3 sur un texte (hors composante de voix manquantes)",
+   "unite": "capital_politique",
+   "centrale": 12,
+   "basse": 12,
+   "haute": 12,
+   "distribution": "fixe",
+   "domaine_validite": "Entier > 0 ; le même pour tout texte",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1 (12 à 20). Lecture J1-B2 : 12 de base, plus une composante croissante de l'écart entre la majorité et le décompte prévu médian (0 à jeu.capital_politique.cout_49_3_plafond − base), forme en annexe §2.4, valeur de pente par politologue. Le risque de censure est affiché à part, il n'est pas un coût.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.cout_49_3_plafond",
+   "libelle": "Coût maximal du recours au 49.3 (base plus composante de voix manquantes)",
+   "unite": "capital_politique",
+   "centrale": 20,
+   "basse": 20,
+   "haute": 20,
+   "distribution": "fixe",
+   "domaine_validite": "Entier > jeu.capital_politique.cout_49_3_base",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.cout_noeud_intermediaire",
+   "libelle": "Coût de déblocage d'un nœud de rang intermédiaire (toutes les voies et l'arbre commun)",
+   "unite": "capital_politique",
+   "centrale": 12,
+   "basse": 12,
+   "haute": 12,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ; racine < intermédiaire < profond ; commun à tous les arbres",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1 et §7.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.cout_noeud_profond",
+   "libelle": "Coût de déblocage d'un nœud de rang profond (toutes les voies)",
+   "unite": "capital_politique",
+   "centrale": 18,
+   "basse": 18,
+   "haute": 18,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ; racine < intermédiaire < profond ; commun à tous les arbres",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1 et §7.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.cout_noeud_racine",
+   "libelle": "Coût de déblocage d'un nœud de rang racine (toutes les voies et l'arbre commun)",
+   "unite": "capital_politique",
+   "centrale": 8,
+   "basse": 8,
+   "haute": 8,
+   "distribution": "fixe",
+   "domaine_validite": "Entier > 0 ; racine < intermédiaire < profond ; commun à tous les arbres (design §7, règle 3)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1 et §7. Équilibrage : échelle commune seulement, jamais nœud par nœud (§13.3).",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.cout_session_extraordinaire",
+   "libelle": "Coût de l'ouverture de la session extraordinaire de juillet (ouvre une place à l'ordre du jour)",
+   "unite": "capital_politique",
+   "centrale": 5,
+   "basse": 5,
+   "haute": 5,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 0",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1. Règle J1-B2 : payé avec le dépôt du premier texte de la session, dans le même prix (bandeau unique, coût affiché = coût payé), accepté par directeur-jeu ; annexe §3.4. Infobulle « Simplification de jeu » : « Dans la réalité, elle peut être convoquée à d'autres dates ; le jeu l'ouvre en juillet. »",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.cout_texte_budgetaire_base",
+   "libelle": "Coût de base du dépôt du texte budgétaire annuel ou de sa reprise (texte obligatoire)",
+   "unite": "capital_politique",
+   "centrale": 0,
+   "basse": 0,
+   "haute": 0,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 0",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1 (0 + rejet prévu 0 à 20). Vaut aussi pour le texte budgétaire de reprise après une loi spéciale sur le budget de l'État (annexe §6.1). Le rejet prévu du texte budgétaire se calcule sur l'écart à la base de référence (annexe §6.1).",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.cout_texte_loi_base",
+   "libelle": "Coût de base du dépôt d'un texte de loi hors budget annuel (loi de finances rectificative ou texte ordinaire), hors rejet prévu et ralliement",
+   "unite": "capital_politique",
+   "centrale": 4,
+   "basse": 4,
+   "haute": 4,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 1 ; le même pour tout texte de loi, quel que soit son type calculé, retrait compris",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1 (4 + rejet prévu 0 à 20). Essai 2 de J1-B2 : un seul atelier « texte de loi » (annexe §3.1) ; le type (loi de finances rectificative ou texte ordinaire) est calculé d'après les leviers et ne change pas le coût de base. Remplace cout_texte_ordinaire_base et cout_texte_rectificatif_base. Valeur 4 reprise par la maquette 21 (j1-parcours.md §4.5).",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.depart",
+   "libelle": "Capital politique au lancement de la partie (indice 0, lendemain de la présidentielle fictive)",
+   "unite": "capital_politique",
+   "centrale": 60,
+   "basse": 60,
+   "haute": 60,
+   "distribution": "fixe",
+   "domaine_validite": "Entier, entre jeu.capital_politique.plancher et jeu.capital_politique.plafond ; identique pour toutes les familles du joueur",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1. Identique pour toutes les familles : la famille n'agit que par les sièges du groupe de soutien (coût de ralliement). Avec 60, le texte de juillet (session 5 + base 4 + rejet prévu 0 à 20) est toujours payable au mois 2.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.gain_mensuel_max",
+   "libelle": "Gain mensuel de capital politique à la popularité la plus haute (borne haute de la fonction popularité → gain)",
+   "unite": "capital_politique",
+   "centrale": 4,
+   "basse": 4,
+   "haute": 4,
+   "distribution": "fixe",
+   "domaine_validite": "Entier > 0 ; 12 × gain moyen attendu entre 15 et 40 par an (rareté visée, design §6.1)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1 (15 à 40 points par an selon la popularité, cible à vérifier par les robots, R5).",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.gain_mensuel_min",
+   "libelle": "Gain mensuel de capital politique à la popularité la plus basse (borne basse de la fonction popularité → gain)",
+   "unite": "capital_politique",
+   "centrale": -1,
+   "basse": -1,
+   "haute": -1,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≤ 0, strictement inférieur à jeu.capital_politique.gain_mensuel_max",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1. Fonction popularité → gain de POL-002 (linéaire entre gain_popularite_basse et gain_popularite_haute sur la popularité publiée, constante en dehors) ; un seul arrondi, entier_le_plus_proche (A4a). Gain nul ou négatif réservé aux popularités les plus basses (directeur-jeu, revue B2, orientation 1).",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.gain_objectifs_total",
+   "libelle": "Gain total réparti entre les objectifs de lancement déclarés, versé une fois par objectif atteint",
+   "unite": "capital_politique",
+   "centrale": 10,
+   "basse": 10,
+   "haute": 10,
+   "distribution": "fixe",
+   "domaine_validite": "Entier divisible par chaque nombre d'objectifs permis (1 à jeu.objectifs.nombre_max) ; chaque objectif atteint rapporte gain_objectifs_total / n, n étant le nombre d'objectifs déclarés",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1 (+10). Répartition acceptée par directeur-jeu (annexe §9.2) : sans elle, déclarer tous les objectifs serait un choix dominant. Avec 2 objectifs au plus : 10 pour un objectif, 5 par objectif pour deux. Versé une seule fois par objectif et par partie, la première fois que l'objectif est atteint sur une valeur publiée ; reste acquis si l'indicateur repasse sous le seuil (annexe §5.4).",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.gain_popularite_basse",
+   "libelle": "Popularité publiée à laquelle le gain mensuel vaut gain_mensuel_min (borne basse de la conversion)",
+   "unite": "part",
+   "centrale": 0.05,
+   "basse": 0.05,
+   "haute": 0.05,
+   "distribution": "fixe",
+   "domaine_validite": "Part entre 0 et 1, strictement inférieure à jeu.capital_politique.gain_popularite_haute",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "Orientation du directeur de jeu (annexe §9.3, orientation 1), appliquée en J1-B2 essai 2 : environ +2 par mois à la popularité de long terme centrale de POL-002 (0,35), +1 au bas de sa fourchette (0,25), +4 pendant l'état de grâce (0,55 et au-dessus) ; 0 vers 0,15, −1 sous 0,10. Remplace la proposition de POL-002 (0,20 et 0,60, environ 12 points par an après la première année, sous la cible de 15 à 40). game-designer-equilibrage la recalera sur la distribution de popularité simulée du robot « statu quo ».",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.gain_popularite_haute",
+   "libelle": "Popularité publiée à partir de laquelle le gain mensuel vaut gain_mensuel_max (borne haute de la conversion)",
+   "unite": "part",
+   "centrale": 0.55,
+   "basse": 0.55,
+   "haute": 0.55,
+   "distribution": "fixe",
+   "domaine_validite": "Part entre 0 et 1, strictement supérieure à jeu.capital_politique.gain_popularite_basse",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "Voir jeu.capital_politique.gain_popularite_basse. Forme de POL-002 (brouillon) ; valeur à recaler par game-designer-equilibrage.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.gain_texte_adopte",
+   "libelle": "Gain ponctuel quand un texte est adopté par un vote (pas par le 49.3), quel que soit le texte",
+   "unite": "capital_politique",
+   "centrale": 2,
+   "basse": 2,
+   "haute": 2,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 0 ; strictement inférieur à jeu.capital_politique.cout_texte_loi_base (aucune boucle qui fabrique du capital, R4)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1. Inférieur au coût de base d'un texte non obligatoire : déposer pour être adopté ne rapporte jamais de capital (R4). Le texte budgétaire (coût de base 0) rapporte aussi 2 : il est obligatoire, une fois par an, ce n'est pas une boucle.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.plafond",
+   "libelle": "Plafond du capital politique (empêche la thésaurisation ; les gains au-delà sont perdus)",
+   "unite": "capital_politique",
+   "centrale": 100,
+   "basse": 100,
+   "haute": 100,
+   "distribution": "fixe",
+   "domaine_validite": "Entier strictement supérieur à jeu.capital_politique.depart",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1. Bornage appliqué en fin de pas, après tous les gains du pas.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.plafond_apres_censure",
+   "libelle": "Capital politique maximal après l'adoption d'une motion de censure (le capital devient le minimum de sa valeur et de ce plafond)",
+   "unite": "capital_politique",
+   "centrale": 20,
+   "basse": 20,
+   "haute": 20,
+   "distribution": "fixe",
+   "domaine_validite": "Entier entre jeu.capital_politique.plancher et jeu.capital_politique.depart",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §12.2 (« le capital politique tombe à un plancher »). Règle J1-B2 : min(capital, 20), jamais une hausse, pour qu'une censure provoquée ne fabrique pas de capital (R4). 20 laisse possible un texte budgétaire de reprise peu contesté, pas un nouveau 49.3 sans gains préalables. Règle acceptée par directeur-jeu ; institutions-fr la classe « choix de jeu ». Affichée à l'avance dans le bandeau de tout 49.3 (annexe §6.3).",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.plancher",
+   "libelle": "Plancher du capital politique (aucune action ne le fait passer en dessous ; une action trop chère est refusée)",
+   "unite": "capital_politique",
+   "centrale": 0,
+   "basse": 0,
+   "haute": 0,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ; 0 au J1. Refus RESSOURCE_INSUFFISANTE avec date_possible (A4a, point 10)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1. Un gain mensuel négatif ne fait jamais descendre sous le plancher (bornage en fin de pas).",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.ralliement_base",
+   "libelle": "Coût minimal du ralliement d'un groupe sans concession (groupe le plus proche du texte)",
+   "unite": "capital_politique",
+   "centrale": 3,
+   "basse": 3,
+   "haute": 3,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 1, inférieur à jeu.capital_politique.ralliement_plafond",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1 (3 à 8 par groupe). Coût = base + conversion croissante de la distance entre le texte et les positions du groupe (modèle du politologue, POL-), bornée par le plafond. Même conversion pour tout groupe et tout sens.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.ralliement_plafond",
+   "libelle": "Coût maximal du ralliement d'un groupe sans concession",
+   "unite": "capital_politique",
+   "centrale": 8,
+   "basse": 8,
+   "haute": 8,
+   "distribution": "fixe",
+   "domaine_validite": "Entier > jeu.capital_politique.ralliement_base",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.rejet_prevu_plafond_decret",
+   "libelle": "Plafond de la composante de rejet prévu d'une option de décret",
+   "unite": "capital_politique",
+   "centrale": 8,
+   "basse": 8,
+   "haute": 8,
+   "distribution": "fixe",
+   "domaine_validite": "Entier > 0, inférieur à jeu.capital_politique.rejet_prevu_plafond_texte",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1 (décret : 0 à 8). Même fonction de conversion que pour un texte, mise à l'échelle par ce plafond ; aucun coût de base pour un décret.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.rejet_prevu_plafond_texte",
+   "libelle": "Plafond de la composante de rejet prévu d'un texte (tout texte, toute mesure, tout sens)",
+   "unite": "capital_politique",
+   "centrale": 20,
+   "basse": 20,
+   "haute": 20,
+   "distribution": "fixe",
+   "domaine_validite": "Entier > 0 ; borne haute de la conversion commune (design §6.1, étape 3)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1. Forme de la conversion (fonction croissante de la médiane, sur les 30 membres, de la part de perte pondérée, à valeurs dans [0, plafond], arrondie une fois) : annexe §2.2 ; ses paramètres de forme attendent la fiche POL- (politologue).",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
    "id": "jeu.etudes.delai_base_mois",
    "libelle": "Délai de rendu d'une étude d'évaluation sans le nœud C1 (mois entre le lancement et le rendu)",
    "unite": "mois",
@@ -1173,6 +1833,186 @@
    ],
    "note": "Décision J1-A7 du 2026-12-14, remplace 6 mois. Le rapport du design (C1 divise le délai par deux) est conservé : 1 trimestre au lieu de 2. C1 (racine, 3 mois de préparation) débloqué au mois 4 comme le propose le tutoriel est prêt au mois 7 ; ses deux places rendent alors des études jusqu'au mois 12 si elles sont lancées au plus tard au mois 9. Valeur commune à toutes les questions.",
    "fichier": "jeu/equilibrage.yaml"
+  },
+  {
+   "id": "jeu.objectifs.nombre_max",
+   "libelle": "Nombre maximal d'objectifs de lancement que le joueur déclare",
+   "unite": "entier",
+   "centrale": 2,
+   "basse": 2,
+   "haute": 2,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 1 ; gain_objectifs_total divisible par 1 à nombre_max",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "Accepté par directeur-jeu (annexe §9.2) : même borne que les robots (playtest/criteres.yaml, 1 ou 2 objectifs déclarés). Forme et seuils : annexe §5. Les seuils viennent d'une campagne de calibrage (game-designer-equilibrage) ; la part commune q est publiée avant tout résultat de robot de voie, et aucun seuil n'est ajusté objectif par objectif (neutralité, N5).",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.parlement.duree_par_levier_supplementaire_mois",
+   "libelle": "Allongement de l'examen d'un texte de loi par levier au-delà du premier (hors session extraordinaire et crise K1)",
+   "unite": "mois",
+   "centrale": 1,
+   "basse": 1,
+   "haute": 1,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 0",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "Annexe §3.3.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.parlement.duree_texte_budgetaire_reprise_mois",
+   "libelle": "Durée d'examen du texte budgétaire de reprise déposé après une loi spéciale sur le budget de l'État",
+   "unite": "mois",
+   "centrale": 2,
+   "basse": 2,
+   "haute": 2,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 1",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "Règle J1-B2 (annexe §6.1) : un mois pour les demandes des groupes, un mois pour le vote ou le 49.3. Simplification acceptable selon institutions-fr (ligne 4e ; environ 2 mois en 2025). Infobulle : « La durée est un ordre de grandeur de jeu. »",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.parlement.duree_texte_court_mois",
+   "libelle": "Durée d'examen d'un texte de loi en session extraordinaire de juillet ou pendant le compte à rebours d'une crise K1",
+   "unite": "mois",
+   "centrale": 1,
+   "basse": 1,
+   "haute": 1,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 1 ; strictement inférieur à jeu.parlement.duree_texte_loi_base_mois",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "Essai 2 de J1-B2 (correction 1 du directeur de jeu) : la durée d'un mois ne vaut qu'en session extraordinaire de juillet et pendant le compte à rebours de K1 ; partout ailleurs, la règle de duree_texte_loi_base_mois. Déposé au mois m, voté au pas qui clôt le mois m, résultat visible au premier écran du mois m + 1 : le texte de juillet 2027 est voté fin juillet, son résultat s'affiche en août. Remplace duree_texte_rectificatif_mois. Infobulle : « La durée est un ordre de grandeur de jeu. »",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.parlement.duree_texte_loi_base_mois",
+   "libelle": "Durée d'examen d'un texte de loi à un levier, hors session extraordinaire et hors crise K1 (mois de séance du dépôt au vote)",
+   "unite": "mois",
+   "centrale": 2,
+   "basse": 2,
+   "haute": 2,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 1 ; seuls les mois de séance comptent (annexe §3.3)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.3 (2 à 4 mois). Durée = base + (leviers − 1) × duree_par_levier_supplementaire, soit 2, 3 ou 4 mois pour 1, 2 ou 3 leviers, quel que soit le type calculé du texte (loi de finances rectificative ou texte ordinaire) : essai 2 de J1-B2, correction 1 du directeur de jeu (le texte rectificatif ne doit plus dominer). Arbitrage : un texte large passe plus lentement ; plusieurs petits textes coûtent plusieurs coûts de base et plusieurs places. Infobulle : « La durée est un ordre de grandeur de jeu. »",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.parlement.leviers_max_texte",
+   "libelle": "Nombre maximal de leviers ou d'instruments dans un texte de loi hors budget annuel (loi de finances rectificative ou texte ordinaire)",
+   "unite": "entier",
+   "centrale": 3,
+   "basse": 3,
+   "haute": 3,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 1 ; ne s'applique pas au texte budgétaire (mesures financières seulement, règle des cavaliers)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.3. Un retrait compte comme un levier.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.parlement.mois_sans_depot_apres_censure",
+   "libelle": "Nombre de mois pendant lesquels aucun texte ne peut être déposé après l'adoption d'une motion de censure",
+   "unite": "mois",
+   "centrale": 1,
+   "basse": 1,
+   "haute": 1,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 0",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §12.2 (« aucun texte ne peut être déposé le mois suivant »). Refus HORS_CALENDRIER. Infobulle (institutions-fr, ligne 6d) : « Ce délai représente la formation du nouveau Gouvernement. »",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.parlement.recours_49_3_par_texte",
+   "libelle": "Nombre maximal de recours au 49.3 sur un même texte (texte budgétaire compris)",
+   "unite": "entier",
+   "centrale": 1,
+   "basse": 1,
+   "haute": 1,
+   "distribution": "fixe",
+   "domaine_validite": "Entier = 1 au J1",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "Simplification de jeu (ADR 0004, partie 3, point 11 ; institutions-fr, ligne 3c) : en droit, le 49.3 peut être engagé sur chaque partie et à chaque lecture d'un texte financier. Infobulle : « Dans la réalité, le 49.3 peut être utilisé plusieurs fois sur les différentes parties du budget. »",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.parlement.recours_49_3_texte_ordinaire_par_session",
+   "libelle": "Nombre de recours au 49.3 permis par session pour les textes ordinaires (les lois de finances n'y sont pas soumises)",
+   "unite": "entier",
+   "centrale": 1,
+   "basse": 1,
+   "haute": 1,
+   "distribution": "fixe",
+   "domaine_validite": "Entier = 1 (article 49, alinéa 3, de la Constitution)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "Règle de droit (institutions-fr, ligne 1d), à migrer vers rules/institutions/ quand l'article aura été relevé ; gardée ici en attendant. La session ordinaire (octobre à juin) et la session extraordinaire de juillet ont chacune leur quota : simplification à relever (annexe §3.2). Bandeau : « Il reste un 49.3 pour un texte ordinaire cette session. »",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.places_ordre_du_jour.session_extraordinaire",
+   "libelle": "Places ouvertes par la session extraordinaire de juillet",
+   "unite": "places_ordre_du_jour",
+   "centrale": 1,
+   "basse": 1,
+   "haute": 1,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 1",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.3.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.places_ordre_du_jour.session_ordinaire",
+   "libelle": "Places pour les textes ordinaires en navette en même temps pendant la session ordinaire (octobre à juin)",
+   "unite": "places_ordre_du_jour",
+   "centrale": 2,
+   "basse": 2,
+   "haute": 2,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 1 ; aucun nœud ne l'augmente (design §6.3)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.3. Tout texte de loi hors budget annuel déposé en session ordinaire (loi de finances rectificative ou texte ordinaire) prend l'une de ces places (annexe §3.1).",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.places_ordre_du_jour.texte_budgetaire",
+   "libelle": "Place réservée au texte budgétaire, hors des places ordinaires, du dépôt à l'adoption",
+   "unite": "places_ordre_du_jour",
+   "centrale": 1,
+   "basse": 1,
+   "haute": 1,
+   "distribution": "fixe",
+   "domaine_validite": "Entier = 1",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.3. Sert aussi au texte budgétaire de reprise après une loi spéciale sur le budget de l'État (annexe §6.1).",
+   "fichier": "jeu/ressources.yaml"
   },
   {
    "id": "logement.aides.capture_loyers",
@@ -1344,6 +2184,523 @@
    "note": "Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.",
    "nature": "monde",
    "fichier": "registre/elasticites_initiales.yaml"
+  },
+  {
+   "id": "politique.assemblee_depart.sieges.centre_liberal",
+   "libelle": "Sièges de la famille centre libéral dans l'Assemblée de départ",
+   "unite": "entier",
+   "centrale": 161,
+   "basse": 161,
+   "haute": 161,
+   "distribution": "fixe",
+   "domaine_validite": "État initial du scénario de juin 2027 ; indépendant de la famille du joueur",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "an-effectifs-groupes-17e-legislature",
+     "page": "tableau des effectifs des groupes (membres et apparentés), consulté le 2026-12-14"
+    }
+   ],
+   "mecanismes": [
+    "POL-003"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.assemblee_depart.sieges.divers",
+   "libelle": "Sièges du bloc sans famille (groupe hétérogène, non-inscrits, sièges vacants) dans l'Assemblée de départ",
+   "unite": "entier",
+   "centrale": 39,
+   "basse": 39,
+   "haute": 39,
+   "distribution": "fixe",
+   "domaine_validite": "État initial du scénario de juin 2027 ; bloc non sélectionnable par le joueur",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "an-effectifs-groupes-17e-legislature",
+     "page": "tableau des effectifs des groupes (membres et apparentés), consulté le 2026-12-14"
+    }
+   ],
+   "mecanismes": [
+    "POL-003"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "24 sièges d'un groupe sans majorité nette dans une famille, 12 non-inscrits, 3 sièges vacants supposés pourvus.",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.assemblee_depart.sieges.droite",
+   "libelle": "Sièges de la famille droite dans l'Assemblée de départ",
+   "unite": "entier",
+   "centrale": 64,
+   "basse": 64,
+   "haute": 64,
+   "distribution": "fixe",
+   "domaine_validite": "État initial du scénario de juin 2027 ; indépendant de la famille du joueur",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "an-effectifs-groupes-17e-legislature",
+     "page": "tableau des effectifs des groupes (membres et apparentés), consulté le 2026-12-14"
+    }
+   ],
+   "mecanismes": [
+    "POL-003"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Critère unique de POL-003 (réserve S1) : 47 sièges d'un groupe classé conservateur, plus 17 sièges d'un groupe sans classification externe vérifiée, classé par son orientation déclarée. Variante obligatoire V1 : 47.",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.assemblee_depart.sieges.droite_nationale",
+   "libelle": "Sièges de la famille droite nationale dans l'Assemblée de départ",
+   "unite": "entier",
+   "centrale": 120,
+   "basse": 120,
+   "haute": 120,
+   "distribution": "fixe",
+   "domaine_validite": "État initial du scénario de juin 2027 ; indépendant de la famille du joueur",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "an-effectifs-groupes-17e-legislature",
+     "page": "tableau des effectifs des groupes (membres et apparentés), consulté le 2026-12-14"
+    }
+   ],
+   "mecanismes": [
+    "POL-003"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Critère unique de POL-003 (réserve S1). Variante obligatoire V1 (groupe UDR en droite nationale) : 137.",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.assemblee_depart.sieges.ecologistes",
+   "libelle": "Sièges de la famille écologiste dans l'Assemblée de départ",
+   "unite": "entier",
+   "centrale": 39,
+   "basse": 39,
+   "haute": 39,
+   "distribution": "fixe",
+   "domaine_validite": "État initial du scénario de juin 2027 ; indépendant de la famille du joueur",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "an-effectifs-groupes-17e-legislature",
+     "page": "tableau des effectifs des groupes (membres et apparentés), consulté le 2026-12-14"
+    }
+   ],
+   "mecanismes": [
+    "POL-003"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.assemblee_depart.sieges.gauche_radicale",
+   "libelle": "Sièges de la famille gauche radicale dans l'Assemblée de départ",
+   "unite": "entier",
+   "centrale": 87,
+   "basse": 87,
+   "haute": 87,
+   "distribution": "fixe",
+   "domaine_validite": "État initial du scénario de juin 2027 ; indépendant de la famille du joueur",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "an-effectifs-groupes-17e-legislature",
+     "page": "tableau des effectifs des groupes (membres et apparentés), consulté le 2026-12-14"
+    }
+   ],
+   "mecanismes": [
+    "POL-003"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.assemblee_depart.sieges.sociale_democratie",
+   "libelle": "Sièges de la famille sociale-démocrate dans l'Assemblée de départ",
+   "unite": "entier",
+   "centrale": 67,
+   "basse": 67,
+   "haute": 67,
+   "distribution": "fixe",
+   "domaine_validite": "État initial du scénario de juin 2027 ; indépendant de la famille du joueur",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "an-effectifs-groupes-17e-legislature",
+     "page": "tableau des effectifs des groupes (membres et apparentés), consulté le 2026-12-14"
+    }
+   ],
+   "mecanismes": [
+    "POL-003"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.assemblee_depart.sieges.souverainistes",
+   "libelle": "Sièges de la famille souverainiste dans l'Assemblée de départ",
+   "unite": "entier",
+   "centrale": 0,
+   "basse": 0,
+   "haute": 0,
+   "distribution": "fixe",
+   "domaine_validite": "État initial du scénario de juin 2027 ; indépendant de la famille du joueur",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "an-effectifs-groupes-17e-legislature",
+     "page": "tableau des effectifs des groupes (membres et apparentés), consulté le 2026-12-14"
+    }
+   ],
+   "mecanismes": [
+    "POL-003"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Aucun groupe de l'Assemblée relevée ne se rattache à cette famille (POL-003, question 1).",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.mobilisation.seuil",
+   "libelle": "Seuil de rejet d'une base (perte perçue moyenne, en multiples de la perte de référence) qui déclenche un appel à mobiliser, commun à toutes les bases",
+   "unite": "sans_dimension",
+   "centrale": 0.2,
+   "basse": 0.1,
+   "haute": 0.35,
+   "distribution": "triangulaire",
+   "domaine_validite": "Toutes les bases, toutes les mesures, les deux formes (grève, blocages et manifestations)",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [],
+   "mecanismes": [
+    "POL-004"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Spec 30 : hypothèse de jeu calibrée qualitativement. Appel déterministe au franchissement du seuil du monde caché. Calibrage de la phase C sur les épisodes de POL-004 (la base perd par un prélèvement ou une contrainte ; la base perd une prestation, une dépense ou une protection ; contre-exemples des deux sortes), poids égaux par section. K3 absente de toute partie avant les sept assiettes et ce calibrage.",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.opinion.aversion_perte",
+   "libelle": "Coefficient d'aversion à la perte (une perte pèse lambda fois un gain égal) dans la perception d'une mesure",
+   "unite": "sans_dimension",
+   "centrale": 1.955,
+   "basse": 1.5,
+   "haute": 2.5,
+   "distribution": "triangulaire",
+   "domaine_validite": "Pertes et gains de quelques pour cent du revenu disponible ; même valeur pour toute mesure, tout sens et tout segment (POL-001)",
+   "statut": "a_verifier",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "brown-imai-vieider-camerer-2024",
+     "page": "résumé, p. 485 (moyenne 1,955, intervalle à 95 % [1,820 ; 2,102])"
+    },
+    {
+     "id": "tversky-kahneman-1992"
+    }
+   ],
+   "mecanismes": [
+    "POL-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Centrale : moyenne de la méta-analyse de Brown et al. (2024), résumé lu par le politologue le 2026-12-14 sur la page de l'AEA, à vérifier dans le texte par verificateur-sources. Les bornes 1,5 et 2,5 élargissent l'intervalle de la moyenne (hypothèse de jeu) pour le transfert des choix en laboratoire à la perception d'une mesure publique (POL-001, Limites). Une fois la source vérifiée, statut source pour la centrale, bornes documentées comme hypothèse de jeu.",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.opinion.horizon_rejet",
+   "libelle": "Horizon h sur lequel la variation de revenu d'une mesure est perçue, à partir de sa date d'effet",
+   "unite": "annees",
+   "centrale": 1.0,
+   "basse": 1.0,
+   "haute": 1.0,
+   "distribution": "fixe",
+   "domaine_validite": "Fenêtre incluse dans l'horizon de prévision de 12 trimestres ; sans effet en phase B (effet mécanique constant) ; fixé au J1",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "healy-lenz-2014"
+    }
+   ],
+   "mecanismes": [
+    "POL-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Ordre de grandeur appuyé sur la myopie rétrospective des électeurs (Healy et Lenz 2014 : la fin de période, environ la dernière année, pèse le plus), source non ouverte. Fixé au J1 (revue du directeur de jeu, 2026-12-15) : sans effet en phase B, le tirer n'ajouterait que du bruit.",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.opinion.perception_solde",
+   "libelle": "Poids du solde public perçu (part par adulte de la variation du solde) dans la variation perçue d'une mesure",
+   "unite": "sans_dimension",
+   "centrale": 0,
+   "basse": 0,
+   "haute": 0,
+   "distribution": "fixe",
+   "domaine_validite": "Phase B seulement (barème de l'IR). Même terme pour une hausse et pour une baisse du déficit (POL-001, équation 1 bis)",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "brender-drazen-2008"
+    },
+    {
+     "id": "alesina-perotti-tavares-1998"
+    },
+    {
+     "id": "bansak-bechtel-margalit-2021"
+    }
+   ],
+   "mecanismes": [
+    "POL-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Réserve P1 (neutralité, 2026-12-15 ; levée sur la forme, maintenue sur la valeur) : valeur provisoire, asymétrie connue (une hausse du déficit n'est pas perçue comme une perte, une baisse pas comme un gain). Clé par défaut proportionnelle au revenu (P1-a). alpha > 0 seulement dans le même lot que la fenêtre à comportements de J1-C3 (P1-b). Phase C : triangulaire symétrique sur [0 ; alpha_haut] (mode au milieu, choix d'ignorance), alpha_haut = rapport des coefficients du solde et du revenu d'une même régression électorale, sinon repli 1 (équivalence ricardienne) en hypothèse de jeu (P1-c, POL-001). POL-001 ne passe pas validee avant.",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.opinion.perte_reference",
+   "libelle": "Perte de référence (part du revenu disponible, après aversion à la perte) qui sert d'unité d'intensité du rejet",
+   "unite": "part",
+   "centrale": 0.02,
+   "basse": 0.02,
+   "haute": 0.02,
+   "distribution": "fixe",
+   "domaine_validite": "Unité sans plafond (intensité linéaire) ; même valeur pour les pertes et pour les gains, pour toute mesure et tout segment ; fixée au J1",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [],
+   "mecanismes": [
+    "POL-001",
+    "POL-002",
+    "POL-004"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Aucune mesure publiée directe. Ancienne « perte de saturation » : le plafond par foyer est supprimé (revue du directeur de jeu, une seule saturation). À juger en phase C sur des pertes concentrées des deux côtés de la distribution (réserve P4).",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.opinion.retention_mensuelle_rejet",
+   "libelle": "Part du stock de rejet (et du stock de gain perçu) d'une mesure qui subsiste d'un mois au suivant",
+   "unite": "part",
+   "centrale": 0.944,
+   "basse": 0.891,
+   "haute": 0.972,
+   "distribution": "triangulaire",
+   "domaine_validite": "Demi-vies de 6 à 24 mois ; même valeur pour les pertes et pour les gains",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [],
+   "mecanismes": [
+    "POL-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "0,944, 0,891 et 0,972 sont 2^(-1/12), 2^(-1/6) et 2^(-1/24) arrondis au millième. Spec 30 : le rejet « décroît lentement ». À juger sur la dynamique de CARBONE-2018 et RETR-2023.",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.opinion.revenu_plancher",
+   "libelle": "Plancher du revenu disponible de référence d'un foyer dans le calcul de la variation relative",
+   "unite": "euros",
+   "centrale": 12000,
+   "basse": 12000,
+   "haute": 12000,
+   "distribution": "fixe",
+   "domaine_validite": "Garde-fou numérique pour les revenus de référence nuls ou négatifs",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [],
+   "mecanismes": [
+    "POL-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Ordre de grandeur des bas revenus disponibles annuels d'un adulte ; à remplacer par une valeur publiée (seuil de pauvreté de l'Insee) avec la population de la phase C.",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.popularite.borne_basse",
+   "libelle": "Borne basse de calcul de la popularité d'un segment",
+   "unite": "part",
+   "centrale": 0.02,
+   "basse": 0.02,
+   "haute": 0.02,
+   "distribution": "fixe",
+   "domaine_validite": "Borne de calcul",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [],
+   "mecanismes": [
+    "POL-002"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.popularite.borne_haute",
+   "libelle": "Borne haute de calcul de la popularité d'un segment",
+   "unite": "part",
+   "centrale": 0.98,
+   "basse": 0.98,
+   "haute": 0.98,
+   "distribution": "fixe",
+   "domaine_validite": "Borne de calcul",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [],
+   "mecanismes": [
+    "POL-002"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.popularite.depart",
+   "libelle": "Popularité de l'exécutif au départ (part des adultes satisfaits), au lendemain de la présidentielle fictive",
+   "unite": "part",
+   "centrale": 0.55,
+   "basse": 0.55,
+   "haute": 0.55,
+   "distribution": "fixe",
+   "domaine_validite": "Scénario de juin 2027 ; identique pour toutes les familles du joueur",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "sainte-marie-2020-rpp"
+    }
+   ],
+   "mecanismes": [
+    "POL-002"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "D'après les séries de l'Ifop citées par la source (lue par le politologue le 2026-12-14), tout président nouvellement élu dépasse 50 % de satisfaits, sauf en 1974 ; 0,55 est un ordre de grandeur de jeu.",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.popularite.niveau_long_terme",
+   "libelle": "Niveau vers lequel revient la popularité de l'exécutif sans mesure nouvelle (fin de l'état de grâce)",
+   "unite": "part",
+   "centrale": 0.35,
+   "basse": 0.25,
+   "haute": 0.45,
+   "distribution": "triangulaire",
+   "domaine_validite": "Mandat de 3 ans au J1",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "ifop-indices-popularite-2025-10"
+    }
+   ],
+   "mecanismes": [
+    "POL-002"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Niveaux de milieu de mandat à extraire de la série de l'Ifop par verificateur-sources ; valeur de jeu d'ici là.",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.popularite.retention_mensuelle_etat_de_grace",
+   "libelle": "Part de l'écart entre la popularité structurelle et son niveau de long terme qui subsiste d'un mois au suivant",
+   "unite": "part",
+   "centrale": 0.944,
+   "basse": 0.891,
+   "haute": 0.972,
+   "distribution": "triangulaire",
+   "domaine_validite": "Demi-vies de l'état de grâce de 6 à 24 mois",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "ifop-indices-popularite-2025-10"
+    },
+    {
+     "id": "sainte-marie-2020-rpp"
+    }
+   ],
+   "mecanismes": [
+    "POL-002"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Mêmes valeurs numériques que la rétention du rejet, par coïncidence de l'ordre de grandeur ; paramètres distincts.",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.popularite.sensibilite_solde_percu",
+   "libelle": "Points de popularité d'un segment par unité de solde perçu des mesures (POL-001)",
+   "unite": "sans_dimension",
+   "centrale": 0.15,
+   "basse": 0.08,
+   "haute": 0.25,
+   "distribution": "triangulaire",
+   "domaine_validite": "Solde perçu de -1 à +1 (multiples de la perte de référence) ; fourchette suivant la littérature du vote économique",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [],
+   "mecanismes": [
+    "POL-002"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Un segment entièrement saturé de pertes perd 15 points (centrale). À juger sur CARBONE-2018 et RETR-2023 (quelques points de popularité nationale).",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.sondage.taille_echantillon",
+   "libelle": "Taille de l'échantillon du sondage mensuel de popularité (projection du modèle)",
+   "unite": "entier",
+   "centrale": 1000,
+   "basse": 1000,
+   "haute": 1000,
+   "distribution": "fixe",
+   "domaine_validite": "Erreur d'échantillonnage seule, sans effet d'institut",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "ifop-indices-popularite-2025-10"
+    }
+   ],
+   "mecanismes": [
+    "POL-002"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Taille usuelle des baromètres mensuels, à vérifier sur la notice du baromètre cité.",
+   "fichier": "registre/politique.yaml"
   },
   {
    "id": "retraites.age_legal.effet_activite",

@@ -5,7 +5,7 @@
     "params": "engine/tests/fixtures/params.json",
     "territoires": "engine/tests/fixtures/territoires.json"
   },
-  "empreinte_donnees": "e7bb5c1c0c1b28a547686c8b87b0ee603bda5e875985dd0799c1a5de5d25470d",
+  "empreinte_donnees": "f70d15d1d87362c3686ab913cfaaa674c9673a8dda71a050e6000cdcfeb80cc5",
   "graine": "0000-01ZB",
   "mois_final": 6,
   "journal": [
@@ -14,13 +14,13 @@
     {"mois": 3, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.bareme.tranche_2.taux", "valeur": 0.08}}
   ],
   "empreintes": [
-    "04f5118fa3159445e6c1bd35d7bfcaee533dd7bfe6d69558661fc013741a95c1",
-    "612a29f0c3ac70023e056685faa137e39c404c4b7cd5042ecd47b27b9f4735a3",
-    "027cbf0d4fa0e5c936594cd5652908a2f6eace29c8d47c56187467cf5f0eb9bd",
-    "9ffc321ac08503f93f836048d527734dc6e4e523e8f22bf5c2b5249d228e7031",
-    "101c00f8d9eaa3ee0c9b82f02b38570ead888f3070a387ff9425d40048858dd3",
-    "e344da00398871648f438dcc7268d95caa77bb8232d65b7dfe014a6245625346",
-    "7a343f88bb87130a28dc28052d8b14894af9f0496f58801b33d2cdbf800bf04b"
+    "afd86b7436fe78ccd79d9409a540aeff1fa968d4ccaa8efb38c5034453cbf8a1",
+    "1d083f5c2fb847f3d8246af3a9b0319a87c02fcf63ab49aaaeafe02ecac37b82",
+    "cad94b0add9d815f3e80262ba1c5fb58588d9b29e568240b27c71a607d8926b3",
+    "34fe52d58c567c11d993fd5f5b0c2dfa0aa555ceaae051996ef875f554f35419",
+    "a5c65e1cf5f4a6dd2933cf431a1c7980fd0b2aa51c8d3e9ed648743525622eb8",
+    "cbfa525a33c3740858303ad13cad282f84173c5614b5ab3fdef2155ccdf5cec0",
+    "f2429dbd79ee9519f2a2f2fbcf301678cb5be1349f5bf70197891c6f30e048d9"
   ],
   "banc_libm": {
     "graine": "0000-0000",

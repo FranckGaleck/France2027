@@ -6,6 +6,7 @@ S'il est absent, les tests sont sautés, sauf si `F2027_EXIGER_MOTEUR=1` (CI) : 
 
 from __future__ import annotations
 
+import hashlib
 import importlib
 import json
 import os
@@ -15,7 +16,10 @@ import pytest
 
 RACINE = Path(__file__).resolve().parents[2]
 REFERENCE = json.loads((RACINE / "engine/tests/reference/partie_j0.json").read_text(encoding="utf-8"))
-SAUVEGARDE_V1 = RACINE / "engine/tests/sauvegardes/partie_j0_v1.sav"
+SAUVEGARDES = RACINE / "engine/tests/sauvegardes"
+SAUVEGARDE_V1 = SAUVEGARDES / "partie_j0_v1.sav"
+SAUVEGARDE_V2 = SAUVEGARDES / "partie_j0_v2.sav"
+VERSION_COURANTE = 2
 
 
 def _charger_module():
@@ -41,25 +45,31 @@ def _donnees() -> tuple[bytes, bytes, bytes]:
     return _fixture("menages"), _fixture("params"), _fixture("territoires")
 
 
-def _jouer(graine=REFERENCE["graine"]):
+def _jouer(graine=REFERENCE["graine"], prix: list | None = None):
+    """Joue la partie de référence ; `prix` reçoit, dans l'ordre, le prix renvoyé par chaque `appliquer`."""
     partie = moteur.Partie(*_donnees(), graine)
     for k in range(REFERENCE["mois_final"]):
         for ligne in REFERENCE["journal"]:
             if ligne["mois"] == k:
-                partie.appliquer(json.dumps(ligne["commande"]))
+                payes = partie.appliquer(json.dumps(ligne["commande"]))
+                if prix is not None:
+                    prix.append(json.loads(payes))
         partie.avancer_mois()
     return partie
 
 
 def test_partie_de_reference_memes_empreintes_qu_en_rust():
-    partie = _jouer()
+    prix: list = []
+    partie = _jouer(prix=prix)
     assert partie.empreinte_donnees() == REFERENCE["empreinte_donnees"]
     assert json.loads(partie.empreintes()) == REFERENCE["empreintes"]
     assert partie.empreinte() == REFERENCE["empreintes"][-1]
     assert partie.mois() == REFERENCE["mois_final"]
     assert partie.graine() == REFERENCE["graine"]
     journal = json.loads(partie.journal())
-    assert journal == REFERENCE["journal"]
+    # Journal v2 (ADR 0003-A4a, point 15) : chaque ligne porte en plus le prix payé, celui que `appliquer` a renvoyé.
+    assert [{"mois": ligne["mois"], "commande": ligne["commande"]} for ligne in journal] == REFERENCE["journal"]
+    assert [ligne["prix"] for ligne in journal] == prix
 
 
 def test_graine_entiere_equivalente():
@@ -92,6 +102,39 @@ def test_sauvegarde_de_reference_v1():
             ouvrir(sauvegarde, *_donnees())
         assert e.value.code == "VERSION_INCOMPATIBLE"
         assert e.value.refus is None
+
+
+def test_sauvegarde_de_reference_v2():
+    """Sauvegarde gelée de la version courante (ADR 0003-A4a, point 15), produite en natif : elle se charge et se
+    rejoue sur les empreintes et le journal de la référence, et la poursuite donne le même mois suivant."""
+    sauvegarde = SAUVEGARDE_V2.read_bytes()
+    assert sauvegarde[:8] == b"F2027SAV"
+    assert sauvegarde[8:10] == VERSION_COURANTE.to_bytes(2, "little")
+    jouee = _jouer()
+    for ouvrir in (moteur.Partie.charger, moteur.Partie.rejouer):
+        restauree = ouvrir(sauvegarde, *_donnees())
+        assert restauree.mois() == REFERENCE["mois_final"]
+        assert restauree.graine() == REFERENCE["graine"]
+        assert json.loads(restauree.empreintes()) == REFERENCE["empreintes"]
+        assert restauree.journal() == jouee.journal()
+    assert moteur.Partie.charger(sauvegarde, *_donnees()).avancer_mois() == _jouer().avancer_mois()
+
+
+def test_sauvegarde_v2_identique_a_celle_du_moteur():
+    """Le moteur écrit, pour la partie de référence, exactement les octets gelés : tout changement de la disposition
+    de l'état, du journal ou de l'enveloppe se voit ici (il impose une nouvelle version et un nouveau fichier)."""
+    assert _jouer().sauver() == SAUVEGARDE_V2.read_bytes()
+
+
+def test_sommes_des_sauvegardes_de_reference():
+    """Les sauvegardes de référence ne sont jamais régénérées : leur sha256 est figé dans `SHA256SUMS`, et chaque
+    version de 1 à la version courante a son fichier."""
+    lignes = (SAUVEGARDES / "SHA256SUMS").read_text(encoding="utf-8").splitlines()
+    sommes = dict(reversed(ligne.split("  ", 1)) for ligne in lignes)
+    attendus = {f"partie_j0_v{v}.sav" for v in range(1, VERSION_COURANTE + 1)}
+    assert set(sommes) == attendus == {f.name for f in SAUVEGARDES.glob("*.sav")}
+    for nom, somme in sommes.items():
+        assert hashlib.sha256((SAUVEGARDES / nom).read_bytes()).hexdigest() == somme, nom
 
 
 def test_erreurs_typees():

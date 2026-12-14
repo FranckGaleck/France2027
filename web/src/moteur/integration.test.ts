@@ -71,7 +71,9 @@ describe.runIf(moteurConstruit)("pont du moteur sur le WASM réel (Node)", () =>
     expect(r.info.millesimeDonnees).toBe(enTete.millesime);
     expect(r.info.millesimeDonnees).toBe(2024);
     expect(r.journal.length).toBeGreaterThan(0);
-    expect(r.journal).toEqual(reference.journal);
+    // Journal v2 (ADR 0003-A4a, point 15) : chaque ligne porte en plus le prix payé.
+    expect(r.journal.map(({ mois, commande }) => ({ mois, commande }))).toEqual(reference.journal);
+    for (const ligne of r.journal) expect(ligne).toHaveProperty("prix.complet", true);
     expect(r.empreintes).toEqual(reference.empreintes);
     expect(await client.empreinte()).toBe(reference.empreintes.at(-1));
   });

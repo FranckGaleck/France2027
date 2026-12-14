@@ -44,7 +44,9 @@ test("le Worker joue la partie de référence et retrouve ses empreintes", async
   );
 
   expect(resultat.journal.length).toBeGreaterThan(0);
-  expect(resultat.journal).toEqual(reference.journal);
+  // Journal v2 (ADR 0003-A4a, point 15) : chaque ligne porte en plus le prix payé.
+  expect(resultat.journal.map(({ mois, commande }) => ({ mois, commande }))).toEqual(reference.journal);
+  for (const ligne of resultat.journal) expect(ligne).toHaveProperty("prix.complet", true);
   expect(resultat.info.empreinteDonnees).toBe(reference.empreinte_donnees);
   expect(resultat.empreintes).toEqual(reference.empreintes);
   expect(resultat.info.empreinte).toBe(reference.empreintes.at(-1));
