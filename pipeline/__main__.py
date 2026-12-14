@@ -8,6 +8,7 @@
   list                   sources et constructeurs
   <source>               fetch + process de cette source (ex. dgfip_ircom)
   <constructeur>         build de ce constructeur (ex. params, qui ne lit que params/)
+  population             population synthétique versionnée data/jeu/menages.json (graine 1) et son rapport
 
 --offline : ne touche jamais au réseau. Un fichier absent du cache lève une erreur ; `fetch` ne fait
 alors que vérifier que le cache est complet.
@@ -135,6 +136,11 @@ def main(argv=None):
         sys.exit(cmd_check())
     elif c == "list":
         cmd_list()
+    elif c == "population":
+        from . import population
+
+        print("[population]")
+        population.build()
     elif c in BY_ID:
         cmd_fetch([c], a.force)
         cmd_process([c])

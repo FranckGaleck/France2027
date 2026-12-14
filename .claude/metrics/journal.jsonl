@@ -12,3 +12,4 @@
 {"type": "tache", "date": "2026-12-14", "jalon": 0, "tache": "J0-T7", "agent": "econometre", "version": "1", "modele": "opus", "domaine": "validation", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 0, "tache": "J0-T8b", "agent": "data-engineer", "version": "1", "modele": "opus", "domaine": "donnees", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 0, "tache": "J0-T3b", "agent": "conformite", "version": "1", "modele": "sonnet", "domaine": "conformite", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 0, "tache": "J0-T9", "agent": "data-scientist", "version": "1", "modele": "opus", "domaine": "donnees", "essais": 1, "verdict": "approuve"}

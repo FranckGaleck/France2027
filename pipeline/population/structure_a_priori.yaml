@@ -1,0 +1,190 @@
+# Structure a priori de la population synthétique (TÂCHE J0-T9, data-scientist).
+#
+# Ce fichier ne contient aucune marge de calage : les six marges d'IR-REC sont lues dans les copies
+# hors ligne validation/donnees/ (ircom_regions.json, ircom_national.json, par003_parts_dixiemes.json),
+# avec les tolérances de validation/episodes/IR-REC.yaml. Le reste décrit la loi de tirage des foyers
+# avant calage :
+#   - `releves` : valeurs publiées, recopiées de la source citée (case de la déclaration n° 2042) ;
+#   - `hypotheses` : valeurs de construction sans source publiée, statut `estime`, avec leur méthode.
+# Aucune grandeur d'impôt n'y figure. Méthode : pipeline/population/README.md.
+
+millesime: 2024
+
+# Relevés de dgfip-ir-declarations-2042-nat, année de revenus 2024 (nombre de déclarations où la case
+# est renseignée ; pour les cases d'enfants, « personnes » est le nombre d'enfants). Champ national,
+# non-résidents compris (0,7 % des foyers) : sert de structure a priori, jamais de marge.
+releves:
+  source: dgfip-ir-declarations-2042-nat
+  situation:
+    marie: 11214135        # 0AM
+    pacse: 1840777         # 0AO
+    celibataire: 17934123  # 0AC
+    divorce: 6814355       # 0AD
+    veuf: 3831869          # 0AV
+  parent_isole_case_t: 1965339           # 0BT
+  ancien_parent_isole_case_l: 1356818    # 0AL
+  ne_vivant_pas_seul_case_n: 492426      # 0AN
+  enfants_mineurs_case_f: {declarations: 8784002, personnes: 15153706}       # 0CF
+  enfants_majeurs_rattaches_case_j: {declarations: 1720889, personnes: 2014392}  # 0DJ
+  salaires_declarant2_case_1bj: 6401545  # déclarations
+  pensions_declarant2_case_1bs: 4315408  # déclarations
+  # Revenus compris dans le RFR mais pas dans le revenu imposable au barème (CGI art. 1417 IV) : cases
+  # 2DC, 2TR, 2TS, 2CH, 2DH, 2EE, 2ZZ, 2FU, 3VG, 3UA, 3VZ (montants en euros), somme 94 955 813 546 €.
+  complement_rfr_euros: 94955813546
+
+# Relevés de dgfip-ircom-2025-revenus-2024 hors marges, utilisés comme structure a priori seulement.
+releves_ircom:
+  source: dgfip-ircom-2025-revenus-2024
+  # national/national.xls, rangs 8 à 25 (non-résidents compris) :
+  # [nb_foyers, nb_foyers_salaires, salaires_euros, nb_foyers_pensions, pensions_euros]
+  composition_tranches_fines:
+    - [1115487, 920212, 100735060465, 292072, 19526490130]  # 100 001 à 200 000
+    - [163375, 135128, 20826174801, 40275, 2938132780]  # 200 001 à 300 000
+    - [54453, 44984, 8184397246, 13367, 1028980367]  # 300 001 à 400 000
+    - [26739, 22114, 4464749798, 7066, 535108427]  # 400 001 à 500 000
+    - [14520, 12082, 2815582221, 3952, 311262157]  # 500 001 à 600 000
+    - [8546, 7142, 1848141436, 2371, 192921008]  # 600 001 à 700 000
+    - [5806, 4866, 1347360437, 1590, 134738529]  # 700 001 à 800 000
+    - [4142, 3499, 1036911602, 1167, 106639678]  # 800 001 à 900 000
+    - [2993, 2535, 795701788, 822, 64912713]  # 900 001 à 1 000 000
+    - [11478, 9809, 3762795692, 3306, 305461782]  # 1 000 001 à 2 000 000
+    - [2999, 2568, 1385997591, 839, 85669826]  # 2 000 001 à 3 000 000
+    - [1338, 1165, 804518976, 374, 36402304]  # 3 000 001 à 4 000 000
+    - [681, 574, 439248134, 206, 22483178]  # 4 000 001 à 5 000 000
+    - [455, 410, 350593468, 127, 14714678]  # 5 000 001 à 6 000 000
+    - [298, 258, 202335593, 76, 8268401]  # 6 000 001 à 7 000 000
+    - [180, 155, 176629283, 53, 6652620]  # 7 000 001 à 8 000 000
+    - [157, 142, 132065915, 43, 3991804]  # 8 000 001 à 9 000 000
+    - [695, 604, 1037833146, 203, 26604544]  # Plus de 9 000 000
+  # departemental/<code>.xls, bloc de tête : foyers des tranches 1 à 8, pour la zone de réfaction
+  # outre-mer (971, 972, 974 : guadeloupe_martinique_reunion ; 973, 976 : guyane_mayotte).
+  foyers_dom_par_tranche:
+    '971': [113313, 11977, 16038, 30176, 42634, 38943, 20713, 4652]
+    '972': [89220, 11356, 15936, 31279, 43578, 39062, 21064, 4582]
+    '973': [61066, 3771, 5030, 11769, 18284, 18626, 10621, 2545]
+    '974': [233482, 25916, 32860, 66289, 76057, 72162, 48331, 12571]
+    '976': [40812, 2072, 3949, 6279, 9857, 11529, 5830, 1221]
+
+hypotheses:
+  # Toutes `estime`. Les niveaux marqués « résolu » sont recalculés à chaque tirage pour que la
+  # population a priori (poids de sondage) reproduise le relevé cité ; seules les formes sont fixées ici.
+  couple:
+    statut: estime
+    methode: >-
+      P(marié ou pacsé | RFR r) = logistique(a + pente × (ln max(r, 1 000) − ln 30 000)) ; niveau a résolu
+      pour que la part des couples égale (0AM + 0AO) / total des situations (31,4 %). La pente traduit le
+      fait qu'un couple cumule le plus souvent deux revenus ; elle n'est pas publiée.
+    pente: 1.0
+  veuf:
+    statut: estime
+    methode: >-
+      Parmi les personnes seules, P(veuf) = v × rapport si le foyer ne déclare que des pensions (« retraité »),
+      v sinon ; v résolu pour que la part des veufs parmi les personnes seules égale 0AV / (0AC + 0AD + 0AV).
+    rapport_retraite: 10.0
+  divorce:
+    statut: estime
+    methode: >-
+      Parmi les personnes seules non veuves, P(divorcé ou séparé) = 0AD / (0AC + 0AD), sans gradient d'âge.
+  enfants:
+    statut: estime
+    methode: >-
+      Déclarations avec enfant à charge (cases F ou J) = 0CF + recouvrement × 0DJ ; personnes seules avec
+      enfant = 0BT + 0AN + part_veufs_avec_enfant × 0AV ; couples avec enfant = le reste. Probabilités d'avoir
+      un enfant résolues pour les couples et pour les célibataires ou divorcés non retraités ; les foyers
+      retraités ont les probabilités fixes ci-dessous. Nombre d'enfants tiré dans les lois ci-dessous
+      (1, 2, 3, 4, 5 enfants). Les enfants en résidence alternée (case H) sont hors du champ de la colonne
+      nb_enfants_charge (fiche FIS-001).
+    recouvrement_f_j: 0.5
+    part_veufs_avec_enfant: 0.03
+    p_enfant_couple_retraite: 0.05
+    p_enfant_seul_retraite: 0.01
+    loi_nombre_couple: [0.38, 0.42, 0.15, 0.04, 0.01]
+    loi_nombre_seul: [0.58, 0.30, 0.09, 0.02, 0.01]
+  case_t:
+    statut: estime
+    methode: >-
+      Un célibataire ou divorcé avec enfant coche la case T avec la probabilité 0BT / (0BT + 0AN) ; sinon il
+      vit en couple hors mariage (case N).
+  case_l:
+    statut: estime
+    methode: >-
+      Parmi les personnes seules sans enfant, P(L) = l × rapport pour les divorcés et les veufs, l pour les
+      célibataires ; l résolu pour retrouver 0AL.
+    rapport_divorce_veuf: 4.0
+  age_65_ans:
+    statut: estime
+    methode: >-
+      Aucune source ouverte ne croise l'âge des déclarants et la composition de leurs revenus au millésime
+      2024. Déclarant 1 de 65 ans ou plus avec la probabilité p_pensions_seules s'il ne déclare que des
+      pensions, p_pensions_et_salaires s'il déclare les deux, p_sans_pension sinon ; déclarant 2 d'un couple
+      avec p_conjoint_si_declarant1 si le déclarant 1 l'est, p_conjoint_sinon sinon. N'agit que sur
+      l'abattement des personnes âgées (revenus nets globaux ≤ 28 170 €).
+    p_pensions_seules: 0.85
+    p_pensions_et_salaires: 0.15
+    p_sans_pension: 0.02
+    p_conjoint_si_declarant1: 0.85
+    p_conjoint_sinon: 0.05
+  partage_couple:
+    statut: estime
+    methode: >-
+      Dans un couple qui déclare des salaires (pensions), le déclarant 2 en déclare aussi avec une
+      probabilité résolue pour retrouver 1BJ (1BS) ; sa part du total suit une loi normale de moyenne
+      part_moyenne et d'écart type ecart_type, bornée à [0,05 ; 0,95]. La part n'est pas publiée.
+    part_moyenne: 0.40
+    ecart_type: 0.15
+  composition_revenu:
+    statut: estime
+    methode: >-
+      Dans chaque cellule (territoire × tranche de RFR, ou tranche fine nationale au-delà de 100 000 €), la
+      présence de salaires et de pensions suit les proportions publiées par IRCOM (nb_foyers_salaires /
+      nb_foyers, nb_foyers_pensions / nb_foyers), tirées de façon couplée (couplage_salaires_pensions). Un
+      foyer sur p_autres (tranches jusqu'à 100 000 €) déclare d'autres revenus, tous au-delà (p_autres_haut :
+      sans quoi un foyer très aisé sans autre revenu aurait 100 % de salaires ou de pensions), et toujours un
+      foyer sans salaire ni pension. Le RFR cible se partage en parts proportionnelles aux montants publiés de
+      la cellule (salaires et pensions × 0,9, autres revenus = reste, au moins part_autres_min), multipliées
+      par un bruit lognormal propre au foyer ; un facteur par cellule, ajusté par itérations proportionnelles
+      (iterations_ajustement), ramène les salaires et pensions bruts a priori (net / 0,9) aux montants IRCOM
+      de la cellule (structure a priori, pas une marge), salaires et pensions nets d'un foyer plafonnés à
+      plafond_salaires_pensions_sur_rfr × RFR. Les autres revenus positifs se partagent entre barème et
+      complément de RFR (complement_rfr) ; autres_revenus_nets_euros est ensuite le résidu entier qui rend le
+      RFR recalculé par FIS-001 égal à la cible (négatif quand frais réels, charges ou déficits ramènent le RFR
+      sous les revenus nets). Les charges déductibles (environ 18 Md€, 1,3 % du RFR, cases 6DE, 6GU, 6EL, 6NS,
+      6QS, 6RS) sont donc nettées dans les autres revenus : charges_deductibles_euros = 0.
+    # Probabilité de tirer salaires et pensions de façon couplée (antithétique) plutôt qu'indépendante :
+    # IRCOM ne publie pas les foyers qui déclarent les deux ; un tirage indépendant laisse trop de foyers
+    # sans salaire ni pension (20 % entre 20 000 et 30 000 €), dont tout le RFR passerait en autres revenus.
+    couplage_salaires_pensions: 0.7
+    ecart_type_log_salaires: 0.5
+    ecart_type_log_pensions: 0.5
+    ecart_type_log_autres: 1.0
+    part_autres_min: 0.02
+    # Plafond des salaires et pensions nets d'un foyer, en multiple de son RFR : au-delà, le résidu négatif
+    # (frais réels, charges, déficits nettés dans autres_revenus_nets_euros) deviendrait invraisemblable.
+    plafond_salaires_pensions_sur_rfr: 1.5
+    # Itérations de l'ajustement proportionnel des parts de salaires et de pensions aux montants publiés
+    # de chaque cellule (salaires_euros, pensions_euros d'IRCOM, hors marges) ; bornées par la part du RFR.
+    iterations_ajustement: 30
+    p_autres: 0.3
+    p_autres_haut: 1.0
+  complement_rfr:
+    statut: estime
+    methode: >-
+      Les autres revenus du foyer se partagent entre revenus imposés au barème (autres_revenus_nets_euros) et
+      complément de RFR (revenus au prélèvement forfaitaire, plus-values) ; la part du complément croît avec le
+      RFR : logistique(a + pente × (ln r − ln 1 000 000)), niveau a résolu pour retrouver le relevé
+      complement_rfr_euros (les revenus de capitaux imposés au barème sur option, case 2OP, y sont comptés :
+      biais qui abaisse l'impôt au barème du modèle, de sens connu).
+    pente: 1.5
+
+# Plan de sondage (construction, pas une valeur économique). Hauts revenus sur-représentés (ADR 0002-D4).
+plan:
+  foyers: 5000
+  minimum_par_cellule: 15            # cellules territoire × tranche jusqu'à 100 000 €
+  minimum_hauts_revenus_par_territoire: 12
+  # Effectifs synthétiques des 18 tranches fines nationales au-delà de 100 000 € (rangs 8 à 25).
+  effectifs_tranches_fines: [150, 60, 35, 25, 20, 18, 16, 15, 15, 30, 20, 16, 15, 15, 15, 15, 15, 25]
+  # Part de l'effectif restant répartie comme les foyers (le reste comme le RFR).
+  poids_effectif_foyers: 0.5
+  # Bornes du rapport poids calé / poids de sondage (calage logit), élargies si le calage échoue.
+  bornes_calage: [[0.2, 5.0], [0.05, 20.0], [0.01, 100.0]]
+  seuil_fusion: 10

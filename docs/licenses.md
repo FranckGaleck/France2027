@@ -45,6 +45,7 @@ Ajoutées par `data-engineer` (T8, 2026-12-13) ; licences lues dans les métadon
 | --- | --- | --- | --- |
 | pyarrow | 26.0.1 | Apache-2.0 | Intermédiaires Parquet du pipeline (`data/interim/`) |
 | xlrd | 2.0.2 | BSD-3-Clause (© Stephen John Machin, Lingfo Pty Ltd) et licence BSD de même nature pour une partie ancienne (© David Giffin) | Lecture des tableaux `.xls` de l'IRCOM |
+| numpy | 2.5.5 | BSD-3-Clause (paquet) ; la roue déclare `BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0` pour les composants embarqués (OpenBLAS compris, BSD-3-Clause) | Tirage et calage de la population synthétique (`pipeline/population/`, data-scientist, J0-T9, 2026-12-14) |
 
 ### Python (groupe dev)
 

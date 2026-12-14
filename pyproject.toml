@@ -8,6 +8,7 @@ dependencies = [
     "jsonschema>=4.21",
     "pyarrow>=21",
     "xlrd>=2.0.1",
+    "numpy>=2.5.5",
 ]
 
 [dependency-groups]
