@@ -33,8 +33,8 @@ chaque fichier porté le mentionne en tête.
 | --- | --- |
 | `make data` = `uv run python -m pipeline all` | fetch, process, build, puis check |
 | `make data-check` = `uv run python -m pipeline check` | `check()` de chaque constructeur ; un `ECHEC` fait échouer |
-| `python -m pipeline <source>` | fetch + process d'une source (`dgfip_ircom`, `insee_filosofi`, `ign_admin_express`, `natural_earth`) |
-| `python -m pipeline <constructeur>` | build d'un constructeur (`params`, `territoires`, `carte`, `almanach`) ; `params` ne lit que `params/` |
+| `python -m pipeline <source>` | fetch + process d'une source (`dgfip_ircom`, `dgfip_ir_stats`, `insee_filosofi`, `ign_admin_express`, `natural_earth`) |
+| `python -m pipeline <constructeur>` | build d'un constructeur (`params`, `territoires`, `carte`, `validation`, `almanach`) ; `params` ne lit que `params/` ; `validation` écrit `validation/donnees/` |
 | `python -m pipeline fetch\|process\|build [noms]`, `list` | étapes séparées |
 | `--offline` | aucun accès réseau : un fichier absent du cache lève une erreur |
 
@@ -60,9 +60,11 @@ table intermédiaire : nom, type, unité, libellé exact de la source, descripti
 | `natural_earth` | `ne_10m_admin_0_countries.geojson`, étiquette v5.1.2 | Domaine public | `natural-earth-admin0-10m-v5-1-2` |
 | `insee_filosofi` | `TCRD_022.xlsx` (Niveau de vie en 2023, comparaisons régionales), onglet REG | Licence Ouverte 2.0 (Insee) | `insee-filosofi-tcrd022-regions` |
 | `dgfip_ircom` | `ircom-2025-revenus-2024.zip` (IRCOM 2025, revenus 2024) | Licence Ouverte (fr-lo) | `dgfip-ircom-2025-revenus-2024` |
+| `dgfip_ir_stats` | 16 classeurs d'impots.gouv.fr : `nid_25518_ir_deciles_rfr_par_part.xlsx` (PAR_003 national, onglet `a2024`), `nid_25519_ir_taux_marginal.xlsx` (onglet `2024`), `nid_25521…25534_ir_deciles_rfr_par_part_<région>.xlsx` (PAR_003 régionaux, onglet `2024`) | Licence Ouverte Etalab 2.0 | une entrée par classeur : `dgfip-ir-deciles-rfr-part`, `dgfip-ir-taux-marginal`, `dgfip-ir-deciles-rfr-part-<région>` (champ `registre` du manifeste) |
 
 `dgfip_ircom` lit l'intermédiaire de `ign_admin_express` (attribut `after`) pour la table officielle
-départements → régions.
+départements → régions. Une source qui réunit plusieurs classeurs (`dgfip_ir_stats`) inscrit l'entrée du
+registre de chacun dans son manifeste (`registre`, et `page` : l'adresse node/<n> qui redirige vers le fichier).
 
 ### Constructeurs (`pipeline/build/*.py`)
 
@@ -76,6 +78,7 @@ compte comme `ECHEC` ; `menages.json` absent est une `NOTE` tant que la populati
 | `params` | `params.json` | schéma `parametre.schema.json`, tri, `nature` et `fichier` présents, **à jour avec `params/`** |
 | `territoires` | `territoires.json` | 14 territoires, ordre, codes COG et noms contre la couche IGN, à jour avec la nomenclature |
 | `carte` | `carte.json` | longueurs, bornes, cohérence pays/territoire, chaque territoire et encart a des cases, cadres d'encart sans terre de la carte principale, contours de chaque région, taille ≤ 1,5 Mo |
+| `validation` | `validation/donnees/*.json` (hors `data/jeu/`) | voir « Données de validation » : en-tête de provenance, entrées du registre, valeurs de la cible égales à celles relevées dans le registre, sommes des tranches = totaux, cible et témoins dans les fourchettes gelées d'IR-REC, à jour avec les intermédiaires, ≤ 80 ko par fichier |
 | `almanach` (dernier) | `sources.json` | licence, mention, millésime, entrée du registre, sha256 identiques au manifeste du cache, fichiers = fichiers utilisés, taille ≤ 0,1 Mo |
 
 ## Fichiers du jeu (`data/jeu/`, versionnés)
@@ -86,7 +89,7 @@ compte comme `ECHEC` ; `menages.json` absent est une `NOTE` tant que la populati
 | `params.json` | `params` | 50 ko | 0,5 Mo (avec `rules/`, `events/`, `content/`) | moteur |
 | `territoires.json` | `territoires` | 2 ko | 0,8 Mo | moteur, interface |
 | `carte.json` | `carte` | 212 ko | 1,5 Mo | interface (`dev-carte`) seulement |
-| `sources.json` | `almanach` | 6 ko | 0,1 Mo | interface (Almanach) |
+| `sources.json` | `almanach` | 15 ko | 0,1 Mo | interface (Almanach) |
 
 Le moteur ne lit que `menages.json`, `params.json` et `territoires.json` (ADR 0003, D11 et D15), reçus en
 octets de l'hôte ; il n'ouvre aucun fichier.
@@ -183,11 +186,13 @@ couverture du sol : hors périmètre au J0 (`null` n'est pas utilisé : ces clé
   {"id": "dgfip_ircom", "titre": "…", "editeur": "…", "page": "https://…", "licence": "…", "mention": "…",
    "registre": "dgfip-ircom-2025-revenus-2024", "millesime": "IRCOM 2025, revenus 2024", "description": "…",
    "utilise_pour": ["…"], "fichiers": [{"chemin": "…", "url": "https://…", "sha256": "…", "octets": 18181698,
-   "recupere_le": "2026-12-13T…+00:00", "empreinte_contenu": "(services web seulement)"}]}]}
+   "recupere_le": "2026-12-13T…+00:00", "empreinte_contenu": "(services web seulement)",
+   "registre": "(source à plusieurs classeurs seulement)"}]}]}
 ```
 
 Seuls les fichiers réellement lus par `process()` sont cités. `mention` est le texte à afficher dans l'écran
-Almanach (Licence Ouverte : concédant et date ; aucun logo). `registre` renvoie à `sources/registre.yaml`.
+Almanach (Licence Ouverte : concédant et date ; aucun logo). `registre` renvoie à `sources/registre.yaml` ;
+un fichier peut porter sa propre entrée `registre` quand la source réunit plusieurs classeurs (`dgfip_ir_stats`).
 
 ## Intermédiaires (`data/interim/<source>/<table>.parquet`, non versionnés)
 
@@ -269,10 +274,10 @@ entiers. Les bornes des tranches viennent des libellés du fichier, jamais du co
 
 #### `dgfip_ircom/national` (28 lignes)
 
-Colonnes de tranche. Fichier `national/national.xls` : 8 tranches jusqu'à 100 000 € puis 17 tranches au-delà
-(100 001 à 200 000 … plus de 9 000 000), soit **25 lignes `tranche`** qui partitionnent le total ; une ligne
-`sous_total` (« Plus de 100 000 dont: »), `total` (41 635 259 foyers), `dont_non_residents` (DINR, incluse
-dans le total). Secret statistique : quelques cellules `nb_foyers_imposes` et `rfr_foyers_imposes_euros` des
+Colonnes de tranche. Fichier `national/national.xls` (onglet `nat`) : 7 tranches jusqu'à 100 000 € (rangs 0 à 6),
+la ligne `sous_total` (rang 7), puis 18 tranches au-delà (rangs 8 à 25)
+(100 001 à 200 000 … plus de 9 000 000), soit **25 lignes `tranche`** qui partitionnent le total ; les lignes
+`total` (rang 26, 41 635 259 foyers) et `dont_non_residents` (rang 27, DINR, incluse dans le total). Secret statistique : quelques cellules `nb_foyers_imposes` et `rfr_foyers_imposes_euros` des
 tranches au-delà de 3 millions.
 
 #### `dgfip_ircom/regions` (135 lignes = 15 zones × 9)
@@ -330,6 +335,53 @@ départements → régions d'IGN (`ign_admin_express/departements`).
 marges, préférer les tableaux publiés (`regions`, `national`) ; l'agrégation sert de contrôle et de base aux
 niveaux que la DGFiP ne publie pas (au J1 : circonscriptions, zones d'emploi, par tables de passage officielles).
 
+### `dgfip_ir_stats` (tableaux statistiques de l'IR, revenus 2024, 6e émission)
+
+Seuls les onglets du millésime 2024 sont lus. Les valeurs restent **dans l'unité publiée** (milliers d'euros,
+milliers ou millions de foyers) et **à la précision du fichier** (la cible d'IR-REC en dépend) ; la mention
+d'unité de chaque onglet (« (nombres en … - … milliers d'euros) ») est lue et contrôlée. « . » et « n.s » (non
+significatif) deviennent `null`. Contrôles de `process()` : dixièmes 1 à 10 présents, bornes contiguës, titre
+de l'onglet régional conforme à la région attendue, cinq taux marginaux 0 / 11 / 30 / 41 / 45 %, somme des
+tranches de taux marginal = TOTAL.
+
+Colonnes communes `zone` (`FR` pour le tableau national, sinon territoire du jeu), `registre` (entrée du
+registre du classeur), `onglet` (`a2024` national, `2024` régionaux).
+
+#### `dgfip_ir_stats/par003` (167 lignes = 13 au national + 14 tableaux régionaux × 11)
+
+| Colonne | Type | Unité | Libellé source | Description |
+| --- | --- | --- | --- | --- |
+| `ligne` | texte | | 1re colonne | `1` à `10`, `dernier_centieme`, `dernier_millieme` (national seulement), `ensemble` (« Moyenne pour l'ensemble ») |
+| `dixieme` | entier | | Numéro du dixième | 1 à 10 ; `null` hors dixièmes |
+| `borne_inferieure_keuros`, `borne_superieure_keuros` | réel | k€ de RFR par part | Borne inférieure / supérieure du dixième de RFR par part | `null` pour le dixième 1 (inférieure), le dixième 10 (supérieure) et l'ensemble |
+| `parts_moyen` | réel | parts | Nombre de parts moyen | |
+| `rfr_moyen_par_part_keuros` | réel | k€ par part | RFR moyen par part | |
+| `impot_bareme_moyen_par_part_keuros` | réel | k€ par part | Impôt au barème moyen par part | grandeur de la cible d'IR-REC (droits simples) |
+| `impot_forfaitaire_moyen_par_part_keuros` | réel | k€ par part | Impôt forfaitaire et impositions additionnelles moyens par part | |
+| `cehr_moyen_par_part_keuros` | réel | k€ par part | CEHR moyenne par part | |
+| `rici_moyen_par_part_keuros` | réel | k€ par part | RICI (hors PFU) moyen par part | |
+| `ir_net_moyen_par_part_keuros` | réel | k€ par part | IR net moyen par part | |
+
+#### `dgfip_ir_stats/par003_effectifs` (15 lignes)
+
+| Colonne | Type | Description |
+| --- | --- | --- |
+| `libelle` | texte | « Nombre de foyers » (national) ou « Nombre de redevables » (régionaux), foyers imposés ou non |
+| `valeur` | réel | effectif publié, dans l'unité `unite` |
+| `unite` | texte | `millions` (national, 41,64) ou `milliers` (régionaux, pleine précision) |
+
+#### `dgfip_ir_stats/taux_marginal` (6 lignes)
+
+| Colonne | Type | Unité | Description |
+| --- | --- | --- | --- |
+| `rang` | entier | | 0 à 4 (tranches), 5 (TOTAL) |
+| `quotient_libelle` | texte | | libellé exact (« Inférieur ou égal à 11 497 € »…) |
+| `niveau` | texte | | `tranche` ou `total` |
+| `tranche_marginale` | entier | | 1 à 5, comme la sortie `tranche_marginale` de FIS-001 ; `null` pour le total |
+| `taux_marginal` | réel | fraction | tel que stocké dans le fichier (`0.30000000000000004` pour 30 %) ; `null` pour le total |
+| `nb_foyers_milliers` | réel | milliers de foyers | foyers au barème (les 209 000 foyers au taux minimum, non-résidents, sont exclus par la DGFiP) |
+| `impot_net_millions_euros` | réel | M€ | impôt net de rôle après crédits d'impôt (note 3) : **pas** des droits simples |
+
 ### Colonnes disponibles pour les marges, la cible et les témoins (pour `econometre`, T7)
 
 | Besoin | Table | Colonnes | Remarque |
@@ -340,3 +392,46 @@ niveaux que la DGFiP ne publie pas (au J1 : circonscriptions, zones d'emploi, pa
 | Revenus d'activité et de remplacement | `national`, `regions` | `nb_foyers_salaires`, `salaires_euros`, `nb_foyers_pensions`, `pensions_euros` | montants bruts de la déduction de 10 % |
 | Impôt | `national`, `regions` | `impot_net_euros` | à ne pas mettre dans les marges (ADR 0002 D3) ; impôt net de rôle, différent des droits simples |
 | Ordre de grandeur du niveau de vie | `insee_filosofi/regions` | `niveau_vie_median_euros`, `d1_…`, `d9_…` | Filosofi 2023 ; millésime et concept différents de l'IRCOM 2024 |
+
+## Données de validation (`validation/donnees/`, versionnées)
+
+Copies hors ligne, produites par `python -m pipeline validation` (constructeur `pipeline/build/validation.py`)
+à partir des intermédiaires `dgfip_ircom` et `dgfip_ir_stats`, pour que `make valider` et la construction de
+la population tournent en CI sans réseau ni cache. Seules les lignes et colonnes que demande
+`validation/episodes/IR-REC.yaml` sont copiées ; ce sont des tableaux publiés, aucune microdonnée.
+Lecteurs : `validation/` (econometre) et la population synthétique (`data-scientist`, voir
+`pipeline/population/README.md` ; son contrat sera reporté ici après sa livraison).
+
+**Format** (JSON, UTF-8, lisible sans pyarrow) : un objet
+
+| Clé | Contenu |
+| --- | --- |
+| `format`, `version_format` | `"france2027.validation.<nom du fichier sans .json>"`, `1` |
+| `titre`, `episode`, `usage` | description ; `"IR-REC"` ; `cible`, `marges de calage`, `marge de calage`, `répartition informative …` ou `témoins` |
+| `provenance` | liste d'objets `{registre, url, sha256, octets, fichier, [membre], onglet}` : entrée de `sources/registre.yaml`, URL téléchargée, empreinte et taille du fichier source (manifeste du cache), membre d'archive et onglet lus ; `membres` (liste) pour les 15 classeurs régionaux de l'IRCOM |
+| `extraction` | intermédiaire et filtre appliqués |
+| `colonnes` | `{nom: unité et sens}`, dans l'ordre des clés de chaque ligne |
+| `lignes` | liste d'objets, une ligne de texte par ligne de données |
+
+`null` = pas de donnée (bornes ouvertes, zone sans territoire), jamais zéro ; les colonnes de mesure n'en
+contiennent pas (contrôlé). Valeurs dans l'unité publiée et à la précision de l'intermédiaire.
+
+| Fichier | Lignes | Colonnes | Usage dans IR-REC |
+| --- | --- | --- | --- |
+| `ir_rec_cible.json` | 14 territoires, ordre du jeu | `territoire`, `registre`, `noeud`, `redevables_milliers`, `parts_moyen`, `impot_bareme_moyen_par_part_keuros` | cible : Σ `redevables_milliers` × 1 000 × `parts_moyen` × `impot_bareme_moyen_par_part_keuros` × 1 000 = 97 916 768 935 € ; 14 provenances (onglet `2024`) |
+| `ircom_regions.json` | 135 = 15 zones (13 régions, `DM`, `ET`) × (8 tranches + total) | `zone_ircom`, `libelle_zone`, `cog_region`, `territoire`, `rang`, `tranche_libelle`, `niveau`, bornes, `nb_foyers`, `rfr_euros`, `nb_foyers_salaires`, `salaires_euros`, `nb_foyers_pensions`, `pensions_euros` | marges par territoire et tranche, salaires, pensions ; `ET` sert à retirer les non-résidents des hauts revenus |
+| `ircom_national.json` | rangs 7 à 27 du national (sous-total > 100 000 €, 18 tranches, total, non-résidents) | `rang`, `tranche_libelle`, `niveau`, bornes, `nb_foyers`, `rfr_euros` | marge des hauts revenus |
+| `par003_parts_dixiemes.json` | dixièmes 1 à 10 (national, `a2024`) | `dixieme`, `borne_inferieure_keuros`, `borne_superieure_keuros`, `parts_moyen` | marge des parts |
+| `par003_impot_dixiemes.json` | dixièmes 1 à 10 (national, `a2024`) | `dixieme`, bornes, `impot_bareme_moyen_par_part_keuros` | répartition informative, jamais une marge |
+| `taux_marginal_2024.json` | 5 tranches du barème | `rang`, `tranche_marginale`, `quotient_libelle`, `taux_marginal`, `nb_foyers_milliers` | témoins |
+
+Contrôles du `check()` (passent sans cache) : présence et format de chaque fichier, ≤ 80 ko chacun ;
+provenance complète, entrée du registre existante (`NOTE` si non vérifiée), sha256 présent dans la note du
+registre quand elle en cite (`ALERTE` sinon) et égal au manifeste du cache s'il existe ; clés de chaque ligne =
+`colonnes`, mesures non nulles ; cible : ordre des territoires, valeurs égales à celles relevées à pleine
+précision dans les notes du registre, somme dans la fourchette gelée d'IR-REC ; IRCOM : somme des tranches =
+total par zone, total national = somme des 15 zones, tranches > 100 000 € = sous-total, écart entre foyers
+résidents d'IRCOM et redevables de la cible < 0,01 % (`ALERTE` au-delà) ; PAR_003 : dixièmes 1 à 10, bornes
+contiguës et identiques dans les deux fichiers, parts dans [1, 3] ; taux marginal : chaque effectif dans la
+fourchette de son témoin d'IR-REC. Si les intermédiaires et le cache existent, les fichiers doivent être
+identiques octet pour octet à une reconstruction (sinon `ECHEC` : relancer `python -m pipeline validation`).

@@ -1,0 +1,36 @@
+{
+ "format": "france2027.validation.par003_parts_dixiemes",
+ "version_format": 1,
+ "titre": "Nombre de parts moyen par dixième national de RFR par part, revenus 2024 (PAR_003, onglet a2024)",
+ "episode": "IR-REC",
+ "usage": "marge de calage",
+ "provenance": [
+  {
+   "registre": "dgfip-ir-deciles-rfr-part",
+   "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25518_ir_deciles_rfr_par_part.xlsx",
+   "sha256": "59eebbdbfb0af568f6ab0ddd28cc30c76deaee95d62f5bf795c1cca130e1f307",
+   "octets": 108644,
+   "fichier": "nid_25518_ir_deciles_rfr_par_part.xlsx",
+   "onglet": "a2024"
+  }
+ ],
+ "extraction": "data/interim/dgfip_ir_stats/par003.parquet, zone FR, dixièmes 1 à 10 ; colonnes des bornes et du nombre de parts moyen. Non-résidents compris.",
+ "colonnes": {
+  "dixieme": "1 à 10",
+  "borne_inferieure_keuros": "milliers d'euros de RFR par part ; null pour le dixième 1",
+  "borne_superieure_keuros": "milliers d'euros de RFR par part ; null pour le dixième 10",
+  "parts_moyen": "parts par foyer (valeur publiée, arrondie au centième)"
+ },
+ "lignes": [
+  {"dixieme": 1, "borne_inferieure_keuros": null, "borne_superieure_keuros": 1.97, "parts_moyen": 1.53},
+  {"dixieme": 2, "borne_inferieure_keuros": 1.97, "borne_superieure_keuros": 7.64, "parts_moyen": 1.86},
+  {"dixieme": 3, "borne_inferieure_keuros": 7.64, "borne_superieure_keuros": 11.25, "parts_moyen": 1.74},
+  {"dixieme": 4, "borne_inferieure_keuros": 11.25, "borne_superieure_keuros": 14.13, "parts_moyen": 1.67},
+  {"dixieme": 5, "borne_inferieure_keuros": 14.13, "borne_superieure_keuros": 16.88, "parts_moyen": 1.7},
+  {"dixieme": 6, "borne_inferieure_keuros": 16.88, "borne_superieure_keuros": 19.6, "parts_moyen": 1.59},
+  {"dixieme": 7, "borne_inferieure_keuros": 19.6, "borne_superieure_keuros": 22.77, "parts_moyen": 1.55},
+  {"dixieme": 8, "borne_inferieure_keuros": 22.77, "borne_superieure_keuros": 27.31, "parts_moyen": 1.55},
+  {"dixieme": 9, "borne_inferieure_keuros": 27.31, "borne_superieure_keuros": 35.88, "parts_moyen": 1.55},
+  {"dixieme": 10, "borne_inferieure_keuros": 35.88, "borne_superieure_keuros": null, "parts_moyen": 1.6}
+ ]
+}

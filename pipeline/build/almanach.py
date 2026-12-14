@@ -16,7 +16,7 @@ import yaml
 from ..core import fetch, paths
 from ..core.store import interim_exists, load_meta, write_jeu
 
-REQUIRES = ["ign_admin_express", "natural_earth", "insee_filosofi", "dgfip_ircom"]
+REQUIRES = ["ign_admin_express", "natural_earth", "insee_filosofi", "dgfip_ircom", "dgfip_ir_stats"]
 PRODUCES = ["sources.json"]
 RUN_LAST = True
 FORMAT = "france2027.sources"
@@ -42,6 +42,8 @@ def construire(sources: list, manifests: dict[str, dict], metas: dict[str, dict]
                     "octets": e["bytes"],
                     "recupere_le": e["retrieved"],
                     **({"empreinte_contenu": e["empreinte_contenu"]} if "empreinte_contenu" in e else {}),
+                    # Entrée du registre propre au fichier, quand une source réunit plusieurs classeurs.
+                    **({"registre": e["registre"]} if "registre" in e else {}),
                 }
             )
         out.append(
@@ -108,6 +110,10 @@ def check(jeu_dir: Path) -> list[tuple[str, str]]:
             out.append(("ECHEC", f"sources.json : {s['id']} sans fichier"))
         man = fetch.read_manifest(s["id"])
         for f in s.get("fichiers", []):
+            if "registre" in f and f["registre"] not in registre:
+                out.append(
+                    ("ECHEC", f"sources.json : {s['id']}/{f['chemin']} : entrée {f['registre']!r} absente du registre")
+                )
             if not re.fullmatch(r"[0-9a-f]{64}", f.get("sha256", "")) or not isinstance(f.get("octets"), int):
                 out.append(("ECHEC", f"sources.json : {s['id']}/{f.get('chemin')} : empreinte ou taille invalide"))
             if man and man.get(f["chemin"], {}).get("sha256") not in (None, f["sha256"]):

@@ -108,6 +108,152 @@
      "recupere_le": "2026-12-13T22:26:22+00:00"
     }
    ]
+  },
+  {
+   "id": "dgfip_ir_stats",
+   "titre": "Impôt sur le revenu : tableaux statistiques de la DGFiP (PAR_003 et taux marginal, revenus 2024)",
+   "editeur": "DGFiP, impots.gouv.fr (rubrique Statistiques)",
+   "page": "https://www.impots.gouv.fr/node/25518",
+   "licence": "Licence Ouverte Etalab 2.0 (mentions légales d'impots.gouv.fr)",
+   "mention": "Source : DGFiP, tableaux statistiques de l'impôt sur le revenu (revenus 2024)",
+   "registre": "dgfip-ir-deciles-rfr-part",
+   "millesime": "DGFiP, tableaux statistiques de l'IR, revenus 2024 (PAR_003 : 6e émission)",
+   "description": "Répartition de l'impôt moyen par dixième de RFR par part, France entière et par région (tableaux PAR_003), et nombre de foyers par taux marginal du barème. Chaque classeur a sa propre entrée du registre des sources (champ registre de chaque fichier).",
+   "utilise_pour": [
+    "Cible d'IR-REC : impôt au barème des 14 territoires (validation/donnees/)",
+    "Marge de calage des parts fiscales par dixième de RFR par part",
+    "Témoins par taux marginal du barème"
+   ],
+   "fichiers": [
+    {
+     "chemin": "nid_25518_ir_deciles_rfr_par_part.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25518_ir_deciles_rfr_par_part.xlsx",
+     "sha256": "59eebbdbfb0af568f6ab0ddd28cc30c76deaee95d62f5bf795c1cca130e1f307",
+     "octets": 108644,
+     "recupere_le": "2026-12-14T00:41:44+00:00",
+     "registre": "dgfip-ir-deciles-rfr-part"
+    },
+    {
+     "chemin": "nid_25519_ir_taux_marginal.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25519_ir_taux_marginal.xlsx",
+     "sha256": "2fb279cf8d89e6737a0d1afe9b2dffd7719477944e09e69b442f50f653261f17",
+     "octets": 36224,
+     "recupere_le": "2026-12-14T00:41:44+00:00",
+     "registre": "dgfip-ir-taux-marginal"
+    },
+    {
+     "chemin": "nid_25521_ir_deciles_rfr_par_part_auvergne_rhone_alpes.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25521_ir_deciles_rfr_par_part_auvergne_rhone_alpes.xlsx",
+     "sha256": "dcae62e4656c96007999f1eefd42164d2ded38ed0d12bf3a4e00f16ad56f4fd9",
+     "octets": 133091,
+     "recupere_le": "2026-12-14T00:41:46+00:00",
+     "registre": "dgfip-ir-deciles-rfr-part-auvergne-rhone-alpes"
+    },
+    {
+     "chemin": "nid_25522_ir_deciles_rfr_par_part_bourgogne_franche_comte.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25522_ir_deciles_rfr_par_part_bourgogne_franche_comte.xlsx",
+     "sha256": "f2264b691ccf6834d776480e3cede7bc3e46b2f7c1b1fbaac5a95ca4785e926a",
+     "octets": 128834,
+     "recupere_le": "2026-12-14T00:41:45+00:00",
+     "registre": "dgfip-ir-deciles-rfr-part-bourgogne-franche-comte"
+    },
+    {
+     "chemin": "nid_25523_ir_deciles_rfr_par_part_bretagne.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25523_ir_deciles_rfr_par_part_bretagne.xlsx",
+     "sha256": "3b3364c62277b63a5d720aa67f7e12a3f1981818ecd376339e4ac04174fe8a4b",
+     "octets": 133230,
+     "recupere_le": "2026-12-14T00:41:46+00:00",
+     "registre": "dgfip-ir-deciles-rfr-part-bretagne"
+    },
+    {
+     "chemin": "nid_25524_ir_deciles_rfr_par_part_centre_val_de_loire.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25524_ir_deciles_rfr_par_part_centre_val_de_loire.xlsx",
+     "sha256": "dcd44ff792b41ac8707ee9444f4b866fe101a5e976c6e4b9cfdcd82242f25d6e",
+     "octets": 133020,
+     "recupere_le": "2026-12-14T00:41:45+00:00",
+     "registre": "dgfip-ir-deciles-rfr-part-centre-val-de-loire"
+    },
+    {
+     "chemin": "nid_25525_ir_deciles_rfr_par_part_corse.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25525_ir_deciles_rfr_par_part_corse.xlsx",
+     "sha256": "5307e34d20c6b97a4fa0b698addab32563b826b51958970a202cc25eb9c79086",
+     "octets": 132949,
+     "recupere_le": "2026-12-14T00:41:47+00:00",
+     "registre": "dgfip-ir-deciles-rfr-part-corse"
+    },
+    {
+     "chemin": "nid_25526_ir_deciles_rfr_par_part_regions_outre_mer.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25526_ir_deciles_rfr_par_part_regions_outre_mer.xlsx",
+     "sha256": "f618e9281f3bf335423e071331cb402ecbdb44c5e7affe723fe7bd9134cbd115",
+     "octets": 132682,
+     "recupere_le": "2026-12-14T00:41:47+00:00",
+     "registre": "dgfip-ir-deciles-rfr-part-outre-mer"
+    },
+    {
+     "chemin": "nid_25527_ir_deciles_rfr_par_part_grand_est.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25527_ir_deciles_rfr_par_part_grand_est.xlsx",
+     "sha256": "e3111a60f32ddf2a33e3ead5daaf9e4ae70f7b35cbd4bb98161f0b19f775051f",
+     "octets": 132929,
+     "recupere_le": "2026-12-14T00:41:45+00:00",
+     "registre": "dgfip-ir-deciles-rfr-part-grand-est"
+    },
+    {
+     "chemin": "nid_25528_ir_deciles_rfr_par_part_hauts_de_france.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25528_ir_deciles_rfr_par_part_hauts_de_france.xlsx",
+     "sha256": "1ff7395dee09c3fc78e37bc5fc8cb2cc0ccfaa39360dc0770096f8e4eee98a0d",
+     "octets": 135314,
+     "recupere_le": "2026-12-14T00:41:45+00:00",
+     "registre": "dgfip-ir-deciles-rfr-part-hauts-de-france"
+    },
+    {
+     "chemin": "nid_25529_ir_deciles_rfr_par_part_ile_de_france.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25529_ir_deciles_rfr_par_part_ile_de_france.xlsx",
+     "sha256": "d38227fa41f20ac4ddab31a4fdf7f91e38db1d891f54d0affc2718a0ac70f2bc",
+     "octets": 133090,
+     "recupere_le": "2026-12-14T00:41:44+00:00",
+     "registre": "dgfip-ir-deciles-rfr-part-ile-de-france"
+    },
+    {
+     "chemin": "nid_25530_ir_deciles_rfr_par_part_normandie.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25530_ir_deciles_rfr_par_part_normandie.xlsx",
+     "sha256": "b85025b6591e241ff802c29e84ab78da3f7e38eca2a3479c6ee853bd269fc5ef",
+     "octets": 133092,
+     "recupere_le": "2026-12-14T00:41:45+00:00",
+     "registre": "dgfip-ir-deciles-rfr-part-normandie"
+    },
+    {
+     "chemin": "nid_25531_ir_deciles_rfr_par_part_nouvelle_aquitaine.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25531_ir_deciles_rfr_par_part_nouvelle_aquitaine.xlsx",
+     "sha256": "2304300f4321b476acf64410facfc3d7473a912b7aba4735fad4029ced4e2361",
+     "octets": 133068,
+     "recupere_le": "2026-12-14T00:41:46+00:00",
+     "registre": "dgfip-ir-deciles-rfr-part-nouvelle-aquitaine"
+    },
+    {
+     "chemin": "nid_25532_ir_deciles_rfr_par_part_occitanie.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25532_ir_deciles_rfr_par_part_occitanie.xlsx",
+     "sha256": "86a2233c7295ae5761d3081301e582eabfeaa50787d3c5e57266060f4c5b3e96",
+     "octets": 133045,
+     "recupere_le": "2026-12-14T00:41:46+00:00",
+     "registre": "dgfip-ir-deciles-rfr-part-occitanie"
+    },
+    {
+     "chemin": "nid_25533_ir_deciles_rfr_par_part_pays_de_la_loire.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25533_ir_deciles_rfr_par_part_pays_de_la_loire.xlsx",
+     "sha256": "6f24f1f8c36b662c511783968b6c4a77362c6a31b4190bed5c0720f7cd4000e4",
+     "octets": 133193,
+     "recupere_le": "2026-12-14T00:41:46+00:00",
+     "registre": "dgfip-ir-deciles-rfr-part-pays-de-la-loire"
+    },
+    {
+     "chemin": "nid_25534_ir_deciles_rfr_par_part_provence_alpes_cote_d_azur.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25534_ir_deciles_rfr_par_part_provence_alpes_cote_d_azur.xlsx",
+     "sha256": "dc83db64f455b4d089efc45316d45e9c88ed165b030a6a19becb124bc387a388",
+     "octets": 133315,
+     "recupere_le": "2026-12-14T00:41:46+00:00",
+     "registre": "dgfip-ir-deciles-rfr-part-provence-alpes-cote-d-azur"
+    }
+   ]
   }
  ]
 }

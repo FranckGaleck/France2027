@@ -15,3 +15,5 @@ JEU = DATA / "jeu"  # fichiers lus par le jeu (versionnés)
 PARAMS = ROOT / "params"
 REGISTRE_SOURCES = ROOT / "sources" / "registre.yaml"
 NOMENCLATURES = ROOT / "pipeline" / "nomenclatures"
+VALIDATION_DONNEES = ROOT / "validation" / "donnees"  # copies hors ligne des données de validation (versionnées)
+EPISODES = ROOT / "validation" / "episodes"

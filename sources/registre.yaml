@@ -806,11 +806,12 @@
   auteurs: Insee
   annee: 2026
   note: 'Fichier du pipeline (source insee_filosofi). Page https://www.insee.fr/fr/statistiques/2012717, parue le 11/05/2026 ; onglet REG seul (médiane, 1er et 9e déciles du niveau de vie, France métropolitaine
-    et La Réunion). Insee republie le tableau sous la même adresse à chaque millésime : le sha256 du manifeste fige le fichier lu. Filosofi 2022 n''a pas été produit (qualité des sources fiscales insuffisante
-    selon l''Insee). Contrôle d''ordre de grandeur seulement. Vérification (verificateur-sources, 2026-12-13) : page https://www.insee.fr/fr/statistiques/2012717 ouverte (« Niveau de vie en 2023 - Comparaisons
+    et La Réunion). Insee republie le tableau sous la même adresse à chaque millésime : le sha256 du manifeste fige le fichier lu.
+    Contrôle d''ordre de grandeur seulement. Vérification (verificateur-sources, 2026-12-13) : page https://www.insee.fr/fr/statistiques/2012717 ouverte (« Niveau de vie en 2023 - Comparaisons
     régionales et départementales », parue le 11/05/2026). Fichier retéléchargé, sha256 1331aa5469a0a54c519d21d80ea4168a211a1387cadbadb6b0c6daf9eb4e65a5, identique au cache. Onglets DEP et REG. REG : 13 régions,
     France métropolitaine (médiane 25 920 €) et La Réunion ; champ et source (Filosofi 2023) indiqués sous le tableau. Licence Ouverte 2.0, sauf mention contraire, selon la page https://www.insee.fr/fr/information/2008466
-    ; logos de l''Insee interdits. L''affirmation sur Filosofi 2022 ne figure pas sur la page ouverte : elle reste non vérifiée.'
+    ; logos de l''Insee interdits. Une affirmation non sourcée sur le millésime
+    Filosofi 2022 a été retirée de cette note le 2026-12-14 (data-engineer, à la demande de verificateur-sources).'
 - id: ign-admin-express-cog-carto-pe-2025
   titre: ADMIN EXPRESS COG CARTO PE 2025, couches région et département (service WFS de la Géoplateforme)
   url: https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&OUTPUTFORMAT=application/json&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:region&SRSNAME=EPSG:4326
