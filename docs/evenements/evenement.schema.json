@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "evenement.schema.json",
   "title": "Événement à choix et règles d'un ensemble d'événements (structure sans texte)",
-  "description": "PROPOSITION de designer-evenements (tâche J1-EV1), à valider par devops puis à placer dans schemas/evenement.schema.json. Spécification : docs/evenements/systeme.md. ADR 0008, point 6 : YAML sans texte ; les textes sont dans content/i18n/<langue>/evenements/. Aucune valeur numérique de jeu dans un événement : toute valeur est un identifiant de params/jeu/. Le vocabulaire des faits publics est fermé et ne contient aucun prédicat sur la famille, la voie, l'arbre ou le sens d'une mesure.",
+  "description": "PROPOSITION de designer-evenements (tâches J1-EV1 et J1-EV2, alignée sur ADR 0003-A5), à valider par devops puis à placer dans schemas/evenement.schema.json. Spécification : docs/evenements/systeme.md. ADR 0008, point 6 : YAML sans texte ; les textes sont dans content/i18n/<langue>/evenements/. Aucune valeur numérique de jeu dans un événement : toute valeur est un identifiant de params/jeu/. Le vocabulaire des faits publics est fermé et ne contient aucun prédicat sur la famille, la voie, l'arbre ou le sens d'une mesure.",
   "oneOf": [
     {"$ref": "#/$defs/evenement"},
     {"$ref": "#/$defs/regles"}
@@ -25,13 +25,13 @@
       "pattern": "^evenements\\.[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
     },
     "cle_tirage": {
-      "description": "Champ id de Cle::Evenement { id, mois } sur le flux evenements (ADR 0003, A4a, point 5). Un suffixe <objet> est remplacé par l'identifiant stable de l'objet (texte, mesure).",
+      "description": "Champ id de Cle::Evenement { id, mois } sur le flux evenements (ADR 0003, A4a, point 5 ; A5, point 6). Une clé appartient à une seule carte. Pour une carte tirée par objet, le moteur ajoute /<objet> (identifiant stable du texte, de la mesure ou du décret) : le fichier ne l'écrit pas.",
       "type": "string",
-      "pattern": "^e[0-9]{1,2}[a-z]?(_[a-z0-9]+)*(/[a-z0-9_<>]+)*$"
+      "pattern": "^e[0-9]{1,2}[a-z]?(_[a-z0-9]+)*(/[a-z0-9_]+)*$"
     },
     "statut": {"enum": ["proposition", "relu_neutralite", "valide"]},
     "capacite_perimetre": {
-      "description": "Condition d'entrée dans la partie, lue une fois à la création depuis le périmètre (params/jeu/perimetre/demo.yaml) et les fiches livrées. Liste fermée.",
+      "description": "Condition d'entrée dans la partie, lue une fois à la création depuis le périmètre (params/jeu/perimetre/demo.yaml) et les fiches livrées. Liste fermée. Déclarées par le champ capacites de regles.yaml (ADR 0003-A5, point 9). affichage.rejet_prevu : la composante de rejet prévu R peut être montrée (réserve P1-d de POL-001 levée par neutralite) ; exigée par la forme scénarisée de la mobilisation (JEU-002, condition 1 de la revue J1-N8).",
       "enum": [
         "socle.evenements",
         "personnage.ministre_comptes_publics",
@@ -40,7 +40,7 @@
         "regle.contrepartie_engagement",
         "crise.k3",
         "crise.k3_absente",
-        "fiche.jeu_greve_scenarisee",
+        "fiche.jeu_mobilisation_scenarisee",
         "ralliement.positions_groupes",
         "parlement.amendement",
         "decret.d1",
@@ -50,7 +50,8 @@
         "publication.recettes_publiques",
         "publication.prime_de_risque",
         "prevision.risque_k1",
-        "atelier.retrait"
+        "atelier.retrait",
+        "affichage.rejet_prevu"
       ]
     },
     "fait": {
@@ -164,8 +165,10 @@
       "enum": ["montant", "taux", "points", "entier", "mois", "duree", "sens", "entite", "entites", "variable"]
     },
     "source_contexte": {
-      "description": "Grandeur de la vue publique que le moteur copie dans l'instance au déclenchement. Liste fermée (docs/evenements/systeme.md, §5).",
-      "enum": [
+      "description": "Grandeur de la vue publique que le moteur copie dans l'instance au déclenchement. Liste fermée (docs/evenements/systeme.md, §5). origine.<nom> : valeur du contexte de l'instance d'origine d'une suite, copiée sans nouveau tirage (ADR 0003-A5, point 6).",
+      "anyOf": [
+        {"type": "string", "pattern": "^origine\\.[a-z][a-z0-9_]*$"},
+        {"enum": [
         "prevision.solde_public.mediane",
         "prevision.solde_public.bande",
         "scenario.trajectoire_solde",
@@ -181,7 +184,8 @@
         "mesure.rejet_prevu_points",
         "mesure.segments_au_dessus_de_la_moyenne",
         "mesure.mois_entree_en_vigueur",
-        "seuil.greve_points",
+        "mesure.leviers_biais_affiche",
+        "seuil.mobilisation_points",
         "k3.base",
         "k3.forme",
         "k3.mesure_principale",
@@ -208,6 +212,7 @@
         "tirage.enumeration",
         "tirage.issue",
         "prevision.k1_conseillers"
+      ]}
       ]
     },
     "contexte": {
@@ -289,8 +294,15 @@
           "type": "object",
           "additionalProperties": false,
           "required": ["si"],
+          "allOf": [
+            {"if": {"properties": {"si": {"const": "aucun_texte_qui_ramene_la_mesure_sous_le_seuil"}}}, "then": {"required": ["seuil", "cout_capital_politique"]}}
+          ],
           "properties": {
-            "si": {"enum": ["aucun_texte_qui_recule_sur_la_mesure", "option_du_decret_differente"]},
+            "si": {
+              "description": "aucun_texte_qui_ramene_la_mesure_sous_le_seuil : aucun texte déposé avant l'échéance ne ramène des paramètres de la mesure vers leur valeur d'avant, sans la dépasser, avec un rejet prévu de la mesure amendée sous le seuil (JEU-002, équation 4 ; revue J1-N8, EV3). Le dépôt suffit, l'adoption n'est pas exigée.",
+              "enum": ["aucun_texte_qui_ramene_la_mesure_sous_le_seuil", "option_du_decret_differente"]
+            },
+            "seuil": {"$ref": "#/$defs/id_param"},
             "cout_capital_politique": {
               "oneOf": [
                 {"$ref": "#/$defs/id_param"},
@@ -353,13 +365,17 @@
     },
     "evenement": {
       "type": "object",
-      "required": ["format", "version_format", "id", "etiquette", "statut", "valide_par", "chaine", "intention", "entree", "declencheur", "contexte", "textes", "options", "ordre_options", "symetrie", "emprunt_au_genre", "lecture_publique"],
+      "required": ["format", "version_format", "id", "etiquette", "categorie", "statut", "valide_par", "chaine", "intention", "entree", "declencheur", "contexte", "textes", "options", "ordre_options", "statu_quo", "symetrie", "emprunt_au_genre", "lecture_publique"],
       "additionalProperties": false,
       "properties": {
         "format": {"const": "france2027.evenement"},
         "version_format": {"const": 1},
         "id": {"$ref": "#/$defs/id_evenement"},
         "etiquette": {"type": "string", "pattern": "^E[0-9]{1,2}[a-z]?( K3)?$"},
+        "categorie": {
+          "description": "ADR 0003-A5, point 1 : une seule machine de cartes. Les événements portent evenement ; les cartes de décret (content/decrets/) portent decret.",
+          "enum": ["evenement", "decret"]
+        },
         "statut": {"$ref": "#/$defs/statut"},
         "valide_par": {"type": ["string", "null"]},
         "chaine": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
@@ -426,6 +442,13 @@
           "description": "fixe : ordre du fichier. parite_graine : ordre de cle_ordre croissant si la graine est paire, décroissant sinon (règle de juillet_2027.yaml) ; les options sans cle_ordre restent en dernier, dans l'ordre du fichier.",
           "enum": ["fixe", "parite_graine"]
         },
+        "statu_quo": {
+          "description": "ADR 0003-A5, point 7 : option que joue la politique « statu quo » (robot de référence, tests), jamais un choix par défaut du joueur. Id d'option, ou table issue → option pour une carte à issues. Elle laisse les choses en l'état, sans dépendre de la famille ni du sens d'une mesure ; relue par neutralite.",
+          "oneOf": [
+            {"$ref": "#/$defs/id_option"},
+            {"type": "object", "minProperties": 2, "propertyNames": {"pattern": "^[a-z][a-z0-9_]*$"}, "additionalProperties": {"$ref": "#/$defs/id_option"}}
+          ]
+        },
         "symetrie": {
           "type": "object",
           "required": ["type", "justification"],
@@ -458,7 +481,7 @@
     },
     "regles": {
       "type": "object",
-      "required": ["format", "version_format", "id", "statut", "valide_par", "max_evenements_par_mois", "priorites", "hors_plafond", "fin"],
+      "required": ["format", "version_format", "id", "statut", "valide_par", "max_evenements_par_mois", "priorites", "hors_plafond", "capacites", "fin"],
       "additionalProperties": false,
       "properties": {
         "format": {"const": "france2027.evenements_regles"},
@@ -469,7 +492,18 @@
         "max_evenements_par_mois": {"$ref": "#/$defs/id_param"},
         "priorites": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id_evenement"}},
         "hors_plafond": {"type": "array", "items": {"enum": ["decrets", "crises", "pauses_calendrier"]}},
-        "fin": {"enum": ["aucun_evenement_a_l_indice_de_fin"]},
+        "capacites": {
+          "description": "ADR 0003-A5, point 9 : capacités déclarées de la partie, recopiées dans evenements.json. Le moteur refuse une capacité qu'il ne sert pas, et crise.k3 avec crise.k3_absente.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/capacite_perimetre"},
+          "not": {"allOf": [{"contains": {"const": "crise.k3"}}, {"contains": {"const": "crise.k3_absente"}}]}
+        },
+        "fin": {
+          "description": "ADR 0003-A5, point 5 : aucune carte aux indices jeu.calendrier.indice_bilan et jeu.calendrier.indice_fin, ni à l'indice 0 ; les candidates à report si_condition_tient passent dans les reportées, les autres tombent.",
+          "enum": ["aucune_carte_aux_indices_de_bilan_et_de_fin"]
+        },
         "ordre_coupe": {"type": "array", "items": {"$ref": "#/$defs/id_evenement"}},
         "plancher": {"type": "array", "items": {"$ref": "#/$defs/id_evenement"}},
         "coupe_circuit": {

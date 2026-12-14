@@ -32,7 +32,7 @@
 
 # ---------------------------------------------------------------------------------------- Ministre (E2, E2b, E2c, E3)
 - id: jeu.evenements.ministre.probabilite_mise_en_cause
-  libelle: Probabilité mensuelle d'une mise en cause de la ministre (E2), et de nouvelles révélations dans la fenêtre (E2b)
+  libelle: Probabilité mensuelle d'une mise en cause de la ministre (E2), et de nouveaux éléments dans la fenêtre (E2b)
   unite: part
   centrale: 0.083
   basse: 0.083
@@ -73,8 +73,8 @@
   sources: []
   note: Cadrage §11.3, E2 « mois 3 à 11 ».
 
-- id: jeu.evenements.ministre.fenetre_revelations_mois
-  libelle: Durée pendant laquelle de nouvelles révélations (E2b) peuvent suivre un soutien à la ministre
+- id: jeu.evenements.ministre.fenetre_nouveaux_elements_mois
+  libelle: Durée pendant laquelle de nouveaux éléments (E2b) peuvent suivre un soutien à la ministre
   unite: mois
   centrale: 3
   basse: 3
@@ -142,7 +142,7 @@
   note: Égal à jeu.capital_politique.cout_texte_loi_base (même ordre qu'un geste politique ordinaire).
 
 - id: jeu.evenements.ministre.cout_soutien_renouvele
-  libelle: Coût en capital politique d'un soutien renouvelé après de nouvelles révélations (E2b) ou une enquête reprise (E2c)
+  libelle: Coût en capital politique d'un soutien renouvelé après de nouveaux éléments (E2b) ou une enquête reprise (E2c)
   unite: capital_politique
   centrale: 8
   basse: 8
@@ -167,12 +167,12 @@
   nature: jeu
   sources: []
   note: >-
-    Égal à jeu.evenements.ministre.cout_soutien_renouvele : après de nouvelles révélations, garder ou remplacer
+    Égal à jeu.evenements.ministre.cout_soutien_renouvele : après de nouveaux éléments, garder ou remplacer
     coûte autant ; seule la certitude les sépare. Paramètre commun du design §17.1 (aussi pour le remaniement à
     l'initiative du joueur, J3) : à reprendre dans params/jeu/ressources.yaml par game-designer-systemes.
 
 # ------------------------------------------------------------------------------------------ Mobilisation (E4, JEU-002)
-- id: jeu.evenements.greve.seuil_rejet_prevu
+- id: jeu.evenements.mobilisation.seuil_rejet_prevu
   libelle: Seuil commun de la composante de rejet prévu R au-delà duquel l'entrée en vigueur d'une mesure ouvre une mobilisation (forme scénarisée)
   unite: sans_dimension
   centrale: 0.5
@@ -189,9 +189,10 @@
     Moitié de la saturation de la conversion (R_sat = 1,0 proposé par POL-001 sous
     jeu.capital_politique.rejet_prevu_saturation, à inscrire) : un texte au-delà de la moitié de son plafond de
     rejet prévu (10 points sur 20) ouvre la mobilisation ; un décret au-delà de 4 points sur 8. À fixer par
-    game-designer-equilibrage avant toute partie (cadrage §11.3, E4).
+    game-designer-equilibrage avant toute partie (cadrage §11.3, E4). Sert aussi à juger le recul d'« amender » : le
+    rejet prévu de la mesure amendée doit passer sous ce seuil (JEU-002, équation 4 ; revue J1-N8, EV3).
 
-- id: jeu.evenements.greve.cout_tenir_plafond
+- id: jeu.evenements.mobilisation.cout_tenir_plafond
   libelle: Plafond du coût en capital politique de « tenir » face à une mobilisation (même conversion que le rejet prévu)
   unite: capital_politique
   centrale: 8
@@ -207,7 +208,7 @@
     Égal à jeu.capital_politique.rejet_prevu_plafond_decret : tenir coûte le rejet prévu de la mesure converti à
     l'échelle d'un décret, entier_le_plus_proche(c × min(1, R / R_sat)). Au seuil (R = 0,5), tenir coûte 4.
 
-- id: jeu.evenements.greve.delai_min_mois
+- id: jeu.evenements.mobilisation.delai_min_mois
   libelle: Délai minimal entre deux mobilisations (E4, toutes mesures confondues)
   unite: mois
   centrale: 3
@@ -221,8 +222,8 @@
   mecanismes: [JEU-002]
   note: Un trimestre, rythme des publications. Les mesures qui entrent en vigueur pendant ce délai attendent (report) tant que leur condition tient.
 
-- id: jeu.evenements.greve.delai_amendement_mois
-  libelle: Délai pour déposer un texte qui recule sur la mesure après le choix « amender » (E4)
+- id: jeu.evenements.mobilisation.delai_amendement_mois
+  libelle: Délai pour déposer un texte qui ramène la mesure sous le seuil après le choix « amender » (E4)
   unite: mois
   centrale: 3
   basse: 3
@@ -290,7 +291,7 @@
   statut: hypothese_de_jeu
   nature: jeu
   sources: []
-  note: Cadrage §11.3, E9 (« un mois avant D2, puis un mois avant D1 »).
+  note: Cadrage §11.3, E9 (« un mois avant D2, puis un mois avant D1 ») ; avant D1 seulement tant que la revue J1-N8, EV6, tient.
 
 - id: jeu.evenements.engagement.cout_rupture
   libelle: Coût en capital politique d'un engagement public non tenu au décret (E9), commun à tous les engagements

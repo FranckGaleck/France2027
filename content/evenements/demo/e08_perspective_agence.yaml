@@ -4,6 +4,7 @@ format: france2027.evenement
 version_format: 1
 id: e8
 etiquette: E8
+categorie: evenement
 statut: proposition
 valide_par: null
 chaine: conjoncture
@@ -63,6 +64,9 @@ options:
     recit: true
 
 ordre_options: fixe
+# Politique « statu quo » (ADR 0003-A5, point 7 ; robots et tests, jamais un choix par défaut du joueur) :
+# Aucun outil ouvert.
+statu_quo: ne_rien_dire
 
 symetrie:
   type: deux_sens_dans_l_evenement

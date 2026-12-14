@@ -4,6 +4,7 @@ format: france2027.evenement
 version_format: 1
 id: e2c
 etiquette: E2c
+categorie: evenement
 statut: proposition
 valide_par: null
 chaine: ministre
@@ -29,7 +30,7 @@ issues:
 contexte:
   - {nom: ministre, type: entite, genre_entite: personnage, source: ministre.personnage}
   - {nom: trait, type: variable, valeurs: [prudente, volontariste], source: ministre.trait}
-  - {nom: sujet, type: variable, valeurs: [conflit_interets, usage_fonds_publics, declaration_patrimoine_incomplete, cumul_fonctions], source: tirage.enumeration, cle_tirage: e2/sujet}
+  - {nom: sujet, type: variable, valeurs: [conflit_interets, usage_fonds_publics, declaration_patrimoine_incomplete, cumul_fonctions], source: origine.sujet, note: "copié de l'instance d'origine (e2 ou e2b, qui le tient d'e2), sans nouveau tirage"}
   - {nom: issue, type: variable, valeurs: [sans_suite, reprise], source: tirage.issue, cle_tirage: e2c/issue}
 
 textes:
@@ -69,6 +70,11 @@ options:
     recit: false
 
 ordre_options: fixe
+# Politique « statu quo » (ADR 0003-A5, point 7 ; robots et tests, jamais un choix par défaut du joueur) :
+# Sans suite : prendre acte. Reprise : garder la ministre en poste (soutenir), le seul choix qui ne change pas le gouvernement ; le robot du statu quo n'a rien dépensé, il peut le payer.
+statu_quo:
+  sans_suite: prendre_acte
+  reprise: soutenir
 
 symetrie:
   type: independance
@@ -87,3 +93,6 @@ limites:
   - >-
     Issue « sans suite » : une seule option. C'est voulu (aucun faux choix, §11.3, E3). L'événement reste une
     pause qui compte dans le plafond mensuel.
+  - >-
+    Vocabulaire (revue J1-N8, EV5) : l'issue « sans suite » ne dit ni « blanchie » ni « classée faute de preuves » ;
+    l'issue « reprise » ne dit pas que les faits sont établis. Mêmes règles que e2.

@@ -1,34 +1,37 @@
-# E9 — Engagement public avant un décret salarial (un mois avant D2, puis un mois avant D1).
+# E9 — Engagement public avant un décret salarial (un mois avant D1 ; D2 exclu tant que la revue J1-N8, EV6, tient).
 # designer-evenements, J1-EV1, 2026-12-14. Cadrage : j1-perimetre-demo.md §11.3, E9.
 # Condition d'entrée : une règle d'engagement est écrite et validée avant le 18 janvier 2027. Sans contrepartie
 # (regle.contrepartie_engagement), l'engagement est un choix de récit : il est mémorisé et cité, sans coût de
 # rupture (sinon s'engager serait toujours dominé).
+# J1-EV2 (2026-12-14), revue J1-N8, EV6 : E9 ne s'ouvre qu'avant D1 tant que politologue n'a pas sourcé, pour D2,
+# une référence (l'option « au niveau de la règle »), deux parties qui la contestent publiquement de part et
+# d'autre, et leurs demandes, chacune avec une source. Aucune indexation légale du point d'indice n'existe : « le
+# maintien de la règle » n'a pas de référence. La branche D2 se rajoute alors au déclencheur (un_de), sans autre
+# changement.
 format: france2027.evenement
 version_format: 1
 id: e9
 etiquette: E9
+categorie: evenement
 statut: proposition
 valide_par: null
 chaine: promesses
 intention: >-
-  Une promesse qu'on paie plus tard. Les deux parties d'une négociation présentent leur demande dans le même
-  événement ; le joueur peut s'engager sur l'une, sur l'autre, ou sur aucune. Le moteur se souvient de
-  l'engagement jusqu'au décret.
+  Une promesse qu'on paie plus tard. Les deux parties d'une négociation présentent leur demande, chacune sourcée,
+  dans le même événement ; le joueur peut s'engager sur l'une, sur l'autre, ou sur aucune. Le moteur se souvient
+  de l'engagement jusqu'au décret.
 
 entree:
-  exige: [socle.evenements, regle.engagement]
-  facultatif: [regle.contrepartie_engagement, decret.d1, decret.d2]
+  exige: [socle.evenements, regle.engagement, decret.d1]
+  facultatif: [regle.contrepartie_engagement]
 
 declencheur:
   type: calendrier
+  # D1 seulement (EV6). Une seule occurrence d'E9 par partie, ce que demo.md §3.2 cherchait aussi.
   condition:
-    un_de:
-      - tous:
-          - {fait: decret.ouvert, decret: D2}
-          - {fait: calendrier.avant_decret, decret: D2, mois_avant: jeu.evenements.engagement.mois_avant_decret}
-      - tous:
-          - {fait: decret.ouvert, decret: D1}
-          - {fait: calendrier.avant_decret, decret: D1, mois_avant: jeu.evenements.engagement.mois_avant_decret}
+    tous:
+      - {fait: decret.ouvert, decret: D1}
+      - {fait: calendrier.avant_decret, decret: D1, mois_avant: jeu.evenements.engagement.mois_avant_decret}
   occurrences: une_par_objet
   objet: decret
   # Si un événement plus prioritaire occupe le mois, E9 tombe : un engagement pris le mois même du décret n'a pas
@@ -36,12 +39,16 @@ declencheur:
   report: jamais
 
 contexte:
-  - {nom: decret, type: variable, valeurs: [d1, d2], source: decret.id}
+  - {nom: decret, type: variable, valeurs: [d1, d2], source: decret.id, note: "d2 : aucune occurrence tant que EV6 tient ; aucun fragment à écrire pour d2 d'ici là"}
   - {nom: mois_decret, type: mois, source: decret.mois}
-  # Les deux parties et leurs demandes sont déclarées avec le décret (content/decrets/, game-designer-systemes) :
-  # pour D1, organisations de salariés et organisations d'employeurs ; pour D2, organisations syndicales de la
-  # fonction publique et employeurs publics territoriaux et hospitaliers (à confirmer par politologue). L'une
-  # demande une option au-dessus de la règle, l'autre le maintien de la règle.
+  # Les deux parties et leurs demandes sont déclarées avec le décret (content/decrets/, game-designer-systemes),
+  # chacune avec la source de sa demande (registre, page) : revue J1-N8, EV6, point 2. Pour D1 :
+  #   - organisations de salariés : revalorisation au-delà de la règle légale (« coup de pouce ») ;
+  #   - organisations d'employeurs : revalorisation selon la seule règle légale.
+  # Les deux demandes sont À SOURCER PAR POLITOLOGUE. Source candidate, à vérifier par verificateur-sources : les
+  # rapports annuels du groupe d'experts sur le SMIC, qui reproduisent les positions des organisations ; elle n'est
+  # pas au registre (sources/registre.yaml) au 2026-12-14. Sans source, E9 ne passe pas au statut relu_neutralite.
+  # Pour D2 : aucune partie tant que EV6 tient (voir l'en-tête).
   - {nom: parties, type: entites, genre_entite: institution, source: negociation.parties}
   - {nom: options_demandees, type: variable, valeurs: [hausse, maintien], source: negociation.options}
 
@@ -87,6 +94,9 @@ options:
 # Les deux demandes ont le même rang : ordre selon la parité de la graine (règle de juillet_2027.yaml) ;
 # « ne pas s'engager » reste en dernier.
 ordre_options: parite_graine
+# Politique « statu quo » (ADR 0003-A5, point 7 ; robots et tests, jamais un choix par défaut du joueur) :
+# Aucun engagement créé.
+statu_quo: ne_pas_s_engager
 
 symetrie:
   type: deux_sens_dans_l_evenement
@@ -100,8 +110,8 @@ emprunt_au_genre: >-
   « modificateur temporaire » de la démo, sans bonus écrit.
 
 lecture_publique:
-  - calendrier des décrets et état d'ouverture de D1 et D2 (périmètre de la démo)
-  - parties et demandes déclarées avec le décret (contenu)
+  - calendrier des décrets et état d'ouverture de D1 (périmètre de la démo)
+  - parties et demandes déclarées avec le décret, chacune sourcée (contenu)
 
 limites:
   - >-
@@ -111,3 +121,11 @@ limites:
   - >-
     Ici « partie_a » et « partie_b » désignent l'ordre de déclaration dans content/decrets/, pas un camp : l'ordre
     affiché suit la parité de la graine.
+  - >-
+    Fragments (revue J1-N8, EV6, point 3) : les deux demandes ont la même longueur et le même registre. Un
+    engagement rompu se dit sans jugement (« Vous vous étiez engagé sur ⟨option⟩ ; le décret retient ⟨option⟩ »),
+    jamais « promesse trahie ».
+  - >-
+    Contrepartie, piste 2 (demo.md §5) : seulement sous la forme de la distance de POL-003 entre la position de
+    chaque groupe sur le levier du décret et l'option engagée. Aucune table « organisation → groupe
+    parlementaire » : elle attribuerait un camp à des organisations sociales.

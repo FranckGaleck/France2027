@@ -5,6 +5,7 @@ format: france2027.evenement
 version_format: 1
 id: e5
 etiquette: E5
+categorie: evenement
 statut: proposition
 valide_par: null
 chaine: hypothese
@@ -66,6 +67,9 @@ options:
     recit: false
 
 ordre_options: fixe
+# Politique « statu quo » (ADR 0003-A5, point 7 ; robots et tests, jamais un choix par défaut du joueur) :
+# L'hypothèse déposée reste celle du dépôt.
+statu_quo: maintenir
 
 symetrie:
   type: deux_sens_dans_l_evenement

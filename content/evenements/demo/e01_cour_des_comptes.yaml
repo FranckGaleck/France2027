@@ -5,6 +5,7 @@ format: france2027.evenement
 version_format: 1
 id: e1
 etiquette: E1
+categorie: evenement
 statut: proposition
 valide_par: null
 chaine: saison_budgetaire
@@ -63,6 +64,9 @@ options:
     recit: true
 
 ordre_options: fixe
+# Politique « statu quo » (ADR 0003-A5, point 7 ; robots et tests, jamais un choix par défaut du joueur) :
+# Prendre acte : aucun outil ouvert, rien ne change.
+statu_quo: prendre_acte
 
 symetrie:
   type: deux_sens_dans_l_evenement

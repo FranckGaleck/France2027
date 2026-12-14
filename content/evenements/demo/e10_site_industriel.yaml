@@ -1,10 +1,13 @@
 # E10 — Fermeture ou ouverture d'un site industriel (mois 8 à 12). Coupé en premier si le temps manque.
 # designer-evenements, J1-EV1, 2026-12-14. Cadrage : j1-perimetre-demo.md §11.3, E10 ; design.md §17.4 (marqueurs).
 # Condition d'entrée : la carte « ce qui a bougé » montre l'emploi par territoire.
+# J1-EV2 (2026-12-14) : l'option « investissement public » devient « Préparer une mesure nationale », sans levier
+# présélectionné (revue J1-N8, EV7, correction a).
 format: france2027.evenement
 version_format: 1
 id: e10
 etiquette: E10
+categorie: evenement
 statut: proposition
 valide_par: null
 chaine: territoires
@@ -55,13 +58,18 @@ options:
       Écart proposé au cadrage (« médiation : capital seul, effet de récit ») : un coût en capital sans effet
       calculable serait un malus écrit (règle 1 du §11.1). La médiation (fermeture) ou la visite (ouverture) est
       donc un choix de récit, sans coût. À trancher par directeur-jeu.
-  - id: investissement_public
-    texte: evenements.e10.options.investissement_public
+  - id: preparer_mesure_nationale
+    texte: evenements.e10.options.preparer_mesure_nationale
     cout: {}
     effets:
-      - {type: interface.ouvrir_atelier, levier: investissement_public, prerempli: aucun}
+      - {type: interface.ouvrir_atelier, prerempli: aucun}
     recit: false
-    note: Le levier est sélectionné sans valeur préréglée, dans les deux cas ; coûts ordinaires au dépôt.
+    note: >-
+      Comme le texte rectificatif d'E7 : l'atelier s'ouvre sans levier sélectionné ni valeur préréglée, dans les
+      deux sens ; coûts ordinaires au dépôt. Le jeu ne désigne aucun remède : présélectionner l'investissement
+      public désignerait celui d'une seule famille de doctrines (revue J1-N8, EV7). Variante b, au choix du
+      directeur de jeu : deux options au même rang (un levier de dépense et allegements_cotisations_patronales),
+      ordre_options parite_graine, seulement si les deux sont dans la démo au même état d'exposition.
   - id: ne_rien_faire
     texte: evenements.e10.options.ne_rien_faire
     cout: {}
@@ -70,6 +78,9 @@ options:
     recit: true
 
 ordre_options: fixe
+# Politique « statu quo » (ADR 0003-A5, point 7 ; robots et tests, jamais un choix par défaut du joueur) :
+# Aucun outil ouvert.
+statu_quo: ne_rien_faire
 
 symetrie:
   type: deux_sens_dans_l_evenement

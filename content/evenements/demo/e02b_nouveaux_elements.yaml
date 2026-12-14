@@ -1,14 +1,17 @@
-# E2b — Nouvelles révélations (suite de E2 après un soutien). Chaîne « ministre ».
+# E2b — Nouveaux éléments (suite de E2 après un soutien). Chaîne « ministre ».
 # designer-evenements, J1-EV1, 2026-12-14. Cadrage : j1-perimetre-demo.md §11.3, E2 (choix 1) et E3.
+# J1-EV2 (2026-12-14) : titre « Nouveaux éléments » et non « Nouvelles révélations » (revue J1-N8, EV5 : l'issue
+# « sans suite » existe, rien n'est établi) ; sujet repris d'e2 par origine.sujet (ADR 0003-A5, point 6).
 format: france2027.evenement
 version_format: 1
 id: e2b
 etiquette: E2b
+categorie: evenement
 statut: proposition
 valide_par: null
 chaine: ministre
 intention: >-
-  Payer la loyauté : le soutien accordé en E2 est remis en jeu. Mêmes choix qu'en E2, mais le soutien coûte
+  Payer la loyauté : de nouveaux éléments remettent en jeu le soutien accordé en E2. Mêmes choix qu'en E2, mais le soutien coûte
   plus cher et clôt l'affaire ; remplacer conduit au départ (e3) le mois suivant.
 
 entree:
@@ -23,7 +26,7 @@ declencheur:
 contexte:
   - {nom: ministre, type: entite, genre_entite: personnage, source: ministre.personnage}
   - {nom: trait, type: variable, valeurs: [prudente, volontariste], source: ministre.trait}
-  - {nom: sujet, type: variable, valeurs: [conflit_interets, usage_fonds_publics, declaration_patrimoine_incomplete, cumul_fonctions], source: tirage.enumeration, cle_tirage: e2/sujet, note: "même sujet qu'en E2 : même clé de tirage, donc même valeur"}
+  - {nom: sujet, type: variable, valeurs: [conflit_interets, usage_fonds_publics, declaration_patrimoine_incomplete, cumul_fonctions], source: origine.sujet, note: "copié du contexte de l'instance d'origine (e2), sans nouveau tirage : même sujet qu'en E2"}
 
 textes:
   titre: evenements.e2b.titre
@@ -38,7 +41,7 @@ options:
     texte: evenements.e2b.options.soutenir
     cout: {capital_politique: jeu.evenements.ministre.cout_soutien_renouvele}
     effets:
-      # Au plus une série de révélations par partie : le soutien renouvelé clôt l'affaire.
+      # Au plus une série de nouveaux éléments par partie : le soutien renouvelé clôt l'affaire.
       - {type: etat.marqueur.fermer, marqueur: affaire_ouverte}
     recit: false
   - id: remplacer
@@ -63,6 +66,9 @@ options:
     recit: false
 
 ordre_options: fixe
+# Politique « statu quo » (ADR 0003-A5, point 7 ; robots et tests, jamais un choix par défaut du joueur) :
+# Même raison qu'en e2.
+statu_quo: enquete
 
 symetrie:
   type: independance

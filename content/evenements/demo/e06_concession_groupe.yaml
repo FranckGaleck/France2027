@@ -1,10 +1,13 @@
 # E6 — Un groupe rallié demande une concession (pendant l'examen d'un texte, dont le budget aux mois 5 et 6).
 # designer-evenements, J1-EV1, 2026-12-14. Cadrage : j1-perimetre-demo.md §11.3, E6 ; POL-003 (phase C, J1-C3).
 # Condition d'entrée : le ralliement et les positions des groupes (J1-C3) sont livrés, avec la commande d'amendement.
+# J1-EV2 (2026-12-14) : départage des groupes par tirage indexé (revue J1-N8, EV8) ; clés de tirage sans /<objet>,
+# que le moteur ajoute pour une carte tirée par objet (ADR 0003-A5, point 6).
 format: france2027.evenement
 version_format: 1
 id: e6
 etiquette: E6
+categorie: evenement
 statut: proposition
 valide_par: null
 chaine: parlement
@@ -22,15 +25,17 @@ declencheur:
   type: tirage_par_objet
   condition: {fait: texte.premier_mois_examen, nature: toute, avec_groupe_rallie: true}
   probabilite: jeu.evenements.concession.probabilite_par_texte
-  cle_tirage: e6/<objet>
+  cle_tirage: e6
   occurrences: une_par_objet
   objet: texte
   report: si_condition_tient
 
 contexte:
   # Le groupe demandeur : parmi les groupes ralliés sur ce texte, celui dont la distance au texte est la plus
-  # grande (POL-003) ; égalité départagée par l'identifiant ASCII. La règle ne lit que la distance.
-  - {nom: groupe, type: entite, genre_entite: parti, source: groupe.le_plus_distant}
+  # grande (POL-003). Égalité (fréquente avec des positions discrètes) : tirage indexé uniforme parmi les groupes à
+  # égalité, triés par id ASCII (revue J1-N8, EV8 : l'id ASCII seul favoriserait toujours le même groupe). La règle
+  # ne lit que la distance ; le tirage n'est consommé qu'en cas d'égalité.
+  - {nom: groupe, type: entite, genre_entite: parti, source: groupe.le_plus_distant, cle_tirage: e6/groupe}
   # La concession : déplacer un levier du texte vers la position du groupe, d'une ampleur fixée par la même règle
   # pour tous les groupes (POL-003, phase C). Les valeurs ont le type de l'unité du levier (taux, montant ou
   # points), choisi par le moteur.
@@ -68,7 +73,7 @@ options:
     texte: evenements.e6.options.contre_proposer
     cout: {capital_politique: jeu.evenements.concession.cout_contre_proposition}
     effets:
-      - {type: commande.contre_proposer, fraction: moitie, probabilite_acceptation: fonction_distance_pol003, cle_tirage: e6/reponse/<objet>}
+      - {type: commande.contre_proposer, fraction: moitie, probabilite_acceptation: fonction_distance_pol003, cle_tirage: e6/reponse}
     recit: false
     note: >-
       La réponse est tirée dans le pas, par une probabilité qui ne dépend que de la distance du groupe au texte
@@ -76,6 +81,9 @@ options:
       Refusée : comme « refuser ». La réponse paraît dans « ce qui a changé », sans nouvel événement.
 
 ordre_options: fixe
+# Politique « statu quo » (ADR 0003-A5, point 7 ; robots et tests, jamais un choix par défaut du joueur) :
+# Le texte reste tel qu'il a été déposé.
+statu_quo: refuser
 
 symetrie:
   type: deux_sens_dans_l_evenement
@@ -91,7 +99,7 @@ lecture_publique:
   - textes en examen et groupes ralliés (file parlementaire, POL-003)
   - positions des groupes et distance au texte (POL-003, publiques)
   - décompte des voix prévu avec sa bande (conseillers)
-  - tirages indexés e6/<texte> et e6/reponse/<texte> du flux evenements
+  - tirages indexés e6, e6/groupe et e6/reponse du flux evenements, suffixés par l'identifiant du texte (moteur)
 
 questions:
   - >-

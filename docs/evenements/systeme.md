@@ -11,6 +11,12 @@
   (graphes, fréquences, symétrie, textes demandés).
 - Schéma proposé : `docs/evenements/evenement.schema.json`, à placer dans `schemas/` par `devops`.
 - Paramètres proposés : `params/jeu/propositions/evenements.yaml` (voir §15.3 pour l'emplacement).
+- **Mise à jour J1-EV2 (2026-12-14)** : corrections de la revue de neutralité J1-N8
+  (`docs/neutralite/revue-evenements-demo-j1.md` : EV1, EV3, EV4, EV5, EV8, §8) et alignement sur le contrat du
+  socle, **ADR 0003, amendement A5**, et `docs/DATA_CONTRACTS.md`, section « Socle des cartes ». A5 fait foi en
+  cas d'écart : une seule machine sert les événements et les décrets (les « cartes », section 19 `cartes`), la
+  commande est `ChoisirOption { carte, occurrence, option }`, chaque carte porte `categorie` et `statu_quo`, les
+  capacités sont déclarées dans `regles.yaml`.
 
 ## 1. Objet et règles
 
@@ -143,11 +149,13 @@ de ce tableau, sa fonction dans le moteur, et la relecture de `neutralite`.
 
 ### 4.3 Capacités du périmètre (`entree`)
 
-Lues une fois, à la création de la partie, depuis le paquet de données (`params/jeu/perimetre/demo.yaml` compilé)
-et la liste des fonctions livrées. Elles ne changent pas en cours de partie : elles ne dépendent ni de la graine,
-ni de la famille. Liste fermée dans le schéma (`capacite_perimetre`) : `socle.evenements`,
+Déclarées par le champ `capacites` de `regles.yaml`, recopié dans `evenements.json` (A5, point 9). Lues une fois,
+à la création de la partie ; le moteur refuse une capacité qu'il ne sert pas, et `crise.k3` avec
+`crise.k3_absente`. Elles ne changent pas en cours de partie : elles ne dépendent ni de la graine, ni de la
+famille. Une carte dont une exigence n'est pas déclarée n'existe pas dans la partie. Liste fermée dans le schéma (`capacite_perimetre`) : `socle.evenements`,
 `personnage.ministre_comptes_publics`, `regle.hypothese_croissance`, `regle.engagement`,
-`regle.contrepartie_engagement`, `crise.k3`, `crise.k3_absente`, `fiche.jeu_greve_scenarisee`,
+`regle.contrepartie_engagement`, `crise.k3`, `crise.k3_absente`, `fiche.jeu_mobilisation_scenarisee`,
+`affichage.rejet_prevu` (R montrable : réserve P1-d de POL-001 levée ; exigée par e4, revue J1-N8, EV1),
 `ralliement.positions_groupes`, `parlement.amendement`, `decret.d1`, `decret.d2`, `noeud.c7`,
 `carte.emploi_par_territoire`, `publication.recettes_publiques`, `publication.prime_de_risque`,
 `prevision.risque_k1`, `atelier.retrait`.
@@ -174,10 +182,12 @@ schéma) ; chacune est une lecture publique. Les principales :
 | `scenario.trajectoire_solde`, `ecart.trajectoire_solde` | Trajectoire de référence du scénario, et l'écart |
 | `publication.valeur`, `.bande`, `.ecart`, `.sens`, `.indicateur`, `.territoire`, `.composante_principale` | Publication hors bande, bande affichée avant, écart au bord, sens, territoire le plus écarté (écart normalisé en valeur absolue, design §17.4), composante de la cascade qui pèse le plus en valeur absolue |
 | `mesure.leviers`, `.rejet_prevu_points`, `.segments_au_dessus_de_la_moyenne`, `.mois_entree_en_vigueur` | La mesure en cause ; R converti comme dans le bandeau ; segments dont la perte perçue moyenne dépasse R (règle sans paramètre : « ceux qui perdent plus que la moyenne ») |
-| `seuil.greve_points` | `jeu.evenements.greve.seuil_rejet_prevu` converti dans l'échelle de la mesure (texte ou décret) |
+| `mesure.leviers_biais_affiche` | Leviers de la mesure exposés avec un biais affiché (`demo.levier.biais_affiche`, condition R1) : la carte d'E4 montre la ligne du biais, comme le bandeau du dépôt (revue J1-N8, EV4) |
+| `seuil.mobilisation_points` | `jeu.evenements.mobilisation.seuil_rejet_prevu` converti dans l'échelle de la mesure (texte ou décret) |
 | `k3.base`, `k3.forme`, `k3.mesure_principale` | Base qui appelle, forme liée à la base, mesure en vigueur dont l'impulsion publique sur la base est la plus forte |
 | `ministre.*`, `hypothese.*` | État public de la règle §17.6 ; successeur tiré dans la réserve commune |
-| `groupe.le_plus_distant`, `concession.*` | Groupe rallié le plus distant du texte (égalité : id ASCII), levier et valeurs (POL-003) |
+| `groupe.le_plus_distant`, `concession.*` | Groupe rallié le plus distant du texte ; égalité : tirage indexé uniforme parmi les groupes à égalité, triés par id ASCII (clé `e6/groupe`, revue J1-N8, EV8) ; levier et valeurs (POL-003) |
+| `origine.<nom>` | Valeur `<nom>` du contexte de l'instance d'origine d'une suite, copiée sans nouveau tirage (A5, point 6) : `e2b` et `e2c` reprennent `origine.sujet` |
 | `decret.id`, `decret.mois`, `negociation.parties`, `negociation.options` | Décret visé et parties déclarées avec lui |
 | `tirage.enumeration`, `tirage.issue` | Valeur tirée uniformément dans `valeurs`, ou issue tirée (§10) |
 | `prevision.k1_conseillers` | Nombre de membres qui prévoient une tension sur la dette (fiche `FIN-` de K1) |
@@ -193,8 +203,10 @@ fragments et aux `select`). Le moteur ne fournit jamais de texte ni de nombre fo
 Nouvelle étape de `pas_mensuel` (A4a, point 8), après l'opinion et les ressources (étape 12), avant
 `mois ← k+1`. Elle évalue les déclencheurs **pour l'indice k+1**, celui que le joueur va jouer.
 
-1. Si k+1 est l'indice de fin (`jeu.calendrier.demo_indice_fin` dans la démo) : rien ne s'affiche, les reportés
-   tombent (`fin: aucun_evenement_a_l_indice_de_fin`).
+1. Si k+1 est l'indice du bilan ou de fin (`jeu.calendrier.indice_bilan`, `jeu.calendrier.indice_fin`), ou si
+   une défaite est déclarée au pas : aucune carte ; les candidates à `report: si_condition_tient` passent dans les
+   reportées, les autres tombent (`fin: aucune_carte_aux_indices_de_bilan_et_de_fin`, A5, point 5). Aucune carte
+   à l'indice 0. Les cartes de catégorie `decret` passent avant les événements et hors plafond (A5, point 5).
 2. `vue ← vue_evenements(&Etat)` : seule fonction qui construit la vue des déclencheurs, dans `api::vue`, à côté
    de `contexte_prevision`. Elle ne lit jamais les sections 7 (`monde_cache`) et 10 (`economie`). Point de revue
    unique, comme A4a, point 4.
@@ -232,9 +244,10 @@ défaut : c'est la règle « aucun choix présélectionné ». « Jusqu'au proch
 
 ### 7.1 La commande
 
-`Commande::ChoisirOption { evenement: String, occurrence: u32, option: String }`, ajoutée en fin d'énumération
-(A4a, point 10, sans amendement si elle suit ce point). `occurrence` est l'indice d'affichage de l'instance.
-JSON : `{"type": "ChoisirOption", "evenement": "e2", "occurrence": 4, "option": "soutenir"}`.
+`Commande::ChoisirOption { carte: String, occurrence: u32, option: String }` (A5, point 4 : le champ s'appelle
+`carte`, car il sert aussi aux décrets). `occurrence` est le numéro d'affichage de la carte dans la partie.
+JSON : `{"type": "ChoisirOption", "carte": "e2", "occurrence": 4, "option": "soutenir"}`. L'ordre des refus et
+les champs ajoutés à `Prix` (`option`, `engagement`, `repli`) sont ceux d'A5, point 4, qui fait foi.
 
 Refus (motifs ajoutés en fin) : `EVENEMENT_INCONNU` (pas d'instance affichée avec cet id et cette occurrence),
 `OPTION_INDISPONIBLE` (absente, ou exclue par `si_issue` ou `disponible_si`), `CHOIX_DEJA_FAIT`,
@@ -328,19 +341,24 @@ Marqueurs de la démo :
 
 | Marqueur | Ouvert par | Durée | À l'échéance |
 | --- | --- | --- | --- |
-| `affaire_ouverte` | e2 `soutenir` | `jeu.evenements.ministre.fenetre_revelations_mois` | Fermé ; « affaire close » dans « ce qui a changé » |
+| `affaire_ouverte` | e2 `soutenir` | `jeu.evenements.ministre.fenetre_nouveaux_elements_mois` | Fermé ; « affaire close » dans « ce qui a changé » |
 | `enquete_en_cours` | e2 ou e2b `enquete` | `jeu.evenements.ministre.delai_enquete_mois` | Fermé par e2c |
 | `depart_annonce` | `remplacer` (e2, e2b, e2c) | `jeu.evenements.ministre.delai_depart_mois` | Fermé par e3 |
-| `engagement_amendement` | e4 ou e4_k3 `amender` | `jeu.evenements.greve.delai_amendement_mois` | Si aucun texte déposé ne **recule** sur la mesure : coût de « tenir », débité dans la limite du plancher |
+| `engagement_amendement` | e4 ou e4_k3 `amender` | `jeu.evenements.mobilisation.delai_amendement_mois` | Si aucun texte déposé ne **ramène la mesure sous le seuil** : coût de « tenir », débité dans la limite du plancher |
 | `engagement` (§9.2) | e9 | Jusqu'au décret | Si l'option du décret diffère : coût de rupture, si une contrepartie est validée |
 
-« Reculer sur la mesure » : le texte ramène au moins un paramètre de la mesure vers sa valeur d'avant la mesure,
-sans la dépasser. La règle ne lit que la position relative à la mesure, jamais le sens de la mesure : elle vaut
-pour une hausse comme pour une baisse.
+« Reculer sur la mesure » (règle corrigée après la revue J1-N8, EV3 ; JEU-002, équation 4) : un texte recule
+sur la mesure s'il ramène des paramètres de la mesure vers leur valeur d'avant, sans la dépasser, **et** si le
+rejet prévu R de la mesure ainsi amendée, recalculé par POL-001, passe **sous le seuil commun s**
+(`jeu.evenements.mobilisation.seuil_rejet_prevu`, porté par le champ `seuil` de l'effet à échéance). Le texte doit
+être **déposé** avant l'échéance ; son adoption n'est pas exigée. La règle ne lit ni le sens ni le levier : elle
+vaut pour une hausse comme pour une baisse, et donne la même exigence à une mesure à un taux et à un barème. Un
+pas minimal sur un seul paramètre ne suffit plus. Le bandeau d'un texte en préparation qui touche la mesure montre
+« R de la mesure après ce texte : ⟨n⟩, seuil ⟨s⟩ » (besoin B13).
 
 Affichage (`dev-interface`) : un panneau « Affaires et engagements en cours », sous le tableau de bord. Chaque
 marqueur y figure avec son libellé, sa date de fin et, s'il y a lieu, ce qui se passe à l'échéance avec son coût.
-Le marqueur `affaire_ouverte` affiche aussi la probabilité mensuelle de nouvelles révélations : le risque est
+Le marqueur `affaire_ouverte` affiche aussi la probabilité mensuelle de nouveaux éléments : le risque est
 lisible, comme le reste.
 
 ### 9.2 Engagements
@@ -363,12 +381,16 @@ d'affichage visé (k+1).
 | Usage | `id` de la clé | Valeur consommée |
 | --- | --- | --- |
 | Déclenchement mensuel | `cle_tirage` de l'événement (`e2`, `e10`) | 1re uniforme |
-| Déclenchement par objet | `e6/<id du texte>` | 1re uniforme |
+| Déclenchement par objet | `e6` ; le moteur forme `e6/<id du texte>` (A5, point 6) | 1re uniforme |
+| Départage des groupes à égalité (E6) | `e6/groupe`, suffixé par le moteur | Entier borné sur les groupes à égalité, triés par id ; consommé seulement en cas d'égalité |
 | Suite dans une fenêtre | `cle_tirage` de la suite (`e2b`) | 1re uniforme |
 | Issue | `e2c/issue` | 1re uniforme, comparée aux probabilités cumulées dans l'ordre de `liste` |
 | Énumération (sujet) | `e2/sujet` | Entier borné `(x × n) >> 64` sur le 1er mot |
 | Successeur | `e3/successeur` | Entier borné sur la réserve commune triée par id |
-| Réponse à une contre-proposition | `e6/reponse/<id du texte>` | 1re uniforme |
+| Réponse à une contre-proposition | `e6/reponse`, suffixé par le moteur | 1re uniforme |
+
+Une clé appartient à une seule carte (A5, point 6). Un nœud de chaîne qui reprend une valeur de son origine la
+copie par `origine.<nom>`, sans second tirage : le sujet de e2b et de e2c est celui de e2.
 
 Uniformes : `uniforme_ouverte` d'A4a ; succès si `u < p`. Les identifiants d'objet (textes, mesures) sont des
 chaînes stables attribuées par le moteur au dépôt (par exemple `t<indice de dépôt>_<rang>`), jamais des indices
@@ -399,14 +421,11 @@ Une section `evenements` (structure postcard, vecteurs triés, sans `HashMap`), 
   la télémétrie ;
 - l'état de la ministre et de l'hypothèse vivent dans la section que fixera la tâche §17.6 ; le socle les lit.
 
-**Place dans `Etat`** : A4a gèle les sections et réserve 17 à 21 à la phase D. Deux voies, au choix de
-l'`architecte` (besoin A1) :
-- un amendement qui ajoute une section 22 `evenements` en fin (recommandé : les événements ne sont ni des
-  décrets ni des crises) ;
-- ou une sous-structure de la section 19 `decrets`, si l'architecte préfère traiter décrets et événements comme
-  des « cartes » communes.
-
-Dans les deux cas, `version_format` augmente (A4a, point 15), comme pour l'ajout de `ChoisirOption`.
+**Place dans `Etat`** (tranchée par A5, points 2 et 3) : la section 19, renommée `cartes`, porte les événements et
+les décrets ; pas de section 22. La disposition reste la v2 sur la branche du J1. Les noms de champs ci-dessus
+sont indicatifs : ceux d'A5, point 2, font foi (`affichees`, `reportees`, `suites`, `marqueurs`, `engagements`,
+`historique`). Le contexte d'une instance est immédiat ou différé (A5, point 2) : une source `prevision.*` ou
+`ecart.trajectoire_solde` se calcule à la lecture, et aucune condition ne la lit.
 
 ### 11.2 Données
 
@@ -452,7 +471,10 @@ Tests à écrire (`dev-moteur` pour le moteur, `qa` pour le banc) :
 | --- | --- |
 | Aveuglement | `vue_evenements` ne change pas quand le monde caché est remplacé (`acces_test`), à publications égales ; les fonctions de faits ne prennent que `&VueEvenements` (vérifié par le compilateur) |
 | Symétrie des publications | Pour E7, E8, E10 : un écart publié +x et −x au bord de la bande donnent le même déclenchement, les mêmes options et les mêmes coûts |
-| Symétrie des mesures | E4 : une mesure et la mesure opposée de même R déclenchent pareil ; un retrait de même R aussi |
+| Symétrie des mesures | E4 : une mesure et la mesure opposée de même R déclenchent pareil ; un retrait de même R aussi (tests T3 et T4 de JEU-002, écrits avant toute partie : revue J1-N8, EV1, condition 7) |
+| Mobilisation scénarisée | Tests T1 à T10 de JEU-002 : capacité `affichage.rejet_prevu` exigée, exclusivité de K3, règle « reculer » sur R |
+| Biais R1 sur la carte d'E4 | Critère A1 de JEU-002 (`dev-interface`, contrôlé par `qa`) : **bloquant** à l'implémentation de la carte d'E4 (revue J1-N8, EV4) |
+| Statu quo | Pour chaque carte et chaque issue, `statu_quo` désigne une option disponible ; `ecart_reel_statu_quo` termine (A5, points 7 et 11) |
 | Indépendance | E2, E6, E10 : même suite de tirages pour les sept familles, sur 100 graines (les déclenchements ne diffèrent que par les conditions d'état) |
 | Rythme | Jamais plus de `max_par_mois` instances affichées ; un reporté passe en tête ; rien à l'indice de fin |
 | Coût affiché = coût payé | Pour chaque option de chaque événement : `prix` à l'affichage = débit du pas |
@@ -462,7 +484,11 @@ Tests à écrire (`dev-moteur` pour le moteur, `qa` pour le banc) :
 | Couverture | Chaque événement de la démo peut apparaître (état scripté), chaque option peut être choisie, chaque clé de texte existe en `fr` |
 
 Mesures de campagne, sans seuil (critères v4, `game-designer-equilibrage`) : événements reçus par partie, par
-robot et par famille ; options choisies par robot ; mois de chaque événement.
+robot et par famille ; options choisies par robot ; mois de chaque événement. Ajouts de la revue J1-N8 (§8, EV1
+condition 6, EV2 point 4) : événements reçus, options choisies et capital payé, **par voie**, robot du statu quo
+compris ; pour E4, nombre de mobilisations, capital payé pour tenir et engagements d'amender non tenus ; option de
+D2 choisie par chaque robot. Les rapports écrivent « K3 absent, mobilisation scénarisée JEU-002 active » ou « K3
+absent, sans JEU-002 » (EV1, condition 3). On publie l'écart, sans rééquilibrer.
 
 ## 13. Ce que le moteur doit exposer
 
@@ -478,8 +504,11 @@ robot et par famille ; options choisies par robot ; mois de chaque événement.
 | B8 | État de la ministre et de l'hypothèse (tâche §17.6) : en poste, trait, recommandation au dépôt, résolution d'avril, successeur ; commande de changement d'hypothèse | E2, E3, E5 | dans la tâche §17.6 |
 | B9 | Ralliement : groupes ralliés par texte, distance, concession, commandes accepter, refuser, contre-proposer | E6 | dans J1-C3 |
 | B10 | Appel K3 rangé comme observation (POL-004), base, forme, mesure principale | E4 K3 | dans la phase D de POL-004 |
-| B11 | Lectures WASM et Python : `evenementsAffiches()`, `marqueurs()`, `historiqueEvenements()` (JSON), `prix` et `prixImmediat` sur `ChoisirOption`, `previsions_a_preparer` étendu | Interface, robots | S |
+| B11 | **Remplacé par A5, point 8** (`VueJoueur.cartes`, `contexteCarte`). Texte d'origine : lectures WASM et Python : `evenementsAffiches()`, `marqueurs()`, `historiqueEvenements()` (JSON), `prix` et `prixImmediat` sur `ChoisirOption`, `previsions_a_preparer` étendu | Interface, robots | S |
 | B12 | Constructeur `pipeline/build/evenements.py` : schéma, contrôles du §14, `data/jeu/evenements.json` dans `Donnees` | Données | S (`data-engineer`) |
+| B13 | R de la mesure **amendée** par un texte en préparation ou déposé, recalculé par POL-001 (médiane des conseillers, état du dépôt), pour la règle « reculer » et son bandeau (revue J1-N8, EV3) | E4, E4 K3 | S, avec B4 |
+| B14 | Source `mesure.leviers_biais_affiche` : leviers de la mesure exposés avec un biais affiché, lus dans le périmètre (revue J1-N8, EV4) | E4, E4 K3 | XS |
+| B15 | Source `origine.<nom>` (A5, point 6) et départage indexé `e6/groupe` (revue J1-N8, EV8) | E2b, E2c, E6 | XS |
 
 ## 14. Schéma et contrôles (`devops`)
 
@@ -488,7 +517,9 @@ les quatorze fichiers de la démo. Ce qu'il impose : vocabulaire fermé des fait
 capacités ; `sens: les_deux` ; valeurs par identifiants `jeu.*` ; option gratuite ou de repli ; délai minimal
 pour un événement répétable ; probabilité et clé pour un tirage ; clés de texte au format d'ADR 0008.
 
-Contrôles à ajouter dans `make check` (`tools/check_evenements.py`), au-delà du schéma :
+Contrôles à ajouter dans `make check` (`tools/check_evenements.py`), au-delà du schéma (A5, point 9, ajoute :
+clés de tirage uniques entre cartes, aucune source différée dans une condition, `statu_quo` valide pour chaque
+issue, capacités déclarées) :
 1. aucun nombre dans un fichier d'événement, sauf `version_format` ;
 2. chaque `jeu.*` cité existe dans `params/jeu/` avec la nature `jeu` ;
 3. chaque suite vise un événement existant, sans cycle ;
@@ -499,7 +530,8 @@ Contrôles à ajouter dans `make check` (`tools/check_evenements.py`), au-delà 
 8. les probabilités d'issues somment à 1 avec le complément ;
 9. quand les catalogues existent : chaque clé a son texte `fr` (ADR 0008, 7.1).
 
-Un script de vérification équivalent a servi à valider cette livraison (0 erreur).
+Un script de vérification équivalent a servi à valider cette livraison et celle de J1-EV2, avec les contrôles
+d'A5 (`statu_quo`, clés uniques, `origine.<nom>` seulement dans une suite, capacités) : 0 erreur.
 
 ## 15. Coût et découpage en tâches
 
@@ -510,7 +542,8 @@ Socle : **M à L, une fois** (cadrage, §11.2), soit 6 à 8 jours-agent pour `de
 
 | Tâche | Agent | Contenu | Taille | Dépend de |
 | --- | --- | --- | --- | --- |
-| EV-A | `architecte` | Section `evenements` (amendement A4a ou section 19), `ChoisirOption`, motifs de refus, genre d'entité `base` (ADR 0008) | S | — |
+| EV-A | `architecte` | **Fait** : ADR 0003-A5 (f9922ab). Son point 12 remplace ce tableau pour EV-C, EV-S, EV-D, EV-M1 à EV-M3 et EV-I | S | — |
+| EV-C | `designer-evenements` | **Fait** (J1-EV2) : `statu_quo`, `categorie`, `origine.sujet`, `capacites` et `fin` dans `regles.yaml`, `cle_tirage: e6` | XS | EV-A |
 | EV-S | `devops` | Schéma dans `schemas/`, `tools/check_evenements.py` (§14) et ses tests dans `tests/tools` | S | EV-A |
 | EV-D | `data-engineer` | Constructeur `evenements.json` dans `Donnees` ; passage des paramètres dans `params/jeu/evenements.yaml` et paquet reconstruit | S | EV-S |
 | EV-M1 | `dev-moteur` | B1, B2 : état, commande, refus, étape 12 bis, `vue_evenements`, faits du calendrier et de l'historique, plafond, priorités, report, pause `evenement` ; tests de rythme, rejeu, aveuglement | M | EV-A, EV-D |
@@ -540,13 +573,11 @@ fait avec EV-D, après la décision de `game-designer-equilibrage` sur les valeu
 
 ## 16. Questions ouvertes
 
-1. **Décrets et événements, une seule machine ?** Les cartes de décret D3 et D8 ont un déclencheur hors bande,
-   comme E7. Le socle peut les servir (options, prix, journal), avec `hors_plafond: [decrets]`. À trancher par
-   l'`architecte` et `game-designer-systemes` avant EV-M1.
-2. **Fiche de traçabilité.** `check_tracabilite` exige une fiche validée pour tout code annoté. Le socle est une
-   règle de jeu sans équation : l'`architecte` dit s'il faut une fiche `JEU-` « système d'événements » qui renvoie
-   à ce document, ou si l'amendement d'A4a suffit.
-3. **Choix bloquant.** Faut-il permettre de reporter un choix d'un mois (« y réfléchir ») ? Proposition : non au
-   J1, pour garder le rythme d'un événement par mois.
+1. **Décrets et événements, une seule machine ?** Tranché par A5, point 1 : une machine de cartes, section 19,
+   `categorie: decret` pour les décrets (`content/decrets/`, `game-designer-systemes`).
+2. **Fiche de traçabilité.** Tranché par A5, point 10 : le socle n'a pas de fiche `JEU-` ; les règles qu'il sert
+   (JEU-002, POL-004, règle §17.6, décrets) gardent la leur.
+3. **Choix bloquant.** Tranché par A5 (décision du manager) : une carte en attente bloque l'avance
+   (`EVENEMENT_EN_ATTENTE`) ; aucun report d'un choix, aucun choix par défaut.
 4. **Suspendre par décret ?** Le retrait passe par un texte (place, calendrier). `institutions-fr` dit si une
    suspension d'application peut passer par décret ou par un texte court.

@@ -15,7 +15,7 @@ valide_par: null
 max_evenements_par_mois: jeu.evenements.max_par_mois
 
 # Ordre de priorité de production du §11.3, qui tranche aussi les conflits d'un même mois. Les nœuds d'une chaîne
-# (e2b, e2c) prennent le rang de leur racine (e2), juste après elle ; la forme K3 de la grève prend le rang de la
+# (e2b, e2c) prennent le rang de leur racine (e2), juste après elle ; la forme K3 de la mobilisation prend le rang de la
 # forme scénarisée (les deux ne coexistent jamais dans une partie : entrées exclusives).
 # Un événement reporté passe devant les déclenchements nouveaux du mois suivant (systeme.md, §6).
 priorites: [e4, e4_k3, e2, e2b, e2c, e3, e1, e6, e7, e5, e8, e9, e10]
@@ -24,16 +24,42 @@ priorites: [e4, e4_k3, e2, e2b, e2c, e3, e1, e6, e7, e5, e8, e9, e10]
 # parlementaire, étude rendue).
 hors_plafond: [decrets, crises, pauses_calendrier]
 
-# Aucun événement ne se déclenche pour l'indice jeu.calendrier.demo_indice_fin (bilan d'étape) : ce qui tomberait
-# à cet indice tombe, sans report.
-fin: aucun_evenement_a_l_indice_de_fin
+# Capacités déclarées de la partie (ADR 0003-A5, point 9), recopiées dans evenements.json. Une carte dont une
+# exigence n'est pas déclarée n'existe pas dans la partie ; le moteur refuse une capacité qu'il ne sert pas.
+# Cible de la démo au 2026-12-14. Absentes, par décision de revue, jusqu'à leur levée :
+#   - affichage.rejet_prevu et fiche.jeu_mobilisation_scenarisee : réserve P1-d de POL-001 et fiche JEU-002 en
+#     brouillon (revue J1-N8, EV1, condition 1) ; sans elles, e4 n'existe pas ;
+#   - regle.contrepartie_engagement : aucune contrepartie validée (docs/evenements/demo.md, §5) ;
+#   - crise.k3 : POL-004 n'est pas prête ; crise.k3_absente la remplace (jamais les deux).
+# À l'intégration (EV-D, EV-M1), la liste est réduite aux capacités que le moteur sert déjà (CAPACITES_SERVIES) :
+# décision du manager, signalée dans le rapport J1-EV2.
+capacites:
+  - socle.evenements
+  - personnage.ministre_comptes_publics
+  - regle.hypothese_croissance
+  - regle.engagement
+  - crise.k3_absente
+  - ralliement.positions_groupes
+  - parlement.amendement
+  - decret.d1
+  - decret.d2
+  - noeud.c7
+  - carte.emploi_par_territoire
+  - publication.recettes_publiques
+  - publication.prime_de_risque
+  - prevision.risque_k1
+  - atelier.retrait
+
+# Aucune carte aux indices jeu.calendrier.indice_bilan et jeu.calendrier.indice_fin, ni à l'indice 0 (ADR 0003-A5,
+# point 5) : les candidates à report si_condition_tient passent dans les reportées, les autres tombent.
+fin: aucune_carte_aux_indices_de_bilan_et_de_fin
 
 # Ordre de coupe si le temps manque (§11.3) et plancher en dessous duquel la décision revient à l'humain.
 ordre_coupe: [e10, e9, e8, e5]
 plancher: [e1, e2, e2b, e2c, e3, e4, e6, e7]
 
 # Coupe-circuit (§11.2) : si le socle n'est pas fusionné à cette date, le drame se réduit à e3 (règle du design
-# §17.6, livrée avec l'hypothèse de croissance) et à la forme K3 de la grève si POL-004 est prête.
+# §17.6, livrée avec l'hypothèse de croissance) et à la forme K3 de la mobilisation si POL-004 est prête.
 coupe_circuit:
   date: "2027-01-18"
   si_socle_absent: [e3, e4_k3]

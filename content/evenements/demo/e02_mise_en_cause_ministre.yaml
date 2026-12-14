@@ -1,10 +1,12 @@
 # E2 — Mise en cause de la ministre des Comptes publics (mois 3 à 11). Racine de la chaîne « ministre ».
 # designer-evenements, J1-EV1, 2026-12-14. Cadrage : j1-perimetre-demo.md §11.3, E2 ; design.md §17.1 et §17.6.
 # Chaîne : e2 → (soutenir) e2b dans la fenêtre ; (enquête) e2c ; (remplacer) e3. Graphe : docs/evenements/demo.md.
+# J1-EV2 (2026-12-14) : règles de vocabulaire de la revue J1-N8, EV5 (limites ci-dessous).
 format: france2027.evenement
 version_format: 1
 id: e2
 etiquette: E2
+categorie: evenement
 statut: proposition
 valide_par: null
 chaine: ministre
@@ -36,6 +38,7 @@ contexte:
   - nom: sujet
     type: variable
     # Liste fermée du design §17.1 : conduite seulement. Tirage uniforme, indépendant du trait et de la politique.
+    # Tiré une fois ici ; e2b et e2c le reprennent par la source origine.sujet (ADR 0003-A5, point 6).
     valeurs: [conflit_interets, usage_fonds_publics, declaration_patrimoine_incomplete, cumul_fonctions]
     source: tirage.enumeration
     cle_tirage: e2/sujet
@@ -53,11 +56,11 @@ options:
     texte: evenements.e2.options.soutenir
     cout: {capital_politique: jeu.evenements.ministre.cout_soutien}
     effets:
-      - {type: etat.marqueur.ouvrir, marqueur: affaire_ouverte, duree_mois: jeu.evenements.ministre.fenetre_revelations_mois}
+      - {type: etat.marqueur.ouvrir, marqueur: affaire_ouverte, duree_mois: jeu.evenements.ministre.fenetre_nouveaux_elements_mois}
     suites:
       # Risque ouvert : chaque mois de la fenêtre, tirage indexé avec la même probabilité commune.
       - evenement: e2b
-        fenetre_mois: jeu.evenements.ministre.fenetre_revelations_mois
+        fenetre_mois: jeu.evenements.ministre.fenetre_nouveaux_elements_mois
         probabilite_mensuelle: jeu.evenements.ministre.probabilite_mise_en_cause
         cle_tirage: e2b
         condition:
@@ -84,6 +87,9 @@ options:
     recit: false
 
 ordre_options: fixe
+# Politique « statu quo » (ADR 0003-A5, point 7 ; robots et tests, jamais un choix par défaut du joueur) :
+# L'enquête est gratuite et garde la ministre en poste en attendant l'issue ; soutenir engage du capital, remplacer change de ministre.
+statu_quo: enquete
 
 symetrie:
   type: independance
@@ -111,3 +117,13 @@ limites:
     Écart proposé au cadrage : après une enquête qui ne clôt pas l'affaire, les choix reviennent au coût de e2b
     (soutien renouvelé), pas au coût de e2. Raison : sinon l'enquête, gratuite, domine le soutien. Calcul des
     coûts attendus : docs/evenements/demo.md, §4. À trancher par directeur-jeu.
+  - >-
+    Vocabulaire (revue J1-N8, EV5), pour toute la chaîne e2, e2b, e2c, e3 et pour les fragments : « mise en cause »,
+    « signalement », « enquête », jamais « révélations », « scandale », « a détourné », « fraude » ni « faute ». Le
+    titre de e2b est « Nouveaux éléments » ; la forme courte de la carte de fin est « Ministre mise en cause ».
+  - >-
+    Sujet conflit_interets : le fragment ne nomme ni un secteur ni un type d'organisation (ni « une banque », ni
+    « un syndicat », ni « une association ») : sinon la mise en cause suggérerait une proximité avec un camp (PE3).
+  - >-
+    Trait et sujet ne se croisent pas : la phrase qui décrit la conduite est la même pour les deux traits ; le trait
+    ne change qu'une phrase séparée (réaction, ton). Table de couverture sujet × trait à tenir par narrative-designer.

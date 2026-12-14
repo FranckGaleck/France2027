@@ -5,6 +5,7 @@ format: france2027.evenement
 version_format: 1
 id: e7
 etiquette: E7
+categorie: evenement
 statut: proposition
 valide_par: null
 chaine: conjoncture
@@ -66,6 +67,9 @@ options:
     note: Absente (et non grisée) tant que C7 n'est pas débloqué ; mêmes coûts que tout usage de la règle d'affectation.
 
 ordre_options: fixe
+# Politique « statu quo » (ADR 0003-A5, point 7 ; robots et tests, jamais un choix par défaut du joueur) :
+# Aucun outil ouvert, aucune affectation.
+statu_quo: laisser_jouer
 
 symetrie:
   type: deux_sens_dans_l_evenement

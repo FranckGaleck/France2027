@@ -6,6 +6,7 @@ format: france2027.evenement
 version_format: 1
 id: e3
 etiquette: E3
+categorie: evenement
 statut: proposition
 valide_par: null
 chaine: ministre
@@ -64,6 +65,9 @@ options:
     recit: false
 
 ordre_options: fixe
+# Politique « statu quo » (ADR 0003-A5, point 7 ; robots et tests, jamais un choix par défaut du joueur) :
+# Seule option.
+statu_quo: nommer
 
 symetrie:
   type: independance
@@ -87,6 +91,10 @@ limites:
   - >-
     La lettre est descriptive (§17.6) : écart publié et canal dominant de la cascade, jamais « j'avais raison » ni
     « imprudence ». Règle d'écriture pour narrative-designer, relue par neutralite.
+  - >-
+    Branche « affaire » (revue J1-N8, EV5, point 5) : la lettre dit que la ministre quitte le gouvernement « à la
+    suite de sa mise en cause ». Elle ne dit rien de sa culpabilité, ni dans un sens ni dans l'autre (ni « faute »,
+    ni « innocente », ni « blanchie »).
   - >-
     Si la ministre a été remplacée avant le dépôt, le successeur recommande selon son propre trait. Si elle a été
     remplacée entre le dépôt et avril, personne n'a recommandé l'hypothèse en cours : la branche « hypothèse »
