@@ -846,15 +846,23 @@
   titre: 'Impôt sur le revenu : les déclarations nationales (nombre de cases remplies et montant déclaré), jeu ir-declarations-2042-nat, années de revenus 2006 à 2024'
   url: https://data.economie.gouv.fr/explore/dataset/ir-declarations-2042-nat/information/
   type: donnees
-  licence: Licence Ouverte (à confirmer par conformite sur la page du jeu)
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  auteurs: DGFiP
+  licence: Licence Ouverte 2.0 (Etalab), par la clause générale du portail data.economie.gouv.fr (« sauf indication contraire ») ; champ licence du jeu vide
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-14'
+  auteurs: DGFiP, Département des études et statistiques fiscales (DESF)
   annee: 2026
   note: 'Lien « Tableaux statistiques : Impôt sur le revenu » de https://www.impots.gouv.fr/impot-sur-le-revenu (mise à jour du 07/04/2026). Relevé par data-scientist le 2026-12-14 (tâche J0-T9) par l''API
     https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/ir-declarations-2042-nat/exports/json?where=annee=date''2024'' (1 213 lignes, sha256 de l''export f61726323b78350fc69036a140f7895f5a87c392844229b291ce09ce5502d157) ;
     champs annee, nom (code de case), libelle, nombre (déclarations où la case est renseignée), montant. Année 2024, champ national non-résidents compris. Cases relevées : 0AM 11 214 135, 0AO 1 840 777, 0AC 17 934 123,
     0AD 6 814 355, 0AV 3 831 869 (somme 41 635 259, égale au total d''IRCOM) ; 0BT 1 965 339 ; 0AL 1 356 818 ; 0AN 492 426 ; 0CF 8 784 002 déclarations et 15 153 706 enfants ; 0DJ 1 720 889 et 2 014 392 ;
     1BJ 6 401 545 ; 1BS 4 315 408 ; montants 2DC, 2TR, 2TS, 2CH, 2DH, 2EE, 2ZZ, 2FU, 3VG, 3UA, 3VZ (somme 94 955 813 546 €). Sert de structure a priori de la population synthétique
-    (pipeline/population/structure_a_priori.yaml), jamais de marge de calage ni de cible ; aucune case d''impôt n''est utilisée. À vérifier : valeurs, licence et mention.'
+    (pipeline/population/structure_a_priori.yaml), jamais de marge de calage ni de cible ; aucune case d''impôt n''est utilisée. Vérification (verificateur-sources, 2026-12-14) : export retéléchargé à
+    l''URL ci-dessus, 1 213 lignes, toutes de l''année 2024, sha256 identique ; les 15 valeurs de structure_a_priori.yaml (12 cases relevées, dont 0CF et 0DJ en déclarations et en enfants, et la
+    somme des 11 montants du complément de RFR) se retrouvent à l''unité. Les « personnes » de 0CF et 0DJ sont le champ montant, que la description du champ autorise à être un nombre de personnes selon
+    le libellé (« Nombre d''enfants … »). Métadonnées du jeu (API) : éditeur DGFiP, contributeur DESF, modifié le 2026-04-07, 19 388 lignes pour 2006 à 2024 ; champ licence vide ; le miroir
+    data.gouv.fr (limpot-sur-le-revenu-les-declarations-nationales) affiche « notspecified » ; le pied de page du portail place tout son contenu sous Licence Ouverte 2.0 sauf indication contraire.
+    Mention à porter : « DGFiP, Impôt sur le revenu : les déclarations nationales, data.economie.gouv.fr, mise à jour du 07/04/2026 ». Le lien depuis impots.gouv.fr/impot-sur-le-revenu est
+    retrouvé (mise à jour 07/04/2026). L''URL du registre répond par une redirection 302 vers /explore/assets/ir-declarations-2042-nat/ (page servie). Le jeu ne précise pas son champ : « non-résidents
+    compris » est déduit de l''égalité de la somme 0AM à 0AV avec le total d''IRCOM (41 635 259 foyers, dont 298 023 non-résidents, soit 0,72 %), pas écrit par la source. La pièce jointe
+    brochure_revenus_2024.pdf est la brochure pratique de la déclaration, sans méthode statistique.'

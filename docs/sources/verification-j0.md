@@ -218,6 +218,47 @@ Points à signaler :
 - **Admin Express** : l'édition 2025 est cohérente avec IRCOM des revenus 2024. Les régions n'ont pas changé, donc
   l'édition 2026 ne changerait pas la carte du J0.
 
+## 5. Structure a priori de la population synthétique (`dgfip-ir-declarations-2042-nat`)
+
+Vérifié le 2026-12-14. Export JSON de l'API data.economie.gouv.fr (`ir-declarations-2042-nat`, filtre année 2024)
+retéléchargé : 1 213 lignes, toutes de 2024, sha256 `f6172632…5502d157`, identique à celui du relevé. Champs
+(métadonnées du jeu) : `nombre` = déclarations où la case est renseignée ; `montant` = somme des montants en euros,
+ou somme d'un nombre de personnes selon le libellé.
+
+| Valeur de `pipeline/population/structure_a_priori.yaml` | Relevé | Source (case, libellé, champ) | Verdict |
+| --- | --- | --- | --- |
+| `situation.marie` | 11 214 135 | 0AM, situation Mariés, `nombre` | conforme |
+| `situation.pacse` | 1 840 777 | 0AO, situation Pacsés, `nombre` | conforme |
+| `situation.celibataire` | 17 934 123 | 0AC, Célibataire, `nombre` | conforme |
+| `situation.divorce` | 6 814 355 | 0AD, Divorcé, `nombre` | conforme |
+| `situation.veuf` | 3 831 869 | 0AV, Veuf, `nombre` | conforme |
+| `parent_isole_case_t` | 1 965 339 | 0BT, parent isolé, `nombre` | conforme |
+| `ancien_parent_isole_case_l` | 1 356 818 | 0AL, enfant élevé 5 ans seul, `nombre` | conforme |
+| `ne_vivant_pas_seul_case_n` | 492 426 | 0AN, ne vivant pas seul, `nombre` | conforme |
+| `enfants_mineurs_case_f.declarations` | 8 784 002 | 0CF, `nombre` | conforme |
+| `enfants_mineurs_case_f.personnes` | 15 153 706 | 0CF, « Nombre d'enfants mineurs ou handicapés », `montant` | conforme |
+| `enfants_majeurs_rattaches_case_j.declarations` | 1 720 889 | 0DJ, `nombre` | conforme |
+| `enfants_majeurs_rattaches_case_j.personnes` | 2 014 392 | 0DJ, « Nombre d'enfants célibataires rattachés », `montant` | conforme |
+| `salaires_declarant2_case_1bj` | 6 401 545 | 1BJ, Salaires déclarant 2, `nombre` | conforme |
+| `pensions_declarant2_case_1bs` | 4 315 408 | 1BS, Pensions déclarant 2, `nombre` | conforme |
+| `complement_rfr_euros` | 94 955 813 546 | somme des `montant` de 2DC, 2TR, 2TS, 2CH, 2DH, 2EE, 2ZZ, 2FU, 3VG, 3UA, 3VZ | conforme (somme recalculée) |
+| `millesime` | 2024 | champ `annee` | conforme |
+
+Somme 0AM à 0AV : 41 635 259, égale au total d'IRCOM revenus 2024 (`dgfip-ircom-2025-revenus-2024`).
+
+Points à signaler :
+- **Champ** : le jeu n'écrit pas s'il comprend les non-résidents. L'égalité avec le total d'IRCOM (dont 298 023
+  non-résidents, 0,72 %) appuie la mention « non-résidents compris » du YAML, mais c'est une déduction.
+- **Complément de RFR** : la somme est exacte. Le choix des 11 cases est une construction, pas un agrégat publié ;
+  son périmètre (CGI art. 1417 IV, recouvrement avec l'option 2OP) relève d'`eco-fiscalite`, pas de cette vérification.
+- **Licence** : champ licence du jeu vide dans l'API ; miroir data.gouv.fr en `notspecified`. Le pied de page du
+  portail place tout son contenu sous Licence Ouverte 2.0 sauf indication contraire, et le jeu n'en donne pas.
+  Mention : DGFiP, « Impôt sur le revenu : les déclarations nationales », data.economie.gouv.fr, mise à jour du
+  07/04/2026. À confirmer par `conformite` si une licence explicite au niveau du jeu est exigée.
+- **URL** : l'URL `…/explore/dataset/ir-declarations-2042-nat/information/` répond par une redirection 302 vers
+  `/explore/assets/ir-declarations-2042-nat/` ; la page est servie. Le lien depuis impots.gouv.fr est retrouvé.
+- La pièce jointe `brochure_revenus_2024.pdf` est la brochure pratique de la déclaration, pas une note de méthode.
+
 ## Chiffres viraux ou sans étude derrière
 
 Aucun dans ce périmètre : toutes les valeurs viennent de documents administratifs primaires.
