@@ -122,3 +122,4 @@
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-C2a", "agent": "eco-fiscalite", "version": "1", "modele": "opus", "domaine": "economie", "essais": 2, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-DJ4", "agent": "directeur-jeu", "version": "2", "modele": "opus", "domaine": "jeu", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-EV2", "agent": "designer-evenements", "version": "1", "modele": "opus", "domaine": "jeu", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-DIF2b", "agent": "architecte", "version": "1", "modele": "opus", "domaine": "architecture", "essais": 1, "verdict": "approuve"}
