@@ -47,7 +47,7 @@ fn fixtures_lues() {
     let d = donnees();
     assert_eq!(d.millesime(), 2024);
     assert_eq!(d.territoires().len(), 3);
-    assert_eq!(d.parametres().len(), 39);
+    assert_eq!(d.parametres().len(), 41);
     assert_eq!(d.population().nb_foyers(), 7);
     let noms: Vec<&str> = d
         .population()

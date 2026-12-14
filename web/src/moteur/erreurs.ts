@@ -17,6 +17,12 @@ export const CODES_MOTEUR = [
   "PAQUET_DIFFERENT",
   "REJEU_DIVERGENT",
   "COMMANDE_INVALIDE",
+  /** Refus structuré (ADR 0003-A4a, point 10) : le détail est le JSON du refus (`docs/DATA_CONTRACTS.md`). */
+  "REFUS",
+  "PARTIE_TERMINEE",
+  "PARTIE_EN_COURS",
+  "PREVISION_INCOHERENTE",
+  "CALCUL_NUMERIQUE",
 ] as const;
 
 /** Codes propres au pont. */
@@ -62,6 +68,17 @@ export class ErreurMoteur extends Error {
     super(`${code}: ${detail}`);
     this.code = code;
     this.detail = detail;
+  }
+
+  /** Refus structuré (objet JSON du moteur) si `code === "REFUS"`, sinon `null`. */
+  get refus(): Record<string, unknown> | null {
+    if (this.code !== "REFUS") return null;
+    try {
+      const v: unknown = JSON.parse(this.detail);
+      return typeof v === "object" && v !== null ? (v as Record<string, unknown>) : null;
+    } catch {
+      return null;
+    }
   }
 
   versSerialisee(): ErreurSerialisee {

@@ -17,12 +17,7 @@ const PARAMS: &str = "params.json";
 const TERRITOIRES: &str = "territoires.json";
 const VERSION_FORMAT: u32 = 1;
 
-/// Territoire sous forme canonique : identifiant de jeu (code NUTS 2024) et drapeau outre-mer.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Territoire {
-    pub id: String,
-    pub outre_mer: bool,
-}
+pub use f27_econ::territoire::Territoire;
 
 /// Forme canonique hachée (D11) : ce que le moteur utilise, sans libellés ni notes.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

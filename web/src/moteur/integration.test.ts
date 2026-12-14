@@ -85,14 +85,15 @@ describe.runIf(moteurConstruit)("pont du moteur sur le WASM réel (Node)", () =>
   it("sauve, charge et rejoue à l'identique", async () => {
     await jouerPartieReference(client, reference);
     const sauvegarde = await client.sauver();
-    const final = reference.empreintes.at(-1);
+    const final = await client.empreinte();
     expect((await client.charger(sauvegarde)).empreinte).toBe(final);
     expect((await client.rejouer(sauvegarde)).empreinte).toBe(final);
   });
 
-  it("rejoue la sauvegarde conservée du format 1", async () => {
-    const info = await client.rejouer(lire("tests/sauvegardes/partie_j0_v1.sav"));
-    expect(info.empreinte).toBe(reference.empreintes.at(-1));
+  it("refuse la sauvegarde conservée du format 1 (ADR 0003-A4a, point 15 : aucune migration)", async () => {
+    const v1 = lire("tests/sauvegardes/partie_j0_v1.sav");
+    expect((await erreurDe(client.rejouer(v1))).code).toBe("VERSION_INCOMPATIBLE");
+    expect((await erreurDe(client.charger(v1))).code).toBe("VERSION_INCOMPATIBLE");
   });
 
   it("donne les agrégats dans l'ordre de territoires.json", async () => {

@@ -1,15 +1,15 @@
 //! Branchement de FIS-001 (`f27_econ::fis001`) sur l'état : lecture des paramètres légaux, des colonnes de
 //! foyers et production des colonnes de sortie. Aucune logique économique ici : la liquidation est dans
-//! `f27_econ`.
+//! `f27_econ::fis001`. Déplacé de `f27-api` (où il reste exporté sous `f27_api::fis001`) pour que
+//! `f27-conseil` puisse calculer l'effet mécanique sans dépendre de `f27-api` (ADR 0003-A4a, point 4).
 
-use f27_core::ErreurMoteur;
-use f27_core::unites::{Euros, PartsFiscales, Taux};
-use f27_econ::fis001::{self, Foyer, Legislation, Situation, SourceParametres, Zone, colonnes};
-
-use crate::donnees::Territoire;
-use crate::etat::{ColonneSortie, Sorties, ValeursSortie};
+use crate::fis001::{self, Foyer, Legislation, Situation, SourceParametres, Zone, colonnes};
 use crate::parametres::{TableParametres, Valeur};
 use crate::population::{DonneesColonne, Population};
+use crate::sorties::{ColonneSortie, Sorties, ValeursSortie};
+use crate::territoire::Territoire;
+use f27_core::ErreurMoteur;
+use f27_core::unites::{Euros, PartsFiscales, Taux};
 
 fn unite_serie(prefixe: &str, suffixe: &str, attendue: &str) -> ErreurMoteur {
     ErreurMoteur::donnees(

@@ -1,0 +1,16 @@
+[package]
+name = "f27-conseil"
+description = "Conseillers de France2027 : ensemble, prévisions par membre, publications et études (aveugles au monde caché)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# Ne dépend jamais de f27-api : Cargo interdit les cycles, donc ce code ne peut nommer ni `Etat`, ni
+# `MondeCache`, ni `EconomieReelle` (ADR 0003-A4a, point 4).
+[dependencies]
+f27-core.workspace = true
+f27-econ.workspace = true
+serde.workspace = true
+serde_json.workspace = true

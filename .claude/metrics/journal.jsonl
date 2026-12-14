@@ -80,3 +80,5 @@
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-DJ-PDX", "agent": "directeur-jeu", "version": "1", "modele": "opus", "domaine": "direction-jeu", "essais": 2, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-V1", "agent": "verificateur-sources", "version": "1", "modele": "sonnet", "domaine": "sources", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-A7d", "agent": "game-designer-equilibrage", "version": "1", "modele": "opus", "domaine": "equilibrage", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-B3a", "agent": "dev-moteur", "version": "1", "modele": "opus", "domaine": "moteur", "essais": 1, "verdict": "approuve"}
+{"type": "defaut", "date": "2026-12-15", "jalon": 1, "tache": "J1-B2-commit", "agent": "manager", "trouve_par": "dev-moteur", "description": "commit 13970e8 a emporté des renommages git mv indexés par dev-moteur : moteur non compilable à HEAD entre 13970e8 et le commit de B3a"}

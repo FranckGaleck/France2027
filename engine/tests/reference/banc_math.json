@@ -1,0 +1,85 @@
+{
+  "empreinte": "3ef0b3d09c81605fed1dca2d8818255613713d5081e5e6acbe141512dcb181f3",
+  "note": "Banc mathématique (ADR 0003-A4a, point 7), identique sur les hôtes natif, WASM et Python. Régénération : voir engine/crates/api/tests/banc_math.rs.",
+  "taille": 30658,
+  "temoins": [
+    {
+      "bits": "4000000000000000",
+      "indice": 0,
+      "nature": "erfc(-6)",
+      "valeur": 2.0
+    },
+    {
+      "bits": "3ff0000000000000",
+      "indice": 2048,
+      "nature": "erfc(0)",
+      "valeur": 1.0
+    },
+    {
+      "bits": "3c78cf81557d20b7",
+      "indice": 4096,
+      "nature": "erfc(6)",
+      "valeur": 2.1519736712498916e-17
+    },
+    {
+      "bits": "3f561de1f985b5dc",
+      "indice": 5121,
+      "nature": "phi(-3)",
+      "valeur": 0.0013498980316300957
+    },
+    {
+      "bits": "400d58bd063470ee",
+      "indice": 12289,
+      "nature": "phi_inv(1 - 1/8192)",
+      "valeur": 3.668329285121323
+    },
+    {
+      "bits": "c04286074064c26e",
+      "indice": 12290,
+      "nature": "phi_inv(1e-300)",
+      "valeur": -37.0470962993612
+    },
+    {
+      "bits": "40197203589fd4f5",
+      "indice": 12296,
+      "nature": "phi_inv(1 - 1e-10)",
+      "valeur": 6.361340889697421
+    },
+    {
+      "bits": "3fa95c83ec1c3a74",
+      "indice": 12397,
+      "nature": "quantile triangulaire",
+      "valeur": 0.0495339608879605
+    },
+    {
+      "bits": "3ff7ff8000000000",
+      "indice": 28680,
+      "nature": "quantile uniforme",
+      "valeur": 1.4998779296875
+    },
+    {
+      "bits": "3febb67ae8584caa",
+      "indice": 29528,
+      "nature": "Cholesky (dernier coefficient)",
+      "valeur": 0.8660254037844386
+    },
+    {
+      "bits": "c003065d97a447bb",
+      "indice": 29529,
+      "nature": "première normale indexée",
+      "valeur": -2.3781082007417047
+    },
+    {
+      "bits": "bfd7633b8bb755ae",
+      "indice": 30552,
+      "nature": "dernière normale indexée",
+      "valeur": -0.36543167728572257
+    },
+    {
+      "bits": "3fc812a0a358f49f",
+      "indice": 30657,
+      "nature": "dernier quantile de type 7",
+      "valeur": 0.18806846595717716
+    }
+  ]
+}

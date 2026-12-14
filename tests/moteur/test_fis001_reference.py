@@ -21,6 +21,7 @@ from fractions import Fraction
 from pathlib import Path
 
 import pytest
+from repli_jeu import avec_parametres_jeu
 
 RACINE = Path(__file__).resolve().parents[2]
 PARAMS_JEU = RACINE / "data/jeu/params.json"
@@ -315,7 +316,7 @@ def menages_json(foyers: list[dict], territoires: dict) -> bytes:
 
 
 def params_json(variante: dict[str, int] | None) -> tuple[bytes, dict[str, float]]:
-    doc = json.loads(PARAMS_JEU.read_text(encoding="utf-8"))
+    doc = avec_parametres_jeu(json.loads(PARAMS_JEU.read_text(encoding="utf-8")))
     for p in doc["parametres"]:
         if variante and p["id"] in variante:
             p["centrale"] = p["basse"] = p["haute"] = variante[p["id"]]
@@ -369,7 +370,8 @@ def test_paquet_de_jeu_agregats_non_nuls():
         if os.environ.get("F2027_EXIGER_MOTEUR") == "1":
             pytest.fail(f"{MENAGES_JEU.relative_to(RACINE)} absent alors que F2027_EXIGER_MOTEUR=1")
         pytest.skip("data/jeu/menages.json absent (pipeline de population non lancé)")
-    partie = moteur.Partie(MENAGES_JEU.read_bytes(), PARAMS_JEU.read_bytes(), TERRITOIRES_JEU.read_bytes(), 1)
+    params = json.dumps(avec_parametres_jeu(json.loads(PARAMS_JEU.read_text(encoding="utf-8")))).encode()
+    partie = moteur.Partie(MENAGES_JEU.read_bytes(), params, TERRITOIRES_JEU.read_bytes(), 1)
     territoires = json.loads(partie.agregats_territoires())
     assert len(territoires) == 14
     for t in territoires:

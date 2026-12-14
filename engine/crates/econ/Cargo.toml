@@ -10,3 +10,4 @@ publish.workspace = true
 [dependencies]
 f27-core.workspace = true
 f27-macros.workspace = true
+serde.workspace = true

@@ -98,9 +98,21 @@ checksum = "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826"
 name = "f27-api"
 version = "0.1.0"
 dependencies = [
+ "f27-api",
+ "f27-conseil",
  "f27-core",
  "f27-econ",
  "miniz_oxide",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "f27-conseil"
+version = "0.1.0"
+dependencies = [
+ "f27-core",
+ "f27-econ",
  "serde",
  "serde_json",
 ]
@@ -122,6 +134,7 @@ version = "0.1.0"
 dependencies = [
  "f27-core",
  "f27-macros",
+ "serde",
 ]
 
 [[package]]

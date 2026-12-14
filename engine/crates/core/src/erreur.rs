@@ -3,6 +3,7 @@
 use core::fmt;
 
 use crate::empreinte::Empreinte;
+use crate::refus::Refus;
 
 /// Erreur renvoyée par toute fonction publique du moteur.
 #[derive(Clone, Debug, PartialEq)]
@@ -33,6 +34,17 @@ pub enum ErreurMoteur {
     },
     /// Commande illisible à la frontière d'un hôte (JSON mal formé ou type inconnu).
     CommandeInvalide { detail: String },
+    /// Commande refusée, avec un refus structuré (ADR 0003-A4a, point 10).
+    Refus { refus: Box<Refus> },
+    /// La partie est close par `Terminer` : plus aucun pas ni commande (A4a, point 13).
+    PartieTerminee,
+    /// Lecture réservée à la fin de partie, demandée avant `Terminer` (A4a, point 13).
+    PartieEnCours,
+    /// Ensemble de résultats de prévision incomplet, désordonné ou mélangé (A4a, point 9).
+    PrevisionIncoherente { detail: String },
+    /// Échec d'un calcul numérique (pivot de Cholesky non positif, probabilité hors de ]0, 1[) : bogue de
+    /// modèle, sans repli silencieux (A4a, points 6 et 7).
+    CalculNumerique { detail: String },
 }
 
 impl ErreurMoteur {
@@ -50,6 +62,11 @@ impl ErreurMoteur {
             ErreurMoteur::PaquetDifferent { .. } => "PAQUET_DIFFERENT",
             ErreurMoteur::RejeuDivergent { .. } => "REJEU_DIVERGENT",
             ErreurMoteur::CommandeInvalide { .. } => "COMMANDE_INVALIDE",
+            ErreurMoteur::Refus { .. } => "REFUS",
+            ErreurMoteur::PartieTerminee => "PARTIE_TERMINEE",
+            ErreurMoteur::PartieEnCours => "PARTIE_EN_COURS",
+            ErreurMoteur::PrevisionIncoherente { .. } => "PREVISION_INCOHERENTE",
+            ErreurMoteur::CalculNumerique { .. } => "CALCUL_NUMERIQUE",
         }
     }
 
@@ -57,6 +74,20 @@ impl ErreurMoteur {
     pub fn donnees(fichier: &str, detail: impl Into<String>) -> Self {
         ErreurMoteur::DonneesInvalides {
             fichier: fichier.to_owned(),
+            detail: detail.into(),
+        }
+    }
+
+    /// Raccourci pour un refus structuré.
+    pub fn refus(refus: Refus) -> Self {
+        ErreurMoteur::Refus {
+            refus: Box::new(refus),
+        }
+    }
+
+    /// Raccourci pour un échec de calcul numérique.
+    pub fn calcul(detail: impl Into<String>) -> Self {
+        ErreurMoteur::CalculNumerique {
             detail: detail.into(),
         }
     }
@@ -111,6 +142,17 @@ impl fmt::Display for ErreurMoteur {
                 obtenue.hex()
             ),
             ErreurMoteur::CommandeInvalide { detail } => write!(f, "commande invalide : {detail}"),
+            ErreurMoteur::Refus { refus } => {
+                write!(f, "commande refusée ({}) : {}", refus.code_motif(), refus.detail)
+            }
+            ErreurMoteur::PartieTerminee => write!(f, "la partie est terminée"),
+            ErreurMoteur::PartieEnCours => {
+                write!(f, "lecture réservée à la fin de partie (après Terminer)")
+            }
+            ErreurMoteur::PrevisionIncoherente { detail } => {
+                write!(f, "prévision incohérente : {detail}")
+            }
+            ErreurMoteur::CalculNumerique { detail } => write!(f, "échec de calcul numérique : {detail}"),
         }
     }
 }

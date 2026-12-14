@@ -77,15 +77,21 @@ def test_sauver_charger_rejouer():
     sauvegarde = partie.sauver()
     assert isinstance(sauvegarde, bytes)
     assert sauvegarde[:8] == b"F2027SAV"
+    assert sauvegarde[8:10] == (2).to_bytes(2, "little")
     for restauree in (moteur.Partie.charger(sauvegarde, *_donnees()), moteur.Partie.rejouer(sauvegarde, *_donnees())):
-        assert json.loads(restauree.empreintes()) == REFERENCE["empreintes"]
+        assert restauree.empreintes() == partie.empreintes()
+        assert restauree.journal() == partie.journal()
         assert restauree.avancer_mois() == _jouer().avancer_mois()
 
 
 def test_sauvegarde_de_reference_v1():
+    # Sauvegarde gelée de la version 1 : refusée sans migration depuis l'ADR 0003-A4a (point 15).
     sauvegarde = SAUVEGARDE_V1.read_bytes()
-    partie = moteur.Partie.rejouer(sauvegarde, *_donnees())
-    assert json.loads(partie.empreintes()) == REFERENCE["empreintes"]
+    for ouvrir in (moteur.Partie.charger, moteur.Partie.rejouer):
+        with pytest.raises(moteur.ErreurMoteur) as e:
+            ouvrir(sauvegarde, *_donnees())
+        assert e.value.code == "VERSION_INCOMPATIBLE"
+        assert e.value.refus is None
 
 
 def test_erreurs_typees():
@@ -110,11 +116,12 @@ def test_erreurs_typees():
             appel()
         assert e.value.code == code
         assert str(e.value).startswith(code + ": ")
-    sauvegarde = bytearray(_jouer().sauver())
-    sauvegarde[8:10] = (2).to_bytes(2, "little")
-    with pytest.raises(moteur.ErreurMoteur) as e:
-        moteur.Partie.charger(bytes(sauvegarde), *_donnees())
-    assert e.value.code == "VERSION_INCOMPATIBLE"
+    for version in (1, 3):
+        sauvegarde = bytearray(_jouer().sauver())
+        sauvegarde[8:10] = version.to_bytes(2, "little")
+        with pytest.raises(moteur.ErreurMoteur) as e:
+            moteur.Partie.charger(bytes(sauvegarde), *_donnees())
+        assert e.value.code == "VERSION_INCOMPATIBLE"
 
 
 def test_graines():

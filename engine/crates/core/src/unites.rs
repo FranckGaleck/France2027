@@ -246,6 +246,13 @@ impl Euros {
     }
 }
 
+impl Ratio {
+    /// Réel latent depuis un `f64` fini (A4a, point 3) ; refuse NaN et infinis.
+    pub fn depuis_reel(x: f64) -> Result<Ratio, ErreurMoteur> {
+        Ratio::nouveau(x)
+    }
+}
+
 impl Mul<Taux> for Euros {
     type Output = Euros;
     #[inline]
@@ -269,6 +276,74 @@ impl Div<Euros> for Euros {
         Ratio(self.0 / autre.0)
     }
 }
+
+macro_rules! unite_entiere {
+    ($(#[$doc:meta])* $nom:ident) => {
+        $(#[$doc])*
+        #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+        #[serde(transparent)]
+        pub struct $nom(i64);
+
+        impl $nom {
+            /// Zéro de l'unité.
+            pub const ZERO: $nom = $nom(0);
+
+            /// Valeur depuis un entier.
+            #[inline]
+            pub const fn nouveau(valeur: i64) -> $nom {
+                $nom(valeur)
+            }
+
+            /// Valeur depuis un nombre du registre : refusée si elle n'est pas un entier exact (quantum 1,
+            /// A4a point 14) ou si elle dépasse 2^53 en valeur absolue.
+            pub fn depuis_registre(x: f64) -> Result<$nom, ErreurMoteur> {
+                match crate::arrondi::quantifier(x, 1) {
+                    Some(k) if k as f64 == x => Ok($nom(k)),
+                    _ => Err(ErreurMoteur::ValeurHorsDomaine {
+                        id: concat!("valeur de ", stringify!($nom)).to_owned(),
+                        valeur: x,
+                        detail: "unité de jeu entière : valeur entière exigée (ADR 0003-A4a, point 14)".to_owned(),
+                    }),
+                }
+            }
+
+            /// Valeur brute.
+            #[inline]
+            pub const fn valeur(self) -> i64 {
+                self.0
+            }
+
+            /// Somme contrôlée : `None` en cas de dépassement. Plancher et plafond sont appliqués par l'appelant.
+            #[inline]
+            pub fn plus(self, autre: $nom) -> Option<$nom> {
+                self.0.checked_add(autre.0).map($nom)
+            }
+
+            /// Différence contrôlée : `None` en cas de dépassement.
+            #[inline]
+            pub fn moins(self, autre: $nom) -> Option<$nom> {
+                self.0.checked_sub(autre.0).map($nom)
+            }
+        }
+    };
+}
+
+unite_entiere!(
+    /// Entier du registre (unité `entier`) : comptes, rangs, année et mois civils (A4a, point 14).
+    Entier
+);
+unite_entiere!(
+    /// Capital politique (unité `capital_politique`), entier (A4a, point 14).
+    CapitalPolitique
+);
+unite_entiere!(
+    /// Capacité administrative (unité `capacite_administrative`), entière (A4a, point 14).
+    CapaciteAdministrative
+);
+unite_entiere!(
+    /// Places à l'ordre du jour parlementaire (unité `places_ordre_du_jour`), entières (A4a, point 14).
+    PlacesOrdreDuJour
+);
 
 /// Indice de mois depuis le début de la partie (0 à la création, D16).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
@@ -370,6 +445,25 @@ mod tests {
             Err(trop_grand(ENTIER_EXACT_MAX + 1))
         );
         assert_eq!(Euros::depuis_entier(i64::MIN), Err(trop_grand(i64::MIN)));
+    }
+
+    #[test]
+    fn unites_entieres() {
+        assert_eq!(Entier::depuis_registre(30.0), Ok(Entier::nouveau(30)));
+        assert_eq!(Entier::depuis_registre(-2.0).map(Entier::valeur), Ok(-2));
+        assert_eq!(
+            CapitalPolitique::depuis_registre(0.5).unwrap_err().code(),
+            "VALEUR_HORS_DOMAINE"
+        );
+        assert!(PlacesOrdreDuJour::depuis_registre(f64::NAN).is_err());
+        let a = CapitalPolitique::nouveau(10);
+        assert_eq!(
+            a.moins(CapitalPolitique::nouveau(3)),
+            Some(CapitalPolitique::nouveau(7))
+        );
+        assert_eq!(a.plus(CapitalPolitique::nouveau(i64::MAX)), None);
+        assert!(CapitalPolitique::nouveau(2) < a);
+        assert_eq!(postcard::to_allocvec(&Entier::nouveau(-1)).unwrap(), vec![1u8]);
     }
 
     #[test]

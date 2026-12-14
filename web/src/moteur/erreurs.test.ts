@@ -38,10 +38,19 @@ describe("convertirErreur", () => {
   });
 });
 
+describe("refus structuré", () => {
+  it("lit le JSON du refus après « REFUS: »", () => {
+    const e = convertirErreur(new Error('REFUS: {"motif":"HORS_BORNE","contrainte":"unite.part"}'));
+    expect(e.code).toBe("REFUS");
+    expect(e.refus).toEqual({ motif: "HORS_BORNE", contrainte: "unite.part" });
+    expect(convertirErreur(new Error("PARTIE_TERMINEE: fin")).refus).toBeNull();
+  });
+});
+
 describe("codes du moteur", () => {
   it("couvrent exactement ceux de ErreurMoteur::code() (engine/crates/core/src/erreur.rs)", () => {
     const source = readFileSync(new URL("../../../engine/crates/core/src/erreur.rs", import.meta.url), "utf8");
-    const codes = [...source.matchAll(/ErreurMoteur::\w+ \{ \.\. \} => "([A-Z_]+)"/g)].map((m) => m[1]);
+    const codes = [...source.matchAll(/ErreurMoteur::\w+(?: \{ \.\. \})? => "([A-Z_]+)"/g)].map((m) => m[1]);
     expect(codes.length).toBeGreaterThan(0);
     expect([...codes].sort()).toEqual([...CODES_MOTEUR].sort());
   });

@@ -749,3 +749,225 @@ sur les valeurs publiées, redonne chaque valeur écrite à son arrondi (`ECHEC`
 décimale écrite, 0,001 Md€ pour les deux routes de contrôle, double arrondi relevé dans la même note). Si le cache existe, fichiers identiques octet pour octet à une reconstruction. Mesuré le 2026-12-14 :
 102,2 ko au total ; cible refaite 81,4377 Md€ pour 81,438 écrit ; route de contrôle du n° 41 refaite
 82,1455 Md€ pour 82,146 écrit (dans la tolérance de 0,001 Md€).
+
+## API du moteur (`f27-api`, ADR 0003-A4a, points 10, 13 et 17)
+
+Section tenue par `dev-moteur` (B3). Formes JSON échangées entre le moteur et ses hôtes (Worker de
+l'interface, Python, robots). Règles communes :
+
+* **Clés toujours présentes** : un champ sans valeur vaut `null` (ou `[]` pour une liste), jamais absent ;
+  une clé inconnue dans une **entrée** (lot, commande) est refusée (`COMMANDE_INVALIDE`).
+* **Unités** : un nombre est dans l'unité du registre du paramètre qu'il porte (`part` en fraction de 0 à 1,
+  `euros` en euros courants), et l'unité est écrite à côté (`"unite"`). Les ressources de jeu (capital
+  politique, capacité administrative, places à l'ordre du jour) sont des **entiers** (A4a, point 14). La mise
+  en forme pour le joueur (pourcentages, arrondis d'affichage) relève de l'interface.
+* **Indices de mois** : entier `k` (`Etat.mois`), 0 à la création ; l'état d'indice `k` est le début du mois de
+  jeu `k + 1` (A4a, point 1). Une date affichable est un objet `{"annee": 2027, "mois": 6}` ; un trimestre
+  civil est `{"annee": 2027, "trimestre": 2}`.
+* **Empreintes** : 64 caractères hexadécimaux minuscules.
+* Les octets binaires (`contextePrevision`, résultats par membre) sont du postcard opaque : l'hôte les
+  transporte sans les lire.
+* **Paramètres de jeu lus par le moteur** (`params.json`, nature `jeu`, unité `entier`) :
+  `jeu.calendrier.depart_annee` (2000 à 2100) et `jeu.calendrier.depart_mois` (1 à 12) sont **exigés** à la
+  création d'une partie (`DONNEES_INVALIDES` sinon, sans valeur de repli) ; `jeu.publication.delai_trimestres`,
+  s'il existe, vaut 1 ; `jeu.conseillers.nb_membres` (entier) et `jeu.conseillers.quantile_bas` /
+  `quantile_haut` (`part`) règlent l'ensemble : sans eux, l'ensemble est vide et une prévision est refusée
+  (`PREVISION_INCOHERENTE`). Unités nouvelles du registre : `entier`, `booleen` (0 ou 1),
+  `capital_politique`, `capacite_administrative`, `places_ordre_du_jour` (entiers exacts).
+
+### `Lot` (entrée et sortie)
+
+```json
+{"nature": "TexteOrdinaire",
+ "changements": [{"id": "fiscal.ir.bareme.tranche_2.taux", "valeur": 0.12}]}
+```
+
+* `nature` : `Base`, `TexteBudgetaire`, `TexteOrdinaire`, `TexteRectificatif`, `Retrait`, `Decret`,
+  `Historique` (ajouts en fin). `Base` et `Historique` servent aux prévisions : une commande qui les porte
+  est refusée (`COMMANDE_INVALIDE`).
+* **Forme canonique** (rendue par le moteur, par exemple dans `immediat`) : changements triés par `id`
+  (ordre des octets), sans doublon (un doublon est refusé : `COMMANDE_INVALIDE`), valeurs ramenées au pas de la
+  loi (ADR 0003-A1). `empreinte_lot` = BLAKE3 (contexte `france2027 2026-12 lot`) du postcard du lot
+  canonique. La date d'effet n'est jamais fournie par l'hôte.
+
+### Commandes (entrée)
+
+`{"type": …}`, champs exacts, `deny_unknown_fields` (un champ `prix` est refusé) :
+
+| `type` | Champs | Effet |
+| --- | --- | --- |
+| `FixerParametreLegal` | `id`, `valeur` | Commande de banc du J0 (erreurs du J0 conservées) |
+| `Deposer` | `lot` | Le texte entre dans la file parlementaire au pas ; prix débité au pas |
+| `LancerEtude` | `question` | Étude lancée au pas (rang et mois de rendu fixés au pas) |
+| `Terminer` | — | Clôture (indices 12, 36, ou après une défaite) ; n'ajoute aucune empreinte |
+
+### `Prix` (sortie de `appliquer`, `prix`, `prixImmediat`)
+
+```json
+{"capital_politique": {"base": 0, "rejet_prevu": 0, "ralliement": 0, "total": 0},
+ "capacite": {"points": 0, "debut": null, "liberation": null},
+ "places": {"nombre": 0, "jusqu_a": null},
+ "depense_euros": 0.0,
+ "complet": true}
+```
+
+* Entiers pour les trois ressources ; `total = base + rejet_prevu + ralliement`.
+* `capacite.debut` et `capacite.liberation`, `places.jusqu_a` : indices de mois, ou `null`.
+* `prixImmediat` rend `complet: false` et `rejet_prevu: null` (bandeau partiel, sans ensemble).
+* Le prix rendu par `appliquer` est celui qui est rangé au journal et débité au pas, à l'unité près.
+* B3a : aucune fiche `POL-` ni valeur de B2 n'est encore validée ; toutes les composantes valent 0. La forme
+  ne changera pas quand elles seront remplies.
+
+### `Refus` (erreur de code `REFUS`)
+
+WASM : message `REFUS: ` suivi de ce JSON ; Python : attribut `refus` (un `dict`) de l'exception.
+
+```json
+{"motif": "HORS_BORNE", "parametre": "fiscal.ir.bareme.tranche_2.taux", "contrainte": "unite.part",
+ "detail": "une part est comprise entre 0 et 1", "valeur_demandee": 1.2,
+ "admissible": {"min": 0.0, "max": 1.0, "quantum": 0.0001}, "unite": "part", "parametres": [],
+ "ressource": null, "requis": null, "disponible": null, "date_possible": null, "question": null}
+```
+
+* `motif` (liste fermée, ajouts en fin) : `HORS_BORNE`, `INCOHERENCE`, `PARAMETRE_INCONNU`,
+  `PARAMETRE_NON_MODIFIABLE`, `RESSOURCE_INSUFFISANTE`, `CAPACITE_ETUDES_PLEINE`, `QUESTION_INCONNUE`,
+  `HORS_CALENDRIER`, `LOT_VIDE`, `PARTIE_TERMINEE`.
+* `contrainte` : identifiant stable de la règle (`unite.part`, `unite.positif`, `quantum`,
+  `coherence.FIS-001`, `calendrier.terminer`…) ; `detail` : phrase en français pour le débogage.
+* `admissible` : intervalle rendu par `bornes` pour ce paramètre avec ce brouillon (`HORS_BORNE` et
+  `INCOHERENCE`), sinon `null`. `quantum` vaut `null` pour une unité sans pas.
+* `parametres` : identifiants en cause (pour `INCOHERENCE`, le paramètre modifié et celui que la contrainte
+  cite).
+* `RESSOURCE_INSUFFISANTE` : `ressource` (`capital_politique`, `capacite_administrative`,
+  `places_ordre_du_jour`), `requis`, `disponible` (entiers), `date_possible` (indice de mois ou `null`).
+* Une commande refusée n'entre pas au journal et ne change rien. La même forme vaut à la hausse et à la baisse.
+
+### `Bornes` (sortie de `bornes(id, lotJson)`)
+
+```json
+{"id": "fiscal.ir.bareme.tranche_2.seuil", "unite": "euros", "quantum": 1.0, "valeur_courante": 11497.0,
+ "min": 1.0, "max": 29314.0,
+ "contraintes": [
+   {"id_contrainte": "coherence.FIS-001", "borne": "min", "parametres": ["fiscal.ir.bareme.tranche_1.seuil"],
+    "detail": "…"},
+   {"id_contrainte": "coherence.FIS-001", "borne": "max", "parametres": ["fiscal.ir.bareme.tranche_3.seuil"],
+    "detail": "…"}]}
+```
+
+* `valeur_courante` : valeur dans le brouillon si le brouillon la change, sinon valeur en vigueur.
+* **Contrat** : toute valeur quantifiée de `[min, max]` est acceptée avec ce brouillon (les autres changements
+  du brouillon étant fixés) ; `min − quantum` et `max + quantum` sont refusés par un `Refus` `HORS_BORNE` ou
+  `INCOHERENCE` dont `contrainte` et `parametres` sont ceux de l'entrée de `contraintes` de la même borne.
+  Une borne sans contrainte au-delà (fin du domaine représentable) n'a pas d'entrée.
+
+### `Immediat` (sortie de `immediat(lotJson)`)
+
+```json
+{"lot": {"nature": "TexteOrdinaire", "changements": [...]}, "empreinte_lot": "…",
+ "regles": [{"id": "fiscal.ir.bareme.tranche_2.taux", "unite": "part", "avant": 0.11, "apres": 0.12}],
+ "refus": null,
+ "effet_mecanique": {
+   "nature": "mecanique_avant_comportements",
+   "recettes_ir_avant_euros": 0.0, "recettes_ir_apres_euros": 0.0, "variation_recettes_euros": 0.0,
+   "foyers_gagnants": 0.0, "foyers_perdants": 0.0,
+   "par_segment": [{"segment": "…", "foyers_representes": 0.0, "foyers_gagnants": 0.0,
+                    "foyers_perdants": 0.0, "variation_euros": 0.0}]},
+ "prix": {"…": "Prix, complet: false"}}
+```
+
+* Montants annuels en euros (année pleine), sommés dans l'ordre des foyers (ADR 0003-D7) ; nombres de foyers
+  représentés (pondérés). Gagnant : impôt en baisse ; perdant : impôt en hausse.
+* `par_segment` : un objet par valeur de la colonne `segment` des foyers (B0), dans l'ordre de sa liste
+  `valeurs` ; `[]` tant que la colonne n'existe pas.
+* Si `refus` n'est pas `null`, `effet_mecanique` vaut `null`.
+
+### `Prevision` (sortie de `prevoir`, `integrerPrevision`, `previsionEnCache`)
+
+```json
+{"empreinte_contexte": "…", "empreinte_lot": "…", "horizon": "Ans3", "membres": 30,
+ "quantile_bas": 0.1, "quantile_haut": 0.9,
+ "series": [{"variable": "recettes_ir_euros", "unite": "euros", "nature": "mecanique_avant_comportements",
+             "points": [{"trimestre": {"annee": 2027, "trimestre": 3},
+                         "mediane": 0.0, "bas": 0.0, "haut": 0.0}]}]}
+```
+
+* `horizon` : `Ans3` (12 trimestres), `Ans10` (40 trimestres), `BilanAnnee`.
+* Chaque point est l'**effet** (variante moins référence, même membre, mêmes chocs) : médiane et quantiles
+  de type 7 (`quantile_bas`, `quantile_haut` lus dans les réglages) sur les membres, dans l'ordre 1 à M.
+* Phase B : seul l'effet mécanique de FIS-001 existe ; tous les membres donnent la même valeur et les bandes
+  sont dégénérées (`bas = mediane = haut`), étiquetées `mecanique_avant_comportements`.
+* `previsionEnCache` rend `null` si la prévision n'est pas en cache.
+* Résultat par membre : octets opaques ; `resumeMembre(octets)` rend
+  `{"m": 1, "empreinte_contexte": "…", "empreinte_lot": "…", "horizon": "Ans3"}`.
+
+### `VueJoueur` (sortie de `vueJoueur`, seule entrée des robots)
+
+```json
+{"mois": 0, "date": {"annee": 2027, "mois": 6}, "trimestre": {"annee": 2027, "trimestre": 2},
+ "rang_dans_trimestre": 3, "mois_de_resultats": false, "graine": "0000-01ZB", "terminee": false,
+ "legislation": [{"id": "fiscal.ir.bareme.tranche_1.seuil", "unite": "euros", "valeur": 0.0}],
+ "ressources": {"capital_politique": 0, "capacite_administrative": 0, "places_ordre_du_jour": 0},
+ "parlement": {"textes": [{"numero": 1, "lot": {"…": "Lot"}, "etape": "Depose", "depose_a": 0}]},
+ "etudes": {"en_cours": [], "rendues": []},
+ "publications": {"historique_initial": [], "publiees": [], "provisoires": []},
+ "conseillers": {"membres": 30, "revision": 0},
+ "agregat_national": {"…": "comme agregatNational"}}
+```
+
+* Lecture **publique** : ne dépend pas du monde caché (A4a, point 4). `date` et `trimestre` sont ceux du mois
+  de jeu `mois + 1`.
+
+### Journal (sortie de `journal`)
+
+`[{"mois": 0, "commande": {"type": "…", …}, "prix": {"…": "Prix"}}, …]` : commandes acceptées, dans l'ordre
+d'application, avec le prix rangé au journal (`CommandeValidee`).
+
+### `previsionsAPreparer`
+
+`[{"lot": {"nature": "Base", "changements": []}, "horizon": "Ans3"}, {"lot": …, "horizon": "Ans10"}]` : dans
+l'ordre de préparation (base `Ans3`, options des cartes de décret affichées et demandes de groupe à partir de
+la phase D, base `Ans10`). Une variante s'intègre après la base de son horizon (`PREVISION_INCOHERENTE` sinon).
+
+### Révélation et écart au statu quo (après `Terminer` seulement, sinon `PARTIE_EN_COURS`)
+
+`revelation` :
+
+```json
+{"parametres": [{"id": "comportement.eri.top1", "unite": "sans_dimension", "theta": 0.21, "z": -0.4,
+                 "quantile_dans_loi_des_conseillers": 0.34}],
+ "erreurs_de_prevision": []}
+```
+
+* `theta` : valeur tirée du monde caché ; `quantile_dans_loi_des_conseillers` : `Φ((z − μ) / √Σ)` dans la loi
+  courante des conseillers (`null` si le paramètre n'y figure pas). `erreurs_de_prevision` : vide en B3a.
+
+`ecartReelStatuQuo` :
+`{"mois": 12, "recettes_ir_partie_euros": …, "recettes_ir_statu_quo_euros": …, "ecart_recettes_ir_euros": …}`
+(même graine, aucune commande ; B3a : recettes de l'IR seulement).
+
+### Méthodes des hôtes (WASM en camelCase, Python en snake_case)
+
+| Méthode | Entrée | Sortie |
+| --- | --- | --- |
+| `appliquer`, `prix`, `prixImmediat` | commande JSON | `Prix` |
+| `bornes` | `id`, brouillon (`Lot` JSON) | `Bornes` |
+| `immediat` | `Lot` JSON | `Immediat` |
+| `vueJoueur` | — | `VueJoueur` |
+| `contextePrevision`, `empreinteContexte` | — | octets ; empreinte hexadécimale |
+| `prevoirMembre` (fonction libre) | contexte (octets), `m` (1 à M), `Lot` JSON, horizon | octets du membre |
+| `resumeMembre` (fonction libre) | octets du membre | résumé JSON |
+| `integrerPrevision` | `Lot`, horizon, membres 1 à M dans l'ordre (WASM : octets concaténés et `Uint32Array` des longueurs ; Python : liste de `bytes`) | `Prevision` |
+| `prevoir`, `previsionEnCache` | `Lot`, horizon | `Prevision` (ou `null`) |
+| `terminer`, `estTerminee` | — | `Prix` ; booléen |
+| `revelation`, `ecartReelStatuQuo` | — | JSON ci-dessus |
+| `bancMath` (fonction libre) | — | `{"sorties": [...], "empreinte": "…"}`, référence `engine/tests/reference/banc_math.json` |
+
+L'accès de test au monde caché (`acces_test_monde_cache`, JSON `{"ids", "z", "theta"}`) n'existe que dans le
+module Python construit avec la fonction `acces-test` ; il n'est jamais compilé en WASM.
+
+### Sauvegarde, version de format 2
+
+Même enveloppe qu'au J0 (magique, `version_format` = 2, zlib de postcard). Le journal range des
+`CommandeValidee` (commande et prix) ; l'instantané est l'`Etat` v2 à 21 sections. Une sauvegarde de version 1
+est refusée (`VERSION_INCOMPATIBLE`), sans migration avant la bêta. Le rejeu compare aussi chaque prix recalculé
+au prix rangé (`REJEU_DIVERGENT` au premier écart).

@@ -9,14 +9,14 @@ mod commun;
 
 use commun::*;
 use f27_api::parametres::TableParametres;
-use f27_api::{Donnees, Partie, etat_initial, fis001 as branchement, pas_mensuel};
+use f27_api::{Donnees, Mois, Partie, empreinte_etat, etat_initial, fis001 as branchement, pas_mensuel};
 use f27_core::{Graine, Xoshiro256pp};
 use f27_econ::fis001::{
     Abattement, AbattementAge, Decote, Foyer, Legislation, Liquidation, QuotientFamilial, Refaction,
     Situation, Tranche, Zone, impot_bareme, liquider,
 };
 
-const PARAMS_JEU: &[u8] = include_bytes!("../../../../data/jeu/params.json");
+const PARAMS_JEU_BRUT: &[u8] = include_bytes!("../../../../data/jeu/params.json");
 
 /// Valeurs de la variante 2025 (colonne « Variante 2025 » de la fiche FIS-001, section « Paramètres »).
 const VARIANTE_2025: [(&str, f64); 18] = [
@@ -44,9 +44,14 @@ const TAUX_2: &str = "fiscal.ir.bareme.tranche_2.taux";
 const SEUIL_2: &str = "fiscal.ir.bareme.tranche_2.seuil";
 const SEUIL_3: &str = "fiscal.ir.bareme.tranche_3.seuil";
 
+/// Paramètres du paquet de jeu, avec le calendrier de repli tant que `data/jeu` ne l'a pas (A4a, point 1).
+fn params_jeu() -> Vec<u8> {
+    avec_parametres_jeu(PARAMS_JEU_BRUT, CALENDRIER)
+}
+
 /// Législation légale 2024 du paquet de jeu (table de l'état initial).
 fn table_2024() -> TableParametres {
-    let d = Donnees::depuis_octets(MENAGES, PARAMS_JEU, TERRITOIRES).expect("paquet de jeu valide");
+    let d = Donnees::depuis_octets(MENAGES, &params_jeu(), TERRITOIRES).expect("paquet de jeu valide");
     etat_initial(&d, Graine::depuis_u64(0).unwrap())
         .unwrap()
         .legislation
@@ -927,7 +932,7 @@ fn commandes_incoherentes_refusees_sur_la_legislation_projetee() {
     assert_eq!(p.etat().legislation.euros(SEUIL_2).unwrap().valeur(), 30_000.0);
     // Un appel direct de pas_mensuel avec une commande incohérente échoue sans rien changer.
     assert_eq!(
-        pas_mensuel(p.etat(), &[fixer(SEUIL_2, 50_000.0)], p.donnees())
+        pas_mensuel(p.etat(), &[validee(fixer(SEUIL_2, 50_000.0))], p.donnees())
             .unwrap_err()
             .code(),
         "VALEUR_HORS_DOMAINE"
@@ -1003,9 +1008,20 @@ fn symetrie_hausse_baisse() {
             temoin.avancer_mois().unwrap();
             temoin.avancer_mois().unwrap();
             assert_eq!(p.etat().legislation, legislation_depart, "{id} ({ordre})");
-            assert_eq!(p.etat(), temoin.etat(), "{id} ({ordre})");
+            // L'historique législatif (section 16, A4a) garde les deux changements ; le reste de l'état est
+            // celui du témoin.
+            let changements = &p.etat().historique.changements;
+            assert_eq!(changements.len(), 2, "{id} ({ordre})");
+            assert_eq!(changements[0].0, Mois(1));
+            // Valeur canonique au pas de la loi (A1) : à 1e-9 près de la valeur envoyée.
+            assert!((changements[0].1[0].valeur - (depart + signe * delta)).abs() < 1e-9);
+            assert_eq!(changements[1].0, Mois(2));
+            assert_eq!(changements[1].1[0].valeur, depart);
+            let mut sans_historique = p.etat().clone();
+            sans_historique.historique.changements.clear();
+            assert_eq!(&sans_historique, temoin.etat(), "{id} ({ordre})");
             assert_eq!(
-                p.empreinte().unwrap(),
+                empreinte_etat(&sans_historique).unwrap(),
                 temoin.empreinte().unwrap(),
                 "{id} ({ordre})"
             );

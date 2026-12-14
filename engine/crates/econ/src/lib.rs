@@ -5,5 +5,14 @@
 //! fiche dans `docs/mecanismes/`.
 //!
 //! J0 : FIS-001 (barème de l'impôt sur le revenu, droits simples).
+//!
+//! Depuis A4a (J1) : les types de données que lisent les mécanismes (`parametres`, `population`, `sorties`,
+//! `territoire`) et le branchement de FIS-001 sur ces types (`microsimulation`) vivent ici, sous `f27-conseil`
+//! et `f27-api`, qui les réexporte sous leurs chemins du J0.
 
 pub mod fis001;
+pub mod microsimulation;
+pub mod parametres;
+pub mod population;
+pub mod sorties;
+pub mod territoire;

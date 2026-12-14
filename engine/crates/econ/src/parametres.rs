@@ -2,7 +2,10 @@
 
 use std::collections::BTreeMap;
 
-use f27_core::unites::{Annees, DureeMois, Euros, PartsFiscales, Personnes, Points, Ratio, Taux};
+use f27_core::unites::{
+    Annees, CapaciteAdministrative, CapitalPolitique, DureeMois, Entier, Euros, PartsFiscales, Personnes,
+    PlacesOrdreDuJour, Points, Ratio, Taux,
+};
 use f27_core::{ErreurMoteur, canonique, quantifier};
 use serde::{Deserialize, Serialize};
 
@@ -18,6 +21,12 @@ pub enum Unite {
     Personnes,
     Annees,
     Mois,
+    // Ajouts d'A4a, point 14 (unités de jeu), en fin.
+    Entier,
+    Booleen,
+    CapitalPolitique,
+    CapaciteAdministrative,
+    PlacesOrdreDuJour,
 }
 
 impl Unite {
@@ -33,6 +42,11 @@ impl Unite {
             "personnes" => Unite::Personnes,
             "annees" => Unite::Annees,
             "mois" => Unite::Mois,
+            "entier" => Unite::Entier,
+            "booleen" => Unite::Booleen,
+            "capital_politique" => Unite::CapitalPolitique,
+            "capacite_administrative" => Unite::CapaciteAdministrative,
+            "places_ordre_du_jour" => Unite::PlacesOrdreDuJour,
             _ => return None,
         })
     }
@@ -49,6 +63,11 @@ impl Unite {
             Unite::Personnes => "personnes",
             Unite::Annees => "annees",
             Unite::Mois => "mois",
+            Unite::Entier => "entier",
+            Unite::Booleen => "booleen",
+            Unite::CapitalPolitique => "capital_politique",
+            Unite::CapaciteAdministrative => "capacite_administrative",
+            Unite::PlacesOrdreDuJour => "places_ordre_du_jour",
         }
     }
 }
@@ -127,6 +146,12 @@ pub enum Valeur {
     Personnes(Personnes),
     Annees(Annees),
     Mois(DureeMois),
+    // Ajouts d'A4a, point 14, en fin.
+    Entier(Entier),
+    Booleen(bool),
+    CapitalPolitique(CapitalPolitique),
+    CapaciteAdministrative(CapaciteAdministrative),
+    PlacesOrdreDuJour(PlacesOrdreDuJour),
 }
 
 impl Valeur {
@@ -142,6 +167,23 @@ impl Valeur {
             Unite::Personnes => Valeur::Personnes(Personnes::nouveau(x)?),
             Unite::Annees => Valeur::Annees(Annees::nouveau(x)?),
             Unite::Mois => Valeur::Mois(DureeMois::nouveau(x)?),
+            Unite::Entier => Valeur::Entier(Entier::depuis_registre(x)?),
+            Unite::Booleen => Valeur::Booleen(match x {
+                0.0 => false,
+                1.0 => true,
+                _ => {
+                    return Err(ErreurMoteur::ValeurHorsDomaine {
+                        id: "valeur booléenne".to_owned(),
+                        valeur: x,
+                        detail: "un booléen vaut 0 ou 1 au registre (ADR 0003-A4a, point 14)".to_owned(),
+                    });
+                }
+            }),
+            Unite::CapitalPolitique => Valeur::CapitalPolitique(CapitalPolitique::depuis_registre(x)?),
+            Unite::CapaciteAdministrative => {
+                Valeur::CapaciteAdministrative(CapaciteAdministrative::depuis_registre(x)?)
+            }
+            Unite::PlacesOrdreDuJour => Valeur::PlacesOrdreDuJour(PlacesOrdreDuJour::depuis_registre(x)?),
         })
     }
 
@@ -157,6 +199,11 @@ impl Valeur {
             Valeur::Personnes(_) => Unite::Personnes,
             Valeur::Annees(_) => Unite::Annees,
             Valeur::Mois(_) => Unite::Mois,
+            Valeur::Entier(_) => Unite::Entier,
+            Valeur::Booleen(_) => Unite::Booleen,
+            Valeur::CapitalPolitique(_) => Unite::CapitalPolitique,
+            Valeur::CapaciteAdministrative(_) => Unite::CapaciteAdministrative,
+            Valeur::PlacesOrdreDuJour(_) => Unite::PlacesOrdreDuJour,
         }
     }
 
@@ -171,6 +218,11 @@ impl Valeur {
             Valeur::Personnes(v) => v.valeur(),
             Valeur::Annees(v) => v.valeur(),
             Valeur::Mois(v) => v.valeur(),
+            Valeur::Entier(v) => v.valeur() as f64,
+            Valeur::Booleen(b) => f64::from(u8::from(*b)),
+            Valeur::CapitalPolitique(v) => v.valeur() as f64,
+            Valeur::CapaciteAdministrative(v) => v.valeur() as f64,
+            Valeur::PlacesOrdreDuJour(v) => v.valeur() as f64,
         }
     }
 }
@@ -237,7 +289,7 @@ pub struct EntreeParametre {
     pub valeur: Valeur,
 }
 
-/// Table de paramètres triée par identifiant (`legislation` ou `monde` de l'état).
+/// Table de paramètres triée par identifiant (`legislation` ou `reglages` de l'état).
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct TableParametres {
     entrees: Vec<EntreeParametre>,
@@ -344,6 +396,20 @@ impl TableParametres {
         DureeMois,
         Mois,
         "mois"
+    );
+    acces_type!(
+        /// Paramètre entier (A4a, point 14).
+        entier,
+        Entier,
+        Entier,
+        "entier"
+    );
+    acces_type!(
+        /// Paramètre booléen (A4a, point 14).
+        booleen,
+        bool,
+        Booleen,
+        "booleen"
     );
 
     /// Remplace la valeur d'un paramètre légal existant, dans son unité ; contrôle de domaine compris

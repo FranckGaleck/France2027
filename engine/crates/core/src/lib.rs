@@ -5,16 +5,23 @@
 //! horloge, aucun état global.
 
 pub mod alea;
+pub mod algebre;
 pub mod arrondi;
+pub mod calendrier;
 pub mod empreinte;
 pub mod erreur;
 pub mod flux;
+pub mod lois;
 pub mod math;
+pub mod refus;
 pub mod somme;
+pub mod stats;
 pub mod unites;
 
-pub use alea::{Graine, Xoshiro256pp};
+pub use alea::{Cle, Graine, Xoshiro256pp, tirage_indexe};
 pub use arrondi::{Arrondi, canonique, quantifier};
+pub use calendrier::{Calendrier, MoisCivil, TrimestreCivil};
 pub use empreinte::Empreinte;
 pub use erreur::ErreurMoteur;
 pub use flux::FluxAleatoires;
+pub use refus::{Admissible, MotifRefus, Refus};

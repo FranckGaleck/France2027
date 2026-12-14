@@ -8,7 +8,16 @@ use crate::empreinte::CONTEXTE_FLUX;
 
 /// Liste unique des flux, dans l'ordre de l'état. Renommer un flux change le jeu (nouvelle version de
 /// format) ; on n'en ajoute qu'à la fin.
-pub const NOMS: &[&str] = &["monde", "evenements", "banc.libm"];
+/// Les trois derniers (A4a, point 5) servent aux tirages indexés ; leurs états séquentiels existent dans
+/// `Etat.flux` mais ne servent pas.
+pub const NOMS: &[&str] = &[
+    "monde",
+    "evenements",
+    "banc.libm",
+    "chocs",
+    "estimation",
+    "ensemble",
+];
 
 /// Flux du tirage du monde caché (utilisé à partir du J1).
 pub const MONDE: &str = "monde";
@@ -16,6 +25,12 @@ pub const MONDE: &str = "monde";
 pub const EVENEMENTS: &str = "evenements";
 /// Flux du banc `libm`.
 pub const BANC_LIBM: &str = "banc.libm";
+/// Flux des chocs de l'économie réelle (tirages indexés).
+pub const CHOCS: &str = "chocs";
+/// Flux des bruits d'estimation, de révision et d'étude (tirages indexés).
+pub const ESTIMATION: &str = "estimation";
+/// Flux de l'ensemble des conseillers (tirages indexés).
+pub const ENSEMBLE: &str = "ensemble";
 
 /// Vrai si le nom respecte `[a-z0-9_.]+`.
 pub fn nom_valide(nom: &str) -> bool {

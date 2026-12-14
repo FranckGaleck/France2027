@@ -5,6 +5,7 @@ members = [
     "crates/core",
     "crates/macros",
     "crates/econ",
+    "crates/conseil",
     "crates/api",
     "crates/wasm",
     "crates/py",
@@ -14,6 +15,7 @@ default-members = [
     "crates/core",
     "crates/macros",
     "crates/econ",
+    "crates/conseil",
     "crates/api",
     "crates/wasm",
 ]
@@ -29,6 +31,7 @@ publish = false
 f27-core = { path = "crates/core" }
 f27-macros = { path = "crates/macros" }
 f27-econ = { path = "crates/econ" }
+f27-conseil = { path = "crates/conseil" }
 f27-api = { path = "crates/api" }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = { version = "1.0.154", features = ["float_roundtrip"] }

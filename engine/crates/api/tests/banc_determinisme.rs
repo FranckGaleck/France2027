@@ -6,6 +6,9 @@
 //! sauver → charger ou rejouer → poursuivre. En cas d'écart, le test affiche la section `attendu` recalculée.
 //! Régénération : `uv run --no-sync python tests/determinisme/banc_determinisme.py --ecrire`.
 
+mod commun;
+
+use commun::{CALENDRIER, avec_parametres_jeu};
 use f27_api::{Commande, Donnees, Graine, Partie, banc_libm};
 use f27_core::ErreurMoteur;
 use serde_json::{Map, Value, json};
@@ -24,7 +27,11 @@ const TAILLE_EMPREINTE: usize = 32;
 fn donnees() -> Donnees {
     static PAQUET: OnceLock<Donnees> = OnceLock::new();
     PAQUET
-        .get_or_init(|| Donnees::depuis_octets(MENAGES, PARAMS, TERRITOIRES).expect("paquet de jeu valide"))
+        .get_or_init(|| {
+            // Calendrier de repli tant que `data/jeu` ne l'a pas (A4a, point 1).
+            let params = avec_parametres_jeu(PARAMS, CALENDRIER);
+            Donnees::depuis_octets(MENAGES, &params, TERRITOIRES).expect("paquet de jeu valide")
+        })
         .clone()
 }
 
@@ -43,6 +50,7 @@ fn issue<T>(r: Result<T, ErreurMoteur>) -> String {
 /// La commande passe par sa forme JSON d'hôte, comme dans les autres hôtes (une commande illisible y est refusée).
 fn appliquer(p: &mut Partie, commande: &Value) -> Result<(), ErreurMoteur> {
     p.appliquer(Commande::depuis_json(&commande.to_string())?)
+        .map(|_| ())
 }
 
 fn actions(banc: &Value, mois: u64, acceptees_seulement: bool) -> Vec<&Value> {
@@ -165,8 +173,10 @@ fn jouer_banc(banc: &Value) -> (Value, Vec<(&'static str, Vec<String>)>) {
         ),
     ];
 
+    // Version de format inconnue : la suivante (2 est la version courante depuis l'ADR 0003-A4a). Les hôtes
+    // Python et web du banc doivent faire de même (qa, à la régénération de banc_j0.json).
     let mut version_2 = sauvegarde_fin.clone();
-    version_2[8..10].copy_from_slice(&2u16.to_le_bytes());
+    version_2[8..10].copy_from_slice(&(f27_api::sauvegarde::VERSION_FORMAT + 1).to_le_bytes());
     let mut magique = sauvegarde_fin.clone();
     magique[0] = b'X';
     let tronquee = &sauvegarde_fin[..sauvegarde_fin.len() / 2];
