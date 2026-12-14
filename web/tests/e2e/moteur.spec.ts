@@ -2,7 +2,7 @@
 // et retrouve ses empreintes (engine/tests/reference/partie_j0.json). Banc complet : qa (T16).
 // Les fichiers sont lus localement et passés à la page ; aucun appel réseau hors du serveur de prévisualisation.
 
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
 import type { PartieReference } from "../../src/banc/reference";
@@ -65,7 +65,22 @@ test("une erreur du moteur arrive typée, avec son code", async ({ page }) => {
   expect(erreur).toEqual({ name: "ErreurMoteur", code: "GRAINE_INVALIDE" });
 });
 
-test("les fichiers servis depuis data/jeu sont chargés, ou leur absence signalée", async ({ page }) => {
+test("les fichiers servis depuis data/jeu sont chargés et donnent une partie (millésime 2024)", async ({ page }) => {
+  await ouvrirBanc(page);
+  const info = await page.evaluate(async () => {
+    const client = window.bancMoteur?.client;
+    if (!client) throw new Error("banc absent");
+    await client.chargerDonnees();
+    return client.creerPartie("0000-0001");
+  });
+  expect(info.millesimeDonnees).toBe(2024);
+  expect(info.empreinteDonnees).toMatch(/^[0-9a-f]{64}$/);
+  expect(info.mois).toBe(0);
+});
+
+test("un menages.json absent (404) est signalé par DONNEES_ABSENTES qui le nomme", async ({ page }) => {
+  // Interception avant le chargement de la page : le fetch du Worker reçoit un 404.
+  await page.route("**/menages.json", (route) => route.fulfill({ status: 404, body: "absent" }));
   await ouvrirBanc(page);
   const issue = await page.evaluate(async () => {
     try {
@@ -76,11 +91,7 @@ test("les fichiers servis depuis data/jeu sont chargés, ou leur absence signal�
       return { code, detail };
     }
   });
-  // menages.json arrive avec la population synthétique (T9) ; avant, l'absence doit être explicite.
-  if (existsSync(new URL("../../../data/jeu/menages.json", import.meta.url))) {
-    expect(issue.code).toBe("OK");
-  } else {
-    expect(issue.code).toBe("DONNEES_ABSENTES");
-    expect(issue.detail).toContain("menages.json");
-  }
+  expect(issue.code).toBe("DONNEES_ABSENTES");
+  expect(issue.detail).toContain("menages.json");
+  expect(issue.detail).toContain("HTTP 404");
 });
