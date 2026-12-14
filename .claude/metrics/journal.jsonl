@@ -116,3 +116,4 @@
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-EV1", "agent": "designer-evenements", "version": "1", "modele": "opus", "domaine": "jeu", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-C1-3", "agent": "data-engineer", "version": "1", "modele": "opus", "domaine": "donnees", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-DIF1", "agent": "ux-designer", "version": "1", "modele": "opus", "domaine": "ux", "essais": 2, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-N8", "agent": "neutralite", "version": "1", "modele": "opus", "domaine": "conseil", "essais": 1, "verdict": "approuve"}
