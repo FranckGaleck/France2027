@@ -1,6 +1,7 @@
 # ADR 0007 — Hôte web et bureau : interface `Hote`, sauvegardes, déploiement, robustesse, télémétrie, étude Tauri
 
-- Statut : accepté (2026-12-14)
+- Statut : accepté (2026-12-14) ; amendé par l'ADR 0010 (2026-12-14 : mobile, carte de fin, défis), points 1, 1.2,
+  2.1, 2.2, 2.3, 3.1, 3.3, 4.1, 4.3, 6.3 et 7.2. Le tableau du point 6 de l'ADR 0010 fait foi pour ces points.
 - Auteur : architecte (tâche J1-ADR-HOTE), consulté : manager
 - Lecteurs qui en dépendent : `dev-interface`, `devops`, `qa`, `dev-perf`, `conformite`, `neutralite`, `veille`,
   `dev-moteur` (point 2.6 seulement), `ux-designer`
@@ -226,7 +227,9 @@ Ce sont les trois moteurs de Playwright, déjà dans le banc de déterminisme.
 Si l'une manque, un écran « Navigateur non pris en charge » s'affiche, avec la liste ci-dessus. On ne lit jamais
 le user agent pour refuser.
 
-4.3. **Mobile et tablette.**
+4.3. **Mobile et tablette.** *Remplacé par l'ADR 0010, point 1 (décision de l'humain du 2026-12-14, ADR 0006,
+point 28.3) : profil `mobile` du même build, ou écran d'accueil mobile si la plateforme ne tient pas. Texte
+d'origine conservé pour mémoire :*
 - Si `matchMedia("(pointer: coarse) and (hover: none)")` est vrai, ou si la fenêtre fait moins de 1 024 px CSS de
   large, un écran plein affiche un message clair. Exemple : « France2027 se joue sur ordinateur : écran large,
   souris et clavier. »

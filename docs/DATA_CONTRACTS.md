@@ -1079,3 +1079,88 @@ Même enveloppe qu'au J0 (magique, `version_format` = 2, zlib de postcard). Le j
 `CommandeValidee` (commande et prix) ; l'instantané est l'`Etat` v2 à 21 sections. Une sauvegarde de version 1
 est refusée (`VERSION_INCOMPATIBLE`), sans migration avant la bêta. Le rejeu compare aussi chaque prix recalculé
 au prix rangé (`REJEU_DIVERGENT` au premier écart).
+
+## Hôte (ADR 0007 et ADR 0010)
+
+Section fixée par l'architecte. Formes que l'hôte (`web/src/hote/`, `web/src/partage/`) écrit, lit ou met dans
+une URL. Le moteur n'en voit que la graine, après `normaliserGraine`. Toute modification passe par un amendement
+de l'ADR 0010, avec la revue de `neutralite` pour ce qui sort dans une URL ou sur une carte.
+
+### Code de partie
+
+`<S>-<N>-<GGGG>-<GGGG>`, par exemple `B28-7-0000-01ZB`. Forme canonique :
+`^([A-Z][A-Z0-9]{1,3})-([1-9][0-9]{0,5})-([0-9A-HJKMNP-TV-Z]{4})-([0-9A-HJKMNP-TV-Z]{4})$`.
+
+* `S` : code de scénario de la liste fermée du build (`web/src/partage/scenarios.ts`). `B28` ↔ `budget2028`.
+  Un code inconnu fait rejeter le code.
+* `N` : numéro de build de `/v/N/` (ADR 0007, point 3.1), entier de 1 à 999 999.
+* Graine : texte canonique de D5 (ADR 0003). La saisie manuelle est tolérante (casse, espaces, règles de
+  `normaliserGraine`) ; l'affichage et les URL sont toujours canoniques.
+
+### Lien de défi
+
+`<site>/v/<N>/#/defi/<code>[/<bilan>]`, où `<site>` est une constante du build. Le fragment entier (de `#` à la fin)
+fait **au plus 80 caractères** et suit exactement :
+`^#/defi/<code canonique>(?:/1[0-9A-HJKMNP-TV-Z]+)?$`. Tout écart fait rejeter le lien en entier, sans afficher son
+contenu (ADR 0010, point 3.5). Le `N` du code est égal au `N` du chemin ; sinon, rejet.
+
+### Bilan annoncé (`<bilan>`, version 1)
+
+* **Octets** : `o_0 = 16 × issue + mois`, où `issue` vaut 0 (mois 12 atteint) ou 1 (défaite K1) et `mois` va de 0 à
+  12. Puis, pour chaque indicateur de `BILAN_V1` dans l'ordre, un entier signé de 16 bits en complément à deux,
+  gros-boutiste :
+  * unité `part` : `Math.round(valeur × 10 000)`, soit des centièmes de point. L'opération est exacte et identique
+    dans tous les moteurs JavaScript. La valeur est bornée à [−32 767, 32 767] ;
+  * ressource entière : la valeur, bornée de même ;
+  * `−32 768` : indicateur pas encore publié.
+* `BILAN_V1` (au plus 6 identifiants, fixés par le directeur de jeu) : identifiants du tableau « Variables publiées »
+  ou ressources de `VueJoueur`, lus au dernier mois dans les publications **publiées**. Aucune autre source n'est
+  permise.
+* **Texte** : `1` (version), puis les octets en base 32 de Crockford (bits de poids fort d'abord, complétés par des
+  zéros jusqu'à un multiple de 5, sans symbole de remplissage), puis 2 symboles de contrôle.
+  * Contrôle : `c = (Σ_{i ≥ 0} (i + 1) × b_i) mod 1021` sur la suite `b = [1, o_0, o_1, …]`, écrit sur 10 bits.
+  * Longueur exacte : `1 + ⌈8 × (1 + 2n) / 5⌉ + 2` symboles pour `n` indicateurs, soit 24 pour `n = 6`.
+* **Rejet** : version inconnue, longueur inexacte, bits de remplissage non nuls, contrôle faux, `issue > 1`,
+  `mois > 12`.
+* Forme décodée, gardée dans l'en-tête de sauvegarde et le classement local :
+  `{"version": 1, "issue": "mois_12", "mois": 12, "valeurs": [{"id": "chomage.taux", "valeur": 734}]}`, où `valeur`
+  vaut `null` pour `−32 768`.
+
+### Graines des défis hebdomadaires et prédéfinis
+
+* `semaine` : semaine ISO 8601 de la date UTC, `AAAA-Wss`. Elle est lue par `Hote.horloge`, jamais dans
+  `web/src/moteur/`.
+* Graine hebdomadaire : les 40 premiers bits, gros-boutistes, de
+  `SHA-256("france2027 defi hebdo v1\n" + scenario + "\n" + semaine)`, où `scenario` est l'identifiant long
+  (`budget2028`).
+* Graine d'un défi prédéfini : les 40 premiers bits, gros-boutistes, de
+  `SHA-256("france2027 defi predefini v1\n" + scenario + "\n" + id_defi)`.
+* Vecteurs : `2026-W53` → `FH4B-M7XJ` ; `2027-W01` → `G4EX-9X8G` ; `2027-W19` → `Y47R-2GES` ; `2027-W24` →
+  `4K7R-Z2Q9`. Les dates du 28 décembre 2026 au 3 janvier 2027 tombent en `2026-W53`, et le 4 janvier 2027 en
+  `2027-W01`.
+
+### `EnteteSauvegarde` (ADR 0007, point 2.2), champ ajouté
+
+`"defi": null` ou
+`{"nature": "lien" | "hebdo" | "predefini", "code": "B28-7-0000-01ZB", "bilan_annonce": {…} | null,
+"semaine": "2027-W19" | null, "id_defi": "…" | null}`.
+
+C'est l'hôte qui le tient, hors du fichier du moteur.
+
+### IndexedDB `france2027`, version 2
+
+* `sauvegardes` et `meta` : sans changement (ADR 0007, point 2.1).
+* `defis` (ajouté) : clé `cle`, qui vaut `code` ou `code|semaine`. Valeur :
+  `{"cle", "nature", "code", "semaine", "meilleur": <bilan décodé>, "essais": 3, "derniere_partie_le": "<date ISO lue par l'hôte>"}`.
+  Rien n'est envoyé.
+
+### `versions.json` et `versions-anterieures.json`
+
+Entrée par build `N` (ADR 0007, point 3.3) :
+`{"n": 7, "version_jeu": "0.4.0", "version_format": 2, "empreinte_donnees": "…", "wasm": "f27_wasm_bg.<hash>.wasm",
+"publiee_le": "2027-05-04"}`.
+
+* `wasm` (ajouté) : nom haché du `.wasm` servi.
+* Deux builds sont **compatibles** pour un défi si et seulement si `wasm` et `empreinte_donnees` sont égaux
+  (ADR 0010, point 3.3).
+* Chaque build embarque `versions-anterieures.json`, avec les entrées 1 à `N`, lui compris.
