@@ -74,3 +74,4 @@
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-IR2020-3b", "agent": "data-engineer", "version": "1", "modele": "opus", "domaine": "donnees", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-DJ-PDX", "agent": "directeur-jeu", "version": "1", "modele": "opus", "domaine": "direction-jeu", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-B1", "agent": "politologue", "version": "1", "modele": "opus", "domaine": "politique", "essais": 2, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-B2", "agent": "game-designer-systemes", "version": "1", "modele": "opus", "domaine": "game-design", "essais": 2, "verdict": "approuve"}

@@ -253,3 +253,10 @@ Colonne « Actif dès J1 » de `docs/equipe.md`, par phase ; `veille` et `eco-ia
    - **Relectures à faire** :
      - par neutralite : la note §17 et la mini-version ;
      - par conformite : les noms des personnages (homonymes).
+15. **Base de référence et statu quo** (décision du manager, sur B2 essai 2).
+   - **Base de référence.** La base de référence du budget est la législation en vigueur, plus l'indexation usuelle sur la prévision d'inflation des conseillers. Ne pas déposer de budget revient à déposer un budget qui ne change aucun paramètre en vigueur. Les deux options donnent la même législation et le même rejet prévu.
+   - **Robot statu quo.**
+     - Chaque année, il dépose la base de référence sans modification.
+     - Ses décrets suivent la même base.
+     - Pour D2, il retient l'indexation sur les prix plutôt que le gel. Le gel reste noté comme variante de sensibilité.
+   - **Conversion de la popularité en gain.** Les bornes retenues sont celles de `params/jeu/ressources.yaml` : 0,05 et 0,55. POL-002 s'y aligne.

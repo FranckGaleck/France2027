@@ -1,27 +1,36 @@
 # Paire de textes de la session extraordinaire de juillet 2027 (design.md §11.5).
-# Auteur : game-designer-systemes (J1-B2). Statut : PROPOSITION, à valider par neutralite (règle U3,
-# docs/neutralite/revue-phase-a-j1.md §5b). Aucun schéma n'existe encore pour ce fichier : à créer avant que le
-# moteur ou l'interface ne le lise (architecte, phase C, bloc J1-C1).
-# Conception, alternatives écartées et tests : docs/spec/design-annexes/j1-ressources-et-calendrier.md §4.
+# Auteur : game-designer-systemes (J1-B2, essai 2). Statut : proposition corrigée selon la revue de neutralité
+# (docs/neutralite/revue-b2-j1.md, N1 à N3). neutralite pourra renseigner valide_par après relecture.
+# Aucun schéma n'existe encore pour ce fichier : à créer avant que le moteur ou l'interface ne le lise
+# (architecte, phase C, bloc J1-C1). Conception : docs/spec/design-annexes/j1-ressources-et-calendrier.md §4.
 #
 # Règles communes aux deux textes (aucune n'est propre à un texte) :
-# - nature : texte rectificatif ; session extraordinaire de juillet ; un seul levier ; financé par la dette ;
-# - même enveloppe E en euros par an, en effet mécanique avant comportements, la même pour les deux textes ;
-#   E est À SOURCER (eco-macro avec eco-travail, fiches MAC- et TRA- du bloc J1-C1) : aucune valeur ici ;
-# - le joueur peut régler la valeur du levier dans les deux sens dans l'atelier, sans ajouter de levier ;
-# - capacité administrative : occupation « réglage » (0), dispositif existant ;
-# - aucun des deux ne touche un élément du design §11.4 (barème de l'IR, PFU, impatriés, vues par décile ou
-#   par région) ;
-# - coût en capital politique : session extraordinaire + coût de base d'un texte rectificatif + rejet prévu +
-#   ralliements éventuels, par les règles communes (params/jeu/ressources.yaml) ; aucune surcharge propre ;
-# - test sur l'état de départ (à écrire quand les fiches existent) : |rejet prévu A − rejet prévu B| ≤ 2 points,
-#   et effets mécaniques en année pleine égaux à E à la tolérance du quantum près ; s'il échoue, la paire revient
-#   à game-designer-systemes et neutralite (jamais d'ajustement du coût d'un seul texte).
+# - texte de loi à un seul levier, financier, donc loi de finances rectificative (type calculé, annexe §3.1) ;
+#   session extraordinaire de juillet ; examen d'un mois ;
+# - aucun sens présélectionné : chaque carte propose « hausse de ⟨E⟩ » et « baisse de ⟨E⟩ » au même rang ; la
+#   valeur préréglée dans l'atelier est 0 (la législation en vigueur) ; réglage borné entre −E et +E ;
+# - la variation passe par le solde public, sans autre mesure : la carte affiche « hausse du déficit de ⟨E⟩ »
+#   ou « baisse du déficit de ⟨E⟩ » selon le signe ; intitulé et ligne de solde se calculent d'après le signe ;
+# - E : même enveloppe pour les deux leviers, en effet mécanique avant comportements, en euros par an, année
+#   pleine ; À SOURCER (eco-macro avec eco-travail, fiches MAC- et TRA- du bloc J1-C1) : aucune valeur ici ;
+#   même unité et même arrondi d'affichage sur les deux cartes ;
+# - capacité administrative : occupation « réglage » (0) ; une place de session extraordinaire ;
+# - aucun des deux ne touche un élément du design §11.4 ;
+# - coût en capital politique, dans les deux sens : session extraordinaire + coût de base d'un texte de loi +
+#   rejet prévu + ralliements éventuels, par les règles communes ; aucune surcharge propre ; le rejet prévu
+#   d'une baisse est celui que calcule le moteur, affiché, jamais corrigé.
 #
-# Ordre d'affichage (U3) : graine paire → ordre croissant de cle_ordre ; graine impaire → ordre décroissant.
-# cle_ordre est une clé ASCII fixe, pour que l'ordre ne dépende d'aucune collation locale (déterminisme) ; elle
-# reproduit l'ordre alphabétique des intitulés. Repli si la parité ne peut pas être livrée en B : ordre
-# croissant de cle_ordre pour toutes les graines.
+# Garde-fou (test à écrire avec les fiches, phase C) : sur l'état de départ et dans le sens « hausse »,
+# |rejet prévu A − rejet prévu B| ≤ 2 points (design §11.5). Ce n'est pas une preuve d'équilibre : en phase B,
+# une mesure financée par le solde n'a pas de perdant, et le test passe par construction (N3).
+#
+# Ordre d'affichage (U3, N2), même parité de graine pour les deux ordres :
+# - cartes : graine paire → ordre croissant de cle_ordre ; graine impaire → ordre décroissant ;
+# - sens sur une carte : graine paire → ordre croissant de cle_ordre des sens (« baisse » puis « hausse ») ;
+#   graine impaire → ordre décroissant ;
+# - clés ASCII fixes, sans collation locale (déterminisme) ; repli si la parité ne peut pas être livrée en B :
+#   ordre croissant pour toutes les graines ;
+# - « Ne rien déposer cette session » : même rang, après les deux cartes.
 statut: proposition
 valide_par: null
 regle_ordre:
@@ -29,27 +38,37 @@ regle_ordre:
   graine_impaire: decroissant
   cle: cle_ordre
   repli: croissant
-financement: dette
-nature_texte: rectificatif
+  s_applique_a: [textes, sens]
+regle_solde: la variation passe par le solde public, sans autre mesure
+type_texte: calcule
 session: extraordinaire
 enveloppe:
   grandeur: effet mécanique avant comportements, en euros par an, année pleine
   valeur: a_sourcer
   responsables: [eco-macro, eco-travail]
+bornes_reglage:
+  min: moins_E
+  max: plus_E
+  preregle: 0
+sens:
+  - {id: baisse, cle_ordre: baisse, mot: baisse, ligne_solde: "baisse du déficit de ⟨E⟩"}
+  - {id: hausse, cle_ordre: hausse, mot: hausse, ligne_solde: "hausse du déficit de ⟨E⟩"}
 textes:
   - id: juillet_2027_allegements
     cle_ordre: allegements_cotisations_patronales
-    intitule: "Allègements de cotisations patronales près du SMIC : hausse de ⟨E⟩ par an"
+    levier_affiche: Allègements de cotisations patronales près du SMIC
+    intitule: "Allègements de cotisations patronales près du SMIC : ⟨sens⟩ de ⟨E⟩ par an"
     levier: allegements_cotisations_patronales
     parametres: a_fixer_par_la_fiche
-    sens_preregle: hausse
+    sens_preregle: aucun
     fiches: [TRA-]
     capacite: reglage
   - id: juillet_2027_investissement
     cle_ordre: investissement_public
-    intitule: "Investissement public : hausse de ⟨E⟩ par an"
+    levier_affiche: Investissement public
+    intitule: "Investissement public : ⟨sens⟩ de ⟨E⟩ par an"
     levier: investissement_public
     parametres: a_fixer_par_la_fiche
-    sens_preregle: hausse
+    sens_preregle: aucun
     fiches: [MAC-]
     capacite: reglage
