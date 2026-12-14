@@ -55,11 +55,14 @@ test("la carte se charge et se dessine : canvas non vide, plusieurs aplats", asy
           const r = c.getBoundingClientRect();
           const k = window.devicePixelRatio || 1;
           if (r.width < 100 || r.height < 100 || Math.abs(c.width - r.width * k) > 3 * k) return 0;
+          // Une seule lecture de la toile, comme trouverPoint : un getImageData par point coûte plusieurs secondes
+          // sous Firefox (une lecture synchrone du canvas à chaque appel).
+          const img = ctx.getImageData(0, 0, c.width, c.height).data;
           const vues = new Set<string>();
           for (let y = 0; y < c.height; y += 8) {
             for (let x = 0; x < c.width; x += 8) {
-              const p = ctx.getImageData(x, y, 1, 1).data;
-              vues.add(`${String(p[0])},${String(p[1])},${String(p[2])}`);
+              const i = (y * c.width + x) * 4;
+              vues.add(`${String(img[i])},${String(img[i + 1])},${String(img[i + 2])}`);
             }
           }
           return vues.size;
