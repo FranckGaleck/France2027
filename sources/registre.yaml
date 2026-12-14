@@ -1520,3 +1520,55 @@
     bofip-boi-ir-liq-20-20-30-2020 (remarques des § 40 et § 80 : I, 3°, b, deuxième et troisième alinéas) et dgfip-brochure-ir-2021-nouveautes, p. 47.'
   auteurs: Parlement
   annee: 2019
+- id: brender-drazen-2008
+  titre: 'How Do Budget Deficits and Economic Growth Affect Reelection Prospects? Evidence from a Large Panel of Countries'
+  url: https://doi.org/10.1257/aer.98.5.2203
+  type: article
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'American Economic Review 98(5), p. 2203-2220. Non ouvert par politologue (tâche J1-B1, essai 2) ; référence citée par neutralite (revue des fiches POL, P1), DOI relevé sur les notices RePEc. D''après le
+    résumé des notices : dans les pays développés et les démocraties anciennes, les déficits réduisent la probabilité de réélection. Borne haute candidate du solde perçu (politique.opinion.perception_solde).'
+  auteurs: Brender, Drazen
+  annee: 2008
+- id: alesina-perotti-tavares-1998
+  titre: The Political Economy of Fiscal Adjustments
+  url: https://www.brookings.edu/wp-content/uploads/1998/01/1998a_bpea_alesina_perotti_tavares_obstfeld_eichengreen.pdf
+  type: article
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Brookings Papers on Economic Activity 1998(1), p. 197-266 selon la notice de Harvard (197-248 selon le NBER : à trancher). Non ouvert par politologue (tâche J1-B1, essai 2) ; référence citée par neutralite
+    (P1). Ordre des auteurs différent selon les notices. Coût électoral des consolidations budgétaires, pour la fourchette du solde perçu.'
+  auteurs: Alesina, Perotti, Tavares
+  annee: 1998
+- id: bansak-bechtel-margalit-2021
+  titre: 'Why Austerity? The Mass Politics of a Contested Policy'
+  url: https://doi.org/10.1017/S0003055420001136
+  type: article
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'American Political Science Review 115(2), p. 486-505. Non ouvert par politologue (tâche J1-B1, essai 2) ; référence citée par neutralite (P1), DOI relevé sur les notices. D''après le résumé des notices :
+    dans cinq pays européens, une majorité d''électeurs préfère la consolidation en principe, selon sa composition (dépenses ou impôts) et les partis qui la portent.'
+  auteurs: Bansak, Bechtel, Margalit
+  annee: 2021
+- id: parlgov
+  titre: 'ParlGov : parliaments and governments database (familles de partis)'
+  url: https://www.parlgov.org/
+  type: donnees
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Non ouvert par politologue (tâche J1-B1, essai 2). Classification externe des partis par famille, critère unique de POL-003 (réserve S1) : à relever pour chaque parti de l''annexe de POL-003,
+    avec la version de la base et la date ; couverture du parti créé en 2024 à vérifier. Licence à relever par conformite.'
+  auteurs: Döring, Manow et al.
+- id: ches-chapel-hill-expert-survey
+  titre: Chapel Hill Expert Survey (familles idéologiques des partis)
+  url: https://www.chesdata.eu/
+  type: donnees
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Non ouvert par politologue (tâche J1-B1, essai 2). Classification de repli de POL-003 (règle 1) quand ParlGov ne couvre pas un parti ; vague la plus récente à relever. Licence à relever par conformite.'
+  auteurs: Chapel Hill Expert Survey
