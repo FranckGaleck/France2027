@@ -204,3 +204,19 @@ Colonne « Actif dès J1 » de `docs/equipe.md`, par phase ; `veille` et `eco-ia
 10. **CICE, champ de la cible** : la cible est l'emploi **salarié marchand** en niveau 2015, 111 000 à 281 000 (OFCE,
    document de travail 2018-30, tableau 12, p. 26), qui est la grandeur écrite par la source d'origine ; la fourchette de
    110 000 citée par la Banque de France est un arrondi. Correction faite avant tout calibrage.
+11. **Décision de l'humain du 15 décembre 2026 : le plaisir de jeu passe avant le réalisme quand ils divergent.**
+   - **Compromis permis.** Une règle peut être simplifiée ou stylisée si cela rend le jeu plus lisible, plus rythmé ou plus amusant :
+     - procédure parlementaire et institutions ;
+     - calendrier, délais et nombre d'étapes ;
+     - ressources ;
+     - granularité (segments, leviers, nombre de décisions par mois).
+   - **Conditions d'un compromis.** Chaque compromis :
+     - est écrit dans la fiche ou l'annexe concernée, avec la règle réelle qu'il remplace ;
+     - est signalé au joueur s'il touche à une institution ou à un chiffre affiché (écran Sources ou infobulle « Simplification de jeu »).
+   - **Hors compromis.**
+     - La neutralité : mêmes équations et mêmes coûts dans les deux sens, aucune voie gagnante par construction.
+     - Les règles « aucun chiffre sans source » et « aucune constante en dur ».
+     - Le déterminisme.
+     - La validation des épisodes historiques. Un mécanisme économique peut être simplifié pour le jeu, mais il doit rester validé.
+   - **Arbitre.** Le directeur de jeu arbitre réalisme contre plaisir, et le manager tranche en cas de désaccord avec un spécialiste.
+   - **Mise en pratique.** Les revues des spécialistes (institutions-fr, économistes) distinguent « faux et trompeur » (à corriger) de « simplification acceptable » (à signaler). Seul le premier bloque.
