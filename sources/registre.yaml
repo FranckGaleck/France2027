@@ -872,7 +872,11 @@
     Mention à porter : « DGFiP, Impôt sur le revenu : les déclarations nationales, data.economie.gouv.fr, mise à jour du 07/04/2026 ». Le lien depuis impots.gouv.fr/impot-sur-le-revenu est
     retrouvé (mise à jour 07/04/2026). L''URL du registre répond par une redirection 302 vers /explore/assets/ir-declarations-2042-nat/ (page servie). Le jeu ne précise pas son champ : « non-résidents
     compris » est déduit de l''égalité de la somme 0AM à 0AV avec le total d''IRCOM (41 635 259 foyers, dont 298 023 non-résidents, soit 0,72 %), pas écrit par la source. La pièce jointe
-    brochure_revenus_2024.pdf est la brochure pratique de la déclaration, sans méthode statistique.'
+    brochure_revenus_2024.pdf est la brochure pratique de la déclaration, sans méthode statistique. Exports 2020 et 2021 (verificateur-sources, 2026-12-14, tâche J1-T0.2c), même requête avec
+    annee=date''2020'' et annee=date''2021'', en cache dans data/cache/dgfip_ir_2042/, empreintes recalculées : 2020, 144 655 octets, 1 235 lignes toutes de 2020, sha256 504e0553a9052c86517adfa6dd8c9b1041fbb10bf630cf35898d2de74c9a66b5
+    ; 2021, 193 110 octets, 1 254 lignes toutes de 2021, sha256 cd4409d7d388f96b4f0d7dfc7f689197227ca1c27c8718dc6a632c3237bf03b6. Dans l''export 2021, 1AJ (530 999 000 000 €) et 1BJ (150 273 000 000
+    €) sont publiés en millions d''euros entiers, comme 1AS et 9AB ; les autres montants de 2021 et tous ceux de 2020 sont à l''euro. Montants 2DC, 2TR, 3VG, 3UA : 23 615 952 365, 4 165 397 514, 11 365 987 509
+    et 3 693 487 937 € en 2020 ; 33 559 344 428, 4 175 599 012, 19 294 883 162 et 5 734 098 291 € en 2021.'
 - id: dgfip-brochure-ir-2025-divers
   titre: 'Brochure pratique impôt sur le revenu 2025 (revenus 2024), chapitre « Prélèvement à la source et divers », pages 313 à 326'
   url: https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2025/pdf_som/17-divers_313a326.pdf
@@ -976,7 +980,7 @@
     quelques valeurs avec provenance, sans graphique ni texte ; voir docs/licenses.md.'
 - id: france-strategie-fiscalite-capital-3e-rapport-2021
   titre: 'Comité d''évaluation des réformes de la fiscalité du capital, troisième rapport (France Stratégie, octobre 2021)'
-  url: https://www.vie-publique.fr/files/rapport/pdf/281944.pdf
+  url: https://www.strategie-plan.gouv.fr/files/files/Publications/2021/1014%20Reforme%20de%20la%20fiscalit%C3%A9%20du%20capital/fs-2021-troisieme_rapport-fiscalite_du_capital-octobre.pdf
   type: rapport
   statut: verifiee
   verifie_par: econometre
@@ -988,7 +992,11 @@
     revenu fiscal de référence les revenus du capital taxables au PFU (dividendes, plus-values mobilières et intérêts) » ; texte : « En 2018 et en 2019 les revenus du capital taxables au PFU représentent
     plus de 55 % du revenu fiscal de référence des 0,1 % les plus aisés, contre 45 % en 2017 » ; part stable depuis 2017 sous la médiane du 1 %. Source : fichiers POTE de la DGFiP. Sert à fixer le
     dénominateur (RFR) du contrôle du sommet d''IR-REC. Licence (conformite, 2026-12-14) : publication de France Stratégie (Licence Ouverte 2.0 sur son site) ; la copie vie-publique.fr (DILA) n''a pas pu être lue (page de réutilisation protégée) ;
-    OK sous conditions pour quelques valeurs avec provenance (citer l''URL officielle et la copie DILA), sans graphique ni texte ; voir docs/licenses.md.'
+    OK sous conditions pour quelques valeurs avec provenance (citer l''URL officielle et la copie DILA), sans graphique ni texte ; voir docs/licenses.md. URL officielle (verificateur-sources, 2026-12-14,
+    tâche J1-T0.2c) : lien « rapport » de la page https://www.strategie-plan.gouv.fr/publications/comite-devaluation-reformes-de-fiscalite-capital-troisieme-rapport (la version anglaise de la page n''affiche
+    pas le PDF), 4 285 134 octets, 192 pages, sha256 27feff4dd33bf2aa8e7759d914ca6f5a5d0a42a80511d1a8cd20b1631bcd4031 ; copie DILA : https://www.vie-publique.fr/files/rapport/pdf/281944.pdf (empreinte
+    ci-dessus, retéléchargée et identique). Fichiers distincts (version officielle du 16/11/2021, copie DILA du 14/10/2021), même pagination ; p. 81 (page 83 du PDF) : texte identique mot à mot et graphique
+    9 identique à l''œil ; 33 autres pages ont un texte extrait différent, non examinées.'
 - id: ofce-aurissergues-2025-revisions
   titre: L'économie française va mieux qu'on ne le pensait (billet de blog de l'OFCE, 24 novembre 2025)
   url: https://ife.eco/ofce/blog2024/fr/2025/20251124_EA/index.html
