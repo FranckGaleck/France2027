@@ -1,0 +1,58 @@
+# Paramètres du levier carbone/énergie (fiche docs/mecanismes/FIS-005.md).
+# Proposés par eco-fiscalite (tâche J1-C2a, 2026-12-14). Statut a_verifier.
+#
+# Le taux légal fiscal.energie.carbone.taux est dans l'unité euros_par_tonne_co2 (ADR 0003-A4b, point 20), qui
+# n'est pas encore dans schemas/parametre.schema.json : l'entrée est écrite en commentaire ci-dessous pour ne pas
+# casser make check. Elle est à décommenter par econometre dès que l'unité est ajoutée au schéma (architecte, devops).
+#
+# - id: fiscal.energie.carbone.taux
+#   libelle: Composante carbone des accises sur les énergies fossiles (niveau implicite des tarifs en vigueur)
+#   unite: euros_par_tonne_co2
+#   centrale: 44.6
+#   basse: 44.6
+#   haute: 44.6
+#   distribution: fixe
+#   domaine_validite: 'Euros par tonne de CO2, ≥ 0 ; pas : 0,1 €/tCO2 ; bornes du levier [0 ; 100] (FIS-005)'
+#   statut: a_verifier
+#   nature: legal
+#   millesime: 2024
+#   sources:
+#   - id: mte-guide-fiscalite-energies-2024
+#     page: 'p. 7 : composante carbone informelle de 44,6 €/tCO2 en 2018, tarifs gelés depuis'
+#   - id: mte-guide-fiscalite-energies-2026
+#     page: 'p. 8 : même historique et gel'
+#   - id: i4ce-point-climat-56-2018
+#     page: 'p. 1 : 44,6 EUR/tCO2 en 2018'
+#   mecanismes:
+#   - FIS-005
+#   verifie_par: null
+#   verifie_le: null
+#   note: 'Depuis la recodification (CIBS, 2022), la composante carbone n''est plus écrite dans la loi : 44,6 €/tCO2
+#     est le niveau implicite des tarifs gelés depuis 2018. Le levier ajoute (c − 44,6) × facteur d''émission au tarif
+#     de chaque énergie fossile.'
+#
+# Les entrées actives :
+- id: fiscal.energie.carbone.incidence.part_menages
+  libelle: Part des émissions taxées à la composante carbone qui proviennent des ménages (logement et carburants)
+  unite: part
+  centrale: 0.66
+  basse: 0.6
+  haute: 0.69
+  distribution: fixe
+  domaine_validite: Part dans [0, 1] ; structure de 2018 appliquée à la base ; hors domaine si les exonérations des entreprises
+    changent
+  statut: a_verifier
+  nature: monde
+  sources:
+  - id: cgdd-thema-tarification-carbone-2020
+    page: p. 5, tableau 1 (ménages 38,5 % des émissions) ; p. 3 (200 Mt = 63 % des émissions ; composante carbone sur 58 %
+      des émissions) ; p. 4 (25 €/tCO2 de composante carbone en moyenne)
+  mecanismes:
+  - FIS-005
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-005. Part de comptes (reglages), distribution fixe.
+    Déduite : émissions totales 200 / 0,63 ≈ 317 Mt ; ménages 0,385 × 317 ≈ 122 Mt ; centrale = 122 / (0,58 × 317 ≈ 184 Mt)
+    ≈ 0,66 ; haute = 122 / 178 Mt (assiette au taux plein, 25 × 317 / 44,6) ≈ 0,69 ; basse 0,60 : hypothèse (une partie des
+    émissions des ménages hors composante carbone, et hausse de la part des entreprises depuis la fin du gazole non routier).
+    Données 2018, métropole.'

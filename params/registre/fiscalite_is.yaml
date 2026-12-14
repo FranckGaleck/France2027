@@ -1,0 +1,69 @@
+# Paramètres de l'impôt sur les sociétés (fiche docs/mecanismes/FIS-004.md), millésime 2024.
+# Proposés par eco-fiscalite (tâche J1-C2a, 2026-12-14). Statut a_verifier. Les assiettes sont des données de
+# macro.json (ADR 0003-A4b, point 15) : voir la fiche, section « Contrat de données ».
+- id: fiscal.is.taux.normal
+  libelle: Taux normal de l'impôt sur les sociétés
+  unite: part
+  centrale: 0.25
+  basse: 0.25
+  haute: 0.25
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; taux_reduit_pme ≤ taux_normal
+    ; domaine de l''effet mécanique [0,15 ; 0,3333] (FIS-004)'
+  statut: a_verifier
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: dgfip-statistiques-39-is-2024
+    page: 'p. 2 : « Depuis 2022, le taux normal d''IS est de 25 % »'
+  mecanismes:
+  - FIS-004
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-004. Texte légal non ouvert (Légifrance refuse les
+    agents) : CGI art. 219, I (cgi-art-219), à relever par un humain ; la valeur est lue ici sur une source administrative
+    de seconde main.'
+- id: fiscal.is.taux.reduit_pme
+  libelle: Taux réduit de l'impôt sur les sociétés des PME
+  unite: part
+  centrale: 0.15
+  basse: 0.15
+  haute: 0.15
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; taux_reduit_pme ≤ taux_normal'
+  statut: a_verifier
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: dgfip-statistiques-39-is-2024
+    page: 'p. 2 : taux réduit de 15 % jusqu''à 42 500 € de bénéfice (CA < 10 M€, capital détenu à 75 % au moins par des personnes
+      physiques)'
+  mecanismes:
+  - FIS-004
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-004. Pas un levier au J1 : sert à la contrainte d''ordre
+    et au calcul de la base. Texte légal non ouvert (Légifrance refuse les agents) : CGI art. 219, I-b (cgi-art-219), à relever
+    par un humain ; la valeur est lue ici sur une source administrative de seconde main.'
+- id: fiscal.is.taux_reduit_pme.plafond_benefice
+  libelle: Plafond de bénéfice imposé au taux réduit de l'IS des PME
+  unite: euros
+  centrale: 42500
+  basse: 42500
+  haute: 42500
+  distribution: fixe
+  domaine_validite: 'Euros entiers ≥ 0 ; pas : euro (ADR 0003-A1)'
+  statut: a_verifier
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: dgfip-statistiques-39-is-2024
+    page: 'p. 2 : fraction des bénéfices jusqu''à 42 500 €'
+  mecanismes:
+  - FIS-004
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-004. Pas un levier au J1 : la base au taux réduit
+    (macro.json) est celle de ce plafond ; le modifier demanderait la distribution des bénéfices par entreprise, absente au
+    J1. Texte légal non ouvert (Légifrance refuse les agents) : CGI art. 219, I-b (cgi-art-219), à relever par un humain ;
+    la valeur est lue ici sur une source administrative de seconde main.'

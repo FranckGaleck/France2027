@@ -1,0 +1,107 @@
+# Leviers du moteur (ADR 0003-A4b, point 19 ; fiche docs/mecanismes/FIN-001.md, section « params/jeu/leviers.yaml »).
+# Auteur : eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14). Version initiale : TOUS les leviers à expose: false.
+# Seul le manager change « expose », par commit, sur proposition d'econometre (A4b, C1-5).
+#
+# EMPLACEMENT PROVISOIRE. Destination : params/jeu/leviers.yaml (A4b, point 19). Il vit ici parce que
+# tools/registres.py lit chaque fichier de params/jeu/*.yaml comme une liste de paramètres (make check échouerait).
+# À déplacer quand data-engineer aura écrit schemas/leviers.schema.json et que devops aura exclu ce fichier du
+# contrôle des paramètres (tools/leviers.py). Précédent : params/jeu/perimetre/demo.yaml.
+#
+# Champs (A4b, point 19) : id ; parametres (identifiants légaux déplacés, chacun dans un levier au plus) ; fiche ;
+# episode (identifiant ou null) ; biais (clé de texte ou null) ; etiquette ∈ {valide, calibre_non_valide,
+# effet_mecanique, simplification_de_jeu} ; expose.
+# Les identifiants de levier reprennent ceux de params/jeu/perimetre/demo.yaml.
+# Les épisodes proposés par les fiches (CSG-2018, TVA-2014, IS-2018-2022, CARBONE-2018-RENDEMENT) n'existent pas
+# encore dans validation/episodes/ : ils sont en commentaire, et « episode » vaut null jusqu'à leur création.
+- id: csg
+  parametres:
+    - fiscal.csg.taux.activite
+    - fiscal.csg.taux.remplacement.pension_normal
+    - fiscal.csg.taux.remplacement.pension_median
+    - fiscal.csg.taux.remplacement.pension_reduit
+    - fiscal.csg.taux.remplacement.chomage
+    - fiscal.csg.taux.patrimoine_placements
+  fiche: FIS-002
+  episode: null          # proposé : CSG-2018 (FIS-002)
+  biais: null
+  etiquette: effet_mecanique
+  expose: false
+
+- id: tva_taux_normal
+  parametres:
+    - fiscal.tva.taux.normal
+  fiche: FIS-003
+  episode: null          # proposé : TVA-2014 (FIS-003)
+  biais: null
+  etiquette: effet_mecanique
+  expose: false
+
+- id: impot_societes
+  parametres:
+    - fiscal.is.taux.normal
+    - fiscal.is.taux.reduit_pme
+  fiche: FIS-004
+  episode: null          # proposé : IS-2018-2022 (FIS-004)
+  biais: null
+  etiquette: effet_mecanique
+  expose: false
+
+- id: accises_energie_carbone
+  parametres:
+    - fiscal.energie.carbone.taux   # en commentaire dans params/registre/fiscalite_energie.yaml tant que l'unité manque
+  fiche: FIS-005
+  episode: null          # proposé : CARBONE-2018-RENDEMENT (rendement seul) ; CARBONE-2018 au J2
+  biais: levier.biais.emissions_fixes   # « les émissions ne réagissent pas au prix » (A4b, point 20) ; texte à écrire dans content/ (narrative-designer)
+  etiquette: effet_mecanique
+  expose: false
+
+- id: bareme_ir
+  parametres:
+    - fiscal.ir.bareme.tranche_1.seuil
+    - fiscal.ir.bareme.tranche_1.taux
+    - fiscal.ir.bareme.tranche_2.seuil
+    - fiscal.ir.bareme.tranche_2.taux
+    - fiscal.ir.bareme.tranche_3.seuil
+    - fiscal.ir.bareme.tranche_3.taux
+    - fiscal.ir.bareme.tranche_4.seuil
+    - fiscal.ir.bareme.tranche_4.taux
+    - fiscal.ir.bareme.tranche_5.seuil
+    - fiscal.ir.bareme.tranche_5.taux
+  fiche: FIS-001
+  episode: IR-2020
+  biais: null            # condition R1 : exposé seulement avec IR-REC vert ou biais affiché
+  etiquette: effet_mecanique
+  expose: false
+
+- id: indexation_baremes_prestations
+  parametres:            # liste à compléter par les fiches SOC- (prestations) ; barème de l'IR et pensions exclus (demo.yaml)
+    - fiscal.csg.pensions.exoneration.seuil_rfr_une_part
+    - fiscal.csg.pensions.exoneration.majoration_demi_part
+  fiche: FIS-002
+  episode: null
+  biais: null
+  etiquette: effet_mecanique
+  expose: false
+
+- id: emploi_public
+  parametres:
+    - fin.depense.remunerations.facteur_volume
+  fiche: FIN-001
+  episode: null
+  biais: null
+  etiquette: effet_mecanique
+  expose: false
+
+- id: investissement_public
+  parametres:
+    - fin.depense.investissement.facteur_volume
+  fiche: FIN-001
+  episode: null
+  biais: null
+  etiquette: effet_mecanique
+  expose: false
+
+# Leviers de la démo sans paramètre légal inscrit à ce jour (fiche à écrire) : allegements_cotisations_patronales
+# (TRA-001), minima_sociaux (SOC-), retraites (RET-), impot_fortune (FIS-). Ils seront ajoutés avec leurs paramètres.
+# Les facteurs fin.depense.{achats, pensions, transferts_actifs, autres}.facteur_volume n'appartiennent à aucun
+# levier de la démo.

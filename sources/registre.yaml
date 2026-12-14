@@ -1883,3 +1883,348 @@
     conditions que bce-taux-directeurs. Cité par MAC-001 (proposition de prime de risque pour FIN-001).
   auteurs: Banque centrale européenne
   annee: 2026
+- id: insee-impots-comptes-nationaux-2024
+  titre: 'Insee, « Impôts. Données annuelles de 1995 à 2025 » (comptes nationaux annuels, base 2020)'
+  url: https://www.insee.fr/fr/statistiques/2381408
+  type: donnees
+  licence: Licence Ouverte Etalab 2.0
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14), page lue par l''outil de lecture web : tableau « Impôts », en Md€, paru le 28/08/2026 ; 2024 en données semi-définitives.
+    Valeurs 2024 relevées : TVA 207,8 ; accises sur les produits énergétiques (TICPE) 30,2 ; CSG 153,1 (hors CSG sur les jeux) ; CRDS 9,1 ; IRPP avant crédits 96,0 ; IS avant crédits 68,0.
+    Sert aux recettes observées de l''année de base des fiches FIS-002 à FIS-005. À ouvrir par verificateur-sources (valeurs et date de parution).'
+  auteurs: Insee
+  annee: 2026
+- id: repss-financement-placss-2024
+  titre: 'Rapport d''évaluation des politiques de sécurité sociale, annexe 1 « Financement », projet de loi d''approbation des comptes de la sécurité sociale 2024'
+  url: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/922276/file/PLACSS%202024%20Annexe%201%20-%20REPSS%20Financement%202025.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14), PDF téléchargé et lu (SHA-256 c582bca3e9dc3bfbe791a479c7ad4a73cb8f2798f3598aa4080e8d010cc4f04f). Pagination imprimée = page du PDF − 2.
+    p. 31 (PDF 33), § 1.4.1 et graphique 1 : valeur d''un point de CSG en 2024 = 17,6 Md€ (16,9 Md€ en 2023) ; revenus d''activité 67,0 % du rendement, remplacement 21,5 %, patrimoine et placement
+    10,9 %, jeux 0,6 % ; étiquettes du graphique 1 : activité 11,8 ; remplacement 3,8 ; jeux 0,1 Md€ (l''étiquette patrimoine est illisible dans le texte extrait : 1,9 Md€ par différence, à lire sur
+    le graphique). p. 32 (PDF 34) : méthode (rendement constaté augmenté des exonérations, rapporté au taux en vigueur). p. 24 (PDF 26) : taux de CSG sur les revenus d''activité de 9,2 % en 2024.
+    p. 29 (PDF 31) : prélèvements sur les revenus du capital depuis 2018 = CRDS 0,5 %, CSG 9,2 %, prélèvement de solidarité 7,5 %. p. 57 (PDF 59) : recettes de CSG du régime général 128,2 Md€ en 2024.'
+  auteurs: Direction de la sécurité sociale
+  annee: 2025
+- id: service-public-f2971-csg-crds
+  titre: 'Service-public.gouv.fr, fiche F2971 « CSG et CRDS sur les revenus d''activité et de remplacement »'
+  url: https://www.service-public.gouv.fr/particuliers/vosdroits/F2971
+  type: autre
+  licence: Licence Ouverte Etalab 2.0
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14), page lue par l''outil de lecture web (« Vérifié le 01 décembre 2026 », DILA). Taux : salaires 9,2 % (déductible 6,8 %), assiette 98,25 % du brut
+    jusqu''à 192 240 € ; allocations chômage 6,2 % (réduit 3,8 %) ; indemnités journalières 6,2 % ; pensions 0 / 3,8 % / 6,6 % / 8,3 % (déductible 0 / 3,8 / 4,2 / 5,9 %). Seuils de RFR 2024 (taux de
+    2026) pour les pensions, 1 part : exonération jusqu''à 13 048 € ; 2 parts : jusqu''à 20 016 €. Références citées : CSS art. L136-1 à L136-5 et L136-8 ; CGI art. 154 quinquies ; BOI-RSA-BASE-30-30.
+    Source de seconde main (synthèse administrative) : la valeur légale se vérifie sur le CSS (css-art-l136-8).'
+  auteurs: Direction de l'information légale et administrative
+  annee: 2026
+- id: css-art-l136-8
+  titre: 'Code de la sécurité sociale, article L136-8 (taux de la contribution sociale généralisée), versions applicables en 2024 et en 2026'
+  url: https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006073189/
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14). Non ouvert : Légifrance refuse l''accès automatisé ; aucun identifiant LEGIARTI n''est relevé. Relevé à faire par un humain : taux du I (1° activité,
+    2° patrimoine et placements), du II (remplacement) et du III (pensions, seuils de RFR), versions en vigueur au 1er janvier 2024 et au 1er janvier 2026 (modification par l''article 12 de la LFSS pour 2026).'
+  auteurs: République française
+- id: lfss-2026-art-12
+  titre: 'Loi de financement de la sécurité sociale pour 2026, article 12 (CSG sur les revenus du patrimoine et les produits de placement portée de 9,2 % à 10,6 %)'
+  url: https://www.legifrance.gouv.fr/
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14) d''après des sources secondaires (cabinets, presse) repérées par recherche web : taux de 10,6 % sur les revenus du patrimoine (imposition des
+    revenus 2025) et les produits de placement (à compter du 1er janvier 2026), taux de 9,2 % maintenu pour une liste limitative (L136-8, IV). Texte non ouvert : numéro de la loi, article et JORFTEXT à
+    relever par un humain sur Légifrance. Sert seulement à la variante 2026 de FIS-002, pas à une valeur du registre.'
+  auteurs: Parlement
+- id: dgfip-statistiques-37-tva-2024
+  titre: 'DGFiP Statistiques n° 37, « La TVA économique augmente de 1,1 % en 2024 », septembre 2025 (et classeur de données)'
+  url: https://www.impots.gouv.fr/dgfip-statistiques-la-tva-economique-augmente-de-11-en-2024
+  type: donnees
+  licence: Licence Ouverte Etalab 2.0
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14). PDF (SHA-256 16e34932647e399304450655ea8ba6029166b0fa7be3e8d1f32ffe93ac9eb62a) et classeur (SHA-256
+    454b74964e8c736b74eedd59ad94f3ba5e9eef1b3596c80a5dfe8cdff42bad8f) téléchargés et lus. p. 1, tableau 1 : TVA économique totale 2024 = 209 Md€ ; TVA collectée 938, déductible hors reports 735 Md€.
+    p. 3, tableau 3 « Évolution des bases de TVA par taux » (chiffre d''affaires taxable, brut) : taux normal 20 % 3 988 Md€ (71,4 %) ; 10 % 312 ; 5,5 % 848 ; 2,1 % 126 ; produits pétroliers
+    France continentale 20 % 72 ; importations taux normal 20 % 145 Md€. Taux légaux lisibles dans le tableau 3 : 20 %, 10 %, 5,5 %, 2,1 %.'
+  auteurs: DGFiP
+  annee: 2025
+- id: igf-2025-e-067-03-tva
+  titre: 'Inspection générale des finances, rapport n° 2025-E-067-03, « Dynamique des recettes de TVA et écarts de prévision », janvier 2026'
+  url: https://www.vie-publique.fr/files/rapport/pdf/302096.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14), PDF téléchargé et lu (SHA-256 a92dc400a02f140128ec722cf6d45af0d94234d006080037a6bcbbc18fe9c035). Pagination imprimée = page du PDF − 4.
+    p. 1 (PDF 5) : recettes nettes de TVA 207,8 Md€ en 2024 en comptabilité nationale. p. 7 (PDF 11), graphique 7 (repris du Trésor-Éco n° 371) : TVA nette théorique 2022 = 212,3 Md€, dont ménages
+    138,1 (65 % ; consommation finale 119,2, investissement 18,9), entreprises 41,1 (19 %), administrations publiques 30,0 (14 %), associations 3,1 (1 %). Encadré 1 (p. 7) : le modèle de la DG Trésor
+    sert à chiffrer le rendement du point de TVA (valeur non reprise dans le rapport).'
+  auteurs: Lefevre, Saleille, Bennaceur, Feuillade, Videira, Charlet (IGF)
+  annee: 2026
+- id: tresor-eco-371-tva-2025
+  titre: 'DG Trésor, Trésor-Éco n° 371, « Analyse de la composition des recettes de TVA », septembre 2025'
+  url: https://www.tresor.economie.gouv.fr/Articles/2025/09/25/analyse-de-la-composition-des-recettes-de-tva
+  type: article
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14). NON OUVERTE : le site de la DG Trésor coupe la connexion aux agents (deux essais, ECONNRESET) ; rien n''a été contourné. Valeurs vues
+    seulement dans un extrait de moteur de recherche, à relever par un humain avec le tableau : rendement net d''un point de taux normal ≈ 7,5 Md€ (2025) ; d''un point sur tous les taux ≈ 11,4 Md€.
+    Préciser aussi le sens de « net » (net des remboursements ? net de la TVA payée par les administrations ?).'
+  auteurs: DG Trésor
+  annee: 2025
+- id: bofip-boi-tva-liq-20
+  titre: 'BOFiP, BOI-TVA-LIQ-20 « TVA - Liquidation - Taux normal » (taux de 20 %, CGI art. 278)'
+  url: https://bofip.impots.gouv.fr/doctrine/BOI-TVA-LIQ-20
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14) d''après une recherche web : « Il est fixé à 20 % pour la France métropolitaine et la Corse (CGI, art. 278) » (version BOI-TVA-LIQ-20-20140919).
+    Version en vigueur en 2024 et paragraphe à relever par verificateur-sources.'
+  auteurs: DGFiP
+- id: cgi-art-278
+  titre: 'Code général des impôts, article 278 (taux normal de la TVA), et articles 278-0 bis et 279 (taux réduits), versions applicables en 2024'
+  url: https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006069577/
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14). Non ouvert : Légifrance refuse l''accès automatisé. Relevé à faire par un humain : art. 278 (20 %), 279 (10 %), 278-0 bis (5,5 %), versions
+    en vigueur au 1er janvier 2024.'
+  auteurs: République française
+- id: directive-2006-112-ce
+  titre: 'Directive 2006/112/CE du Conseil du 28 novembre 2006 relative au système commun de TVA, article 97 (taux normal d''au moins 15 %)'
+  url: https://eur-lex.europa.eu/eli/dir/2006/112/oj
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14) pour la borne basse du levier TVA (taux normal ≥ 15 %). Texte non ouvert ; version consolidée et article à relever par verificateur-sources
+    (et institutions-ue).'
+  auteurs: Conseil de l'Union européenne
+  annee: 2006
+- id: dgfip-statistiques-39-is-2024
+  titre: 'DGFiP Statistiques n° 39, « L''impôt sur le bénéfice 2024 des entreprises », septembre 2025 (et classeur de données)'
+  url: https://www.impots.gouv.fr/dgfip-statistiques-limpot-sur-le-benefice-2024-des-entreprises
+  type: donnees
+  licence: Licence Ouverte Etalab 2.0
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14). PDF (SHA-256 8b474509c70e1fc36035380d5adc25bcec54cf9fc535697c79494a6348252859) et classeur (SHA-256
+    9637d62fc2f33c36bad5999025e8b077799ab23d5e6630039d1e0f3c4ab82308) téléchargés et lus ; auteurs Arnal, Catala, Letourneux. p. 2 : taux normal de 25 % depuis 2022 ; taux réduit de 15 % jusqu''à
+    42 500 € de bénéfice (CA < 10 M€, capital détenu à 75 % au moins par des personnes physiques) ; IS brut 2024 = 69 Md€. p. 3 : contribution sociale 3,3 % de l''IS brut après abattement de 763 000 €
+    (hors étude) ; IS net provisoire 2024 = 62,6 Md€ ; base des autres taux réduits (plus-values, brevets) 56 Md€, hors étude. Classeur, feuille « Graphique 2 », colonne 2024 : bénéfice imposable à
+    25 % = 253,53 Md€ ; à 15 % = 30,12 Md€ ; déficits −111,91 Md€ ; taux moyen 24,26 %. Données provisoires (N+9 mois, extrapolées, encadré 1).'
+  auteurs: DGFiP
+  annee: 2025
+- id: cgi-art-219
+  titre: 'Code général des impôts, article 219 (taux de l''impôt sur les sociétés), et article 235 ter ZC (contribution sociale sur l''IS), versions applicables en 2024'
+  url: https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006069577/
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14). Non ouvert : Légifrance refuse l''accès automatisé. Relevé à faire par un humain : art. 219, I (25 %) et I-b (15 % jusqu''à 42 500 €),
+    art. 235 ter ZC (3,3 %, abattement de 763 000 €), versions en vigueur pour les exercices 2024 ; contribution exceptionnelle sur les bénéfices des grandes entreprises (LFI 2025) pour la variante 2025.'
+  auteurs: République française
+- id: directive-ue-2022-2523
+  titre: 'Directive (UE) 2022/2523 du Conseil du 14 décembre 2022 visant à assurer un niveau minimum d''imposition mondial pour les groupes (Pilier 2), taux minimum effectif de 15 %'
+  url: https://eur-lex.europa.eu/eli/dir/2022/2523/oj
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14) pour le domaine de validité du levier IS (au-dessous de 15 %, l''impôt complémentaire reprend l''écart pour les groupes d''au moins
+    750 M€ de chiffre d''affaires). Texte non ouvert ; article à relever par verificateur-sources (et eco-europe).'
+  auteurs: Conseil de l'Union européenne
+  annee: 2022
+- id: insee-dt-2025-18-is
+  titre: 'Arnal, Di Nallo, Martin, « La réforme du taux statutaire de l''impôt sur les sociétés », Insee, document de travail n° 2025-18, septembre 2025'
+  url: https://www.insee.fr/fr/statistiques/8635773
+  type: article
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14) comme source de l''épisode proposé IS-2018-2022 et du contrôle de rendement indépendant de l''IS. Seul le résumé a été lu (taux normal de
+    33 1/3 % à 25 % entre 2016 et 2022 ; taux implicite brut des entreprises marchandes de 20,7 % en 2016 à 17,5 % en 2022). Coût budgétaire et tableaux à relever par econometre dans le PDF.'
+  auteurs: Arnal, Di Nallo, Martin
+  annee: 2025
+- id: i4ce-point-climat-56-2018
+  titre: 'I4CE, Point climat n° 56, « La composante carbone en France : fonctionnement, revenus et exonérations », octobre 2018'
+  url: https://www.i4ce.org/wp-content/uploads/2022/07/0326-i4ce2924-PC56-ContribuClimatEnergieFrance_V5-1.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14), PDF téléchargé et lu (SHA-256 cc99dbc89be702b8385c32a08e761d246e513c66c8649ff8c54860308a739dfb) ; auteurs Rogissart, Postic, Grimault.
+    p. 1 : composante carbone 44,6 €/tCO2 en 2018 ; recettes de la composante 5,4 Md€ en 2017. p. 2 : 22 €/tCO2 en 2016, puis +8,5 €/tCO2 par an (soit 30,5 € en 2017). p. 3 : la hausse de la
+    trajectoire « devrait générer 2,7 milliards d''euros de revenus supplémentaires pour l''État en 2018 » ; avec la convergence gazole-essence, +3,7 Md€ de TICPE (PLF 2018).'
+  auteurs: Rogissart, Postic, Grimault
+  annee: 2018
+- id: cgdd-thema-tarification-carbone-2020
+  titre: 'CGDD, Théma Essentiel, « La tarification du carbone est-elle alignée avec nos objectifs climatiques ? », mai 2020'
+  url: https://www.notre-environnement.gouv.fr/IMG/pdf/thema_essentiel_fiscalite_carbone_cgdd_mai2020.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14), PDF téléchargé et lu (SHA-256 dd9481afd0d369f39539613df096299356708478d331a42addf8dce59379aaeb). Données 2018, modèle Elfe, métropole.
+    p. 3 : composante carbone couvrant 58 % des émissions de CO2 ; note du graphique 2 : 200 MtCO2 = 63 % des émissions issues de la consommation d''énergies fossiles. p. 4 : tarification effective
+    moyenne 111 €/tCO2, « dont 25 €/tCO2 au titre de la composante carbone en moyenne ». p. 5, tableau 1 : part des émissions des ménages 38,5 % (résidentiel 14,4 %, transport 24,1 %), entreprises 61,5 %.'
+  auteurs: Commissariat général au développement durable
+  annee: 2020
+- id: mte-guide-fiscalite-energies-2024
+  titre: 'Ministère de la transition écologique, « Guide 2024 sur la fiscalité des énergies »'
+  url: https://connaissancedesenergies.org/sites/connaissancedesenergies.org/files/pdf-actualites/Guide%202024%20sur%20fiscalit%C3%A9%20des%20%C3%A9nergies.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14), PDF téléchargé et lu (SHA-256 c1b386e3f21fbe487632e0ffb49916b4b92198c617d349a53c15b53c275ed714). Copie hébergée par
+    connaissancedesenergies.org : à rattacher à l''original ministériel par verificateur-sources. p. 7 : composante carbone « informelle » (LFI 2014, art. 32) de 7, 14,5, 22, 30,5 et 44,6 €/tCO2 de 2014
+    à 2018 ; gel des tarifs de l''accise aux niveaux de 2018 après l''automne 2018.'
+  auteurs: Ministère de la transition écologique (DGEC)
+  annee: 2024
+- id: mte-guide-fiscalite-energies-2026
+  titre: 'Ministère de la transition écologique, « Guide 2026 sur la fiscalité des énergies »'
+  url: https://www.ecologie.gouv.fr/sites/default/files/documents/Guide%202026%20sur%20fiscalit%C3%A9%20des%20%C3%A9nergies.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14), PDF téléchargé et lu (SHA-256 c89da0259490e26057140e291d974b7e0a267805cfe96e5d6f4a8ca5d81420f2) ; à jour de la LFI pour 2026.
+    p. 8 : même historique de la composante carbone et gel. p. 22 (tableau L. 312-35 du CIBS) : tarifs normaux 2024 gazoles 59,40 €/MWh, essences 76,826 €/MWh. p. 30 : accise sur les produits
+    pétroliers, exécution 2024 (voies et moyens tome 1) : accise brute totale 31,6 Md€, transfert aux collectivités −11,9, accise nette État 16,0 Md€ ; accise sur les gaz naturels 2 739 M€ en 2024.'
+  auteurs: Ministère de la transition écologique (DGEC)
+  annee: 2026
+- id: sdes-chiffres-cles-climat-2026
+  titre: 'SDES, Chiffres clés du climat, édition 2026, fiche « La tarification du carbone dans le monde »'
+  url: https://www.statistiques.developpement-durable.gouv.fr/edition-numerique/chiffres-cles-du-climat/fr/19-la-tarification-du-carbone-dans
+  type: donnees
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14), page lue par l''outil de lecture web : la taxe carbone française (44,6 €/tCO2e) « couvre 41 % des émissions » (année non précisée).
+    Sert à la borne basse de l''assiette du levier carbone.'
+  auteurs: SDES
+  annee: 2026
+- id: insee-bdf-2017-depenses
+  titre: 'Insee Résultats, « Les dépenses des ménages en France en 2017 », enquête Budget de famille (tableau TF106, dépenses annuelles moyennes selon le niveau de vie)'
+  url: https://www.insee.fr/fr/statistiques/4648335
+  type: donnees
+  licence: Licence Ouverte Etalab 2.0
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14), page lue par l''outil de lecture web : paru le 15/09/2020 ; TF106 (csv, xlsx) ; nomenclature détaillée avec les postes 045
+    « Électricité, gaz et autres combustibles » et 0722 « Carburants et lubrifiants ». Découpage (déciles ou quintiles) et champ (France ou métropole) à confirmer par data-engineer à l''ouverture du fichier.'
+  auteurs: Insee
+  annee: 2020
+- id: labandeira-labeaga-lopez-otero-2017
+  titre: 'Labandeira, Labeaga, López-Otero, « A meta-analysis on the price elasticity of energy demand », Energy Policy 102, 2017, p. 549-568'
+  url: https://doi.org/10.1016/j.enpol.2017.01.002
+  type: article
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14) pour la fourchette de l''élasticité-prix de la demande d''énergie (comportement non codé au J1). Non ouverte : valeurs et tableaux à relever
+    par verificateur-sources ; élasticité étrangère et multi-pays, facteur de transposition à fixer.'
+  auteurs: Labandeira, Labeaga, López-Otero
+  annee: 2017
+- id: insee-comptes-apu-2025
+  titre: 'Insee, « Dépenses et recettes des administrations publiques en 2025 », comptes nationaux annuels base 2020, tableaux 3.201 à 3.215'
+  url: https://www.insee.fr/fr/statistiques/8988845
+  type: donnees
+  licence: Licence Ouverte Etalab 2.0
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposée par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), classeurs téléchargés et lus (paru le 28/08/2026 ; 2024 semi-définitif, 2025 provisoire). En Md€.
+    t_3201_fr.xlsx (SHA-256 487d4299a5bac8d616000952fd012a0eb6d251a3586508165fc37d64a73a397a), APU consolidées, 2024 puis 2025 : total des dépenses 1 672,6 ; 1 714,1 ; rémunérations (D1)
+    363,0 ; 370,0 ; consommation intermédiaire (P2) 162,4 ; 163,5 ; transferts sociaux en nature marchands (D632) 183,7 ; 190,1 ; prestations sociales en espèces (D62) 563,7 ; 580,9 ;
+    subventions (D3) 57,5 ; 56,5 ; autres transferts courants (D7 hors D73) 93,5 ; 94,0 ; transferts en capital (D9p) 42,1 ; 41,5 ; FBCF (P51g) 127,5 ; 132,2 ; autres acquisitions
+    d''actifs non financiers 5,0 ; 5,5 ; intérêts (D41) 60,1 ; 65,7 ; autres impôts sur la production (D29) 13,7 ; 13,9 ; total des recettes 1 503,5 ; 1 562,5 ; besoin de financement
+    (B9NF) −169,1 ; −151,6. t_3203_fr.xlsx (SHA-256 3ecbd58498ac7ae6db91af4d357fc46579c5dec2ace46b26270442df0e951708), État : B9NF −151,1 ; −128,1 ; intérêts 45,8 ; 52,5.
+    t_3212_fr.xlsx (SHA-256 6d384593ca748741641802a9a0c4c39be8db49432d8726cc16a5f58f14fea9db), ASSO : B9NF +1,1 ; −5,8 ; intérêts 6,0 ; 5,7. t_3205_fr.xlsx (SHA-256
+    8a9f601ebfe07b23300b5b0eb4fa6d1a35e7a8690ca69dcb1b935384fd15e1df), APUL : B9NF −17,8 ; −15,6 ; intérêts 7,4 ; 6,7. t_3215_fr.xlsx (SHA-256
+    e797d519dd7a7e1a226f56bb79d8102d02f9aa3171eb7ceb53f573946396154a) : dépenses et recettes par sous-secteur, non consolidées entre sous-secteurs. Sert aux comptes de départ de FIN-001.'
+  auteurs: Insee
+  annee: 2026
+- id: insee-impots-categorie-2025
+  titre: 'Insee, tableau 3.217 « Principaux impôts par catégorie », comptes nationaux annuels base 2020 (édition 2025)'
+  url: https://www.insee.fr/fr/statistiques/fichier/8988845/t_3217_fr.xlsx
+  type: donnees
+  licence: Licence Ouverte Etalab 2.0
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposée par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), classeur téléchargé et lu (SHA-256 589b94cf953d0fdb6e07b123dcadfd11b831e866096ec0cfb0911d62ae432790). En Md€, 2024 puis 2025 :
+    TVA (D211) 207,75 ; 208,82 ; TICPE 30,19 ; 30,46 ; accise sur le gaz naturel 3,18 ; 3,40 ; CSG 153,15 ; 156,58 ; IRPP avant crédits 96,02 ; 103,63 ; IS avant crédits 67,95 ; 69,47 ;
+    cotisations sociales effectives 432,39 ; 446,33 ; prélèvements obligatoires 1 254,02 ; 1 305,07 (42,72 % et 43,63 % du PIB). Sert au contrôle des recettes de départ de FIN-001.'
+  auteurs: Insee
+  annee: 2026
+- id: insee-depenses-fonction-2025
+  titre: 'Insee, « Dépenses des administrations publiques ventilées par fonction en 2025 », tableau 3.301, comptes nationaux annuels base 2020'
+  url: https://www.insee.fr/fr/statistiques/8988847
+  type: donnees
+  licence: Licence Ouverte Etalab 2.0
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposée par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), classeur t_3301_fr.xlsx téléchargé et lu (SHA-256 85d7904d60819cc582ec7bae8c78c84a7a2047ab640401e799b40734077a6fcd). En Md€,
+    lignes « Prestations sociales autres que transferts sociaux en nature (D62) », 2024 puis 2025 : total 563,7 ; 580,9 ; fonction 10.2 Vieillesse 362,4 ; 374,7 ; fonction 10.3 Survivants
+    40,3 ; 41,1 ; fonction 10.5 Chômage 40,9 ; 40,8. Sert à séparer les pensions (10.2 + 10.3) et les allocations chômage (10.5) des autres transferts aux actifs dans la dépense typée de FIN-001.'
+  auteurs: Insee
+  annee: 2026
+- id: insee-dette-maastricht-sous-secteur
+  titre: 'Insee, « Dette des administrations publiques au sens de Maastricht par sous-secteur. Données annuelles de 1978 à 2025 »'
+  url: https://www.insee.fr/fr/statistiques/2830192
+  type: donnees
+  licence: Licence Ouverte Etalab 2.0
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposée par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), page lue par l''outil de lecture web (paru le 28/08/2026). En Md€, fin 2023 ; 2024 (sd) ; 2025 (p) : État 2 516,2 ;
+    2 686,5 ; 2 822,7 ; ODAC 73,0 ; 69,6 ; 69,0 ; APUL 248,5 ; 262,6 ; 275,7 ; ASSO 265,5 ; 287,4 ; 292,6 ; ensemble 3 103,2 ; 3 306,1 ; 3 460,1, soit 109,5 ; 112,6 ; 115,7 % du PIB.
+    Sert à la dette de départ et au taux apparent de FIN-001.'
+  auteurs: Insee
+  annee: 2026
+- id: imf-wp-10-184-baldacci-kumar
+  titre: 'Baldacci E. et Kumar M. S., « Fiscal Deficits, Public Debt, and Sovereign Bond Yields », IMF Working Paper WP/10/184, août 2010'
+  url: https://www.imf.org/external/pubs/ft/wp/2010/wp10184.pdf
+  type: article
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposée par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), PDF téléchargé et lu (SHA-256 1b68b6058b410114913fbe7ebf6375ee59e92a092bd8405889c0da62cdbc2328). Pagination imprimée =
+    page du PDF − 1. Panel de 31 économies avancées et émergentes, 1980-2008, taux à 10 ans (niveaux, pas écarts). p. 13 (PDF 14), tableau 2 colonne 1 : + 1 point de déficit = + 17 points de
+    base ; p. 14 (PDF 15) : + 1 point de dette (variation) = environ + 5 points de base ; p. 16 (PDF 17) : élasticités directes à la dette de 3 à 5 points de base ; p. 17 (PDF 18) :
+    simulation = 3 à 4 points de base par point de dette ; p. 7 (PDF 8), note 12 : Reinhart et Sack, 9 pb (OCDE) et 12 pb (G7) par point de déficit ; déficit initial > 2 % du PIB : + 14 points de base ; dette initiale > 60 % du PIB : + 6 points de base. Élasticité
+    multi-pays : facteur de transposition explicite dans FIN-001.'
+  auteurs: Baldacci, Kumar
+  annee: 2010
+- id: aft-bulletin-mensuel-2026-07
+  titre: 'Agence France Trésor, Bulletin mensuel n° 434, juillet 2026'
+  url: https://www.aft.gouv.fr/files/medias-aft/7_Publications/7.2_BM/434_Bulletin%20mensuel%20juillet%202026.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposée par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14). Non ouverte : le site renvoie HTTP 403 aux agents (non contourné). Valeurs lues dans l''extrait du moteur de recherche
+    seulement, à relever par un humain avec la page : durée de vie moyenne de la dette négociable de l''État = 8 ans et 168 jours fin 2023, 8 ans et 172 jours fin 2024, 8 ans et 184 jours
+    fin 2025 ; encours de la dette négociable fin 2025 = 2 737 Md€. Sert à fin.dette.maturite_moyenne (FIN-001).'
+  auteurs: Agence France Trésor
+  annee: 2026
