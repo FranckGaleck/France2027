@@ -196,8 +196,16 @@ mod tests {
             let e = Graine::depuis_texte(t).unwrap_err();
             assert_eq!(e.code(), "GRAINE_INVALIDE", "{t}");
         }
-        assert!(Graine::depuis_u64(GRAINE_MAX + 1).is_err());
-        assert!(postcard::from_bytes::<Graine>(&postcard::to_allocvec(&(GRAINE_MAX + 1)).unwrap()).is_err());
+        assert_eq!(
+            Graine::depuis_u64(GRAINE_MAX + 1),
+            Err(ErreurMoteur::GraineInvalide {
+                detail: format!("{} dépasse 2^40 − 1 = {GRAINE_MAX}", GRAINE_MAX + 1)
+            })
+        );
+        assert_eq!(
+            postcard::from_bytes::<Graine>(&postcard::to_allocvec(&(GRAINE_MAX + 1)).unwrap()),
+            Err(postcard::Error::SerdeDeCustom)
+        );
     }
 
     #[test]

@@ -359,9 +359,16 @@ def test_cas_c15_c16():
     assert (c16["ir_avant_decote_euros"], c16["ir_droits_simples_euros"]) == (6, 0)
 
 
-@pytest.mark.skipif(not MENAGES_JEU.exists(), reason="data/jeu/menages.json pas encore produit (data-scientist)")
 def test_paquet_de_jeu_agregats_non_nuls():
-    """Le paquet de jeu complet se charge et donne des agrégats de FIS-001 non nuls pour chaque territoire."""
+    """Le paquet de jeu complet se charge et donne des agrégats de FIS-001 non nuls pour chaque territoire.
+
+    Sans `data/jeu/menages.json`, le test est sauté, sauf si `F2027_EXIGER_MOTEUR=1` (CI, `make test`) : il
+    échoue alors, comme les autres tests du moteur.
+    """
+    if not MENAGES_JEU.exists():
+        if os.environ.get("F2027_EXIGER_MOTEUR") == "1":
+            pytest.fail(f"{MENAGES_JEU.relative_to(RACINE)} absent alors que F2027_EXIGER_MOTEUR=1")
+        pytest.skip("data/jeu/menages.json absent (pipeline de population non lancé)")
     partie = moteur.Partie(MENAGES_JEU.read_bytes(), PARAMS_JEU.read_bytes(), TERRITOIRES_JEU.read_bytes(), 1)
     territoires = json.loads(partie.agregats_territoires())
     assert len(territoires) == 14

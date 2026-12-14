@@ -423,7 +423,13 @@ mod tests {
             s.iter().map(Valeur::brute).collect::<Vec<_>>(),
             vec![0.0, 0.1, 0.3]
         );
-        assert!(t.serie_indexee("b.trou.tranche_", ".taux").is_err());
+        assert_eq!(
+            t.serie_indexee("b.trou.tranche_", ".taux"),
+            Err(ErreurMoteur::donnees(
+                "params.json",
+                "série b.trou.tranche_<k>.taux : indice 2 manquant"
+            ))
+        );
         assert!(t.serie_indexee("c.absente.", ".taux").unwrap().is_empty());
     }
 

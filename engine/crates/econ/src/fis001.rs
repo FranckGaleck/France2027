@@ -868,82 +868,243 @@ mod tests {
 
     #[test]
     fn foyers_refuses() {
-        let ok = Foyer {
-            nb_enfants_charge: 1,
-            parent_isole: true,
+        let seul = Foyer::default;
+        let couple = || Foyer {
+            situation: Situation::MariePacse,
             ..Foyer::default()
         };
-        assert!(ok.verifier(false).is_ok());
-        assert!(ok.verifier(true).is_err());
-        let cas = [
-            Foyer {
-                parent_isole: true,
-                ..Foyer::default()
-            },
-            Foyer {
-                situation: Situation::MariePacse,
-                nb_enfants_charge: 1,
-                parent_isole: true,
-                ..Foyer::default()
-            },
-            Foyer {
-                nb_enfants_charge: 1,
-                parent_isole: true,
-                ancien_parent_isole: true,
-                ..Foyer::default()
-            },
-            Foyer {
-                nb_enfants_charge: 1,
-                ancien_parent_isole: true,
-                ..Foyer::default()
-            },
-            Foyer {
-                situation: Situation::MariePacse,
-                ancien_parent_isole: true,
-                ..Foyer::default()
-            },
-            Foyer {
-                nb_enfants_charge: 13,
-                ..Foyer::default()
-            },
-            Foyer {
-                nb_declarants_65_ans_ou_plus: 2,
-                ..Foyer::default()
-            },
-            Foyer {
-                salaires: [0, 1],
-                ..Foyer::default()
-            },
-            Foyer {
-                pensions: [-1, 0],
-                ..Foyer::default()
-            },
-            Foyer {
-                charges_deductibles: -1,
-                ..Foyer::default()
-            },
-            Foyer {
-                autres_revenus_nets: MONTANT_ENTREE_MAX + 1,
-                ..Foyer::default()
-            },
-            Foyer {
-                zone: Zone::GuyaneMayotte,
-                ..Foyer::default()
-            },
+        // Un foyer invalide par règle, et la raison exacte attendue ; le drapeau est l'outre-mer du territoire.
+        let cas: Vec<(Foyer, bool, &str)> = vec![
+            (
+                Foyer {
+                    nb_enfants_charge: 13,
+                    ..seul()
+                },
+                false,
+                "nb_enfants_charge = 13 hors de 0 à 12",
+            ),
+            (
+                Foyer {
+                    nb_enfants_charge: -1,
+                    ..seul()
+                },
+                false,
+                "nb_enfants_charge = -1 hors de 0 à 12",
+            ),
+            (
+                Foyer {
+                    nb_declarants_65_ans_ou_plus: 2,
+                    ..seul()
+                },
+                false,
+                "nb_declarants_65_ans_ou_plus = 2 hors de 0 à 1",
+            ),
+            (
+                Foyer {
+                    nb_declarants_65_ans_ou_plus: 3,
+                    ..couple()
+                },
+                false,
+                "nb_declarants_65_ans_ou_plus = 3 hors de 0 à 2",
+            ),
+            (
+                Foyer {
+                    nb_enfants_charge: 1,
+                    parent_isole: true,
+                    ancien_parent_isole: true,
+                    ..seul()
+                },
+                false,
+                "parent_isole et ancien_parent_isole vrais ensemble",
+            ),
+            (
+                Foyer {
+                    parent_isole: true,
+                    ..seul()
+                },
+                false,
+                "parent_isole vrai exige celibataire ou divorce_separe et au moins un enfant à charge",
+            ),
+            (
+                Foyer {
+                    nb_enfants_charge: 1,
+                    parent_isole: true,
+                    ..couple()
+                },
+                false,
+                "parent_isole vrai exige celibataire ou divorce_separe et au moins un enfant à charge",
+            ),
+            (
+                Foyer {
+                    situation: Situation::Veuf,
+                    nb_enfants_charge: 1,
+                    parent_isole: true,
+                    ..seul()
+                },
+                false,
+                "parent_isole vrai exige celibataire ou divorce_separe et au moins un enfant à charge",
+            ),
+            (
+                Foyer {
+                    nb_enfants_charge: 1,
+                    ancien_parent_isole: true,
+                    ..seul()
+                },
+                false,
+                "ancien_parent_isole vrai exige une personne seule sans enfant à charge",
+            ),
+            (
+                Foyer {
+                    ancien_parent_isole: true,
+                    ..couple()
+                },
+                false,
+                "ancien_parent_isole vrai exige une personne seule sans enfant à charge",
+            ),
+            (
+                Foyer {
+                    salaires: [0, 1],
+                    ..seul()
+                },
+                false,
+                "revenus du déclarant 2 non nuls hors marie_pacse",
+            ),
+            (
+                Foyer {
+                    pensions: [0, 1],
+                    ..seul()
+                },
+                false,
+                "revenus du déclarant 2 non nuls hors marie_pacse",
+            ),
+            (
+                Foyer {
+                    salaires: [-1, 0],
+                    ..seul()
+                },
+                false,
+                "salaires_declarant1_euros = -1 négatif",
+            ),
+            (
+                Foyer {
+                    salaires: [0, -2],
+                    ..couple()
+                },
+                false,
+                "salaires_declarant2_euros = -2 négatif",
+            ),
+            (
+                Foyer {
+                    pensions: [-3, 0],
+                    ..seul()
+                },
+                false,
+                "pensions_declarant1_euros = -3 négatif",
+            ),
+            (
+                Foyer {
+                    pensions: [0, -4],
+                    ..couple()
+                },
+                false,
+                "pensions_declarant2_euros = -4 négatif",
+            ),
+            (
+                Foyer {
+                    charges_deductibles: -5,
+                    ..seul()
+                },
+                false,
+                "charges_deductibles_euros = -5 négatif",
+            ),
+            (
+                Foyer {
+                    complement_rfr: -6,
+                    ..seul()
+                },
+                false,
+                "complement_rfr_euros = -6 négatif",
+            ),
+            (
+                Foyer {
+                    autres_revenus_nets: MONTANT_ENTREE_MAX + 1,
+                    ..seul()
+                },
+                false,
+                "autres_revenus_nets_euros = 562949953421313 au-delà de 2^49 € en valeur absolue",
+            ),
+            (
+                Foyer {
+                    autres_revenus_nets: -MONTANT_ENTREE_MAX - 1,
+                    ..seul()
+                },
+                false,
+                "autres_revenus_nets_euros = -562949953421313 au-delà de 2^49 € en valeur absolue",
+            ),
+            (
+                Foyer {
+                    salaires: [MONTANT_ENTREE_MAX + 1, 0],
+                    ..seul()
+                },
+                false,
+                "salaires_declarant1_euros = 562949953421313 au-delà de 2^49 € en valeur absolue",
+            ),
+            (
+                Foyer {
+                    zone: Zone::GuyaneMayotte,
+                    ..seul()
+                },
+                false,
+                "zone_outre_mer guyane_mayotte incohérente avec un territoire métropolitain",
+            ),
+            (
+                seul(),
+                true,
+                "zone_outre_mer metropole incohérente avec un territoire d'outre-mer",
+            ),
         ];
-        for f in cas {
-            assert!(f.verifier(false).is_err(), "{f:?}");
+        for (f, outre_mer, raison) in cas {
+            assert_eq!(f.verifier(outre_mer), Err(raison.to_owned()), "{f:?}");
         }
-        assert!(
-            Foyer {
-                autres_revenus_nets: -5,
-                situation: Situation::MariePacse,
-                nb_declarants_65_ans_ou_plus: 2,
-                salaires: [0, 3],
-                ..Foyer::default()
-            }
-            .verifier(false)
-            .is_ok()
-        );
+        // Acceptés : bornes atteintes, autres revenus négatifs, déclarant 2 d'un couple, zone cohérente.
+        let acceptes = [
+            (
+                Foyer {
+                    nb_enfants_charge: 12,
+                    parent_isole: true,
+                    situation: Situation::DivorceSepare,
+                    ..seul()
+                },
+                false,
+            ),
+            (
+                Foyer {
+                    autres_revenus_nets: -MONTANT_ENTREE_MAX,
+                    nb_declarants_65_ans_ou_plus: 2,
+                    salaires: [0, 3],
+                    pensions: [0, 4],
+                    ..couple()
+                },
+                false,
+            ),
+            (
+                Foyer {
+                    ancien_parent_isole: true,
+                    situation: Situation::Veuf,
+                    ..seul()
+                },
+                false,
+            ),
+            (
+                Foyer {
+                    zone: Zone::GuadeloupeMartiniqueReunion,
+                    ..seul()
+                },
+                true,
+            ),
+        ];
+        for (f, outre_mer) in acceptes {
+            assert_eq!(f.verifier(outre_mer), Ok(()), "{f:?}");
+        }
     }
 }

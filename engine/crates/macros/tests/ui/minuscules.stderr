@@ -1,0 +1,5 @@
+error: identifiant de mécanisme « fis-001 » invalide : forme attendue ^[A-Z]+-\d{3}$
+ --> tests/ui/minuscules.rs:2:25
+  |
+2 | #[f27_macros::mecanisme("fis-001")]
+  |                         ^^^^^^^^^

@@ -295,9 +295,12 @@ mod tests {
 
     #[test]
     fn non_finis_refuses_a_la_construction() {
-        assert!(Euros::nouveau(f64::NAN).is_err());
-        assert!(Taux::nouveau(f64::INFINITY).is_err());
-        assert!(Poids::nouveau(f64::NEG_INFINITY).is_err());
+        let non_fini = |nom: &str| ErreurMoteur::ValeurNonFinie {
+            contexte: format!("construction de {nom}"),
+        };
+        assert_eq!(Euros::nouveau(f64::NAN), Err(non_fini("Euros")));
+        assert_eq!(Taux::nouveau(f64::INFINITY), Err(non_fini("Taux")));
+        assert_eq!(Poids::nouveau(f64::NEG_INFINITY), Err(non_fini("Poids")));
         assert_eq!(
             Euros::nouveau(-0.0).map(|e| e.valeur().to_bits()),
             Ok((-0.0f64).to_bits())
@@ -326,33 +329,63 @@ mod tests {
     #[test]
     fn conversions_entieres() {
         assert_eq!(Taux::nouveau(0.4525).unwrap().en_dix_milliemes(), Ok(4_525));
-        assert!(Taux::nouveau(0.45251).unwrap().en_dix_milliemes().is_err());
+        let hors_pas = |id: &str, valeur: f64| ErreurMoteur::ValeurHorsDomaine {
+            id: id.to_owned(),
+            valeur,
+            detail: "valeur non quantifiée au pas de la loi (ADR 0003-A1)".to_owned(),
+        };
+        assert_eq!(
+            Taux::nouveau(0.45251).unwrap().en_dix_milliemes(),
+            Err(hors_pas("taux en dix-millièmes", 0.45251))
+        );
         assert_eq!(PartsFiscales::nouveau(2.5).unwrap().en_quarts(), Ok(10));
-        assert!(PartsFiscales::nouveau(2.4).unwrap().en_quarts().is_err());
+        assert_eq!(
+            PartsFiscales::nouveau(2.4).unwrap().en_quarts(),
+            Err(hors_pas("parts en quarts", 2.4))
+        );
         assert_eq!(PartsFiscales::depuis_quarts(10).unwrap().valeur(), 2.5);
         assert_eq!(Euros::nouveau(-17_065.0).unwrap().en_entier(), Ok(-17_065));
         assert_eq!(
-            Euros::nouveau(0.5).unwrap().en_entier().unwrap_err().code(),
-            "VALEUR_HORS_DOMAINE"
+            Euros::nouveau(0.5).unwrap().en_entier(),
+            Err(hors_pas("euros entiers", 0.5))
         );
-        assert!(Euros::nouveau(1e17).unwrap().en_entier().is_err());
+        // Au-delà de 2^53 : refusé par la même règle (pas exactement représentable).
+        assert_eq!(
+            Euros::nouveau(1e17).unwrap().en_entier(),
+            Err(hors_pas("euros entiers", 1e17))
+        );
     }
 
     #[test]
     fn entiers_bornes() {
         assert!(Euros::depuis_entier(ENTIER_EXACT_MAX).is_ok());
         assert!(Euros::depuis_entier(-ENTIER_EXACT_MAX).is_ok());
-        assert!(Euros::depuis_entier(ENTIER_EXACT_MAX + 1).is_err());
-        assert!(Euros::depuis_entier(i64::MIN).is_err());
+        let trop_grand = |m: i64| ErreurMoteur::ValeurHorsDomaine {
+            id: "montant entier".to_owned(),
+            valeur: m as f64,
+            detail: "au-delà de 2^53 euros en valeur absolue".to_owned(),
+        };
+        assert_eq!(
+            Euros::depuis_entier(ENTIER_EXACT_MAX + 1),
+            Err(trop_grand(ENTIER_EXACT_MAX + 1))
+        );
+        assert_eq!(Euros::depuis_entier(i64::MIN), Err(trop_grand(i64::MIN)));
     }
 
     #[test]
     fn serialisation_refuse_les_non_finis() {
         let infini = Euros::nouveau(f64::MAX).unwrap() + Euros::nouveau(f64::MAX).unwrap();
         assert!(!infini.est_fini());
-        assert!(postcard::to_allocvec(&infini).is_err());
+        // Refus par le type (erreur personnalisée de serde), pas par une autre erreur de postcard.
+        assert_eq!(
+            postcard::to_allocvec(&infini),
+            Err(postcard::Error::SerdeSerCustom)
+        );
         let octets_nan = postcard::to_allocvec(&f64::NAN).unwrap();
-        assert!(postcard::from_bytes::<Euros>(&octets_nan).is_err());
+        assert_eq!(
+            postcard::from_bytes::<Euros>(&octets_nan),
+            Err(postcard::Error::SerdeDeCustom)
+        );
         let ok = postcard::to_allocvec(&Euros::nouveau(1.5).unwrap()).unwrap();
         assert_eq!(ok, 1.5f64.to_le_bytes());
     }

@@ -39,7 +39,18 @@ fn deux_parties_identiques_memes_empreintes() {
 
 #[test]
 fn graine_differente_empreinte_differente() {
-    assert_ne!(partie(1).empreinte().unwrap(), partie(2).empreinte().unwrap());
+    // Mêmes commandes, graines différentes : les empreintes diffèrent à chacun des 6 mois (0 à 5), et chaque
+    // partie reste reproductible avec sa graine.
+    let a = partie_jouee(1);
+    let b = partie_jouee(2);
+    assert_eq!(a.empreintes().len(), 6);
+    assert_eq!(b.empreintes().len(), 6);
+    for (k, (ea, eb)) in a.empreintes().iter().zip(b.empreintes()).enumerate() {
+        assert_ne!(ea, eb, "mois {k}");
+    }
+    assert_eq!(a.journal(), b.journal());
+    assert_eq!(partie_jouee(1).empreintes(), a.empreintes());
+    assert_eq!(partie_jouee(2).empreintes(), b.empreintes());
 }
 
 #[test]

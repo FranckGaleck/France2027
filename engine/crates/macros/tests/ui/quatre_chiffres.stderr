@@ -1,0 +1,5 @@
+error: identifiant de mécanisme « FIS-0001 » invalide : forme attendue ^[A-Z]+-\d{3}$
+ --> tests/ui/quatre_chiffres.rs:2:25
+  |
+2 | #[f27_macros::mecanisme("FIS-0001")]
+  |                         ^^^^^^^^^^

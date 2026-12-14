@@ -9,3 +9,6 @@ publish.workspace = true
 
 [lib]
 proc-macro = true
+
+[dev-dependencies]
+trybuild.workspace = true

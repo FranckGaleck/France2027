@@ -143,6 +143,13 @@ mod tests {
         assert_eq!(depuis_octets_canoniques::<(u32, u32)>(&o).unwrap(), (1, 2));
         let mut plus = o.clone();
         plus.push(0);
-        assert!(depuis_octets_canoniques::<(u32, u32)>(&plus).is_err());
+        assert_eq!(
+            depuis_octets_canoniques::<(u32, u32)>(&plus),
+            Err(ErreurMoteur::sauvegarde("1 octet(s) en trop après le corps"))
+        );
+        // Corps tronqué : erreur de décodage, distincte d'une valeur refusée par son type.
+        let e = depuis_octets_canoniques::<(u32, u32)>(&o[..1]).unwrap_err();
+        assert_eq!(e.code(), "SAUVEGARDE_INVALIDE");
+        assert!(e.to_string().contains("décodage postcard"), "{e}");
     }
 }

@@ -42,6 +42,8 @@ miniz_oxide = "0.8.9"
 wasm-bindgen = "=0.2.130"
 pyo3 = "0.30.1"
 rand_xoshiro = "0.7.0"
+# Tests de non-compilation de #[mecanisme("…")] (dev-dependency de f27-macros seulement).
+trybuild = "1.0.127"
 
 # Pas d'optimisation flottante approchée : Rust n'en active aucune par défaut (D6).
 [profile.release]
