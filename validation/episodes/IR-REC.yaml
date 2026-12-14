@@ -95,7 +95,7 @@ marges_calage:
     de non-résidents), égal à la somme des 14 lignes Total et des 112 cellules.
 - id: hauts_revenus_national
   grandeur: Nombre de foyers et RFR total par tranche fine de RFR au-delà de 100 000 €, résidents
-  niveau: national, 17 tranches de 100 001 à 200 000 € jusqu'à plus de 9 000 000 €
+  niveau: national, 18 tranches de 100 001 à 200 000 € jusqu'à plus de 9 000 000 €
   source:
     id: dgfip-ircom-2025-revenus-2024
     tableau: national/national.xls, lignes « 100 001 à 200 000 » à « Plus de 9 000 000 » ; intermédiaire data/interim/dgfip_ircom/national.parquet

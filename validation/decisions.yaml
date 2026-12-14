@@ -1,0 +1,14 @@
+# Décisions écrites sur les épisodes rouges (docs/spec/60-validation.md : « Aucun jalon n'est clos avec un
+# test rouge sans décision écrite »). Lu par validation/runner.py : un échec bloquant n'est couvert que par
+# une entrée du même épisode et du jalon courant, avec un texte de décision et une référence (ADR, journal).
+# Tenu par le manager (ou l'humain) ; econometre n'y écrit pas. Une décision ne change ni la cible ni le
+# verdict, qui reste « échec » dans le rapport : elle autorise seulement la clôture du jalon.
+#
+# Forme d'une entrée :
+#   - episode: IR-REC
+#     jalon: 0
+#     decision: texte de la décision
+#     par: manager
+#     le: 'AAAA-MM-JJ'
+#     reference: docs/adr/000N-....md
+decisions: []

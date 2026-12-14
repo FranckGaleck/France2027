@@ -157,7 +157,14 @@ jobs:
           enable-cache: true
       - run: uv sync
       - run: uv run maturin develop --release -m engine/crates/py/Cargo.toml
+      # Échoue si un épisode bloquant du jalon courant est rouge sans décision écrite (validation/decisions.yaml).
       - run: make valider
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rapport-validation
+          path: validation/rapports/
+          retention-days: 14
 
   licences:
     name: Licences des dépendances

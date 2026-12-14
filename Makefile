@@ -38,8 +38,9 @@ lint: ## Linters disponibles
 	fi
 	@if [ -f web/package.json ]; then cd web && npm run lint --silent; fi
 
-valider: ## Suite de validation économique
-	@if [ -f validation/runner.py ]; then $(PY) -m validation.runner; else echo "Pas encore de moteur : make valider sera actif au J0."; fi
+valider: ## Suite de validation économique (rapport dans validation/rapports/)
+	@$(MAKE) --no-print-directory py
+	OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 $(UV) run --no-sync python -m validation.runner
 
 data: ## Pipeline de données
 	@if [ -d pipeline ]; then $(PY) -m pipeline all; else echo "Pipeline à créer au J0."; fi
