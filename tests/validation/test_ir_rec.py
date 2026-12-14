@@ -39,7 +39,20 @@ def test_temoins_associes_aux_tranches(refs):
 def test_references_hors_impot(refs):
     assert refs.foyers_residents == 41_337_236
     assert refs.rfr_residents == 1_367_900_281_454
-    assert refs.complement_rfr_releve == 94_955_813_546
+    # Complément de RFR de l'annexe FIS-001-rfr (groupes S1 à E1 × coefficients), national : relevé de la
+    # structure a priori et recalcul indépendant depuis decl2042_cases.json.
+    assert refs.complement_rfr_releve == 145_701_111_930
+    assert refs.complement_rfr_national == pytest.approx(145_701_111_930, abs=1)
+    # Résidents : part des non-résidents retirée par nature (rapport de calage : 144,998 Md€).
+    assert refs.complement_rfr_residents / 1e9 == pytest.approx(144.998, abs=0.001)
+    assert 0 < refs.parts_non_residents["salaires"] < 0.01
+    assert len(refs.salaires_territoires) == 14
+    assert sum(refs.salaires_territoires.values()) == refs.salaires_residents
+    assert refs.rfr_par_part_dixiemes[1] == pytest.approx(310) and refs.rfr_par_part_dixiemes[10] == pytest.approx(
+        67_310
+    )
+    assert refs.sommet["dernier_centieme"] == pytest.approx((89_680, 1.73))
+    assert refs.imposes_residents == 19_555_809
     assert [d.dixieme for d in refs.dixiemes] == list(range(1, 11))
     assert refs.dixiemes[0].borne_inferieure_euros is None and refs.dixiemes[-1].borne_superieure_euros is None
 
@@ -92,16 +105,30 @@ def _moteur():
 def test_chaine_complete_sur_la_population_versionnee(tmp_path):
     """Graine 1 lue dans data/jeu (sans reconstruire) : grandeur, contrôle de somme, rapport sérialisable."""
     moteur = _moteur()
+    from pipeline import population
+
+    construite = population.construire(1, population.Entrees.charger())
     versionne = (RACINE / "data/jeu/menages.json").read_bytes()
-    r = ir_rec.evaluer(EPISODE, [1], RACINE, fournisseur=lambda g: versionne, moteur=moteur)
+    # Salaires exonérés S1, S2, S4, S5 : pas une colonne de FIS-001, fournis par la construction.
+    exoneres = construite.salaires_exoneres
+    r = ir_rec.evaluer(EPISODE, [1], RACINE, fournisseur=lambda g: (versionne, exoneres), moteur=moteur)
     assert r["graine_versionnee"]["reproduite_par_le_pipeline"] is True
+    assert construite.octets() == versionne
     assert r["valeurs"][0] == r["graine_versionnee"]["valeur"]
     assert r["controle_somme_foyers_euros"] < 1.0
     assert r["resume"]["n"] == 1
     # Grandeurs calées : reproduites par la population (marges 1, 2, 4, 5).
     h = {x["grandeur"]: x for x in r["hors_impot"]}
-    for cle in ("foyers", "rfr_euros", "salaires_euros", "pensions_euros"):
+    # La marge 4 porte sur les salaires imposables + S1, S2, S4, S5 (annexe FIS-001-rfr, § 7, règle 2).
+    for cle in ("foyers", "rfr_euros", "salaires_ircom_euros", "pensions_euros"):
         assert abs(h[cle]["ecart_mediane"]) < 1e-4, cle
+    assert h["salaires_euros"]["mediane"] < h["salaires_ircom_euros"]["mediane"]
+    controles = {c["libelle"]: c for c in r["controles_corrections"]}
+    assert len(controles) == 2 + 10 + 10 + 2
+    c2 = controles["complément de RFR des résidents (Σ poids × complément)"]
+    assert c2["mediane_dans_tolerance"] is True and c2["n"] == 1
+    salaires = controles["salaires imposables + S1, S2, S4, S5 : écart maximal à IRCOM par territoire (marge 4)"]
+    assert abs(salaires["resume"]["mediane"]) < 2.0
     rapport = {
         "nom": "essai",
         "commit": None,

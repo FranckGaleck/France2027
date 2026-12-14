@@ -9,7 +9,11 @@ Comparaisons rapportées à côté du verdict, jamais bloquantes au J0 (ADR 0002
 - répartitions informatives : impôt au barème moyen par part par dixième national de RFR par part (PAR_003
   national, onglet a2024) et impôt au barème par territoire (14 tableaux régionaux de la cible) ;
 - grandeurs hors impôt de la population (RFR, revenu imposable, complément de RFR, salaires, pensions,
-  effectifs par dixième), pour le diagnostic.
+  effectifs par dixième), pour le diagnostic ;
+- contrôles hors impôt des corrections C2 à C4 du diagnostic (`validation/diagnostics/IR-REC-2026-12-14.md`) :
+  complément de RFR (annexe `docs/mecanismes/annexes/FIS-001-rfr.md`), salaires d'IRCOM, effectifs et RFR
+  moyen par part des dixièmes, parts du sommet. Mesurés ici sur les sorties du moteur, indépendamment du code
+  de `pipeline/population/controles.py` ; tolérances fixées par le diagnostic avant la correction.
 
 Toutes les entrées sont des fichiers versionnés (`validation/donnees/`, `data/jeu/`, structure a priori de la
 population) : aucun cache, aucun réseau.
@@ -62,7 +66,14 @@ class References:
     salaires_residents: float
     pensions_residents: float
     foyers_residents: float
-    complement_rfr_releve: float  # relevé 2042, non-résidents compris
+    complement_rfr_releve: float  # structure a priori : relevé 2042 × coefficients de l'annexe, non-résidents compris
+    complement_rfr_national: float  # même relevé recalculé depuis decl2042_cases.json
+    complement_rfr_residents: float  # part des non-résidents retirée selon la nature de chaque groupe
+    parts_non_residents: dict[str, float]  # salaires, pensions, autres (zone ET d'IRCOM)
+    salaires_territoires: dict[str, float]  # IRCOM, marge 4 : salaires imposables + S1, S2, S4, S5
+    rfr_par_part_dixiemes: dict[int, float]  # PAR_003 national, euros de RFR par part, dixièmes 1 à 10
+    sommet: dict[str, tuple[float, float]]  # dernier_centieme, dernier_millieme -> (borne inférieure €, parts)
+    imposes_residents: float  # IRCOM : foyers à impôt net positif, résidents (informatif)
 
     @classmethod
     def charger(cls, racine: Path) -> References:
@@ -108,14 +119,35 @@ class References:
         tm = lire("taux_marginal_2024.json")["lignes"]
         temoins = {ligne["tranche_marginale"]: ligne["nb_foyers_milliers"] * 1e3 for ligne in tm}
         taux = {ligne["tranche_marginale"]: ligne["taux_marginal"] for ligne in tm}
-        totaux = [
-            ligne
-            for ligne in lire("ircom_regions.json")["lignes"]
-            if ligne["niveau"] == "total" and ligne["territoire"]
-        ]
+        regions = [ligne for ligne in lire("ircom_regions.json")["lignes"] if ligne["niveau"] == "total"]
+        totaux = [ligne for ligne in regions if ligne["territoire"]]
+        etranger = [ligne for ligne in regions if ligne["zone_ircom"] == "ET"]
+        if len(etranger) != 1:
+            raise ValueError("ircom_regions.json : une ligne totale de la zone ET attendue")
+        et = etranger[0]
+
+        def part_et(cle: str) -> float:
+            return et[cle] / (et[cle] + sum(ligne[cle] for ligne in totaux))
+
+        parts_nr = {
+            "salaires": part_et("salaires_euros"),
+            "pensions": part_et("pensions_euros"),
+            "autres": part_et("rfr_euros"),
+        }
         structure = yaml.safe_load(
             (racine / "pipeline" / "population" / "structure_a_priori.yaml").read_text(encoding="utf-8")
         )
+        national, residents = complement_releve(lire("decl2042_cases.json")["lignes"], structure, parts_nr)
+        rfr_dix = {ligne["ligne"]: ligne for ligne in lire("par003_rfr_dixiemes.json")["lignes"]}
+        for d in dixiemes:
+            ligne = rfr_dix[str(d.dixieme)]
+            if ligne["parts_moyen"] != d.parts_publie:
+                raise ValueError(f"PAR_003 : parts du dixième {d.dixieme} différentes entre les copies hors ligne")
+        imposes = [
+            ligne
+            for ligne in lire("ircom_imposes.json")["lignes"]
+            if ligne["niveau"] == "total" and ligne["territoire"]
+        ]
         return cls(
             cible_territoires=cible_territoires,
             dixiemes=dixiemes,
@@ -126,11 +158,43 @@ class References:
             pensions_residents=float(sum(ligne["pensions_euros"] for ligne in totaux)),
             foyers_residents=float(sum(ligne["nb_foyers"] for ligne in totaux)),
             complement_rfr_releve=float(structure["releves"]["complement_rfr_euros"]),
+            complement_rfr_national=national,
+            complement_rfr_residents=residents,
+            parts_non_residents=parts_nr,
+            salaires_territoires={ligne["territoire"]: float(ligne["salaires_euros"]) for ligne in totaux},
+            rfr_par_part_dixiemes={k: rfr_dix[str(k)]["rfr_moyen_par_part_keuros"] * 1e3 for k in range(1, 11)},
+            sommet={
+                cle: (rfr_dix[cle]["borne_inferieure_keuros"] * 1e3, float(rfr_dix[cle]["parts_moyen"]))
+                for cle in ("dernier_centieme", "dernier_millieme")
+            },
+            imposes_residents=float(sum(ligne["nb_foyers_imposes"] for ligne in imposes)),
         )
 
     @property
     def cible_totale(self) -> float:
         return float(sum(self.cible_territoires.values()))
+
+
+def complement_releve(cases: list[dict], structure: dict, parts_nr: dict[str, float]) -> tuple[float, float]:
+    """Relevé du complément de RFR (national, résidents) : groupes S1 à E1 de l'annexe × coefficients.
+
+    Groupes et coefficients : annexe FIS-001-rfr (§ 2), recopiés dans `structure_a_priori.yaml`
+    (`hypotheses.complement_rfr`) ; nature de chaque groupe (salaires, pensions, autres) lue dans les postes,
+    pour retirer la part des non-résidents (la source ne la publie pas par case).
+    """
+    hc = structure["hypotheses"]["complement_rfr"]
+    coefs = hc["coefficients"]
+    nature = {g: poste["nature"] for poste in hc["postes"].values() for g in poste["groupes"]}
+    national = residents = 0.0
+    for x in cases:
+        g = x["groupe"]
+        if g not in nature:
+            continue  # salaires imposables, quotient et option, exclusions : hors complément
+        c = coefs.get(g, 1.0)
+        c = float(c[x["case"]]) if isinstance(c, dict) else float(c)
+        national += x["montant"] * c
+        residents += x["montant"] * c * (1.0 - parts_nr[nature[g]])
+    return national, residents
 
 
 def tranche_du_temoin(temoin_id: str, refs: References) -> int:
@@ -158,8 +222,30 @@ def masque_dixieme(quotient: np.ndarray, d: Dixieme) -> np.ndarray:
     return m
 
 
-def statistiques_tirage(sorties: dict, foyers: dict, territoires: list[dict], national: dict, refs: References) -> dict:
-    """Grandeurs d'un tirage, en euros et en foyers, à partir des sorties du moteur et des colonnes du fichier."""
+def deciles_effectif_egal(quotient: np.ndarray, w: np.ndarray) -> np.ndarray:
+    """Décile (0 à 9) à effectif pondéré égal : rang selon le RFR par part, poids cumulé au milieu du foyer."""
+    ordre = np.lexsort((np.arange(len(quotient)), quotient))
+    cumul = np.cumsum(w[ordre]) - 0.5 * w[ordre]
+    d = np.empty(len(quotient), dtype=np.int64)
+    d[ordre] = np.minimum(9, np.floor(10.0 * cumul / float(w.sum())).astype(np.int64))
+    return d
+
+
+def statistiques_tirage(
+    sorties: dict,
+    foyers: dict,
+    territoires: list[dict],
+    national: dict,
+    refs: References,
+    territoire_foyers: np.ndarray | None = None,
+    salaires_exoneres: np.ndarray | None = None,
+) -> dict:
+    """Grandeurs d'un tirage, en euros et en foyers, à partir des sorties du moteur et des colonnes du fichier.
+
+    `salaires_exoneres` (S1, S2, S4, S5 de l'annexe, par foyer) n'est pas une colonne de FIS-001 : fourni par la
+    construction, il permet de comparer les salaires aux salaires d'IRCOM (marge 4) ; sans lui, ces contrôles
+    valent NaN.
+    """
     w = np.asarray(sorties["poids"], dtype=float)
     ds = np.asarray(sorties["ir_droits_simples_euros"], dtype=float)
     r = np.asarray(sorties["revenu_imposable_euros"], dtype=float)
@@ -180,6 +266,25 @@ def statistiques_tirage(sorties: dict, foyers: dict, territoires: list[dict], na
         raise ValueError("parts fiscales nulles ou négatives")
     total_w = float(w.sum())
     quotient = rfr / n
+    if salaires_exoneres is not None and territoire_foyers is not None:
+        salaires_ircom = salaires + np.asarray(salaires_exoneres, dtype=float)
+        ecarts = [
+            float((w * salaires_ircom)[territoire_foyers == t].sum()) / s - 1.0
+            for t, s in refs.salaires_territoires.items()
+        ]
+        salaires_ircom_total = float((w * salaires_ircom).sum())
+        ecart_salaires = max(ecarts, key=abs)
+    else:
+        salaires_ircom_total = ecart_salaires = float("nan")
+    decile = deciles_effectif_egal(quotient, w)
+    rfr_par_part_egal = []
+    for k in range(10):
+        parts_k = float((w * n)[decile == k].sum())
+        rfr_par_part_egal.append(float((w * rfr)[decile == k].sum()) / parts_k if parts_k > 0 else float("nan"))
+    sommet = {}
+    for cle, (borne, _) in refs.sommet.items():
+        m = quotient > borne
+        sommet[cle] = float((w * n)[m].sum()) / float(w[m].sum()) if w[m].sum() > 0 else float("nan")
     dixiemes = []
     for d in refs.dixiemes:
         m = masque_dixieme(quotient, d)
@@ -209,18 +314,25 @@ def statistiques_tirage(sorties: dict, foyers: dict, territoires: list[dict], na
             "revenu_imposable_euros": float((w * r).sum()),
             "complement_rfr_euros": float((w * comp).sum()),
             "salaires_euros": float((w * salaires).sum()),
+            "salaires_ircom_euros": salaires_ircom_total,
             "pensions_euros": float((w * pensions).sum()),
             "autres_revenus_nets_euros": float((w * autres).sum()),
             "parts_moyennes": float((w * n).sum()) / total_w,
         },
         "foyers_droits_simples_positifs": float(w[ds > 0].sum()),
+        "controles": {
+            "ecart_salaires_ircom_max": ecart_salaires,
+            "rfr_par_part_effectif_egal": rfr_par_part_egal,
+            "parts_sommet": sommet,
+        },
     }
 
 
 # ------------------------------------------------------------------------------------------ l'ensemble
 
 
-Fournisseur = Callable[[int], bytes]
+# Une graine -> octets de menages.json, ou (octets, salaires exonérés S1, S2, S4, S5 par foyer).
+Fournisseur = Callable[[int], "bytes | tuple[bytes, list[int] | None]"]
 
 
 def fournisseur_pipeline() -> Fournisseur:
@@ -228,12 +340,115 @@ def fournisseur_pipeline() -> Fournisseur:
     from pipeline import population
 
     entrees = population.Entrees.charger()
-    return lambda graine: population.construire(graine, entrees).octets()
+
+    def fournir(graine: int) -> tuple[bytes, list[int] | None]:
+        r = population.construire(graine, entrees)
+        return r.octets(), r.salaires_exoneres
+
+    return fournir
 
 
 def _resume(valeurs: list[float], **extra) -> dict:
     med, q10, q90 = quantiles(valeurs)
     return {"mediane": med, "q10": q10, "q90": q90, **extra}
+
+
+def _resume_ou_rien(valeurs: list[float], **extra) -> dict | None:
+    """Résumé, ou None si une valeur manque (NaN) dans l'ensemble."""
+    return _resume(valeurs, **extra) if np.all(np.isfinite(valeurs)) else None
+
+
+def _jouer(moteur, octets: bytes, exoneres, graine: int, params: bytes, territoires_json: bytes, refs) -> dict:
+    doc = json.loads(octets)
+    partie = moteur.Partie(octets, params, territoires_json, graine)
+    territoire_foyers = np.asarray(doc["menages"]["territoire"])[np.asarray(doc["foyers"]["menage"], dtype=int)]
+    return statistiques_tirage(
+        json.loads(partie.sorties_foyers()),
+        doc["foyers"],
+        json.loads(partie.agregats_territoires()),
+        json.loads(partie.agregat_national()),
+        refs,
+        territoire_foyers=territoire_foyers,
+        salaires_exoneres=None if exoneres is None else np.asarray(exoneres, dtype=float),
+    )
+
+
+def controles_corrections(tirages: list[dict], refs: References) -> list[dict]:
+    """Contrôles hors impôt des corrections C2 à C4, fixés par le diagnostic avant la correction.
+
+    Chaque contrôle : relevé, médiane et intervalle à 80 % sur l'ensemble, tolérance, nombre de tirages dans la
+    tolérance. Ce ne sont ni des marges ni des témoins : ils ne jugent que la construction de la population.
+    """
+    lignes: list[dict] = []
+
+    def ajouter(code, libelle, releve, unite, tolerance, valeurs, dans):
+        res = _resume_ou_rien(valeurs)
+        lignes.append(
+            {
+                "code": code,
+                "libelle": libelle,
+                "releve": releve,
+                "unite": unite,
+                "tolerance": tolerance,
+                "resume": res,
+                "tirages_dans_tolerance": None if res is None else int(sum(bool(dans(v)) for v in valeurs)),
+                "n": len(valeurs),
+                "mediane_dans_tolerance": None if res is None else bool(dans(res["mediane"])),
+            }
+        )
+
+    rel = refs.complement_rfr_residents
+    ajouter(
+        "C2",
+        "complément de RFR des résidents (Σ poids × complément)",
+        rel / MILLIARD,
+        "Md€",
+        "± 2 %",
+        [x["hors_impot"]["complement_rfr_euros"] / MILLIARD for x in tirages],
+        lambda v: abs(v / (rel / MILLIARD) - 1) <= 0.02,
+    )
+    ajouter(
+        "C2",
+        "salaires imposables + S1, S2, S4, S5 : écart maximal à IRCOM par territoire (marge 4)",
+        0.0,
+        "%",
+        "± 2 %",
+        [100 * x["controles"]["ecart_salaires_ircom_max"] for x in tirages],
+        lambda v: abs(v) <= 2.0,
+    )
+    for i, d in enumerate(refs.dixiemes):
+        ajouter(
+            "C3",
+            f"effectif du dixième {d.dixieme} aux bornes publiées",
+            10.0,
+            "%",
+            "10 % ± 1 point",
+            [100 * x["dixiemes"][i]["effectif_part"] for x in tirages],
+            lambda v: abs(v - 10.0) <= 1.0,
+        )
+    for k in range(1, 11):
+        pub = refs.rfr_par_part_dixiemes[k] / 1e3
+        ajouter(
+            "C3",
+            f"RFR moyen par part du dixième {k} (effectif égal)",
+            pub,
+            "k€",
+            "± 3 %",
+            [x["controles"]["rfr_par_part_effectif_egal"][k - 1] / 1e3 for x in tirages],
+            lambda v, pub=pub: abs(v / pub - 1) <= 0.03,
+        )
+    for cle, nom in (("dernier_centieme", "dernier centième"), ("dernier_millieme", "dernier millième")):
+        borne, parts = refs.sommet[cle]
+        ajouter(
+            "C4",
+            f"parts moyennes du {nom} (RFR par part > {borne / 1e3:.2f} k€)".replace(".", ","),
+            parts,
+            "parts",
+            "± 5 %",
+            [x["controles"]["parts_sommet"][cle] for x in tirages],
+            lambda v, parts=parts: abs(v / parts - 1) <= 0.05,
+        )
+    return lignes
 
 
 def evaluer(
@@ -259,33 +474,16 @@ def evaluer(
     tirages = []
     reproduite = None
     for g in graines:
-        octets = fournisseur(g)
+        fourni = fournisseur(g)
+        octets, exoneres = fourni if isinstance(fourni, tuple) else (fourni, None)
         if g == GRAINE_VERSIONNEE:
             reproduite = octets == menages_versionne
-        doc = json.loads(octets)
-        partie = moteur.Partie(octets, params, territoires_json, g)
-        tirages.append(
-            statistiques_tirage(
-                json.loads(partie.sorties_foyers()),
-                doc["foyers"],
-                json.loads(partie.agregats_territoires()),
-                json.loads(partie.agregat_national()),
-                refs,
-            )
-        )
+        tirages.append(_jouer(moteur, octets, exoneres, g, params, territoires_json, refs))
     # Population versionnée (ADR 0002-D2) : rapportée à côté, qu'elle fasse partie de l'ensemble ou non.
     if GRAINE_VERSIONNEE in graines:
         versionnee = tirages[graines.index(GRAINE_VERSIONNEE)]
     else:
-        doc = json.loads(menages_versionne)
-        partie = moteur.Partie(menages_versionne, params, territoires_json, GRAINE_VERSIONNEE)
-        versionnee = statistiques_tirage(
-            json.loads(partie.sorties_foyers()),
-            doc["foyers"],
-            json.loads(partie.agregats_territoires()),
-            json.loads(partie.agregat_national()),
-            refs,
-        )
+        versionnee = _jouer(moteur, menages_versionne, None, GRAINE_VERSIONNEE, params, territoires_json, refs)
 
     cible = episode["cible"]
     if cible.get("unite") != "Md€":
@@ -344,12 +542,16 @@ def evaluer(
     publies_hors_impot = {
         "foyers": (refs.foyers_residents, "IRCOM 2025, foyers résidents (marge 1, calée)"),
         "rfr_euros": (refs.rfr_residents, "IRCOM 2025, RFR des résidents (marge 2, calée)"),
-        "salaires_euros": (refs.salaires_residents, "IRCOM 2025, salaires des résidents (marge 4, calée)"),
+        "salaires_ircom_euros": (
+            refs.salaires_residents,
+            "IRCOM 2025, salaires des résidents (marge 4, calée sur salaires imposables + S1, S2, S4, S5)",
+        ),
+        "salaires_euros": (None, "salaires imposables passés à FIS-001 (annexe FIS-001-rfr, § 7, règle 2)"),
         "pensions_euros": (refs.pensions_residents, "IRCOM 2025, pensions des résidents (marge 5, calée)"),
         "complement_rfr_euros": (
-            refs.complement_rfr_releve,
-            "déclaration n° 2042, 11 cases de revenus de capitaux et plus-values (structure a priori, non calée ; "
-            "non-résidents compris)",
+            refs.complement_rfr_residents,
+            "déclaration n° 2042, groupes S1 à E1 de l'annexe FIS-001-rfr × coefficients, part des non-résidents "
+            "retirée (structure a priori contrôlée, non calée)",
         ),
         "revenu_imposable_euros": (None, "aucun total publié dans les copies hors ligne"),
         "autres_revenus_nets_euros": (None, "résidu de construction, sans total publié"),
@@ -358,7 +560,9 @@ def evaluer(
     hors_impot = []
     for cle, (publie, source) in publies_hors_impot.items():
         vals = [x["hors_impot"][cle] for x in tirages]
-        res = _resume(vals, graine_versionnee=versionnee["hors_impot"][cle])
+        res = _resume_ou_rien(vals, graine_versionnee=versionnee["hors_impot"][cle])
+        if res is None:
+            continue  # grandeur indisponible (salaires exonérés non fournis par la construction)
         hors_impot.append(
             {
                 "grandeur": cle,
@@ -395,6 +599,8 @@ def evaluer(
         "dixiemes": dixiemes,
         "hors_impot": hors_impot,
         "foyers_droits_simples_positifs": _resume([x["foyers_droits_simples_positifs"] for x in tirages]),
+        "foyers_imposes_ircom_residents": refs.imposes_residents,
+        "controles_corrections": controles_corrections(tirages, refs),
         # Série par tirage (diagnostic : covariation de l'impôt et des grandeurs hors impôt d'une graine à l'autre).
         "tirages": [
             {

@@ -19,8 +19,15 @@ definition: >-
   non écrits par la DGFiP : « après décote » est établi par inférence chiffrée (dans les dixièmes 4 de RFR par
   part, l'impôt au barème publié vaut 5 à 9 € par part ou par foyer, contre 55 à 130 € par part avant décote
   pour un quotient de 12 000 à 12 700 €) ; la réfaction outre-mer (au plus 0,4 Md€, l'impôt au barème des DOM
-  étant de 1,44 Md€) et l'impôt sur les revenus au quotient (absents du modèle au J0, effet non chiffré par
-  une source ouverte, de sens connu : le modèle est plus bas) restent non établis. IR-REC est un contrôle
+  étant de 1,44 Md€) et l'impôt sur les revenus au quotient restent non établis. Revenus au quotient (phrase
+  corrigée le 2026-12-14, décision 15 du manager ; annexe docs/mecanismes/annexes/FIS-001-rfr.md, § 4) : le RFR
+  ne contient que Q / n (base d'au plus 1,33 Md€, 0,67 Md€ si tout relève du coefficient 4), que la population
+  laisse dans R et que FIS-001 impose une seule fois au barème ; si l'impôt au barème publié comprend l'impôt
+  des revenus au quotient (n × [Imp(R + Q/n) − Imp(R)], que la brochure 2025, p. 325, nomme droits simples), le
+  modèle est plus bas d'environ (n − 1) × [Imp(R + Q/n) − Imp(R)] ; sinon il est plus haut d'environ t × Q / n
+  au taux marginal t ; dans les deux cas de quelques dixièmes de milliard au plus. Aucune source ouverte
+  (classeurs PAR_003 et du taux marginal, DGFiP Statistiques n° 41 et n° 53) ne dit si l'impôt au barème
+  comprend cet impôt : question 3 de FIS-001 non tranchée. IR-REC est un contrôle
   comptable du barème et de la population, pas une validation indépendante : la population est calée sur les
   revenus et les parts qui déterminent l'essentiel de l'impôt au barème, si bien que l'atteinte de la cible
   montre la cohérence comptable du calcul et du calage, non la capacité prédictive du modèle (ADR 0002-D3).
@@ -207,4 +214,7 @@ note: >-
   par part, et même tableau que la marge de parts : ce n'est pas un test indépendant) ; (2) impôt au barème
   par territoire, tiré des 14 tableaux de la cible. La répartition par tranche de RFR d'IRCOM est en impôt
   net, autre définition : elle n'est pas comparée. Aucune grandeur d'impôt n'entre dans les marges.
-  Copies hors ligne pour la CI : validation/donnees/ (data-engineer).
+  Copies hors ligne pour la CI : validation/donnees/ (data-engineer). Corrections de forme du 2026-12-14 (econometre,
+  tâches 14 et 14b), sans changement de la cible, des marges ni des témoins : marge 3, « 17 tranches » corrigé
+  en « 18 tranches » (rangs 8 à 25) ; définition, phrase sur les revenus au quotient corrigée (décision 15 du
+  manager : le texte gelé donnait un seul sens, « plus bas », sur une base de 2,66 Md€).

@@ -130,7 +130,8 @@ GRANDEURS_HORS_IMPOT = {
     "rfr_euros": ("Revenu fiscal de référence", 1e9, "Md€", 3),
     "revenu_imposable_euros": ("Revenu net imposable (R)", 1e9, "Md€", 3),
     "complement_rfr_euros": ("Complément de RFR (RFR − R)", 1e9, "Md€", 3),
-    "salaires_euros": ("Salaires (déclarants 1 et 2)", 1e9, "Md€", 3),
+    "salaires_ircom_euros": ("Salaires au sens d'IRCOM (imposables + S1, S2, S4, S5)", 1e9, "Md€", 3),
+    "salaires_euros": ("Salaires imposables (déclarants 1 et 2)", 1e9, "Md€", 3),
     "pensions_euros": ("Pensions (déclarants 1 et 2)", 1e9, "Md€", 3),
     "autres_revenus_nets_euros": ("Autres revenus nets (résidu)", 1e9, "Md€", 3),
     "parts_moyennes": ("Parts moyennes par foyer", 1.0, "parts", 3),
@@ -237,13 +238,45 @@ def markdown_ir_rec(r: dict) -> list[str]:
             f"| {pct(h['ecart_mediane'], 2)} | {nb(h['graine_versionnee'] / echelle, ch)} | {h['source']} |"
         )
     f = r["foyers_droits_simples_positifs"]
+    imposes = r.get("foyers_imposes_ircom_residents")
     lignes += [
         "",
         f"Foyers à droits simples positifs (médiane) : {nb(f['mediane'])} (intervalle à 80 % : {_intervalle(f)}). "
-        "Aucun total publié de cette grandeur (IRCOM compte les foyers à impôt net positif, après réductions et "
-        "crédits : autre définition).",
+        "Aucun total publié de cette grandeur ; IRCOM compte "
+        + (f"{nb(imposes)} foyers résidents " if imposes else "les foyers ")
+        + "à impôt net positif, après réductions et crédits : autre définition, informative.",
         "",
     ]
+    controles = r.get("controles_corrections") or []
+    if controles:
+        lignes += [
+            "### Contrôles hors impôt des corrections C2 à C4 (structure de la population, ni marges ni témoins)",
+            "",
+            "Tolérances fixées par `validation/diagnostics/IR-REC-2026-12-14.md` avant la correction. Mesures sur "
+            "les sorties du moteur (RFR, parts) et les colonnes du fichier ; relevés de `validation/donnees/` "
+            "(`decl2042_cases.json` avec les coefficients de l'annexe `docs/mecanismes/annexes/FIS-001-rfr.md`, "
+            "`par003_rfr_dixiemes.json`, `ircom_regions.json`). Effectif égal : déciles du modèle à poids égal.",
+            "",
+            "| Code | Contrôle | Relevé | Médiane | Intervalle à 80 % | Tolérance | Tirages dans la tolérance "
+            "| Médiane dans la tolérance |",
+            "| --- | --- | --- | --- | --- | --- | --- | --- |",
+        ]
+        for c in controles:
+            s = c["resume"]
+            ch = 3 if c["unite"] in ("Md€", "k€") else 2
+            if s is None:
+                lignes.append(
+                    f"| {c['code']} | {c['libelle']} | {nb(c['releve'], ch)} {c['unite']} | — | — "
+                    f"| {c['tolerance']} | non mesuré | — |"
+                )
+                continue
+            lignes.append(
+                f"| {c['code']} | {c['libelle']} | {nb(c['releve'], ch)} {c['unite']} | {nb(s['mediane'], ch)} "
+                f"| {nb(s['q10'], ch)} à {nb(s['q90'], ch)} | {c['tolerance']} "
+                f"| {c['tirages_dans_tolerance']} sur {c['n']} "
+                f"| {'oui' if c['mediane_dans_tolerance'] else '**non**'} |"
+            )
+        lignes.append("")
     return lignes
 
 
