@@ -121,3 +121,4 @@
 {"type": "defaut", "date": "2026-12-14", "jalon": 1, "tache": "J1-C2a", "agent": "eco-fiscalite", "trouve_par": "qa", "description": "Six paramètres fin.depense.*.facteur_volume en nature legal au millésime 2027, alors que le paquet est au millésime 2024 : le moteur refuse le paquet reconstruit (DONNEES_INVALIDES)"}
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-C2a", "agent": "eco-fiscalite", "version": "1", "modele": "opus", "domaine": "economie", "essais": 2, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-DJ4", "agent": "directeur-jeu", "version": "2", "modele": "opus", "domaine": "jeu", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-EV2", "agent": "designer-evenements", "version": "1", "modele": "opus", "domaine": "jeu", "essais": 1, "verdict": "approuve"}
