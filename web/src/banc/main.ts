@@ -1,13 +1,17 @@
 // Page du banc de déterminisme (`banc.html`) : démarre le Worker du moteur, affiche sa version et l'empreinte du
-// banc `libm`, et expose le client à Playwright (`window.bancMoteur`). qa l'étend en banc complet (T16).
+// banc `libm`, et expose le client à Playwright (`window.bancMoteur`). Banc multi-hôtes de qa : `jouerBanc` (T16).
 
 import { creerClientMoteur } from "../moteur/client";
 import type { ClientMoteur } from "../moteur/client";
+import { historiqueAltere, jouerBanc } from "./banc";
 import { jouerPartieReference } from "./reference";
 
 export interface BancMoteur {
   readonly client: ClientMoteur;
   readonly jouerPartieReference: typeof jouerPartieReference;
+  /** Banc multi-hôtes de qa (`tests/determinisme/banc_j0.json`). */
+  readonly jouerBanc: typeof jouerBanc;
+  readonly historiqueAltere: typeof historiqueAltere;
 }
 
 declare global {
@@ -22,7 +26,7 @@ function ecrire(id: string, texte: string): void {
 }
 
 const client = creerClientMoteur();
-window.bancMoteur = { client, jouerPartieReference };
+window.bancMoteur = { client, jouerPartieReference, jouerBanc, historiqueAltere };
 
 async function afficher(): Promise<void> {
   try {

@@ -1,0 +1,452 @@
+{
+  "description": "Banc de déterminisme multi-hôtes du J0 (qa, T16). Partie de 24 mois sur le paquet de jeu réel (data/jeu, 5 000 foyers, FIS-001), graine fixée, journal de commandes FixerParametreLegal sur fiscal.ir.* (hausses et baisses, valeurs au pas de la loi, valeurs hors pas dans la tolérance ramenées à leur forme canonique, valeurs hors pas refusées, cohérence projetée du barème). Protocole, identique sur chaque hôte (Rust natif, Python, WASM sous Node, Chromium, Firefox, WebKit) : créer la partie avec `graine_saisie` ; pour chaque mois k de 0 à mois_final − 1, envoyer dans l'ordre les actions datées k (une action avec `refus` doit être refusée avec ce code et ne pas entrer au journal), sauver au mois `mois_sauvegarde_intermediaire` juste après ses actions, puis avancer ; enfin envoyer les actions datées mois_final (en attente). La section `attendu` est produite par `uv run --no-sync python tests/determinisme/banc_determinisme.py --ecrire` et toute modification est justifiée dans le message de commit.",
+  "donnees": {
+    "menages": "data/jeu/menages.json",
+    "params": "data/jeu/params.json",
+    "territoires": "data/jeu/territoires.json"
+  },
+  "donnees_autre_paquet": {
+    "menages": "engine/tests/fixtures/menages.json",
+    "params": "engine/tests/fixtures/params.json",
+    "territoires": "engine/tests/fixtures/territoires.json"
+  },
+  "graine_saisie": "7k3m q2zd",
+  "graine": "7K3M-Q2ZD",
+  "graine_autre": "7K3M-Q2ZE",
+  "mois_final": 24,
+  "mois_sauvegarde_intermediaire": 12,
+  "actions": [
+    {"mois": 0, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.bareme.tranche_2.taux", "valeur": 0.12}},
+    {"mois": 0, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.decote.taux", "valeur": 0.47}},
+    {"mois": 1, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.bareme.tranche_4.taux", "valeur": 0.43000000000000005}},
+    {"mois": 1, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.bareme.tranche_2.taux", "valeur": 0.12345}, "refus": "VALEUR_HORS_DOMAINE"},
+    {"mois": 3, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.bareme.tranche_2.seuil", "valeur": 35000}, "refus": "VALEUR_HORS_DOMAINE"},
+    {"mois": 3, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.bareme.tranche_3.seuil", "valeur": 40000}},
+    {"mois": 3, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.bareme.tranche_2.seuil", "valeur": 35000}},
+    {"mois": 3, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.bareme.tranche_2.seuil", "valeur": 35000.5}, "refus": "VALEUR_HORS_DOMAINE"},
+    {"mois": 5, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.qf.plafond_demi_part", "valeur": 2000}},
+    {"mois": 5, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.qf.majoration_enfant_rang_3_plus", "valeur": 0.75}},
+    {"mois": 5, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.qf.majoration_enfant_rang_3_plus", "valeur": 0.6}, "refus": "VALEUR_HORS_DOMAINE"},
+    {"mois": 6, "commande": {"type": "FixerParametreLegal", "id": "comportement.eri.ensemble", "valeur": 0.03}, "refus": "PARAMETRE_NON_LEGAL"},
+    {"mois": 6, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.bareme.tranche_6.taux", "valeur": 0.5}, "refus": "PARAMETRE_INCONNU"},
+    {"mois": 6, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.bareme.tranche_5.taux", "valeur": 1.2}, "refus": "VALEUR_HORS_DOMAINE"},
+    {"mois": 6, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.decote.taux", "valeur": "0.5"}, "refus": "COMMANDE_INVALIDE"},
+    {"mois": 6, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.abattement_salaires.minimum", "valeur": 20000}, "refus": "VALEUR_HORS_DOMAINE"},
+    {"mois": 8, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.bareme.tranche_2.taux", "valeur": 0.09}},
+    {"mois": 8, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.decote.taux", "valeur": 0.4}},
+    {"mois": 8, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.decote.plafond_couple", "valeur": -1}, "refus": "VALEUR_HORS_DOMAINE"},
+    {"mois": 11, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.bareme.tranche_3.seuil", "valeur": 30000}, "refus": "VALEUR_HORS_DOMAINE"},
+    {"mois": 11, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.bareme.tranche_2.seuil", "valeur": 11000}},
+    {"mois": 11, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.bareme.tranche_3.seuil", "valeur": 29000}},
+    {"mois": 12, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.bareme.tranche_5.seuil", "valeur": 150000}},
+    {"mois": 12, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.bareme.tranche_5.taux", "valeur": 0.49}},
+    {"mois": 12, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.bareme.tranche_5.taux", "valeur": 0.47}},
+    {"mois": 15, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.outre_mer.gmr.taux", "valeur": 0.25}},
+    {"mois": 15, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.outre_mer.guyane_mayotte.plafond", "valeur": 5000}},
+    {"mois": 15, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.abattement_pensions.plafond", "valeur": 4000.0000000001}},
+    {"mois": 18, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.qf.majoration_enfant_rang_3_plus", "valeur": 1.25}},
+    {"mois": 18, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.bareme.tranche_1.seuil", "valeur": 100}, "refus": "VALEUR_HORS_DOMAINE"},
+    {"mois": 20, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.bareme.tranche_2.taux", "valeur": 0.11}},
+    {"mois": 20, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.decote.taux", "valeur": 0.4525}},
+    {"mois": 23, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.abattement_salaires.taux", "valeur": 0.09}},
+    {"mois": 24, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.bareme.tranche_4.taux", "valeur": 0.5}}
+  ],
+  "refus_sauvegarde": {
+    "graine_invalide": "GRAINE_INVALIDE",
+    "paquet_different_charger": "PAQUET_DIFFERENT",
+    "paquet_different_rejouer": "PAQUET_DIFFERENT",
+    "version_incompatible": "VERSION_INCOMPATIBLE",
+    "magique_alteree": "SAUVEGARDE_INVALIDE",
+    "sauvegarde_tronquee": "SAUVEGARDE_INVALIDE",
+    "historique_altere_rejouer": "REJEU_DIVERGENT"
+  },
+  "attendu": {
+    "graine": "7K3M-Q2ZD",
+    "empreinte_donnees": "5e73ce1e1004dab7bb882c060a2882f6fce4246acd939f5a85e994a228044b7a",
+    "issues": [
+      "OK",
+      "OK",
+      "OK",
+      "VALEUR_HORS_DOMAINE",
+      "VALEUR_HORS_DOMAINE",
+      "OK",
+      "OK",
+      "VALEUR_HORS_DOMAINE",
+      "OK",
+      "OK",
+      "VALEUR_HORS_DOMAINE",
+      "PARAMETRE_NON_LEGAL",
+      "PARAMETRE_INCONNU",
+      "VALEUR_HORS_DOMAINE",
+      "COMMANDE_INVALIDE",
+      "VALEUR_HORS_DOMAINE",
+      "OK",
+      "OK",
+      "VALEUR_HORS_DOMAINE",
+      "VALEUR_HORS_DOMAINE",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "VALEUR_HORS_DOMAINE",
+      "OK",
+      "OK",
+      "OK",
+      "OK"
+    ],
+    "journal": [
+      {
+        "mois": 0,
+        "commande": {
+          "type": "FixerParametreLegal",
+          "id": "fiscal.ir.bareme.tranche_2.taux",
+          "valeur": 0.12
+        }
+      },
+      {
+        "mois": 0,
+        "commande": {
+          "type": "FixerParametreLegal",
+          "id": "fiscal.ir.decote.taux",
+          "valeur": 0.47
+        }
+      },
+      {
+        "mois": 1,
+        "commande": {
+          "type": "FixerParametreLegal",
+          "id": "fiscal.ir.bareme.tranche_4.taux",
+          "valeur": 0.43000000000000005
+        }
+      },
+      {
+        "mois": 3,
+        "commande": {
+          "type": "FixerParametreLegal",
+          "id": "fiscal.ir.bareme.tranche_3.seuil",
+          "valeur": 40000.0
+        }
+      },
+      {
+        "mois": 3,
+        "commande": {
+          "type": "FixerParametreLegal",
+          "id": "fiscal.ir.bareme.tranche_2.seuil",
+          "valeur": 35000.0
+        }
+      },
+      {
+        "mois": 5,
+        "commande": {
+          "type": "FixerParametreLegal",
+          "id": "fiscal.ir.qf.plafond_demi_part",
+          "valeur": 2000.0
+        }
+      },
+      {
+        "mois": 5,
+        "commande": {
+          "type": "FixerParametreLegal",
+          "id": "fiscal.ir.qf.majoration_enfant_rang_3_plus",
+          "valeur": 0.75
+        }
+      },
+      {
+        "mois": 8,
+        "commande": {
+          "type": "FixerParametreLegal",
+          "id": "fiscal.ir.bareme.tranche_2.taux",
+          "valeur": 0.09
+        }
+      },
+      {
+        "mois": 8,
+        "commande": {
+          "type": "FixerParametreLegal",
+          "id": "fiscal.ir.decote.taux",
+          "valeur": 0.4
+        }
+      },
+      {
+        "mois": 11,
+        "commande": {
+          "type": "FixerParametreLegal",
+          "id": "fiscal.ir.bareme.tranche_2.seuil",
+          "valeur": 11000.0
+        }
+      },
+      {
+        "mois": 11,
+        "commande": {
+          "type": "FixerParametreLegal",
+          "id": "fiscal.ir.bareme.tranche_3.seuil",
+          "valeur": 29000.0
+        }
+      },
+      {
+        "mois": 12,
+        "commande": {
+          "type": "FixerParametreLegal",
+          "id": "fiscal.ir.bareme.tranche_5.seuil",
+          "valeur": 150000.0
+        }
+      },
+      {
+        "mois": 12,
+        "commande": {
+          "type": "FixerParametreLegal",
+          "id": "fiscal.ir.bareme.tranche_5.taux",
+          "valeur": 0.49
+        }
+      },
+      {
+        "mois": 12,
+        "commande": {
+          "type": "FixerParametreLegal",
+          "id": "fiscal.ir.bareme.tranche_5.taux",
+          "valeur": 0.47
+        }
+      },
+      {
+        "mois": 15,
+        "commande": {
+          "type": "FixerParametreLegal",
+          "id": "fiscal.ir.outre_mer.gmr.taux",
+          "valeur": 0.25
+        }
+      },
+      {
+        "mois": 15,
+        "commande": {
+          "type": "FixerParametreLegal",
+          "id": "fiscal.ir.outre_mer.guyane_mayotte.plafond",
+          "valeur": 5000.0
+        }
+      },
+      {
+        "mois": 15,
+        "commande": {
+          "type": "FixerParametreLegal",
+          "id": "fiscal.ir.abattement_pensions.plafond",
+          "valeur": 4000.0000000001
+        }
+      },
+      {
+        "mois": 18,
+        "commande": {
+          "type": "FixerParametreLegal",
+          "id": "fiscal.ir.qf.majoration_enfant_rang_3_plus",
+          "valeur": 1.25
+        }
+      },
+      {
+        "mois": 20,
+        "commande": {
+          "type": "FixerParametreLegal",
+          "id": "fiscal.ir.bareme.tranche_2.taux",
+          "valeur": 0.11
+        }
+      },
+      {
+        "mois": 20,
+        "commande": {
+          "type": "FixerParametreLegal",
+          "id": "fiscal.ir.decote.taux",
+          "valeur": 0.4525
+        }
+      },
+      {
+        "mois": 23,
+        "commande": {
+          "type": "FixerParametreLegal",
+          "id": "fiscal.ir.abattement_salaires.taux",
+          "valeur": 0.09
+        }
+      },
+      {
+        "mois": 24,
+        "commande": {
+          "type": "FixerParametreLegal",
+          "id": "fiscal.ir.bareme.tranche_4.taux",
+          "valeur": 0.5
+        }
+      }
+    ],
+    "empreintes": [
+      "18af4895fdedd00e48e0c3a598aac68d3825f6f2871ecbd7add136926b083377",
+      "738c1f8593a90baa809b66067435692adae86a55729e7c68a79fca51dd702cb1",
+      "0e1064fb5edd94098c352199914a5a71b2b254f7d1eddb6741de9e8c628c88be",
+      "135a2748181cfb8a4d4c3914dcbeff4487ee04c22f062684b4fb8b5aff3b0a56",
+      "987f9b3bf98a14a9a281f5c483688b45612ef3d37d7eaa82b116c926fb76f1bb",
+      "ac48846ed2db6eec27d71e76dd24004b4f20149828e3c8329c7de83d31c4c708",
+      "99c7834a4fcb60118446df725de79a0e039b3bc814da30cb7385f95f9121aecf",
+      "f487330f95e12b25952a4c2eddf8e4ded8e31a64dab8bf27fbecdebcb009146e",
+      "02bf4078b76d3014fd60a2f2a7768b5121a94a54b827cb9c83eb48d1c6f00016",
+      "6994f7f986c6c18fb7863b01f5fdfa1bd20175c5b5a5c3faf850ec06281e9eca",
+      "523893063b50c0761ebe83ab557415f6929a2b2d4ab4a68f50f63b1532955354",
+      "0092cda976939f0d77c6b4d9a1791291ec294324f1d4f345d8adba53bdbf098d",
+      "78c0e85782fbc0980b303bc58e44738952fc35257631e32e1c559266c39a129b",
+      "8fdc34f09fea752c818c70398b16d5ea6cbd7a6da43bc5f1045d101baa47a400",
+      "e2033dfb8bf10035a672896737330ed3621929097ba980d7a311b2c4f29213c6",
+      "3cc0f349a6d4d013bd4c84d869c0d2652dd3bf2b51e6b1f5f9279b57eb9518b9",
+      "57d65de9954482dede7f1e024e460b4340a4b9151ff92c0ee004e46d2ec67bd1",
+      "3d4be24790796952b855441cb4702cd899b6b6e729d2324c0f4ec0e3a73fd324",
+      "cdff7418c51ca09ac326345d458670b349f6e8e1c34f8437de5e2d2738b2f544",
+      "a4af9b7579953de599995ddb8a02e437ff6b1a0103dac05e45e51052448005eb",
+      "f989e41d3baf33d7f783f73868712ac4065437fe3b49a22259df0d64e148fc71",
+      "3baa456decb781935841c7bff6ed359adb80c8d614511574cd417eecf7fbaaa8",
+      "5eb48388a86d1708a9fba5dc05d485d0b5898e07d1d8c5ee860369e6f54dbcc1",
+      "b34f6faa3d34628a24eaf7ab33b3babe39b2c0cb68dcb18bbe4ad4fb8ec8b4bf",
+      "251db1f6d81f90fada6c3cb63a63b145950dab030b21c0f0abd96af24a7f700e"
+    ],
+    "empreinte_suite": "df6e74f9727029dc2c431c725d39dbcf635049724c1abba5ba8fc78900691aff",
+    "agregat_national_final": {
+      "foyers_synthetiques": 5000,
+      "foyers_representes": 41337236.04999998,
+      "revenu_apres_ir_median_euros": 25308.0,
+      "ir_droits_simples_total_euros": 110328121451.94998
+    },
+    "agregats_territoires_final": [
+      {
+        "id": "FR1",
+        "foyers_synthetiques": 872,
+        "foyers_representes": 7534743.119999999,
+        "revenu_apres_ir_median_euros": 27994.0,
+        "ir_droits_simples_total_euros": 32726361687.62001
+      },
+      {
+        "id": "FRB",
+        "foyers_synthetiques": 231,
+        "foyers_representes": 1552047.009999999,
+        "revenu_apres_ir_median_euros": 25062.0,
+        "ir_droits_simples_total_euros": 3491581770.07
+      },
+      {
+        "id": "FRC",
+        "foyers_synthetiques": 244,
+        "foyers_representes": 1674264.9299999992,
+        "revenu_apres_ir_median_euros": 25560.0,
+        "ir_droits_simples_total_euros": 3931558684.1300006
+      },
+      {
+        "id": "FRD",
+        "foyers_synthetiques": 266,
+        "foyers_representes": 1997667.0800000008,
+        "revenu_apres_ir_median_euros": 25003.0,
+        "ir_droits_simples_total_euros": 4579411878.860001
+      },
+      {
+        "id": "FRE",
+        "foyers_synthetiques": 377,
+        "foyers_representes": 3468585.0299999993,
+        "revenu_apres_ir_median_euros": 23866.0,
+        "ir_droits_simples_total_euros": 7024710915.369996
+      },
+      {
+        "id": "FRF",
+        "foyers_synthetiques": 374,
+        "foyers_representes": 3256346.959999999,
+        "revenu_apres_ir_median_euros": 25532.0,
+        "ir_droits_simples_total_euros": 8337317340.250001
+      },
+      {
+        "id": "FRG",
+        "foyers_synthetiques": 295,
+        "foyers_representes": 2292729.000000001,
+        "revenu_apres_ir_median_euros": 26137.0,
+        "ir_droits_simples_total_euros": 4897265313.199999
+      },
+      {
+        "id": "FRH",
+        "foyers_synthetiques": 276,
+        "foyers_representes": 2087283.9399999995,
+        "revenu_apres_ir_median_euros": 27018.0,
+        "ir_droits_simples_total_euros": 5147748430.089999
+      },
+      {
+        "id": "FRI",
+        "foyers_synthetiques": 414,
+        "foyers_representes": 3838991.95,
+        "revenu_apres_ir_median_euros": 24326.0,
+        "ir_droits_simples_total_euros": 8323341393.780002
+      },
+      {
+        "id": "FRJ",
+        "foyers_synthetiques": 406,
+        "foyers_representes": 3822313.950000001,
+        "revenu_apres_ir_median_euros": 23560.0,
+        "ir_droits_simples_total_euros": 7362955910.229998
+      },
+      {
+        "id": "FRK",
+        "foyers_synthetiques": 525,
+        "foyers_representes": 4895213.999999995,
+        "revenu_apres_ir_median_euros": 26610.0,
+        "ir_droits_simples_total_euros": 14231972587.069992
+      },
+      {
+        "id": "FRL",
+        "foyers_synthetiques": 388,
+        "foyers_representes": 3383531.01,
+        "revenu_apres_ir_median_euros": 24325.0,
+        "ir_droits_simples_total_euros": 8070704131.939998
+      },
+      {
+        "id": "FRM",
+        "foyers_synthetiques": 133,
+        "foyers_representes": 218066.01,
+        "revenu_apres_ir_median_euros": 22217.0,
+        "ir_droits_simples_total_euros": 565904468.1899998
+      },
+      {
+        "id": "FRY",
+        "foyers_synthetiques": 199,
+        "foyers_representes": 1315452.0600000008,
+        "revenu_apres_ir_median_euros": 16532.0,
+        "ir_droits_simples_total_euros": 1637286941.1499999
+      }
+    ],
+    "empreintes_graine_autre": [
+      "9312bb006f8caf0ace192fdbec7e47bd333f4876e06cc367477ce4d4290efb31",
+      "644fff7a2761d40f4d6d330be850bb839f16fcc819fa7b8f776f289e8fe4e253",
+      "80c2caf7a0b07ac2db1411f135a7e4ffd02e67750264bffaa729c631d1133ae8",
+      "275410190d2839ac7563f6d2c31d5f75fb9080eb41e200346984c18a710a346f",
+      "782d3bc59b84658dfe4467ab63bb669c29c9a0950cb2599fbb0797f6f90d3f47",
+      "43803875e2df58e109cb27228ebb3f4d9445b1f96afc3dcfd8ce70a6e7799ce2",
+      "72cd67f90aa7c93e5de818b78bed46ea134df101af72bcb2332d50264923c792",
+      "69c93e70a0db120d7a9108b373ed7027762fd787f3017d729f17939b4f87038b",
+      "c12b38d4682e002876553731a4554c2e694f650b9f29bb16813c316d790d82c6",
+      "c9ea7b6f1626852f9b845afab175bdae572facde060973b91276a441189d1df2",
+      "069d118314341bcd619a8b289ba421fd0f21e5b702eaa91020a437f6d08abc91",
+      "f8f0757b45cda0d2cb70c709cdf75d60c5fd9c495c7596bf965313e3dfaada97",
+      "4109179b1d5710831836850cb722c35aac417a5a4a13fa026c3dd91edca740aa",
+      "a07ef8950a3749e1a465e233bb8da98b83fdcb1b44ade4295fcf615b67a9cebd",
+      "6905bb6da2161fd7eb20424169bb02916d19696826965e0ef3cb05504706c003",
+      "2481bf0033584908d0189fa6c335ea1eee91b93c77288fa4559bf77d450a0c7d",
+      "4c34efe94ecdb01fe93e502a43283606e3abe93b2e73351bea7423dcf190fe30",
+      "a4ed5903334ab7d1300ab0e7e432836475f67d72a3183a702ed392d9ef837fdd",
+      "bd654d50df1bf73fc2716a2a68a2da67339a6ac04e4bba326f84f4d54c2bcac6",
+      "ab722ada3fcf0d65ca255e94ca8550964988dee82b54f4f9fd081e40b437cb4a",
+      "68b43ceb07887cee78c71b348b93dd63bc531292214fd205426e49e566d4a8d1",
+      "9842bb1fe598eab9b33ea2f755fef5a3f55c79d639c3839f3b0f2a23e708e977",
+      "d9e941b232be46e27ecc9345123434b8beb691a660b69827135a89195840b1c9",
+      "4755e310c9e94c1de79ac19348bd1fe42a1acf1571ecc3247eabbd47c7bf414a",
+      "eced8a1275939e0eaf86cfbb97d0f9d47f259703a3d6bd45587dfd8cf5d8e29c"
+    ],
+    "banc_libm": "50f98988c8c90c3a22309ff76244588a17bad3546cf48b3d068853b0a591e5a5",
+    "refus_sauvegarde": {
+      "graine_invalide": "GRAINE_INVALIDE",
+      "paquet_different_charger": "PAQUET_DIFFERENT",
+      "paquet_different_rejouer": "PAQUET_DIFFERENT",
+      "version_incompatible": "VERSION_INCOMPATIBLE",
+      "magique_alteree": "SAUVEGARDE_INVALIDE",
+      "sauvegarde_tronquee": "SAUVEGARDE_INVALIDE",
+      "historique_altere_rejouer": "REJEU_DIVERGENT"
+    }
+  }
+}
