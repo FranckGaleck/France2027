@@ -159,12 +159,19 @@
   annee: 2025
 - id: france-strategie-isf-2023
   titre: Comité d'évaluation des réformes de la fiscalité du capital, rapport final
-  url: https://www.strategie.gouv.fr/sites/strategie.gouv.fr/files/atoms/files/fs-2023-rapport-isf-quatrieme_rapport_complet_17octobre.pdf
+  url: https://www.strategie-plan.gouv.fr/files/files/Publications/Rapport/fs-2023-rapport-isf-quatrieme_rapport_complet_17octobre_2.pdf
   type: rapport
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-14'
+  note: 'Ouvert le 2026-12-14. Ancienne URL strategie.gouv.fr (…/atoms/files/fs-2023-rapport-isf-quatrieme_rapport_complet_17octobre.pdf) en 404 ; URL ci-dessus relevée sur la page
+    https://www.strategie-plan.gouv.fr/publications/comite-devaluation-reformes-de-fiscalite-capital-rapport-final (316 pages, 7 761 754 octets, sha256 054482853fde6777a88a6da92427b66da13e9ab447b5e81b225a8de1b698a8df
+    ; page du PDF = page imprimée + 2). Copie lue par econometre : https://www.vie-publique.fr/files/rapport/pdf/292639.pdf (309 pages, 7 764 613 octets, sha256 fe3d8a87c4a8a5046a7771eff96ed63fc2c65eeada506e41166077eda2ce519e
+    ; page du PDF = page imprimée). Pages imprimées 186 à 192 comparées : chiffres identiques, écarts de forme seulement. Pages imprimées : p. 186, masses 2020 → 2021 (dividendes 23,5 → 33,5 Md€, plus-values
+    de droit commun 11,4 → 19,3, intérêts 4,2, plus-values à abattement renforcé 3,7 → 5,7) ; p. 188, graphique 53a, 0,1 % des foyers déclarant le plus de dividendes : 62 % des dividendes en 2021 ; p. 190,
+    tableau 26 (2017, moyenne 2018-2020, 2021 ; pas de colonne 2020) ; p. 191, foyers classés par RFR par part, revenu du 0,1 % le plus aisé + 37 % de 2020 à 2021 (approche « photographies successives
+    »), hausse due à 44 % aux plus-values mobilières et 36 % aux dividendes ; p. 192, graphique 54a et sa lecture : les 44 % sont les plus-values de droit commun. Lecture en pixels du graphique 54a (barre >
+    99,9) : plus-values à abattement renforcé environ 9 à 10 % de la hausse, intérêts non visibles.'
   auteurs: France Stratégie
   annee: 2023
 - id: vie-publique-isf-cout
