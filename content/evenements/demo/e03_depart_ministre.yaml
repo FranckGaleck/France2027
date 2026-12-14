@@ -1,0 +1,93 @@
+# E3 — Départ de la ministre et nomination (avril par la règle du design §17.6, ou un mois après un remplacement).
+# designer-evenements, J1-EV1, 2026-12-14. Cadrage : j1-perimetre-demo.md §11.3, E3 ; design.md §17.6.
+# Un seul événement pour les trois causes (règle de l'hypothèse, remplacement après E2, E2b ou E2c) : un seul chemin
+# de code, une seule écriture de la nomination.
+format: france2027.evenement
+version_format: 1
+id: e3
+etiquette: E3
+statut: proposition
+valide_par: null
+chaine: ministre
+intention: >-
+  Payer en avril un choix fait en octobre, ou la suite d'une affaire. C'est la scène que le joueur racontera. Une
+  démission ne se refuse pas : l'écran n'a qu'un bouton, il n'y a pas de faux choix.
+
+entree:
+  # La branche « hypothèse » demande la règle du §17.6 ; la branche « affaire » demande la chaîne e2. Le coupe-circuit
+  # garde e3 sans le socle : la branche « hypothèse » est alors servie par la pause « engagement » du §17.6.
+  exige: [personnage.ministre_comptes_publics]
+  facultatif: [socle.evenements, regle.hypothese_croissance]
+
+declencheur:
+  # Branche « hypothèse » (§17.6) : le joueur a écarté la recommandation de la ministre en poste au dépôt, et
+  # l'hypothèse n'est pas tenue à la résolution d'avril. Les branches « affaire » arrivent comme suites (e2, e2b, e2c).
+  type: etat
+  condition:
+    tous:
+      - {fait: hypothese.resolue, tenue: false, recommandation_ecartee: true}
+      - {fait: ministre.en_poste}
+      - {fait: ministre.a_recommande}
+  occurrences: une_par_partie
+  report: si_condition_tient
+
+contexte:
+  - {nom: ministre, type: entite, genre_entite: personnage, source: ministre.personnage}
+  - {nom: trait, type: variable, valeurs: [prudente, volontariste], source: ministre.trait}
+  - {nom: cause, type: variable, valeurs: [hypothese, affaire], source: ministre.cause_depart}
+  # Branche « hypothèse » seulement (lettre descriptive, §17.6) :
+  - {nom: hypothese, type: variable, valeurs: [basse, centrale, haute], source: hypothese.niveau}
+  - {nom: seuil_final, type: taux, source: hypothese.seuil_final}
+  - {nom: valeur_publiee, type: taux, source: hypothese.valeur_publiee}
+  - {nom: canal_dominant, type: entite, genre_entite: indicateur, source: hypothese.canal_dominant}
+  - {nom: recommandee_aurait_echoue, type: variable, valeurs: [oui, non], source: hypothese.recommandee_aurait_echoue}
+  # Successeur : tiré dans la réserve commune (content/personnages/), avec l'autre trait. Même réserve pour toutes
+  # les familles.
+  - {nom: successeur, type: entite, genre_entite: personnage, source: ministre.successeur, cle_tirage: e3/successeur}
+
+textes:
+  titre: evenements.e3.titre
+  corps:
+    occasion: evenement.e3.corps
+    variables: [cause, trait, hypothese, recommandee_aurait_echoue]
+  emplacements: [ministre, seuil_final, valeur_publiee, canal_dominant, successeur]
+
+options:
+  - id: nommer
+    texte: evenements.e3.options.nommer
+    # Aucun coût : branche « hypothèse », pas de double peine (§17.6) ; branche « affaire », le remaniement a été
+    # payé au choix « remplacer ».
+    cout: {}
+    effets:
+      - {type: etat.marqueur.fermer, marqueur: depart_annonce}
+      - {type: etat.ministre.nommer, successeur: contexte.successeur, trait: autre_que_le_partant}
+    recit: false
+
+ordre_options: fixe
+
+symetrie:
+  type: independance
+  justification: >-
+    Branche « hypothèse » : même règle pour les trois hypothèses et toutes les familles ; le gain moyen de
+    l'hypothèse est nul (§17.6), et la démission n'ajoute aucun coût. Branche « affaire » : suite d'une chaîne
+    dont le déclenchement est indépendant de la famille et de la politique. Le successeur vient d'une réserve
+    commune, avec l'autre trait, par un tirage indexé.
+
+emprunt_au_genre: >-
+  Suzerain : le personnage se souvient de ce qu'il avait recommandé. Paradox : une chaîne sur plusieurs mois
+  (octobre → avril), et l'arrivée d'un nouveau personnage avec un autre caractère.
+
+lecture_publique:
+  - résolution publique de l'hypothèse en avril (seuil recalculé par les conseillers, valeur publiée)
+  - recommandation de la ministre au dépôt, et identité de la ministre en poste
+  - test public « l'hypothèse recommandée aurait-elle échoué ? » (mêmes conseillers, même seuil)
+  - tirage indexé e3/successeur du flux evenements
+
+limites:
+  - >-
+    La lettre est descriptive (§17.6) : écart publié et canal dominant de la cascade, jamais « j'avais raison » ni
+    « imprudence ». Règle d'écriture pour narrative-designer, relue par neutralite.
+  - >-
+    Si la ministre a été remplacée avant le dépôt, le successeur recommande selon son propre trait. Si elle a été
+    remplacée entre le dépôt et avril, personne n'a recommandé l'hypothèse en cours : la branche « hypothèse »
+    ne s'applique pas (fait ministre.a_recommande).

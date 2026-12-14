@@ -1,0 +1,92 @@
+# E1 — Rapport de la Cour des comptes sur les finances publiques (mois 2, juillet 2027).
+# designer-evenements, J1-EV1, 2026-12-14. Cadrage : j1-perimetre-demo.md §11.3, E1. Socle : docs/evenements/systeme.md.
+# Textes : narrative-designer (clés ci-dessous). Relecture : neutralite avant le statut « valide ».
+format: france2027.evenement
+version_format: 1
+id: e1
+etiquette: E1
+statut: proposition
+valide_par: null
+chaine: saison_budgetaire
+intention: >-
+  Premier imprévu de la partie, dans le tutoriel. Un constat extérieur sur les finances publiques ouvre l'année et
+  apprend deux outils gratuits : les études et le brouillon du texte budgétaire, ouvert dès l'été.
+
+entree:
+  exige: [socle.evenements]
+
+declencheur:
+  type: calendrier
+  # Premier mois de résultats de la partie (indice 1 pour un départ en juin) : règle du calendrier, pas un indice
+  # écrit à la main.
+  condition: {fait: calendrier.premiere_publication}
+  occurrences: une_par_partie
+  report: si_condition_tient
+
+contexte:
+  - {nom: solde_prevu, type: taux, source: prevision.solde_public.mediane, note: "solde public de l'année en part du PIB, médiane des conseillers, base de référence"}
+  - {nom: solde_prevu_bande, type: taux, source: prevision.solde_public.bande, note: "bornes basse et haute, rendues comme deux emplacements solde_prevu_bas et solde_prevu_haut"}
+  - {nom: trajectoire, type: taux, source: scenario.trajectoire_solde, note: "trajectoire de référence du scénario ; si elle manque, l'événement garde le seul constat (variable comparaison = absente)"}
+  - {nom: ecart, type: points, source: ecart.trajectoire_solde}
+  - {nom: sens_ecart, type: sens, source: ecart.trajectoire_solde, note: "hausse = solde prévu au-dessus de la trajectoire, baisse = au-dessous, stable = dans la bande"}
+  - {nom: comparaison, type: variable, valeurs: [presente, absente], source: scenario.trajectoire_solde}
+
+textes:
+  titre: evenements.e1.titre
+  corps:
+    occasion: evenement.e1.corps
+    variables: [comparaison, sens_ecart]
+  emplacements: [solde_prevu, solde_prevu_bande, trajectoire, ecart, sens_ecart]
+
+options:
+  - id: etude
+    texte: evenements.e1.options.etude
+    cout: {}
+    effets:
+      - {type: interface.ouvrir_etudes, domaine_etude: finances_publiques}
+    recit: false
+    note: >-
+      Ouvre l'écran des études filtré sur les questions du domaine. La commande LancerEtude reste une commande
+      ordinaire, avec son bandeau (place d'étude, aucun capital au J1).
+  - id: brouillon
+    texte: evenements.e1.options.brouillon
+    cout: {}
+    effets:
+      - {type: interface.ouvrir_atelier, nature_suggeree: texte_budgetaire, prerempli: aucun}
+    recit: false
+    note: L'atelier est gratuit tant qu'on ne dépose pas (design §17.5).
+  - id: prendre_acte
+    texte: evenements.e1.options.prendre_acte
+    cout: {}
+    effets:
+      - {type: aucun}
+    recit: true
+
+ordre_options: fixe
+
+symetrie:
+  type: deux_sens_dans_l_evenement
+  justification: >-
+    Le constat se lit au-dessus ou au-dessous de la trajectoire avec le même texte à trous (select sur sens_ecart).
+    Le déclencheur est le calendrier seul : il ne lit ni l'écart, ni la famille, ni la voie. Les trois options
+    sont les mêmes dans les deux cas.
+
+emprunt_au_genre: >-
+  Democracy 4 : un rapport rattaché à un chiffre lisible, dont la cause est à un clic. Paradox : un événement de
+  calendrier qui annonce la saison du budget.
+
+lecture_publique:
+  - calendrier (premier mois de résultats)
+  - prévision du solde public par les conseillers, médiane et bande (JEU-001)
+  - trajectoire de référence du scénario (donnée publique du scénario)
+
+limites:
+  - >-
+    La trajectoire de référence n'existe pas encore dans le paquet de données : à fournir par eco-fiscalite et
+    data-engineer (scénario Budget 2028). Sans elle, l'événement garde le constat seul (comparaison = absente).
+
+questions:
+  - >-
+    institutions-fr : la Cour des comptes publie son rapport sur la situation et les perspectives des finances
+    publiques à la fin du printemps ou au début de l'été ; le placer au premier mois de résultats est-il une
+    simplification acceptable, à écrire dans « Pourquoi ce chiffre ? » ?

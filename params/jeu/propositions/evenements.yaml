@@ -1,0 +1,351 @@
+# PROPOSITION de paramètres des événements de la démo (designer-evenements, tâche J1-EV1, 2026-12-14).
+# Format : schemas/parametre.schema.json, nature jeu, statut hypothese_de_jeu. Conception : docs/evenements/systeme.md
+# et docs/evenements/demo.md (§4 : calcul des valeurs dérivées).
+#
+# EMPLACEMENT. Ce fichier est volontairement dans un sous-dossier : pipeline/build/params.py et tools/registres.py
+# ne lisent que params/jeu/*.yaml. Le placer directement dans params/jeu/ périmerait data/jeu/params.json, donc
+# empreinte_donnees et les références de déterminisme (régénérées par qa en J1-Q2). Le passage dans
+# params/jeu/evenements.yaml se fait quand dev-moteur lit ces paramètres, avec la reconstruction du paquet
+# (data-engineer) et des références (qa), après la décision de game-designer-equilibrage sur les valeurs.
+#
+# VALEURS. Aucune n'est une donnée du monde. Chacune est soit une règle du cadrage du directeur de jeu (§11 de
+# l'annexe j1-perimetre-demo.md), soit dérivée d'un paramètre déjà inscrit (règle écrite dans « note »), soit
+# dérivée d'une cible du cadrage par une formule écrite dans « note ». Toute valeur est à fixer par
+# game-designer-equilibrage (échelles communes seulement), validée par directeur-jeu.
+#
+# SYMÉTRIE. Aucun paramètre ne dépend du sens d'une mesure, de la voie, de l'arbre, de la famille du joueur, du
+# trait de la ministre ou de la politique menée.
+
+# ------------------------------------------------------------------------------------------------------ Rythme
+- id: jeu.evenements.max_par_mois
+  libelle: Nombre maximal d'événements à choix affichés dans un même mois (décrets, crises et pauses de calendrier exclus)
+  unite: entier
+  centrale: 1
+  basse: 1
+  haute: 1
+  distribution: fixe
+  domaine_validite: Entier ≥ 1 ; le même pour tous les événements et toutes les familles
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: Règle 4 du cadrage (annexe j1-perimetre-demo.md §11.1, directeur-jeu).
+
+# ---------------------------------------------------------------------------------------- Ministre (E2, E2b, E2c, E3)
+- id: jeu.evenements.ministre.probabilite_mise_en_cause
+  libelle: Probabilité mensuelle d'une mise en cause de la ministre (E2), et de nouvelles révélations dans la fenêtre (E2b)
+  unite: part
+  centrale: 0.083
+  basse: 0.083
+  haute: 0.083
+  distribution: fixe
+  domaine_validite: Part dans ]0, 1[ ; la même pour toutes les familles, toutes les voies, les deux traits et toute politique
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    Dérivée d'une cible : une chance sur deux qu'une mise en cause survienne dans la partie (même cote que le
+    tirage du trait, design §17.6), sur 8 mois éligibles (indices 2 à 10, moins le mois du vote budgétaire).
+    p = 1 − (1/2)^(1/8) = 0,0830. La cible est à fixer par game-designer-equilibrage ; la formule reste.
+
+- id: jeu.evenements.ministre.premier_indice
+  libelle: Premier indice de mois où une mise en cause de la ministre peut s'afficher
+  unite: entier
+  centrale: 2
+  basse: 2
+  haute: 2
+  distribution: fixe
+  domaine_validite: Entier ≥ 1, inférieur à jeu.evenements.ministre.dernier_indice
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: Cadrage §11.3, E2 « mois 3 à 11 » ; le mois de jeu m s'affiche à l'indice m − 1 (calendrier.yaml).
+
+- id: jeu.evenements.ministre.dernier_indice
+  libelle: Dernier indice de mois où une mise en cause de la ministre peut s'afficher
+  unite: entier
+  centrale: 10
+  basse: 10
+  haute: 10
+  distribution: fixe
+  domaine_validite: Entier, strictement inférieur à jeu.calendrier.demo_indice_fin
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: Cadrage §11.3, E2 « mois 3 à 11 ».
+
+- id: jeu.evenements.ministre.fenetre_revelations_mois
+  libelle: Durée pendant laquelle de nouvelles révélations (E2b) peuvent suivre un soutien à la ministre
+  unite: mois
+  centrale: 3
+  basse: 3
+  haute: 3
+  distribution: fixe
+  domaine_validite: Entier ≥ 1
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: Cadrage §11.3, E2, choix 1 (« dans les 3 mois »). Affichée avec le marqueur affaire_ouverte.
+
+- id: jeu.evenements.ministre.delai_enquete_mois
+  libelle: Délai entre la demande d'enquête interne et son issue (E2c)
+  unite: mois
+  centrale: 1
+  basse: 1
+  haute: 1
+  distribution: fixe
+  domaine_validite: Entier ≥ 1
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: Cadrage §11.3, E2, choix 3 (« reportée d'un mois »).
+
+- id: jeu.evenements.ministre.delai_depart_mois
+  libelle: Délai entre l'annonce du départ de la ministre et la nomination de son successeur (E3)
+  unite: mois
+  centrale: 1
+  basse: 1
+  haute: 1
+  distribution: fixe
+  domaine_validite: Entier ≥ 1
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: Cadrage §11.3, E3 (« la démission tombe alors un mois après »).
+
+- id: jeu.evenements.ministre.probabilite_enquete_sans_suite
+  libelle: Probabilité qu'une enquête interne sur la ministre reste sans suite (E2c)
+  unite: part
+  centrale: 0.25
+  basse: 0.25
+  haute: 0.25
+  distribution: fixe
+  domaine_validite: Part dans ]0, 1[ ; la même pour tous les sujets et toutes les familles
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    Dérivée d'une cible : coût attendu de l'enquête ≈ coût attendu du soutien (aucune option dominée en
+    espérance). E[soutien] = c_s + P_W × c_s2 = 4 + 0,229 × 8 = 5,83 ; E[enquête] = (1 − q) × c_s2. Égalité pour
+    q = 0,27 ; arrondi à 1/4 (E[enquête] = 6). Recalculer si un coût change (docs/evenements/demo.md, §4).
+
+- id: jeu.evenements.ministre.cout_soutien
+  libelle: Coût en capital politique du soutien à la ministre mise en cause (E2)
+  unite: capital_politique
+  centrale: 4
+  basse: 4
+  haute: 4
+  distribution: fixe
+  domaine_validite: Entier ≥ 0, inférieur à jeu.evenements.ministre.cout_soutien_renouvele
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: Égal à jeu.capital_politique.cout_texte_loi_base (même ordre qu'un geste politique ordinaire).
+
+- id: jeu.evenements.ministre.cout_soutien_renouvele
+  libelle: Coût en capital politique d'un soutien renouvelé après de nouvelles révélations (E2b) ou une enquête reprise (E2c)
+  unite: capital_politique
+  centrale: 8
+  basse: 8
+  haute: 8
+  distribution: fixe
+  domaine_validite: Entier, strictement supérieur à jeu.evenements.ministre.cout_soutien
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    Deux fois jeu.evenements.ministre.cout_soutien (cadrage §11.3 : « les mêmes choix, à un coût plus élevé »).
+
+- id: jeu.capital_politique.cout_remaniement
+  libelle: Coût commun d'un remaniement (remplacer un ministre), quelle qu'en soit la cause
+  unite: capital_politique
+  centrale: 8
+  basse: 8
+  haute: 8
+  distribution: fixe
+  domaine_validite: Entier ≥ 0 ; le même pour toute cause et toute famille (design §17.1)
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    Égal à jeu.evenements.ministre.cout_soutien_renouvele : après de nouvelles révélations, garder ou remplacer
+    coûte autant ; seule la certitude les sépare. Paramètre commun du design §17.1 (aussi pour le remaniement à
+    l'initiative du joueur, J3) : à reprendre dans params/jeu/ressources.yaml par game-designer-systemes.
+
+# ------------------------------------------------------------------------------------------ Mobilisation (E4, JEU-002)
+- id: jeu.evenements.greve.seuil_rejet_prevu
+  libelle: Seuil commun de la composante de rejet prévu R au-delà duquel l'entrée en vigueur d'une mesure ouvre une mobilisation (forme scénarisée)
+  unite: sans_dimension
+  centrale: 0.5
+  basse: 0.5
+  haute: 0.5
+  distribution: fixe
+  domaine_validite: >-
+    Réel > 0, dans l'unité de R (POL-001 : perte perçue moyenne en multiples de u) ; le même pour toutes les mesures et les deux sens
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  mecanismes: [JEU-002]
+  note: >-
+    Moitié de la saturation de la conversion (R_sat = 1,0 proposé par POL-001 sous
+    jeu.capital_politique.rejet_prevu_saturation, à inscrire) : un texte au-delà de la moitié de son plafond de
+    rejet prévu (10 points sur 20) ouvre la mobilisation ; un décret au-delà de 4 points sur 8. À fixer par
+    game-designer-equilibrage avant toute partie (cadrage §11.3, E4).
+
+- id: jeu.evenements.greve.cout_tenir_plafond
+  libelle: Plafond du coût en capital politique de « tenir » face à une mobilisation (même conversion que le rejet prévu)
+  unite: capital_politique
+  centrale: 8
+  basse: 8
+  haute: 8
+  distribution: fixe
+  domaine_validite: Entier > 0
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  mecanismes: [JEU-002]
+  note: >-
+    Égal à jeu.capital_politique.rejet_prevu_plafond_decret : tenir coûte le rejet prévu de la mesure converti à
+    l'échelle d'un décret, entier_le_plus_proche(c × min(1, R / R_sat)). Au seuil (R = 0,5), tenir coûte 4.
+
+- id: jeu.evenements.greve.delai_min_mois
+  libelle: Délai minimal entre deux mobilisations (E4, toutes mesures confondues)
+  unite: mois
+  centrale: 3
+  basse: 3
+  haute: 3
+  distribution: fixe
+  domaine_validite: Entier ≥ 1
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  mecanismes: [JEU-002]
+  note: Un trimestre, rythme des publications. Les mesures qui entrent en vigueur pendant ce délai attendent (report) tant que leur condition tient.
+
+- id: jeu.evenements.greve.delai_amendement_mois
+  libelle: Délai pour déposer un texte qui recule sur la mesure après le choix « amender » (E4)
+  unite: mois
+  centrale: 3
+  basse: 3
+  haute: 3
+  distribution: fixe
+  domaine_validite: Entier ≥ 1 ; doit laisser au moins un mois de session ordinaire
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  mecanismes: [JEU-002]
+  note: Égal au délai minimal entre deux mobilisations. Affiché avec le marqueur engagement_amendement.
+
+# ------------------------------------------------------------------------------------------------- Concession (E6)
+- id: jeu.evenements.concession.probabilite_par_texte
+  libelle: Probabilité qu'un groupe rallié demande une concession sur un texte en examen (E6)
+  unite: part
+  centrale: 0.5
+  basse: 0.5
+  haute: 0.5
+  distribution: fixe
+  domaine_validite: Part dans ]0, 1] ; la même pour tous les groupes, tous les textes et toutes les familles
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: Cible « une fois sur deux » (même cote que le trait de la ministre). À fixer par game-designer-equilibrage après J1-C3.
+
+- id: jeu.evenements.concession.cout_contre_proposition
+  libelle: Coût en capital politique d'une contre-proposition à un groupe rallié (E6)
+  unite: capital_politique
+  centrale: 3
+  basse: 3
+  haute: 3
+  distribution: fixe
+  domaine_validite: Entier ≥ 0 ; le même pour tous les groupes
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: Égal à jeu.capital_politique.ralliement_base (une contre-proposition est une négociation de ralliement).
+
+# ----------------------------------------------------------------------------------------- Conjoncture (E7, E8)
+- id: jeu.evenements.conjoncture.delai_min_mois
+  libelle: Délai minimal entre deux occurrences d'un même événement de conjoncture (E7, E8)
+  unite: mois
+  centrale: 6
+  basse: 6
+  haute: 6
+  distribution: fixe
+  domaine_validite: Entier, multiple de 3 (les sorties de bande n'arrivent qu'aux mois de résultats)
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    Au plus un mois de résultats sur deux pour un même événement, pour éviter la répétition (P7a). Le même dans
+    les deux sens : une plus-value et une moins-value comptent pareil.
+
+# ------------------------------------------------------------------------------------------------- Engagement (E9)
+- id: jeu.evenements.engagement.mois_avant_decret
+  libelle: Nombre de mois entre l'événement d'engagement et le décret salarial qu'il précède (E9)
+  unite: mois
+  centrale: 1
+  basse: 1
+  haute: 1
+  distribution: fixe
+  domaine_validite: Entier ≥ 1
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: Cadrage §11.3, E9 (« un mois avant D2, puis un mois avant D1 »).
+
+- id: jeu.evenements.engagement.cout_rupture
+  libelle: Coût en capital politique d'un engagement public non tenu au décret (E9), commun à tous les engagements
+  unite: capital_politique
+  centrale: 4
+  basse: 4
+  haute: 4
+  distribution: fixe
+  domaine_validite: Entier ≥ 0 ; appliqué seulement si une contrepartie de l'engagement est validée (regle.contrepartie_engagement)
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    Égal à jeu.capital_politique.cout_texte_loi_base. Sans contrepartie validée par game-designer-systemes, ce
+    coût ne s'applique pas (s'engager serait toujours dominé) : E9 reste un choix de récit.
+
+# ------------------------------------------------------------------------------------------------ Territoires (E10)
+- id: jeu.evenements.territoire.probabilite
+  libelle: Probabilité qu'une sortie de bande de l'emploi d'un territoire donne lieu à l'événement de site (E10)
+  unite: part
+  centrale: 0.5
+  basse: 0.5
+  haute: 0.5
+  distribution: fixe
+  domaine_validite: Part dans ]0, 1] ; la même dans les deux sens et pour tous les territoires
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    Cible « une fois sur deux » par mois de résultats éligible (deux dans la fenêtre : 3 chances sur 4 sur la
+    partie). Avec une douzaine de territoires, une sortie de bande est presque certaine à chaque publication :
+    sans tirage, E10 tomberait toujours au premier mois éligible.
+
+- id: jeu.evenements.territoire.premier_indice
+  libelle: Premier indice de mois où l'événement de site (E10) peut s'afficher
+  unite: entier
+  centrale: 7
+  basse: 7
+  haute: 7
+  distribution: fixe
+  domaine_validite: Entier, inférieur à jeu.evenements.territoire.dernier_indice
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: Cadrage §11.3, E10 « mois 8 à 12 ».
+
+- id: jeu.evenements.territoire.dernier_indice
+  libelle: Dernier indice de mois où l'événement de site (E10) peut s'afficher
+  unite: entier
+  centrale: 11
+  basse: 11
+  haute: 11
+  distribution: fixe
+  domaine_validite: Entier, strictement inférieur à jeu.calendrier.demo_indice_fin
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: Cadrage §11.3, E10 « mois 8 à 12 ».

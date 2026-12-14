@@ -1,0 +1,96 @@
+# E4 K3 — Mobilisation sociale, forme K3 simplifiée (si les sept assiettes et le calibrage A, B, C de POL-004 sont
+# prêts au gel). designer-evenements, J1-EV1, 2026-12-14. Cadrage : j1-perimetre-demo.md §11.3, E4 ; POL-004.
+# Exclusive de e04_greve_scenarisee.yaml. Mêmes options, mêmes coûts : seul le déclencheur et les effets de la
+# mobilisation diffèrent (ceux de POL-004 et des fiches MAC- et FIN-, hors de cet événement).
+format: france2027.evenement
+version_format: 1
+id: e4_k3
+etiquette: E4 K3
+statut: proposition
+valide_par: null
+chaine: mobilisation
+intention: >-
+  Même scène que la forme scénarisée, avec le mécanisme complet : une base appelle à mobiliser quand son rejet
+  franchit le seuil commun (POL-004). La forme (grève, ou blocages et manifestations) dépend de la base, jamais de
+  la mesure. Le joueur choisit entre tenir, amender et suspendre.
+
+entree:
+  exige: [socle.evenements, crise.k3]
+  facultatif: [atelier.retrait]
+
+declencheur:
+  # L'appel est calculé par POL-004 (équation 2, sur le seuil du monde caché) et rangé dans l'état comme une
+  # observation publique (A4a, point 4 : une lecture publique peut dépendre du monde caché à travers une
+  # observation qu'une fiche prévoit). L'événement ne lit que le fait « appel », jamais le seuil caché.
+  type: etat
+  condition: {fait: crise.k3.appel}
+  occurrences: une_par_objet
+  objet: occurrence_amont
+  delai_min_mois: jeu.evenements.greve.delai_min_mois
+  report: si_condition_tient
+
+contexte:
+  - {nom: base, type: entite, genre_entite: base, source: k3.base, note: "genre d'entité « base » à ajouter à ADR 0008, point 3.3 (architecte)"}
+  - {nom: forme, type: variable, valeurs: [greve, blocages_manifestations], source: k3.forme}
+  - {nom: leviers, type: entites, genre_entite: levier, source: k3.mesure_principale, note: "mesure en vigueur dont l'impulsion publique sur la base est la plus forte selon les conseillers (POL-004, équation 3)"}
+  - {nom: rejet_prevu, type: entier, source: mesure.rejet_prevu_points}
+
+textes:
+  titre: evenements.e4_k3.titre
+  corps:
+    occasion: evenement.e4_k3.corps
+    variables: [forme]
+  emplacements: [base, leviers, rejet_prevu]
+
+options:
+  - id: tenir
+    texte: evenements.e4_k3.options.tenir
+    cout:
+      capital_politique: {fonction: conversion_rejet_prevu_mesure, plafond: jeu.evenements.greve.cout_tenir_plafond}
+    effets:
+      - {type: aucun}
+    recit: false
+  - id: amender
+    texte: evenements.e4_k3.options.amender
+    cout: {}
+    effets:
+      - {type: interface.ouvrir_atelier, prerempli: mesure_en_cause}
+      - type: etat.marqueur.ouvrir
+        marqueur: engagement_amendement
+        duree_mois: jeu.evenements.greve.delai_amendement_mois
+        a_echeance:
+          si: aucun_texte_qui_recule_sur_la_mesure
+          cout_capital_politique: {fonction: conversion_rejet_prevu_mesure, plafond: jeu.evenements.greve.cout_tenir_plafond}
+    recit: false
+  - id: suspendre
+    texte: evenements.e4_k3.options.suspendre
+    cout: {ordinaire: true}
+    effets:
+      - {type: commande.deposer_retrait, mesure: mesure_en_cause}
+    recit: false
+
+ordre_options: fixe
+
+symetrie:
+  type: independance
+  justification: >-
+    POL-004 : même seuil pour toutes les bases et toutes les mesures, appel déterministe, forme liée à la base et
+    jamais à la mesure. L'événement ajoute des options et des coûts communs (fonction commune de R de la mesure
+    principale), sans lire le sens de la mesure, la voie ou la famille.
+
+emprunt_au_genre: >-
+  Victoria et Democracy 4 : des groupes sociaux qui réagissent à un seuil lisible. Paradox : la crise naît de
+  l'état du pays, pas d'une date.
+
+lecture_publique:
+  - fait « appel à mobiliser » de la base, rangé par le pas (POL-004)
+  - estimation publique du rejet de la base par les conseillers (POL-004, équation 3)
+  - composante de rejet prévu R de la mesure principale
+
+questions:
+  - >-
+    politologue : la « mesure en cause » d'un appel K3 est-elle bien la mesure en vigueur dont l'impulsion publique
+    sur la base est la plus forte ? Sinon, quelle règle commune pour amender et suspendre ?
+  - >-
+    game-designer-systemes : compte à rebours de K3 (4 à 8 semaines d'escalade, design §10.3) ; l'événement
+    s'ouvre-t-il à l'appel ou à l'issue du compte à rebours ? Proposition : à l'appel.

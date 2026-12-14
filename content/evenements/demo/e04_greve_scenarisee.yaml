@@ -1,0 +1,111 @@
+# E4 — Mobilisation sociale, forme scénarisée (si K3 n'est pas prête au gel). Mécanisme : JEU-002 (brouillon).
+# designer-evenements, J1-EV1, 2026-12-14. Cadrage : j1-perimetre-demo.md §11.3, E4. Forme K3 : e04_k3_mobilisation.yaml.
+# Les deux formes sont exclusives : celle-ci exige crise.k3_absente, l'autre crise.k3.
+format: france2027.evenement
+version_format: 1
+id: e4
+etiquette: E4
+statut: proposition
+valide_par: null
+chaine: mobilisation
+intention: >-
+  La réforme a un prix dans la rue, pas seulement au Parlement. Le seuil se lit au dépôt, dans le bandeau ; la
+  mobilisation suit l'entrée en vigueur. Le joueur choisit entre tenir (payer), amender (s'engager à reculer en
+  partie) et suspendre (retirer, au prix d'un retrait).
+
+entree:
+  exige: [socle.evenements, crise.k3_absente, fiche.jeu_greve_scenarisee]
+  facultatif: [atelier.retrait]
+
+declencheur:
+  # Toute mesure (texte, décret, retrait, texte budgétaire déposé ou non) dont la composante de rejet prévu R,
+  # la dernière calculée (au dépôt ou après la dernière concession), atteint le seuil commun, à son entrée en
+  # vigueur. Ni le sens, ni le levier, ni la voie, ni la famille ne sont lus (JEU-002).
+  type: etat
+  condition:
+    fait: mesure.entree_en_vigueur
+    nature: toute
+    rejet_prevu_min: jeu.evenements.greve.seuil_rejet_prevu
+  occurrences: une_par_objet
+  objet: mesure
+  delai_min_mois: jeu.evenements.greve.delai_min_mois
+  report: si_condition_tient
+
+contexte:
+  - {nom: leviers, type: entites, genre_entite: levier, source: mesure.leviers}
+  - {nom: rejet_prevu, type: entier, source: mesure.rejet_prevu_points, note: "le nombre de points que le bandeau affichait"}
+  - {nom: seuil, type: entier, source: seuil.greve_points, note: "le seuil commun converti dans la même échelle que rejet_prevu"}
+  - {nom: segments, type: entites, genre_entite: segment, source: mesure.segments_au_dessus_de_la_moyenne}
+  - {nom: mois_effet, type: mois, source: mesure.mois_entree_en_vigueur}
+
+textes:
+  titre: evenements.e4.titre
+  corps:
+    occasion: evenement.e4.corps
+    variables: []
+  emplacements: [leviers, rejet_prevu, seuil, segments, mois_effet]
+  simplification_de_jeu: evenements.e4.simplification
+
+options:
+  - id: tenir
+    texte: evenements.e4.options.tenir
+    cout:
+      capital_politique: {fonction: conversion_rejet_prevu_mesure, plafond: jeu.evenements.greve.cout_tenir_plafond}
+    effets:
+      - {type: aucun}
+    recit: false
+  - id: amender
+    texte: evenements.e4.options.amender
+    cout: {}
+    effets:
+      - {type: interface.ouvrir_atelier, prerempli: mesure_en_cause}
+      - type: etat.marqueur.ouvrir
+        marqueur: engagement_amendement
+        duree_mois: jeu.evenements.greve.delai_amendement_mois
+        a_echeance:
+          si: aucun_texte_qui_recule_sur_la_mesure
+          cout_capital_politique: {fonction: conversion_rejet_prevu_mesure, plafond: jeu.evenements.greve.cout_tenir_plafond}
+    recit: false
+    note: >-
+      Promesse à échéance (Suzerain) : le joueur s'engage à déposer, avant la fin du marqueur, un texte qui ramène
+      au moins un paramètre de la mesure vers sa valeur d'avant la mesure (sans la dépasser). Le texte suit les
+      coûts ordinaires de l'atelier. Sinon, le coût de « tenir » est débité à l'échéance, dans la limite du
+      plancher. Sans cet engagement, « amender » (gratuit) dominerait « tenir ».
+  - id: suspendre
+    texte: evenements.e4.options.suspendre
+    cout: {ordinaire: true}
+    effets:
+      - {type: commande.deposer_retrait, mesure: mesure_en_cause}
+    recit: false
+    note: >-
+      Un retrait est une mesure : il paie le prix ordinaire d'un dépôt de nature Retrait (coût de base, rejet prévu
+      de ceux qui perdent au retrait, place, calendrier). Si le dépôt est impossible ce mois-ci, l'option affiche le
+      refus et la date possible (A4a, point 10).
+
+ordre_options: fixe
+
+symetrie:
+  type: independance
+  justification: >-
+    Le déclencheur ne lit que l'ampleur du rejet prévu R, quel que soit le sens de la mesure : une baisse de
+    dépense qui fait des perdants mobilise comme une hausse d'impôt qui en fait autant, et un retrait qui fait des
+    perdants mobilise comme une adoption. Même seuil, même coût de « tenir » (fonction commune de R), mêmes
+    options pour toutes les mesures, toutes les voies et toutes les familles.
+
+emprunt_au_genre: >-
+  Democracy 4 : les groupes réagissent de façon prévisible une fois compris, et le seuil se lit au dépôt. Suzerain :
+  céder ou tenir engage les mois suivants (engagement d'amender, à échéance).
+
+lecture_publique:
+  - mesures entrant en vigueur ce mois (législation en vigueur, historique)
+  - composante de rejet prévu R de chaque mesure, médiane des conseillers, gardée au dépôt (POL-001, bandeau)
+  - décomposition publique de R par segment (POL-001)
+
+limites:
+  - >-
+    Aucun effet sur la production, l'opinion ou la prime de risque : aucune fiche ne les porte. « Simplification
+    de jeu », écrite dans « Pourquoi ce chiffre ? » (clé evenements.e4.simplification). Avec K3, ces effets
+    suivent POL-004 et les fiches MAC- et FIN-.
+  - >-
+    Dépend de l'exposition du rejet prévu (réserve de neutralité sur α, POL-001 P1-d) : si R ne peut pas être
+    montré, la forme scénarisée ne peut pas l'être non plus.

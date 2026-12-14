@@ -1,0 +1,44 @@
+# Règles de l'ensemble d'événements de la démo « Budget 2028 » (mois 1 à 12).
+# Auteur : designer-evenements (version du prompt 1), tâche J1-EV1, 2026-12-14. Statut : proposition.
+# Conception : docs/evenements/systeme.md (socle) ; docs/evenements/demo.md (graphes, symétrie, textes).
+# Décisions de cadrage : docs/spec/design-annexes/j1-perimetre-demo.md, §11 (directeur-jeu, J1-DJ3).
+# Schéma proposé : docs/evenements/evenement.schema.json (définition « regles »).
+#
+# Aucune valeur numérique ici : le plafond mensuel est un paramètre de params/jeu/.
+format: france2027.evenements_regles
+version_format: 1
+id: demo
+statut: proposition
+valide_par: null
+
+# Règle 4 du §11.1 : au plus un événement à choix par mois, en plus des décrets.
+max_evenements_par_mois: jeu.evenements.max_par_mois
+
+# Ordre de priorité de production du §11.3, qui tranche aussi les conflits d'un même mois. Les nœuds d'une chaîne
+# (e2b, e2c) prennent le rang de leur racine (e2), juste après elle ; la forme K3 de la grève prend le rang de la
+# forme scénarisée (les deux ne coexistent jamais dans une partie : entrées exclusives).
+# Un événement reporté passe devant les déclenchements nouveaux du mois suivant (systeme.md, §6).
+priorites: [e4, e4_k3, e2, e2b, e2c, e3, e1, e6, e7, e5, e8, e9, e10]
+
+# Ce qui ne compte pas dans le plafond : cartes de décret, crises (K1), pauses de calendrier (publication, étape
+# parlementaire, étude rendue).
+hors_plafond: [decrets, crises, pauses_calendrier]
+
+# Aucun événement ne se déclenche pour l'indice jeu.calendrier.demo_indice_fin (bilan d'étape) : ce qui tomberait
+# à cet indice tombe, sans report.
+fin: aucun_evenement_a_l_indice_de_fin
+
+# Ordre de coupe si le temps manque (§11.3) et plancher en dessous duquel la décision revient à l'humain.
+ordre_coupe: [e10, e9, e8, e5]
+plancher: [e1, e2, e2b, e2c, e3, e4, e6, e7]
+
+# Coupe-circuit (§11.2) : si le socle n'est pas fusionné à cette date, le drame se réduit à e3 (règle du design
+# §17.6, livrée avec l'hypothèse de croissance) et à la forme K3 de la grève si POL-004 est prête.
+coupe_circuit:
+  date: "2027-01-18"
+  si_socle_absent: [e3, e4_k3]
+
+note: >-
+  Visée du directeur de jeu : 4 à 6 événements par partie sur les 10 possibles. Les fréquences attendues par
+  événement sont estimées dans docs/evenements/demo.md (§3) et seront mesurées, sans seuil, dans la campagne de
+  fumée (événements reçus par partie, par robot et par famille).

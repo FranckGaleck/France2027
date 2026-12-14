@@ -1,0 +1,113 @@
+# E2 — Mise en cause de la ministre des Comptes publics (mois 3 à 11). Racine de la chaîne « ministre ».
+# designer-evenements, J1-EV1, 2026-12-14. Cadrage : j1-perimetre-demo.md §11.3, E2 ; design.md §17.1 et §17.6.
+# Chaîne : e2 → (soutenir) e2b dans la fenêtre ; (enquête) e2c ; (remplacer) e3. Graphe : docs/evenements/demo.md.
+format: france2027.evenement
+version_format: 1
+id: e2
+etiquette: E2
+statut: proposition
+valide_par: null
+chaine: ministre
+intention: >-
+  Donner un visage et une fragilité au gouvernement. Le joueur choisit entre loyauté (soutenir, moins cher mais
+  le risque reste ouvert), sécurité (remplacer, plus cher mais clos) et temps (enquête, gratuite mais à l'issue
+  tirée). La mise en cause porte sur la conduite seulement, jamais sur une opinion ni sur la politique menée.
+
+entree:
+  exige: [socle.evenements, personnage.ministre_comptes_publics]
+
+declencheur:
+  type: tirage_mensuel
+  condition:
+    tous:
+      - {fait: calendrier.indice, min: jeu.evenements.ministre.premier_indice, max: jeu.evenements.ministre.dernier_indice}
+      - {fait: ministre.en_poste}
+      - {non: {fait: calendrier.mois_vote_budgetaire}}
+      - {non: {fait: marqueur.actif, marqueur: depart_annonce}}
+  # Même probabilité pour toutes les familles, toutes les voies, les deux traits et toute politique.
+  probabilite: jeu.evenements.ministre.probabilite_mise_en_cause
+  cle_tirage: e2
+  occurrences: une_par_partie
+  report: si_condition_tient
+
+contexte:
+  - {nom: ministre, type: entite, genre_entite: personnage, source: ministre.personnage}
+  - {nom: trait, type: variable, valeurs: [prudente, volontariste], source: ministre.trait, note: "sert aux seules conditions des fragments ; jamais dans le nom d'une option (§17.6)"}
+  - nom: sujet
+    type: variable
+    # Liste fermée du design §17.1 : conduite seulement. Tirage uniforme, indépendant du trait et de la politique.
+    valeurs: [conflit_interets, usage_fonds_publics, declaration_patrimoine_incomplete, cumul_fonctions]
+    source: tirage.enumeration
+    cle_tirage: e2/sujet
+
+textes:
+  titre: evenements.e2.titre
+  corps:
+    occasion: evenement.e2.corps
+    variables: [sujet, trait]
+  emplacements: [ministre]
+  simplification_de_jeu: evenements.e2.simplification
+
+options:
+  - id: soutenir
+    texte: evenements.e2.options.soutenir
+    cout: {capital_politique: jeu.evenements.ministre.cout_soutien}
+    effets:
+      - {type: etat.marqueur.ouvrir, marqueur: affaire_ouverte, duree_mois: jeu.evenements.ministre.fenetre_revelations_mois}
+    suites:
+      # Risque ouvert : chaque mois de la fenêtre, tirage indexé avec la même probabilité commune.
+      - evenement: e2b
+        fenetre_mois: jeu.evenements.ministre.fenetre_revelations_mois
+        probabilite_mensuelle: jeu.evenements.ministre.probabilite_mise_en_cause
+        cle_tirage: e2b
+        condition:
+          tous:
+            - {fait: ministre.en_poste}
+            - {fait: marqueur.actif, marqueur: affaire_ouverte}
+    recit: false
+  - id: remplacer
+    texte: evenements.e2.options.remplacer
+    cout: {capital_politique: jeu.capital_politique.cout_remaniement}
+    effets:
+      - {type: etat.ministre.annoncer_depart}
+      - {type: etat.marqueur.ouvrir, marqueur: depart_annonce, duree_mois: jeu.evenements.ministre.delai_depart_mois}
+    suites:
+      - {evenement: e3, delai_mois: jeu.evenements.ministre.delai_depart_mois}
+    recit: false
+  - id: enquete
+    texte: evenements.e2.options.enquete
+    cout: {}
+    effets:
+      - {type: etat.marqueur.ouvrir, marqueur: enquete_en_cours, duree_mois: jeu.evenements.ministre.delai_enquete_mois}
+    suites:
+      - {evenement: e2c, delai_mois: jeu.evenements.ministre.delai_enquete_mois}
+    recit: false
+
+ordre_options: fixe
+
+symetrie:
+  type: independance
+  justification: >-
+    Il n'y a pas d'événement inverse. La symétrie tient par l'indépendance : la condition ne lit que le calendrier
+    et l'état de la ministre, la probabilité est un paramètre unique, et le sujet est tiré uniformément dans une
+    liste fermée de conduites. Aucun fait du vocabulaire ne lit la famille, la voie, le trait ou la politique
+    menée (schéma). Mêmes choix et mêmes coûts pour toutes les familles. conformite contrôle le nom (aucun
+    homonyme public).
+
+emprunt_au_genre: >-
+  Crusader Kings : l'événement de personnage, avec l'enquête qui laisse planer le risque. Suzerain : défendre
+  quelqu'un engage pour la suite (e2b).
+
+lecture_publique:
+  - calendrier (indice, mois du vote budgétaire)
+  - état de la ministre (en poste, départ annoncé)
+  - tirages indexés du flux evenements (e2, e2/sujet)
+
+limites:
+  - >-
+    Sans la fiche POL- du choc d'opinion non économique (§17.1), validée au gel, l'affaire n'a aucun effet sur la
+    popularité : seul le capital bouge. Écrit en « simplification de jeu » (clé evenements.e2.simplification).
+  - >-
+    Écart proposé au cadrage : après une enquête qui ne clôt pas l'affaire, les choix reviennent au coût de e2b
+    (soutien renouvelé), pas au coût de e2. Raison : sinon l'enquête, gratuite, domine le soutien. Calcul des
+    coûts attendus : docs/evenements/demo.md, §4. À trancher par directeur-jeu.

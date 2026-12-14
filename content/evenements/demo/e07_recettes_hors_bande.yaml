@@ -1,0 +1,89 @@
+# E7 — Recettes plus fortes ou plus faibles que prévu (mois de résultats).
+# designer-evenements, J1-EV1, 2026-12-14. Cadrage : j1-perimetre-demo.md §11.3, E7 ; §10.1, décision 6 (bande de
+# référence de D3 et D8).
+format: france2027.evenement
+version_format: 1
+id: e7
+etiquette: E7
+statut: proposition
+valide_par: null
+chaine: conjoncture
+intention: >-
+  La bonne surprise est aussi un choix. C'est le pendant, côté recettes, de D3 (dépense) et de D8 (prix) : le
+  chiffre publié sort de la bande que le tableau de bord affichait, et sa cause est à un clic dans la cascade.
+
+entree:
+  exige: [socle.evenements, publication.recettes_publiques]
+  facultatif: [noeud.c7]
+
+declencheur:
+  # Même règle que D3 et D8 : publication hors de la bande affichée juste avant qu'elle ne sorte, dans un sens ou
+  # dans l'autre (signal indicateur_hors_bande du moteur).
+  type: etat
+  condition:
+    tous:
+      - {fait: calendrier.mois_resultats}
+      - {fait: publication.hors_bande, indicateur: recettes_publiques, sens: les_deux}
+  occurrences: repetable
+  delai_min_mois: jeu.evenements.conjoncture.delai_min_mois
+  report: si_condition_tient
+
+contexte:
+  - {nom: sens, type: sens, source: publication.sens}
+  - {nom: valeur, type: montant, source: publication.valeur}
+  - {nom: bande, type: montant, source: publication.bande, note: "bornes basse et haute de la bande affichée avant la publication"}
+  - {nom: ecart, type: montant, source: publication.ecart, note: "écart au bord de bande le plus proche, en valeur absolue"}
+  - {nom: impot_principal, type: entite, genre_entite: levier, source: publication.composante_principale, note: "impôt dont la contribution à l'écart est la plus grande en valeur absolue (cascade)"}
+
+textes:
+  titre: evenements.e7.titre
+  corps:
+    occasion: evenement.e7.corps
+    variables: [sens]
+  emplacements: [sens, valeur, bande, ecart, impot_principal]
+
+options:
+  - id: laisser_jouer
+    texte: evenements.e7.options.laisser_jouer
+    cout: {}
+    effets:
+      - {type: aucun}
+    recit: true
+  - id: texte_rectificatif
+    texte: evenements.e7.options.texte_rectificatif
+    cout: {}
+    effets:
+      - {type: interface.ouvrir_atelier, nature_suggeree: texte_rectificatif, prerempli: aucun}
+    recit: false
+    note: Coûts ordinaires de l'atelier au dépôt ; aucun sens préréglé.
+  - id: affecter
+    texte: evenements.e7.options.affecter
+    disponible_si: {fait: noeud.debloque, noeud: C7}
+    cout: {}
+    effets:
+      - {type: interface.ouvrir_atelier, instrument: regle_affectation, prerempli: aucun}
+    recit: false
+    note: Absente (et non grisée) tant que C7 n'est pas débloqué ; mêmes coûts que tout usage de la règle d'affectation.
+
+ordre_options: fixe
+
+symetrie:
+  type: deux_sens_dans_l_evenement
+  justification: >-
+    Plus-values et moins-values : même seuil (bord de la bande affichée), mêmes choix, même gabarit de texte
+    (select sur sens). La bande comprend le bruit d'estimation : une sortie par le haut et une sortie par le bas
+    ont la même probabilité sous le modèle des conseillers.
+
+emprunt_au_genre: >-
+  Democracy 4 : un chiffre qui bouge et sa cause en un clic. Paradox : un événement de conjoncture qui naît de
+  l'état du pays.
+
+lecture_publique:
+  - publication des recettes publiques du trimestre (JEU-001)
+  - bande affichée au tableau de bord juste avant la publication (estimation provisoire, JEU-001)
+  - décomposition publique de l'écart par impôt (cascade)
+
+limites:
+  - >-
+    Les recettes publiques comme indicateur publié par trimestre, avec leur estimation provisoire et leur bande,
+    sont à confirmer dans JEU-001 (liste des variables publiées) : capacité publication.recettes_publiques.

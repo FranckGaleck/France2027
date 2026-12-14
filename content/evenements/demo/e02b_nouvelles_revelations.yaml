@@ -1,0 +1,84 @@
+# E2b — Nouvelles révélations (suite de E2 après un soutien). Chaîne « ministre ».
+# designer-evenements, J1-EV1, 2026-12-14. Cadrage : j1-perimetre-demo.md §11.3, E2 (choix 1) et E3.
+format: france2027.evenement
+version_format: 1
+id: e2b
+etiquette: E2b
+statut: proposition
+valide_par: null
+chaine: ministre
+intention: >-
+  Payer la loyauté : le soutien accordé en E2 est remis en jeu. Mêmes choix qu'en E2, mais le soutien coûte
+  plus cher et clôt l'affaire ; remplacer conduit au départ (e3) le mois suivant.
+
+entree:
+  exige: [socle.evenements, personnage.ministre_comptes_publics]
+
+declencheur:
+  # N'arrive que comme suite de e2.soutenir (fenêtre, tirage mensuel indexé e2b) ; condition relue à l'échéance.
+  type: suite
+  occurrences: une_par_partie
+  report: si_condition_tient
+
+contexte:
+  - {nom: ministre, type: entite, genre_entite: personnage, source: ministre.personnage}
+  - {nom: trait, type: variable, valeurs: [prudente, volontariste], source: ministre.trait}
+  - {nom: sujet, type: variable, valeurs: [conflit_interets, usage_fonds_publics, declaration_patrimoine_incomplete, cumul_fonctions], source: tirage.enumeration, cle_tirage: e2/sujet, note: "même sujet qu'en E2 : même clé de tirage, donc même valeur"}
+
+textes:
+  titre: evenements.e2b.titre
+  corps:
+    occasion: evenement.e2b.corps
+    variables: [sujet, trait]
+  emplacements: [ministre]
+  simplification_de_jeu: evenements.e2.simplification
+
+options:
+  - id: soutenir
+    texte: evenements.e2b.options.soutenir
+    cout: {capital_politique: jeu.evenements.ministre.cout_soutien_renouvele}
+    effets:
+      # Au plus une série de révélations par partie : le soutien renouvelé clôt l'affaire.
+      - {type: etat.marqueur.fermer, marqueur: affaire_ouverte}
+    recit: false
+  - id: remplacer
+    texte: evenements.e2b.options.remplacer
+    cout: {capital_politique: jeu.capital_politique.cout_remaniement}
+    repli: true
+    effets:
+      - {type: etat.marqueur.fermer, marqueur: affaire_ouverte}
+      - {type: etat.ministre.annoncer_depart}
+      - {type: etat.marqueur.ouvrir, marqueur: depart_annonce, duree_mois: jeu.evenements.ministre.delai_depart_mois}
+    suites:
+      - {evenement: e3, delai_mois: jeu.evenements.ministre.delai_depart_mois}
+    recit: false
+  - id: enquete
+    texte: evenements.e2b.options.enquete
+    cout: {}
+    effets:
+      - {type: etat.marqueur.fermer, marqueur: affaire_ouverte}
+      - {type: etat.marqueur.ouvrir, marqueur: enquete_en_cours, duree_mois: jeu.evenements.ministre.delai_enquete_mois}
+    suites:
+      - {evenement: e2c, delai_mois: jeu.evenements.ministre.delai_enquete_mois}
+    recit: false
+
+ordre_options: fixe
+
+symetrie:
+  type: independance
+  justification: >-
+    Même règle que E2 : le tirage de la fenêtre a la probabilité commune de E2, la condition ne lit que l'état de
+    la ministre et le marqueur. Aucune dépendance à la famille, à la voie, au trait ou à la politique.
+
+emprunt_au_genre: >-
+  Suzerain : la promesse de soutien dont on paie la suite. Paradox : suite différée (« dans les mois qui viennent, si… »),
+  avec le risque affiché et sa date de fin.
+
+lecture_publique:
+  - état de la ministre et marqueur affaire_ouverte (avec sa date de fin)
+  - tirage indexé e2b du flux evenements, mois par mois dans la fenêtre
+
+limites:
+  - >-
+    L'option « remplacer » est l'option de repli : si aucune option n'est payable, son coût est ramené au capital
+    disponible (débit jusqu'au plancher), et l'écran le dit (systeme.md, §7.3).
