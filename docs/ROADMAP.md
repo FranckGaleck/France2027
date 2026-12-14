@@ -81,6 +81,13 @@ sans le tutoriel). Il voit la révélation (« votre monde n'était pas la médi
 | Levier carbone/énergie en « effet mécanique » ; famille écologiste parmi les familles de départ, avec les mêmes règles que les autres | haute | M | décision de l'humain |
 | Paire « retraites et patrimoine » (âge et indexation ; ISF/IFI en un levier) | haute | L | indivisible : les deux si leurs épisodes sont verts au gel, sinon aucun |
 | 4 à 5 décrets (SMIC, point d'indice, crédits, aide exceptionnelle) ; crises K1 et K3 simplifiée | moyenne / haute | S-M | K3 seulement si ses 7 assiettes sont prêtes (POL-004), sinon absente |
+| **Drame** (avancé du J2, ADR 0006 point 20) : une dizaine d'événements à choix, une grève, un scandale ou une démission possible de la ministre | haute | M | périmètre J1-DJ3 ; structure par `designer-evenements`, textes par `narrative-designer` |
+| Étiquettes de prudence : une mention discrète par écran, détail dans « Pourquoi ce chiffre ? » | haute | S | ADR 0006 point 22 |
+| **Diffusion 1 : carte de fin partageable** (image au mois 12, carré et vertical, phrase d'accroche tirée des fragments, code de partie, rien n'est envoyé) | très haute | M | ADR 0006 point 28 ; lancé en premier |
+| **Diffusion 2 : lien « fais mieux que moi »** (scénario et graine dans l'URL, comparaison des bilans) | très haute | S | |
+| **Diffusion 3 : mobile jouable**, au moins en lecture et en décisions simples, sinon un écran d'accueil mobile soigné | très haute | M-L | **bloquant pour la sortie publique** ; amende l'ADR 0007 ; lancé en premier |
+| Diffusion 4 : moments spectaculaires (hémicycle animé, carte qui s'allume, « une » de journal) | haute | M | 3 s de vidéo chacun |
+| Diffusion 5 à 8 : défis (3 et un hebdomadaire, classement local), succès symétriques, mode présentation, appel à l'action Steam | moyenne à haute | S-M | ce qui ne tient pas avant le gel passe au J1b ou au J2, dans cet ordre |
 | Arbre commun + 3 nœuds jouables par voie partielle (SD1-3, L1-3 : L5 n'est jamais prêt avant le mois 12 ; réserves de démo pour SD3 et L3, voir `j1-perimetre-demo.md`), les autres visibles et fermés | haute | S | symétrie |
 | Ministre des Comptes publics comme voix du budget ; choix de l'hypothèse de croissance (basse, centrale, haute), jugé en avril | haute | M | règle après J1-C1, coupe-circuit si C1 n'est pas fusionné 4 semaines avant le gel |
 | Carte « ce qui a bougé », flux de mobilité s'ils tiennent | haute | M | |
@@ -130,6 +137,13 @@ Le reste devient la **clôture du J1**, ci-dessous.
 - page Steam : publiée en mars (J1), avec 5 captures et un teaser de 45 à 60 s tirés de vraies parties ; enrichie au J1b. L'écran de fin renvoie vers la liste de souhaits.
 
 **Steam Next Fest de juin 2027** : décidé. Page publique et inscription avant la date limite, démo de bureau remise à temps (dates lues sur Steamworks le 2026-12-14 par veille, voir le calendrier du J1). L'étude Tauri passe dans le J1 (février-mars).
+
+**Diffusion après la démo** (ADR 0006 point 29) :
+- statistiques agrégées des parties : en ligne, avec consentement, jamais présentées comme un sondage, pas avant la fin
+  de la période électorale ;
+- scénarios d'actualité ;
+- kits presse et enseignant ;
+- vote du chat Twitch (version de bureau).
 
 ### J2 — L'arc du mandat (environ 8 semaines)
 
@@ -192,7 +206,7 @@ Ce qui rend le jeu vendable et la bande-annonce possible : on comble l'écart av
 
 | Risque | Signal d'alerte | Parade |
 | --- | --- | --- |
-| Cœur macro (J1-C1) sur le chemin critique, pas commencé | C1 non fusionné au 15 janvier | Repli prévu : démo en « tranche B élargie », leviers en effet mécanique étiqueté ; coupe-circuit de la règle de récit |
+| Cœur macro (J1-C1) sur le chemin critique, **priorité absolue avec le barème** (ADR 0006 point 21) | C1 non fusionné au 15 janvier | Repli prévu : démo en « tranche B élargie », leviers en effet mécanique étiqueté ; coupe-circuit de la règle de récit |
 | Chiffres publics contredits en pleine campagne (sommet de l'IR, emploi seulement calibré) | Un rendement d'un point hors des chiffrages publiés | Exposition commandée par la validation et contrôlée en CI ; étiquettes « effet mécanique », « calibré, non validé », « simplification de jeu » |
 | Jeu lu comme un chiffrage de programmes ou un sondage pendant la campagne | Captures qui circulent hors contexte | Mentions, page Méthode, aucun préréglage « programme de… », aucune intention de vote par famille, aucune communication pendant la campagne officielle ; date de sortie (section 7) |
 | Coupes asymétriques sous la pression de la date | Une voie perd ses instruments | Règle de périmètre fixée avant de choisir les contenus, vérifiée voie par voie |
@@ -219,6 +233,8 @@ Ce qui rend le jeu vendable et la bande-annonce possible : on comble l'écart av
 3. **J2, l'arc du mandat** : élection, partis, ministres, événements.
 
 ## 6. Décisions de l'humain déjà prises (rappel)
+
+- Anonymat : le jeu est publié sous un nom de studio ; aucun lien avec les comptes X et TikTok de l'humain sans son accord explicite (ADR 0006, point 31).
 
 - design.md §15 : 1 oui ; 2 option légère ; 3 oui ; 4 lecture (a) (ADR 0004, partie 1).
 - IR-REC traité en premier au J1 : fait. Il reste rouge et sert d'épisode de calibrage ; la validation passe par IR-2020 ; R1 tient (ADR 0004, partie 3, points 6 et 9).

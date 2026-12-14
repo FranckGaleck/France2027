@@ -27,8 +27,10 @@ longue, avec compétences et justification de chaque rôle : `docs/spec/90-equip
 | `institutions-ue` | Traités, Conseil de l'UE, infractions, articles 7 et 50 | `rules/ue/` | Sonnet | J1 |
 | `game-designer-systemes` | Arbres, ressources, décrets, crises, ambitions | `content/arbres/`, `content/decrets/`, `params/jeu/` | Opus | J1 |
 | `game-designer-equilibrage` | Équilibrage, difficulté, seuils des robots | `params/jeu/equilibrage.yaml`, `playtest/criteres.yaml` | Opus | J1 |
-| `narrative-designer` | Fragments de texte, événements, personnages fictifs | `content/textes/`, `events/` | Sonnet | J1 |
+| `narrative-designer` | Ton, fragments, textes des événements, personnages fictifs | `content/textes/`, `content/i18n/`, `events/` (textes) | Sonnet | J1 |
+| `designer-evenements` | Événements et chaînes à la Paradox : déclencheurs, choix, suites, effets par le moteur | `content/evenements/`, `docs/evenements/` | Opus | J1 |
 | `testeur-de-jeu` | Robots joueurs, campagnes, rapports de jeu | `playtest/` | Sonnet | J1 |
+| `panel-joueurs` | Évalue chaque démo interne sous 4 profils (Paradox, Democracy 4, occasionnel, passionné) avant les testeurs humains, sans les remplacer | `playtest/panel/` | Opus | J1 |
 | `ux-designer` | Parcours, lisibilité, tutoriel, accessibilité | `docs/ux/`, `web/src/ui/prototypes/` | Opus | J1 |
 | `directeur-artistique` | Identité visuelle, carte, iconographie | `web/src/theme/`, `assets/` | Sonnet | J1 |
 | `dev-moteur` | Moteur Rust, WASM, Python, déterminisme, sauvegarde | `engine/` | Opus | J0 |
@@ -38,7 +40,9 @@ longue, avec compétences et justification de chaque rôle : `docs/spec/90-equip
 | `qa` | Tests transverses, déterminisme multi-navigateurs, non-régression | `tests/`, `web/e2e/` | Opus | J0 |
 | `devops` | CI, outillage, licences des dépendances, versions bureau | `.github/`, `Makefile`, `pyproject.toml` | Sonnet | J0 |
 | `integrateur` | Revue indépendante des PR ; branches, worktrees, conflits, PR, CI, fusion, tags | git et PR (contenu des fichiers : conflits seulement) | Opus | J0 |
-| `veille` | Conseil : état de l'art | `docs/veille/` | Sonnet | J1 |
+| `veille` | Conseil : état de l'art, outils, plateformes (la concurrence passe à `etude-marche`) | `docs/veille/` | Sonnet | J1 |
+| `etude-marche` | Conseil : jeux comparables, avis, ventes estimées, prix, publics, benchmarks de listes de souhaits, positionnement | `docs/marche/` | Sonnet | J1 |
+| `marketing` | Page Steam, bande-annonce, calendrier, contenus courts, kits presse et enseignant, streamers et médias (rôle « communauté » inclus) ; neutralité et anonymat de l'humain | `docs/marketing/`, `marketing/` | Sonnet | J1 |
 | `conformite` | Conseil : licences, données, image, sondages, statut d'agent public | `docs/licenses.md` | Sonnet | J0 |
 | `neutralite` | Conseil avec réserve bloquante : symétrie, aucune voie gagnante par construction | `docs/neutralite/` | Opus | J0 |
 
@@ -78,11 +82,16 @@ l'information, des choix ou de la préparation, pas un bonus.
 
 1. `directeur-jeu` fixe l'intention (ce que le joueur doit ressentir et décider).
 2. `game-designer-systemes` la traduit en nœuds, décrets ou crises, exprimés en leviers du moteur.
-3. L'économiste du domaine et `eco-comparee` vérifient les effets annoncés ; `neutralite` relit.
-4. `dev-interface` et `ux-designer` construisent l'écran ; `directeur-artistique` fixe l'apparence.
-5. `testeur-de-jeu` lance les robots ; `game-designer-equilibrage` ajuste coûts, délais et
+3. `designer-evenements` écrit la structure des événements et de leurs chaînes (déclencheurs, choix, suites, effets
+   par le moteur) ; `narrative-designer` en écrit les textes.
+4. L'économiste du domaine et `eco-comparee` vérifient les effets annoncés ; `neutralite` relit, en particulier la
+   symétrie des événements.
+5. `dev-interface` et `ux-designer` construisent l'écran ; `directeur-artistique` fixe l'apparence.
+6. À chaque démo interne, `panel-joueurs` rend sa lecture par profil, avant les testeurs humains (P0 reste mesuré sur
+   de vrais testeurs).
+7. `testeur-de-jeu` lance les robots ; `game-designer-equilibrage` ajuste coûts, délais et
    prérequis, jamais les équations.
-6. `directeur-jeu` rend son verdict sur l'expérience ; le manager sur la livraison.
+8. `directeur-jeu` rend son verdict sur l'expérience ; le manager sur la livraison.
 
 ### Git et PR
 

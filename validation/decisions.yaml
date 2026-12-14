@@ -39,3 +39,29 @@ decisions:
     par: humain (sur recommandation du manager)
     le: '2026-12-14'
     reference: docs/adr/0004-consignes-j1.md (partie 1 point 4, partie 3 point 6) ; docs/neutralite/revue-phase-a-j1.md (D1)
+  - episode: IR-REC
+    jalon: 1
+    decision: >-
+      Correction C-B10-b acceptée, telle qu'elle est fixée par écrit avant tout calcul dans
+      validation/preenregistrement/B10-sommet-ir.md (§ 4). Les nombres de foyers par tranche de quotient
+      du tableau DGFiP du taux marginal (des comptes de foyers, pas un impôt) deviennent des marges de
+      calage de la population. Cela rouvre IR-REC pour une reconstruction unique de la population, faite
+      avec la reconstruction groupée de la phase C. La validation passe par IR-2020 (gelé) et par le
+      contrôle du rendement d'un point RDT-IR-T5 (gelé dans 585cde6). Le verdict d'IR-REC qui suit ne
+      donne lieu à aucune autre passe. Motif : B10 montre que les tranches à 41 % et 45 % sont injouables
+      (foyers à 0,61 et 0,45 de la valeur publiée), et l'humain a fait de l'ouverture du barème
+      l'objectif prioritaire avant le gel du 15 février 2027.
+    par: humain (sur recommandation du manager et d'econometre)
+    le: '2026-12-14'
+    reference: docs/adr/0006-reorientation-produit.md (point 32) ; validation/diagnostics/B10-biais-sommet-ir-2026-12-14.md
+  - episode: RDT-IR-T2
+    jalon: 1
+    decision: >-
+      Règle de choix d'une nouvelle référence pour les contrôles du rendement d'un point à 11 % et à 30 %
+      (RDT-IR-T2, RDT-IR-T3), écrite avant toute recherche : on retient le premier chiffrage officiel
+      (RESF ou évaluation préalable d'un PLF, rapport parlementaire, Cour des comptes, Conseil des
+      prélèvements obligatoires) d'une variation du seul taux concerné, quelle que soit sa valeur. Faute
+      d'un tel chiffrage, le contrôle reste « non évaluable » et le taux reste fermé.
+    par: manager
+    le: '2026-12-14'
+    reference: validation/specifications/rendement-d-un-point.md

@@ -30,11 +30,12 @@ l'**architecte** (technique) et le **directeur de jeu** (expérience de jeu).
 | Économie (spécifient, ne codent pas) | `eco-macro`, `eco-fiscalite`, `eco-logement`, `eco-travail`, `eco-europe`, `eco-ia`, `eco-comparee` |
 | Données et preuves | `econometre`, `verificateur-sources`, `data-engineer`, `data-scientist` |
 | Politique et institutions | `politologue`, `institutions-fr`, `institutions-ue` |
-| Game design | `game-designer-systemes`, `game-designer-equilibrage`, `narrative-designer`, `testeur-de-jeu` |
+| Game design | `game-designer-systemes`, `game-designer-equilibrage`, `designer-evenements`, `narrative-designer`, `testeur-de-jeu`, `panel-joueurs` |
 | Expérience et image | `ux-designer`, `directeur-artistique` |
 | Développement | `dev-moteur`, `dev-interface`, `dev-carte`, `dev-perf` |
 | Qualité et outillage | `qa`, `devops`, `integrateur` (revue des PR et orchestration git) |
-| Conseil | `veille`, `conformite`, `neutralite` |
+| Conseil | `veille`, `conformite`, `neutralite`, `etude-marche` |
+| Diffusion | `marketing` |
 
 Périmètres, circuits entre agents, formats de rapport et exigences transverses : `docs/equipe.md`.
 
