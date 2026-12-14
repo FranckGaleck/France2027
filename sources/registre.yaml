@@ -132,29 +132,45 @@
     retraites de 2010 ?'
   url: https://www.insee.fr/fr/statistiques/2121629
   type: rapport
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-14'
+  note: 'Ouvert le 2026-12-14 (tâche J1-A3d) : PDF https://www.insee.fr/fr/statistiques/fichier/2121629/G2016-08.pdf lié depuis la page ci-dessus (document de travail Insee G 2016/08,
+    septembre 2016, 46 pages, 687 774 octets, sha256 9877564175d829ba757e43b6dedd31d5f7a0285d40b1c548d1d4840cbd7619cb ; page du PDF = page imprimée + 1). Relevés : p. 2, résumé, taux d''activité
+    des salariés touchés par la réforme plus élevé de 19 à 22 points (2008-2014) ; p. 28, effet global de 20,5 points entre 60 ans et l''AOD (femmes 21,5, hommes 19), génération 1951 (second semestre)
+    traitée jusqu''à 60 ans et 4 mois ; p. 29, tableau 5 (coefficient 1,073 de la régression logistique, lu comme + 20,5 points ; champ : salariés du privé hors départs anticipés, AAH et invalidité,
+    fin d''études à 18 ans ou plus ; enquêtes Emploi 2008-2014) ; p. 21, filtres (génération 1953 et suivantes exclues, DRE exclus des exploitations principales, information complète pour les
+    générations 1949 à 1952 aux âges de 58 à 62 ans ; la régression du tableau 5 contient toutefois des indicatrices des générations 1946 à 1952 et des âges de 57 à 62 ans) ; p. 33, hommes à 60 ans :
+    activité + 24 points, dont emploi + 17 et chômage + 7 (de 4 % à 11 %), inactivité hors retraite de 11 % à 14 % ; femmes : activité + 22 points. Cité par RETR-2010.'
   auteurs: Dubois, Koubi
   annee: 2016
 - id: rabate-rochut-cor
   titre: Impact de la réforme des retraites de 2010 sur l'activité des seniors en France
   url: https://www.cor-retraites.fr/sites/default/files/2019-06/doc-3747.pdf
   type: rapport
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-14'
+  note: 'Ouvert le 2026-12-14 (tâche J1-A3d) : document n° 11 de la séance plénière du COR du 19 octobre 2016, document de travail (38 pages, 617 886 octets, sha256
+    288035433d6026b7158f9deaab8bf295fd26a509338667bca39546c8f8d191c3 ; page du PDF = page imprimée + 2). Relevé p. 21 imprimée (p. 23 du PDF), table 7, effets à 60 ans du relèvement de l''AOD de
+    60 à 61 ans (générations 1951 à 1953, échantillon au 1/20e de la Cnav) : emploi 0,135 (0,008), emploi hors régime général 0,017 (0,004), chômage 0,133 (0,006), maladie 0,014 (0,003), invalidité
+    0,059 (0,003), inactivité 0,044 (0,005), retraite − 0,402 (0,003) ; niveaux avant réforme : moyenne à 60 ans des générations non traitées 1950-1951. Cité par RETR-2010 (témoin).'
   auteurs: Rabaté, Rochut
+  annee: 2016
 - id: ipp-rapport-61-2025
   titre: Impact de la réforme des retraites de 2010 sur l'équilibre financier de l'assurance chômage
   url: https://www.ipp.eu/wp-content/uploads/2025/11/Synthese_rapport61.pdf
   type: rapport
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-14'
+  note: 'Ouvert le 2026-12-14 (tâche J1-A3d) : synthèse du rapport IPP n° 61, novembre 2025 (10 pages, 231 098 octets, sha256 f64a15ae2859d5808ed5b83e90be36fb1f47eff7116a487ce09b3e58b8be5d01 ; page du
+    PDF = page imprimée). Le rapport complet n''a pas été ouvert : l''entrée couvre la synthèse seulement. Relevés p. 1 : résumé (impact sur le solde annuel de l''assurance chômage négatif mais très
+    faible, au plus 36 M€) ; 1re puce (champ : au moins un mois de travail entre 50 et 55 ans, cotisations principalement au régime général avant 50 ans) ; 2e puce (non-éligibles aux carrières longues
+    : emploi + 20 à 25 points entre 60 et 62 ans, probabilité d''être au chômage indemnisé + 12 à 15 points) ; 4e puce (génération 1954 : + 38 M€ pour l''assurance chômage, environ 5,4 Md€ de gains pour
+    les caisses de retraite ; coût annuel extrapolé au plus 36 M€). P. 2 : AOD de 60 à 62 ans, 4 à 5 mois par génération, AAD relevé de deux ans ; non-éligibles = 52 % des générations 1950 et 1954.
+    P. 3 : section 2 (EIC de la DREES, génération 1954 avec AOD à 61 ans et 7 mois contre génération 1950 avec AOD à 60 ans) et section 3.1 (+ 20 à 25 points). P. 4, 3e paragraphe : emploi + près de 5
+    points dès 57 ans. Cité par RETR-2010-EMPLOI et RETR-2010-CHOMAGE.'
   auteurs: Aubert, Bozio, Pedrono, Tô
   annee: 2025
 - id: france-strategie-isf-2023
@@ -171,7 +187,14 @@
     de droit commun 11,4 → 19,3, intérêts 4,2, plus-values à abattement renforcé 3,7 → 5,7) ; p. 188, graphique 53a, 0,1 % des foyers déclarant le plus de dividendes : 62 % des dividendes en 2021 ; p. 190,
     tableau 26 (2017, moyenne 2018-2020, 2021 ; pas de colonne 2020) ; p. 191, foyers classés par RFR par part, revenu du 0,1 % le plus aisé + 37 % de 2020 à 2021 (approche « photographies successives
     »), hausse due à 44 % aux plus-values mobilières et 36 % aux dividendes ; p. 192, graphique 54a et sa lecture : les 44 % sont les plus-values de droit commun. Lecture en pixels du graphique 54a (barre >
-    99,9) : plus-values à abattement renforcé environ 9 à 10 % de la hausse, intérêts non visibles.'
+    99,9) : plus-values à abattement renforcé environ 9 à 10 % de la hausse, intérêts non visibles. Contrôle J1-A3d (verificateur-sources, 2026-12-14, même fichier, sha256 identique) des pages citées
+    par ISF-IFI-2018 et ISF-IFI-2018-DIVIDENDES : p. 13, dividendes déclarés par les ménages environ 23 Md€ de 2018 à 2020 contre 14 Md€ de 2013 à 2017, et pas d''ordre de grandeur macroéconomique de
+    l''effet du PFU ; p. 14, le comité de 2021 attribue la majorité de la hausse au PFU ; p. 15, hausse pas forcément due au seul PFU, 2 Md€ sur 7 Md€ de hausse du panel 2018-2019 (1er tiret), et
+    avant-dernier paragraphe (« Au total ») : ni redénomination substantielle ni baisse de l''investissement ; p. 213, IFI 2018 1,29 Md€ hors contrôle et STDR (prévision 850 M€), ISF 2017 4,2 Md€, perte de
+    3,1 Md€ en 2018 selon le premier rapport, note 2 : 3,44 Md€ à comportements inchangés (Sicsic et Paquier) ; p. 214, ISF potentiel 2022 6,3 Md€, perte 4,5 Md€ ; p. 215, tableau 30 (IFI pur
+    1 290 M€ en 2018), coût dynamique 3,3 Md€ et statique 3,4 Md€, aucun impact mesurable identifié sur l''activité ; p. 216, 2e paragraphe, coût statique du PFU 600 à 900 M€ (IPP) et 1 050 M€
+    (Sicsic et Paquier), autofinancement pour 2 à 3 Md€ de dividendes (22 % à 33 % de la hausse observée) ou 3,5 Md€ (39 %) ; 3e paragraphe, plus de la moitié de la hausse de 2018 due au PFU selon le
+    comité de 2021 ; note 1, coût dynamique 360 à 740 M€. Valeurs confirmées.'
   auteurs: France Stratégie
   annee: 2023
 - id: vie-publique-isf-cout
@@ -197,11 +220,17 @@
   titre: Les politiques économiques ont contribué aux fortes créations d'emplois en France de 2016 à 2019
   url: https://www.banque-france.fr/system/files/2023-01/bdf231-6_politiques-economiques.pdf
   type: rapport
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
-  auteurs: Banque de France
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-14'
+  note: 'Ouvert le 2026-12-14 (tâche J1-A3d) : Bulletin de la Banque de France 231/6, septembre-octobre 2020 (10 pages, 360 926 octets, sha256
+    50f983f8944c9404d7e55df8a21b7e594b26d763853385ac7370656c98d184d2 ; page du PDF = page imprimée). Relevés p. 3, encadré 1 : 1er paragraphe, CICE instauré le 1er janvier 2013, crédit versé en
+    A+1 sur les rémunérations de l''année A « inférieures à 2,5 SMIC », 4 % puis 6 % (2014), 7 % (2017), 6 % (2018) ; sous-titre « Les évaluations de l''impact du CICE », 2e paragraphe : comité de
+    suivi, 100 000 emplois créés ou sauvegardés, effet à la hausse sur les salaires jugé robuste, pas d''effet significatif trouvé sur l''investissement ; 3e paragraphe : Ducoudré et Yol (2018), effet
+    avec financement partiel « de l''ordre de 110 000 emplois (hypothèse basse) à 281 000 emplois (hypothèse haute) » de 2013 à 2015, effets sur le PIB quasi nuls ; 4e paragraphe : France Stratégie
+    (2020), 160 000 emplois après financement de 2013 à 2017, 400 000 hors effets du financement. Le bulletin arrondit la borne basse : le document d''origine (ofce-wp-2018-30-ducoudre-yol) publie
+    111 000, sur l''emploi salarié marchand. Cité par CICE.'
+  auteurs: Aldama, Cochard, Ouvrard (Banque de France)
   annee: 2020
 - id: ring-2026-nber
   titre: 'Taxing Entrepreneurial Wealth: Evidence from Norway, 2021–2025'
@@ -1049,24 +1078,30 @@
   titre: 'Les effets du CICE sur l''emploi, la masse salariale et l''activité : approfondissements et extensions pour la période 2013-2016 (rapport final n° VI pour France Stratégie, 11 septembre 2020)'
   url: https://www.strategie-plan.gouv.fr/files/files/Publications/2020/CICE/cice_francestrategie_rapport_vi_tepp_11092020.pdf
   type: rapport
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Ouvert par econometre le 2026-12-14 (79 pages, 1 253 510 octets, sha256 f269924cb3c4ba62afd60e0e7ac27bea656ba99f360c6b51e587dd3aa24fdc21 ; page du PDF = page imprimée). Relevés, à vérifier par verificateur-sources
-    : p. 4, montant du CICE « plus de 10 milliards d''€ en 2013 », « près de 20 milliards d''euros chaque année entre 2014 et 2016 » ; p. 24, tableau 3, emplois créés ou sauvegardés (quatrième quartile seulement,
-    comparé au premier) : 115 395 (2014), 104 420 (2014-2015), 99 195 (2014-2016) ; p. 74, mêmes ordres de grandeur en conclusion. Cité par les épisodes CICE (marge, témoin).'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-14'
+  note: 'Ouvert par econometre puis par verificateur-sources le 2026-12-14 (tâche J1-A3d ; 79 pages, 1 253 510 octets, sha256 f269924cb3c4ba62afd60e0e7ac27bea656ba99f360c6b51e587dd3aa24fdc21, même
+    fichier ; page du PDF = page imprimée). Relevés confirmés : p. 4, introduction, 1er paragraphe : crédit de 4 % en 2013 puis 6 % à partir de 2014 sur les salaires sous 2,5 Smic ; montant initial «
+    plus de 10 milliards d''€ en 2013 », près de 20 Md€ chaque année de 2014 à 2016 ; p. 24, tableau 3, emplois créés ou sauvegardés calculés avec l''élasticité moyenne du quatrième quartile (1 750 000
+    salariés du quartile) : 115 395 (2014), 104 420 (2014-2015), 99 195 (2014-2016) ; champ du tableau : 117 444 entreprises et 5 900 groupes fiscaux pérennes (14 300 entreprises) de 5 salariés et
+    plus présents de 2009 à 2016 ; le texte de la p. 24 précise que l''effet oppose les quartiles 2 à 4 au premier, seul le quatrième étant significatif. P. 74 non contrôlée. Cité par CICE (marge,
+    témoin).'
   auteurs: Gilles, L'Horty, Mihoubi (TEPP)
   annee: 2020
 - id: france-strategie-cice-2020-cp
   titre: 'Évaluation du CICE : France Stratégie publie une synthèse des travaux d''approfondissement (communiqué de presse du 1er septembre 2020)'
   url: https://www.strategie.gouv.fr/files/files/Presse/CP%202020/2020-09-01_Evaluation%20du%20CICE%20%3B%20France%20Strat%C3%A9gie%20publie%20une%20synth%C3%A8se%20des%20travaux%20d%27approfondissement.pdf
   type: rapport
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Ouvert par econometre le 2026-12-14 (3 pages, 503 932 octets, sha256 e18e7282c1ebe61d3e7f878d520524b9ff9aca4a6f38b2c458f5aaeab2527d25). Relevés p. 2 : effet micro-économétrique « 100 000 emplois environ
-    » ; effet macro-sectoriel direct « près de 200 000 » ; avec bouclage intersectoriel « 400 000 » ; avec financement « de l''ordre de 160 000 ». Le rapport de synthèse lui-même (copie DILA
-    https://www.vie-publique.fr/sites/default/files/rapport/pdf/276212.pdf, entrée france-strategie-cice-2020) n''a pas pu être téléchargé : la copie DILA est protégée contre les clients automatiques.'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-14'
+  note: 'Ouvert par econometre puis par verificateur-sources le 2026-12-14 (tâche J1-A3d ; 3 pages, 503 932 octets, sha256 e18e7282c1ebe61d3e7f878d520524b9ff9aca4a6f38b2c458f5aaeab2527d25, même
+    fichier). Relevés confirmés : p. 1, chapeau (micro-économétrie, 100 000 emplois environ ; évaluations macro-économétriques « particulièrement fragiles statistiquement ») ; p. 2, effet
+    micro-économétrique de 100 000 emplois environ, effet macro-sectoriel direct (services) de près de 200 000, puis dernier paragraphe : 400 000 avec le bouclage intersectoriel, « de l''ordre de
+    160 000 » avec le financement (impôts et baisse de dépenses) ; p. 3, grande incertitude statistique. Le communiqué ne donne pas d''horizon : la période 2013-2017 de ces chiffres vient de
+    bdf-bulletin-231-6, p. 3, encadré 1. Le rapport de synthèse lui-même (copie DILA https://www.vie-publique.fr/sites/default/files/rapport/pdf/276212.pdf, entrée france-strategie-cice-2020) n''a
+    pas été ouvert : protégé contre les clients automatiques selon econometre, non retenté.'
   auteurs: France Stratégie
   annee: 2020
 - id: ofce-wp-2018-30-ducoudre-yol
@@ -1076,8 +1111,17 @@
   statut: a_verifier
   verifie_par: null
   verifie_le: null
-  note: 'Non ouvert par econometre. Source d''origine de la fourchette « 110 000 emplois (hypothèse basse) à 281 000 emplois (hypothèse haute) entre 2013 et 2015, avec financement partiel », lue dans
-    bdf-bulletin-231-6, p. 3, encadré 1. À ouvrir avant tout calibrage sur CICE : tableau des deux hypothèses, horizon exact (fin ou moyenne de 2015), scénario de financement, champ de l''emploi.'
+  note: 'Ouvert le 2026-12-14 par verificateur-sources (tâche J1-A3d) : Sciences Po OFCE Working Paper n° 30 du 4 octobre 2018 (rapport du 26 septembre 2018), 45 pages, 606 845 octets, sha256
+    00eb6658bd45c7e7d50154a3ca5d0bdeaf72b70633968d0a0e3d3bf065e39e5e ; page du PDF = page imprimée + 4 (résumé p. 3 du PDF, sans numéro). Document authentique. Relevés : résumé et conclusion (p. 27) :
+    111 000 (scénario bas) à 281 000 (scénario haut) emplois créés ou sauvegardés de 2013 à 2015, effets sur le PIB quasi nuls. Champ : emploi salarié marchand (tableau 12, p. 26, décomposition, total
+    cumulé 111 et 281 milliers, note « Emplois salariés marchands » ; tableaux 6, p. 19, et 9, p. 23, ligne « Effectifs salariés marchands (en milliers) », colonne 2015 : 111 et 281) ; les effectifs
+    totaux « en moyenne » de 2015 valent 106 (bas) et 298 (haut) milliers. Horizon : niveau de l''année 2015 en écart au compte central (colonnes annuelles ; le document ne parle pas de fin
+    d''année). Financement partiel, variante « PO et DP » : hausse de TVA de 6 Md€ dès 2014 et de la fiscalité écologique, soit 8,5 Md€ en 2014 et 10 Md€ en 2015 ; économies de dépenses de 2,7 Md€ en
+    2015 seulement (tableau 5, p. 14), un tiers des 8 Md€ prévus ; CICE simulé de 11,4, 17,6 et 18 Md€ de 2013 à 2015 (note 15, p. 15), comme une baisse de cotisations patronales des branches
+    marchandes, calé sur les estimations basse et haute du TEPP (85 000 ou 255 000 emplois en 2014, tableau 13, annexe). Taux de marge des SNF en 2015 : + 0,4 point (bas, tableau 6), − 0,2 point
+    (haut, tableau 9) ; p. 23 : la dégradation rapide du taux de marge dans le scénario haut peut signaler un effet sur l''emploi surestimé. Statut laissé à a_verifier : l''épisode CICE cite 110 000
+    (arrondi de la Banque de France) au lieu de 111 000, définit la grandeur comme l''emploi total alors que la fourchette porte sur l''emploi salarié marchand, et ne relève pas les tableaux (« à
+    relever ») ; passage à verifiee dès que l''épisode reprend la valeur, le champ et les tableaux du document.'
   auteurs: Ducoudré, Yol (OFCE)
   annee: 2018
 - id: insee-ipla-indicateur
@@ -1087,8 +1131,11 @@
   statut: a_verifier
   verifie_par: null
   verifie_le: null
-  note: 'Non ouvert par econometre. Séries trimestrielles en base 100 en 2015 (France, Île-de-France, province) dans la BDM de l''Insee ; identifiants des séries à relever par data-engineer selon la spécification
-    validation/specifications/TAUX-2022-donnees.md. Cité par l''épisode TAUX-2022.'
+  note: 'Page ouverte le 2026-12-14 par verificateur-sources (tâche J1-A3d) : l''URL répond ; c''est la page « Révision des données » de l''indicateur (parue le 26/11/2026), pas une série. Elle décrit
+    quatre versions des indices France, France métropolitaine et province (provisoire avancée vers 2 mois après le trimestre, provisoire vers 3 mois, semi-définitive vers 5 mois, définitive vers 6
+    mois), deux publications seulement pour l''Île-de-France, et une refonte complète tous les cinq ans environ (dernière en 2018). Licence non indiquée sur la page. Non vérifié : séries de la BDM, base
+    100 en 2015, identifiants ; à relever par data-engineer selon validation/specifications/TAUX-2022-donnees.md, avec la version de l''indice (définitive ou provisoire) et la date d''extraction. Cité
+    par TAUX-2022 et, provisoirement, par TAUX-2022-TRANSACTIONS.'
   auteurs: Insee, notaires
 - id: sdes-sitadel-series-mensuelles
   titre: Logements autorisés et commencés, nombre et surfaces, séries mensuelles (données estimées), Sit@del2
@@ -1097,8 +1144,11 @@
   statut: a_verifier
   verifie_par: null
   verifie_le: null
-  note: 'Non ouvert par econometre (relevé par recherche le 2026-12-14). Séries nationales, régionales (régions de 2016) et départementales des logements commencés, en données brutes et CVS-CJO. Cité par
-    l''épisode TAUX-2022-CHANTIERS ; extraction selon validation/specifications/TAUX-2022-donnees.md.'
+  note: 'Ouvert le 2026-12-14 par verificateur-sources (tâche J1-A3d) : l''URL redirige vers
+    https://www.data.gouv.fr/datasets/logements-autorises-et-commences-nombre-et-surfaces-series-mensuelles-donnees-estimees-1 ; producteur SDES ; licence déclarée sur data.gouv.fr : fr-lo (Licence
+    ouverte) ; mise à jour mensuelle (dernière le 2026-12-13). Ressources : séries mensuelles nationales, régionales et départementales des logements (CSV de l''API DiDo du SDES) ; le CSV national a les
+    colonnes ANNEE, MOIS, TYPE_LGT, NAT_SERIES (Brute, CVS-CJO), LOG_AUT, LOG_COM, SDP_AUT, SDP_COM. Depuis septembre 2025, les estimations en date réelle suivent une nouvelle méthode (DR++) et sont
+    révisées : millésime et date d''extraction à consigner. Découpage régional non contrôlé. Valeurs non extraites (data-engineer). Cité par TAUX-2022-CHANTIERS.'
   auteurs: SDES
 - id: dgfip-dvf
   titre: Demandes de valeurs foncières (DVF)
@@ -1107,17 +1157,24 @@
   statut: a_verifier
   verifie_par: null
   verifie_le: null
-  note: 'Non ouvert par econometre. Mutations à titre onéreux, hors Alsace-Moselle et Mayotte. Cité par l''épisode TAUX-2022-TRANSACTIONS comme source de la ventilation par territoire ; extraction selon
-    validation/specifications/TAUX-2022-donnees.md.'
+  note: 'Ouvert le 2026-12-14 par verificateur-sources (tâche J1-A3d) : l''URL redirige vers https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres ; organisation : ministères économiques et
+    financiers (DGFiP) ; licence déclarée : lov2 (Licence ouverte 2.0), avec des conditions générales d''utilisation (pas de réidentification des personnes, article R112 A-3 du LPF ; pas d''indexation
+    par les moteurs de recherche externes). Champ : transactions des cinq dernières années, hors Alsace, Moselle et Mayotte ; mise à jour semestrielle. Fichiers en ligne au 2026-12-14 : du second
+    semestre 2021 au premier semestre 2026 (mis en ligne le 2026-10-12). La fenêtre de TAUX-2022-TRANSACTIONS commence en juillet 2021 : le fichier 2021-S2 est le plus ancien en ligne et risque de
+    disparaître à la prochaine mise à jour ; à archiver avec son empreinte par data-engineer. Valeurs non extraites. Cité par TAUX-2022-TRANSACTIONS.'
   auteurs: DGFiP
 - id: bce-taux-directeurs
   titre: Key ECB interest rates
   url: https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html
   type: donnees
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Non ouvert par econometre. Dates et niveaux des taux directeurs de la BCE (première hausse en juillet 2022, première baisse en juin 2024, à vérifier). Calendrier de la réforme simulée par TAUX-2022.'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-14'
+  note: 'Ouvert le 2026-12-14 par verificateur-sources (tâche J1-A3d) : tableau des taux directeurs de la BCE par date d''effet (facilité de dépôt, opérations principales de refinancement, facilité de prêt
+    marginal). Relevés : taux de dépôt à − 0,50 % depuis le 18 septembre 2019 ; première hausse effective le 27 juillet 2022 (dépôt 0,00 %, refinancement 0,50 %, prêt marginal 0,75 %) ; hausses
+    suivantes les 14 septembre, 2 novembre et 21 décembre 2022, 8 février, 22 mars, 10 mai, 21 juin, 2 août et 20 septembre 2023 (dépôt 4,00 %, refinancement 4,50 %, prêt marginal 4,75 %) ; première
+    baisse effective le 12 juin 2024 (dépôt 3,75 %, refinancement 4,25 %, prêt marginal 4,50 %). Licence : page sous copyright de la BCE, conditions de réutilisation non lues (à relever par conformite).
+    Cité par TAUX-2022 (calendrier).'
   auteurs: Banque centrale européenne
 - id: loi-2010-1330-retraites
   titre: Loi n° 2010-1330 du 9 novembre 2010 portant réforme des retraites
@@ -1128,6 +1185,8 @@
   verifie_le: null
   note: 'Non ouvert par econometre ; identifiant JORFTEXT à vérifier. Calendrier de l''âge d''ouverture des droits par génération (complété par la loi de financement de la sécurité sociale pour 2012, qui accélère
     le relèvement) : à relever par verificateur-sources pour les épisodes RETR-2010. Ordre de grandeur lu dans ipp-rapport-61-2025, p. 2-3 : 4 à 5 mois par génération, AOD de 61 ans et 7 mois pour la génération
-    1954.'
+    1954. Tentative du 2026-12-14 par verificateur-sources (tâche J1-A3d) : Légifrance répond 403 avec une page de défi Cloudflare ; rien n''a été contourné. Identifiant JORFTEXT et calendrier par
+    génération non vérifiés, à relever à la main. Confirmations indirectes dans des sources verifiee : ipp-rapport-61-2025, p. 2 (AOD de 60 à 62 ans, 4 à 5 mois par génération, AAD relevé de deux
+    ans) et p. 3 (AOD de 61 ans et 7 mois pour la génération 1954) ; dubois-koubi-2016, p. 28 (génération 1951, second semestre, traitée jusqu''à 60 ans et 4 mois).'
   auteurs: République française
   annee: 2010

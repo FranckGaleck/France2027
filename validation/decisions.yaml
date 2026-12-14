@@ -25,3 +25,17 @@ decisions:
     par: humain (sur recommandation du manager)
     le: '2026-12-14'
     reference: docs/adr/0002-consignes-j0.md (décision 16) ; validation/diagnostics/IR-REC-2026-12-14.md
+  - episode: IR-REC
+    jalon: 1
+    decision: >-
+      IR-REC reste un épisode de calibrage rouge au J1. La procédure fixée avant tout calcul (ADR 0004,
+      partie 1) a été suivie : contrôle du sommet pré-enregistré hors impôt, tenu (S = 60,9 % pour une
+      fourchette de 50 à 73 %) ; passe unique de correction sans changement de la population ;
+      revalidation identique au J0 (94,070 Md€, −3,9 %). Aucune autre passe sur IR-REC. La validation de
+      FIS-001 et de la population passe par IR-2020, gelé avant tout calcul. Le levier du barème de l'IR,
+      le PFU, le régime des impatriés et les gagnants et perdants par décile ou par région ne sont
+      montrés aux testeurs extérieurs qu'avec IR-REC vert ou avec le biais chiffré du sommet affiché
+      (design.md §11.4, tâche B10 ; un IR-2020 vert ne lève pas cette condition).
+    par: humain (sur recommandation du manager)
+    le: '2026-12-15'
+    reference: docs/adr/0004-consignes-j1.md (partie 1 point 4, partie 3 point 6) ; docs/neutralite/revue-phase-a-j1.md (D1)

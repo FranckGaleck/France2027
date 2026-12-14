@@ -785,8 +785,7 @@ dans les mois 8 à 12 de P8. Après « Terminer », la révélation suit et mont
 
 ### 11.4 Condition d'exposition du sommet de la distribution (neutralité R1)
 
-**Règle (ADR 0004, reprise d'IR-REC, point 6).** Tant qu'IR-REC n'est pas vert (ou l'épisode distinct qui le
-remplace pour valider FIS-001 et la population), et tant que le biais chiffré du sommet n'est pas affiché
+**Règle (ADR 0004, reprise d'IR-REC, point 6).** Tant qu'IR-REC n'est pas vert, et tant que le biais chiffré du sommet n'est pas affiché
 (tâche B10), la version jouée par des testeurs extérieurs, pilotes compris, n'expose pas :
 
 - le levier du barème de l'impôt sur le revenu ;
