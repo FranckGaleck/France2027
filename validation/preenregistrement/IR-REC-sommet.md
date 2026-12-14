@@ -299,6 +299,28 @@ Si le groupe était le 0,1 % des foyers, ou le revenu le revenu déclaré, S₂�
 point. La fourchette n'en dépend presque pas. La route A seule donne 57,4 à 71,6 %, soit 56 à 73 % après la
 règle du § 4. Les bornes retenues (55 et 73 %) couvrent donc les deux lectures.
 
+### 12.4 Case 3UA de 2020 et arrondi (tâche J1-T0.1d, 2026-12-14, avant tout calcul)
+
+- **Libellé de 3UA.** En 2020, le libellé publié de la case 3UA est « PV apres abt dirig.PME (1ERE PV) » ; en
+  2021 et en 2024, c'est « Plus-value avant abattement ». Cet écart ne change rien, pour deux raisons.
+  - **Montants.** Les abattements déclarés à côté (3VA, abattement fixe, et 3SL, abattement renforcé pour
+    durée de détention) valent 76 % de 3UA en 2020 : (0,770 + 2,044) / 3,693. On trouve 70 % en 2021 et
+    74 % en 2024. Si 3UA était un montant après abattement en 2020, ce rapport tomberait à 43 %. Les montants
+    indiquent donc que 3UA est déclaré avant abattement les trois années : le libellé de 2020 est un libellé
+    abrégé, et c'est une inférence, non un texte de la source. France Stratégie publie d'ailleurs 3,7 Md€
+    pour 2020, soit le montant de la case.
+  - **Calcul.** Même si 3UA était un montant après abattement, les formules du § 3 laisseraient la fourchette
+    inchangée. Pour le vérifier, j'ai remplacé la masse 2020 des plus-values à abattement renforcé
+    (3,69 Md€) par 3UA + 3VA (4,46) puis par 3UA + 3VA + 3SL (6,51). La croissance 2020-2024 passe de 1,282 à
+    1,061 puis à 0,727. La route A change ainsi : centre de 64,4 % à 64,1 puis 63,7 % ; minimum de 57,4 % à
+    57,0 puis 56,5 % ; maximum de 71,6 % à 71,4 puis 71,1 %. La route B est inchangée. L'enveloppe reste donc
+    dans [56,5 ; 71,9]. Avec le point de champ, elle devient [55,5 ; 72,9] et donne **55 à 73 %** après
+    l'arrondi vers l'extérieur, comme au § 12.2. Pour IR-2020, α₂₀₂₀ passerait de 0,849192 à 0,851460 puis à
+    0,857161, et la borne basse du contrôle du sommet de 46,00 à 46,12 puis à 46,43 % : 46 % dans tous les
+    cas. Aucune valeur gelée ne change.
+- **Arrondi.** La masse 2020 des quatre cases vaut 42 840 825 325 €, soit **42,84 Md€**, et non 42,85 comme
+  l'écrit le tableau du § 2. Les calculs du § 3 utilisaient déjà les montants par case, sans changement.
+
 ## 13. Décisions du manager sur IR-2020 (2026-12-14, avant tout calcul)
 
 1. La cible chaînée d'IR-2020 (81,438 Md€, déduite de valeurs publiées par une formule écrite avant tout calcul,
