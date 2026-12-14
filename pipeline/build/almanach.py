@@ -16,7 +16,7 @@ import yaml
 from ..core import fetch, paths
 from ..core.store import interim_exists, load_meta, write_jeu
 
-REQUIRES = ["ign_admin_express", "natural_earth", "insee_filosofi", "dgfip_ircom", "dgfip_ir_stats"]
+REQUIRES = ["ign_admin_express", "natural_earth", "insee_filosofi", "dgfip_ircom", "dgfip_ir_stats", "dgfip_ir_2042"]
 PRODUCES = ["sources.json"]
 RUN_LAST = True
 FORMAT = "france2027.sources"

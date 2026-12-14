@@ -1,0 +1,41 @@
+{
+ "format": "france2027.validation.par003_rfr_dixiemes",
+ "version_format": 1,
+ "titre": "RFR moyen par part par dixième national de RFR par part, dernier centième et dernier millième, revenus 2024 (PAR_003, onglet a2024)",
+ "episode": "IR-REC",
+ "usage": "contrôle de la structure a priori (corrections C3 et C4 ; jamais une marge, hors cible, hors témoins)",
+ "provenance": [
+  {
+   "registre": "dgfip-ir-deciles-rfr-part",
+   "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25518_ir_deciles_rfr_par_part.xlsx",
+   "sha256": "59eebbdbfb0af568f6ab0ddd28cc30c76deaee95d62f5bf795c1cca130e1f307",
+   "octets": 108644,
+   "fichier": "nid_25518_ir_deciles_rfr_par_part.xlsx",
+   "onglet": "a2024"
+  }
+ ],
+ "extraction": "data/interim/dgfip_ir_stats/par003.parquet, zone FR, lignes dixièmes 1 à 10, « dont dernier centième », « dont dernier millième » et « Moyenne pour l'ensemble » ; colonnes des bornes, du nombre de parts moyen et du RFR moyen par part (colonnes d'impôt retirées). Non-résidents compris. Contrôle de la forme du RFR et des parts au sommet, jamais une marge (ADR 0002, décision 14).",
+ "colonnes": {
+  "ligne": "« 1 » à « 10 », « dernier_centieme », « dernier_millieme » ou « ensemble »",
+  "dixieme": "1 à 10 ; null hors dixièmes",
+  "borne_inferieure_keuros": "milliers d'euros de RFR par part ; null pour le dixième 1 et l'ensemble",
+  "borne_superieure_keuros": "milliers d'euros de RFR par part ; null pour le dixième 10, le dernier centième, le dernier millième et l'ensemble",
+  "parts_moyen": "parts par foyer (valeur publiée, arrondie au centième)",
+  "rfr_moyen_par_part_keuros": "milliers d'euros de RFR par part (valeur publiée, arrondie à 10 €)"
+ },
+ "lignes": [
+  {"ligne": "1", "dixieme": 1, "borne_inferieure_keuros": null, "borne_superieure_keuros": 1.97, "parts_moyen": 1.53, "rfr_moyen_par_part_keuros": 0.31},
+  {"ligne": "2", "dixieme": 2, "borne_inferieure_keuros": 1.97, "borne_superieure_keuros": 7.64, "parts_moyen": 1.86, "rfr_moyen_par_part_keuros": 5.03},
+  {"ligne": "3", "dixieme": 3, "borne_inferieure_keuros": 7.64, "borne_superieure_keuros": 11.25, "parts_moyen": 1.74, "rfr_moyen_par_part_keuros": 9.51},
+  {"ligne": "4", "dixieme": 4, "borne_inferieure_keuros": 11.25, "borne_superieure_keuros": 14.13, "parts_moyen": 1.67, "rfr_moyen_par_part_keuros": 12.68},
+  {"ligne": "5", "dixieme": 5, "borne_inferieure_keuros": 14.13, "borne_superieure_keuros": 16.88, "parts_moyen": 1.7, "rfr_moyen_par_part_keuros": 15.51},
+  {"ligne": "6", "dixieme": 6, "borne_inferieure_keuros": 16.88, "borne_superieure_keuros": 19.6, "parts_moyen": 1.59, "rfr_moyen_par_part_keuros": 18.21},
+  {"ligne": "7", "dixieme": 7, "borne_inferieure_keuros": 19.6, "borne_superieure_keuros": 22.77, "parts_moyen": 1.55, "rfr_moyen_par_part_keuros": 21.11},
+  {"ligne": "8", "dixieme": 8, "borne_inferieure_keuros": 22.77, "borne_superieure_keuros": 27.31, "parts_moyen": 1.55, "rfr_moyen_par_part_keuros": 24.86},
+  {"ligne": "9", "dixieme": 9, "borne_inferieure_keuros": 27.31, "borne_superieure_keuros": 35.88, "parts_moyen": 1.55, "rfr_moyen_par_part_keuros": 31.02},
+  {"ligne": "10", "dixieme": 10, "borne_inferieure_keuros": 35.88, "borne_superieure_keuros": null, "parts_moyen": 1.6, "rfr_moyen_par_part_keuros": 67.31},
+  {"ligne": "dernier_centieme", "dixieme": null, "borne_inferieure_keuros": 89.68, "borne_superieure_keuros": null, "parts_moyen": 1.73, "rfr_moyen_par_part_keuros": 216.35},
+  {"ligne": "dernier_millieme", "dixieme": null, "borne_inferieure_keuros": 301.76, "borne_superieure_keuros": null, "parts_moyen": 1.82, "rfr_moyen_par_part_keuros": 896.81},
+  {"ligne": "ensemble", "dixieme": null, "borne_inferieure_keuros": null, "borne_superieure_keuros": null, "parts_moyen": 1.63, "rfr_moyen_par_part_keuros": 20.21}
+ ]
+}

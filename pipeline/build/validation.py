@@ -2,9 +2,10 @@
 
 La validation (`make valider`) et la construction de la population tournent en CI sans réseau ni cache
 (data/cache/ et data/interim/ ne sont pas versionnés). Ce constructeur extrait des intermédiaires
-`dgfip_ircom` et `dgfip_ir_stats` les seules lignes et colonnes que demande l'épisode
-validation/episodes/IR-REC.yaml, en JSON lisible sans pyarrow, et les écrit dans validation/donnees/
-(versionné). Chaque fichier porte un en-tête de provenance : entrée du registre des sources, URL,
+`dgfip_ircom`, `dgfip_ir_stats` et `dgfip_ir_2042` les seules lignes et colonnes que demande l'épisode
+validation/episodes/IR-REC.yaml ou son diagnostic (grandeurs de contrôle hors impôt des corrections C2 à C4
+de validation/diagnostics/IR-REC-2026-12-14.md), en JSON lisible sans pyarrow, et les écrit dans
+validation/donnees/ (versionné). Chaque fichier porte un en-tête de provenance : entrée du registre des sources, URL,
 sha256 et taille du fichier source, membre d'archive et onglet lus, intermédiaire et filtre appliqués.
 
 Contrat : docs/DATA_CONTRACTS.md, section « Données de validation ». Le check() ne lit que
@@ -26,7 +27,7 @@ import yaml
 from ..core import fetch, nomenclatures, paths
 from ..core.store import atomic_write_text, interim_exists, load_meta, load_table
 
-REQUIRES = ["dgfip_ircom", "dgfip_ir_stats"]
+REQUIRES = ["dgfip_ircom", "dgfip_ir_stats", "dgfip_ir_2042"]
 PREFIXE = "france2027.validation."
 TAILLE_MAX = 80_000  # par fichier
 EPISODE = "IR-REC"
@@ -112,6 +113,45 @@ FICHIERS: dict[str, tuple[str, str, dict[str, str]]] = {
             "nb_foyers_milliers": "milliers de foyers",
         },
     ),
+    "par003_rfr_dixiemes.json": (
+        "RFR moyen par part par dixième national de RFR par part, dernier centième et dernier millième, "
+        "revenus 2024 (PAR_003, onglet a2024)",
+        "contrôle de la structure a priori (corrections C3 et C4 ; jamais une marge, hors cible, hors témoins)",
+        {
+            "ligne": "« 1 » à « 10 », « dernier_centieme », « dernier_millieme » ou « ensemble »",
+            "dixieme": "1 à 10 ; null hors dixièmes",
+            "borne_inferieure_keuros": "milliers d'euros de RFR par part ; null pour le dixième 1 et l'ensemble",
+            "borne_superieure_keuros": "milliers d'euros de RFR par part ; null pour le dixième 10, le dernier "
+            "centième, le dernier millième et l'ensemble",
+            "parts_moyen": "parts par foyer (valeur publiée, arrondie au centième)",
+            "rfr_moyen_par_part_keuros": "milliers d'euros de RFR par part (valeur publiée, arrondie à 10 €)",
+        },
+    ),
+    "decl2042_cases.json": (
+        "Cases de la déclaration n° 2042 utiles au complément de RFR, France entière (non-résidents compris), "
+        "revenus 2024",
+        "contrôle de la structure a priori (correction C2 : complément de RFR ; jamais une marge)",
+        {
+            "case": "code de la case",
+            "groupe": "groupe de cases (voir extraction)",
+            "libelle": "libellé publié",
+            "nombre": "déclarations où la case est renseignée",
+            "montant": "euros (pour 2OP, case à cocher : nombre de cases cochées)",
+        },
+    ),
+    "ircom_imposes.json": (
+        "IRCOM 2025 (revenus 2024) : foyers imposés et leur RFR par zone et tranche de RFR",
+        "diagnostic informatif (jamais une marge ni un témoin)",
+        {
+            "zone_ircom": "onglet : code COG de la région, DM (cinq DOM) ou ET (non-résidents)",
+            "territoire": "territoire du jeu ; FRY pour DM ; null pour ET",
+            "rang": "rang de la ligne dans le bloc de la zone (comme ircom_regions.json)",
+            "tranche_libelle": "libellé exact",
+            "niveau": "tranche ou total",
+            "nb_foyers_imposes": "foyers fiscaux (libellé « Nombre de foyers fiscaux imposés »)",
+            "rfr_foyers_imposes_euros": "euros de RFR des foyers imposés",
+        },
+    ),
 }
 PRODUCES = [f"validation/donnees/{n}" for n in FICHIERS]
 
@@ -129,7 +169,52 @@ MESURES_REQUISES = {
     "par003_parts_dixiemes.json": ["parts_moyen"],
     "par003_impot_dixiemes.json": ["impot_bareme_moyen_par_part_keuros"],
     "taux_marginal_2024.json": ["taux_marginal", "nb_foyers_milliers"],
+    "par003_rfr_dixiemes.json": ["parts_moyen", "rfr_moyen_par_part_keuros"],
+    "decl2042_cases.json": ["nombre", "montant"],
+    "ircom_imposes.json": ["nb_foyers_imposes", "rfr_foyers_imposes_euros"],
 }
+
+# Cases de la déclaration n° 2042 copiées dans decl2042_cases.json, par groupe, dans cet ordre. Liste large
+# (diagnostic IR-REC du 2026-12-14, section 3.1) : la liste définitive des éléments du complément de RFR
+# (CGI art. 1417 IV) est fixée par eco-fiscalite dans FIS-001 (correction C1), pas ici.
+CASES_2042: dict[str, tuple[str, ...]] = {
+    # Les 11 cases du complément de RFR de la structure a priori du J0 (revenus de capitaux, plus-values).
+    "complement_j0": ("2DC", "2TR", "2TS", "2CH", "2DH", "2EE", "2ZZ", "2FU", "3VG", "3UA", "3VZ"),
+    # Éléments du RFR hors revenu imposable relevés par le diagnostic.
+    "heures_supplementaires_exonerees": ("1GH", "1HH", "1IH", "1JH"),
+    "prime_partage_valeur_exoneree": ("1AD", "1BD", "1CD", "1DD"),
+    "salaires_exoneres_etrangers": ("1AC", "1BC", "1CC", "1DC"),
+    "revenus_exoneres_impatries": ("1DY", "1EY"),
+    "pensions_exonerees_etrangeres": ("1AH", "1BH", "1CH", "1DH"),
+    "epargne_retraite_deduite": ("6NS", "6NT", "6NU", "6QS", "6QT", "6QU", "6RS", "6RT", "6RU"),
+    # Recettes brutes, avant les abattements de 71 % (ventes), 50 % (services) et 34 % (BNC).
+    "micro_versement_liberatoire": ("5TA", "5TB", "5TE", "5UA", "5UB", "5UE", "5VA", "5VB", "5VE"),
+    "quotient_et_option_bareme": ("0XX", "2OP"),
+    # Salaires imposables du contrôle indépendant du diagnostic (avec les exonérés, ≈ salaires d'IRCOM).
+    "salaires_imposables": (
+        *("1AJ", "1BJ", "1CJ", "1DJ"),
+        *("1AP", "1BP", "1CP", "1DP"),
+        *("1AA", "1BA", "1CA", "1DA"),
+        *("1AF", "1BF", "1CF", "1DF"),
+        *("1AG", "1BG", "1CG", "1DG"),
+        *("1GB", "1HB", "1IB", "1JB"),
+    ),
+    # Autres revenus exonérés ou abattements que l'art. 1417 IV peut réintégrer : candidats à trancher par C1.
+    "autres_candidats": (
+        *("1PB", "1PC", "1PD", "1PE"),  # pourboires exonérés
+        *("3SG", "3SL", "1UZ", "1WZ"),  # abattements pour durée de détention, actions gratuites
+        *("2DM", "3VQ"),  # impatriés : revenus de capitaux et plus-values exonérés à 50 %
+        "3VC",  # gains exonérés de structures de capital-risque
+        *("5HB", "5IB", "5KB", "5LB", "5QB", "5RB"),  # bénéfices BA, BIC, BNC exonérés, déclarants 1 et 2
+    ),
+}
+# Groupes dont la somme des salaires imposables et exonérés est rapprochée des salaires d'IRCOM.
+SALAIRES_EXONERES = (
+    "heures_supplementaires_exonerees",
+    "prime_partage_valeur_exoneree",
+    "salaires_exoneres_etrangers",
+    "revenus_exoneres_impatries",
+)
 
 
 # --- sérialisation ----------------------------------------------------------------------------------------
@@ -178,7 +263,8 @@ def _garder(ligne: dict, nom: str) -> dict:
 
 
 def construire(tables: dict[str, list[dict]], manifests: dict[str, dict], metas: dict[str, dict]) -> dict[str, dict]:
-    """Objets des six fichiers. `tables` : « source/table » → lignes ; `manifests` et `metas` par source."""
+    """Objets des fichiers de FICHIERS. `tables` : « source/table » → lignes ; `manifests` et `metas` par source."""
+    from ..sources import dgfip_ir_2042 as d2042
     from ..sources import dgfip_ir_stats as st
     from ..sources import dgfip_ircom as ic
 
@@ -284,6 +370,77 @@ def construire(tables: dict[str, list[dict]], manifests: dict[str, dict], metas:
         ),
         "lignes": [_garder(r, "taux_marginal_2024.json") for r in tm],
     }
+
+    # 7. PAR_003 national : RFR moyen par part (dixièmes, dernier centième, dernier millième, ensemble).
+    ordre = [str(k) for k in range(1, 11)] + ["dernier_centieme", "dernier_millieme", "ensemble"]
+    nat = {r["ligne"]: r for r in par003 if r["zone"] == "FR"}
+    manquantes = [x for x in ordre if x not in nat]
+    if manquantes:
+        raise ValueError(f"PAR_003 national : lignes {manquantes} absentes")
+    out["par003_rfr_dixiemes.json"] = {
+        **_entete(
+            "par003_rfr_dixiemes.json",
+            prov_nat,
+            "data/interim/dgfip_ir_stats/par003.parquet, zone FR, lignes dixièmes 1 à 10, « dont dernier "
+            "centième », « dont dernier millième » et « Moyenne pour l'ensemble » ; colonnes des bornes, du "
+            "nombre de parts moyen et du RFR moyen par part (colonnes d'impôt retirées). Non-résidents compris. "
+            "Contrôle de la forme du RFR et des parts au sommet, jamais une marge (ADR 0002, décision 14).",
+        ),
+        "lignes": [_garder(nat[x], "par003_rfr_dixiemes.json") for x in ordre],
+    }
+
+    # 8. Déclaration n° 2042 : cases du complément de RFR et du contrôle des salaires.
+    cases = {r["case"]: r for r in tables["dgfip_ir_2042/cases"]}
+    lignes = []
+    for groupe, codes in CASES_2042.items():
+        for c in codes:
+            if c not in cases:
+                raise ValueError(f"déclaration 2042 : case {c} absente de l'intermédiaire")
+            r = cases[c]
+            lignes.append(
+                {"case": c, "groupe": groupe, "libelle": r["libelle"], "nombre": r["nombre"], "montant": r["montant"]}
+            )
+    out["decl2042_cases.json"] = {
+        **_entete(
+            "decl2042_cases.json",
+            [
+                {
+                    **_provenance(manifests["dgfip_ir_2042"], d2042.FICHIER, d2042.REGISTRE, "export JSON"),
+                    "filtre": "annee = 2024",
+                }
+            ],
+            "data/interim/dgfip_ir_2042/cases.parquet, "
+            f"{sum(len(v) for v in CASES_2042.values())} cases réparties en groupes ("
+            + ", ".join(CASES_2042)
+            + ") ; valeurs telles que publiées (nombre de déclarations, montant en euros). Liste large : les "
+            "éléments du complément de RFR (CGI art. 1417 IV) sont fixés dans FIS-001, pas par ce fichier. "
+            "Recettes du versement libératoire avant abattements. Ne contient aucune case d'impôt.",
+        ),
+        "lignes": lignes,
+    }
+
+    # 9. IRCOM régional : foyers imposés (diagnostic informatif).
+    out["ircom_imposes.json"] = {
+        **_entete(
+            "ircom_imposes.json",
+            [
+                {
+                    **_provenance(man_i, ic.FICHIER, reg_ircom, "un onglet par zone, nommé comme zone_ircom"),
+                    "membres": regionaux,
+                }
+            ],
+            "data/interim/dgfip_ircom/regions.parquet, lignes niveau ∈ {tranche, total}, toutes les zones (ET "
+            "comprise), mêmes lignes que ircom_regions.json ; colonnes des foyers imposés et de leur RFR. "
+            "Montants convertis des milliers d'euros publiés en euros entiers. « Foyers imposés » au sens "
+            "d'IRCOM (impôt net), grandeur distincte des droits simples positifs de FIS-001. Ne sert jamais au "
+            "calage.",
+        ),
+        "lignes": [
+            _garder(r, "ircom_imposes.json")
+            for r in tables["dgfip_ircom/regions"]
+            if r["niveau"] in ("tranche", "total")
+        ],
+    }
     return out
 
 
@@ -296,6 +453,7 @@ def _entrees() -> tuple[dict, dict, dict]:
             ("dgfip_ir_stats", "par003"),
             ("dgfip_ir_stats", "par003_effectifs"),
             ("dgfip_ir_stats", "taux_marginal"),
+            ("dgfip_ir_2042", "cases"),
         ]
     }
     manifests = {s: fetch.read_manifest(s) for s in REQUIRES}
@@ -370,7 +528,11 @@ def _controle_structure(nom: str, d: dict, registre: dict) -> list[tuple[str, st
 
 
 def _source_de(fichier: str) -> str:
-    return "dgfip_ircom" if fichier.startswith("ircom") else "dgfip_ir_stats"
+    if fichier.startswith("ircom"):
+        return "dgfip_ircom"
+    if fichier.startswith("ir-declarations-2042"):
+        return "dgfip_ir_2042"
+    return "dgfip_ir_stats"
 
 
 def _somme_cible(lignes: list[dict]) -> float:
@@ -487,6 +649,143 @@ def _controle_contenu(d: dict[str, dict], registre: dict, episode: dict | None) 
                     out.append(("ECHEC", f"taux_marginal_2024.json : {n:.0f} foyers hors du témoin {t['id']}"))
         else:
             out.append(("NOTE", "taux_marginal_2024.json : témoins de l'épisode non retrouvés, non recontrôlés"))
+    out += _controle_rfr_par_part(d)
+    out += _controle_2042(d)
+    out += _controle_imposes(d)
+    return out
+
+
+LIGNES_RFR = [str(k) for k in range(1, 11)] + ["dernier_centieme", "dernier_millieme", "ensemble"]
+TOLERANCE_MOYENNE_RFR = 0.02  # moyenne des dixièmes pondérée par les parts contre la ligne d'ensemble (arrondis)
+TOLERANCE_SALAIRES = 0.005  # salaires 2042 (imposables + exonérés) contre salaires d'IRCOM
+
+
+def _controle_rfr_par_part(d: dict[str, dict]) -> list[tuple[str, str]]:
+    nom = "par003_rfr_dixiemes.json"
+    p = d.get(nom)
+    if not p:
+        return []
+    lignes = p["lignes"]
+    if [r["ligne"] for r in lignes] != LIGNES_RFR:
+        return [("ECHEC", f"{nom} : lignes {[r['ligne'] for r in lignes]} ≠ {LIGNES_RFR}")]
+    out = []
+    dix, cent, mill, ens = lignes[:10], lignes[10], lignes[11], lignes[12]
+    if [r["dixieme"] for r in dix] != list(range(1, 11)) or any(r["dixieme"] is not None for r in lignes[10:]):
+        out.append(("ECHEC", f"{nom} : numéros de dixième incohérents avec la colonne ligne"))
+    parts = d.get("par003_parts_dixiemes.json")
+    if parts:
+        ref = [(r["borne_inferieure_keuros"], r["borne_superieure_keuros"], r["parts_moyen"]) for r in parts["lignes"]]
+        lu = [(r["borne_inferieure_keuros"], r["borne_superieure_keuros"], r["parts_moyen"]) for r in dix]
+        if ref != lu:
+            out.append(("ECHEC", f"{nom} : bornes ou parts des dixièmes ≠ par003_parts_dixiemes.json"))
+    for r in dix:
+        bas, haut, m = r["borne_inferieure_keuros"], r["borne_superieure_keuros"], r["rfr_moyen_par_part_keuros"]
+        if (bas is not None and m < bas) or (haut is not None and m > haut):
+            out.append(("ECHEC", f"{nom} : dixième {r['dixieme']} : RFR moyen {m} hors de ses bornes [{bas}, {haut}]"))
+    d10 = dix[-1]
+    if (
+        any(r["borne_superieure_keuros"] is not None for r in (cent, mill))
+        or not d10["borne_inferieure_keuros"] <= cent["borne_inferieure_keuros"] <= mill["borne_inferieure_keuros"]
+        or any(r["rfr_moyen_par_part_keuros"] < r["borne_inferieure_keuros"] for r in (cent, mill))
+        or not d10["rfr_moyen_par_part_keuros"] < cent["rfr_moyen_par_part_keuros"] < mill["rfr_moyen_par_part_keuros"]
+    ):
+        out.append(("ECHEC", f"{nom} : dernier centième ou dernier millième incohérent avec le dixième 10"))
+    if any(r[c] is not None for r in [ens] for c in ("borne_inferieure_keuros", "borne_superieure_keuros")):
+        out.append(("ECHEC", f"{nom} : la ligne d'ensemble n'a pas de bornes"))
+    # Dixièmes à effectif égal : RFR total / parts totales = Σ parts × RFR par part / Σ parts.
+    moyenne = sum(r["parts_moyen"] * r["rfr_moyen_par_part_keuros"] for r in dix) / sum(r["parts_moyen"] for r in dix)
+    ecart = abs(moyenne - ens["rfr_moyen_par_part_keuros"]) / ens["rfr_moyen_par_part_keuros"]
+    out.append(
+        (
+            "OK" if ecart <= TOLERANCE_MOYENNE_RFR else "ALERTE",
+            f"{nom} : RFR moyen par part des dixièmes pondéré par les parts {moyenne:.2f} k€, ensemble "
+            f"{ens['rfr_moyen_par_part_keuros']} k€ (écart {ecart:.2%}) ; parts du dernier centième "
+            f"{cent['parts_moyen']}, du dernier millième {mill['parts_moyen']}",
+        )
+    )
+    return out
+
+
+def _controle_2042(d: dict[str, dict]) -> list[tuple[str, str]]:
+    from ..sources import dgfip_ir_2042 as d2042
+
+    nom = "decl2042_cases.json"
+    p = d.get(nom)
+    if not p:
+        return []
+    attendu = [(g, c) for g, codes in CASES_2042.items() for c in codes]
+    lu = [(r["groupe"], r["case"]) for r in p["lignes"]]
+    if lu != attendu:
+        return [("ECHEC", f"{nom} : cases ou groupes ≠ liste du constructeur (CASES_2042)")]
+    out = []
+    negatifs = [r["case"] for r in p["lignes"] if r["nombre"] < 0 or r["montant"] < 0]
+    if negatifs:
+        out.append(("ECHEC", f"{nom} : valeurs négatives pour {negatifs}"))
+    somme = defaultdict(int)
+    for r in p["lignes"]:
+        somme[r["groupe"]] += r["montant"]
+    if somme["complement_j0"] != d2042.COMPLEMENT_J0_EUROS:
+        out.append(
+            (
+                "ECHEC",
+                f"{nom} : 11 cases du complément du J0 = {somme['complement_j0']} € ≠ registre "
+                f"{d2042.COMPLEMENT_J0_EUROS} €",
+            )
+        )
+    op = next(r for r in p["lignes"] if r["case"] == "2OP")
+    if op["montant"] != op["nombre"]:
+        out.append(("ALERTE", f"{nom} : 2OP (case à cocher) : montant {op['montant']} ≠ nombre {op['nombre']}"))
+    reg = d.get("ircom_regions.json")
+    if reg:
+        ircom = sum(r["salaires_euros"] for r in reg["lignes"] if r["niveau"] == "total")
+        decl = somme["salaires_imposables"] + sum(somme[g] for g in SALAIRES_EXONERES)
+        ecart = abs(decl - ircom) / ircom
+        out.append(
+            (
+                "OK" if ecart <= TOLERANCE_SALAIRES else "ALERTE",
+                f"{nom} : salaires imposables + exonérés {decl} € ; IRCOM (15 zones) {ircom} € (écart {ecart:.3%})",
+            )
+        )
+    groupes = [g for g in CASES_2042 if g not in ("complement_j0", "salaires_imposables", "autres_candidats")]
+    out.append(
+        (
+            "OK",
+            f"{nom} : {len(p['lignes'])} cases ; montants par groupe (€) : "
+            + ", ".join(f"{g} {somme[g]}" for g in ["complement_j0", *groupes, "autres_candidats"]),
+        )
+    )
+    return out
+
+
+def _controle_imposes(d: dict[str, dict]) -> list[tuple[str, str]]:
+    nom = "ircom_imposes.json"
+    p = d.get(nom)
+    if not p:
+        return []
+    out = []
+    zones = defaultdict(list)
+    for r in p["lignes"]:
+        zones[r["zone_ircom"]].append(r)
+    if len(zones) != 15 or any(len(v) != 9 for v in zones.values()):
+        out.append(("ECHEC", f"{nom} : {len(zones)} zones, 15 × 9 lignes attendues"))
+    for z, v in zones.items():
+        tot = [r for r in v if r["niveau"] == "total"]
+        for m in ("nb_foyers_imposes", "rfr_foyers_imposes_euros"):
+            if len(tot) != 1 or sum(r[m] for r in v if r["niveau"] == "tranche") != tot[0][m]:
+                out.append(("ECHEC", f"{nom} : zone {z} : somme des tranches {m} ≠ total"))
+    reg = d.get("ircom_regions.json")
+    if reg:
+        cle = {(r["zone_ircom"], r["rang"]): r for r in reg["lignes"]}
+        for r in p["lignes"]:
+            e = cle.get((r["zone_ircom"], r["rang"]))
+            if e is None or (e["tranche_libelle"], e["territoire"]) != (r["tranche_libelle"], r["territoire"]):
+                out.append(("ECHEC", f"{nom} : ligne {r['zone_ircom']}/{r['rang']} absente de ircom_regions.json"))
+                break
+            if r["nb_foyers_imposes"] > e["nb_foyers"] or r["rfr_foyers_imposes_euros"] > e["rfr_euros"]:
+                out.append(("ECHEC", f"{nom} : {r['zone_ircom']}/{r['rang']} : plus d'imposés que de foyers"))
+                break
+    residents = sum(r["nb_foyers_imposes"] for r in p["lignes"] if r["niveau"] == "total" and r["zone_ircom"] != "ET")
+    out.append(("OK", f"{nom} : {residents} foyers imposés résidents (informatif, hors calage)"))
     return out
 
 

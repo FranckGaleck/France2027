@@ -254,6 +254,31 @@
      "registre": "dgfip-ir-deciles-rfr-part-provence-alpes-cote-d-azur"
     }
    ]
+  },
+  {
+   "id": "dgfip_ir_2042",
+   "titre": "Impôt sur le revenu : les déclarations nationales (cases de la déclaration n° 2042, revenus 2024)",
+   "editeur": "DGFiP, Département des études et statistiques fiscales (data.economie.gouv.fr)",
+   "page": "https://data.economie.gouv.fr/explore/dataset/ir-declarations-2042-nat/information/",
+   "licence": "Licence Ouverte Etalab 2.0 (clause générale du portail data.economie.gouv.fr)",
+   "mention": "DGFiP, Impôt sur le revenu : les déclarations nationales, data.economie.gouv.fr, mise à jour du 07/04/2026",
+   "registre": "dgfip-ir-declarations-2042-nat",
+   "millesime": "DGFiP, déclarations n° 2042 nationales, revenus 2024 (mise à jour du 07/04/2026)",
+   "description": "Nombre de déclarations où chaque case est renseignée et montant déclaré, France entière (non-résidents compris), année de revenus 2024. Agrégats nationaux seulement.",
+   "utilise_pour": [
+    "Structure a priori de la population synthétique (situations, enfants, complément de RFR)",
+    "Contrôle hors ligne du complément de RFR (validation/donnees/decl2042_cases.json)"
+   ],
+   "fichiers": [
+    {
+     "chemin": "ir-declarations-2042-nat-2024.json",
+     "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/ir-declarations-2042-nat/exports/json?where=annee=date'2024'",
+     "sha256": "f61726323b78350fc69036a140f7895f5a87c392844229b291ce09ce5502d157",
+     "octets": 185819,
+     "recupere_le": "2026-12-14T01:44:46+00:00",
+     "registre": "dgfip-ir-declarations-2042-nat"
+    }
+   ]
   }
  ]
 }

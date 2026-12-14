@@ -1,4 +1,4 @@
-"""Source dgfip_ir_stats et constructeur validation (validation/donnees/), sans réseau."""
+"""Sources dgfip_ir_stats et dgfip_ir_2042, constructeur validation (validation/donnees/), sans réseau."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ import pytest
 
 from pipeline.build import validation as val
 from pipeline.core import nomenclatures, paths
+from pipeline.sources import dgfip_ir_2042 as d2042
 from pipeline.sources import dgfip_ir_stats as st
 
 ENTETE_PAR003 = [
@@ -159,16 +160,34 @@ def _tables():
                     "borne_inferieure_keuros": None if k == 1 else float(k),
                     "borne_superieure_keuros": None if k == 10 else float(k + 1),
                     "parts_moyen": 1.5,
+                    "rfr_moyen_par_part_keuros": k + 0.5 if k > 1 else 0.3,
                     "impot_bareme_moyen_par_part_keuros": 0.1 * k,
                     "ir_net_moyen_par_part_keuros": 9.0,
                 }
             )
+        for ligne, borne, rfr in (("dernier_centieme", 20.0, 30.0), ("dernier_millieme", 40.0, 90.0)):
+            if c.zone == "FR":
+                par003.append(
+                    {
+                        "zone": c.zone,
+                        "ligne": ligne,
+                        "dixieme": None,
+                        "borne_inferieure_keuros": borne,
+                        "borne_superieure_keuros": None,
+                        "parts_moyen": 1.7,
+                        "rfr_moyen_par_part_keuros": rfr,
+                        "impot_bareme_moyen_par_part_keuros": 9.9,
+                    }
+                )
         par003.append(
             {
                 "zone": c.zone,
                 "ligne": "ensemble",
                 "dixieme": None,
+                "borne_inferieure_keuros": None,
+                "borne_superieure_keuros": None,
                 "parts_moyen": 1.6,
+                "rfr_moyen_par_part_keuros": 5.6,
                 "impot_bareme_moyen_par_part_keuros": 1.2,
             }
         )
@@ -191,11 +210,18 @@ def _tables():
         "dgfip_ir_stats/par003": par003,
         "dgfip_ir_stats/par003_effectifs": eff,
         "dgfip_ir_stats/taux_marginal": taux,
+        "dgfip_ir_2042/cases": [
+            {"case": c, "libelle": f"case {c}", "nombre": 2, "montant": 10}
+            for codes in val.CASES_2042.values()
+            for c in codes
+        ]
+        + [{"case": "7XY", "libelle": "réduction d'impôt", "nombre": 1, "montant": 5}],
     }
     man = {"url": "https://exemple.invalid/f", "sha256": "0" * 64, "bytes": 1}
     manifests = {
         "dgfip_ircom": {"ircom-2025-revenus-2024.zip": man},
         "dgfip_ir_stats": {c.fichier: man for c in st.CLASSEURS},
+        "dgfip_ir_2042": {d2042.FICHIER: man},
     }
     metas = {"dgfip_ircom": {"membres_archive_lus": ["x/regional/a.xls", "x/national/national.xls"]}}
     return tables, manifests, metas
@@ -219,10 +245,28 @@ def test_construire_filtre_lignes_et_colonnes():
     assert "parts_moyen" not in impot["lignes"][0]
     assert [r["dixieme"] for r in parts["lignes"]] == list(range(1, 11))
     assert len(d["taux_marginal_2024.json"]["lignes"]) == 5
+    rfr = d["par003_rfr_dixiemes.json"]
+    assert [r["ligne"] for r in rfr["lignes"]] == val.LIGNES_RFR
+    assert all("impot_bareme_moyen_par_part_keuros" not in r for r in rfr["lignes"])  # pas de colonne d'impôt
+    assert rfr["lignes"][10]["borne_inferieure_keuros"] == 20.0 and rfr["lignes"][10]["parts_moyen"] == 1.7
+    decl = d["decl2042_cases.json"]
+    assert [r["case"] for r in decl["lignes"]] == [c for v in val.CASES_2042.values() for c in v]
+    assert "7XY" not in {r["case"] for r in decl["lignes"]}  # seules les cases listées sont copiées
+    assert decl["provenance"][0]["registre"] == "dgfip-ir-declarations-2042-nat"
+    imp = d["ircom_imposes.json"]
+    assert {r["niveau"] for r in imp["lignes"]} == {"tranche", "total"}
+    assert all("impot_net_euros" not in r and "nb_foyers" not in r for r in imp["lignes"])
     for nom, obj in d.items():
         texte = val.dumps(obj)
         assert json.loads(texte) == obj, nom
         assert val._controle_structure(nom, obj, {}) != []  # registre vide : entrées absentes signalées
+
+
+def test_construire_refuse_une_case_2042_absente():
+    tables, manifests, metas = _tables()
+    tables["dgfip_ir_2042/cases"] = [r for r in tables["dgfip_ir_2042/cases"] if r["case"] != "1GH"]
+    with pytest.raises(ValueError, match="1GH"):
+        val.construire(tables, manifests, metas)
 
 
 def test_construire_refuse_un_fichier_hors_manifeste():
@@ -292,3 +336,109 @@ def test_check_provenance_incomplete(donnees, dossiers):
 def test_check_fichier_absent(donnees, dossiers):
     (donnees / "ircom_national.json").unlink()
     assert any(n == "ECHEC" and "absent" in m for n, m in val.check(dossiers["jeu"]))
+
+
+def test_check_detecte_complement_j0_altere(donnees, dossiers):
+    _modifier(donnees, "decl2042_cases.json", lambda d: d["lignes"][0].update(montant=d["lignes"][0]["montant"] + 1))
+    assert any(n == "ECHEC" and "complément du J0" in m for n, m in val.check(dossiers["jeu"]))
+
+
+def test_check_detecte_case_2042_retiree(donnees, dossiers):
+    _modifier(donnees, "decl2042_cases.json", lambda d: d["lignes"].pop(20))
+    assert any(n == "ECHEC" and "CASES_2042" in m for n, m in val.check(dossiers["jeu"]))
+
+
+def test_check_detecte_rfr_par_part_hors_bornes(donnees, dossiers):
+    _modifier(donnees, "par003_rfr_dixiemes.json", lambda d: d["lignes"][4].update(rfr_moyen_par_part_keuros=99.0))
+    assert any(n == "ECHEC" and "hors de ses bornes" in m for n, m in val.check(dossiers["jeu"]))
+
+
+def test_check_detecte_parts_differentes_de_la_marge(donnees, dossiers):
+    _modifier(donnees, "par003_rfr_dixiemes.json", lambda d: d["lignes"][0].update(parts_moyen=1.99))
+    assert any(n == "ECHEC" and "par003_parts_dixiemes" in m for n, m in val.check(dossiers["jeu"]))
+
+
+def test_check_rfr_par_part_null_n_est_pas_zero(donnees, dossiers):
+    _modifier(donnees, "par003_rfr_dixiemes.json", lambda d: d["lignes"][11].update(rfr_moyen_par_part_keuros=None))
+    assert any(n == "ECHEC" and "valeurs absentes" in m for n, m in val.check(dossiers["jeu"]))
+
+
+def test_check_detecte_imposes_superieurs_aux_foyers(donnees, dossiers):
+    def f(d):
+        d["lignes"][0]["nb_foyers_imposes"] += 10**8
+        d["lignes"][8]["nb_foyers_imposes"] += 10**8  # total de la zone ajusté : seule la comparaison échoue
+
+    _modifier(donnees, "ircom_imposes.json", f)
+    assert any(n == "ECHEC" and "plus d'imposés" in m for n, m in val.check(dossiers["jeu"]))
+
+
+def test_check_messages_des_controles_hors_impot(donnees, dossiers):
+    res = val.check(dossiers["jeu"])
+    ok = [m for n, m in res if n == "OK"]
+    assert any("parts du dernier centième 1.73, du dernier millième 1.82" in m for m in ok)
+    assert any("heures_supplementaires_exonerees 21830734658" in m for m in ok)
+    assert any("écart 0.021%" in m for m in ok)  # salaires 2042 imposables + exonérés contre IRCOM
+    assert any("19555809 foyers imposés résidents" in m for m in ok)
+
+
+# --- source dgfip_ir_2042 ---------------------------------------------------------------------------------
+
+
+def _export(lignes):
+    return json.dumps(
+        [{"annee": "2024", "libelle": f"Libellé  {n}", "nom": n, "nombre": nb, "montant": mt} for n, nb, mt in lignes]
+    )
+
+
+def test_lire_export_2042():
+    out = d2042.lire_export(_export([("1GH", 10.0, 2500.0), ("0aa", 3.0, None)]))
+    assert out == [
+        {"case": "0AA", "libelle": "Libellé 0aa", "nombre": 3, "montant": None},  # null reste null, pas zéro
+        {"case": "1GH", "libelle": "Libellé 1GH", "nombre": 10, "montant": 2500},
+    ]
+
+
+@pytest.mark.parametrize(
+    ("texte", "motif"),
+    [
+        (_export([("1GH", 1.0, 2.0), ("1GH", 1.0, 2.0)]), "double"),
+        (_export([("1GH", 1.5, 2.0)]), "non entier"),
+        (json.dumps([{"annee": "2023", "libelle": "x", "nom": "1GH", "nombre": 1, "montant": 1}]), "année"),
+        (json.dumps([{"annee": "2024", "nom": "1GH", "nombre": 1, "montant": 1}]), "sans"),
+        ("[]", "liste"),
+    ],
+)
+def test_lire_export_2042_refuse(texte, motif):
+    with pytest.raises(ValueError, match=motif):
+        d2042.lire_export(texte)
+
+
+def test_controles_2042_recoupent_le_registre():
+    cases = [{"case": f"Z{k:03d}", "libelle": "", "nombre": 0, "montant": 0} for k in range(d2042.LIGNES_ATTENDUES)]
+    for k, c in enumerate(d2042.SITUATIONS):
+        cases[k] = {"case": c, "libelle": "", "nombre": d2042.FOYERS_IRCOM if k == 0 else 0, "montant": 0}
+    for k, c in enumerate(d2042.CASES_COMPLEMENT_J0):
+        cases[10 + k] = {"case": c, "libelle": "", "nombre": 1, "montant": d2042.COMPLEMENT_J0_EUROS if k == 0 else 0}
+    assert any("94955813546" in n for n in d2042.controles(cases))
+    cases[10]["montant"] -= 1
+    with pytest.raises(ValueError, match="complément"):
+        d2042.controles(cases)
+
+
+def test_process_2042_refuse_un_export_republie(dossiers):
+    src = d2042.DgfipIr2042()
+    (dossiers["cache"] / src.id).mkdir()
+    (dossiers["cache"] / src.id / d2042.FICHIER).write_text("[]", encoding="utf-8")
+    from pipeline.core import fetch
+
+    fetch.record(src.id, d2042.FICHIER, d2042.URL)
+    with pytest.raises(ValueError, match="revérifier"):
+        src.process()
+
+
+def test_sha256_2042_dans_le_registre():
+    import yaml
+
+    registre = {e["id"]: e for e in yaml.safe_load(paths.REGISTRE_SOURCES.read_text(encoding="utf-8"))}
+    e = registre[d2042.REGISTRE]
+    assert e["statut"] == "verifiee" and d2042.SHA256 in e["note"]
