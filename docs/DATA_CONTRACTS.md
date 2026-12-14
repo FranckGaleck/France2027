@@ -737,12 +737,15 @@ mesures non nulles ; IRCOM : 15 zones × 9, somme des tranches = total (foyers, 
 sans territoire, territoires = ceux du jeu, total national = somme des 15 zones, DRESG = zone ET, tranches
 > 100 000 € = sous-total ; taux marginal : tranches 1 à 5, taux 0 / 11 / 30 / 41 / 45 %, chaque effectif dans la
 fourchette de son témoin, libellé égal à celui du témoin (`ALERTE`) ; déclaration 2042 : cases et groupes de
-`CASES_2042`, case absente entièrement null et citée dans `extraction`, valeurs ≥ 0, salaires imposables + S1,
-S2, S4, S5 à 0,5 % des salaires d'IRCOM 2021 (`ALERTE` au-delà ; 0,728 % mesuré : à expliquer avant usage),
+`CASES_2042`, case absente entièrement null et citée dans `extraction`, valeurs ≥ 0, salaires imposables + S4
+(cases 1AC à 1DC) à 0,5 % des salaires d'IRCOM 2021 (`ALERTE` au-delà ; 0,003 % mesuré). La définition dépend du
+millésime (`SALAIRES_COMPRIS_IRCOM`, note du 2026-12-15 d'IR-2020) : la colonne « Traitements et salaires »
+d'IRCOM 2021 ne comprend ni S1 (heures supplémentaires exonérées) ni S5, alors qu'en 2024 la règle reste
+imposables + S1, S2, S4, S5 ; chaque règle appliquée à l'autre millésime échoue (0,728 % et 2,70 %, testé),
 `NOTE` des cases absentes et des libellés changés ; déciles : 1 à 9 strictement croissants, égaux aux valeurs
 écrites dans les témoins de l'épisode ; cible : bloc `chainage` identique au constructeur, fourchette égale à la
 cible gelée, chaque valeur écrite présente dans le texte de l'épisode, et le calcul écrit dans l'épisode, refait
-sur les valeurs publiées, redonne chaque valeur écrite à son arrondi (`ECHEC`, sauf pour une route de contrôle :
-`ALERTE`). Si le cache existe, fichiers identiques octet pour octet à une reconstruction. Mesuré le 2026-12-14 :
+sur les valeurs publiées, redonne chaque valeur écrite à son arrondi (`ECHEC` au-delà ; demi-unité de la dernière
+décimale écrite, 0,001 Md€ pour les deux routes de contrôle, double arrondi relevé dans la même note). Si le cache existe, fichiers identiques octet pour octet à une reconstruction. Mesuré le 2026-12-14 :
 102,2 ko au total ; cible refaite 81,4377 Md€ pour 81,438 écrit ; route de contrôle du n° 41 refaite
-82,1455 Md€ pour 82,146 écrit (`ALERTE`, écart d'arrondi de 0,0005 Md€ hors de la cible).
+82,1455 Md€ pour 82,146 écrit (dans la tolérance de 0,001 Md€).

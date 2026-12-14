@@ -317,3 +317,36 @@ def test_dvf_description_sans_donnees_par_bien():
     assert set(d) == {c.nom for c in dvf.DgfipDvf.colonnes["archives"]}  # aucune colonne de valeur par bien
     with pytest.raises(ValueError, match="hors de la période"):
         dvf.decrire(_zip_dvf([entete, "|30/06/2021|Vente|1,00"]), a)
+
+
+# --- salaires 2042 contre IRCOM : définition par millésime (note du 2026-12-15 d'IR-2020) -----------------------
+
+
+def _lignes(*chemin: str) -> list[dict]:
+    return json.loads(paths.ROOT.joinpath("validation", "donnees", *chemin).read_text(encoding="utf-8"))["lignes"]
+
+
+@pytest.mark.parametrize("millesime", [2020, 2024])
+def test_salaires_regle_du_millesime_et_pas_celle_de_l_autre(millesime):
+    sous = ("2020",) if millesime == 2020 else ()
+    decl, ircom = _lignes(*sous, "decl2042_cases.json"), _lignes(*sous, "ircom_regions.json")
+    autre = 2024 if millesime == 2020 else 2020
+    assert v20.ecart_salaires(decl, ircom, millesime)[2] <= v20.TOLERANCE_SALAIRES
+    assert v20.ecart_salaires(decl, ircom, autre)[2] > v20.TOLERANCE_SALAIRES
+
+
+def test_salaires_2020_sans_heures_supplementaires():
+    assert v20.SALAIRES_COMPRIS_IRCOM[2020] == ("S4",)
+    assert v20.SALAIRES_COMPRIS_IRCOM[2024] == v24.SALAIRES_EXONERES  # règle de 2024 inchangée
+
+
+def test_routes_de_controle_tolerance_0_001(donnees, dossiers):
+    res = v20.check(dossiers["jeu"])
+    assert not [m for n, m in res if n == "ALERTE" and "route_controle" in m]
+    assert not [m for n, m in res if n == "ALERTE" and "salaires" in m]
+
+    def f(d):  # route n° 41 décalée de 0,002 Md€ : au-delà de la tolérance
+        next(r for r in d["lignes"] if r["id"] == "n41_t2_total_bareme")["valeur"] -= 2_000_000
+
+    modifier(donnees, "ir_2020_cible.json", f)
+    assert any("route_controle_n41_md" in m for m in echecs(v20.check(dossiers["jeu"])))

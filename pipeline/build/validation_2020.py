@@ -51,7 +51,15 @@ MILLESIME = 2020
 EPISODE = "IR-2020"
 PREFIXE = "france2027.validation."
 TAILLE_MAX = 80_000
-TOLERANCE_SALAIRES = 0.005  # salaires 2042 (imposables + exonérés) contre salaires d'IRCOM, comme en 2024
+TOLERANCE_SALAIRES = 0.005  # salaires 2042 contre salaires d'IRCOM, même tolérance qu'en 2024
+# Groupes de salaires exonérés que la colonne « Traitements et salaires » d'IRCOM comprend, par millésime (note du
+# 2026-12-15 d'econometre dans validation/episodes/IR-2020.yaml) : en 2020, salaires imposables + S4 (cases 1AC à
+# 1DC) seulement, sans S1 (heures supplémentaires exonérées) ni S5 ; en 2024, la règle du constructeur validation
+# (S1, S2, S4, S5).
+SALAIRES_COMPRIS_IRCOM: dict[int, tuple[str, ...]] = {2020: ("S4",), 2024: SALAIRES_EXONERES}
+# Routes de contrôle du niveau (hors cible) : une unité de la dernière décimale écrite (0,001 Md€), pour le double
+# arrondi relevé par econometre dans la même note ; les autres valeurs écrites gardent la demi-unité.
+TOLERANCE_ROUTES_MD = 0.001
 
 
 def dossier() -> Path:
@@ -765,18 +773,14 @@ def _controle_2042(d: dict[str, dict]) -> list[tuple[str, str]]:
     if p24.exists():
         lib24 = {r["case"]: r["libelle"] for r in json.loads(p24.read_text(encoding="utf-8"))["lignes"]}
         lib_diff = [r["case"] for r in p["lignes"] if r["libelle"] is not None and r["libelle"] != lib24.get(r["case"])]
-    somme = defaultdict(int)
-    for r in p["lignes"]:
-        somme[r["groupe"]] += r["montant"] or 0
     reg = d.get("ircom_regions.json")
     if reg:
-        ircom = sum(r["salaires_euros"] for r in reg["lignes"] if r["niveau"] == "total")
-        decl = somme["salaires_imposables"] + sum(somme[g] for g in SALAIRES_EXONERES)
-        ecart = abs(decl - ircom) / ircom
+        decl, ircom, ecart = ecart_salaires(p["lignes"], reg["lignes"], MILLESIME)
+        groupes = " + ".join(SALAIRES_COMPRIS_IRCOM[MILLESIME])
         out.append(
             (
                 "OK" if ecart <= TOLERANCE_SALAIRES else "ALERTE",
-                f"{nom} : salaires imposables + exonérés {decl} € ; IRCOM 2021 (15 zones) {ircom} € "
+                f"{nom} : salaires imposables + {groupes} {decl} € ; IRCOM 2021 (15 zones) {ircom} € "
                 f"(écart {ecart:.3%})",
             )
         )
@@ -788,6 +792,17 @@ def _controle_2042(d: dict[str, dict]) -> list[tuple[str, str]]:
         )
     )
     return out
+
+
+def ecart_salaires(lignes_2042: list[dict], lignes_ircom: list[dict], millesime: int) -> tuple[int, int, float]:
+    """(salaires de la déclaration 2042 au sens d'IRCOM du millésime, salaires d'IRCOM des 15 zones, écart relatif).
+
+    Salaires 2042 = groupe salaires_imposables + groupes de SALAIRES_COMPRIS_IRCOM[millesime] ; une case absente
+    (null) compte pour rien."""
+    groupes = ("salaires_imposables", *SALAIRES_COMPRIS_IRCOM[millesime])
+    decl = sum(r["montant"] or 0 for r in lignes_2042 if r["groupe"] in groupes)
+    ircom = sum(r["salaires_euros"] for r in lignes_ircom if r["niveau"] == "total")
+    return decl, ircom, abs(decl - ircom) / ircom
 
 
 def _controle_deciles(d: dict[str, dict], episode: dict | None) -> list[tuple[str, str]]:
@@ -877,12 +892,11 @@ def _controle_cible(d: dict[str, dict], episode: dict | None) -> list[tuple[str,
     for k, (ecrit, texte) in VALEURS_ECRITES.items():
         if k not in calc:
             continue
-        tol = 0.5 * 10 ** -_decimales(texte) + 1e-9
+        route = k.startswith("route_controle")
+        tol = (TOLERANCE_ROUTES_MD if route else 0.5 * 10 ** -_decimales(texte)) + 1e-9
         if abs(calc[k] - ecrit) > tol:
-            # Une route de contrôle n'entre pas dans la cible : un écart d'arrondi y est signalé, pas bloquant.
-            niveau = "ALERTE" if k.startswith("route_controle") else "ECHEC"
             out.append(
-                (niveau, f"{nom} : {k} = {calc[k]:.6f} d'après les valeurs publiées ≠ {texte} écrit (± {tol:g})")
+                ("ECHEC", f"{nom} : {k} = {calc[k]:.6f} d'après les valeurs publiées ≠ {texte} écrit (± {tol:g})")
             )
     c = VALEURS_ECRITES["cible_md"][0]
     e = VALEURS_ECRITES["elargissement_md"][0]
