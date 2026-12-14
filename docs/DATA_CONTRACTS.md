@@ -518,7 +518,7 @@ contiennent pas (contrôlé). Valeurs dans l'unité publiée et à la précision
 | `par003_impot_dixiemes.json` | dixièmes 1 à 10 (national, `a2024`) | `dixieme`, bornes, `impot_bareme_moyen_par_part_keuros` | répartition informative, jamais une marge |
 | `taux_marginal_2024.json` | 5 tranches du barème | `rang`, `tranche_marginale`, `quotient_libelle`, `taux_marginal`, `nb_foyers_milliers` | témoins |
 | `par003_rfr_dixiemes.json` | 13 : dixièmes 1 à 10, `dernier_centieme`, `dernier_millieme`, `ensemble` (national, `a2024`) | `ligne`, `dixieme`, bornes, `parts_moyen`, `rfr_moyen_par_part_keuros` (aucune colonne d'impôt) | contrôle de la structure a priori (corrections C3 et C4 : RFR par part des dixièmes, parts au sommet) ; jamais une marge (ADR 0002, décision 14) |
-| `decl2042_cases.json` | 90 cases de la déclaration n° 2042, en 11 groupes (`groupe`) : `complement_j0` (les 11 cases du J0), `heures_supplementaires_exonerees`, `prime_partage_valeur_exoneree`, `salaires_exoneres_etrangers`, `revenus_exoneres_impatries`, `pensions_exonerees_etrangeres`, `epargne_retraite_deduite`, `micro_versement_liberatoire` (recettes avant abattements), `quotient_et_option_bareme` (0XX, 2OP), `salaires_imposables` (24 cases du contrôle des salaires), `autres_candidats` (exonérations et abattements à trancher) | `case`, `groupe`, `libelle`, `nombre`, `montant` | contrôle du complément de RFR (correction C2) ; liste large, la liste des éléments du RFR est fixée dans FIS-001 (C1) ; jamais une marge ; aucune case d'impôt |
+| `decl2042_cases.json` | 170 cases de la déclaration n° 2042, chacune dans un seul `groupe` : les 31 groupes `S1` à `S7`, `P1`, `P2`, `K1` à `K9`, `V1` à `V7`, `I1` à `I4`, `C1`, `E1` de l'annexe `docs/mecanismes/annexes/FIS-001-rfr.md` (§ 2, éléments du RFR hors revenu imposé au barème ; montants déclarés, avant les coefficients de l'annexe ; `I1` en recettes avant abattements) ; `quotient_et_option_bareme` (0XX, 2OP, annexe § 4 et § 5) ; `salaires_imposables` (24 cases du contrôle des salaires) ; `exclusions` (cases écartées par l'annexe, § 3 et § 6 : 2CH, 2UU, 3VA, 3WP, 3WH, 3WG, 3SG, 3SL, 1UZ, 1WZ) | `case`, `groupe`, `libelle`, `nombre`, `montant` | contrôle du complément de RFR (correction C2) ; jamais une marge ; aucune case d'impôt |
 | `ircom_imposes.json` | 135, mêmes lignes que `ircom_regions.json` | `zone_ircom`, `territoire`, `rang`, `tranche_libelle`, `niveau`, `nb_foyers_imposes`, `rfr_foyers_imposes_euros` | diagnostic informatif (« foyers imposés » au sens d'IRCOM, distincts des droits simples positifs de FIS-001) ; jamais une marge ni un témoin |
 
 Contrôles du `check()` (passent sans cache) : présence et format de chaque fichier, ≤ 80 ko chacun ;
@@ -533,9 +533,10 @@ fourchette de son témoin d'IR-REC ; RFR par part : 13 lignes dans l'ordre, born
 identiques à `par003_parts_dixiemes.json`, RFR moyen de chaque dixième dans ses bornes, sommet cohérent
 (bornes et RFR moyens croissants du dixième 10 au dernier millième), moyenne des dixièmes pondérée par les
 parts à 2 % de la ligne d'ensemble (`ALERTE` au-delà ; 0,10 % mesuré) ; déclaration 2042 : cases et groupes
-identiques à la liste du constructeur, valeurs ≥ 0, somme des 11 cases du J0 = 94 955 813 546 €, 2OP
-`montant` = `nombre` (`ALERTE`), salaires imposables + exonérés (heures supplémentaires, prime de partage,
-salaires étrangers, impatriés) à 0,5 % des salaires d'IRCOM (`ALERTE` au-delà ; 0,021 % mesuré) ; foyers
+identiques à la liste du constructeur, chaque case dans un seul groupe, valeurs ≥ 0, somme des 11 cases du J0
+(réparties entre groupes de l'annexe et `exclusions`) = 94 955 813 546 €, 2OP `montant` = `nombre`
+(`ALERTE`), salaires imposables + `S1` + `S2` + `S4` + `S5` à 0,5 % des salaires d'IRCOM (`ALERTE` au-delà ;
+0,021 % mesuré) ; le message `OK` donne le montant déclaré de chaque groupe du complément ; foyers
 imposés : 15 zones × 9 lignes, somme des tranches = total, chaque ligne présente dans `ircom_regions.json`
 avec au plus autant de foyers imposés que de foyers (et de RFR). Si les intermédiaires et le cache existent, les fichiers doivent être
 identiques octet pour octet à une reconstruction (sinon `ECHEC` : relancer `python -m pipeline validation`).

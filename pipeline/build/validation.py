@@ -174,23 +174,58 @@ MESURES_REQUISES = {
     "ircom_imposes.json": ["nb_foyers_imposes", "rfr_foyers_imposes_euros"],
 }
 
-# Cases de la déclaration n° 2042 copiées dans decl2042_cases.json, par groupe, dans cet ordre. Liste large
-# (diagnostic IR-REC du 2026-12-14, section 3.1) : la liste définitive des éléments du complément de RFR
-# (CGI art. 1417 IV) est fixée par eco-fiscalite dans FIS-001 (correction C1), pas ici.
+# Cases de la déclaration n° 2042 copiées dans decl2042_cases.json, par groupe, dans cet ordre. Les groupes S1 à
+# E1 sont ceux de l'annexe docs/mecanismes/annexes/FIS-001-rfr.md (§ 2, éléments du RFR hors revenu imposé au
+# barème, eco-fiscalite, correction C1) ; les montants sont les montants déclarés, avant les coefficients de
+# l'annexe (part qui entre dans le RFR), que ce fichier n'applique pas.
 CASES_2042: dict[str, tuple[str, ...]] = {
-    # Les 11 cases du complément de RFR de la structure a priori du J0 (revenus de capitaux, plus-values).
-    "complement_j0": ("2DC", "2TR", "2TS", "2CH", "2DH", "2EE", "2ZZ", "2FU", "3VG", "3UA", "3VZ"),
-    # Éléments du RFR hors revenu imposable relevés par le diagnostic.
-    "heures_supplementaires_exonerees": ("1GH", "1HH", "1IH", "1JH"),
-    "prime_partage_valeur_exoneree": ("1AD", "1BD", "1CD", "1DD"),
-    "salaires_exoneres_etrangers": ("1AC", "1BC", "1CC", "1DC"),
-    "revenus_exoneres_impatries": ("1DY", "1EY"),
-    "pensions_exonerees_etrangeres": ("1AH", "1BH", "1CH", "1DH"),
-    "epargne_retraite_deduite": ("6NS", "6NT", "6NU", "6QS", "6QT", "6QU", "6RS", "6RT", "6RU"),
-    # Recettes brutes, avant les abattements de 71 % (ventes), 50 % (services) et 34 % (BNC).
-    "micro_versement_liberatoire": ("5TA", "5TB", "5TE", "5UA", "5UB", "5UE", "5VA", "5VB", "5VE"),
+    # Salaires et assimilés exonérés.
+    "S1": ("1GH", "1HH", "1IH", "1JH"),  # heures supplémentaires et RTT exonérées
+    "S2": ("1AD", "1BD", "1CD", "1DD"),  # prime de partage de la valeur exonérée
+    "S3": ("1PB", "1PC", "1PD", "1PE"),  # pourboires exonérés
+    "S4": ("1AC", "1BC", "1CC", "1DC"),  # salaires exonérés de source étrangère
+    "S5": ("1DY", "1EY"),  # revenus exonérés des impatriés
+    "S6": ("1AQ", "1BQ"),  # agents d'assurance en ZFU-TE
+    "S7": ("1SM", "1DN"),  # CET affecté à l'épargne retraite d'entreprise
+    # Pensions.
+    "P1": ("1AH", "1BH", "1CH", "1DH"),  # pensions exonérées de source étrangère
+    "P2": ("1AT", "1BT", "1CT", "1DT"),  # pensions en capital au prélèvement de 7,5 %
+    # Revenus de capitaux.
+    "K1": ("2DC", "2FU"),  # dividendes
+    "K2": ("2TR", "2TT"),  # intérêts, prêts participatifs
+    "K3": ("2TS",),  # autres revenus distribués
+    "K4": ("2DH", "2XX", "2EE"),  # prélèvements libératoires
+    "K5": ("2VV", "2WW"),  # assurance-vie de 8 ans et plus, versements depuis le 27.9.2017
+    "K6": ("2ZZ",),  # assurance-vie de moins de 8 ans, versements depuis le 27.9.2017
+    "K7": ("2TZ",),  # plans d'épargne retraite, sortie en capital
+    "K8": ("2VM", "2VO", "2VP"),  # bons et contrats de capitalisation étrangers
+    "K9": ("2DM",),  # revenus de capitaux exonérés des impatriés
+    # Plus-values.
+    "V1": ("3VG",),  # valeurs mobilières, avant abattement
+    "V2": ("3UA",),  # dirigeants partant à la retraite, abattement renforcé, avant abattement
+    "V3": ("3VZ",),  # plus-values immobilières
+    "V4": ("3AN", "3VT", "3PI"),  # actifs numériques, clôture du PEA, instruments financiers
+    "V5": ("3SJ", "3SK", "3TJ", "3VD", "3VI", "3VF"),  # BSPCE et gains à 18, 30 ou 41 %
+    "V6": ("3VC", "3VQ"),  # capital-risque, impatriés
+    "V7": ("3SB", "3WE", "3WN", "3XN", "3WI", "3WJ"),  # reports expirés en 2024, complément de prix
+    # Indépendants. I1 : recettes brutes, avant les abattements de 71 %, 50 % et 34 %.
+    "I1": ("5TA", "5UA", "5VA", "5TB", "5UB", "5VB", "5TE", "5UE", "5VE"),
+    "I2": (
+        *("5KB", "5LB", "5MB", "5KN", "5LN", "5MN", "5NB", "5OB", "5NN", "5ON", "5PN"),  # BIC
+        *("5QB", "5RB", "5SB", "5HP", "5IP", "5JP", "5HK", "5JK", "5TH", "5UH", "5VH"),  # BNC
+        *("5HB", "5IB", "5XA", "5YA", "5ZA"),  # BA
+    ),
+    "I3": (
+        *("5HE", "5IE", "5HR", "5IR", "5HX", "5IX", "5KE", "5LE", "5KQ", "5LQ"),
+        *("5KV", "5LV", "5NE", "5OE", "5NQ", "5QD", "5RD", "5SO", "5NT", "5TC"),
+    ),  # plus-values professionnelles à 12,8 %, produits des inventeurs à 10 %
+    "I4": ("5QL", "5RL"),  # jeunes artistes de la création plastique
+    # Charges déduites et autres.
+    "C1": ("6NS", "6NT", "6NU", "6QS", "6QT", "6QU", "6RS", "6RT", "6RU"),  # épargne retraite déduite
+    "E1": ("8TI",),  # revenus exonérés par convention, fonctionnaires internationaux
+    # Hors complément : revenus au quotient et option pour le barème (annexe, § 4 et § 5).
     "quotient_et_option_bareme": ("0XX", "2OP"),
-    # Salaires imposables du contrôle indépendant du diagnostic (avec les exonérés, ≈ salaires d'IRCOM).
+    # Salaires imposables du contrôle des salaires (avec S1, S2, S4, S5 ≈ salaires d'IRCOM ; annexe, note a).
     "salaires_imposables": (
         *("1AJ", "1BJ", "1CJ", "1DJ"),
         *("1AP", "1BP", "1CP", "1DP"),
@@ -199,22 +234,16 @@ CASES_2042: dict[str, tuple[str, ...]] = {
         *("1AG", "1BG", "1CG", "1DG"),
         *("1GB", "1HB", "1IB", "1JB"),
     ),
-    # Autres revenus exonérés ou abattements que l'art. 1417 IV peut réintégrer : candidats à trancher par C1.
-    "autres_candidats": (
-        *("1PB", "1PC", "1PD", "1PE"),  # pourboires exonérés
-        *("3SG", "3SL", "1UZ", "1WZ"),  # abattements pour durée de détention, actions gratuites
-        *("2DM", "3VQ"),  # impatriés : revenus de capitaux et plus-values exonérés à 50 %
-        "3VC",  # gains exonérés de structures de capital-risque
-        *("5HB", "5IB", "5KB", "5LB", "5QB", "5RB"),  # bénéfices BA, BIC, BNC exonérés, déclarants 1 et 2
+    # Cases écartées par l'annexe (§ 3 et § 6) : à ne jamais ajouter au complément.
+    "exclusions": (
+        *("2CH", "2UU", "3VA", "3WP", "3WH", "3WG"),
+        *("3SG", "3SL", "1UZ", "1WZ"),  # abattements déjà compris dans 3VG et 3UA ; actions gratuites (§ 3)
     ),
 }
-# Groupes dont la somme des salaires imposables et exonérés est rapprochée des salaires d'IRCOM.
-SALAIRES_EXONERES = (
-    "heures_supplementaires_exonerees",
-    "prime_partage_valeur_exoneree",
-    "salaires_exoneres_etrangers",
-    "revenus_exoneres_impatries",
-)
+# Groupes du complément de RFR (annexe, § 2), dans l'ordre de l'annexe.
+GROUPES_COMPLEMENT = tuple(g for g in CASES_2042 if g[0] in "SPKVICE" and g[1:].isdigit())
+# Groupes dont la somme avec les salaires imposables est rapprochée des salaires d'IRCOM (annexe, note a).
+SALAIRES_EXONERES = ("S1", "S2", "S4", "S5")
 
 
 # --- sérialisation ----------------------------------------------------------------------------------------
@@ -412,9 +441,11 @@ def construire(tables: dict[str, list[dict]], manifests: dict[str, dict], metas:
             "data/interim/dgfip_ir_2042/cases.parquet, "
             f"{sum(len(v) for v in CASES_2042.values())} cases réparties en groupes ("
             + ", ".join(CASES_2042)
-            + ") ; valeurs telles que publiées (nombre de déclarations, montant en euros). Liste large : les "
-            "éléments du complément de RFR (CGI art. 1417 IV) sont fixés dans FIS-001, pas par ce fichier. "
-            "Recettes du versement libératoire avant abattements. Ne contient aucune case d'impôt.",
+            + ") ; valeurs telles que publiées (nombre de déclarations, montant en euros). Groupes S1 à E1 : "
+            "éléments du RFR hors revenu imposé au barème de l'annexe docs/mecanismes/annexes/FIS-001-rfr.md "
+            "(§ 2), montants déclarés avant les coefficients de l'annexe ; exclusions : cases écartées par "
+            "l'annexe (§ 3 et § 6). Recettes du versement libératoire (I1) avant abattements. Ne contient aucune "
+            "case d'impôt.",
         ),
         "lignes": lignes,
     }
@@ -718,20 +749,19 @@ def _controle_2042(d: dict[str, dict]) -> list[tuple[str, str]]:
     if lu != attendu:
         return [("ECHEC", f"{nom} : cases ou groupes ≠ liste du constructeur (CASES_2042)")]
     out = []
+    codes = [c for _, c in attendu]
+    doubles = sorted({c for c in codes if codes.count(c) > 1})
+    if doubles:
+        out.append(("ECHEC", f"{nom} : cases dans plusieurs groupes : {doubles}"))
     negatifs = [r["case"] for r in p["lignes"] if r["nombre"] < 0 or r["montant"] < 0]
     if negatifs:
         out.append(("ECHEC", f"{nom} : valeurs négatives pour {negatifs}"))
     somme = defaultdict(int)
     for r in p["lignes"]:
         somme[r["groupe"]] += r["montant"]
-    if somme["complement_j0"] != d2042.COMPLEMENT_J0_EUROS:
-        out.append(
-            (
-                "ECHEC",
-                f"{nom} : 11 cases du complément du J0 = {somme['complement_j0']} € ≠ registre "
-                f"{d2042.COMPLEMENT_J0_EUROS} €",
-            )
-        )
+    j0 = sum(r["montant"] for r in p["lignes"] if r["case"] in d2042.CASES_COMPLEMENT_J0)
+    if j0 != d2042.COMPLEMENT_J0_EUROS:
+        out.append(("ECHEC", f"{nom} : 11 cases du complément du J0 = {j0} € ≠ registre {d2042.COMPLEMENT_J0_EUROS} €"))
     op = next(r for r in p["lignes"] if r["case"] == "2OP")
     if op["montant"] != op["nombre"]:
         out.append(("ALERTE", f"{nom} : 2OP (case à cocher) : montant {op['montant']} ≠ nombre {op['nombre']}"))
@@ -746,12 +776,13 @@ def _controle_2042(d: dict[str, dict]) -> list[tuple[str, str]]:
                 f"{nom} : salaires imposables + exonérés {decl} € ; IRCOM (15 zones) {ircom} € (écart {ecart:.3%})",
             )
         )
-    groupes = [g for g in CASES_2042 if g not in ("complement_j0", "salaires_imposables", "autres_candidats")]
     out.append(
         (
             "OK",
-            f"{nom} : {len(p['lignes'])} cases ; montants par groupe (€) : "
-            + ", ".join(f"{g} {somme[g]}" for g in ["complement_j0", *groupes, "autres_candidats"]),
+            f"{nom} : {len(p['lignes'])} cases ; montants déclarés des groupes du complément (€, avant "
+            f"coefficients de l'annexe) : {sum(somme[g] for g in GROUPES_COMPLEMENT)}, dont "
+            + ", ".join(f"{g} {somme[g]}" for g in GROUPES_COMPLEMENT)
+            + f" ; exclusions {somme['exclusions']}",
         )
     )
     return out

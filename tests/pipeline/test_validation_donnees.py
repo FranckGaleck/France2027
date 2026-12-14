@@ -339,8 +339,22 @@ def test_check_fichier_absent(donnees, dossiers):
 
 
 def test_check_detecte_complement_j0_altere(donnees, dossiers):
-    _modifier(donnees, "decl2042_cases.json", lambda d: d["lignes"][0].update(montant=d["lignes"][0]["montant"] + 1))
+    def f(d):
+        r = next(r for r in d["lignes"] if r["case"] == "2CH")  # case du J0 passée aux exclusions par l'annexe
+        r["montant"] += 1
+
+    _modifier(donnees, "decl2042_cases.json", f)
     assert any(n == "ECHEC" and "complément du J0" in m for n, m in val.check(dossiers["jeu"]))
+
+
+def test_groupes_2042_de_l_annexe():
+    codes = [c for v in val.CASES_2042.values() for c in v]
+    assert len(codes) == len(set(codes))  # une case dans un seul groupe
+    assert val.GROUPES_COMPLEMENT[0] == "S1" and val.GROUPES_COMPLEMENT[-1] == "E1"
+    assert len(val.GROUPES_COMPLEMENT) == 31
+    assert {"2CH", "2UU", "3VA", "3WP", "3WH", "3WG"} <= set(val.CASES_2042["exclusions"])
+    assert set(d2042.CASES_COMPLEMENT_J0) <= set(codes)
+    assert not {"exclusions", "salaires_imposables", "quotient_et_option_bareme"} & set(val.GROUPES_COMPLEMENT)
 
 
 def test_check_detecte_case_2042_retiree(donnees, dossiers):
@@ -376,7 +390,7 @@ def test_check_messages_des_controles_hors_impot(donnees, dossiers):
     res = val.check(dossiers["jeu"])
     ok = [m for n, m in res if n == "OK"]
     assert any("parts du dernier centième 1.73, du dernier millième 1.82" in m for m in ok)
-    assert any("heures_supplementaires_exonerees 21830734658" in m for m in ok)
+    assert any("S1 21830734658" in m and "E1 179939871" in m for m in ok)
     assert any("écart 0.021%" in m for m in ok)  # salaires 2042 imposables + exonérés contre IRCOM
     assert any("19555809 foyers imposés résidents" in m for m in ok)
 
