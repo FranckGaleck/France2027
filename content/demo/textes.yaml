@@ -1,5 +1,5 @@
 # Textes de la démo « Budget 2028 » : leviers et nœuds fermés, écran de fin (ADR 0006, points 1, 6 et 10).
-# Auteur : game-designer-systemes (J1-B2b). Statut : proposition, À RELIRE PAR neutralite (puis narrative-designer
+# Auteur : game-designer-systemes (J1-B2b ; corrections N3 et N4 de neutralite, J1-B2c). Statut : proposition, À RELIRE PAR neutralite (puis narrative-designer
 # pour le ton, ux-designer pour la mise en page). Conception : docs/spec/design-annexes/j1-perimetre-demo.md §4
 # et §7. Aucun schéma n'existe encore pour ce fichier ; les clés sont des clés de traduction (français d'abord,
 # anglais prévu, ADR 0006, point 10).
@@ -25,17 +25,29 @@ textes:
     Ce levier n'est pas dans cette démo. Il est prévu dans la version complète.
   demo.levier.biais_affiche: >-
     Biais connu : ⟨phrase du biais validée par neutralite⟩. Ce chiffre se lit avec cette réserve.
+  # Levier carbone tant que la place de CARBONE-2018 n'est pas fixée par econometre (N4) : même texte dans les deux
+  # sens, sur la ligne du levier et là où son effet se lit.
+  demo.levier.non_compare: >-
+    Effet non comparé à un épisode passé.
   demo.noeud.version_complete: >-
     Ce nœud n'est pas ouvert dans cette démo. Il est prévu dans la version complète.
   demo.noeud.ferme: >-
     Ce nœud n'est pas ouvert dans cette version : son instrument est en cours de validation.
+  # Affiché dans le bandeau de déblocage, la description du nœud dans l'arbre et la vue liste, de la même façon pour
+  # tous les nœuds en réserve (neutralité, phase A, D4 ; N2).
   demo.noeud.reserve: >-
     Dans cette version, ce nœud ouvre « ⟨instrument de réserve⟩ ». L'instrument prévu, « ⟨instrument prévu⟩ »,
     est en cours de validation.
   demo.noeud.effet_apres_fin: >-
     ⟨Effet⟩ arrive en ⟨mois⟩, après la fin de cette démo (⟨mois de fin⟩).
+  # Sous le nom de chacun des trois arbres, arbre commun compris, dans le même bloc que le nom, et partout où le nom
+  # d'une voie paraît : arbre, vue liste, bandeau de déblocage, bilan (N3).
   demo.arbre.ouvert_a_toutes: >-
     Ouvert à toutes les familles, au même coût.
+  # Sous les arbres, le même pour toutes les familles ; ne nomme aucune voie à venir (N4).
+  demo.arbres.autres_voies: >-
+    Cette démo contient deux voies partielles. La version complète en prévoit d'autres, ouvertes à toutes les
+    familles.
   demo.lancement.arbres: >-
     Les arbres de doctrines ne dépendent pas de la famille choisie : chaque famille peut débloquer chaque nœud, au
     même coût. La famille ne change que les sièges de votre groupe à l'Assemblée.

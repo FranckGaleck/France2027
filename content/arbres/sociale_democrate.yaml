@@ -1,5 +1,5 @@
-# Voie partielle sociale-démocrate à la danoise du J1 (design.md §9.1, §9.2 bis, §9.3).
-# Auteur : game-designer-systemes (J1-B2b). Statut : proposition, à valider par directeur-jeu.
+# Voie partielle sociale-démocrate du J1 (design.md §9.1, §9.2 bis, §9.3).
+# Auteur : game-designer-systemes (J1-B2b ; corrections N2 et N3 de neutralite, J1-B2c). Statut : proposition, à valider par directeur-jeu.
 # Aucun schéma n'existe encore pour content/arbres/ : à créer (architecte, avec qa).
 #
 # Forme commune aux trois arbres (commun, sociale_democrate, liberale) :
@@ -9,16 +9,36 @@
 #   liens de causalité économique (design §7, règle 9).
 # - debloque : instrument (levier ou forme de levier), action ou capacité. Jamais un coefficient ni une remise
 #   (design §7, règle 1).
-# - leviers_requis : leviers de params/jeu/perimetre/demo.yaml dont dépend l'instrument. Un nœud n'est jouable
-#   que si tous sont « ouvert » (règle d'exposition, ADR 0006, point 6).
+# - leviers_requis : leviers de params/jeu/perimetre/demo.yaml dont dépend l'instrument. Un nœud est jouable si son
+#   instrument (debloque.id, qui a son entrée dans demo.yaml) et tous ses leviers requis sont « ouvert » (règle
+#   d'exposition, ADR 0006, point 6) ; une forme pluriannuelle demande en plus la gestion des lois en vigueur par
+#   date, livrée et testée.
+# - nom_affiche : nom de doctrine, de même forme pour les deux voies (« Voie … »), sans qualificatif ni nom de
+#   famille. Il est toujours suivi de la ligne ligne_sous_nom, partout où il paraît (arbre, vue liste, bandeau de
+#   déblocage, bilan), pour les trois arbres (neutralité, N3).
+# - intention : texte d'intention de la voie (design §9.1 et §9.2), sans référence étrangère. intention.cas_compares :
+#   phrase de même forme pour les deux voies (« Cas comparé, … »), affichée seulement quand eco-comparee a documenté
+#   un cas pour chacune des deux voies ; sinon aucune des deux n'en porte (neutralité, N3).
 # - critere_capacite_mise_en_oeuvre : reglage | regle_nouvelle | circuit_nouveau (design §6.2, critère unique).
 # - texte : budgetaire | ordinaire | a_trancher (institutions-fr) | aucun.
 # - reserve : nœud de repli de design §9.3 (même rang, mêmes prérequis, mêmes dépendants). reserve_demo : repli
-#   propre à la démo, voir docs/spec/design-annexes/j1-perimetre-demo.md §5.3.
+#   propre à la démo, voir docs/spec/design-annexes/j1-perimetre-demo.md §5.3. Un nœud en réserve porte le texte
+#   demo.noeud.reserve dans le bandeau de déblocage, la description du nœud dans l'arbre et la vue liste.
+#   note_version_demo : phrase des notes de version qui dit quelle réserve sert et pourquoi.
 # - Tout instrument se règle dans les deux sens ; le nom du nœud décrit l'usage typique de la doctrine, pas une
 #   borne (design §7, règle 8).
 arbre: sociale_democrate
-nom_affiche: Sociale-démocrate à la danoise
+nom_affiche: Voie sociale-démocrate
+ligne_sous_nom: demo.arbre.ouvert_a_toutes
+intention:
+  texte: >-
+    Financer une protection forte des personnes plutôt que des emplois, par des prélèvements qui portent davantage
+    sur la consommation que sur le travail, avec de l'épargne collective et de la formation, aux effets à long
+    terme.
+  cas_compares:
+    texte: Cas comparé, à la danoise (flexicurité, capitalisation obligatoire, formation tout au long de la vie).
+    references: [Danemark, pays nordiques]   # spec 10 ; design §9.2 bis
+    statut: a_documenter                     # eco-comparee ; affiché seulement si les deux voies ont un cas documenté
 statut: proposition
 noeuds:
   - id: SD1
@@ -59,6 +79,9 @@ noeuds:
     critere_capacite_mise_en_oeuvre: reglage
     reserve: null
     reserve_demo: {instrument: trajectoire_emploi_public, leviers_requis: [emploi_public]}
+    note_version_demo: >-
+      SD3 n'a pas de réserve du design. Si l'enveloppe de formation n'est pas ouverte, SD3 ouvre sa réserve de démo,
+      la trajectoire pluriannuelle de l'emploi public ; sinon il est fermé et l'écart est publié.
     risques: [effet tardif, souvent après la partie, rendement incertain, coût pour la dette]
 
   - id: SD4

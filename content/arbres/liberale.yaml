@@ -1,8 +1,17 @@
 # Voie partielle libérale du J1 (design.md §9.2, §9.2 bis, §9.3).
-# Auteur : game-designer-systemes (J1-B2b). Statut : proposition, à valider par directeur-jeu.
+# Auteur : game-designer-systemes (J1-B2b ; corrections N2 et N3 de neutralite, J1-B2c). Statut : proposition, à valider par directeur-jeu.
 # Forme commune : voir l'en-tête de content/arbres/sociale_democrate.yaml. Aucun chiffre dans ce fichier.
 arbre: liberale
-nom_affiche: Libérale
+nom_affiche: Voie libérale
+ligne_sous_nom: demo.arbre.ouvert_a_toutes
+intention:
+  texte: >-
+    Réduire les prélèvements et la réglementation sur l'investissement, l'activité et les prix, en finançant la
+    baisse par une baisse ou un ralentissement de la dépense.
+  cas_compares:
+    texte: null                              # phrase de même forme que celle de la voie sociale-démocrate, à écrire avec eco-comparee
+    references: [Irlande, Suisse, réformes allemandes des années 2000]   # spec 10
+    statut: a_documenter                     # eco-comparee ; affiché seulement si les deux voies ont un cas documenté
 statut: proposition
 noeuds:
   - id: L1
@@ -43,6 +52,11 @@ noeuds:
     critere_capacite_mise_en_oeuvre: reglage
     reserve: {instrument: trajectoire_pfu, leviers_requis: [pfu]}
     reserve_demo: {instrument: trajectoire_csg, leviers_requis: [csg]}
+    note_version_demo: >-
+      La réserve du design de L3, la trajectoire du PFU, est hors de la démo (R1). Si le régime des impatriés n'est
+      pas ouvert, L3 ouvre sa réserve de démo, la trajectoire pluriannuelle de la CSG. Si la mesure de la règle 4 de
+      D2 place la CSG sous R1, la réserve est fermée jusqu'à B10 avec elle : L3 est alors fermé et l'écart est
+      publié, sans autre réserve pour le compenser.
     risques: [recettes, effet faible si la mobilité tirée est basse, perte perçue]
 
   - id: L5

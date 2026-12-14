@@ -48,10 +48,27 @@ Toutes les valeurs sont des règles de jeu (`hypothese_de_jeu`). Aucune valeur �
 - ses épisodes sont verts dans le dernier rapport de validation, ou son biais est affiché ;
 - les invariants sont verts ;
 - son rendement d'un point est dans la fourchette des chiffrages publiés ;
-- ses deux sens sont réglables.
+- ses deux sens sont réglables ;
+- si plus de la moitié de son effet mécanique, mesuré par `econometre` sur la population du jeu, tombe sur le
+  dernier décile de RFR par part, il est `ferme_biais` jusqu'à B10 (neutralité, revue de la phase A, D2,
+  règle 4).
 
-**Changement d'état** : `econometre` propose, rapport à l'appui ; `neutralite` relit tout passage depuis
-`ferme_biais` ; le manager approuve. Au gel (15 février 2027), la liste des leviers `dans_demo` est figée ; seuls
+**Conséquences de la règle 4 de D2**, les mêmes pour tout levier, dans les deux sens :
+- **Impôt sur la fortune** (`impot_fortune`) : son effet mécanique tombe presque entièrement au sommet. Il est
+  `ferme_biais` et lié à R1 (`bareme_ir.lies_a_r1`). La paire retraites et patrimoine ne s'ouvre donc qu'avec
+  B10. Cette conséquence est publiée dans les notes de version et le rapport de `neutralite`. Elle n'est jamais
+  contournée, par exemple en n'ouvrant que les retraites.
+- **CSG** (`csg`), réserve de démo de L3 : la part de son effet sur le dernier décile est mesurée avant toute
+  ouverture. Un réglage séparé de la CSG sur les revenus du patrimoine, s'il existe, suit R1. Si la CSG tombe
+  sous R1, sa trajectoire hérite de son état. L3 est alors fermé et l'écart est publié, sans autre réserve pour
+  le compenser.
+- **Levier carbone** (`accises_energie_carbone`) : sans place fixée pour CARBONE-2018, il ne s'ouvre qu'avec la
+  mention « effet non comparé à un épisode passé » (`demo.levier.non_compare`), la même dans les deux sens. Ce
+  n'est pas la règle 4, mais la même exigence de preuve que pour les autres leviers.
+
+**Changement d'état** : `econometre` propose, rapport à l'appui, avec la mesure de la règle 4 de D2 ;
+`neutralite` relit tout passage depuis `ferme_biais` et la mesure de la règle 4 jointe à tout passage à
+`ouvert` ; le manager approuve. Au gel (15 février 2027), la liste des leviers `dans_demo` est figée ; seuls
 leurs états peuvent encore passer à `ouvert`.
 
 ### 2.2 Liste visée
@@ -210,7 +227,7 @@ Les autres nœuds des voies (SD4 à SD6, L4 à L6) sont visibles et fermés, ave
 
 ### 5.4 Symétrie de la démo (pour la revue de neutralité)
 
-| Critère | Sociale-démocrate | Libérale |
+| Critère | Voie sociale-démocrate | Voie libérale |
 | --- | --- | --- |
 | Nœuds jouables par rang (R / I / P) | 2 / 1 / 0 | 2 / 1 / 0 |
 | Capital pour les trois nœuds | 28 | 28 |
@@ -218,13 +235,32 @@ Les autres nœuds des voies (SD4 à SD6, L4 à L6) sont visibles et fermés, ave
 | Instruments qui demandent un texte ordinaire | 0 | 1 (L2), 0 si L2 est en réserve |
 | Capacité en mise en œuvre (critère 6.2) | 0 | 2 (L2), 0 si L2 est en réserve |
 | Nœuds qui peuvent passer en réserve | SD3 (réserve de démo) | L2 (réserve du design), L3 (réserve de démo) |
-| Nœuds couverts par R1 | 0 | L3 (instrument prévu) |
+| Nœuds couverts par R1 | 0 | L3 (instrument prévu et réserve du design ; réserve de démo si la mesure de la règle 4 de D2 place la CSG sous R1) |
 | Nœuds visibles et fermés | 3 | 3 |
+| Leviers de base dont dépendent les nœuds jouables | TVA, allègements (SD1) ; minima sociaux (SD2) ; enveloppe de formation ou emploi public (SD3) | IS (L1) ; réglementation des services ou allègements (L2) ; régime des impatriés ou CSG (L3) |
+| Nœuds jouables sans repli | SD1, SD2 | L1 |
 
-**Écarts publiés.** L2 demande un texte ordinaire et 2 points de capacité. C'est l'écart déjà publié au design
-§9.4, réduit à un nœud. La voie libérale dépend davantage des réserves : deux nœuds contre un, parce qu'elle a
-plus de fiches `nouvelle` (design §9.4) et que L3 est couvert par R1. Chaque passage en réserve est publié dans
-les notes de version.
+Un nœud est jouable si son instrument et tous ses leviers requis sont ouverts. Les instruments de SD1
+(`bascule_tva_cotisations`) et de SD2 (`bareme_prime_activite`) ont leur entrée dans `demo.yaml`, avec leurs
+fiches, comme ceux de SD3, L2 et L3. Une forme pluriannuelle (L1, réserves) demande en plus la gestion des lois
+en vigueur par date, livrée et testée. Un nœud en réserve porte le texte `demo.noeud.reserve` dans le bandeau
+de déblocage, dans sa description dans l'arbre et dans la vue liste, de la même façon pour SD3 et pour L3
+(neutralité, phase A, D4).
+
+**Écarts publiés.**
+- L2 demande un texte ordinaire et 2 points de capacité. C'est l'écart déjà publié au design §9.4, réduit à un
+  nœud.
+- La voie libérale dépend davantage des réserves : deux nœuds contre un, parce qu'elle a plus de fiches
+  `nouvelle` (design §9.4) et que L3 est couvert par R1.
+- **Chances d'ouverture des réserves de démo.** Elles ne sont pas les mêmes. La trajectoire de l'emploi public
+  (SD3) dépend de trois fiches (`TRA-`, `FIN-`, `MAC-`). La trajectoire de la CSG (L3) dépend d'une seule fiche
+  (`FIS-`), mais aussi de la mesure de la règle 4 de D2, qui peut la placer sous R1.
+- **Nœuds sans repli.** SD1, SD2 et L1 n'ont aucune réserve : un levier de base fermé les ferme. SD1 demande
+  deux leviers de base.
+
+Ces écarts viennent de la maturité des fiches, pas d'un choix de doctrine. Ils sont publiés d'avance
+(`demo.yaml`, `arbres.ecarts_publies_d_avance`), puis à chaque passage en réserve dans les notes de version,
+jamais compensés.
 
 ## 6. Famille écologiste et familles sans voie propre
 
@@ -238,14 +274,20 @@ propre, la sociale-démocrate et le centre libéral compris. La ressemblance des
 (§6.3).
 
 Je ne propose donc pas de « voie écologiste » de trois nœuds :
-- la vision prévoit quatre voies (sociale-démocrate, socialiste, libérale, souverainiste et autoritaire) et
-  aucune voie écologique ;
+- la vision prévoit quatre voies (sociale-démocrate, socialiste, libérale, souverainiste et autoritaire) ; la
+  ROADMAP y ajoute depuis une voie écologique ouverte à toutes les familles, au J3 (liste de spec 10 à mettre à
+  jour par le manager) ;
 - une voie réservée à une famille serait un contenu propre à une famille, contraire à la règle « mêmes règles
   pour toutes les familles » (ADR 0004, point 13 ; ADR 0006, point 8) ;
 - une voie écologique ouverte à tous serait une nouvelle voie pour tous. Ses instruments (émissions, énergie,
   transports) demandent des fiches qui n'existent pas, et le levier carbone n'est qu'en effet mécanique : un tel
-  arbre n'aurait ni outils riches ni risques réels. Si l'humain le veut, ce sera après le J2, comme voie ouverte
-  à tous, avec ses fiches et ses cas comparés (`eco-comparee`).
+  arbre n'aurait ni outils riches ni risques réels. Elle est inscrite à la ROADMAP au J3, comme voie ouverte à
+  toutes les familles, avec ses fiches et ses cas comparés (`eco-comparee`).
+
+Pour qu'une démo de deux voies ne laisse pas croire que le jeu réduit le débat à deux options, une ligne
+commune s'affiche sous les arbres, la même pour toutes les familles : `demo.arbres.autres_voies` (« Cette démo
+contient deux voies partielles. La version complète en prévoit d'autres, ouvertes à toutes les familles. »).
+Elle ne nomme aucune voie à venir, pour ne rien promettre à un camp.
 
 ### 6.2 Comment une famille sans voie propre joue
 
@@ -257,16 +299,15 @@ La règle est la même pour les sept familles, l'écologiste comprise :
   familles et dans les deux sens.
 - **Objectifs** : la liste commune (dette, pauvreté, inégalités, revenu médian, plein emploi), avec les mêmes
   seuils. Il n'y a pas d'objectif climatique dans la démo : le moteur n'a pas de variable d'émissions. Ce manque
-  vaut pour toutes les familles. Il est à inscrire à la ROADMAP (J2 ou après), pas à compenser.
-- **Difficulté affichée** : celle de POL-003, calculée par le moteur pour chaque famille. Pour l'écologiste,
-  avec le registre actuel : 39 sièges, 250 voix manquantes, au moins 2 groupes à rallier.
+  vaut pour toutes les familles. L'objectif climatique est inscrit à la ROADMAP au J3, avec la voie écologique ;
+  il n'est pas compensé dans la démo.
+- **Difficulté affichée** : celle de POL-003, calculée par le moteur pour chaque famille.
 
-**Point à surveiller sur la difficulté écologiste.** `verificateur-sources` a relevé que ParlGov classe le
-Mouvement démocrate parmi les conservateurs (`sources/registre.yaml`). Si `politologue` applique la règle 1 de
-POL-003, `centre_liberal` passe à 124 sièges et `droite` à 101. Les deux plus grands groupes, avec 39 sièges
-écologistes, font alors 283 voix, moins que 289 : **la famille écologiste devra rallier au moins 3 groupes**,
-comme la souverainiste. L'écran le montrera tel quel. On ne modifie pas l'Assemblée pour l'éviter (POL-003).
-Le chiffre ne doit donc jamais être écrit dans un texte : il vient du moteur.
+**Difficulté de la famille écologiste.** Les valeurs sont calculées par le moteur (POL-003), jamais écrites
+dans un texte. Avec la répartition retenue (Mouvement démocrate reclassé par la règle 1 de POL-003, déjà dans le
+registre), l'écologiste doit rallier au moins trois familles, comme la souverainiste ; avec la variante V3,
+deux. L'écran le montre tel quel : on ne modifie pas l'Assemblée pour l'éviter (POL-003). Les robots rendent
+leurs résultats par famille de départ, pour la répartition retenue et pour V3 (POL-003, S3).
 
 ### 6.3 Écran de lancement
 
@@ -277,11 +318,18 @@ Le chiffre ne doit donc jamais être écrit dans un texte : il vient du moteur.
   `docs/ux/j1-parcours.md` §4.1 dit encore « dans l'ordre du fichier » : à corriger par `ux-designer`.
 - **Phrase commune** (`demo.lancement.arbres`), la même sur l'écran, quelle que soit la famille : « Les arbres de
   doctrines ne dépendent pas de la famille choisie… ».
-- **Risque de lecture des noms de voie.** « Sociale-démocrate à la danoise » et « Libérale » ressemblent à deux
-  noms de famille (« Sociale-démocrate », « Centre libéral »). Un joueur écologiste peut croire que deux familles
-  ont « leur » voie et pas lui. Parade de la démo : sous chaque titre de voie, la ligne `demo.arbre.ouvert_a_toutes`.
-  Question pour `neutralite` : faut-il des noms de voie qui ne reprennent aucun nom de famille ? Le même risque
-  existe pour la voie « souverainiste et autoritaire » de la version complète.
+- **Noms de voie** (neutralité, N3). Les titres sont « Voie sociale-démocrate » et « Voie libérale » : même
+  forme, sans qualificatif, pour se lire comme des doctrines et pas comme des familles. « À la danoise » passe
+  dans le texte d'intention de la voie, comme cas comparé. La voie libérale reçoit une phrase de même forme
+  quand `eco-comparee` aura documenté un cas ; d'ici là, aucune des deux n'en affiche.
+- **Ligne sous chaque nom.** `demo.arbre.ouvert_a_toutes` se place sous le nom de chacun des trois arbres,
+  arbre commun compris, dans le même bloc que le nom. Elle suit le nom d'une voie partout où il paraît : arbre,
+  vue liste, bandeau de déblocage, bilan.
+- **Cartes de famille.** Aucune carte de l'écran de lancement ne cite une voie. Test demandé à `qa` : les textes
+  des sept cartes ne contiennent aucun `nom_affiche` d'arbre.
+- **Mesure.** L'audit P11 (Q-B6) note si un testeur croit qu'une famille a sa voie. Au-delà d'un testeur sur
+  cinq, `narrative-designer` propose des noms descriptifs du contenu des deux voies, de même forme, sans nom de
+  famille. La même règle vaudra pour la voie « souverainiste et autoritaire » de la version complète.
 
 ## 7. Écran de fin
 

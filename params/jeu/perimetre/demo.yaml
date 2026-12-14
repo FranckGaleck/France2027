@@ -1,6 +1,7 @@
 # Périmètre de jeu de la démo « Budget 2028 », mois 1 à 12 (ADR 0006, points 1, 4 à 8 ; ROADMAP, J1, règle 3).
-# Auteur : game-designer-systemes (version du prompt 1), tâche J1-B2b. Statut : proposition, à valider par
-# directeur-jeu ; textes et ordre d'affichage à relire par neutralite. Conception et raisons :
+# Auteur : game-designer-systemes (version du prompt 1), tâche J1-B2b ; corrections de neutralité N1 à N5
+# (version du prompt 2, tâche J1-B2c, revue docs/neutralite/revue-perimetre-demo-j1.md). Statut : proposition, à
+# valider par directeur-jeu ; textes et ordre d'affichage à relire par neutralite. Conception et raisons :
 # docs/spec/design-annexes/j1-perimetre-demo.md.
 #
 # EMPLACEMENT. Ce fichier n'est pas un paramètre au sens de schemas/parametre.schema.json : il vit dans un
@@ -14,12 +15,16 @@
 #
 # RÈGLE D'EXPOSITION (ADR 0006, point 6). Un levier est exposé au public si et seulement si : ses fiches sont
 # validee ; ses épisodes sont verts, ou son biais est affiché ; les invariants sont verts ; son rendement d'un point
-# est dans la fourchette des chiffrages publiés (critère de passage du J1) ; ses deux sens sont réglables.
+# est dans la fourchette des chiffrages publiés (critère de passage du J1) ; ses deux sens sont réglables ; si plus
+# de la moitié de son effet mécanique, mesuré par econometre sur la population du jeu, tombe sur le dernier décile
+# de RFR par part, il est ferme_biais jusqu'à B10 (neutralité, revue de la phase A, D2, règle 4).
 # Par défaut, tout est fermé. Un levier fermé l'est pour tous les joueurs, toutes les familles et les deux sens,
 # avec le même texte. Aucun état ne dépend de la famille, de la voie, du sens ou d'une graine.
 #
 # CHANGEMENT D'ÉTAT. Seul un commit relu change un « etat » : econometre propose (rapport de validation à
-# l'appui), neutralite relit tout passage depuis ferme_biais, le manager approuve. Le gel du périmètre
+# l'appui, avec la mesure de la règle 4 de D2 : part de l'effet mécanique sur le dernier décile) ; neutralite relit
+# tout passage depuis ferme_biais et la mesure de la règle 4 de D2 jointe à tout passage à ouvert ; le manager
+# approuve. Le gel du périmètre
 # (15 février 2027) fige la liste des leviers « dans_demo » ; seuls les états peuvent encore passer à « ouvert ».
 format: france2027.perimetre_demo
 version_format: 1
@@ -49,7 +54,19 @@ etats:
 leviers:
   # Leviers du budget visés pour la démo (ROADMAP J1, « leviers sûrs, en effet mécanique étiqueté »).
   - {id: allegements_cotisations_patronales, libelle: Allègements de cotisations patronales, dans_demo: true, etat: ferme, mode: effet_mecanique, fiches: [{famille: TRA, id: null}, {famille: FIS, id: null}], episodes: [CICE, invariants]}
-  - {id: csg, libelle: CSG, dans_demo: true, etat: ferme, mode: effet_mecanique, fiches: [{famille: FIS, id: null}], episodes: [CICE, invariants]}
+  - id: csg
+    libelle: CSG
+    dans_demo: true
+    etat: ferme
+    mode: effet_mecanique
+    fiches: [{famille: FIS, id: null}]
+    episodes: [CICE, invariants]
+    conditions_supplementaires:
+      - part de l'effet mécanique sur le dernier décile de RFR par part mesurée par econometre (D2, règle 4) ; au-delà de la moitié, le levier est ferme_biais jusqu'à B10
+      - si le levier règle à part la CSG sur les revenus du patrimoine, ce réglage suit R1 (ferme_biais jusqu'à B10, biais affiché), quel que soit l'état du reste du levier
+    note: >-
+      Réserve de démo de L3 (trajectoire_csg). Si la CSG tombe sous R1, trajectoire_csg hérite de son état : L3 est
+      fermé et l'écart est publié (arbres.ecart_publie_si), sans autre réserve pour le compenser.
   - {id: emploi_public, libelle: Emploi public, dans_demo: true, etat: ferme, mode: effet_mecanique, fiches: [{famille: TRA, id: null}, {famille: FIN, id: null}, {famille: MAC, id: null}], episodes: [CICE, invariants]}
   - {id: impot_societes, libelle: Impôt sur les sociétés, dans_demo: true, etat: ferme, mode: effet_mecanique, fiches: [{famille: FIS, id: null}], episodes: [CICE, invariants], borne_legale: "plancher du Pilier 2 (rules/ue/, institutions-ue)"}
   - id: indexation_baremes_prestations
@@ -76,6 +93,8 @@ leviers:
     fiches: [{famille: FIS, id: null}, {famille: MAC, id: null}]
     episodes: [invariants]
     episode_de_reference: CARBONE-2018   # qualitatif, critère du J2 ; sa place dans la condition d'ouverture est à fixer par econometre
+    conditions_supplementaires:
+      - place de CARBONE-2018 fixée par econometre et remplie, ou mention affichée « effet non comparé à un épisode passé » (texte demo.levier.non_compare), la même dans les deux sens
     borne_legale: niveaux minimaux de taxation de la directive 2003/96/CE (rules/ue/, institutions-ue)
     note: >-
       L'effet mécanique demande la consommation d'énergie des ménages par segment : c'est la donnée de la fiche
@@ -93,19 +112,36 @@ leviers:
       - contrôle du sommet de la distribution (B10, puis correction si possible), testé dans les deux sens (R1)
       - rendement d'un point dans la fourchette des chiffrages publiés (econometre)
     biais_affiche: null
-    lies_a_r1: [pfu, regime_impatries, vue_par_decile, vue_par_region]
+    lies_a_r1: [pfu, regime_impatries, impot_fortune, vue_par_decile, vue_par_region]
 
-  # Paire indivisible (ROADMAP J1) : les deux si leurs épisodes sont verts au gel, sinon aucun.
+  # Paire indivisible (ROADMAP J1) : les deux si leurs conditions sont remplies au gel, sinon aucun. impot_fortune
+  # suit R1 (règle 4 de D2) : la paire ne s'ouvre donc qu'avec B10. Cette conséquence est publiée (notes de version,
+  # rapport de neutralite), jamais contournée, par exemple en n'ouvrant que les retraites.
   - {id: retraites, libelle: Retraites (âge légal et indexation des pensions), dans_demo: true, etat: ferme, paire: retraites_patrimoine, mode: effet_mecanique, fiches: [{famille: RET, id: null}], episodes: [RETR-2010, RETR-2010-EMPLOI, RETR-2010-CHOMAGE, invariants]}
-  - {id: impot_fortune, libelle: Impôt sur la fortune (ISF et IFI en un levier), dans_demo: true, etat: ferme, paire: retraites_patrimoine, mode: effet_mecanique, fiches: [{famille: FIS, id: null}], episodes: [ISF-IFI-2018, ISF-IFI-2018-DIVIDENDES, invariants]}
+  - id: impot_fortune
+    libelle: Impôt sur la fortune (ISF et IFI en un levier)
+    dans_demo: true
+    etat: ferme_biais
+    paire: retraites_patrimoine
+    mode: effet_mecanique
+    fiches: [{famille: FIS, id: null}]
+    episodes: [ISF-IFI-2018, ISF-IFI-2018-DIVIDENDES, invariants]
+    conditions_supplementaires:
+      - contrôle du sommet de la distribution (B10), testé dans les deux sens (R1)
+    biais_affiche: null
+    note: >-
+      Effet mécanique concentré au sommet de la distribution : règle 4 de D2 (revue de neutralité de la phase A),
+      lié à R1 par bareme_ir.lies_a_r1.
 
   # Leviers de base hors de la démo (ADR 0006, conséquences ; design §11.4 pour le PFU).
   - {id: pfu, libelle: Prélèvement forfaitaire unique, dans_demo: false, etat: hors_demo, fiches: [{famille: FIS, id: null}], episodes: [], note: aussi couvert par R1}
   - {id: droits_succession, libelle: Droits de succession, dans_demo: false, etat: hors_demo, fiches: [{famille: FIS, id: null}], episodes: []}
   - {id: taxe_detention_immobiliere, libelle: Taxe sur la détention immobilière, dans_demo: false, etat: hors_demo, fiches: [{famille: LOG, id: null}, {famille: FIS, id: null}], episodes: []}
 
-  # Instruments ouverts par des nœuds (content/arbres/). Ils suivent la même règle d'exposition ; un nœud dont
-  # un levier requis n'est pas ouvert n'est pas jouable (voir « arbres »).
+  # Instruments ouverts par des nœuds (content/arbres/). Ils suivent la même règle d'exposition, avec leurs fiches
+  # propres ; un nœud est jouable si son instrument et tous ses leviers requis sont ouverts (voir « arbres »).
+  - {id: bascule_tva_cotisations, libelle: Bascule entre TVA et cotisations, dans_demo: true, etat: ferme, noeud: SD1, leviers_de_base: [tva_taux_normal, allegements_cotisations_patronales], fiches: [{famille: FIS, id: null}, {famille: TRA, id: null}, {famille: FIN, id: null}], episodes: [invariants], note: "fiches propres : option « neutre ex ante » et affectation de la TVA à la Sécurité sociale"}
+  - {id: bareme_prime_activite, libelle: Barème de la prime d'activité, dans_demo: true, etat: ferme, noeud: SD2, leviers_de_base: [minima_sociaux], fiches: [{famille: TRA, id: null}, {famille: SOC, id: null}], episodes: [invariants]}
   - {id: enveloppe_formation, libelle: Enveloppe pluriannuelle éducation et formation, dans_demo: true, etat: ferme, noeud: SD3, fiches: [{famille: TRA, id: null}, {famille: MAC, id: null}], episodes: [invariants]}
   - {id: reglementation_services, libelle: Réglementation des marchés de services, dans_demo: true, etat: ferme, noeud: L2, fiches: [{famille: MAC, id: null}], episodes: [invariants]}
   - {id: regime_impatries, libelle: Régime des impatriés, dans_demo: true, etat: ferme_biais, noeud: L3, fiches: [{famille: OUV, id: null}], episodes: [invariants], note: couvert par R1 (design §11.4)}
@@ -117,13 +153,15 @@ leviers:
   - {id: capitalisation_obligatoire, libelle: Capitalisation obligatoire, dans_demo: false, etat: hors_demo, noeud: SD6, fiches: [{famille: RET, id: null}, {famille: MAC, id: null}], episodes: []}
   - {id: impots_production, libelle: Impôts sur la production, dans_demo: false, etat: hors_demo, noeud: L4, fiches: [{famille: FIS, id: null}], episodes: []}
 
-# Formes pluriannuelles (« trajectoire ») d'un levier de base : même état que le levier dont elles sont la forme,
-# plus la gestion des lois en vigueur par date dans le moteur. Utilisées par L1 et par les réserves.
+# Formes pluriannuelles (« trajectoire ») d'un levier de base : même état que le levier dont elles sont la forme
+# (ferme_biais compris), et ouvertes seulement si la condition commune est remplie. Utilisées par L1 et par les
+# réserves.
+formes_pluriannuelles_condition_commune: et la gestion des lois en vigueur par date est livrée et testée
 formes_pluriannuelles:
   - {id: trajectoire_impot_societes, forme_de: impot_societes}
   - {id: trajectoire_allegements_cotisations, forme_de: allegements_cotisations_patronales}
   - {id: trajectoire_emploi_public, forme_de: emploi_public}
-  - {id: trajectoire_csg, forme_de: csg}
+  - {id: trajectoire_csg, forme_de: csg, note: "hérite de l'état de csg, y compris ferme_biais si la mesure de la règle 4 de D2 la place sous R1"}
   - {id: trajectoire_investissement_public, forme_de: investissement_public}
   - {id: trajectoire_pfu, forme_de: pfu}
   - {id: trajectoire_droits_succession, forme_de: droits_succession}
@@ -186,12 +224,20 @@ crises:
   - {id: K2, nom: Choc énergétique, dans_demo: false, etat: hors_demo}
 
 # ----------------------------------------------------------------------------------------------------- Arbres
-# jouable : déblocable dans la démo si tous ses leviers requis sont ouverts (sinon, sa réserve de démo si elle est
-# ouverte ; sinon fermé). version_complete : visible, fermé, mention demo.noeud.version_complete.
+# jouable : déblocable dans la démo si son instrument et tous ses leviers requis sont ouverts (sinon, sa réserve du
+# design, puis sa réserve de démo, si elle est ouverte ; sinon fermé). version_complete : visible, fermé, mention
+# demo.noeud.version_complete.
+# Un nœud en réserve porte le texte demo.noeud.reserve partout où il paraît : bandeau de déblocage, description du
+# nœud dans l'arbre et vue liste, de la même façon pour SD3 et pour L3 (neutralité, phase A, D4 ; N2).
+# Le nom d'un arbre est toujours suivi de la ligne demo.arbre.ouvert_a_toutes, pour les trois arbres et partout où
+# il paraît : arbre, vue liste, bandeau de déblocage, bilan (N3). Sous les arbres : demo.arbres.autres_voies (N4).
 # indice_pret_au_plus_tot : calculé (annexe §5.2), déblocage à l'indice 0, prérequis prêts au plus tôt, places de
 # session respectées ; à recalculer par un test, jamais à corriger à la main.
 arbres:
   ordre_affichage: [commun, liberale, sociale_democrate]   # arbre commun d'abord, puis ordre alphabétique (revue phase A, 5b)
+  ligne_sous_chaque_nom: demo.arbre.ouvert_a_toutes
+  lieux_du_nom: [arbre, vue_liste, bandeau_deblocage, bilan]
+  ligne_sous_les_arbres: demo.arbres.autres_voies
   noeuds:
     - {id: C1, demo: jouable, indice_pret_au_plus_tot: 3}
     - {id: C2, demo: jouable, indice_pret_au_plus_tot: 9}
@@ -202,13 +248,13 @@ arbres:
     - {id: C7, demo: jouable, indice_pret_au_plus_tot: 10, note: "déblocage seulement en session (une place), donc au plus tôt à l'indice 4"}
     - {id: SD1, demo: jouable, indice_pret_au_plus_tot: 3}
     - {id: SD2, demo: jouable, indice_pret_au_plus_tot: 3}
-    - {id: SD3, demo: jouable, indice_pret_au_plus_tot: 9, reserve_demo: trajectoire_emploi_public}
+    - {id: SD3, demo: jouable, indice_pret_au_plus_tot: 9, reserve_demo: trajectoire_emploi_public, note: "réserve de démo : emploi_public dépend de trois fiches (TRA, FIN, MAC)"}
     - {id: SD4, demo: version_complete, indice_pret_au_plus_tot: 16}
     - {id: SD5, demo: version_complete, indice_pret_au_plus_tot: 18}
     - {id: SD6, demo: version_complete, indice_pret_au_plus_tot: 25}
     - {id: L1, demo: jouable, indice_pret_au_plus_tot: 3}
     - {id: L2, demo: jouable, indice_pret_au_plus_tot: 3, reserve: trajectoire_allegements_cotisations}
-    - {id: L3, demo: jouable, indice_pret_au_plus_tot: 9, reserve_demo: trajectoire_csg, note: instrument et réserve du design couverts par R1}
+    - {id: L3, demo: jouable, indice_pret_au_plus_tot: 9, reserve_demo: trajectoire_csg, note: "instrument et réserve du design couverts par R1 ; réserve de démo : csg dépend d'une fiche (FIS) et de la mesure de la règle 4 de D2"}
     - {id: L5, demo: version_complete, indice_pret_au_plus_tot: 16}
     - {id: L4, demo: version_complete, indice_pret_au_plus_tot: 18}
     - {id: L6, demo: version_complete, indice_pret_au_plus_tot: 25}
@@ -216,6 +262,12 @@ arbres:
     à la livraison, les deux voies n'ont pas le même nombre de nœuds jouables par rang, ou pas le même nombre de
     réserves (de design ou de démo) par rang : l'écart est publié dans les notes de version et dans le rapport de
     neutralite, jamais compensé (ROADMAP §2, règle 3)
+  ecarts_publies_d_avance:
+    chances_d_ouverture: >-
+      les réserves de démo n'ont pas la même probabilité d'ouverture : emploi_public (SD3) dépend de trois fiches,
+      csg (L3) d'une seule mais de la mesure de la règle 4 de D2 (R1 possible). Écart dû à la maturité des fiches,
+      pas à la doctrine : publié, jamais compensé.
+    noeuds_sans_repli: [SD1, SD2, L1]
 
 # ----------------------------------------------------------------------------------------------------- Familles
 # Toutes les familles de content/partis.yaml sont au choix, avec les mêmes règles (ADR 0006, point 8). Ordre :
