@@ -951,3 +951,33 @@
     n''est pas servie au lecteur automatique ; le § 1 renvoie au BOI-IR-RFR « en cours de rédaction ». Liste des éléments à vérifier par verificateur-sources ou un humain.'
   auteurs: 'DGFiP'
   annee: 2020
+- id: france-strategie-pdv-dividendes-2020
+  titre: 'Les gros dividendes se sont maintenus en 2020, les plus-values mobilières sont en repli (Point de vue, France Stratégie, 20 octobre 2022)'
+  url: https://www.strategie-plan.gouv.fr/files/files/Publications/Points%20de%20vue/2022-10-20%20-%20Point%20de%20vue%20Gros%20dividendes%20-%20Plus-values/FS-2022-PDV_Distribution%20dividendes%20en%202020_20oct.pdf
+  type: rapport
+  statut: verifiee
+  verifie_par: econometre
+  verifie_le: '2026-12-14'
+  auteurs: Dherbécourt (France Stratégie)
+  annee: 2022
+  note: 'Ouvert le 2026-12-14 par econometre (tâche J1-T1) : PDF de 8 pages, 834 704 octets, sha256 9470859437bf1a620e1a9ebe73f3c3da20ad2ed6e02b4e2f7b2d1d558caea4e1.
+    Données POTE 2017 à 2020 de la DGFiP. p. 2, graphique 1 : revenus du capital éligibles au PFU en 2020, dividendes 23,6, intérêts 4,2, plus-values mobilières de droit commun 11,4, avec abattement
+    renforcé 3,7 Md€ (égaux à 0,1 Md€ près aux cases 2DC, 2TR, 3VG, 3UA de la déclaration n° 2042 de 2020). p. 3-4, tableau 1 : distribution par montants déclarés. p. 7, graphique 4, « Part des revenus
+    du capital éligibles au PFU dans le revenu total au sein des 1 % des foyers les plus aisés » : foyers classés selon le RFR par part, chaque groupe contenant le même nombre de parts fiscales ; lecture :
+    « en 2020, les revenus du capital éligibles au PFU représentent 54 % du revenu des 0,1 % des foyers les plus aisés » ; texte : entre 7 % et 25 % pour les autres fractiles du 1 %. Valeurs des fractiles
+    et des années 2017 à 2019 lues sur le graphique (précision d''environ 0,5 point) : voir validation/preenregistrement/IR-REC-sommet.md. Grandeur de revenu, non d''impôt. Licence non relevée (à
+    faire par conformite avant toute copie dans validation/donnees/ au-delà des valeurs citées).'
+- id: france-strategie-fiscalite-capital-3e-rapport-2021
+  titre: 'Comité d''évaluation des réformes de la fiscalité du capital, troisième rapport (France Stratégie, octobre 2021)'
+  url: https://www.vie-publique.fr/files/rapport/pdf/281944.pdf
+  type: rapport
+  statut: verifiee
+  verifie_par: econometre
+  verifie_le: '2026-12-14'
+  auteurs: France Stratégie
+  annee: 2021
+  note: 'Ouvert le 2026-12-14 par econometre (tâche J1-T1), copie de vie-publique.fr (DILA) : 4 338 744 octets, sha256 0803fbc4f94dde1291fce67e75697570801d130e1407fcd038b315db8736b817. p. 81 (page 83
+    du PDF), graphique 9, « Part des revenus du capital dans le revenu total depuis 2017 », de D1 à > 99,9, années 2017 à 2019 ; note : « la part des revenus du capital est calculée en rapportant au
+    revenu fiscal de référence les revenus du capital taxables au PFU (dividendes, plus-values mobilières et intérêts) » ; texte : « En 2018 et en 2019 les revenus du capital taxables au PFU représentent
+    plus de 55 % du revenu fiscal de référence des 0,1 % les plus aisés, contre 45 % en 2017 » ; part stable depuis 2017 sous la médiane du 1 %. Source : fichiers POTE de la DGFiP. Sert à fixer le
+    dénominateur (RFR) du contrôle du sommet d''IR-REC. Licence non relevée.'
