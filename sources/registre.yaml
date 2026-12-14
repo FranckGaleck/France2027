@@ -1787,3 +1787,99 @@
     de 2009. Source de la colonne des bases de POL-004 (épisode Écotaxe). À contrôler par verificateur-sources.
   auteurs: Sénat
   annee: 2014
+- id: insee-g2017-04-mesange
+  titre: 'Le modèle macroéconométrique Mésange : réestimation et nouveautés (document de travail Insee G2017/04)'
+  url: https://www.insee.fr/fr/statistiques/fichier/2848300/G2017-04.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    Ouvert par eco-macro le 2026-12-14 (tâche J1-C1a), SHA-256
+    a90bc25445928e3f5573eab4bcecae0670480c28cee5a66e68a60c1030032150 ; page du PDF = page imprimée + 1 ; les pages
+    citées sont imprimées. Même modèle que l'entrée mesange-2017 (page de présentation de la DG Trésor) : fusion à
+    décider par verificateur-sources. Relevés : p. 29 (effets ricardiens, de richesse et de précaution de long
+    terme jugés non robustes) ; p. 31 (rappel −0,16 de la consommation, écart-type du résidu 0,4 %) ; p. 33
+    (élasticités de la consommation au revenu 0,11 / 0,46 / 0,85 / 0,98 / 1, au chômage −0,48 / −0,38 / −0,18 /
+    −0,02 / 0 ; 0,6 la première année dans Mésange 2010) ; p. 40 (élasticité de l'emploi à son coût 0,44, résidu
+    0,1 %) ; p. 44 (investissement : 1,19 / 1,79 / 2,00 / 1,36 / 1) ; p. 47 (emploi à la valeur ajoutée 0,15 / 0,40 /
+    0,88 qualifiés, 0,17 / 0,42 / 0,92 non qualifiés ; élasticités de long terme au coût −0,33 et −0,68) ; p. 62-64
+    (semi-élasticité du salaire au chômage −0,020, −0,015, −0,018 agrégé, −0,023 en 2010 ; tableaux des salaires) ;
+    p. 71 (prix de production) ; p. 77-78 (exportations : 0,73 / 0,80 / 0,87 / 0,96 / 1 à la demande ; 0,73 à long
+    terme à la compétitivité) ; p. 83-84 (importations : 1,17 / 1,25 / 1,18 / 1,04 / 1 ; −0,35 aux prix ; tableau 9) ;
+    p. 88 (résidu des prix d'importation de biens agricoles et manufacturés 0,65 %) ; p. 101 (compte central) ;
+    p. 102-125 (variantes : investissement public, dépense composite, cotisations employeurs, TVA, CSG, IR, demande
+    mondiale) ; p. 107 (baisse des cotisations employeurs de 1 point de PIB ex ante, 3,7 points de taux) ; p. 113
+    (répercussion de la TVA instantanée et intégrale). Cité par MAC-001 et TRA-001.
+  auteurs: Bardaji, Campagne, Khder, Lafféter, Simon (Insee) ; Dufernez, Elezaar, Leblanc, Masson, Partouche (DG Trésor)
+  annee: 2017
+- id: insee-ip1815-epargne-quintiles-2017
+  titre: 'Les écarts de niveau de vie et de taux d''épargne entre ménages (Insee Première n° 1815, 17 septembre 2020)'
+  url: https://insee.fr/fr/statistiques/4764600
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    Page lue par eco-macro le 2026-12-14 (tâche J1-C1a) au moyen d'un outil de lecture web qui résume la page :
+    relevé à confirmer sur la page elle-même. Figure 5 : taux d'épargne 2017 par quintile de niveau de vie (revenu
+    disponible brut par unité de consommation) 2,71 / 4,99 / 9,65 / 11,23 / 28,37 %, ensemble 15,92 % ; marge
+    d'erreur de plus de 1 % sur le revenu et la consommation. Titre à contrôler. Cité par MAC-001.
+  auteurs: Accardo, Billot (Insee)
+  annee: 2020
+- id: insee-focus-338-epargne-2022
+  titre: Distribution du revenu, de la consommation et de l'épargne des ménages en 2022 (Insee Focus n° 338)
+  url: https://www.insee.fr/fr/statistiques/8272803
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    Page lue par eco-macro le 2026-12-14 (outil de lecture web qui résume la page ; titre à contrôler). Taux
+    d'épargne nette 2022 par cinquième −29 / 0 / 6 / 10 / 27 %, ensemble 11 %. Concept différent de
+    insee-ip1815-epargne-quintiles-2017 (épargne nette) : recoupement seulement, non retenu. Cité par MAC-001.
+  auteurs: André, Buresi (Insee)
+  annee: 2024
+- id: cor-ra-2025-synthese
+  titre: Évolutions et perspectives des retraites en France, rapport annuel du COR de juin 2025 (synthèse)
+  url: https://www.cor-retraites.fr/sites/default/files/2025-06/Synth%C3%A8se_Def_.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    Ouvert par eco-macro le 2026-12-14, SHA-256 57fb1cfa0bd439a96468ba1fce50135fe5683878710dc0495ecff87cea6af06f.
+    P. 12 : productivité horaire du travail de 0,7 % par an à long terme (à partir de 2040), sensibilités à 0,4 % et
+    1,0 % ; chômage de 7 % à partir de 2032, variantes à 5 % et 10 %. Cité par MAC-001.
+  auteurs: Conseil d'orientation des retraites
+  annee: 2025
+- id: ofce-wp-2020-28-legarrec-touze
+  titre: Le multiplicateur de la dépense publique et l'investissement public (document de travail de l'OFCE n° 2020-28)
+  url: https://ofce.sciences-po.fr/pdf/dtravail/OFCEWP2020-28.pdf
+  type: article
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    Ouvert par eco-macro le 2026-12-14, SHA-256 22aeb375613c18175d27a34c274d6968fde51a98bb5ea43eb791f9018f4fa481 ;
+    titre exact à contrôler. P. 3, résumé : multiplicateur moyen de la dépense publique de 0,8 dans la littérature,
+    de 1,3 à 2,5 en période de crise ; élasticité de la production au capital public de 0,01 à 0,5. Cité par
+    MAC-001 (domaine de validité, épisode des multiplicateurs proposé).
+  auteurs: Le Garrec, Touzé (OFCE)
+  annee: 2020
+- id: bce-irs-taux-long-terme-fr-de
+  titre: Taux d'intérêt à long terme harmonisés (critère de convergence), France et Allemagne, moyennes mensuelles (série IRS de la BCE)
+  url: https://data-api.ecb.europa.eu/service/data/IRS/M.FR.L.L40.CI.0000.EUR.N.Z?startPeriod=2023-01&format=csvdata
+  type: donnees
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    Téléchargé par eco-macro le 2026-12-14 ; série allemande à la même adresse avec DE à la place de FR. SHA-256 du
+    fichier FR 90b4afe8d32b69f492923f6e123c90deeca327a423102b4faca85f324136f35f, du fichier DE
+    811c0389c6c1c77d59b908b2d822a35b272530f72868c1bf31327572cfc315a9 (les séries sont révisables). Écarts FR − DE
+    en points de base : mai 2024 51, juin 2024 67, novembre 2024 78, décembre 2024 83, janvier 2025 84, août 2025
+    75, septembre 2025 82, novembre 2025 78, janvier 2026 72, octobre 2026 147, novembre 2026 152. Licence : mêmes
+    conditions que bce-taux-directeurs. Cité par MAC-001 (proposition de prime de risque pour FIN-001).
+  auteurs: Banque centrale européenne
+  annee: 2026

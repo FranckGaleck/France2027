@@ -1,0 +1,666 @@
+# Paramètres du cœur macro (MAC-001) et du bloc coût du travail (TRA-001), tâche J1-C1a (eco-macro, 2026-12-14).
+# Fiches : docs/mecanismes/MAC-001.md et TRA-001.md (statut brouillon). Format : schemas/parametre.schema.json.
+# Nature monde : les distributions non fixes sont tirées dans le monde caché et dans chaque membre de l'ensemble
+# des conseillers (JEU-001) ; les distributions fixes vont dans les réglages connus de tous (ADR 0003, A4a, point 3).
+# 15 paramètres non fixes (13 MAC-001, 2 TRA-001), sous le plafond de 25 de l'ADR 0003, A4b, partie 3, C1-1.
+# Pagination de Mésange (insee-g2017-04-mesange) : page imprimée ; page du PDF = page imprimée + 1.
+# « Dérivé » : coefficient d'une équation réduite choisi pour reproduire un tableau d'élasticités publié du modèle
+# complet (calcul dans MAC-001, section « Calage des vitesses ») ; statut hypothese_de_jeu quand seul ce calage le
+# fixe. Aucun paramètre n'est propre à un sens de variation : les mêmes valeurs servent à la hausse et à la baisse.
+# Champs question_etude et localisation_c2 (A4b, point 23) : absents du schéma à cette date, donnés dans les fiches
+# (sections « Questions d'étude ») et à reporter ici quand data-engineer les aura ajoutés au schéma.
+
+# --- MAC-001 : consommation ---
+- id: macro.conso.elasticite_revenu_impact
+  libelle: Élasticité de la consommation des ménages au revenu disponible réel, trimestre même
+  unite: sans_dimension
+  centrale: 0.11
+  basse: 0.11
+  haute: 0.11
+  distribution: fixe
+  domaine_validite: Variations du revenu disponible réel de quelques pour cent en un trimestre
+  statut: a_verifier
+  nature: monde
+  sources:
+  - id: insee-g2017-04-mesange
+    page: p. 33, tableau des élasticités de la consommation, ligne « revenu disponible réel », colonne t
+  mecanismes:
+  - MAC-001
+  verifie_par: null
+  verifie_le: null
+- id: macro.conso.vitesse_ajustement
+  libelle: Vitesse trimestrielle de rappel de la consommation vers sa cible de long terme
+  unite: sans_dimension
+  centrale: 0.33
+  basse: 0.16
+  haute: 0.53
+  distribution: triangulaire
+  domaine_validite: Équation à correction d'erreur de MAC-001, section 4 ; trimestriel
+  statut: a_verifier
+  nature: monde
+  ecoles:
+    keynesienne: haute
+    nouvelle_synthese: centrale
+  sources:
+  - id: insee-g2017-04-mesange
+    page: >-
+      p. 33 (élasticités au revenu 0,46 à 1 an, 0,85 à 2 ans : centrale dérivée) ; p. 31 (coefficient de rappel
+      estimé −0,16 : borne basse) ; p. 33 (Mésange 2010 : 0,6 en moyenne la première année : borne haute, 0,53)
+  mecanismes:
+  - MAC-001
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    Centrale dérivée (avec une élasticité d'impact de 0,11, elle donne 0,46, 0,89 et 1,00 à 1, 2 et 5 ans). Les
+    bornes sont des valeurs publiées de deux versions du modèle, pas un intervalle de confiance.
+- id: macro.conso.effet_chomage_impact
+  libelle: Baisse de la consommation par point de hausse du chômage, trimestre même (épargne de précaution)
+  unite: par_point
+  centrale: 0.0048
+  basse: 0.0024
+  haute: 0.0072
+  distribution: triangulaire
+  domaine_validite: Variations du chômage de moins de 2 points par an ; effet transitoire (nul à long terme)
+  statut: a_verifier
+  nature: monde
+  ecoles:
+    keynesienne: haute
+    nouvelle_synthese: centrale
+  sources:
+  - id: insee-g2017-04-mesange
+    page: p. 33, tableau des élasticités de la consommation, ligne « taux de chômage (+1 point) » (−0,48 ; −0,38 ; −0,18 ; −0,02 ; 0)
+  mecanismes:
+  - MAC-001
+  verifie_par: null
+  verifie_le: null
+  note: Centrale sourcée ; bornes ± 50 % (hypothese_de_jeu), faute d'intervalle publié.
+- id: macro.conso.taux_epargne.quintile_1
+  libelle: Taux d'épargne du premier cinquième de niveau de vie (2017), avant recentrage sur le taux agrégé de départ
+  unite: part
+  centrale: 0.0271
+  basse: 0.0271
+  haute: 0.0271
+  distribution: fixe
+  domaine_validite: Cible de long terme de la consommation par segment (MAC-001, section 4) ; dixièmes fiscaux assimilés aux cinquièmes de niveau de vie
+  statut: a_verifier
+  nature: monde
+  sources:
+  - id: insee-ip1815-epargne-quintiles-2017
+    page: figure 5 (taux d'épargne par quintile de niveau de vie, 2017)
+  mecanismes:
+  - MAC-001
+  verifie_par: null
+  verifie_le: null
+  note: L'Insee signale une marge d'erreur de plus de 1 % sur le revenu et la consommation (même publication).
+- id: macro.conso.taux_epargne.quintile_2
+  libelle: Taux d'épargne du deuxième cinquième de niveau de vie (2017), avant recentrage
+  unite: part
+  centrale: 0.0499
+  basse: 0.0499
+  haute: 0.0499
+  distribution: fixe
+  domaine_validite: Comme macro.conso.taux_epargne.quintile_1
+  statut: a_verifier
+  nature: monde
+  sources:
+  - id: insee-ip1815-epargne-quintiles-2017
+    page: figure 5
+  mecanismes:
+  - MAC-001
+  verifie_par: null
+  verifie_le: null
+- id: macro.conso.taux_epargne.quintile_3
+  libelle: Taux d'épargne du troisième cinquième de niveau de vie (2017), avant recentrage
+  unite: part
+  centrale: 0.0965
+  basse: 0.0965
+  haute: 0.0965
+  distribution: fixe
+  domaine_validite: Comme macro.conso.taux_epargne.quintile_1
+  statut: a_verifier
+  nature: monde
+  sources:
+  - id: insee-ip1815-epargne-quintiles-2017
+    page: figure 5
+  mecanismes:
+  - MAC-001
+  verifie_par: null
+  verifie_le: null
+- id: macro.conso.taux_epargne.quintile_4
+  libelle: Taux d'épargne du quatrième cinquième de niveau de vie (2017), avant recentrage
+  unite: part
+  centrale: 0.1123
+  basse: 0.1123
+  haute: 0.1123
+  distribution: fixe
+  domaine_validite: Comme macro.conso.taux_epargne.quintile_1
+  statut: a_verifier
+  nature: monde
+  sources:
+  - id: insee-ip1815-epargne-quintiles-2017
+    page: figure 5
+  mecanismes:
+  - MAC-001
+  verifie_par: null
+  verifie_le: null
+- id: macro.conso.taux_epargne.quintile_5
+  libelle: Taux d'épargne du cinquième cinquième de niveau de vie (2017), avant recentrage
+  unite: part
+  centrale: 0.2837
+  basse: 0.2837
+  haute: 0.2837
+  distribution: fixe
+  domaine_validite: Comme macro.conso.taux_epargne.quintile_1
+  statut: a_verifier
+  nature: monde
+  sources:
+  - id: insee-ip1815-epargne-quintiles-2017
+    page: figure 5 (ensemble 15,92 %)
+  - id: insee-focus-338-epargne-2022
+    page: recoupement seulement (taux d'épargne nette 2022 par cinquième, concept différent, non retenu)
+  mecanismes:
+  - MAC-001
+  verifie_par: null
+  verifie_le: null
+
+# --- MAC-001 : emploi et productivité ---
+- id: macro.emploi.elasticite_va_retardee
+  libelle: Élasticité de l'emploi salarié marchand à la valeur ajoutée marchande du trimestre précédent
+  unite: sans_dimension
+  centrale: 0.15
+  basse: 0.15
+  haute: 0.15
+  distribution: fixe
+  domaine_validite: MAC-001, section 3 (retard d'un trimestre imposé par la résolution explicite)
+  statut: a_verifier
+  nature: monde
+  sources:
+  - id: insee-g2017-04-mesange
+    page: p. 47, tableaux des élasticités de l'emploi qualifié (0,15) et non qualifié (0,17) à la valeur ajoutée, colonne t
+  mecanismes:
+  - MAC-001
+  verifie_par: null
+  verifie_le: null
+- id: macro.emploi.vitesse_ajustement
+  libelle: Vitesse trimestrielle de rappel de l'emploi salarié marchand vers sa cible
+  unite: sans_dimension
+  centrale: 0.25
+  basse: 0.15
+  haute: 0.35
+  distribution: triangulaire
+  domaine_validite: MAC-001, section 3 ; trimestriel
+  statut: a_verifier
+  nature: monde
+  sources:
+  - id: insee-g2017-04-mesange
+    page: p. 47 (0,40 et 0,42 à 1 an, 0,88 et 0,92 à 2 ans) ; centrale dérivée
+  mecanismes:
+  - MAC-001
+  verifie_par: null
+  verifie_le: null
+  note: Bornes hypothese_de_jeu (aucun intervalle publié sur le profil de l'emploi).
+- id: macro.productivite.croissance_tendancielle
+  libelle: Croissance annuelle tendancielle de la productivité du travail
+  unite: part
+  centrale: 0.007
+  basse: 0.004
+  haute: 0.010
+  distribution: triangulaire
+  domaine_validite: Horizon de 3 à 13 ans ; productivité horaire assimilée à la productivité par tête
+  statut: a_verifier
+  nature: monde
+  sources:
+  - id: cor-ra-2025-synthese
+    page: p. 12 (productivité horaire du travail de 0,7 % à long terme, sensibilités à 0,4 % et 1,0 %)
+  - id: insee-g2017-04-mesange
+    page: p. 101 (efficience de 1,2 % par an sur 1991-2014 dans le compte central ; hors fourchette retenue)
+  mecanismes:
+  - MAC-001
+  verifie_par: null
+  verifie_le: null
+
+# --- MAC-001 : investissement ---
+- id: macro.investissement.accelerateur
+  libelle: Coefficient d'accélérateur de l'investissement des entreprises (croissance de la valeur ajoutée du trimestre précédent)
+  unite: sans_dimension
+  centrale: 2.4
+  basse: 2.4
+  haute: 2.4
+  distribution: fixe
+  domaine_validite: MAC-001, section 5
+  statut: hypothese_de_jeu
+  nature: monde
+  sources:
+  - id: insee-g2017-04-mesange
+    page: p. 44, tableau des élasticités de l'investissement des SNFEI à la valeur ajoutée (1,19 ; 1,79 ; 2,00 ; 1,36 ; 1)
+  mecanismes:
+  - MAC-001
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    Coefficient d'une équation réduite (retard d'un trimestre), dérivé pour reproduire 1,77 ; 2,00 ; 1,34 à 1, 2 et
+    5 ans ; l'impact du trimestre même est nul. Calage, pas une estimation.
+- id: macro.investissement.vitesse_ajustement
+  libelle: Vitesse trimestrielle de rappel du rapport investissement sur valeur ajoutée
+  unite: sans_dimension
+  centrale: 0.085
+  basse: 0.05
+  haute: 0.15
+  distribution: triangulaire
+  domaine_validite: MAC-001, section 5
+  statut: hypothese_de_jeu
+  nature: monde
+  sources:
+  - id: insee-g2017-04-mesange
+    page: p. 44 (même tableau)
+  mecanismes:
+  - MAC-001
+  verifie_par: null
+  verifie_le: null
+  note: Centrale dérivée avec l'accélérateur ; bornes de jeu.
+
+# --- MAC-001 : commerce extérieur ---
+- id: macro.exportations.elasticite_demande_impact
+  libelle: Élasticité des exportations à la demande mondiale, trimestre même
+  unite: sans_dimension
+  centrale: 0.73
+  basse: 0.73
+  haute: 0.73
+  distribution: fixe
+  domaine_validite: MAC-001, section 6
+  statut: a_verifier
+  nature: monde
+  sources:
+  - id: insee-g2017-04-mesange
+    page: p. 78, tableau des élasticités des exportations, ligne « demande mondiale », colonne t
+  mecanismes:
+  - MAC-001
+  verifie_par: null
+  verifie_le: null
+- id: macro.exportations.vitesse_ajustement
+  libelle: Vitesse trimestrielle de rappel des exportations vers leur cible
+  unite: sans_dimension
+  centrale: 0.15
+  basse: 0.10
+  haute: 0.25
+  distribution: triangulaire
+  domaine_validite: MAC-001, section 6
+  statut: a_verifier
+  nature: monde
+  sources:
+  - id: insee-g2017-04-mesange
+    page: p. 78 (0,80 à 1 an, 0,87 à 2 ans, 0,96 à 5 ans) ; centrale dérivée
+  mecanismes:
+  - MAC-001
+  verifie_par: null
+  verifie_le: null
+  note: Bornes hypothese_de_jeu.
+- id: macro.exportations.elasticite_prix
+  libelle: Élasticité de long terme des exportations à la compétitivité-prix
+  unite: sans_dimension
+  centrale: 0.73
+  basse: 0.60
+  haute: 0.81
+  distribution: triangulaire
+  domaine_validite: Variations de compétitivité-prix de quelques pour cent ; change constant
+  statut: a_verifier
+  nature: monde
+  ecoles:
+    offre: haute
+    nouvelle_synthese: centrale
+  sources:
+  - id: insee-g2017-04-mesange
+    page: p. 78 (0,73 à long terme) ; p. 77 (0,77 biens, 0,81 services ; 0,6 dans Mésange 2010)
+  mecanismes:
+  - MAC-001
+  verifie_par: null
+  verifie_le: null
+- id: macro.importations.elasticite_demande_impact
+  libelle: Élasticité des importations à la demande pondérée par les contenus importés, trimestre même
+  unite: sans_dimension
+  centrale: 1.17
+  basse: 1.17
+  haute: 1.17
+  distribution: fixe
+  domaine_validite: MAC-001, section 6
+  statut: a_verifier
+  nature: monde
+  sources:
+  - id: insee-g2017-04-mesange
+    page: p. 84, tableau des élasticités des importations, ligne « demande », colonne t
+  mecanismes:
+  - MAC-001
+  verifie_par: null
+  verifie_le: null
+- id: macro.importations.vitesse_ajustement
+  libelle: Vitesse trimestrielle de rappel des importations vers leur cible
+  unite: sans_dimension
+  centrale: 0.10
+  basse: 0.05
+  haute: 0.20
+  distribution: triangulaire
+  domaine_validite: MAC-001, section 6
+  statut: a_verifier
+  nature: monde
+  ecoles:
+    keynesienne: basse
+    nouvelle_synthese: centrale
+  sources:
+  - id: insee-g2017-04-mesange
+    page: p. 84 (1,25 à 1 an, 1,18 à 2 ans, 1,04 à 5 ans) ; centrale dérivée
+  mecanismes:
+  - MAC-001
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    La forme réduite donne environ 1,15 la première année contre 1,25 dans Mésange : la fuite par les importations
+    est un peu sous-estimée à 1 an (déclaré dans MAC-001). Bornes hypothese_de_jeu.
+- id: macro.importations.elasticite_prix
+  libelle: Élasticité de long terme des importations à la compétitivité-prix
+  unite: sans_dimension
+  centrale: 0.35
+  basse: 0.29
+  haute: 0.44
+  distribution: triangulaire
+  domaine_validite: Variations de compétitivité-prix de quelques pour cent ; change constant
+  statut: a_verifier
+  nature: monde
+  sources:
+  - id: insee-g2017-04-mesange
+    page: p. 84 (−0,35 à long terme) ; p. 83 (0,44 biens, 0,29 services, 0 énergie)
+  mecanismes:
+  - MAC-001
+  verifie_par: null
+  verifie_le: null
+
+# --- MAC-001 : prix ---
+- id: macro.prix.vitesse_ajustement
+  libelle: Vitesse trimestrielle d'ajustement du prix hors taxes vers son prix cible (coûts salariaux et importés)
+  unite: sans_dimension
+  centrale: 0.15
+  basse: 0.10
+  haute: 0.25
+  distribution: triangulaire
+  domaine_validite: MAC-001, section 1
+  statut: hypothese_de_jeu
+  nature: monde
+  ecoles:
+    offre: haute
+    nouvelle_synthese: centrale
+  sources:
+  - id: insee-g2017-04-mesange
+    page: >-
+      p. 107, variante « cotisations sociales employeurs » (baisse uniforme de 3,7 points du taux, 1 point de PIB
+      ex ante ; prix à la consommation −0,36 ; −0,70 ; −0,87 ; −1,09 à 1, 2, 3 et 5 ans)
+  mecanismes:
+  - MAC-001
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    Calage approché hors modèle assemblé ; à refaire par econometre sur le moteur. Cette ligne de la variante sert
+    au calage et sort donc de l'épisode des multiplicateurs proposé.
+- id: macro.prix.tension_demande
+  libelle: Effet transitoire de la croissance de l'écart de production sur le prix hors taxes
+  unite: sans_dimension
+  centrale: 0.08
+  basse: 0.03
+  haute: 0.10
+  distribution: triangulaire
+  domaine_validite: MAC-001, section 1 ; effet nul à long terme par construction
+  statut: a_verifier
+  nature: monde
+  sources:
+  - id: insee-g2017-04-mesange
+    page: p. 71, élasticités du prix de production à la demande (0,03 ; 0,08 ; 0,10 ; 0,06 ; 0)
+  mecanismes:
+  - MAC-001
+  verifie_par: null
+  verifie_le: null
+  note: Les bornes sont les valeurs du tableau à l'impact et à 2 ans, pas un intervalle de confiance.
+- id: macro.prix.repercussion_taxes_produits
+  libelle: Répercussion des taxes sur les produits (TVA, accises, carbone) dans le prix à la consommation
+  unite: part
+  centrale: 1.0
+  basse: 1.0
+  haute: 1.0
+  distribution: fixe
+  domaine_validite: Même valeur pour une hausse et pour une baisse ; toute asymétrie relève de la fiche TVA (eco-fiscalite), sourcée et relue par neutralite
+  statut: a_verifier
+  nature: monde
+  sources:
+  - id: insee-g2017-04-mesange
+    page: p. 113 (répercussion de la TVA sur les prix « instantanée et intégrale ») ; p. 73 (prix de demande comptable)
+  mecanismes:
+  - MAC-001
+  verifie_par: null
+  verifie_le: null
+
+# --- MAC-001 : salaires et inflation ---
+- id: macro.salaires.indexation_prix_impact
+  libelle: Indexation du salaire moyen sur les prix à la consommation, trimestre même
+  unite: sans_dimension
+  centrale: 0.15
+  basse: 0.15
+  haute: 0.15
+  distribution: fixe
+  domaine_validite: MAC-001, section 2
+  statut: a_verifier
+  nature: monde
+  sources:
+  - id: insee-g2017-04-mesange
+    page: p. 64, tableaux des élasticités du salaire aux prix (0,14 qualifiés, 0,16 non qualifiés), colonne t
+  mecanismes:
+  - MAC-001
+  verifie_par: null
+  verifie_le: null
+- id: macro.salaires.indexation_prix_retardee
+  libelle: Indexation du salaire moyen sur les prix à la consommation du trimestre précédent
+  unite: sans_dimension
+  centrale: 0.45
+  basse: 0.45
+  haute: 0.45
+  distribution: fixe
+  domaine_validite: MAC-001, section 2
+  statut: hypothese_de_jeu
+  nature: monde
+  sources:
+  - id: insee-g2017-04-mesange
+    page: p. 64 (0,59 et 0,70 à 1 an) ; dérivé
+  mecanismes:
+  - MAC-001
+  verifie_par: null
+  verifie_le: null
+  note: Donne 0,60 à 1 an et 0,84 à 2 ans, contre 1,08 dans Mésange (dépassement non reproduit, déclaré).
+- id: macro.salaires.vitesse_ajustement
+  libelle: Vitesse trimestrielle de rappel du salaire moyen vers son niveau de long terme (courbe WS)
+  unite: sans_dimension
+  centrale: 0.13
+  basse: 0.08
+  haute: 0.20
+  distribution: triangulaire
+  domaine_validite: MAC-001, section 2
+  statut: hypothese_de_jeu
+  nature: monde
+  ecoles:
+    keynesienne: basse
+    offre: haute
+  sources:
+  - id: insee-g2017-04-mesange
+    page: p. 64, ligne « taux de chômage (+1 point) » (−0,61 ; −1,09 ; −1,83 ; −1,98 à 1, 2, 5 ans et long terme, qualifiés)
+  mecanismes:
+  - MAC-001
+  verifie_par: null
+  verifie_le: null
+  note: Centrale dérivée (0,30 ; 0,59 ; 0,92 du long terme à 1, 2 et 5 ans) ; bornes de jeu.
+- id: macro.salaires.semi_elasticite_chomage
+  libelle: Semi-élasticité de long terme du salaire au taux de chômage (logarithme du salaire par point de chômage)
+  unite: par_point
+  centrale: 0.018
+  basse: 0.015
+  haute: 0.023
+  distribution: triangulaire
+  domaine_validite: Chômage de 5 à 12 % ; MAC-001, section 2
+  statut: a_verifier
+  nature: monde
+  ecoles:
+    keynesienne: basse
+    offre: haute
+  sources:
+  - id: insee-g2017-04-mesange
+    page: p. 62-63 (−0,020 qualifiés, −0,015 non qualifiés, −0,018 agrégé ; −0,023 dans Mésange 2010)
+  mecanismes:
+  - MAC-001
+  verifie_par: null
+  verifie_le: null
+- id: macro.inflation.ancrage_annuel
+  libelle: Inflation annuelle du sentier de référence (prix et salaires nominaux)
+  unite: part
+  centrale: 0.02
+  basse: 0.02
+  haute: 0.02
+  distribution: fixe
+  domaine_validite: Sentier de référence ; pas une prévision
+  statut: hypothese_de_jeu
+  nature: monde
+  sources:
+  - id: insee-g2017-04-mesange
+    page: 'p. 101 (compte central : prix à 2,0 % par an, cible de la BCE)'
+  mecanismes:
+  - MAC-001
+  verifie_par: null
+  verifie_le: null
+
+# --- MAC-001 : chocs i.i.d. (A4b, point 16) ---
+- id: macro.chocs.demande.ecart_type
+  libelle: Écart-type du choc trimestriel de demande (macro.demande), en logarithme de la consommation
+  unite: part
+  centrale: 0.004
+  basse: 0.004
+  haute: 0.004
+  distribution: fixe
+  domaine_validite: Choc i.i.d. gaussien, trimestriel
+  statut: a_verifier
+  nature: monde
+  sources:
+  - id: insee-g2017-04-mesange
+    page: p. 31 (écart-type des résidus de l'équation de consommation, 0,4 %)
+  mecanismes:
+  - MAC-001
+  verifie_par: null
+  verifie_le: null
+- id: macro.chocs.productivite.ecart_type
+  libelle: Écart-type du choc trimestriel de productivité (macro.productivite), permanent en niveau
+  unite: part
+  centrale: 0.001
+  basse: 0.001
+  haute: 0.001
+  distribution: fixe
+  domaine_validite: Choc i.i.d. gaussien, trimestriel
+  statut: a_verifier
+  nature: monde
+  sources:
+  - id: insee-g2017-04-mesange
+    page: p. 40 (écart-type des résidus de l'équation d'emploi, 0,1 %)
+  mecanismes:
+  - MAC-001
+  verifie_par: null
+  verifie_le: null
+  note: Lecture du résidu de l'équation d'emploi comme choc de productivité apparente, à confirmer par econometre.
+- id: macro.chocs.prix_importes.ecart_type
+  libelle: Écart-type du choc trimestriel de prix étrangers (macro.prix_importes), en logarithme
+  unite: part
+  centrale: 0.0065
+  basse: 0.0065
+  haute: 0.0065
+  distribution: fixe
+  domaine_validite: Choc i.i.d. gaussien, trimestriel ; énergie exclue (K2 hors démo)
+  statut: a_verifier
+  nature: monde
+  sources:
+  - id: insee-g2017-04-mesange
+    page: p. 88 (écart-type des résidus de l'équation des prix d'importation de biens agricoles et manufacturés, 0,65 %)
+  mecanismes:
+  - MAC-001
+  verifie_par: null
+  verifie_le: null
+
+# --- TRA-001 : coût du travail et emploi ---
+- id: travail.cout.elasticite_emploi_bas_salaires
+  libelle: Élasticité (en valeur absolue) de l'emploi au coût réel du travail, salaires jusqu'au seuil bas
+  unite: sans_dimension
+  centrale: 0.68
+  basse: 0.30
+  haute: 1.00
+  distribution: triangulaire
+  domaine_validite: Salaires de 1 à 1,6 SMIC ; variations du taux employeur de quelques points
+  statut: a_verifier
+  nature: monde
+  ecoles:
+    offre: haute
+    keynesienne: basse
+  sources:
+  - id: insee-g2017-04-mesange
+    page: p. 47 (élasticité de long terme de l'emploi non qualifié à son coût, −0,68)
+  mecanismes:
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    Bornes −0,3 et −1 reprises de docs/spec/02-elasticites-et-sources.md (évaluations des allègements et du CICE ;
+    sources non ouvertes par eco-macro). Transposition de catégorie : élasticité par qualification appliquée par
+    tranche de salaire (TRA-001).
+- id: travail.cout.elasticite_emploi_hauts_salaires
+  libelle: Élasticité (en valeur absolue) de l'emploi au coût réel du travail, salaires au-delà du seuil haut
+  unite: sans_dimension
+  centrale: 0.33
+  basse: 0.15
+  haute: 0.50
+  distribution: triangulaire
+  domaine_validite: Salaires au-delà de 2,5 SMIC
+  statut: a_verifier
+  nature: monde
+  ecoles:
+    offre: haute
+    keynesienne: basse
+  sources:
+  - id: insee-g2017-04-mesange
+    page: p. 47 (élasticité de long terme de l'emploi qualifié à son coût, −0,33)
+  mecanismes:
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: Bornes ± 50 % environ (hypothese_de_jeu).
+- id: travail.cout.seuil_bas_salaires
+  libelle: Salaire (en multiples du SMIC) jusqu'auquel s'applique l'élasticité des bas salaires
+  unite: sans_dimension
+  centrale: 1.6
+  basse: 1.6
+  haute: 1.6
+  distribution: fixe
+  domaine_validite: TRA-001, interpolation entre les deux élasticités
+  statut: hypothese_de_jeu
+  nature: monde
+  sources: []
+  mecanismes:
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: Domaine « salaires de 1 à 1,6 SMIC » de docs/spec/02-elasticites-et-sources.md ; aucune correspondance publiée qualification-salaire.
+- id: travail.cout.seuil_hauts_salaires
+  libelle: Salaire (en multiples du SMIC) au-delà duquel s'applique l'élasticité des hauts salaires
+  unite: sans_dimension
+  centrale: 2.5
+  basse: 2.5
+  haute: 2.5
+  distribution: fixe
+  domaine_validite: TRA-001, interpolation entre les deux élasticités
+  statut: hypothese_de_jeu
+  nature: monde
+  sources:
+  - id: tepp-2020-cice-rapport-vi
+    page: p. 4, introduction, 1er paragraphe (plafond d'assiette du CICE à 2,5 SMIC)
+  mecanismes:
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: Plafond d'assiette du CICE retenu comme borne des « hauts salaires » ; choix de jeu.
