@@ -235,13 +235,13 @@ monnaie :
 | Départ | Au lendemain de la présidentielle fictive | 60 | `params/jeu/`, `hypothese_de_jeu` |
 | Plafond | Empêche la thésaurisation | 100 | `params/jeu/`, `hypothese_de_jeu` |
 | Plancher | 0 ; sous le coût d'une action, l'action est impossible et l'écran dit ce qui manque | 0 | `params/jeu/`, `hypothese_de_jeu` |
-| Gain mensuel | Fonction croissante de la popularité de l'exécutif (sortie du bloc opinion du moteur) | de −1 (popularité très basse) à +4 (haute) ; 15 à 40 par an | `params/jeu/`, `hypothese_de_jeu` |
+| Gain mensuel | Fonction croissante de la popularité **publiée** de l'exécutif (POL-002) : linéaire entre deux bornes de popularité (0,05 et 0,55 depuis J1-B2), calées pour rapporter environ +2 par mois à la popularité de long terme centrale et réserver un gain nul ou négatif aux popularités les plus basses (annexe des ressources, §2.3 ; ADR 0004, point 15) | de −1 (popularité très basse) à +4 (haute) ; 15 à 40 par an | `params/jeu/`, `hypothese_de_jeu` |
 | Gain ponctuel : texte adopté par un vote | Même règle pour tout texte | +2 | `params/jeu/`, `hypothese_de_jeu` |
 | Gain ponctuel : objectif de lancement atteint | Mesuré par le moteur sur ses variables, sur une valeur publiée ; versé une seule fois par objectif. Le joueur déclare 1 ou 2 objectifs ; le gain total est réparti entre eux, pour que tout déclarer ne soit pas un choix dominant (J1-B2, annexe §5.4, revue du directeur de jeu §9.2) | 10 au total : 10 pour un objectif, 5 chacun pour deux | `params/jeu/`, `hypothese_de_jeu` |
-| Dépense : déposer un texte ordinaire | Coût de base plus composante de rejet prévu | 4 + 0 à 20 | `params/jeu/`, `hypothese_de_jeu` |
-| Dépense : texte budgétaire | Pas de coût de base (le texte est obligatoire) ; composante de rejet prévu | 0 + 0 à 20 | `params/jeu/`, `hypothese_de_jeu` |
+| Dépense : déposer un texte de loi | Un seul atelier « texte de loi » (J1-B2) : le type, loi de finances rectificative ou texte ordinaire, est calculé à partir des leviers et affiché ; même durée selon le nombre de leviers, sauf en session extraordinaire et pendant K1 (annexe des ressources, §3.1 et §3.3). Coût de base plus composante de rejet prévu | 4 + 0 à 20 | `params/jeu/`, `hypothese_de_jeu` |
+| Dépense : texte budgétaire | Pas de coût de base (le texte est obligatoire) ; composante de rejet prévu, calculée sur l'écart à la **base de référence du budget** (législation en vigueur plus l'indexation usuelle). Ne pas déposer équivaut à déposer un texte qui ne change aucun paramètre en vigueur : même législation, même rejet prévu, payé aussi (annexe des ressources, §6.1 ; ADR 0004, point 15) | 0 + 0 à 20 | `params/jeu/`, `hypothese_de_jeu` |
 | Dépense : rallier un groupe sans concession | Par groupe, selon la distance entre le texte et ses positions (modèle du politologue) | 3 à 8 | conversion en `params/jeu/` ; distance au registre (`POL-`, `prévue`) |
-| Dépense : 49.3 | Plus le risque de censure, affiché | 12 à 20 | `params/jeu/`, `hypothese_de_jeu` |
+| Dépense : 49.3 | Plus le risque de censure, affiché avec la ligne « si la censure est adoptée » (annexe des ressources, §6.3). Un 49.3 par texte ; pour un texte ordinaire, un par session (article 49, alinéa 3) | 12 à 20 | `params/jeu/`, `hypothese_de_jeu` |
 | Dépense : session extraordinaire (juillet) | Ouvre une place à l'ordre du jour | 5 | `params/jeu/`, `hypothese_de_jeu` |
 | Dépense : débloquer un nœud | Selon son rang dans l'arbre | 8, 12 ou 18 | `params/jeu/`, `hypothese_de_jeu` |
 | Dépense : décret | Composante de rejet prévu de l'option choisie | 0 à 8 | `params/jeu/`, `hypothese_de_jeu` |
@@ -279,8 +279,8 @@ plus le stock. Le joueur peut faire environ la moitié de ce qu'il voudrait. Cib
 
 | Élément | Règle | Ordre de grandeur | Où |
 | --- | --- | --- | --- |
-| Départ | Capacité de l'État pour mettre en place des dispositifs nouveaux | 10 points | `params/jeu/`, `hypothese_de_jeu` |
-| Plafond au J1 | 10 + 3 (nœud C3) + 3 (nœud C4) | 16 points | `params/jeu/`, `hypothese_de_jeu` |
+| Départ | Capacité de l'État pour mettre en place des dispositifs nouveaux. Ramenée de 10 à 6 en J1-B2 : à 10, la jauge restait presque vide pendant la première année et C3 et C4 ne servaient presque jamais (annexe des ressources, §2.6 et §9.3) | 6 points | `params/jeu/`, `hypothese_de_jeu` |
+| Plafond au J1 | 6 + 3 (nœud C3) + 3 (nœud C4) | 12 points | `params/jeu/`, `hypothese_de_jeu` |
 | Gain | Uniquement par les nœuds C3 et C4 de l'arbre commun, payés en dépense publique dans le moteur | +3 chacun | `params/jeu/`, `hypothese_de_jeu` |
 | Occupation | Critère unique ci-dessous | 0 à 4 par instrument, 1 par nœud en préparation | `params/jeu/`, `hypothese_de_jeu` |
 | Dépassement | Pas de surcharge : la mesure entre en file d'attente, avec sa date de début affichée | — | `params/jeu/` |
@@ -895,10 +895,18 @@ Dans la version de test, le choix 3 n'offre que « Terminer » (configuration de
 
 - **Durée** : 36 mois (mois 1 à 36, juin 2027 à mai 2030). Pas de présidentielle au J1.
 - **Défaite** : crise de financement de la dette (K1 à son issue la plus grave).
-- **Censure adoptée** : ce n'est pas une défaite (le joueur incarne l'exécutif) : le texte tombe, un nouveau
-  gouvernement est nommé, le capital politique tombe à un plancher, aucun texte ne peut être déposé le mois
-  suivant, l'indice d'instabilité du moteur monte. Valeurs `hypothese_de_jeu` dans `params/jeu/` ; règle à
-  confirmer par `institutions-fr`.
+- **Censure adoptée** : ce n'est pas une défaite. Le joueur est le Président (ADR 0004, point 12) ; la censure
+  renverse le Gouvernement, pas lui.
+  - Le texte tombe, et un nouveau Premier ministre est nommé.
+  - Le capital politique devient min(capital, 20) : il n'est jamais relevé (R4).
+  - Aucun texte ne peut être déposé le mois suivant (formation du Gouvernement).
+  - Si le texte tombé est le budget, la loi spéciale s'applique.
+  - L'indice d'instabilité du moteur monte.
+  Les valeurs de jeu (plafond de 20, mois sans dépôt) sont dans `params/jeu/`, en `hypothese_de_jeu`. La
+  **hausse de l'indice d'instabilité** entre dans la prime de risque : c'est donc un paramètre du **registre**,
+  de nature « monde », inscrit par `politologue` ou `eco-macro` (`POL-` ou `FIN-`), pas dans `params/jeu/`
+  (annexe des ressources, §2.5 et §6.3). Règle de procédure relue par `institutions-fr`
+  (`j1-revue-institutions.md`, lignes 6a à 6e).
 - **Bilan** : objectifs de lancement atteints ou non ; écart avec la France tendancielle du robot « statu quo »
   sur la même graine, à 3 ans observés et à 10 ans projetés avec bande, sur :
   - l'économie et les finances publiques : dette, taux de l'OAT, emploi, revenu médian, **taux de
@@ -1156,6 +1164,14 @@ testeur extérieur finit sa partie et veut rejouer.
 Cette section oriente les jalons suivants. Elle ne change aucune règle du J1, sauf la mini-version du §17.6,
 proposée au manager.
 
+Essai 2 (même jour) : corrections de la revue de `neutralite` (`docs/neutralite/revue-paradox-j1.md`).
+
+- Mini-version : MV1 à MV4, dont la réserve bloquante MV2, levée par le recalcul du seuil en avril.
+- Personnages : PE1 à PE3.
+- Grandes options : GO1 à GO5.
+- Scénarios : SC1 à SC3.
+- Carte : CA1 à CA3.
+
 **Règles qui ne changent pas** (ADR 0004, points 11 et 13) :
 
 - aucune personne réelle ;
@@ -1178,83 +1194,158 @@ Le texte qui l'accompagne est un fragment écrit à l'avance (`content/textes/`)
   finances, Comptes publics, Travail, Logement, Affaires sociales…). Les noms viennent d'une liste de contenu,
   contrôlée par `conformite` pour écarter tout homonyme d'une personne publique ; les portraits sont génériques
   (`directeur-artistique`). La réserve de ministres est la même pour toutes les familles.
-- **Traits** (un atout et un défaut par ministre, tirés au lancement dans une liste commune). Ils n'agissent que
-  sur les ressources :
-  - négociateur ou rigide : coût de ralliement de ses textes −1 ou +1 ;
-  - gestionnaire ou brouillon : capacité occupée par ses instruments −1 ou +1 ;
-  - expert : une étude de plus en même temps sur son domaine.
+- **Traits** : un atout et un défaut par ministre, tirés au lancement par un flux du moteur dans une liste
+  commune. Ils n'agissent que sur les ressources, par paires de même ampleur :
+
+  | Paire | Atout | Défaut | Où le trait s'applique |
+  | --- | --- | --- | --- |
+  | Négociateur / rigide | Coût de ralliement de ses textes −1 | +1 | Sur tout ralliement de ses textes. Le ±1 s'applique **après** les bornes 3 et 8, sans les rétablir (coût de 2 à 9) |
+  | Gestionnaire / brouillon | Occupation de capacité de ses instruments −1 | +1 | Seulement sur les instruments dont l'occupation est **positive** (2 ou 4 points), dans les deux sens. Un réglage (0 point) n'est jamais touché |
+  | Expert / dispersé | Une étude de plus en même temps sur son domaine | Une de moins, jamais sous une | Sur les études de son domaine |
+
   Aucun trait ne touche l'opinion, l'économie ni la conversion du rejet prévu, qui reste la même pour toutes
-  les mesures.
+  les mesures. **Test** : sur tout instrument où un trait s'applique, le gain de l'atout est égal à la perte du
+  défaut qui lui fait pendant.
 - **Ligne.** Chaque ministre a une position sur un ou deux de ses leviers (hausse ou baisse). La réserve compte
   autant de positions dans chaque sens, levier par levier.
-- **Loyauté** (entier, état du moteur) :
-  - elle baisse quand un texte de son domaine va contre sa ligne, ou quand le texte est forcé par un 49.3 ;
-  - elle monte quand un texte de son domaine est adopté par un vote.
+- **Loyauté** (entier, état du moteur). Elle baisse quand un texte de son domaine va contre sa ligne ; elle monte
+  quand un texte de son domaine est adopté par un vote.
+  - Le 49.3 ne fait pas baisser la loyauté. Aucune source ne lie le 49.3 aux démissions, et cette règle
+    aurait pénalisé deux fois les familles qui ont peu de sièges.
+  - Si une baisse liée au 49.3 est un jour proposée, il faudra une source (fiche `POL-`).
 - **Démission** (loyauté à 0). C'est un événement, avec une pause. Elle coûte du capital politique
   (`params/jeu/`) et fait monter l'indice d'instabilité (paramètre du registre, fiche `POL-` à écrire). Le
   remplaçant arrive avec de nouveaux traits.
+  - Le coût est **le même quelle que soit la cause**.
+  - L'écart de difficulté par famille affiché au lancement (§6.1) comprend la fréquence des démissions mesurée
+    par les robots.
+  - Les robots rapportent les démissions par famille.
 - **Ministre d'ouverture.** Nommer un ministre issu d'un autre groupe réduit le coût de ralliement de ce
   groupe (distance de POL-003), mais sa loyauté de départ est plus basse. C'est une décision de coalition,
   ouverte à toutes les familles.
 - **Scandales.** Un tirage mensuel par ministre, avec une probabilité commune, indépendante du camp, du trait et
-  du domaine (registre, `hypothese_de_jeu`). La carte propose deux options :
-  - soutenir : coût en capital, le risque reste ouvert ;
-  - remplacer : remaniement, effet sur la loyauté des autres ministres.
-  L'effet sur la popularité passe par une fiche `POL-` de choc d'opinion non économique, la même pour tous.
-  Les fragments sont écrits sans couleur politique et relus par `neutralite`.
+  du domaine (registre, `hypothese_de_jeu`).
+  - **Les sujets forment une liste fermée** et portent sur la **conduite** seulement : conflit d'intérêts,
+    usage de fonds publics, déclaration de patrimoine incomplète, cumul ou incompatibilité de fonctions.
+    Jamais sur une opinion, une appartenance ou une politique menée.
+  - Chaque sujet peut tomber sur n'importe quel ministre, avec la même probabilité.
+  - La carte propose deux options. Soutenir : coût en capital, le risque reste ouvert. Remplacer : remaniement,
+    effet sur la loyauté des autres ministres.
+  - L'effet sur la popularité passe par une fiche `POL-` de choc d'opinion non économique. Elle fixe une seule
+    ampleur, sourcée ou `hypothese_de_jeu` avec une fourchette, indépendante du domaine et de la famille.
+  - Fragments écrits par `narrative-designer`, relus par `neutralite`.
 - **Remaniement à l'initiative du joueur** : un coût en capital, au plus un par semestre.
 
 ### 17.2 Grandes options à fort enjeu
 
-Ces options sont ouvertes à toutes les familles, dans les deux sens : un référendum peut porter sur n'importe
-quel texte. Elles apparaissent dans l'agenda comme des décisions rares et lourdes, qui ne relèvent pas de la
-gestion mensuelle.
+Ces options sont ouvertes à toutes les familles, dans les deux sens : un référendum peut porter sur tout texte
+du champ de l'article 11. Elles apparaissent dans l'agenda comme des décisions rares et lourdes, qui ne relèvent
+pas de la gestion mensuelle.
 
-| Option | Coût | Risque | Conséquences calculées par le moteur | Jalon |
+**Échelle de coût commune (GO5).** Le coût d'une grande option est la **somme des étapes de procédure** qu'elle
+emprunte. Chaque étape a un coût commun, fixé dans `params/jeu/` :
+
+- texte de loi (coût de base et rejet prévu, §6.1) ;
+- campagne de référendum ;
+- réunion du Congrès ;
+- dissolution ;
+- notification à l'Union.
+
+Une étape coûte la même chose quel que soit l'objet de l'option, et aucune option ne reçoit de surcharge propre
+pour la dissuader. La dissuasion ne vient que des conséquences calculées. Si une option vaut davantage pour une
+famille qui a peu de sièges (le référendum contourne le Parlement), c'est l'effet de la règle commune.
+
+| Option | Étapes et coût | Risque, avec la distribution des issues dans le bandeau | Conséquences calculées par le moteur | Jalon |
 | --- | --- | --- | --- | --- |
-| Référendum sur un texte (art. 11) | Capital élevé ; 2 mois de campagne ; le texte ne peut plus être modifié | Rejet : le texte tombe, choc de popularité, instabilité en hausse | Résultat par le modèle de vote par segment ; adoption sans passer par le Parlement | J3 |
-| Ordonnances (art. 38) | Une loi d'habilitation (1 place, capital) | Ratification refusée ; mobilisation (K3), car le rejet réel reste celui des mesures | Mise en œuvre plus rapide ; mêmes coûts de rejet prévu que par la loi | J3 |
-| Dissolution (art. 12) | Capital ; au plus une par an | Assemblée moins favorable | Nouvelle Assemblée calculée par le modèle de vote | J3 |
-| Révision constitutionnelle (art. 89) | Capital, places, Congrès (3/5) ou référendum | Échec au Congrès ou au référendum | Règle changée dans `rules/institutions/` (par exemple, règle d'équilibre devenue borne de levier, part de proportionnelle aux élections suivantes) | J3 |
-| Bras de fer avec l'UE : dérogation ou dépassement d'une borne (TVA, déficit) | Capital diplomatique | Procédure d'infraction, sanctions, prime de risque (`FIN-`) | Borne levée, ou sanction calculée | J4 |
-| Sortie de l'Union (art. 50 TUE) | Capital diplomatique et politique, référendum | Prime de risque, commerce, mobilité | Blocs `UE-`, `OUV-`, `FIN-` | J4 |
+| Référendum sur un texte (art. 11) | Texte, puis campagne de 2 mois ; le texte ne peut plus être modifié | Adoption ou rejet. En cas de rejet : le texte tombe, choc de popularité, instabilité en hausse | Résultat par le modèle de vote par segment ; adoption sans passer par le Parlement. Le champ de l'article 11 est plus étroit que « tout texte » : simplification à signaler | J3 |
+| Ordonnances (art. 38) | Loi d'habilitation (texte, 1 place) | Ratification refusée ; mobilisation (K3), car le rejet réel reste celui des mesures | Mise en œuvre plus rapide ; mêmes coûts de rejet prévu que par la loi | J3 |
+| Dissolution (art. 12) | Dissolution ; au plus une par an | Assemblée plus **ou** moins favorable, distribution prévue par les conseillers | Nouvelle Assemblée calculée par le modèle de vote | J3 |
+| Révision constitutionnelle (art. 89) | Texte, puis Congrès (3/5) ou campagne de référendum | Échec au Congrès ou au référendum | Une règle de la **liste fermée** ci-dessous, changée dans `rules/institutions/` | J3 |
+| Bras de fer avec l'UE : dérogation, ou dépassement d'une borne | Capital diplomatique, même barème pour chaque borne | Procédure d'infraction ; sanction, avec le même barème pour chaque borne ; prime de risque (`FIN-`) | Borne levée, ou sanction calculée. Porte sur **toute borne de `rules/ue/` qui lie le joueur** : taux minimum de TVA, règles de déficit, plancher du Pilier 2, aides d'État, règles de concurrence | J4 |
+| Retrait de l'Union européenne (article 50 du TUE) | Révision des articles 88-1 et suivants (art. 89 : Congrès ou référendum), puis notification au titre de l'article 50 ; procédure à confirmer par `institutions-fr` et `institutions-ue` ; aucun obstacle propre à l'option | Effets dans les deux sens, avec des bandes larges marquées « hors du domaine des données » | **Deux colonnes calculées par le moteur.** Ce que le retrait coûte : prime de risque, commerce, mobilité. Ce qu'il rend : contribution nette au budget de l'Union, bornes levées (TVA, aides d'État, règle de déficit), politique commerciale propre | J4, et **pas avant** qu'un bloc sourcé calcule la sortie de la zone euro |
 
-Chaque option a son bandeau de coût (§6.4.4), avec le risque chiffré par les conseillers, et sa révélation en fin
-de partie (exemple fictif : « le référendum était perdu chez 22 de vos 30 conseillers »). Aucune option ne réussit par
-construction.
+- **Retrait de l'Union européenne : conditions.**
+  - **Option indisponible** tant que la sortie de la zone euro n'est pas calculée par un bloc sourcé. L'écran
+    dit pourquoi. On n'invente aucune conséquence.
+  - **Vocabulaire des fragments**, interdit dans les deux sens : ni « Frexit », « isolement » ou « saut dans
+    l'inconnu », ni « souveraineté retrouvée » ou « libération ».
+- **Liste fermée des révisions constitutionnelles** (relue par `neutralite` avant le J3).
+  - Les règles qui orientent la politique vont **par paires** :
+    - règle d'équilibre structurel des comptes publics, ou règle d'investissement protégé (investissement
+      public exclu du calcul du solde) ;
+    - plafond des prélèvements obligatoires, ou plancher de dépense sociale.
+  - Les règles de procédure vont seules : part de proportionnelle aux législatives, encadrement du 49.3,
+    référendum d'initiative partagée assoupli.
+  - Une règle adoptée devient une borne de levier ou une règle de procédure dans `rules/institutions/`, avec les
+    mêmes équations dans les deux sens.
+
+Chaque option a son bandeau de coût (§6.4.4), avec le risque chiffré par les conseillers et la distribution
+des issues. Elle a aussi sa révélation en fin de partie (exemple fictif : « le référendum était perdu chez 22 de
+vos 30 conseillers »). Aucune option ne réussit par construction.
 
 ### 17.3 Scénarios de départ
 
 Un scénario fixe trois choses : l'Assemblée, l'état de départ et les chocs exogènes datés, et des contraintes
 (procédure de déficit excessif ouverte, par exemple). Ses valeurs sont des hypothèses de scénario : sourcées, ou
-marquées « fiction » à l'écran. La liste des objectifs reste la même pour tous les scénarios. La difficulté est
-affichée au lancement.
+marquées « fiction » à l'écran. La liste des objectifs reste la même pour tous les scénarios. La difficulté par
+famille et par voie est affichée au lancement.
 
 | Scénario | Ce qui change | Jalon |
 | --- | --- | --- |
 | Budget 2028 (référence) | Assemblée de 2024 (POL-003), conjoncture tendancielle | J1 |
 | Tension sur les taux | Prime de risque élevée au départ ; K1 à quelques mois (calage sur TAUX-2022) | J2 |
+| Récession | Choc de demande et taux bas au départ ; la consolidation coûte plus cher en activité (calage sourcé par `eco-macro` sur 2008-2009 ou 2012-2013). C'est le pendant de « Tension sur les taux » | J2 |
 | Hiver énergétique | Choc K2 daté au mois 4, montant fixé par le scénario | J2 |
-| Majorité relative fictive | Assemblée **relative** : le groupe du joueur a le même nombre de sièges quelle que soit sa famille, et les autres groupes sont placés par leur distance (même difficulté pour toutes les familles ; marquée « fiction ») | J3 |
+| Majorité relative fictive | Assemblée **relative**, marquée « fiction » : le groupe du joueur a le même nombre de sièges quelle que soit sa famille | J3 |
 | Cohabitation | Premier ministre d'un autre groupe ; textes ordinaires négociés avec lui | J3 |
 | Choc de l'IA | Diffusion rapide de l'IA par métier | J5 |
 
-**Comment ils servent le rejeu.** Une partie se définit par trois choix (scénario, graine, famille). Un code
-« défi », formé du scénario et de la graine, se partage à la main : aucun appel réseau. La révélation de fin de
+**Règles des scénarios de fiction.**
+
+- **Placement des autres groupes.** Une seule fonction du **rang de distance** au groupe du joueur, jamais de
+  l'identité des familles. Les positions des familles sur les trois axes, et les distances qui en découlent, sont
+  sourcées (fiche `POL-` de la phase C) et ne sont jamais modifiées par un scénario.
+- **Premier ministre de cohabitation.** Il vient du plus grand groupe autre que celui du joueur, dans
+  l'Assemblée du scénario. La même règle vaut pour toutes les familles. La négociation des textes suit la même
+  fonction de distance, quel que soit le groupe.
+- **Difficulté.** Des sièges égaux ne font pas une difficulté égale : une famille centrale a des voisins des deux
+  côtés, une famille aux extrémités d'un seul. L'écart par famille et par voie est **affiché au lancement et
+  mesuré par les robots, jamais corrigé**.
+- **Campagnes de robots.** R1, R2 et R7 se jugent sur le scénario de référence. Les scénarios de fiction sont
+  rapportés à part, par voie et par famille.
+
+**Comment ils servent le rejeu.** Une partie se définit par trois choix : scénario, graine, famille. Un code
+« défi », formé du scénario et de la graine, se partage à la main, sans appel réseau. La révélation de fin de
 partie compare le monde caché aux attentes du scénario. Rejouer le même monde dans un autre scénario montre ce
 qui vient du monde et ce qui vient du contexte.
 
 ### 17.4 Ce que la carte montre de l'économie
 
-La carte est l'endroit où les conséquences deviennent visibles. Tout ce qu'elle montre est une sortie du moteur,
-avec sa légende (`51-carte-et-interface.md`) ; aucun événement décoratif.
+La carte est l'endroit où les conséquences deviennent visibles. Tout ce qu'elle montre sort du moteur, avec sa
+légende (`51-carte-et-interface.md`) ; aucun événement décoratif. La mise en avant est une question de
+saillance : elle suit des règles écrites, symétriques en hausse et en baisse.
 
-- **Par défaut : « ce qui a bougé ce mois-ci »** (§3), choisi parmi les calques du J1 (emploi, revenu,
-  logement, popularité par région).
-- **Flux animés vers les blocs voisins** (hauts revenus, bénéfices déclarés, investissements) : c'est le calque
-  le plus « grande stratégie » du J1 ; il en compte 3 flux, la liste complète arrive au J5.
-- **Marqueurs datés**, quand un indicateur publié d'un territoire sort de sa bande (par exemple, « emploi
-  industriel en baisse, Hauts-de-France, sortie du modèle »). Un clic ouvre la cascade par canal.
+- **Par défaut : « ce qui a bougé ce mois-ci »** (§3).
+  - **Règle** : pour chaque indicateur régional publié, la variation du mois est rapportée à la largeur de sa
+    bande, ou à défaut à l'écart type historique de l'indicateur. Le calque montre l'indicateur dont la variation
+    normalisée est la plus grande **en valeur absolue**. Une hausse et une baisse de même ampleur normalisée ont
+    la même chance d'être montrées.
+  - **Indicateurs candidats** : tous les indicateurs régionaux publiés (emploi, revenu, logement, popularité,
+    pauvreté si elle est disponible), sous la condition du §11.4.
+- **Marqueurs datés**, quand un indicateur publié d'un territoire sort de sa bande, **par le haut ou par le bas**,
+  avec le même gabarit de texte (exemple fictif : « emploi industriel en hausse dans la région, sortie du
+  modèle »). Un clic ouvre la cascade par canal.
+  - La bande comprend le bruit de tirage régional (R3 du J0), pour que les petites régions ne sortent pas plus
+    souvent sans raison.
+  - **Test** : sans mesure, la fréquence des marqueurs est la même d'une région à l'autre, à la tolérance près.
+- **Flux vers les blocs voisins** (hauts revenus, bénéfices déclarés, investissements).
+  - C'est un calque à choisir, **jamais le calque par défaut**. Ces trois flux réagissent surtout à la taxation
+    du capital et des hauts revenus : en faire la seule couche animée et la vue par défaut rendrait ce coût plus
+    visible que les autres.
+  - Chaque flux montre la médiane des conseillers avec sa bande avant la publication.
+  - La légende donne la part de l'effet total sur les recettes qui vient de la mobilité.
+  - Au J5, la liste complète ajoute des flux qui réagissent aux autres leviers (travailleurs frontaliers, achats
+    transfrontaliers).
 - **Carte de la mesure**, dans l'atelier, à l'étape « Peser » : variation prévue du revenu par région pour le
   texte en préparation (médiane des conseillers). Le joueur voit où sa mesure coûte avant de la déposer, sous la
   condition du §11.4.
@@ -1297,57 +1388,78 @@ La réponse n'est jamais un bonus. Ce sont des retours, des repères et des chos
 **Ce que le joueur vit.**
 
 - **Le personnage.** Une ministre des Comptes publics fictive porte le budget de la première année :
-  - en septembre, elle présente la base tendancielle ;
+  - en septembre, elle présente la base de référence ;
   - en octobre, elle commente la prévision ;
   - en décembre, elle prend la parole au vote ;
   - en avril, elle commente la publication.
-  Elle a un seul trait, tiré au lancement : « prudente » ou « volontariste », avec une chance sur deux chacun,
-  quelle que soit la famille du joueur.
+  Elle a un trait de caractère, tiré au lancement par un flux du moteur avec une chance sur deux, quelle que soit
+  la famille du joueur : « prudente » ou « volontariste ». Ces deux mots ne figurent que dans ses fragments,
+  jamais dans le nom d'une option.
 - **Le choix de récit.** Au dépôt du texte budgétaire, le joueur choisit l'**hypothèse de croissance** qu'il
-  défend publiquement : prudente, centrale ou volontariste. C'est la décision réelle de tout projet de loi de
-  finances. Aucune option n'est présélectionnée ; la ministre recommande celle de son trait.
+  défend publiquement : **basse**, **centrale** ou **haute**. C'est la décision réelle de tout projet de loi de
+  finances. Aucune option n'est présélectionnée. La ministre prudente recommande l'hypothèse basse, la ministre
+  volontariste l'hypothèse haute.
 - **L'enjeu.** L'hypothèse se juge en **avril (mois 11)**, sur la croissance du 1er trimestre publiée.
-- **Le bandeau, au dépôt** : « Hypothèse volontariste : +3 si la croissance publiée en avril atteint
-  ⟨seuil⟩, −1 sinon. La ministre recommande l'hypothèse prudente. »
+- **Le bandeau au dépôt**, avec la probabilité selon les conseillers et le gain moyen :
 
-**Règle.** Au dépôt, le moteur fige un seuil : le quantile *q* de la croissance du trimestre prévue par
-l'ensemble des conseillers.
+  > « Hypothèse haute : +3 si la croissance publiée en avril atteint ⟨seuil⟩ (1 chance sur 4 selon vos
+  > conseillers), −1 sinon. Gain moyen selon vos conseillers : 0. Seuil ajusté des mesures adoptées d'ici avril.
+  > La ministre recommande l'hypothèse basse. »
 
-| Hypothèse | *q* | Si la valeur publiée atteint le seuil | Sinon |
-| --- | --- | --- | --- |
-| Prudente | 0,25 | +1 | −3 |
-| Centrale | 0,50 | +2 | −2 |
-| Volontariste | 0,75 | +3 | −1 |
+**Règle.**
 
-- **Gain moyen nul pour un joueur sans information.** Les gains suivent une seule règle à un paramètre : avec un
-  enjeu *M* = 4, on gagne *M*(1 − *p*), où *p* = 1 − *q* est la probabilité de réussite selon les conseillers,
-  et on perd *M p*. Sous la distribution des conseillers, le gain moyen est donc nul. Aucun récit ne gagne par
-  construction, et aucune boucle ne fabrique du capital (R4). Seule l'information du joueur rend un choix
-  meilleur que les autres, à condition qu'il la lise bien. Elle peut venir :
-  - des études ;
-  - des écarts déjà publiés entre prévision et réalité ;
-  - de C2.
-- **Démission.** Si le joueur écarte la recommandation de la ministre et que l'hypothèse n'est pas tenue, elle
-  démissionne en avril. Il y a une pause, une lettre (fragment), puis l'arrivée d'une remplaçante ou d'un
-  remplaçant avec l'autre trait. La démission n'a **aucun coût de ressource supplémentaire** : l'hypothèse
-  perdue a déjà coûté ; on évite la double peine.
-- **Au bilan d'étape** (écran 2) : hypothèse choisie, valeur publiée, tenue ou non, et le canal qui explique
-  l'écart (la cascade).
+| Hypothèse | Quantile *q* | Chance de réussite selon les conseillers | Si la valeur publiée atteint le seuil | Sinon |
+| --- | --- | --- | --- | --- |
+| Basse | 0,25 | 3 sur 4 | +1 | −3 |
+| Centrale | 0,50 | 1 sur 2 | +2 | −2 |
+| Haute | 0,75 | 1 sur 4 | +3 | −1 |
+
+- **Gains.** Une seule règle à un paramètre : avec un enjeu *M* = 4 et une probabilité de réussite *p* = 1 − *q*
+  selon les conseillers, on gagne *M*(1 − *p*) et on perd *M p*. Le gain moyen est nul pour chaque hypothèse.
+- **Seuil jugé en avril, pas figé au dépôt.**
+  - **Au dépôt**, le bandeau montre un seuil **provisoire** : le quantile *q* de la croissance du 1er trimestre
+    prévue par l'ensemble des conseillers.
+  - **À la résolution d'avril**, le moteur **recalcule le seuil** : même quantile *q*, mêmes 30 membres, mêmes
+    tirages et même état de départ (celui du dépôt), mais sur la **législation effectivement en vigueur** du
+    dépôt à la publication. Cette législation comprend :
+    - le budget tel qu'il a été adopté, rejeté ou censuré ;
+    - les concessions accordées aux groupes ;
+    - les décrets (D1, D2) ;
+    - les textes de janvier à mars.
+  - Toute mesure prise après le dépôt déplace donc le seuil autant que la prévision : elle ne peut ni aider ni
+    nuire au joueur. Seul est jugé l'écart entre le monde caché (et ses chocs) et la prévision des conseillers.
+    C'est la leçon visée : votre monde n'est pas la médiane de vos conseillers.
+- **Budget rejeté ou censuré.** L'hypothèse reste jugée en avril, avec la même règle pour tous. La législation en
+  vigueur est alors la loi spéciale, puis le texte de reprise s'il est adopté avant la fin du trimestre.
+- **Aucun budget déposé** : aucune hypothèse et aucun enjeu. Le gain moyen étant nul, c'est une option neutre,
+  qui n'est ni une ruse ni une pénalité.
+- **Aucune hypothèse ne gagne par construction, et aucune boucle ne fabrique du capital (R4).** Seule
+  l'information du joueur rend un choix meilleur que les autres, s'il la lit bien. Elle peut venir des études, des
+  écarts déjà publiés entre prévision et réalité, et de C2.
+- **Démission.** Si le joueur écarte la recommandation de la ministre et que son hypothèse n'est pas tenue, elle
+  démissionne en avril. Il y a une pause, une lettre, puis l'arrivée d'une remplaçante ou d'un remplaçant avec
+  l'autre trait. La démission n'a **aucun coût de ressource supplémentaire** : l'hypothèse perdue a déjà coûté,
+  on évite la double peine.
+  - **La lettre est descriptive.** Elle donne l'écart publié et cite le canal dominant de la cascade. Elle ne dit
+    jamais « j'avais raison » ni « imprudence ».
+  - Le moteur calcule si l'hypothèse recommandée aurait, elle aussi, échoué. Si c'est le cas, le fragment le dit.
+- **Au bilan d'étape** (écran 2) : hypothèse choisie, seuil final, valeur publiée, tenue ou non, et le canal qui
+  explique l'écart (cascade).
 
 **Pourquoi elle sert le critère prioritaire.**
 
 - Elle donne à avril, mois de P4 et mois à risque de P8, un enjeu que le joueur a lui-même posé en octobre.
-- Elle rend visible la leçon centrale du jeu : votre monde n'est pas la médiane de vos conseillers.
+- Elle rend visible la leçon centrale du jeu.
 - Elle donne une réponse précise à « que feriez-vous autrement ? » (P2, Q-B3).
 
 **Ce qu'elle demande.**
 
 | Qui | Travail | Ordre de grandeur |
 | --- | --- | --- |
-| `game-designer-systemes` | 4 paramètres dans `params/jeu/` : l'enjeu *M*, les trois quantiles, l'indicateur ; fiche `JEU-` courte (règle, invariant du gain moyen nul) | 0,5 jour |
-| `dev-moteur` | Dans l'état du moteur : ministre (trait, présente ou non), hypothèse (niveau, seuil figé), résolution à l'indice de publication d'avril, débit ou crédit, événement de démission ; tout est compris dans l'empreinte, tiré par le flux des événements au lancement ; tests (gain moyen nul sur les graines du robot « statu quo », symétrie, rejeu) | 1,5 à 2 jours |
-| `dev-interface` | Sélecteur à l'étape « Déposer », bandeau, portrait et nom, écran d'avril, ligne du bilan ; nouveau motif de pause `engagement` | 1 jour |
-| `narrative-designer` | Environ 30 fragments : 2 traits × 4 interventions, 3 hypothèses × 2 issues en avril, lettre de démission, arrivée du successeur ; liste de noms | 1 jour, plus la relecture de `neutralite` et de `conformite` |
+| `game-designer-systemes` | 4 paramètres dans `params/jeu/` (enjeu *M*, trois quantiles, indicateur) ; fiche `JEU-` courte : règle, recalcul du seuil, cas du budget rejeté, invariant du gain moyen nul par hypothèse | 0,5 à 1 jour |
+| `dev-moteur` | État : ministre (trait, présente ou non), hypothèse (niveau, seuil provisoire) et ce qu'il faut pour rejouer la prévision du dépôt (état de départ, membres et tirages ; par rejeu depuis la sauvegarde ou par instantané, au choix de l'`architecte`). Résolution d'avril : une prévision d'ensemble de plus, pendant l'avance du mois (≤ 2 s, à mesurer par `dev-perf`). Débit ou crédit, démission, test de l'hypothèse recommandée. Tests : gain moyen nul par hypothèse, mesure adoptée après le dépôt sans effet sur le résultat de l'enjeu, symétrie, rejeu | 2,5 à 3 jours |
+| `dev-interface` | Sélecteur à l'étape « Déposer », bandeau avec probabilités, portrait et nom, écran d'avril (seuil provisoire et seuil final), ligne du bilan ; nouveau motif de pause `engagement` | 1 jour |
+| `narrative-designer` | Environ 30 fragments : 2 traits × 4 interventions, 3 hypothèses × 2 issues en avril, lettre descriptive (deux variantes, selon que la recommandation aurait réussi ou échoué), arrivée du successeur ; liste de noms. Relecture par `neutralite` et `conformite` | 1 jour |
 | `ux-designer` | Place dans T5 et T7 (question « Quelle croissance défendez-vous ? »), sans consigne | 0,5 jour |
 | `directeur-artistique` | Un portrait générique, avec ses variantes | 0,5 jour |
 
@@ -1356,19 +1468,19 @@ l'ensemble des conseillers.
 - La tranche B n'a ni cœur macro ni bandes de prévision : elle ne porte que l'effet mécanique du barème. Juger
   une hypothèse de croissance en B demanderait une cible inventée, ce qui serait un effet hors moteur. C'est
   exclu.
-- **En tranche B, sans rien retarder** : la ministre comme **voix** du budget, sans règle. Cela représente une
-  douzaine de fragments dans B6, un emplacement de portrait dans B4 et un nom dans le contenu. Le testeur interne
-  de B7 dit déjà si le personnage porte le tutoriel.
-- **En phase C**, après le cœur macro (J1-C1), quand la prévision a ses bandes : l'hypothèse, sa résolution en
-  avril et la démission. Il faut environ 5 jours-agent, répartis sur 6 agents.
+- **En tranche B, sans rien retarder** : la ministre comme **voix** du budget, sans règle (ADR 0004, point 14 a,
+  conforme selon `neutralite`). Cela représente une douzaine de fragments dans B6, un emplacement de portrait
+  dans B4 et un nom dans le contenu.
+- **En phase C**, après le cœur macro (J1-C1), quand la prévision a ses bandes : l'hypothèse, le recalcul du
+  seuil, la résolution d'avril et la démission. Il faut environ 6 jours-agent, répartis sur 6 agents. La fiche
+  `JEU-` est relue par `neutralite` (réserve MV2 levée seulement par le recalcul).
 - **Ce qu'on retire du J1 pour la faire tenir** :
   - **D9** (réquisition) passe au J3 : il ne sert que pendant K3, que la revue des fiches POL propose déjà de
     retarder.
   - **D10** (maturité des émissions) passe au J2 : sa fiche est `nouvelle`, et le design prévoyait déjà de le
     retirer si elle manquait.
-  - Le J1 garde 8 décrets. Deux fiches `nouvelle` disparaissent (§10, décompte) : c'est plus que le coût de la
-    mini-version.
-  - D10 servait de réponse à K1 : K1 garde le texte rectificatif et la règle d'affectation (C7).
+  - Le J1 garde 8 décrets, et deux fiches `nouvelle` disparaissent (§10, décompte).
+  - K1 garde le texte rectificatif et la règle d'affectation (C7).
   Décision à prendre par le manager, avec `game-designer-systemes`.
 
 ### 17.7 Porter le critère prioritaire dans `playtest/criteres.yaml` (proposition pour la v3)
@@ -1399,5 +1511,11 @@ La v3 regroupe aussi les demandes déjà faites :
   avancé de P9a) ;
 - **S10** : dans la plage usuelle d'un levier, doubler une mesure augmente son rejet prévu d'au moins la moitié
   (revue des fiches POL, §1) ;
-- si la mini-version est retenue : le motif de pause `engagement`, et **S11**, le gain moyen de l'hypothèse
-  budgétaire, voisin de 0, pour le robot « statu quo » (contrôle de R4).
+- si la mini-version est retenue : le motif de pause `engagement`, et **S11**, le contrôle de R4 sur
+  l'hypothèse budgétaire.
+  - Mesure : le gain moyen, voisin de 0, **pour chacune des trois hypothèses séparément**, sur les graines
+    d'évaluation, avec le seuil recalculé en avril (§17.6).
+  - Si une hypothèse gagne en moyenne, c'est la calibration des conseillers qu'on corrige (JEU-001 : bruit,
+    révisions de la publication d'avril), jamais les gains d'une seule hypothèse ;
+- robots, au J3 : démissions par famille (§17.1) ; résultats des scénarios de fiction rapportés à part, par voie
+  et par famille (§17.3).
