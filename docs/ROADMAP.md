@@ -58,11 +58,15 @@ sans le tutoriel). Il voit la révélation (« votre monde n'était pas la médi
 | fin décembre 2026 | Fin de la phase B : démo interne jouable (année 1, leviers en effet mécanique étiqueté) |
 | 15 février 2027 | **Gel du périmètre**, puis seulement des corrections |
 | début mars 2027 | 2 testeurs pilotes, puis 5 testeurs extérieurs (P0a, P0b) |
-| février-mars 2027 | Étude Tauri avancée : la démo du Next Fest est la version de bureau |
+| **avant fin janvier 2027** | **Compte Steamworks ouvert par l'humain** (vérification d'identité, banque et impôts : 15 à 30 jours ; 100 USD de frais Steam Direct ; 21 jours d'attente après paiement) |
+| février-mars 2027 | Étude Tauri avancée : la démo du Next Fest est la version de bureau, une application « Demo » distincte (pas un prologue) |
+| **mars 2027** | **Page Steam « à venir » publiée** (revue de Valve : au moins 7 jours ouvrés avant) |
 | mi-mars 2027 | Démo prête (web et bureau), sans publication |
-| avant la date limite Steamworks (citée au 25 avril, à vérifier) | Page Steam publique et inscription au Steam Next Fest de juin |
-| **début mai 2027, après le second tour** | **Démo web publique** (décision de l'humain) ; build de bureau du Next Fest remis avant la date limite (citée au 10 mai) |
-| 14-21 juin 2027 | Steam Next Fest (dates à confirmer sur Steamworks) |
+| **25 avril 2027, 23 h 59 PDT** | **Inscription au Steam Next Fest de juin**, pages marketing à jour (Valve choisit les démos de sa bande-annonce, sélection le 3 mai) |
+| vers le 26 avril, **10 mai au plus tard** | Page et build de démo soumises à la revue (le 10 mai est la date à tenir pour que la démo soit en ligne au Press Preview du 3 juin) |
+| **début mai 2027, après le second tour** | **Démo web publique** (décision de l'humain) |
+| **24 mai 2027** | Date limite ferme de tous les éléments du Next Fest, build de démo comprise |
+| 3 juin / 14-21 juin 2027 | Press Preview, puis Steam Next Fest (14 juin 10 h PDT – 21 juin 10 h PDT), démo en ligne au moins 30 min avant. Une seule participation par jeu ; le jeu ne sort pas avant le 21 juin. L'édition de février 2027 est annulée : relire la page Steamworks avant chaque jalon |
 
 **Contenu, classé par valeur pour le joueur :**
 
@@ -123,9 +127,9 @@ Le reste devient la **clôture du J1**, ci-dessous.
 - épisodes ISF-IFI-2018, RETR-2010 et TAUX-2022 jugés. Ils glissent ici par décision écrite de l'humain ; leurs cibles ne bougent pas ;
 - 200 parties de robots ;
 - étude Tauri de 2 à 3 jours (overlay Steam, Workers WASM, signature ; Electron en repli, ADR) ;
-- page Steam « à venir » avec 5 captures et un teaser de 45 à 60 s. L'écran de révélation renvoie vers la liste de souhaits.
+- page Steam : publiée en mars (J1), avec 5 captures et un teaser de 45 à 60 s tirés de vraies parties ; enrichie au J1b. L'écran de fin renvoie vers la liste de souhaits.
 
-**Steam Next Fest de juin 2027** : décidé. Page publique et inscription avant la date limite, démo de bureau remise à temps (dates à confirmer sur Steamworks par veille). L'étude Tauri passe dans le J1 (février-mars).
+**Steam Next Fest de juin 2027** : décidé. Page publique et inscription avant la date limite, démo de bureau remise à temps (dates lues sur Steamworks le 2026-12-14 par veille, voir le calendrier du J1). L'étude Tauri passe dans le J1 (février-mars).
 
 ### J2 — L'arc du mandat (environ 8 semaines)
 
@@ -222,14 +226,15 @@ Ce qui rend le jeu vendable et la bande-annonce possible : on comble l'écart av
 ## 7. Décisions de l'humain du 2026-12-14 (validation de la roadmap)
 
 1. Démo web publique début mai 2027, après le second tour. Page Steam publique et inscription au Next Fest de juin avant
-   la date limite (à vérifier sur Steamworks). La démo du Next Fest est la version de bureau.
+   la date limite (25 avril 2027, lue sur Steamworks le 2026-12-14). La démo du Next Fest est la version de bureau.
 2. Avis du déontologue ou des RH : relève de l'humain, sujet clos.
 3. ISF-IFI-2018, RETR-2010 et TAUX-2022 reportés à la clôture du J1 (J1b). Leurs leviers restent fermés au public d'ici là.
 4. Barème de l'IR fermé par défaut ; son ouverture est l'objectif prioritaire avant le gel du 15 février.
 5. Démo arrêtée au mois 12 ; l'écran de fin invite à suivre le jeu sur Steam.
 6. Levier carbone/énergie en « effet mécanique » et famille écologiste ajoutés à la démo, avec les mêmes règles que les autres.
 7. narrative-designer propose 3 jeux de noms de partis fictifs, l'humain choisit. L'humain est responsable de traitement de
-   la télémétrie ; la famille politique jouée n'est pas collectée. Nom du jeu et modèle de vente : plus tard.
+   la télémétrie ; la famille politique jouée n'est pas collectée. Nom du jeu et modèle de vente : plus tard ;
+   **le nom du jeu doit être fixé avant la page Steam de mars 2027**.
 
 **Méthode** :
 - chaque tâche tourne dans son propre worktree ;
