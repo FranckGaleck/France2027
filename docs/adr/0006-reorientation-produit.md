@@ -78,6 +78,19 @@ a demandé à la voir.
     - commits et push fréquents, avec une PR brouillon du jalon ouverte pour que la CI tourne à chaque push.
 14. Le nom du jeu et le modèle de vente seront décidés plus tard. L'avis du déontologue relève de l'humain, sujet clos.
 
+## Décisions complémentaires de l'humain (2026-12-14, après les revues J1-CF3 et J1-N3)
+
+15. **Noms de partis parodiques et identifiables.** Ils remplacent les jeux A, B et C de
+    `docs/narration/j1-noms-de-partis.md`.
+    - Ils évoquent les partis réels sans les copier (ton : « La France Indignée », « Renouveau Perpétuel »).
+    - **Le degré d'humour est exactement le même pour chaque camp**, et la neutralité vérifie cette symétrie.
+    - narrative-designer propose 2 jeux, l'humain choisit.
+16. **Aucun jeu de mots sur une personne réelle** dans le jeu de base : les dirigeants sont des personnages fictifs.
+17. **Modding.** Les noms de partis et de personnages restent dans des fichiers remplaçables, documentés pour le modding,
+    afin que les joueurs puissent faire leurs propres versions.
+18. **Ministre des Comptes publics** : Aurélie Vantrenne.
+19. **Crédits** : ils portent la mention « personnages et partis fictifs ; toute ressemblance est fortuite ».
+
 ## Correction de dates
 
 Des documents écrits le 2026-12-14 portent la date supposée du « 15 décembre » ou du « 2026-12-15 ». La date

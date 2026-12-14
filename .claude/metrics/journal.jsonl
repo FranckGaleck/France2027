@@ -88,3 +88,4 @@
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-CF3", "agent": "conformite", "version": "1", "modele": "opus", "domaine": "conseil", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-N3", "agent": "neutralite", "version": "1", "modele": "opus", "domaine": "conseil", "essais": 1, "verdict": "approuve"}
 {"type": "defaut", "date": "2026-12-14", "jalon": 1, "tache": "J1-B6a", "agent": "narrative-designer", "trouve_par": "neutralite", "description": "jeu A : « Équilibre budgétaire » désigne un résultat, sigle PINE argotique ; jeu B : sigle MSEX ; jeu C : FLIC, FCON, FNAT"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-ADR-HOTE", "agent": "architecte", "version": "1", "modele": "opus", "domaine": "architecture", "essais": 1, "verdict": "approuve"}

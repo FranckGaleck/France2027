@@ -126,7 +126,7 @@ Le reste devient la **clôture du J1**, ci-dessous.
 - années 2 et 3 jouables ;
 - épisodes ISF-IFI-2018, RETR-2010 et TAUX-2022 jugés. Ils glissent ici par décision écrite de l'humain ; leurs cibles ne bougent pas ;
 - 200 parties de robots ;
-- étude Tauri de 2 à 3 jours (overlay Steam, Workers WASM, signature ; Electron en repli, ADR) ;
+- version de bureau : enveloppe retenue le 1er mars 2027 (ADR 0007 ; étude Tauri et Electron en février), démo de bureau du Next Fest ;
 - page Steam : publiée en mars (J1), avec 5 captures et un teaser de 45 à 60 s tirés de vraies parties ; enrichie au J1b. L'écran de fin renvoie vers la liste de souhaits.
 
 **Steam Next Fest de juin 2027** : décidé. Page publique et inscription avant la date limite, démo de bureau remise à temps (dates lues sur Steamworks le 2026-12-14 par veille, voir le calendrier du J1). L'étude Tauri passe dans le J1 (février-mars).
