@@ -224,3 +224,21 @@ Colonne « Actif dès J1 » de `docs/equipe.md`, par phase ; `veille` et `eco-ia
    « la défaite est commune : perdre la présidentielle »). Une censure renverse le Gouvernement, pas le joueur : le texte
    tombe, un nouveau Premier ministre est nommé (délai de formation d'un mois), la partie continue (design.md §15, J1).
    La dissolution (art. 12) n'est pas modélisée au J1 et va à la roadmap.
+13. **Orientation de l'humain du 15 décembre 2026 : un « Paradox moderne », pas une simulation exacte.**
+   - **Principe.** Le réalisme sert la crédibilité des conséquences ; il n'interdit pas les choix ambitieux.
+   - **Critère prioritaire du J1** : un testeur extérieur finit sa partie et veut rejouer.
+   - **Place de la validation.**
+     - La précision de validation reste exigée pour la crédibilité des chiffres, mais ne passe pas devant ce critère.
+     - En cas de conflit de calendrier ou de moyens, l'expérience de jeu de la tranche B est servie d'abord.
+     - Les épisodes du J1 restent jugés, et un échec reste écrit.
+   - **Tâche confiée au directeur de jeu** (J1-DJ-PDX) : une note courte dans `docs/spec/design.md`, sur les points suivants :
+     - personnages ;
+     - grandes options à fort enjeu ;
+     - scénarios de départ ;
+     - économie sur la carte ;
+     - impuissance et lenteur rendues jouables.
+   - **Mini-version au J1, si elle tient dans le calendrier** : un ministre-personnage, et un choix de récit sur le texte budgétaire.
+   - **Règles qui restent hors compromis** (point 11) :
+     - aucune personne réelle ;
+     - mêmes règles pour toutes les familles ;
+     - aucun effet de jeu hors du moteur.
