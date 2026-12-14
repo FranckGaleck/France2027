@@ -25,8 +25,8 @@ reference_design: >-
   docs/spec/design.md, révision 3, §2, §8, §11 à §13 (amendements J1-A6 et J1-A6b du 2026-12-14 : délais
   d'étude 6/3, motif de pause etude_rendue, événements cout_affiche et aide_observateur)
 validation:
-  directeur_jeu: en_attente
-  date: null
+  directeur_jeu: valide
+  date: '2026-12-14'
 
 historique:
 - version: 1
