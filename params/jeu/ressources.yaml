@@ -1,0 +1,705 @@
+# Ressources du J1 (game-designer-systemes, tâche J1-B2). Format : schemas/parametre.schema.json, nature jeu.
+# Conception et règles de lecture : docs/spec/design-annexes/j1-ressources-et-calendrier.md ; design.md §6.
+#
+# Ces valeurs sont des règles de jeu : elles ne décrivent pas la réalité et n'entrent dans aucune équation
+# économique ou d'opinion. Unités de jeu entières (ADR 0003, A4a, point 14) : un registre qui donne une valeur
+# non entière à ces unités est refusé au chargement par le moteur.
+#
+# Symétrie : aucun paramètre de ce fichier ne dépend du sens d'une mesure (hausse ou baisse), de la voie, de
+# l'arbre d'origine d'un instrument ni de la famille du joueur. Un retrait est une mesure : il paie le même coût
+# qu'une adoption.
+#
+# Composantes variables NON inscrites ici (forme dans l'annexe, valeur par les fiches POL- de politologue) :
+# forme de la conversion « part de perte pondérée → points », fonction « popularité → gain mensuel », distance de
+# ralliement, composante « voix manquantes » du 49.3. Seuls leurs bornes et coûts de base sont ici.
+#
+# Toute modification de valeur passe par game-designer-equilibrage (échelles communes seulement, design §13.3),
+# validée par directeur-jeu.
+
+# ------------------------------------------------------------------------------------------ Capital politique
+- id: jeu.capital_politique.depart
+  libelle: Capital politique au lancement de la partie (indice 0, lendemain de la présidentielle fictive)
+  unite: capital_politique
+  centrale: 60
+  basse: 60
+  haute: 60
+  distribution: fixe
+  domaine_validite: Entier, entre jeu.capital_politique.plancher et jeu.capital_politique.plafond ; identique pour toutes les familles du joueur
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    design.md §6.1. Identique pour toutes les familles : la famille n'agit que par les sièges du groupe de
+    soutien (coût de ralliement). Avec 60, le texte de juillet (session 5 + base 4 + rejet prévu 0 à 20) est
+    toujours payable au mois 2.
+
+- id: jeu.capital_politique.plafond
+  libelle: Plafond du capital politique (empêche la thésaurisation ; les gains au-delà sont perdus)
+  unite: capital_politique
+  centrale: 100
+  basse: 100
+  haute: 100
+  distribution: fixe
+  domaine_validite: Entier strictement supérieur à jeu.capital_politique.depart
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: design.md §6.1. Bornage appliqué en fin de pas, après tous les gains du pas.
+
+- id: jeu.capital_politique.plancher
+  libelle: Plancher du capital politique (aucune action ne le fait passer en dessous ; une action trop chère est refusée)
+  unite: capital_politique
+  centrale: 0
+  basse: 0
+  haute: 0
+  distribution: fixe
+  domaine_validite: 'Entier ; 0 au J1. Refus RESSOURCE_INSUFFISANTE avec date_possible (A4a, point 10)'
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    design.md §6.1. Un gain mensuel négatif ne fait jamais descendre sous le plancher (bornage en fin de pas).
+
+- id: jeu.capital_politique.gain_mensuel_min
+  libelle: Gain mensuel de capital politique à la popularité la plus basse (borne basse de la fonction popularité → gain)
+  unite: capital_politique
+  centrale: -1
+  basse: -1
+  haute: -1
+  distribution: fixe
+  domaine_validite: Entier ≤ 0, strictement inférieur à jeu.capital_politique.gain_mensuel_max
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    design.md §6.1. Fonction popularité → gain de POL-002 (linéaire entre gain_popularite_basse et
+    gain_popularite_haute sur la popularité publiée, constante en dehors) ; un seul arrondi,
+    entier_le_plus_proche (A4a). Gain nul ou négatif réservé aux popularités les plus basses (directeur-jeu,
+    revue B2, orientation 1).
+
+- id: jeu.capital_politique.gain_popularite_basse
+  libelle: Popularité publiée à laquelle le gain mensuel vaut gain_mensuel_min (borne basse de la conversion)
+  unite: part
+  centrale: 0.05
+  basse: 0.05
+  haute: 0.05
+  distribution: fixe
+  domaine_validite: Part entre 0 et 1, strictement inférieure à jeu.capital_politique.gain_popularite_haute
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    Orientation du directeur de jeu (annexe §9.3, orientation 1), appliquée en J1-B2 essai 2 : environ +2 par
+    mois à la popularité de long terme centrale de POL-002 (0,35), +1 au bas de sa fourchette (0,25), +4 pendant
+    l'état de grâce (0,55 et au-dessus) ; 0 vers 0,15, −1 sous 0,10. Remplace la proposition de POL-002
+    (0,20 et 0,60, environ 12 points par an après la première année, sous la cible de 15 à 40).
+    game-designer-equilibrage la recalera sur la distribution de popularité simulée du robot « statu quo ».
+
+- id: jeu.capital_politique.gain_popularite_haute
+  libelle: Popularité publiée à partir de laquelle le gain mensuel vaut gain_mensuel_max (borne haute de la conversion)
+  unite: part
+  centrale: 0.55
+  basse: 0.55
+  haute: 0.55
+  distribution: fixe
+  domaine_validite: Part entre 0 et 1, strictement supérieure à jeu.capital_politique.gain_popularite_basse
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: Voir jeu.capital_politique.gain_popularite_basse. Forme de POL-002 (brouillon) ; valeur à recaler par game-designer-equilibrage.
+
+- id: jeu.capital_politique.gain_mensuel_max
+  libelle: Gain mensuel de capital politique à la popularité la plus haute (borne haute de la fonction popularité → gain)
+  unite: capital_politique
+  centrale: 4
+  basse: 4
+  haute: 4
+  distribution: fixe
+  domaine_validite: Entier > 0 ; 12 × gain moyen attendu entre 15 et 40 par an (rareté visée, design §6.1)
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: design.md §6.1 (15 à 40 points par an selon la popularité, cible à vérifier par les robots, R5).
+
+- id: jeu.capital_politique.gain_texte_adopte
+  libelle: Gain ponctuel quand un texte est adopté par un vote (pas par le 49.3), quel que soit le texte
+  unite: capital_politique
+  centrale: 2
+  basse: 2
+  haute: 2
+  distribution: fixe
+  domaine_validite: Entier ≥ 0 ; strictement inférieur à jeu.capital_politique.cout_texte_loi_base (aucune boucle qui fabrique du capital, R4)
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    design.md §6.1. Inférieur au coût de base d'un texte non obligatoire : déposer pour être adopté ne rapporte
+    jamais de capital (R4). Le texte budgétaire (coût de base 0) rapporte aussi 2 : il est obligatoire, une fois
+    par an, ce n'est pas une boucle.
+
+- id: jeu.capital_politique.gain_objectifs_total
+  libelle: Gain total réparti entre les objectifs de lancement déclarés, versé une fois par objectif atteint
+  unite: capital_politique
+  centrale: 10
+  basse: 10
+  haute: 10
+  distribution: fixe
+  domaine_validite: >-
+    Entier divisible par chaque nombre d'objectifs permis (1 à jeu.objectifs.nombre_max) ; chaque objectif
+    atteint rapporte gain_objectifs_total / n, n étant le nombre d'objectifs déclarés
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    design.md §6.1 (+10). Répartition acceptée par directeur-jeu (annexe §9.2) : sans elle, déclarer tous les
+    objectifs serait un choix dominant. Avec 2 objectifs au plus : 10 pour un objectif, 5 par objectif pour
+    deux. Versé une seule fois par objectif et par partie, la première fois que l'objectif est atteint sur une
+    valeur publiée ; reste acquis si l'indicateur repasse sous le seuil (annexe §5.4).
+
+- id: jeu.capital_politique.cout_texte_loi_base
+  libelle: Coût de base du dépôt d'un texte de loi hors budget annuel (loi de finances rectificative ou texte ordinaire), hors rejet prévu et ralliement
+  unite: capital_politique
+  centrale: 4
+  basse: 4
+  haute: 4
+  distribution: fixe
+  domaine_validite: Entier ≥ 1 ; le même pour tout texte de loi, quel que soit son type calculé, retrait compris
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    design.md §6.1 (4 + rejet prévu 0 à 20). Essai 2 de J1-B2 : un seul atelier « texte de loi » (annexe
+    §3.1) ; le type (loi de finances rectificative ou texte ordinaire) est calculé d'après les leviers et ne
+    change pas le coût de base. Remplace cout_texte_ordinaire_base et cout_texte_rectificatif_base. Valeur 4
+    reprise par la maquette 21 (j1-parcours.md §4.5).
+
+- id: jeu.capital_politique.cout_texte_budgetaire_base
+  libelle: Coût de base du dépôt du texte budgétaire annuel ou de sa reprise (texte obligatoire)
+  unite: capital_politique
+  centrale: 0
+  basse: 0
+  haute: 0
+  distribution: fixe
+  domaine_validite: Entier ≥ 0
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    design.md §6.1 (0 + rejet prévu 0 à 20). Vaut aussi pour le texte budgétaire de reprise après une loi
+    spéciale sur le budget de l'État (annexe §6.1). Le rejet prévu du texte budgétaire se calcule sur l'écart à
+    la base de référence (annexe §6.1).
+
+- id: jeu.capital_politique.rejet_prevu_plafond_texte
+  libelle: Plafond de la composante de rejet prévu d'un texte (tout texte, toute mesure, tout sens)
+  unite: capital_politique
+  centrale: 20
+  basse: 20
+  haute: 20
+  distribution: fixe
+  domaine_validite: Entier > 0 ; borne haute de la conversion commune (design §6.1, étape 3)
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    design.md §6.1. Forme de la conversion (fonction croissante de la médiane, sur les 30 membres, de la part de
+    perte pondérée, à valeurs dans [0, plafond], arrondie une fois) : annexe §2.2 ; ses paramètres de forme
+    attendent la fiche POL- (politologue).
+
+- id: jeu.capital_politique.rejet_prevu_plafond_decret
+  libelle: Plafond de la composante de rejet prévu d'une option de décret
+  unite: capital_politique
+  centrale: 8
+  basse: 8
+  haute: 8
+  distribution: fixe
+  domaine_validite: Entier > 0, inférieur à jeu.capital_politique.rejet_prevu_plafond_texte
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    design.md §6.1 (décret : 0 à 8). Même fonction de conversion que pour un texte, mise à l'échelle par ce
+    plafond ; aucun coût de base pour un décret.
+
+- id: jeu.capital_politique.ralliement_base
+  libelle: Coût minimal du ralliement d'un groupe sans concession (groupe le plus proche du texte)
+  unite: capital_politique
+  centrale: 3
+  basse: 3
+  haute: 3
+  distribution: fixe
+  domaine_validite: Entier ≥ 1, inférieur à jeu.capital_politique.ralliement_plafond
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    design.md §6.1 (3 à 8 par groupe). Coût = base + conversion croissante de la distance entre le texte et les
+    positions du groupe (modèle du politologue, POL-), bornée par le plafond. Même conversion pour tout groupe
+    et tout sens.
+
+- id: jeu.capital_politique.ralliement_plafond
+  libelle: Coût maximal du ralliement d'un groupe sans concession
+  unite: capital_politique
+  centrale: 8
+  basse: 8
+  haute: 8
+  distribution: fixe
+  domaine_validite: Entier > jeu.capital_politique.ralliement_base
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: design.md §6.1.
+
+- id: jeu.capital_politique.cout_49_3_base
+  libelle: Coût de base du recours au 49.3 sur un texte (hors composante de voix manquantes)
+  unite: capital_politique
+  centrale: 12
+  basse: 12
+  haute: 12
+  distribution: fixe
+  domaine_validite: Entier > 0 ; le même pour tout texte
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    design.md §6.1 (12 à 20). Lecture J1-B2 : 12 de base, plus une composante croissante de l'écart entre la
+    majorité et le décompte prévu médian (0 à jeu.capital_politique.cout_49_3_plafond − base), forme en annexe
+    §2.4, valeur de pente par politologue. Le risque de censure est affiché à part, il n'est pas un coût.
+
+- id: jeu.capital_politique.cout_49_3_plafond
+  libelle: Coût maximal du recours au 49.3 (base plus composante de voix manquantes)
+  unite: capital_politique
+  centrale: 20
+  basse: 20
+  haute: 20
+  distribution: fixe
+  domaine_validite: Entier > jeu.capital_politique.cout_49_3_base
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: design.md §6.1.
+
+- id: jeu.parlement.recours_49_3_par_texte
+  libelle: Nombre maximal de recours au 49.3 sur un même texte (texte budgétaire compris)
+  unite: entier
+  centrale: 1
+  basse: 1
+  haute: 1
+  distribution: fixe
+  domaine_validite: Entier = 1 au J1
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    Simplification de jeu (ADR 0004, partie 3, point 11 ; institutions-fr, ligne 3c) : en droit, le 49.3 peut
+    être engagé sur chaque partie et à chaque lecture d'un texte financier. Infobulle : « Dans la réalité, le
+    49.3 peut être utilisé plusieurs fois sur les différentes parties du budget. »
+
+- id: jeu.parlement.recours_49_3_texte_ordinaire_par_session
+  libelle: Nombre de recours au 49.3 permis par session pour les textes ordinaires (les lois de finances n'y sont pas soumises)
+  unite: entier
+  centrale: 1
+  basse: 1
+  haute: 1
+  distribution: fixe
+  domaine_validite: Entier = 1 (article 49, alinéa 3, de la Constitution)
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    Règle de droit (institutions-fr, ligne 1d), à migrer vers rules/institutions/ quand l'article aura été
+    relevé ; gardée ici en attendant. La session ordinaire (octobre à juin) et la session extraordinaire de
+    juillet ont chacune leur quota : simplification à relever (annexe §3.2). Bandeau : « Il reste un 49.3 pour
+    un texte ordinaire cette session. »
+
+- id: jeu.capital_politique.cout_session_extraordinaire
+  libelle: Coût de l'ouverture de la session extraordinaire de juillet (ouvre une place à l'ordre du jour)
+  unite: capital_politique
+  centrale: 5
+  basse: 5
+  haute: 5
+  distribution: fixe
+  domaine_validite: Entier ≥ 0
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    design.md §6.1. Règle J1-B2 : payé avec le dépôt du premier texte de la session, dans le même prix
+    (bandeau unique, coût affiché = coût payé), accepté par directeur-jeu ; annexe §3.4. Infobulle
+    « Simplification de jeu » : « Dans la réalité, elle peut être convoquée à d'autres dates ; le jeu l'ouvre en
+    juillet. »
+
+- id: jeu.capital_politique.cout_noeud_racine
+  libelle: Coût de déblocage d'un nœud de rang racine (toutes les voies et l'arbre commun)
+  unite: capital_politique
+  centrale: 8
+  basse: 8
+  haute: 8
+  distribution: fixe
+  domaine_validite: Entier > 0 ; racine < intermédiaire < profond ; commun à tous les arbres (design §7, règle 3)
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: 'design.md §6.1 et §7. Équilibrage : échelle commune seulement, jamais nœud par nœud (§13.3).'
+
+- id: jeu.capital_politique.cout_noeud_intermediaire
+  libelle: Coût de déblocage d'un nœud de rang intermédiaire (toutes les voies et l'arbre commun)
+  unite: capital_politique
+  centrale: 12
+  basse: 12
+  haute: 12
+  distribution: fixe
+  domaine_validite: Entier ; racine < intermédiaire < profond ; commun à tous les arbres
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: design.md §6.1 et §7.
+
+- id: jeu.capital_politique.cout_noeud_profond
+  libelle: Coût de déblocage d'un nœud de rang profond (toutes les voies)
+  unite: capital_politique
+  centrale: 18
+  basse: 18
+  haute: 18
+  distribution: fixe
+  domaine_validite: Entier ; racine < intermédiaire < profond ; commun à tous les arbres
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: design.md §6.1 et §7.
+
+- id: jeu.capital_politique.plafond_apres_censure
+  libelle: Capital politique maximal après l'adoption d'une motion de censure (le capital devient le minimum de sa valeur et de ce plafond)
+  unite: capital_politique
+  centrale: 20
+  basse: 20
+  haute: 20
+  distribution: fixe
+  domaine_validite: Entier entre jeu.capital_politique.plancher et jeu.capital_politique.depart
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    design.md §12.2 (« le capital politique tombe à un plancher »). Règle J1-B2 : min(capital, 20), jamais une
+    hausse, pour qu'une censure provoquée ne fabrique pas de capital (R4). 20 laisse possible un texte budgétaire
+    de reprise peu contesté, pas un nouveau 49.3 sans gains préalables. Règle acceptée par directeur-jeu ;
+    institutions-fr la classe « choix de jeu ». Affichée à l'avance dans le bandeau de tout 49.3 (annexe §6.3).
+
+# ---------------------------------------------------------------------------------- Capacité administrative
+- id: jeu.capacite_administrative.depart
+  libelle: Capacité administrative au lancement (points de dispositifs nouveaux que l'État peut mettre en place en même temps)
+  unite: capacite_administrative
+  centrale: 6
+  basse: 6
+  haute: 6
+  distribution: fixe
+  domaine_validite: Entier ≥ jeu.capacite_administrative.occupation_circuit_nouveau
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    design.md §6.2 (10). Essai 2 de J1-B2 : 6, orientation 4 du directeur de jeu (annexe §9.3). Avec 10, la
+    jauge restait presque vide pendant la première année. Avec 6, un joueur engagé dans une voie, quelle
+    qu'elle soit, rencontre une file d'attente pendant la deuxième année. La capacité ne se consomme pas : elle
+    s'occupe et se libère. game-designer-equilibrage l'ajustera ; l'écart publié du design §9.4 (8 points de
+    mise en œuvre contre 4) pèse davantage avec 6, et R1 et R2 par voie diront s'il faut changer l'échelle
+    commune (0, 2, 4), jamais un nœud.
+
+- id: jeu.capacite_administrative.gain_noeud
+  libelle: Capacité ajoutée par chacun des nœuds C3 (numérisation) et C4 (recrutement) de l'arbre commun
+  unite: capacite_administrative
+  centrale: 3
+  basse: 3
+  haute: 3
+  distribution: fixe
+  domaine_validite: Entier > 0 ; la même valeur pour C3 et C4 (même capacité, chemins différents, design §8)
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    design.md §6.2 et §8. Seule source de capacité au J1. La dépense réelle de C3 et C4 passe par le moteur
+    (investissement public, emploi public), pas par ce fichier.
+
+- id: jeu.capacite_administrative.delai_gain_c3_mois
+  libelle: Délai entre le déblocage de C3 et l'arrivée de sa capacité
+  unite: mois
+  centrale: 12
+  basse: 12
+  haute: 12
+  distribution: fixe
+  domaine_validite: Entier ≥ délai de préparation d'un nœud racine
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: 'design.md §8 (C3 : capacité 12 mois après le déblocage, payée une fois).'
+
+- id: jeu.capacite_administrative.delai_gain_c4_mois
+  libelle: Délai entre le déblocage de C4 et l'arrivée de sa capacité
+  unite: mois
+  centrale: 6
+  basse: 6
+  haute: 6
+  distribution: fixe
+  domaine_validite: Entier ≥ délai de préparation d'un nœud racine ; inférieur à jeu.capacite_administrative.delai_gain_c3_mois
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: 'design.md §8 (C4 : 6 mois, mais dépense récurrente).'
+
+- id: jeu.capacite_administrative.plafond
+  libelle: Plafond de la capacité administrative au J1 (départ plus C3 plus C4)
+  unite: capacite_administrative
+  centrale: 12
+  basse: 12
+  haute: 12
+  distribution: fixe
+  domaine_validite: 'Entier ; égal à depart + 2 × gain_noeud (contrôle de cohérence au chargement)'
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: 'design.md §6.2 (16). Essai 2 de J1-B2 : 12 = 6 + 3 + 3 (orientation 4 du directeur de jeu).'
+
+- id: jeu.capacite_administrative.occupation_reglage
+  libelle: Occupation d'un instrument qui modifie taux, montants, seuils, durées ou dates d'un dispositif existant
+  unite: capacite_administrative
+  centrale: 0
+  basse: 0
+  haute: 0
+  distribution: fixe
+  domaine_validite: Entier ≥ 0 ; reglage ≤ regle_nouvelle ≤ circuit_nouveau ; critère unique pour tous les instruments
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: design.md §6.2, critère unique. Les leviers de base et les deux textes de juillet relèvent de ce cas.
+
+- id: jeu.capacite_administrative.occupation_regle_nouvelle
+  libelle: Occupation d'un instrument qui ajoute une règle ou une catégorie nouvelle à un dispositif existant
+  unite: capacite_administrative
+  centrale: 2
+  basse: 2
+  haute: 2
+  distribution: fixe
+  domaine_validite: Entier ; reglage ≤ regle_nouvelle ≤ circuit_nouveau
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: design.md §6.2.
+
+- id: jeu.capacite_administrative.occupation_circuit_nouveau
+  libelle: Occupation d'un instrument qui crée un dispositif avec un circuit de gestion nouveau
+  unite: capacite_administrative
+  centrale: 4
+  basse: 4
+  haute: 4
+  distribution: fixe
+  domaine_validite: Entier ; reglage ≤ regle_nouvelle ≤ circuit_nouveau ; ≤ jeu.capacite_administrative.depart
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: design.md §6.2.
+
+- id: jeu.capacite_administrative.occupation_noeud_preparation
+  libelle: Occupation de tout nœud pendant son délai de préparation
+  unite: capacite_administrative
+  centrale: 1
+  basse: 1
+  haute: 1
+  distribution: fixe
+  domaine_validite: Entier ≥ 0 ; le même pour tout nœud de tout arbre
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: design.md §6.2 et §7.
+
+- id: jeu.capacite_administrative.duree_mise_en_oeuvre_racine_mois
+  libelle: Durée d'occupation de la capacité par un instrument d'un nœud racine pendant sa mise en œuvre
+  unite: mois
+  centrale: 3
+  basse: 3
+  haute: 3
+  distribution: fixe
+  domaine_validite: Entier > 0 ; racine < intermédiaire < profond ; commun à tous les arbres
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    design.md §6.2 (3, 6 ou 9 mois selon le rang). Un levier de base qui occupe de la capacité (aucun au J1 :
+    tous relèvent de « réglage ») suivrait la durée racine (règle J1-B2, annexe §2.6).
+
+- id: jeu.capacite_administrative.duree_mise_en_oeuvre_intermediaire_mois
+  libelle: Durée d'occupation de la capacité par un instrument d'un nœud intermédiaire pendant sa mise en œuvre
+  unite: mois
+  centrale: 6
+  basse: 6
+  haute: 6
+  distribution: fixe
+  domaine_validite: Entier ; racine < intermédiaire < profond
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: design.md §6.2.
+
+- id: jeu.capacite_administrative.duree_mise_en_oeuvre_profond_mois
+  libelle: Durée d'occupation de la capacité par un instrument d'un nœud profond pendant sa mise en œuvre
+  unite: mois
+  centrale: 9
+  basse: 9
+  haute: 9
+  distribution: fixe
+  domaine_validite: Entier ; racine < intermédiaire < profond
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: design.md §6.2.
+
+# -------------------------------------------------------------------- Places à l'ordre du jour (temps parlementaire)
+- id: jeu.places_ordre_du_jour.session_ordinaire
+  libelle: Places pour les textes ordinaires en navette en même temps pendant la session ordinaire (octobre à juin)
+  unite: places_ordre_du_jour
+  centrale: 2
+  basse: 2
+  haute: 2
+  distribution: fixe
+  domaine_validite: Entier ≥ 1 ; aucun nœud ne l'augmente (design §6.3)
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    design.md §6.3. Tout texte de loi hors budget annuel déposé en session ordinaire (loi de finances
+    rectificative ou texte ordinaire) prend l'une de ces places (annexe §3.1).
+
+- id: jeu.places_ordre_du_jour.texte_budgetaire
+  libelle: Place réservée au texte budgétaire, hors des places ordinaires, du dépôt à l'adoption
+  unite: places_ordre_du_jour
+  centrale: 1
+  basse: 1
+  haute: 1
+  distribution: fixe
+  domaine_validite: Entier = 1
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: design.md §6.3. Sert aussi au texte budgétaire de reprise après une loi spéciale sur le budget de l'État (annexe §6.1).
+
+- id: jeu.places_ordre_du_jour.session_extraordinaire
+  libelle: Places ouvertes par la session extraordinaire de juillet
+  unite: places_ordre_du_jour
+  centrale: 1
+  basse: 1
+  haute: 1
+  distribution: fixe
+  domaine_validite: Entier ≥ 1
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: design.md §6.3.
+
+- id: jeu.parlement.leviers_max_texte
+  libelle: Nombre maximal de leviers ou d'instruments dans un texte de loi hors budget annuel (loi de finances rectificative ou texte ordinaire)
+  unite: entier
+  centrale: 3
+  basse: 3
+  haute: 3
+  distribution: fixe
+  domaine_validite: Entier ≥ 1 ; ne s'applique pas au texte budgétaire (mesures financières seulement, règle des cavaliers)
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: design.md §6.3. Un retrait compte comme un levier.
+
+- id: jeu.parlement.duree_texte_loi_base_mois
+  libelle: Durée d'examen d'un texte de loi à un levier, hors session extraordinaire et hors crise K1 (mois de séance du dépôt au vote)
+  unite: mois
+  centrale: 2
+  basse: 2
+  haute: 2
+  distribution: fixe
+  domaine_validite: Entier ≥ 1 ; seuls les mois de séance comptent (annexe §3.3)
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    design.md §6.3 (2 à 4 mois). Durée = base + (leviers − 1) × duree_par_levier_supplementaire, soit 2, 3 ou
+    4 mois pour 1, 2 ou 3 leviers, quel que soit le type calculé du texte (loi de finances rectificative ou texte
+    ordinaire) : essai 2 de J1-B2, correction 1 du directeur de jeu (le texte rectificatif ne doit plus dominer).
+    Arbitrage : un texte large passe plus lentement ; plusieurs petits textes coûtent plusieurs coûts de base et
+    plusieurs places. Infobulle : « La durée est un ordre de grandeur de jeu. »
+
+- id: jeu.parlement.duree_par_levier_supplementaire_mois
+  libelle: Allongement de l'examen d'un texte de loi par levier au-delà du premier (hors session extraordinaire et crise K1)
+  unite: mois
+  centrale: 1
+  basse: 1
+  haute: 1
+  distribution: fixe
+  domaine_validite: Entier ≥ 0
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: Annexe §3.3.
+
+- id: jeu.parlement.duree_texte_court_mois
+  libelle: Durée d'examen d'un texte de loi en session extraordinaire de juillet ou pendant le compte à rebours d'une crise K1
+  unite: mois
+  centrale: 1
+  basse: 1
+  haute: 1
+  distribution: fixe
+  domaine_validite: Entier ≥ 1 ; strictement inférieur à jeu.parlement.duree_texte_loi_base_mois
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    Essai 2 de J1-B2 (correction 1 du directeur de jeu) : la durée d'un mois ne vaut qu'en session
+    extraordinaire de juillet et pendant le compte à rebours de K1 ; partout ailleurs, la règle de
+    duree_texte_loi_base_mois. Déposé au mois m, voté au pas qui clôt le mois m, résultat visible au premier
+    écran du mois m + 1 : le texte de juillet 2027 est voté fin juillet, son résultat s'affiche en août.
+    Remplace duree_texte_rectificatif_mois. Infobulle : « La durée est un ordre de grandeur de jeu. »
+
+- id: jeu.parlement.duree_texte_budgetaire_reprise_mois
+  libelle: Durée d'examen du texte budgétaire de reprise déposé après une loi spéciale sur le budget de l'État
+  unite: mois
+  centrale: 2
+  basse: 2
+  haute: 2
+  distribution: fixe
+  domaine_validite: Entier ≥ 1
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    Règle J1-B2 (annexe §6.1) : un mois pour les demandes des groupes, un mois pour le vote ou le 49.3.
+    Simplification acceptable selon institutions-fr (ligne 4e ; environ 2 mois en 2025). Infobulle : « La durée
+    est un ordre de grandeur de jeu. »
+
+- id: jeu.parlement.mois_sans_depot_apres_censure
+  libelle: Nombre de mois pendant lesquels aucun texte ne peut être déposé après l'adoption d'une motion de censure
+  unite: mois
+  centrale: 1
+  basse: 1
+  haute: 1
+  distribution: fixe
+  domaine_validite: Entier ≥ 0
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    design.md §12.2 (« aucun texte ne peut être déposé le mois suivant »). Refus HORS_CALENDRIER. Infobulle
+    (institutions-fr, ligne 6d) : « Ce délai représente la formation du nouveau Gouvernement. »
+
+# ----------------------------------------------------------------------------------- Objectifs de lancement
+- id: jeu.objectifs.nombre_max
+  libelle: Nombre maximal d'objectifs de lancement que le joueur déclare
+  unite: entier
+  centrale: 2
+  basse: 2
+  haute: 2
+  distribution: fixe
+  domaine_validite: Entier ≥ 1 ; gain_objectifs_total divisible par 1 à nombre_max
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    Accepté par directeur-jeu (annexe §9.2) : même borne que les robots (playtest/criteres.yaml, 1 ou 2
+    objectifs déclarés). Forme et seuils : annexe §5. Les seuils viennent d'une campagne de calibrage
+    (game-designer-equilibrage) ; la part commune q est publiée avant tout résultat de robot de voie, et aucun
+    seuil n'est ajusté objectif par objectif (neutralité, N5).
