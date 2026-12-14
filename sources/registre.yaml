@@ -1981,7 +1981,9 @@
   verifie_le: null
   note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14). NON OUVERTE : le site de la DG Trésor coupe la connexion aux agents (deux essais, ECONNRESET) ; rien n''a été contourné. Valeurs vues
     seulement dans un extrait de moteur de recherche, à relever par un humain avec le tableau : rendement net d''un point de taux normal ≈ 7,5 Md€ (2025) ; d''un point sur tous les taux ≈ 11,4 Md€.
-    Préciser aussi le sens de « net » (net des remboursements ? net de la TVA payée par les administrations ?).'
+    Préciser aussi le sens de « net » (net des remboursements ? net de la TVA payée par les administrations ?). Fusion avec l''entrée d''econometre (J1-B10, même jour) : PDF
+    https://www.tresor.economie.gouv.fr/Articles/c462ac7f-76db-4c33-9bb3-dcc6886ed898/files/f4d0d1ac-fc61-4cf3-ab3f-094385b218bd, même coupure ;
+    source primaire de fipeco-tva-2026 (p. 3) ; auteur à vérifier.'
   auteurs: DG Trésor
   annee: 2025
 - id: bofip-boi-tva-liq-20
@@ -2280,18 +2282,6 @@
     de 11,5 Md€. » Source secondaire de tresor-eco-371-tva-2025. Sert au contrôle RDT-TVA-NORMAL.'
   auteurs: Ecalle
   annee: 2026
-- id: tresor-eco-371-tva-2025
-  titre: Analyse de la composition des recettes de TVA (Trésor-Éco n° 371, septembre 2025)
-  url: https://www.tresor.economie.gouv.fr/Articles/2025/09/25/analyse-de-la-composition-des-recettes-de-tva
-  type: rapport
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'NON OUVERT par econometre le 2026-12-14 (tâche J1-B10) : la page et le PDF (https://www.tresor.economie.gouv.fr/Articles/c462ac7f-76db-4c33-9bb3-dcc6886ed898/files/f4d0d1ac-fc61-4cf3-ab3f-094385b218bd)
-    répondent par une coupure de connexion. Un extrait de moteur de recherche attribue à la note un rendement net d''un point de tous les taux de 11,4 Md€ en 2025 et environ 7,5 Md€ pour le taux de 20 %
-    (graphique) : valeurs à relever dans le document. Source primaire de fipeco-tva-2026 (p. 3). Auteur cité par l''extrait : M. Gesta (à vérifier).'
-  auteurs: Direction générale du Trésor
-  annee: 2025
 - id: dss-repss-financement-placss-2024
   titre: Rapport d'évaluation des politiques de sécurité sociale, annexe 1 Financement, projet de loi d'approbation des comptes de la sécurité sociale 2024
   url: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/922276/file/PLACSS%202024%20Annexe%201%20-%20REPSS%20Financement%202025.pdf
