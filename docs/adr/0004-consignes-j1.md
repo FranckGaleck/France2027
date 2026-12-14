@@ -156,3 +156,17 @@ Colonne « Actif dès J1 » de `docs/equipe.md`, par phase ; `veille` et `eco-ia
 - Vérifications sur Légifrance (CGI art. 1417 IV, articles du barème, liens JORFTEXT des lois 2025-127 et 2026-103).
 - Mesure graphique manuelle de `perf/rapport-j0.md` (facultative).
 - Budget de tokens : le J1 est estimé à 7 à 9 semaines ; une phase à la fois, avec un point d'étape à chaque PR de phase.
+
+## Partie 3 — Décisions du manager en cours de phase A (2026-12-14)
+
+1. **Budget de performance** (`50-moteur.md`, proposition de l'architecte, A4a point 18) : 20 ms au 95e centile pour
+   le pas mensuel sans l'ensemble ; 0,5 s au plus pour le pas complet avec l'ensemble ; la mémoire du groupe de Workers
+   de prévision est mesurée en B9 avant d'avoir un plafond.
+2. **Sauvegarder puis recharger avant `Terminer`, ou rejouer le même monde** : accepté comme limite connue d'un jeu
+   solo sans serveur (A4a, question 2). Aucune mesure contre ; le bilan l'indique au joueur.
+3. **Trimestres antérieurs au départ** : ce sont des scénarios (le 1er trimestre 2027 n'est pas encore publié), étiquetés
+   comme tels dans les données et dans l'interface (A4b, data-engineer et eco-macro).
+4. **Aide de l'observateur** : un événement `aide_observateur` (une touche dans la version de test) instrumente le relevé
+   de P3.
+5. **Audit de R1** : si l'audit attribue une stratégie dominante à des mécanismes sourcés, la décision revient à l'humain
+   (neutralité).

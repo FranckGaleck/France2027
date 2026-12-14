@@ -613,3 +613,610 @@ sont acceptés et écrits ici.
 
 **Conséquences.** Aucun changement de code ni d'empreinte. À la fusion du J0, le manager prévient
 `dev-moteur`, `qa`, `data-scientist` et `data-engineer` des points 1 à 3.
+
+### A4a (2026-12-14) — Contrats du moteur pour la tranche B du J1 (amende D1, D3, D5, D6, D8, D9, D10, D12, D16 ; complète A1-4, A2, A3-1)
+
+**Contexte.** Plan du J1, phase A, point 4 (`docs/adr/0004-consignes-j1.md`, partie 2), fiche `JEU-001` (section
+« Contrat pour A4a », points 1 à 10), `docs/spec/design.md` révision 3 (§6.4.2, §6.4.3, §8, §11.1, §12.1),
+mesures de `perf/rapport-j0.md`. Lecteurs : `dev-moteur` (B3), `dev-interface` (B4), `qa` (B8), `dev-perf` (B9),
+`econometre` (JEU-001), `game-designer-systemes` (B2), `politologue` (B1), `data-engineer`. Chaque décision donne
+l'option retenue, sa raison, ce qui la rendrait caduque et le moment où elle est codée (B3, B4, C ou D). Ce qui
+relève d'A4b est seulement signalé (section 20). Les noms de types et de fonctions sont des contrats, sauf mention
+« indicatif ».
+
+#### 1. Calendrier (amende D16 ; B3)
+
+- `Etat.mois = k` (`Mois`, `u32`) compte les mois simulés. Le pas `k → k+1` simule le **mois de jeu k+1** ; le
+  mois de jeu 1 est le mois de départ. L'état d'indice k est donc « le début du mois de jeu k+1 » : c'est ce que
+  l'interface affiche, et les commandes appliquées à l'indice k sont les décisions de ce mois.
+- La date de départ est un paramètre de nature `jeu` en deux scalaires (D8) : `jeu.calendrier.depart_annee`
+  (2027) et `jeu.calendrier.depart_mois` (6), unité `entier` (point 14), `hypothese_de_jeu`, inscrits par
+  `game-designer-systemes` (B2). Ils sont lus à la création, contrôlés (mois de 1 à 12, année de 2000 à 2100,
+  sinon `DonneesInvalides`) et copiés dans `Etat.calendrier`. Aucune date n'est écrite dans `web/`.
+- `f27_core::calendrier` (nouveau module) : `MoisCivil { annee: u16, mois: u8 }`, `TrimestreCivil { annee: u16,
+  trimestre: u8 }` (1 à 4, trimestres civils), `mois_civil(depart, numero_mois_de_jeu)`, `trimestre_de(MoisCivil)`,
+  `rang_dans_trimestre(MoisCivil) -> u8` (1, 2 ou 3). Entiers seulement.
+- Conséquences, avec juin 2027 : l'indice 0 est l'écran de lancement et le début de juin ; l'indice 12 est la fin
+  de mai 2028 et le début de juin 2028, où s'ouvre le bilan d'étape (design §11.1) ; une partie du J1 s'arrête à
+  l'indice 36.
+- **Mois de résultats** : le premier mois de chaque trimestre civil (janvier, avril, juillet, octobre). C'est une
+  règle du calendrier, pas une liste en paramètre : `jeu.publication.mois_resultats` disparaît de JEU-001 et
+  `jeu.publication.delai_trimestres` vaut 1 et seulement 1 au J1 (tout autre valeur est refusée au chargement).
+- **Pourquoi** : un seul indice entier dans l'état, une seule conversion vers la date, et la date de départ
+  réglable sans toucher au code. **Caduque si** le jeu passe à un pas plus fin que le mois (calendrier au jour de
+  `50-moteur.md`) : nouvel amendement.
+
+#### 2. Trimestre agrégé des trois mois (B3 pour le cadre, C pour le contenu)
+
+- L'économie réelle se calcule **une fois par trimestre civil**, dans le pas qui simule le troisième mois du
+  trimestre, par une fonction pure unique `trimestre(…)` de `f27-econ` (signature détaillée par A4b). Ses entrées
+  législatives sont les **trois législations mensuelles** du trimestre, chacune de poids 1/3 : la microsimulation
+  est évaluée une fois par législation distincte (le plus souvent une seule) et la moyenne pondérée est faite
+  dans l'ordre des mois.
+- Les législations mensuelles du trimestre en cours se lisent dans `Etat.historique` (section 16 du point 3,
+  publique) : législation initiale, puis changements datés. Il n'y a pas d'accumulateur législatif privé.
+  `EconomieReelle` ne garde que des valeurs réelles (par exemple des flux mensuels réels, si une fiche en
+  déclare).
+- Trimestre de départ : si le mois de départ n'est pas le premier de son trimestre, les mois antérieurs (avril et
+  mai 2027) comptent dans le trimestre avec la législation initiale. Le 2e trimestre 2027 est donc
+  calculé avec le monde caché au pas `0 → 1`, et il est publié à l'indice 1 (juillet 2027), comme le veut le
+  design §11.1.
+- **La même fonction `trimestre`** sert à l'économie réelle (monde caché, chocs réels) et à chaque membre de
+  l'ensemble (paramètres du membre, chocs du membre) : il y a un seul moteur, et l'écart entre réalité et
+  prévision ne vient que des paramètres et des chocs.
+- **Pourquoi** : changer une loi le dernier mois d'un trimestre ne pèse que pour un tiers de ce trimestre. Il n'y
+  a donc pas d'effet de bord au changement de trimestre à exploiter, dans un sens comme dans l'autre. Le coût
+  reste celui d'un trimestre. **Caduque si** un mécanisme validé exige une dynamique mensuelle de l'économie réelle
+  (par exemple une crise de liquidité au mois) : la fiche le dit, et un amendement change ce point.
+- L'opinion reste mensuelle (`POL-`). Elle lit le dernier trimestre réel clos et l'effet mécanique du mois
+  (sorties de FIS-001 pour la législation du mois). Le détail relève de `POL-` et d'A4b.
+
+#### 3. `Etat` v2 : sections, ordre et propriétaires (amende D3 et D8 ; JEU-001, point 1 ; B3)
+
+L'ordre des sections ci-dessous est **gelé**. Une section nouvelle, une section déplacée ou des données qui
+changent de section exigent un amendement. À l'intérieur d'une section, son propriétaire ajoute des champs **à la
+fin** selon sa fiche validée : c'est un changement de disposition, qui suit la règle de version du point 15 mais
+n'exige pas d'amendement.
+
+| # | Champ | Type (crate) | Contenu | Propriétaire, moment |
+| --- | --- | --- | --- | --- |
+| 1 | `mois` | `Mois` (core) | Mois simulés | — |
+| 2 | `graine` | `Graine` (core) | 40 bits | — |
+| 3 | `flux` | `FluxAleatoires` (core) | États séquentiels des flux de `flux::NOMS` (point 5) | — |
+| 4 | `legislation` | `TableParametres` (api) | Nature `legal` en vigueur ce mois | D8, A1 |
+| 5 | `reglages` | `TableParametres` (api) | Nature `jeu`, et nature `monde` à distribution `fixe` (valeurs connues de tous) | Renommage de l'ancien `monde` |
+| 6 | `calendrier` | `Calendrier` (core) | `depart: MoisCivil` | Point 1 |
+| 7 | `monde_cache` | `MondeCache` (api, champs privés) | `ids`, `z*` et `θ*` des paramètres `monde` tirés (point 6) | JEU-001 ; lecture réservée (point 4) |
+| 8 | `population` | `Population` (api) | Inchangé | D3 |
+| 9 | `sorties` | `Sorties` (api) | Sorties de FIS-001 du mois | D3, A3 |
+| 10 | `economie` | `EconomieReelle` (api, champs privés) | Trimestres réels `y*`, état macro réel, flux mensuels réels déclarés par une fiche | B3 : liste vide ; A4b : contenu macro |
+| 11 | `publications` | `Publications` (conseil) | Historique initial, millésimes `y⁽¹⁾` et `y⁽²⁾` avec leur mois, estimations provisoires `ê`, état publié de départ des conseillers | JEU-001 |
+| 12 | `conseillers` | `Conseillers` (conseil) | `μ`, `Σ` (triangle inférieur), membres `z_m`, `revision: u32`, projections du trimestre en cours par membre | JEU-001 |
+| 13 | `etudes` | `Etudes` (conseil) | `en_cours`, `rendues`, `rangs` (liste triée par question) | JEU-001 |
+| 14 | `ressources` | `Ressources` (api) | Capital politique, occupations de la capacité, places à l'ordre du jour (point 14) | B3 ; valeurs par B2 |
+| 15 | `parlement` | `Parlement` (api) | File parlementaire minimale : textes déposés, étape, dates, calendrier d'application des textes adoptés | B3 ; `institutions-fr` |
+| 16 | `historique` | `Historique` (api) | Changements de législation en vigueur, par mois : `Vec<(Mois, Vec<(id, valeur)>)>` | B3 ; sert au bilan (point 13) |
+| 17 | `opinion` | `Opinion` (api, puis `polit`) | Variables d'état du bloc opinion | `POL-` (B1, C) |
+| 18 | `arbres` | `Arbres` (api) | Nœuds débloqués, en préparation, drapeaux C1 et C2 | Phase D |
+| 19 | `decrets` | `Decrets` (api) | Cartes affichées, options, choix | Phase D |
+| 20 | `crises` | `Crises` (api) | Comptes à rebours, issues, défaite | Phase D |
+| 21 | `lancement` | `Lancement` (api) | Famille et objectifs choisis à l'indice 0 | Phase D |
+
+- Les sections 17 à 21 existent dès la v2, vides (une structure vide ne prend aucun octet en postcard). Le code
+  de la phase D les **remplit** et ne crée aucune autre section : c'est la condition posée au plan.
+- Règles de D3 inchangées : ni `HashMap` ni `HashSet`, entiers de taille explicite, aucun `f64` nu. Les réels
+  latents (`z`, `μ`, `Σ`) sont des `Ratio`.
+- **Pourquoi** : le monde caché et l'économie réelle non publiée sont isolés dans deux sections à champs privés.
+  Les valeurs que tout le monde connaît (`reglages`) restent lisibles par les conseillers. Les sections réservées
+  évitent les conflits de disposition entre les phases C et D. **Caduque si** la taille de la sauvegarde dépasse
+  1 Mo : on sortirait alors du stockage les membres et les projections, recalculables (point 6).
+
+#### 4. Aveuglement imposé par les crates et les types (amende D1 ; JEU-001, point 3 ; B3)
+
+- Nouvelle crate **`crates/conseil`** (`f27-conseil`, `f27_conseil`), dépendant de `core` et `econ`, et plus tard
+  de `polit` si cette crate est créée. Elle contient l'ensemble (tirage, retirage, mises à jour bayésiennes des
+  études et de C2), les estimations provisoires, la prévision par membre et l'agrégation. `f27-api` dépend de
+  `f27-conseil`. **Cargo interdit les cycles** : `f27-conseil` ne peut donc ni nommer `Etat`, ni `MondeCache`,
+  ni `EconomieReelle`.
+- `MondeCache` et `EconomieReelle` sont définis **uniquement** dans `f27-api`, avec des champs privés. On ne lit
+  leur contenu que dans le module `api::reel`, qui regroupe le pas réel, la publication (économie et, plus tard,
+  sondages de `POL-`), le signal des études et la révélation. C'est la liste fermée des lecteurs de JEU-001
+  (règle d'aveuglement, points 2 et 3). Les accesseurs sont `pub(in crate::reel)`.
+- `api::vue` contient la **seule** fonction qui construit les entrées des conseillers à partir de l'état :
+  `contexte_prevision(&Etat) -> ContextePrevision`. Elle copie les sections 1, 2, 4, 5, 6, 8, 11, 12, 13 et 16,
+  la partie publique de 14 et 15, et la base législative connue (lois adoptées et leur calendrier d'application). Elle ne
+  lit jamais les sections 7 et 10. C'est le point de revue unique.
+- **Ce que voit l'hôte.** Toute fonction de lecture exposée par les liaisons est classée **publique** ou
+  **réelle**. Une lecture publique ne dépend pas du monde caché (effet mécanique, prévisions), ou n'en dépend
+  qu'à travers une **observation** qu'une fiche prévoit et que le pas a déjà rangée dans l'état : publications,
+  sondages de `POL-`, ressources, études rendues. Une lecture réelle (variables réelles non publiées, `θ*`) n'est servie qu'après
+  `Terminer` (point 13) ou par l'accès de test Python. `agregats_territoires`, `agregat_national` et
+  `sorties_foyers` restent publics tant qu'ils ne portent que l'effet mécanique de FIS-001. Une colonne qui
+  dépendrait du monde caché les rendrait réels : leur fiche doit le dire, et l'interface passerait alors par une
+  publication.
+- Accès de test : `#[cfg(any(test, feature = "acces-test"))]`
+  `api::reel::test::remplacer_monde_cache(&mut Etat, z: &[f64])` et `remplacer_economie(...)`. La liaison
+  WASM n'active jamais `acces-test`. La liaison Python l'active (configuration maturin) et expose
+  `Partie.acces_test_monde_cache()`, réservé aux tests et à l'analyse après partie. Un contrôle textuel de
+  `make check` refuse tout appel à `acces_test` sous `playtest/robots/`. Les robots ne reçoivent que
+  `vue_joueur()` (JSON) et rendent des commandes ; c'est le harnais qui détient la `Partie`.
+- **Pourquoi** : la frontière d'une crate est vérifiée par le compilateur et ne coûte qu'un `Cargo.toml`. Une
+  simple règle de visibilité de module laisserait passer `&Etat` en argument. **Caduque si** l'économie des
+  membres demandait des variables réelles non observables : ce serait une faute de modèle, pas un motif pour
+  ouvrir la frontière. L'état de départ des membres ne contient que des variables observables (A4b).
+
+#### 5. Flux et tirages indexés (amende D5 ; JEU-001, point 2 ; B3)
+
+- `flux::NOMS` devient `["monde", "evenements", "banc.libm", "chocs", "estimation", "ensemble"]` (ajout en fin
+  seulement). Les états séquentiels des trois nouveaux noms existent dans `Etat.flux` mais ne servent pas.
+- **Tirage indexé** (`f27_core::alea::tirage_indexe(graine, nom_flux, cle: &Cle) -> Xoshiro256pp`). Le
+  sous-générateur est amorcé par BLAKE3 en dérivation de clé, avec le contexte
+  `"france2027 2026-12 tirage indexe"`, sur `graine.to_le_bytes()` ‖ nom du flux en UTF-8 ‖ `0x00` ‖
+  `postcard(cle)`. Les 32 octets donnent l'état du xoshiro256++ (comme D5). Pour une clé, on consomme les valeurs
+  dans un ordre fixé par la fonction appelante. `Cle` est une énumération postcard dont les variantes ne
+  s'ajoutent qu'en fin, et dont les identifiants sont des **chaînes stables**, pas des indices de liste :
+
+  | Variante (indicatif pour les noms de champs) | Flux | Usage |
+  | --- | --- | --- |
+  | `Epsilon { parametre: String }` | `monde` | `ε_j` du monde caché |
+  | `Choc { t: TrimestreCivil, type_choc: String }` | `chocs` | Chocs réels |
+  | `ChocMembre { m: u16, t: TrimestreCivil, type_choc: String }` | `ensemble` | Chocs propres au membre m, de même loi que les chocs réels |
+  | `Membres { revision: u32, parametre: String }` | `ensemble` | Permutation et uniformes de l'hypercube latin pour le paramètre |
+  | `Provisoire { variable: String, t: TrimestreCivil, n: u8 }` | `estimation` | Bruit de `ê` |
+  | `Revision { variable: String, t: TrimestreCivil }` | `estimation` | Bruit de `y⁽¹⁾` |
+  | `Etude { question: String, rang: u32, parametre: String }` | `estimation` | Bruit du signal |
+  | `Evenement { id: String, mois: u32 }` | `evenements` | Réservé à la phase D (décrets, crises) |
+
+- Le monde caché, les chocs réels et tous les tirages de JEU-001 sont **indexés**, sans exception. Pas de flux
+  `etudes` séparé : l'espace de clés suffit (variante acceptée par JEU-001). Les flux séquentiels ne servent plus
+  qu'au banc `libm`.
+- Uniformes : `uniforme_ouverte(x) = ((x >> 11) + 0,5) × 2⁻⁵³`, dans ]0, 1[ et jamais 0. Normale : `N = Φ⁻¹(u)`,
+  une uniforme par tirage (point 7), sans méthode de rejet ni Box-Muller. Entier borné : `(x as u128 × n) >> 64`.
+- **Pourquoi** : le bruit ne dépend ni des commandes ni de l'ordre des actions (même terme pour une mesure, la
+  mesure opposée ou rien) ; relancer une étude rend le même signal ; ajouter une variable, un type de choc ou un
+  paramètre ne décale aucun autre tirage ; le robot « statu quo » voit les mêmes chocs que le joueur (bilan,
+  design §12). Le coût est d'un BLAKE3 par clé, environ 2 000 clés par prévision, moins d'une milliseconde.
+  **Caduque si** un mécanisme a besoin d'un processus aléatoire dont l'état dépend du chemin. Il prendrait une clé
+  par pas, sans flux séquentiel ; on ne rouvrirait les flux séquentiels que par amendement.
+
+#### 6. Monde caché et loi des conseillers (JEU-001, points 1 et 6 ; B3)
+
+- `P` = paramètres de nature `monde` à distribution non `fixe` présents dans `params.json`, triés par `id`. Les 12
+  paramètres actuels y entrent, même ceux qu'aucun mécanisme n'utilise encore : c'est sans effet, et les questions
+  d'étude sont listées à part dans JEU-001.
+- Création : `ε_j = N(Epsilon{id_j})`, `z* = L ε` avec `L Lᵀ = C`. On prend `C = I` tant qu'A4b n'a pas fixé les
+  corrélations par école. Puis `θ*_j = F_j⁻¹(Φ(z*_j))`.
+- Loi des conseillers : `μ` (P réels) et `Σ` **dense**, rangée en triangle inférieur par lignes, soit
+  `P(P+1)/2` réels. Au départ, `μ = 0` et `Σ = C`. Après une mise à jour, on recalcule seulement le triangle
+  inférieur : la symétrie tient par construction. Si Cholesky rencontre un pivot `≤ 0`, l'erreur est
+  `ErreurMoteur::CalculNumerique` (nouvelle variante) : c'est un bogue de modèle, sans repli silencieux.
+- Membres : pour chaque paramètre j, on tire la permutation `π_j` (Fisher-Yates) et `M` uniformes avec la clé
+  `Membres{revision, id_j}`. Ensuite `n_{m,j} = Φ⁻¹((π_j(m) − 1 + U_{m,j}) / M)` et `z_m = μ + L_Σ n_m`.
+  **Pas d'Iman-Conover au J1** : la corrélation vient de la transformation linéaire, et le test de couverture de
+  JEU-001 juge le résultat. L'ajouter plus tard changerait les tirages, donc la version de format. Les membres
+  sont **stockés** dans l'état (`M × P` réels), pour qu'une divergence de Cholesky entre hôtes se voie dans
+  l'empreinte dès le pas où elle apparaît.
+- Taille : pour `P = 150`, `Σ` pèse 11 325 réels (91 Ko) et les membres 4 500 réels (36 Ko). Avec la sauvegarde
+  de 196 Ko mesurée au J0, on reste sous 1 Mo. **Caduque si** `P > 150` ou si la sauvegarde dépasse 800 Ko : on
+  passerait alors à `μ` plus un journal de mises à jour de rang faible (préférence de JEU-001), par amendement.
+- `F_j⁻¹` au J1 : loi triangulaire (min = `basse`, mode = `centrale`, max = `haute`), forme fermée avec `sqrt` ;
+  loi uniforme sur [`basse`, `haute`]. La loi normale tronquée attend la convention de son écart-type, que le
+  schéma ne porte pas (A4b, avec `econometre`). Tant qu'elle n'est pas fixée, un paramètre `normale_tronquee` dans
+  `P` est refusé au chargement (`DonneesInvalides`).
+
+#### 7. Fonctions mathématiques déterministes (amende D6 ; JEU-001, point 7 ; B3)
+
+- `f27_core::math` ajoute `erfc` (de `libm`, version épinglée inchangée), `phi(x) = 0,5 × erfc(−x / √2)` et
+  `phi_inv(p)` (Wichura AS 241, PPND16 : polynômes rationnels, `ln` de `libm` et `sqrt`, précision relative
+  d'environ 1e-16). `phi_inv` refuse `p ∉ ]0, 1[` avec `CalculNumerique`.
+- `f27_core::lois` : `quantile_triangulaire`, `quantile_uniforme` (et la normale tronquée en A4b).
+- `f27_core::algebre` : Cholesky sur le triangle inférieur rangé (boucles dans l'ordre des lignes, sommes
+  internes avec `somme_ordonnee`) ; produits matrice-vecteur dans l'ordre des indices.
+- `f27_core::stats` : quantile empirique de type 7, sur un tri par `(valeur.total_cmp, m)`. Les clés sont toutes
+  distinctes, donc le résultat ne dépend pas de l'algorithme de tri.
+- Banc : `banc_libm()` reste **inchangé**, pour que sa référence du J0 reste valable. Un nouveau `banc_math()`
+  calcule `erfc`, `phi`, `phi_inv`, les deux quantiles et un Cholesky sur des matrices fixées, avec une empreinte
+  propre, comparée entre les six hôtes de `banc_j0.json` (A3-2).
+- **Pourquoi** : l'inversion ne demande qu'une uniforme par normale, ce qui est nécessaire à l'hypercube latin et
+  au test du miroir des études ; AS 241 n'emploie que des opérations exactes en IEEE 754, plus `ln` de `libm`.
+  **Caduque si** `banc_math` diverge entre hôtes : la condition de révision 2 de l'ADR 0001 s'appliquerait.
+
+#### 8. Ordre de `pas_mensuel` (amende D10 ; JEU-001, point 4 ; B3, rempli en C et D)
+
+Pas `k → k+1`, qui simule le mois de jeu k+1, de date `d` et de trimestre `t` :
+
+1. refus si la partie est terminée (`ErreurMoteur::PartieTerminee`, nouvelle variante) ;
+2. **commandes validées**, dans l'ordre du journal : débit exact des `Prix` (point 10), dépôts dans la file
+   parlementaire, `LancerEtude` (rang et mois de rendu fixés), effets immédiats (décrets en phase D, commande de
+   banc `FixerParametreLegal`) ;
+3. **calendrier et Parlement** : avancement des procédures ; application des changements de législation dont la
+   date d'effet est `d`, inscrits dans `historique` ;
+4. **mois réel** : sorties de FIS-001 pour la législation du mois ; flux mensuels réels s'il y en a ;
+5. si `d` est le 3e mois de `t` : **trimestre réel** `y*_t = trimestre(θ*, chocs réels de t, législations des
+   trois mois, état réel)`. Si C2 est débloqué, la **projection de `t` par chaque membre** est recalculée en
+   même temps, depuis l'état publié de départ, avec les trois législations et les chocs du membre : elle sert à
+   l'étape 8 ;
+6. si `d` est le 3e mois de `t` : **publication** de `y⁽¹⁾_t` (avec le bruit `Revision{v, t}` si les révisions
+   sont actives), puis de `y⁽²⁾_{t−1} = y*_{t−1}`, et enregistrement de l'écart `y⁽¹⁾_t − ê_{t,3}` (point 12) ;
+7. si publication : **recalage d'état** : l'état publié de départ des conseillers devient celui de `t` ;
+8. si publication et C2 débloqué : **apprentissage C2** de `(μ, Σ)`, avec les projections de l'étape 5 (faites
+   avant le recalage). L'ordre entre 7 et 8 ne change donc rien au résultat ;
+9. **études rendues** ce mois-ci (mois de rendu = k+1) : signal lu dans `api::reel`, puis mise à jour bayésienne
+   par question (ordre des identifiants), puis par rang ;
+10. **retirage des membres**, une fois au plus, si `(μ, Σ)` a changé en 8 ou 9 (`revision += 1`) ;
+11. **estimations provisoires** du trimestre `t'` qui contient le mois de jeu k+2 (celui que le joueur va
+    jouer), avec `n' = rang_dans_trimestre`. Chaque membre projette `t'` depuis l'état publié de départ, avec les
+    mois de `t'` déjà simulés, puis la législation connue (en vigueur, et adoptée avec une date d'effet) pour les
+    mois restants. On calcule `ê_{v,t',n'} = méd_m + g κ_{n'} σ_v N(Provisoire{v, t', n'})`, et le résultat est
+    stocké dans `publications` ;
+12. **opinion** (`POL-`), puis **ressources** du mois : gain de capital politique, libération de capacité,
+    places ;
+13. `mois ← k+1`.
+
+- Les étapes 5 (avec C2) et 11 exécutent l'ensemble **dans le pas, en séquence** : jamais de parallélisme dans
+  un pas (D6). Leur coût est de 30 trimestres de membre, ou de 60 en fin de trimestre avec C2 (point 18). Une mémorisation pure des projections, par
+  `(revision, état publié, législations du trimestre)`, gardée hors de l'état, est permise.
+- **Pourquoi** : c'est l'ordre de JEU-001, complété par le calendrier, le mois réel et l'entrée exacte de C2.
+  Stocker `ê` garde l'affichage de l'écart à la publication après un chargement, et le rend identique pour les
+  robots. **Caduque si** le pas complet dépasse 1 s au 95e centile en WASM sur la machine de référence malgré la
+  mémorisation : on passerait au repli du point 18.
+
+#### 9. Prévision d'ensemble pure par membre, cache et Workers (JEU-001, point 8 ; B3 et B4)
+
+```rust
+// f27_conseil — signatures de contrat
+pub struct ContextePrevision { /* postcard : mois, graine, calendrier, législation, historique, base connue,
+    reglages, population, publications, conseillers (θ_m de chaque membre), études rendues */ }
+pub enum Horizon { Ans3, Ans10, BilanAnnee }          // 12 trimestres, 40 trimestres, rejeu de l'année (point 13)
+pub fn prevoir_membre(ctx: &ContextePrevision, m: u16, lot: &Lot, horizon: Horizon)
+    -> Result<ResultatMembre, ErreurMoteur>;           // pure ; un seul scénario pour un membre
+pub fn agreger(ctx: &ContextePrevision, lot: &Lot, horizon: Horizon,
+               variantes: &[ResultatMembre], references: &[ResultatMembre])
+    -> Result<Prevision, ErreurMoteur>;                // exige m = 1..M dans l'ordre et les mêmes empreintes
+```
+
+- `prevoir_membre` est une fonction pure de `(ctx, m, lot, horizon)`. Elle simule **un** scénario pour un
+  membre, avec ses chocs `ChocMembre{m, …}`. Le résultat porte `m`, l'empreinte du contexte, l'empreinte du lot et
+  l'horizon. La **référence** est le même calcul avec le lot de base (`NatureLot::Base`, sans changement). Les
+  mêmes chocs servent pour la variante et pour la référence : ce sont des nombres aléatoires communs. L'effet par
+  membre (variante moins référence) se calcule dans `agreger`.
+- La `Partie` garde aussi, hors de l'état, les résultats par membre de la référence de chaque horizon. Elle les
+  calcule en premier (`previsions_a_preparer`), et `integrer_prevision` les reprend : une variante ne coûte
+  ensuite qu'une simulation par membre. Si la référence manque, `integrer_prevision` la refuse
+  (`PrevisionIncoherente`) et `prevoir` la calcule. Pour `BilanAnnee`, la variante est le lot de nature
+  `Historique` (législation effective mois par mois, tirée de `historique`) et la référence la législation
+  initiale constante.
+- `agreger` refuse un ensemble incomplet, désordonné ou mélangé (`ErreurMoteur::PrevisionIncoherente`, nouvelle
+  variante). Médiane et quantiles suivent JEU-001 (`q_b`, `q_h` lus dans `reglages`). Les sommes sont faites dans
+  l'ordre des membres. Aucun calcul ne se fait en JavaScript : le pont ne fait que remettre les résultats dans
+  l'ordre de `m`.
+- **Empreintes** : `empreinte_contexte` (BLAKE3, contexte `"france2027 2026-12 contexte prevision"`, sur postcard
+  du contexte) et `empreinte_lot` (point 10). La clé de cache d'une prévision est `(empreinte d'état, empreinte du
+  lot, horizon)`.
+- **Cache** : `Partie` garde un cache des `Prevision` **hors de l'état**. Il n'est ni sauvegardé, ni haché, et il
+  est vidé à chaque `avancer_mois` et à chaque `charger`. Il est rempli par `integrer_prevision` (résultats des
+  Workers) ou par `prevoir` (calcul séquentiel). C'est une pure mémorisation : il ne change aucun résultat, il les
+  rend instantanés (« version déjà prévue », design §6.4.2).
+- **Navigateur (B4)** : un Worker « moteur » unique tient la `Partie` et sert l'immédiat (règles, bornes, effet
+  mécanique, prix partiel) ; il ne calcule **jamais** de prévision quand le groupe existe. À côté, un **groupe de
+  `K` Workers de prévision**, avec `K = min(4, max(2, ⌊hardwareConcurrency / 2⌋))`, chacun avec sa propre instance
+  WASM. Après chaque `avancer_mois` ou `charger`, le Worker moteur produit `contexte_prevision()` (postcard,
+  quelques centaines de Ko, population comprise) et le diffuse au groupe. Une demande de prévision ne transporte
+  ensuite que le lot et l'horizon. Les membres sont distribués **un par un** (file dynamique) ; chaque résultat
+  revient avec un petit résumé JSON qui sert aux points de progression. Quand les 30 sont arrivés, le pont appelle
+  `integrerPrevision` sur le Worker moteur.
+- **Annulation** : toute modification du brouillon annule la prévision en cours. Le groupe retire les membres pas
+  encore commencés et ignore les résultats d'un lot périmé (contrôle par empreinte). Un membre déjà commencé finit
+  en 50 à 150 ms. On ne tue pas de Worker.
+- **Préparé pendant l'avance** : `Partie::previsions_a_preparer() -> Vec<(Lot, Horizon)>` (fonction pure de
+  l'état) liste, dans l'ordre, la base `Ans3`, chaque option des cartes de décret affichées, chaque demande de
+  groupe apparue, puis la base `Ans10`. L'hôte les calcule en arrière-plan dans cet ordre : c'est l'hôte qui
+  orchestre, mais il ne choisit pas quoi prévoir.
+- Pas de `SharedArrayBuffer` : des messages et des `ArrayBuffer` suffisent, sans exigence d'isolation
+  inter-origines.
+- Python et robots : `Partie.prevoir(lot, horizon)` séquentiel ; la fonction libre `prevoir_membre` est exposée
+  pour les tests. Le parallélisme des robots se fait entre parties (processus).
+- **Pourquoi** : parallèle par construction, déterministe parce que chaque membre est pur et que l'agrégation suit
+  l'ordre des membres ; le Worker moteur reste libre pour les réponses à 0,1 s. **Caduque si** la mémoire des `K`
+  instances fait dépasser 300 Mo (mesure de B9) : on réduirait `K` ou on partagerait la population, par amendement
+  de ce point.
+
+#### 10. `Lot`, commandes, prix, refus structurés et `bornes(id)` (amende D10 et D12 ; complète A1-4 ; JEU-001, point 5 ; B3)
+
+**`Lot`** : `Lot { nature: NatureLot, changements: Vec<Changement { id: String, valeur: f64 }> }`, avec
+`NatureLot = Base | TexteBudgetaire | TexteOrdinaire | TexteRectificatif | Retrait | Decret | Historique`, ajouts
+en fin (`Base` et `Historique` servent aux prévisions ; une commande qui les porte est refusée par
+`COMMANDE_INVALIDE`). Forme
+canonique : changements triés par `id` (ordre des octets), sans doublon, valeurs ramenées au quantum (A1-1). Le
+moteur canonise tout lot reçu. `empreinte_lot` = BLAKE3 (contexte `"france2027 2026-12 lot"`) de postcard du lot
+canonique. La date d'effet se déduit de la nature et du calendrier, par le moteur, jamais par l'hôte.
+
+**Commandes ajoutées en fin d'énumération** (JSON `{"type": …}`, D10) :
+
+| Variante | JSON | Effet | Moment |
+| --- | --- | --- | --- |
+| `Deposer { lot }` | `{"type": "Deposer", "lot": {"nature": "TexteOrdinaire", "changements": [{"id": "…", "valeur": 0.12}]}}` | Le texte entre dans la file parlementaire ; le prix est débité au pas | B3 |
+| `LancerEtude { question }` | `{"type": "LancerEtude", "question": "…"}` | Point 11 | B3 (machine), C (questions) |
+| `Terminer` | `{"type": "Terminer"}` | Point 13 | B3 (porte), D (écrans) |
+
+Les commandes de la phase D (décrets, nœuds, 49.3, session extraordinaire, ralliement, lancement) s'ajoutent en fin
+d'énumération sans amendement, si elles suivent ce point : validation par le moteur, prix calculé par le moteur,
+refus structurés.
+
+**Prix et journal.** `Partie::prix(&Commande) -> Result<Prix, ErreurMoteur>` est la **seule** fonction de coût.
+`Prix { capital_politique: { base, rejet_prevu, ralliement, total }, capacite: { points, debut, liberation },
+places: { nombre, jusqu_a }, depense_euros, complet: bool }`, en unités de jeu entières (point 14). La part
+« rejet prévu » vient de la `Prevision` du lot : le cache s'il est rempli, sinon un calcul séquentiel. Elle se
+calcule ainsi : médiane sur les 30 membres de la part de perte pondérée, puis conversion de `params/jeu/` (design
+§6.1). `Partie::prix_immediat(&Commande)` rend `complet = false` et `rejet_prevu = null` pour le bandeau partiel.
+`appliquer` calcule `prix` (complet) et le contrôle contre les ressources **projetées** (ressources courantes moins
+les prix en attente, comme la législation projetée d'A1-4). Il range ensuite `CommandeValidee { commande, prix }`
+dans la file et dans le journal, et rend le `Prix`. `pas_mensuel` débite exactement ce `Prix`. L'hôte ne fournit
+jamais de prix : un champ `prix` dans le JSON d'une commande est refusé (`COMMANDE_INVALIDE`, `deny_unknown_fields`).
+
+**Refus structurés.** Nouvelle variante `ErreurMoteur::Refus { refus: Refus }`, de code `"REFUS"`. En WASM, le
+message est `REFUS: ` suivi du JSON du refus ; en Python, l'exception porte l'attribut `refus` (un `dict`).
+
+```json
+{"motif": "HORS_BORNE", "parametre": "fiscal.ir.bareme.tranche_2.taux", "contrainte": "unite.part",
+ "valeur_demandee": 1.2, "admissible": {"min": 0.0, "max": 1.0, "quantum": 0.0001}, "unite": "part",
+ "ressource": null, "date_possible": null}
+```
+
+Motifs (liste fermée, ajouts en fin) : `HORS_BORNE`, `INCOHERENCE` (contrainte entre paramètres, avec les `id` en
+cause), `PARAMETRE_INCONNU`, `PARAMETRE_NON_MODIFIABLE`, `RESSOURCE_INSUFFISANTE` (`ressource`, `requis`,
+`disponible`, `date_possible`), `CAPACITE_ETUDES_PLEINE`, `QUESTION_INCONNUE`, `HORS_CALENDRIER` (par exemple
+aucun texte en août), `LOT_VIDE`, `PARTIE_TERMINEE`. Les valeurs sont dans l'unité du registre, avec leur unité ;
+la mise en forme pour le joueur relève de l'interface. Une commande refusée n'entre pas au journal et ne change
+rien. La commande de banc `FixerParametreLegal` garde ses erreurs du J0 (`ValeurHorsDomaine`…), pour que les
+fichiers de référence restent valables. Les commandes nouvelles n'emploient que `Refus`. La règle d'A1-4 (refus,
+législation projetée, pas d'incohérence possible au pas) est inchangée ; seule la forme de l'erreur change.
+
+**Bornes.** `Partie::bornes(id: &str, brouillon: &Lot) -> Result<Bornes, ErreurMoteur>` rend `{ id, unite,
+quantum, valeur_courante, min, max, contraintes: [{ id_contrainte, borne: "min"|"max", parametres }] }`, les
+autres paramètres du brouillon étant fixés. Les sources des bornes sont le domaine de l'unité, le quantum, les
+contraintes de cohérence de la fiche, puis, en phase C, les bornes légales de `rules/` (contrat de données en
+A4b). **Contrat** : toute valeur quantifiée de `[min, max]` est acceptée par la validation avec ce brouillon, et
+toute valeur hors de l'intervalle est refusée avec `HORS_BORNE` ou `INCOHERENCE`, qui citent la même borne. Si
+une contrainte ne donne pas d'intervalle, le moteur rend l'intervalle le plus large qui respecte ce contrat, et la
+fiche le signale. L'interface peut donc refuser sans rien envoyer (design §6.4.1) : elle applique `bornes` et
+reste d'accord avec le moteur, à la hausse comme à la baisse.
+
+**Immédiat.** `Partie::immediat(&Lot) -> Result<Immediat, ErreurMoteur>` rend les règles avant et après, le refus
+éventuel, l'effet mécanique (recettes ou dépenses en année pleine, gagnants et perdants mécaniques par segment, qui
+dépend de la colonne `segment` de B0) avec `nature: "mecanique_avant_comportements"`, et le prix immédiat. Elle
+ne fait qu'une passe de microsimulation, sans ensemble.
+
+- **Pourquoi** : l'hôte ne calcule ni ne transmet aucun coût ; le cache rend le coût affiché identique au coût payé
+  sans recalcul de 5 s au dépôt ; le prix rangé au journal garde le pas rapide et `f(état, commandes)` exact.
+  **Caduque si** un coût devait dépendre d'un événement postérieur au dépôt (par exemple un coût payé à
+  l'adoption) : ce serait une autre commande, avec son propre prix au moment de son application.
+
+#### 11. Études (JEU-001, point 5 ; B3 pour la machine, C pour les questions)
+
+- `LancerEtude { question }` : la question doit figurer dans la liste de JEU-001, portée par `reglages` en
+  scalaires indexés (A4b pour le format exact ; les tests de B3 utilisent une liste de banc). Refus possibles :
+  `QUESTION_INCONNUE`, `CAPACITE_ETUDES_PLEINE` (études en cours, y compris en attente, contre
+  `simultanees_base` ou `simultanees_c1`), `RESSOURCE_INSUFFISANTE` si un coût en capital politique non nul est
+  un jour fixé (il est nul au J1, design §8), `PARTIE_TERMINEE`. La dépense budgétaire passe par `FIN-` et ne
+  provoque aucun refus.
+- Lancée à l'indice k, l'étude reçoit au pas le rang `n = rangs[q] + 1` et le mois de rendu `k + D` (D = délai de
+  base ou délai C1, lu au lancement) : son signal est intégré à l'étape 9 du pas qui mène à l'indice `k + D`, et il
+  est visible à cet indice. Le signal est `s_j = z*_j + τ N(Etude{q, n, id_j})`. Il est rangé dans `rendues`, et
+  la mise à jour se fait dans `f27-conseil` sur des nombres seulement.
+- Conséquence de calendrier : une étude lancée à l'indice 0 avec D = 12 revient à l'indice 12, c'est-à-dire à
+  l'ouverture du bilan d'étape, pas après (question 1 du rapport).
+
+#### 12. Publications à l'état initial (JEU-001, point 10 ; B3 pour la règle, A4b pour les données)
+
+- À l'indice 0, sont publiés tous les trimestres **antérieurs au trimestre de départ** : jusqu'au 1er trimestre
+  2027 pour un départ en juin 2027. Ils viennent du paquet de données (`historique_initial`, format en A4b) et ne
+  sont **pas révisés** en partie (`y⁽¹⁾ = y⁽²⁾` = valeur du paquet). Le moteur refuse un paquet dont l'historique
+  ne s'arrête pas au trimestre qui précède celui du départ (`DonneesInvalides`).
+- Première publication en partie : le 2e trimestre 2027, calculé au pas `0 → 1` et visible à l'indice 1 (juillet
+  2027). Première révision : à l'indice 4 (octobre 2027).
+- L'écart « estimation des conseillers » `y⁽¹⁾_t − ê_{t,3}` existe pour tout trimestre dont le 3e mois a été
+  précédé d'une estimation. Pour le 2e trimestre 2027, `ê_{T2,3}` est calculée à la création (étape 11 jouée par
+  `etat_initial`).
+- Au J1, les trimestres antérieurs au départ sont un **scénario** (le 1er trimestre 2027 n'est pas encore connu) :
+  `data-engineer` et `eco-macro` les construisent et les marquent comme tels (A4b).
+
+#### 13. Clôture, révélation et lectures réservées (design §12.1 ; B3 pour la porte, D pour les écrans)
+
+- `Commande::Terminer` est acceptée à l'indice 12 (bilan d'étape), à l'indice 36 ou après une défaite (section
+  `crises`), et nulle part ailleurs (`HORS_CALENDRIER`). Elle **ne change pas l'état** : elle entre au journal au
+  mois courant, n'ajoute aucune empreinte, et la `Partie` passe en lecture seule. `avancer_mois` renvoie alors
+  `PartieTerminee`, et `appliquer` un refus `PARTIE_TERMINEE`. `charger` et `rejouer` restaurent la clôture à
+  partir du journal.
+- `Partie::revelation() -> Result<Revelation, ErreurMoteur>`, servie par `api::reel`, renvoie
+  `ErreurMoteur::PartieEnCours` (nouvelle variante) avant `Terminer`. Contenu : `θ*`, la position de chaque `θ*_j`
+  dans la loi courante des conseillers (quantile), les erreurs de prévision par canal. Le détail relève de JEU-001
+  et des écrans de la phase D. L'interface ne lit jamais le monde caché autrement.
+- `Partie::ecart_reel_statu_quo()` (après `Terminer` seulement) simule, dans le moteur, le robot « statu quo »
+  sur la même graine et rend l'écart réel du design §12.1.
+- **« Écart estimé par les conseillers »** (chemin « Continuer ») : retenu, **sans repli nécessaire**. C'est une
+  prévision d'horizon `BilanAnnee`. Chaque membre rejoue les trimestres de la partie depuis l'historique initial,
+  avec la loi courante des conseillers et ses propres chocs, une fois avec la législation réellement en vigueur
+  mois par mois (section `historique`) et une fois avec la législation initiale constante. Le coût est de
+  `2 × 30 × 4` trimestres de membre, du même ordre qu'une prévision à 3 ans (point 18). C'est une lecture
+  publique : elle ne lit pas le monde caché. Repli du design (« écart annoncé pour la fin de partie ») si sa
+  mesure dépasse 5 s au 95e centile.
+- Limite connue, non traitée au J1 : la graine est affichée, donc un joueur peut sauvegarder avant `Terminer` et
+  recharger, ou rejouer le même monde en statu quo. Le jeu local ne peut pas l'empêcher sans serveur. La
+  révélation journalisée rend la chose visible dans une partie partagée.
+
+#### 14. Unités de jeu (amende D8 ; complète A2 ; JEU-001, point 9 ; B3, valeurs par B2)
+
+Vocabulaire du registre (schéma) et types de `f27_core::unites`, ajoutés en fin :
+
+| Unité du registre | Type | Représentation | Opérations permises |
+| --- | --- | --- | --- |
+| `entier` | `Entier` | `i64`, quantum 1 | Comparaison ; sert aux comptes (membres, études simultanées), aux rangs, à l'année et au mois civils |
+| `booleen` | `bool` | 0 ou 1 au registre | — (par exemple `jeu.publication.revisions_actives`) |
+| `capital_politique` | `CapitalPolitique` | `i64`, quantum 1 | `+`, `−` contrôlés (plancher et plafond lus dans `reglages`), comparaison |
+| `capacite_administrative` | `CapaciteAdministrative` | `i64`, quantum 1 | Idem ; occupation et libération |
+| `places_ordre_du_jour` | `PlacesOrdreDuJour` | `i64`, quantum 1 | Idem |
+
+- Ressources **entières** : un coût s'affiche et se paie sans arrondi caché. Toute conversion d'un réel en unité
+  de jeu (rejet prévu, gain lié à la popularité) arrondit une seule fois, par
+  `f27_core::arrondi::entier_le_plus_proche(x)` : au plus proche, la demie s'éloignant de zéro (symétrique autour
+  de 0), écrit avec `trunc` et `abs`, sans `round` (D6). Un registre qui donne une valeur non entière à ces unités
+  est refusé au chargement.
+- Pas d'opération croisée : `CapitalPolitique + CapaciteAdministrative` ne compile pas, ni `Euros × Entier`.
+  Les durées restent en `mois` (`DureeMois`).
+- Une liste en paramètre s'écrit en scalaires indexés (D8). Le profil `κ` de JEU-001 devient
+  `jeu.estimation.profil_mois_du_trimestre.mois_<k>` (k = 1 à 3, `sans_dimension`).
+- **Caduque si** l'équilibrage exige des fractions de point (gain de 0,5 par mois) : on changerait le quantum
+  (dixième de point) pour toutes les ressources à la fois, par amendement.
+
+#### 15. Versions des sauvegardes (amende D9 ; complète A3-1 ; B3)
+
+- `version_format` augmente **à chaque fusion sur `main`** qui change la disposition de `Etat`, de `Commande`, de
+  `CommandeValidee`, de `CorpsSauvegarde` ou de la clé `Cle` (point 5). Sur une branche, la version reste
+  « celle de `main` + 1 » tant que la disposition bouge. La v2 est celle de la PR de la phase B.
+- **Avant la bêta, aucune migration** : une sauvegarde d'une autre version est refusée par `VersionIncompatible`,
+  proprement (aucune panique, message lisible), et l'interface propose une nouvelle partie. Dès la bêta, chaque
+  version a sa migration testée, comme D9 le prévoit.
+- Une sauvegarde de référence par version : `engine/tests/sauvegardes/partie_j0_vN.sav` (nom d'A3-1), jamais
+  régénérée une fois fusionnée. Son sha256 est figé dans `engine/tests/sauvegardes/SHA256SUMS`, et un test le
+  contrôle. Un test charge la référence de la version courante et vérifie que chaque référence plus ancienne est
+  refusée par `VersionIncompatible`.
+- `CorpsSauvegarde` v2 : `journal: Vec<(u32, CommandeValidee)>` (prix compris) ; les autres champs sont inchangés.
+- `rejouer` recalcule tout, prix compris (prévisions séquentielles : lent, réservé au débogage et à `qa`). Une
+  commande refusée au rejeu ou un prix différent donne `RejeuDivergent { mois }`, ce qui corrige le défaut noté à la
+  fin du J0. `charger` reste le chemin rapide.
+- **Pourquoi** : pas de migration à écrire pendant que tout bouge, un refus franc plutôt qu'un chargement faux,
+  et une trace figée de chaque format. **Caduque** à la bêta, comme prévu.
+
+#### 16. Télémétrie de test et sections réservées (conditions de l'architecte ; B4, B8, D)
+
+- La télémétrie de test (P7, P8) vit **côté hôte** (Worker ou interface). Elle n'écrit rien dans `Etat` ni dans
+  le journal, n'appelle aucune fonction qui modifie la partie, est désactivée par défaut, et ne fait aucun appel
+  réseau dans les tests. Elle n'a aucun point d'accroche dans le moteur.
+- Le code de la phase D ne remplit que les sections 17 à 21 du point 3 (et ajoute ses commandes en fin
+  d'énumération, point 10). Tout autre changement de disposition de `Etat` exige un amendement.
+
+#### 17. API ajoutée (complète D12)
+
+| Rust (`Partie` sauf mention) | TypeScript (WASM) | Python | Classe |
+| --- | --- | --- | --- |
+| `appliquer(c) -> Result<Prix, _>` (modifié) | `appliquer(json): string` (prix JSON) | `appliquer(json) -> str` | — |
+| `journal() -> &[(Mois, CommandeValidee)]` (modifié) | `journal(): string` | id. | publique |
+| `pas_mensuel(&Etat, &[CommandeValidee], &Donnees)` (modifié) | — | — | — |
+| `prix`, `prix_immediat`, `bornes`, `immediat` | `prix(json)`, `prixImmediat(json)`, `bornes(id, lotJson)`, `immediat(lotJson)` | id. en snake_case | publique |
+| `contexte_prevision() -> Vec<u8>`, `empreinte_contexte()` | `contextePrevision(): Uint8Array` | id. | publique |
+| `f27_conseil::prevoir_membre` (fonction libre) | `prevoirMembre(ctx, m, lotJson, horizon): Uint8Array` + `resumeMembre(octets): string` | id. | publique |
+| `integrer_prevision(lot, horizon, &[octets])`, `prevoir(lot, horizon)`, `prevision_en_cache(lot, horizon)` | `integrerPrevision`, `prevoir`, `previsionEnCache` | id. | publique |
+| `previsions_a_preparer()` | `previsionsAPreparer(): string` | id. | publique |
+| `vue_joueur()` | `vueJoueur(): string` | id. | publique |
+| `terminer()` (raccourci de `appliquer(Terminer)`), `revelation()`, `ecart_reel_statu_quo()` | id. en camelCase | id. | réelle, après `Terminer` |
+| `acces_test_monde_cache()` | **absent** | feature `acces-test` | test |
+| `banc_math()` (fonction libre) | `bancMath(): string` | id. | — |
+
+Nouvelles variantes d'`ErreurMoteur`, en fin et dans cet ordre : `Refus` (`REFUS`), `PartieTerminee`
+(`PARTIE_TERMINEE`), `PartieEnCours` (`PARTIE_EN_COURS`), `PrevisionIncoherente` (`PREVISION_INCOHERENTE`),
+`CalculNumerique` (`CALCUL_NUMERIQUE`). Les formes JSON exactes (`Prix`, `Bornes`, `Immediat`, `Prevision`,
+`VueJoueur`) sont fixées par `dev-moteur` dans `docs/DATA_CONTRACTS.md` (section « API du moteur ») avant que B4
+ne les consomme. Le contrat de messages du groupe de Workers est laissé à `dev-interface` dans le cadre du point 9.
+La règle eslint de D6 s'applique au code du groupe (`web/src/moteur/`).
+
+#### 18. Temps de réponse du design §6.4.3 : verdict
+
+Unité de coût : le **trimestre de membre** `T_q`, soit un appel à `trimestre` pour un membre, avec une passe de
+microsimulation. Base mesurée au J0 : FIS-001 sur 5 000 foyers prend 1,86 ms en natif hors empreinte, soit environ
+3,9 ms en WASM (rapport 2,1). Hypothèses : `T_q ≈ 4 ms` en WASM pour la tranche B, de 8 à 12 ms en phase C
+(cotisations, CSG, TVA, comportements par membre) ; un gain d'environ 3,5 pour 4 Workers.
+
+| Interaction (§6.4.3) | Calcul | B (`T_q` = 4 ms) | C (`T_q` = 8 à 12 ms) | Verdict |
+| --- | --- | --- | --- | --- |
+| Modifier un levier : 0,1 s | `immediat` + `bornes` : 1 passe sur le Worker moteur | ~5 ms | ~10 ms | **tenu** |
+| Premier retour de prévision : 0,3 s | 1 membre × 12 `T_q` + message | ~0,06 s | 0,1 à 0,15 s | **tenu** |
+| Prévision complète, 30 × 12 trimestres : 2 s | 360 `T_q` ; base déjà en cache, donc variante seule | 1,4 s seul ; **0,4 s** avec K = 4 | 2,9 à 4,3 s seul ; **0,8 à 1,2 s** avec K = 4 ; 1,5 à 2,2 s avec K = 2 | **tenu avec K ≥ 2 en B et K = 4 en C** ; seuil de défaut (5 s) tenu dans tous les cas |
+| Version déjà prévue : 0,1 s | cache | < 10 ms | < 10 ms | **tenu** |
+| Projection à 10 ans : 10 s (en arrière-plan) | 1 200 `T_q` | 4,8 s seul ; 1,4 s avec K = 4 | 10 à 14 s seul ; 3 à 4 s avec K = 4 | **tenu** ; seuil de défaut fixé à **20 s** |
+| Carte de décret, prête à l'affichage | 1 prévision par option, lancée à l'avance | ~0,4 s par option | ~1 s par option | **tenu** si le joueur lit « ce qui a changé » quelques secondes |
+| Avancer d'un mois : 1 s | pas réel (≤ 20 ms) + 30 `T_q` (provisoires) + 30 `T_q` en fin de trimestre si C2, en séquence | 0,15 à 0,3 s | 0,3 à 0,7 s | **tenu**, serré en C les mois de fin de trimestre ; seuil de 3 s tenu |
+| Bilan, écart estimé | 240 `T_q` | 1 s seul ; 0,3 s groupé | 2 à 3 s seul ; < 1 s groupé | **tenu** |
+
+- **Parallélisme retenu** : `K = min(4, max(2, ⌊hardwareConcurrency / 2⌋))` Workers de prévision, plus le Worker
+  moteur. Sur la machine de référence (16 processeurs logiques), K = 4.
+- **Budget à décomposer** (proposition au manager pour `50-moteur.md`) : « un mois simulé ≤ 20 ms » vaut pour le
+  pas **sans l'ensemble** (toutes les étapes du point 8, hors projections des membres aux étapes 5 et 11) ; ajouter « pas complet, estimations provisoires comprises, ≤ 0,5 s
+  au 95e centile en WASM » et « mémoire du groupe de Workers » à mesurer par `dev-perf` en B9.
+- **Repli**, dans cet ordre, si B9 ou une PR de la phase C mesure `T_q > 12 ms` en WASM ou un dépassement d'un
+  seuil de défaut :
+  1. sans changement de résultat : mémorisation des projections dans le trimestre (point 8), cache des foyers de
+     FIS-001 et empreinte incrémentale (A4b), référence par membre mise en cache ;
+  2. avec changement de modèle (fiche et amendement) : réponses de comportement des membres calculées par segment
+     (environ 30) et non par foyer, l'économie réelle restant au foyer ;
+  3. affichage : colonne à 1 an complète d'abord (4 trimestres), puis à 3 ans ; aucune médiane avant le 30e membre
+     dans chaque colonne (design §6.4.1) ;
+  4. bilan : repli du design (écart annoncé pour la fin de partie).
+- Jamais de repli par réduction de `M` en dessous de 30 (l'honnêteté des bandes en dépend), ni par calcul
+  flottant approché.
+
+#### 19. Tests imposés
+
+| Test | Où, par qui | Critère |
+| --- | --- | --- |
+| **Aveuglement, au niveau des fonctions** | `cargo test` (api), dev-moteur | Pour des états tirés au hasard, remplacer `monde_cache` et `economie` (accès de test) laisse **identiques au bit près** les octets de `contexte_prevision`, `vue_joueur`, `prix`, `bornes`, `immediat`, `prevoir` et des provisoires de l'étape 11, à publications égales |
+| **Aveuglement, de bout en bout** | `cargo test` et pytest | Deux parties de même graine, `monde_cache` remplacé : tout ce qui est public est identique jusqu'à la première publication, et hors rendu d'étude |
+| **Aveuglement à la compilation** | doctest `compile_fail` (api) et `make check` | Lire `etat.monde_cache` ou `etat.economie` hors de `api::reel` ne compile pas ; `f27-conseil` ne dépend pas de `f27-api` (contrôle de `cargo metadata`) ; aucun `acces_test` sous `playtest/robots/` |
+| **Parallèle = séquentiel** | `cargo test`, pytest, Playwright (Chromium, Firefox, WebKit), dev-moteur et dev-interface | `agreger` sur les membres calculés dans un ordre permuté puis remis dans l'ordre = `prevoir` séquentiel, au bit près (octets de `Prevision`) ; groupe avec K = 1, 2 et 4 et ordre d'arrivée aléatoire : même JSON ; même empreinte de prévision dans Python et dans le navigateur, ajoutée à `banc_j0.json` |
+| **Même empreinte avec et sans télémétrie** | Playwright (B8), qa | Partie scriptée de 13 mois, télémétrie activée puis désactivée : listes d'empreintes, journal et octets de sauvegarde identiques |
+| **Coût affiché = coût payé** | `cargo test` et Playwright, qa | Pour chaque sorte d'action (texte budgétaire, ordinaire, rectificatif, retrait, étude, puis décret, nœud, 49.3, session et ralliement en phase D), à la hausse et à la baisse : le `prix` affiché (cache rempli par le groupe) = le `prix` séquentiel (cache vide) = la variation des ressources après le pas, en entiers égaux |
+| **Refus structurés dans les deux sens** | `cargo test` et vitest, dev-moteur et dev-interface | Pour chaque paramètre exposé : `min` et `max` de `bornes` acceptés, `min − quantum` et `max + quantum` refusés avec `HORS_BORNE` (ou `INCOHERENCE`) qui cite la même borne ; même forme de refus à la hausse et à la baisse ; commande refusée absente du journal et état inchangé ; l'interface refuse localement exactement ce que le moteur refuse |
+| **Tirages indexés** | `cargo test` | Même signal d'étude lancée à un autre mois ou après une autre étude ; même bruit provisoire pour une mesure, la mesure opposée et rien ; ajouter une clé ne change aucun autre tirage ; `Cle` en postcard figée par des vecteurs de test |
+| **Banc mathématique** | six hôtes (A3-2), qa | Même empreinte de `banc_math` partout ; `phi_inv(phi(x))` contre une référence en haute précision sur une grille |
+| **Versions** | `cargo test` | La référence de la version courante se charge ; les plus anciennes sont refusées par `VersionIncompatible` ; sha256 figés |
+| **Clôture** | `cargo test` et pytest | `revelation` refusée avant `Terminer` ; après `Terminer`, `avancer_mois` et `appliquer` refusés ; la clôture survit à `charger` et à `rejouer` |
+
+Les propriétés statistiques de JEU-001 (couverture, symétrie, resserrement, ordre, C1 et C2, canal jeu) restent
+des tests de la fiche ; elles s'appuient sur une économie de banc `#[cfg(test)]` (un modèle linéaire jouet), et
+non sur un mécanisme de jeu sans fiche.
+
+#### 20. Renvoyé à A4b (avant la phase C, non écrit ici)
+
+- Contrats macro : `EtatMacro`, sa partie **observable** (état publié de départ des membres), signature complète de
+  `trimestre`, branches, blocs étrangers, territoires, liste des variables publiées et format de
+  `historique_initial` (4e fichier du paquet, D11 et D15), loi et types des chocs.
+- Corrélations par école : matrice `C`, convention de la loi normale tronquée, préréglages de `params/ecoles/`.
+- Cache des foyers de FIS-001 et empreinte incrémentale (mesures de `dev-perf`).
+- Format de la liste des questions d'étude dans `reglages` ; bornes légales de `rules/` lues par `bornes`.
+- Avec `eco-macro` : `V_C2` et listes de localisation `L_v` (question 2 de JEU-001).
+
+#### 21. Correspondance avec le « Contrat pour A4a » de JEU-001
+
+| Point | Traité |
+| --- | --- |
+| 1. Champs d'`Etat` v2, séparation monde caché et réglages | Point 3 |
+| 2. Quatre flux et tirage indexé | Point 5 (pas de flux `etudes`) |
+| 3. Visibilité, accès de test, vues joueur et test en Python | Point 4 |
+| 4. Ordre de `pas_mensuel` | Point 8 (entrée exacte de C2 précisée) |
+| 5. `LancerEtude` et refus | Points 10 et 11 |
+| 6. Stockage de `Σ` | Point 6 : dense jusqu'à `P = 150` |
+| 7. Fonctions de `f27_core::math` | Point 7 ; loi normale tronquée renvoyée à A4b (convention d'écart-type) |
+| 8. Pureté par membre | Point 9 |
+| 9. Unités de jeu | Point 14 |
+| 10. Publications initiales | Point 12 ; données renvoyées à A4b |
+
+**Conséquences.**
+
+- **dev-moteur (B3)** : crate `f27-conseil` ; `Etat` v2 selon le point 3 ; modules `calendrier`, `lois`,
+  `algebre`, `stats` et ajouts à `math` et `alea` ; commandes, `CommandeValidee`, `Prix`, `Refus`, `bornes`,
+  `immediat` ; ordre du pas du point 8 (étapes économiques vides ou de banc en B) ; prévision du point 9 ; porte de
+  clôture ; v2 avec `partie_j0_v2.sav` et `SHA256SUMS` ; formes JSON dans `docs/DATA_CONTRACTS.md` ; tests du
+  point 19 qui le concernent.
+- **dev-interface (B4)** : Worker moteur et groupe de Workers du point 9 ; annulation ; cache ; bandeau qui lit
+  `prix` et `prix_immediat` ; refus local par `bornes` ; télémétrie du point 16.
+- **qa (B8)** : banc de déterminisme étendu (`banc_math`, empreinte de prévision, études, publications), tests
+  « télémétrie » et « coût affiché = coût payé » de bout en bout.
+- **dev-perf (B9)** : mesure de `T_q`, du pas complet, d'une prévision avec K = 2 et K = 4, de la mémoire du groupe
+  de Workers ; application du repli du point 18 si un seuil est dépassé.
+- **econometre** : dans JEU-001, retirer `jeu.publication.mois_resultats`, passer `delai_trimestres` à 1 fixe,
+  `revisions_actives` en `booleen`, le profil `κ` en scalaires indexés, et unités `entier` pour les comptes.
+- **game-designer-systemes (B2)** : `jeu.calendrier.depart_annee` et `depart_mois`, ressources dans les unités du
+  point 14 (valeurs entières).
+- **data-engineer et devops** : vocabulaire d'unités du schéma (point 14) ; contrôle `cargo metadata` et contrôle
+  textuel `acces_test` dans `make check` ; feature `acces-test` dans la configuration maturin seulement.
+- **manager** : budgets de `50-moteur.md` (point 18) ; prévenir les agents listés en tête de cet amendement.
