@@ -3,6 +3,8 @@
 Règles vérifiées :
 - schéma `schemas/criteres.schema.json` ;
 - présence de tous les critères et abus du design §13 (P1 à P12, R1 à R7, A1 à A6) ;
+- critères prioritaires (design §17.7, ADR 0004 point 13) : P0a, P0b et P0c présents, marqués prioritaires, en
+  tête de la liste et dans cet ordre, seuls à être marqués ; P0a et P0b bloquants ;
 - publication versionnée : versions d'historique 1..n, la dernière égale à `version`, et l'empreinte du contenu
   égale à celle de la dernière version (toute modification demande une nouvelle version et une raison écrite) ;
 - mesurabilité : un seuil non automatique ne s'appuie que sur une question posée aux testeurs ou sur le relevé
@@ -27,6 +29,8 @@ CHEMIN_CRITERES = Path("playtest") / "criteres.yaml"
 CHEMIN_EQUILIBRAGE = Path("params") / "jeu" / "equilibrage.yaml"
 CRITERES_DESIGN = [f"P{i}" for i in range(1, 13)] + [f"R{i}" for i in range(1, 8)]
 ABUS_DESIGN = [f"A{i}" for i in range(1, 7)]
+CRITERES_PRIORITAIRES = ["P0a", "P0b", "P0c"]
+PRIORITAIRES_BLOQUANTS = {"P0a", "P0b"}
 SOURCES_HUMAINES = {"questionnaire", "observation"}
 # La validation du directeur de jeu se note sans changer de version ; tout le reste est figé par l'empreinte.
 CHAMPS_HORS_EMPREINTE = {"historique", "validation"}
@@ -63,6 +67,22 @@ def controler_publication(donnees: dict, rapport: Rapport) -> None:
     for element in (donnees.get("criteres") or []) + (donnees.get("signaux") or []) + (donnees.get("abus") or []):
         if element.get("version", 0) > donnees.get("version", 0):
             rapport.ajouter(f"critères : {element.get('id')} porte une version postérieure au fichier")
+
+
+def controler_priorite(donnees: dict, rapport: Rapport) -> None:
+    criteres = donnees.get("criteres") or []
+    ids = [c.get("id") for c in criteres]
+    for ident in CRITERES_PRIORITAIRES:
+        if ident not in ids:
+            rapport.ajouter(f"critères : critère prioritaire {ident} (design §17.7) absent")
+    marques = [c.get("id") for c in criteres if c.get("prioritaire")]
+    if marques != CRITERES_PRIORITAIRES:
+        rapport.ajouter(f"critères : prioritaires marqués {marques}, attendu {CRITERES_PRIORITAIRES}")
+    if ids[: len(CRITERES_PRIORITAIRES)] != CRITERES_PRIORITAIRES:
+        rapport.ajouter("critères : les critères prioritaires doivent ouvrir la liste, dans l'ordre P0a, P0b, P0c")
+    for critere in criteres:
+        if critere.get("id") in PRIORITAIRES_BLOQUANTS and critere.get("consequence_echec") != "bloquant_fin_j1":
+            rapport.ajouter(f"critère {critere.get('id')} : un critère prioritaire bloquant doit être bloquant_fin_j1")
 
 
 def controler_mesurabilite(donnees: dict, rapport: Rapport) -> None:
@@ -127,6 +147,7 @@ def controler_criteres(racine: Path = RACINE) -> Rapport:
         if ident not in ids_abus:
             rapport.ajouter(f"critères : abus {ident} (design §13.3) absent")
     controler_publication(donnees, rapport)
+    controler_priorite(donnees, rapport)
     controler_mesurabilite(donnees, rapport)
     return rapport
 

@@ -3,7 +3,7 @@
   "title": "Critères de plaisir et d'équilibrage publiés (playtest/criteres.yaml)",
   "description": "Contrat entre game-designer-equilibrage (auteur), testeur-de-jeu et data-scientist (mesure), directeur-jeu (validation). Un fichier publié ne change qu'avec une nouvelle version, une raison écrite et une nouvelle empreinte (tools/check_criteres.py).",
   "type": "object",
-  "required": ["regle_de_publication", "version", "publie_le", "publie_par", "reference_design", "validation", "historique", "definitions", "criteres", "signaux", "abus"],
+  "required": ["regle_de_publication", "version", "publie_le", "publie_par", "reference_design", "regle_de_priorite", "validation", "historique", "definitions", "criteres", "signaux", "abus"],
   "additionalProperties": false,
   "$defs": {
     "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
@@ -45,6 +45,7 @@
     "publie_le": {"$ref": "#/$defs/date"},
     "publie_par": {"type": "string"},
     "reference_design": {"type": "string"},
+    "regle_de_priorite": {"type": "string", "minLength": 50, "description": "Lecture des critères prioritaires (prioritaire: true) avant les autres ; ADR 0004, partie 3, point 13"},
     "validation": {
       "type": "object",
       "required": ["directeur_jeu"],
@@ -72,7 +73,7 @@
     },
     "definitions": {
       "type": "object",
-      "required": ["sources_de_mesure", "evenements_telemetrie", "questionnaires", "grandeurs_derivees", "indicateurs_bilan", "objectifs_communs", "campagne_robots"],
+      "required": ["sources_de_mesure", "evenements_telemetrie", "questionnaires", "grandeurs_derivees", "indicateurs_bilan", "objectifs_communs", "regle_seuils_objectifs", "robot_statu_quo", "campagne_robots"],
       "properties": {
         "sources_de_mesure": {"type": "object", "propertyNames": {"$ref": "#/$defs/source_mesure"}},
         "evenements_telemetrie": {
@@ -131,6 +132,36 @@
             }
           }
         },
+        "regle_seuils_objectifs": {
+          "type": "object",
+          "description": "Seuil de chaque objectif = valeur atteinte par le robot statu quo dans une part q des graines de calibrage ; q commun à tous les objectifs (N5)",
+          "required": ["q", "statut", "publie_le", "robot", "graines", "regle", "conditions", "justification"],
+          "additionalProperties": false,
+          "properties": {
+            "q": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
+            "statut": {"enum": ["hypothese_de_jeu"]},
+            "publie_le": {"$ref": "#/$defs/date"},
+            "robot": {"type": "string"},
+            "graines": {"type": "string"},
+            "regle": {"type": "string", "minLength": 50},
+            "conditions": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+            "justification": {"type": "string", "minLength": 50}
+          }
+        },
+        "robot_statu_quo": {
+          "type": "object",
+          "required": ["budget", "textes", "arbres_et_etudes", "decrets", "d2", "variante_de_sensibilite", "crises", "objectifs"],
+          "properties": {
+            "budget": {"type": "string"},
+            "textes": {"type": "string"},
+            "arbres_et_etudes": {"type": "string"},
+            "decrets": {"type": "string"},
+            "d2": {"type": "string"},
+            "variante_de_sensibilite": {"type": "string"},
+            "crises": {"type": "string"},
+            "objectifs": {"type": "string"}
+          }
+        },
         "campagne_robots": {"type": "object"}
       }
     },
@@ -142,8 +173,9 @@
         "required": ["id", "intitule", "perimetre", "population", "sources", "mesure", "seuils", "consequence_echec", "version", "publie_le"],
         "additionalProperties": false,
         "properties": {
-          "id": {"type": "string", "pattern": "^[PR][0-9]+$"},
+          "id": {"type": "string", "pattern": "^[PR][0-9]+[a-z]?$"},
           "intitule": {"type": "string", "minLength": 3},
+          "prioritaire": {"type": "boolean", "description": "Critère lu en premier (P0a, P0b, P0c) ; regle_de_priorite"},
           "perimetre": {"$ref": "#/$defs/perimetre"},
           "population": {"type": "string"},
           "sources": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/source_mesure"}},
@@ -169,6 +201,8 @@
           "sources": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/source_mesure"}},
           "mesure": {"type": "string"},
           "reference": {"type": "string"},
+          "lecture": {"type": "string", "description": "Règle de lecture écrite avant la mesure ; un signal n'a pas de seuil bloquant"},
+          "condition": {"type": "string", "description": "Condition d'existence du signal (phase, livraison)"},
           "questions": {"type": "array", "items": {"type": "string"}},
           "evenements": {"type": "array", "items": {"type": "string"}},
           "version": {"type": "integer", "minimum": 1},

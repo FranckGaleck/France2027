@@ -131,3 +131,63 @@ def test_delais_des_etudes_communs_et_ordonnes():
     assert c1["centrale"] < base["centrale"]
     # Une étude lancée pendant le tutoriel (mois 1 à 6) rend avant le bilan d'étape (fin du mois 12).
     assert 6 + base["centrale"] <= 12
+
+
+def test_criteres_prioritaires_en_tete_et_bloquants():
+    donnees = lire(RACINE)
+    tete = donnees["criteres"][:3]
+    assert [c["id"] for c in tete] == ["P0a", "P0b", "P0c"]
+    assert all(c.get("prioritaire") for c in tete)
+    assert [c["consequence_echec"] for c in tete] == ["bloquant_fin_j1", "bloquant_fin_j1", "correction"]
+
+
+def test_critere_prioritaire_manquant_refuse(depot):
+    donnees = lire(depot)
+    donnees["criteres"] = [c for c in donnees["criteres"] if c["id"] != "P0b"]
+    ecrire(depot, donnees)
+    assert any("P0b" in e and "absent" in e for e in controler_criteres(depot).erreurs)
+
+
+def test_critere_prioritaire_hors_tete_refuse(depot):
+    donnees = lire(depot)
+    p0a = donnees["criteres"].pop(0)
+    donnees["criteres"].append(p0a)
+    ecrire(depot, donnees)
+    assert any("ouvrir la liste" in e for e in controler_criteres(depot).erreurs)
+
+
+def test_critere_prioritaire_rendu_non_bloquant_refuse(depot):
+    donnees = lire(depot)
+    donnees["criteres"][0]["consequence_echec"] = "correction"
+    ecrire(depot, donnees)
+    assert any("P0a" in e and "bloquant" in e for e in controler_criteres(depot).erreurs)
+
+
+def test_autre_critere_marque_prioritaire_refuse(depot):
+    donnees = lire(depot)
+    next(c for c in donnees["criteres"] if c["id"] == "R1")["prioritaire"] = True
+    ecrire(depot, donnees)
+    assert any("prioritaires marqués" in e for e in controler_criteres(depot).erreurs)
+
+
+def test_q_commun_publie_et_borne(depot):
+    donnees = lire(RACINE)
+    assert 0 < donnees["definitions"]["regle_seuils_objectifs"]["q"] < 1
+    donnees = lire(depot)
+    donnees["definitions"]["regle_seuils_objectifs"]["q"] = 1.2
+    ecrire(depot, donnees)
+    assert not controler_criteres(depot).ok
+
+
+def test_q_propre_a_un_objectif_refuse(depot):
+    donnees = lire(depot)
+    donnees["definitions"]["objectifs_communs"]["dette"]["q"] = 0.3
+    ecrire(depot, donnees)
+    assert not controler_criteres(depot).ok
+
+
+def test_robot_statu_quo_defini(depot):
+    donnees = lire(depot)
+    del donnees["definitions"]["robot_statu_quo"]["d2"]
+    ecrire(depot, donnees)
+    assert not controler_criteres(depot).ok
