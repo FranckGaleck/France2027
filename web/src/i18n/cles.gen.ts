@@ -11,6 +11,32 @@ export type Valeur = string | number;
 /** Clé -> arguments du message. Les arguments dérivés (`x_genre`, `x_nombre`, `x_elision`)
  * sont ajoutés à l'exécution. */
 export interface ArgsCles {
+  readonly "accueil_mobile.copie_faite": Record<string, never>;
+  readonly "accueil_mobile.copie_impossible": Record<string, never>;
+  readonly "accueil_mobile.copier": Record<string, never>;
+  readonly "accueil_mobile.copier_aide": Record<string, never>;
+  readonly "accueil_mobile.envoyer": Record<string, never>;
+  readonly "accueil_mobile.envoyer_aide": Record<string, never>;
+  readonly "accueil_mobile.essayer": Record<string, never>;
+  readonly "accueil_mobile.essayer_aide": Record<string, never>;
+  readonly "accueil_mobile.exemples.emplacement": Record<string, never>;
+  readonly "accueil_mobile.exemples.legende": Record<string, never>;
+  readonly "accueil_mobile.exemples.marque": Record<string, never>;
+  readonly "accueil_mobile.exemples.premiere": Record<string, never>;
+  readonly "accueil_mobile.exemples.seconde": Record<string, never>;
+  readonly "accueil_mobile.mentions": Record<string, never>;
+  readonly "accueil_mobile.partage_texte": Record<string, never>;
+  readonly "accueil_mobile.prerequis": Record<string, never>;
+  readonly "accueil_mobile.promesse": Record<string, never>;
+  readonly "defi_recu.attente": Record<string, never>;
+  readonly "defi_recu.code": Record<string, never>;
+  readonly "defi_recu.envoyer": Record<string, never>;
+  readonly "defi_recu.envoyer_aide": Record<string, never>;
+  readonly "defi_recu.essayer": Record<string, never>;
+  readonly "defi_recu.illisible": Record<string, never>;
+  readonly "defi_recu.intro": Record<string, never>;
+  readonly "defi_recu.titre": Record<string, never>;
+  readonly "jeu.nom": Record<string, never>;
   readonly "langue.nom": Record<string, never>;
   readonly "parametres.comportement.eri.ensemble": Record<string, never>;
   readonly "parametres.comportement.eri.top1": Record<string, never>;

@@ -1,2 +1,32 @@
 langue:
-  nom: "English"
+  nom: English
+jeu:
+  nom: null
+accueil_mobile:
+  promesse: null
+  exemples:
+    legende: null
+    marque: null
+    emplacement: null
+    premiere: null
+    seconde: null
+  envoyer: null
+  envoyer_aide: null
+  partage_texte: null
+  copier: null
+  copier_aide: null
+  copie_faite: null
+  copie_impossible: null
+  essayer: null
+  essayer_aide: null
+  prerequis: null
+  mentions: null
+defi_recu:
+  titre: null
+  intro: null
+  code: null
+  attente: null
+  envoyer: null
+  envoyer_aide: null
+  essayer: null
+  illisible: null

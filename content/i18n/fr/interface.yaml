@@ -2,3 +2,35 @@
 # Squelette : les écrans existants migrent ici dans la tâche J1-I18N-2 (carte/textes.ts, erreurs du moteur).
 langue:
   nom: "Français"
+jeu:
+  nom: "France2027"
+# Accueil mobile M0 (ADR 0010, point 1.9 ; docs/ux/j1-mobile.md §6 ; maquette 28). Aucune adresse demandée.
+accueil_mobile:
+  promesse: "Gouvernez la France pendant un an. Le monde est caché, chaque chiffre a sa source."
+  exemples:
+    legende: "Exemples de cartes de fin, tirés de deux parties de démonstration sur le même monde, avec des mesures de sens opposés."
+    marque: "Exemple"
+    emplacement: "Carte de fin à venir"
+    premiere: "Première carte d'exemple, à venir"
+    seconde: "Seconde carte d'exemple, à venir"
+  envoyer: "M'envoyer le lien pour jouer sur ordinateur"
+  envoyer_aide: "Aucune adresse demandée : votre téléphone propose ses applications."
+  partage_texte: "Le lien pour jouer sur ordinateur."
+  copier: "Copier le lien"
+  copier_aide: "Collez-le dans vos notes ou votre messagerie, puis ouvrez-le sur ordinateur."
+  copie_faite: "Lien copié"
+  copie_impossible: "La copie n'a pas abouti. Voici le lien, à sélectionner :"
+  essayer: "Essayer quand même"
+  essayer_aide: "L'affichage n'est pas adapté à ce téléphone."
+  prerequis: "Sur ordinateur : un navigateur récent (Chrome, Edge, Firefox, Safari). Environ 2 heures pour l'année, sauvegarde automatique."
+  mentions: "Jeu de simulation, partis et personnages fictifs."
+# Arrivée par un lien de défi (docs/ux/j1-mobile.md §6.3) : le bilan annoncé n'est jamais montré ici (ADR 0010, point 3.4).
+defi_recu:
+  titre: "Un défi sur ce monde"
+  intro: "Un ami vous propose de jouer le même monde : mêmes paramètres cachés, mêmes chocs."
+  code: "Code de partie"
+  attente: "Son bilan vous attend à la fin de votre partie : votre carte de fin comparera vos deux années."
+  envoyer: "M'envoyer ce défi pour jouer sur ordinateur"
+  envoyer_aide: "Le lien envoyé est le même, défi compris."
+  essayer: "Essayer quand même sur ce téléphone"
+  illisible: "Ce lien de défi n'est pas lisible. Vous pouvez tout de même découvrir le jeu."

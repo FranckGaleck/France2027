@@ -3,7 +3,7 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["eslint.config.js", "dist", "node_modules", "playwright-report", "test-results", "src/moteur/pkg"] },
+  { ignores: ["eslint.config.js", "dist", "dist-*", "node_modules", "playwright-report", "test-results", "src/moteur/pkg"] },
   js.configs.recommended,
   ...tseslint.configs.strictTypeChecked,
   {
@@ -39,6 +39,22 @@ export default tseslint.config(
         {
           selector: "JSXAttribute[name.name=/^(aria-label|title|alt|placeholder)$/] > JSXExpressionContainer > TemplateLiteral",
           message: "Attribut accessible en dur (aria-label, title, alt, placeholder) : utiliser une clé de traduction (ADR 0008, point 7.5).",
+        },
+      ],
+    },
+  },
+  {
+    // Date (ADR 0010, point 4.2) : `Hote.horloge` est le seul accès à la date pour un usage de jeu ; son
+    // implémentation web est le seul fichier de src/ qui lit `Date`. Dans src/moteur, la règle de déterminisme
+    // ci-dessous (qui interdit aussi Date) remplace celle-ci.
+    files: ["src/**/*.ts", "src/**/*.tsx"],
+    ignores: ["src/hote/web/horloge.ts", "src/**/*.test.ts", "src/**/*.test.tsx"],
+    rules: {
+      "no-restricted-globals": [
+        "error",
+        {
+          name: "Date",
+          message: "Date hors de Hote.horloge : passer par l'hôte (ADR 0010, point 4.2 ; src/hote/web/horloge.ts).",
         },
       ],
     },

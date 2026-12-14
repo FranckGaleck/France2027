@@ -42,6 +42,15 @@ export interface MoisPasse {
 /** Ouverture d'une partie : nouvelle (graine) ou restaurée (sauvegarde). */
 export type Ouverture = { readonly graine: string } | { readonly sauvegarde: Uint8Array };
 
+/** Ordre des calculs d'arrière-plan (ADR 0010, point 1.5) : il ne change aucun résultat. */
+export interface OptionsSession {
+  /**
+   * Horizons préparés d'avance, en fond, après chaque mois (par défaut : tous ceux que le moteur propose). Un horizon
+   * exclu est calculé à la demande, à l'identique (profil `mobile` : `Ans10` à la demande seulement).
+   */
+  readonly horizonsDeFond?: readonly Horizon[];
+}
+
 function cle(lot: Lot, horizon: Horizon): string {
   return JSON.stringify([horizon, lot.nature, lot.changements.map((c) => [c.id, c.valeur])]);
 }
@@ -80,15 +89,19 @@ export class SessionPartie {
   private infoCourante: InfoPartie;
   /** Préparation en fond des prévisions du mois (résolue quand tout est en cache, ou annulé). */
   preparation: Promise<void> = Promise.resolve();
+  /** Horizons préparés en fond ; `null` : tous. */
+  private readonly horizonsDeFond: ReadonlySet<Horizon> | null;
 
   private constructor(
     readonly moteur: ClientMoteur,
     readonly groupe: GroupePrevision | null,
     info: InfoPartie,
     vue: VueJoueur,
+    options: OptionsSession,
   ) {
     this.infoCourante = info;
     this.vueCourante = vue;
+    this.horizonsDeFond = options.horizonsDeFond === undefined ? null : new Set(options.horizonsDeFond);
   }
 
   /**
@@ -100,11 +113,12 @@ export class SessionPartie {
     groupe: GroupePrevision | null,
     ouverture: Ouverture,
     donnees?: DonneesBrutes,
+    options: OptionsSession = {},
   ): Promise<SessionPartie> {
     if (donnees !== undefined) await moteur.fournirDonnees(donnees);
     const info =
       "graine" in ouverture ? await moteur.creerPartie(ouverture.graine) : await moteur.charger(ouverture.sauvegarde);
-    const session = new SessionPartie(moteur, groupe, info, await moteur.vueJoueur());
+    const session = new SessionPartie(moteur, groupe, info, await moteur.vueJoueur(), options);
     await session.nouveauContexte();
     return session;
   }
@@ -261,6 +275,8 @@ export class SessionPartie {
     }
     for (const { lot, horizon } of plan) {
       if (generation !== this.generation) return;
+      // Horizon exclu du fond (profil mobile) : calculé seulement quand un écran le demande.
+      if (this.horizonsDeFond !== null && !this.horizonsDeFond.has(horizon)) continue;
       try {
         await this.assurer(lot, horizon, "fond");
       } catch (e) {
@@ -322,7 +338,7 @@ export class SessionPartie {
   }
 }
 
-export interface OptionsOuverture extends OptionsClient {
+export interface OptionsOuverture extends OptionsClient, OptionsSession {
   /**
    * Nombre de Workers de prévision : 2 par défaut ; `"auto"` applique la règle de l'ADR 0003-A4a (point 18,
    * `min(4, max(2, ⌊processeurs / 2⌋))`) ; 0 : aucun groupe, prévisions séquentielles dans le Worker moteur.
@@ -346,7 +362,7 @@ export async function ouvrirPartie(ouverture: Ouverture, options: OptionsOuvertu
     }
   }
   try {
-    return await SessionPartie.ouvrir(moteur, groupe, ouverture, options.donnees);
+    return await SessionPartie.ouvrir(moteur, groupe, ouverture, options.donnees, options);
   } catch (e) {
     await groupe?.fermer();
     await moteur.fermer().catch(() => undefined);
