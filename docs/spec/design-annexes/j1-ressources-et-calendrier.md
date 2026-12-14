@@ -352,3 +352,221 @@ dépôt (§3.3) ; règle d'ordre U3 et `cle_ordre` (§4.2) ; schéma pour `conte
 au mois 12 ; durée d'un texte ordinaire selon son nombre de leviers (§3.2).
 
 **`game-designer-equilibrage`** : *q* commun pour les seuils des objectifs (§5.3) ; valeur après censure (20).
+
+---
+
+## 9. Revue du directeur de jeu
+
+- Auteur : `directeur-jeu` (version du prompt 1), tâche J1-DJ-B2. Date : 2026-12-15.
+- Relu : cette annexe ; `params/jeu/ressources.yaml`, `calendrier.yaml` et `arbres.yaml` (non commités) ;
+  `design.md` révision A6b ; `playtest/criteres.yaml` v2 ; `j1-revue-institutions.md` (institutions-fr) ;
+  ADR 0004, partie 3, points 11 (le plaisir prime quand il diverge du réalisme) et 12 (le joueur est le
+  Président) ; fiches POL-001 et POL-002 (brouillons), pour la popularité et la conversion du rejet.
+- Intention : vérifier que les trois ressources créent des choix pendant la première année, sans choix dominant
+  et sans impasse, et que les règles de crise budgétaire restent lisibles et justes pour le joueur.
+
+Les trajectoires chiffrées ci-dessous sont des **exemples calculés à la main** avec les valeurs de l'annexe et
+les valeurs centrales de POL-001 et POL-002. Ce ne sont pas des cibles : les robots trancheront.
+
+### 9.1 Ce qui est amusant, ce qui est pénible
+
+**Amusant, à garder.**
+
+- La paire de juillet : un vrai choix dès le mois 2, avec un coût connu et un résultat qui tombe en août.
+- La durée d'un texte qui dépend de son nombre de leviers (§3.2). Un texte large passe plus lentement ; plusieurs
+  petits textes coûtent plusieurs coûts de base. C'est un arbitrage lisible, et il remplace une procédure
+  accélérée qu'on aurait toujours choisie.
+- L'état de grâce (POL-002), qui s'use : il pousse à agir tôt, et c'est une tension juste.
+- Le 49.3 cher, avec son risque de censure affiché, contre le ralliement des groupes. Le +2 n'est versé que pour
+  un texte adopté par un vote : construire une majorité est récompensé, forcer la procédure ne l'est pas.
+- Le coût de la session extraordinaire compris dans le prix du dépôt (§3.3) : un seul bandeau, coût affiché =
+  coût payé.
+
+**Pénible, à corriger.**
+
+- **Un capital qui gèle.** Le joueur qui force son budget par un 49.3 en décembre sort de la saison avec 0 à
+  15 points. Avec la conversion de POL-002 (`p_bas` = 0,20, `p_haut` = 0,60), il gagne environ +1 par mois à la
+  popularité de long terme centrale (0,35) et 0 en dessous d'environ 0,30. Or 0,25 à 0,35 est la plage la plus
+  probable après l'état de grâce. Résultat : aucun texte possible avant le printemps, et des mois 9, 10 et 12
+  sans action. C'est le risque principal pour P8 (au plus 1 temps mort sur les mois 8 à 12) et pour P1.
+- **Une capacité qui ne contraint rien.** Au départ, elle vaut 10. Les 12 leviers en occupent 0 et un nœud en
+  préparation en occupe 1. Pendant la première année, la jauge reste donc presque vide. Sur 3 ans, elle ne
+  dépasse 10 que si le joueur cumule les nœuds profonds d'une voie avec C6, au cours de la troisième année.
+  Conséquences : le tutoriel présente en septembre une ressource qui ne pèse rien, et C3 ou C4 coûtent 8 points
+  pour un gain presque jamais utilisé. C'est un piège pour le joueur et un risque pour R6.
+- **Le texte rectificatif domine le texte ordinaire.** Il coûte le même prix de base (4), dure 1 mois au lieu de
+  2 à 4 et peut porter 3 leviers. Selon institutions-fr, ligne 1d, le 49.3 y est en outre sans limite, alors
+  qu'il est limité à un par session pour un texte ordinaire. Dès lors que les dépôts en session ordinaire sont
+  permis (§3.1), le joueur passe tout levier budgétaire par un rectificatif. Cela vide l'arbitrage du §3.2 et
+  dilue la saison budgétaire, qui est le temps fort de l'année.
+
+### 9.2 Question 1 : objectifs de lancement (§5.4)
+
+**Accepté** : au plus 2 objectifs, un gain total de 10 réparti (10 pour un objectif, 5 chacun pour deux), versé
+une seule fois par objectif.
+
+Raison : le gain maximal est le même quel que soit le nombre d'objectifs. Déclarer un objectif est un pari
+concentré ; en déclarer deux est une couverture, qui rapporte moins si un seul est atteint. Pour les robots,
+deux objectifs rendent aussi la réussite plus difficile (R2 : tous les objectifs atteints). Aucune option ne
+domine. Le gain arrive souvent tard (les seuils sont calés au mois 36) : il reste secondaire, et c'est voulu.
+L'objectif sert d'abord à dire ce que le joueur veut faire (P2, Q-B3), puis à lire le bilan.
+
+J'accepte aussi : « manqué » n'est jamais affiché au mois 12 ; le seuil commun *q* est fixé à partir du robot
+« statu quo » (§5.3).
+
+Conditions d'affichage, au lancement et au bilan :
+
+1. Au lancement, sans formule : « Un objectif : 10 points de capital politique s'il est atteint. Deux
+   objectifs : 5 chacun. » Le seuil de chaque objectif est affiché, avec la part des mondes de calibrage où le
+   statu quo l'atteint (« sans rien changer, ce seuil est atteint dans environ 1 monde sur 5 »). C'est une
+   information sur la règle, pas sur le monde caché.
+2. Un objectif atteint puis perdu est affiché « atteint en ⟨mois⟩, repassé sous le seuil en ⟨mois⟩ ». Le gain
+   reste acquis ; l'état de fin de partie se lit à l'indice 36.
+3. `design.md` §6.1 (« +10 par objectif ») sera mis à jour par le directeur de jeu dans sa prochaine révision.
+
+### 9.3 Question 2 : ordres de grandeur des ressources
+
+**Exemple de première année** (joueur qui suit le tutoriel ; gain mensuel de 3, puis 2, puis 1 selon POL-002) :
+
+| Mois | Dépense | Capital en fin de mois |
+| --- | --- | --- |
+| Juin | — | 63 |
+| Juillet | Texte de la paire : 5 + 4 + rejet ≈ 0 | 57 |
+| Août | Vote : +2 ; étude : 0 | 61 |
+| Septembre | Nœud racine : 8 | 55 |
+| Octobre | Budget : rejet ≈ 10 | 47 |
+| Novembre | Deux ralliements ≈ 10 ; D2 ≈ 3 | 36 |
+| Décembre | Vote (+2) **ou** 49.3 ≈ 16 ; D1 ≈ 3 | 36 **ou** 18 |
+| Janvier à mai | Texte ≈ 4 + 8 ; second nœud 8 à 12 ; gain ≈ 1 par mois | De 36 : tout est possible. De 18 : un choix entre le texte et le nœud, puis un gel si la popularité est basse |
+
+**Capital politique**
+
+- **Départ 60, plafond 100, coûts des textes, des nœuds et du 49.3 : acceptés.** La rareté arrive là où elle doit
+  arriver : à la fin de la saison budgétaire, pour qui a forcé la procédure. Il faut choisir entre le texte et
+  le second nœud, ce qui sert P9 et P10. Ni le ralliement ni le 49.3 ne domine : le ralliement est moins cher,
+  mais il faut des groupes proches.
+- **Orientation 1, la plus importante** (`game-designer-equilibrage`, avec `politologue`) : caler la conversion
+  popularité → gain sur la **distribution de popularité simulée**, pas sur des seuils fixés à l'avance.
+  - Cibles : environ +2 par mois à `p_∞` centrale ; +1 au bas de la fourchette de `p_∞` ; +4 pendant l'état de
+    grâce.
+  - Un gain nul ou négatif doit être réservé aux états de popularité les plus bas : par exemple, le dixième le
+    plus bas des mois du robot « statu quo ».
+  - Sinon, la cible de 15 à 40 points par an n'est pas tenue après la première année : avec les valeurs
+    centrales, on obtient environ 12 points par an.
+- **Orientation 2 : signal à ajouter aux robots** (nouvelle version de `criteres.yaml`, signal sans seuil) :
+  « nombre de mois consécutifs où le capital est inférieur au coût de base d'un texte ». Si sa médiane dépasse
+  3 mois, il faut corriger la conversion du gain. On ne touche pas aux coûts, et on n'ajoute aucun bonus.
+- **Orientation 3 : vérifier P9a avant les testeurs.** Il faut qu'un joueur bloqué au moins une fois sur les mois
+  1 à 12 soit le cas normal. Pour le vérifier, un robot « suiveur du tutoriel » joue sans 49.3. S'il n'est jamais
+  bloqué, on baisse le stock de départ (vers 50) plutôt que les coûts : le joueur ne lit le stock qu'une fois,
+  alors qu'il lit les coûts chaque mois.
+
+**Capacité administrative**
+
+- **Orientation 4** : prendre **6** comme hypothèse de départ pour la campagne de robots, avec un plafond de 12
+  (les gains de C3 et de C4 restent à +3). L'objectif : un joueur engagé dans une voie, quelle qu'elle soit,
+  doit rencontrer une file d'attente pendant la deuxième année.
+  - Avec 6, l'écart publié du §9.4 du design (8 points de mise en œuvre contre 4) pèse davantage. R1 et R2 par
+    voie diront s'il faut changer l'échelle commune (0, 2, 4). On ne change jamais un nœud.
+  - Une file d'attente n'est pas un blocage : P9 ne la voit pas. Il faut donc ajouter un signal aux robots :
+    nombre de mois avec une file d'attente, par voie.
+- Tutoriel (`ux-designer`) : en septembre, ne pas présenter la capacité comme rare. La présenter comme « ce qui
+  limitera vos réformes de structure », avec la file d'attente montrée sur un exemple.
+
+**Temps parlementaire**
+
+- **2 places : accepté.** Elles limitent l'empilement de petits textes peu coûteux, ce qui est leur rôle. Le
+  bandeau donne la date du vote en tenant compte de la pause d'été.
+- **À corriger, voir la correction 1 du §9.6** : la règle du texte rectificatif.
+- **À ajouter**, d'après institutions-fr : un seul 49.3 par session pour un texte qui n'est pas financier. Le
+  bandeau l'écrit ainsi : « Il reste un 49.3 pour un texte ordinaire cette session. » La règle crée une décision
+  sans alourdir le jeu.
+
+### 9.4 Question 3 : loi spéciale et censure (§6)
+
+**Loi spéciale sans pénalité de capital : accepté.** C'est juste : aucune perte n'est imposée, et les effets
+passent par le moteur. C'est aussi lisible : la législation est reconduite et une reprise reste possible.
+
+Conditions :
+
+1. **Ne pas déposer** un budget et **déposer un budget sans aucune modification** doivent produire exactement
+   la même législation. Selon institutions-fr (ligne 4b), c'est la base sans indexation. Si les deux
+   différaient, l'une des deux voies serait une mesure gratuite. Un test doit le vérifier.
+2. Le dialogue de confirmation dit toutes les conséquences, sans formule :
+   - « budget de l'État » ;
+   - la phrase « Simplification de jeu » d'institutions-fr ;
+   - la hausse de l'indice d'instabilité et son effet sur la prime de risque. Sans cette mention, la seule
+     conséquence chiffrée serait invisible (P5).
+3. Le texte de reprise s'ouvre sur le texte tombé, conservé comme brouillon : seule sa prévision est périmée. Le
+   joueur ne recompose pas son budget.
+
+**Censure : capital ramené à min(capital, 20), jamais relevé, reprise en février : accepté.** La règle « jamais
+relevé » empêche de provoquer une censure pour regagner du capital (R4). Le joueur reste Président (ADR 0004,
+point 12) : la censure coûte cher, mais elle ne termine pas la partie.
+
+Conditions :
+
+4. Le bandeau du 49.3 affiche ce qui se passera si la censure est adoptée, avec les chiffres du joueur : « Si la
+   censure est adoptée : texte rejeté, nouveau gouvernement, capital ramené à 20 (vous en aurez ⟨N⟩ après le
+   49.3), aucun dépôt le mois suivant (formation du Gouvernement), instabilité en hausse. » Sans cette ligne, la
+   censure sera vécue comme une surprise injuste (P5, P6). Avec elle, dépenser son capital avant le vote devient
+   une anticipation légitime, et elle est lisible.
+5. Une censure de juillet bloque août, mois où aucun dépôt n'est possible de toute façon. J'accepte cette
+   inégalité : une règle simple vaut mieux qu'une règle juste dans tous les cas. À noter dans l'infobulle.
+6. Rythme : après une censure en décembre, janvier apporte des résultats, février le dépôt de la reprise, mars
+   les demandes et avril le vote. Ces mois ont donc du contenu, et la règle sert P8 au lieu de lui nuire.
+
+### 9.5 Question 4 : décret de novembre
+
+**D2 (point d'indice) : accepté.** Il ne charge ni octobre ni décembre. Il est relié au budget en examen et au
+levier « emploi public ». Il donne à un segment identifiable (les agents publics) un gain ou une perte lisible.
+Ses options sont de part et d'autre du maintien en termes réels. Deux cartes de salaires en deux mois (D2 puis
+D1) visent deux publics différents : ce n'est pas une répétition.
+
+Conditions :
+
+- la carte indique quelle option correspond à « sans décret » (le gel, état de droit) ;
+- la carte porte la phrase « Simplification de jeu » d'institutions-fr (dans la réalité, la revalorisation a
+  plutôt lieu en juillet) ;
+- T6.2 est rédigé sans dépendre de la carte (§7).
+
+**Repli sur D4 : accepté.** Si D4 est semestriel, sa seconde occurrence devrait tomber en mai, un mois à risque
+pour P8. Le calendrier des décrets est à fixer en phase D.
+
+### 9.6 Verdict
+
+**À CORRIGER.** Corrections demandées à `game-designer-systemes` dans cette annexe et dans `params/jeu/` :
+
+1. **Texte rectificatif.** En session ordinaire, il suit la règle de durée du texte ordinaire (2 mois, plus 1
+   par levier au-delà du premier). La durée d'un mois ne vaut qu'en session extraordinaire de juillet et pendant
+   le compte à rebours d'une crise K1.
+   - **Simplification proposée** (ADR 0004, point 11) : un seul atelier, « texte de loi ». S'il ne contient que
+     des leviers financiers, c'est une loi de finances rectificative : 49.3 sans limite, d'après institutions-fr.
+     S'il contient un instrument qui demande un texte ordinaire, c'est un texte ordinaire : un seul 49.3 par
+     session. Le type est calculé et affiché ; le joueur n'a qu'une règle à apprendre.
+   - Sans cette correction, le §3.2 et la saison budgétaire perdent leur sens.
+   - La correction garde aussi un texte possible de janvier à mai pour les deux voies : avant SD5, la voie
+     sociale-démocrate n'a aucun instrument qui demande un texte ordinaire.
+2. **49.3.** Ajouter au §2.4 et au §3 la limite d'un 49.3 par session pour un texte non financier, avec la
+   phrase du bandeau.
+3. **§6.1.** Écrire l'identité « non-dépôt = budget déposé sans modification », et le test qui la vérifie.
+   Compléter le dialogue (« budget de l'État », instabilité, phrase « Simplification de jeu »). Préciser que la
+   reprise s'ouvre sur le brouillon du texte tombé.
+4. **§6.2.** Écrire la ligne conditionnelle du bandeau du 49.3 (condition 4).
+5. **§5.4.** Écrire les règles d'affichage des conditions 1 et 2 du §9.2.
+
+Orientations pour `game-designer-equilibrage` (n'empêchent pas la suite de la tranche ; à traiter avant la
+campagne de robots) : orientations 1 à 4 du §9.3, avec les signaux à ajouter dans une nouvelle version de
+`criteres.yaml`.
+
+Décisions acceptées sans changement :
+
+- objectifs (10 répartis, 2 au plus) ;
+- « manqué » jamais au mois 12 ;
+- durée d'un texte selon son nombre de leviers ;
+- session extraordinaire comprise dans le prix du dépôt ;
+- loi spéciale sans pénalité de capital ;
+- min(capital, 20) après une censure ;
+- D2 en novembre, avec repli sur D4 ;
+- les 2 places ;
+- les valeurs de `arbres.yaml` et de `calendrier.yaml`.

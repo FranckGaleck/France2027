@@ -68,3 +68,4 @@
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-IR2020-2", "agent": "eco-fiscalite", "version": "1", "modele": "opus", "domaine": "fiscalite", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-Q1", "agent": "qa", "version": "1", "modele": "sonnet", "domaine": "qualite", "essais": 1, "verdict": "approuve"}
 {"type": "defaut", "date": "2026-12-15", "jalon": 1, "tache": "J1-jalon-courant", "agent": "manager", "trouve_par": "data-engineer", "description": "passage de jalon_courant à 1 sans lancer tests/validation : test_selection_du_depot_au_j0 cassé"}
+{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-DJ-B2", "agent": "directeur-jeu", "version": "1", "modele": "opus", "domaine": "direction-jeu", "essais": 1, "verdict": "approuve"}
