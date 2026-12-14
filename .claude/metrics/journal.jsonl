@@ -57,3 +57,4 @@
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-A3c", "agent": "econometre", "version": "1", "modele": "opus", "domaine": "validation", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-A3d", "agent": "verificateur-sources", "version": "1", "modele": "sonnet", "domaine": "sources", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-C0a", "agent": "conformite", "version": "1", "modele": "sonnet", "domaine": "conseil", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-IR2020-1", "agent": "architecte", "version": "1", "modele": "opus", "domaine": "architecture", "essais": 1, "verdict": "approuve"}
