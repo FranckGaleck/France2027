@@ -170,3 +170,15 @@ Colonne « Actif dès J1 » de `docs/equipe.md`, par phase ; `veille` et `eco-ia
    de P3.
 5. **Audit de R1** : si l'audit attribue une stratégie dominante à des mécanismes sourcés, la décision revient à l'humain
    (neutralité).
+6. **Issue de la phase 0 (T0.4)** : la passe de correction n'a rien changé (le contrôle du sommet tient, S = 60,9 %) ;
+   IR-REC reste rouge à l'identique (94,070 Md€, −3,9 %). Point 4 appliqué : IR-REC reste un épisode de **calibrage**
+   rouge documenté ; la validation de FIS-001 et de la population passe par IR-2020, rendu évaluable en parallèle de la
+   phase B (ADR de chargement par millésime, paramètres de 2020, données, population de 2020, évaluateur).
+7. **Blocs de la phase C et règle « bloquant à sa PR »** (champ d'épisode `bloquant_des`, liste `livraisons` de
+   `validation/jalon_courant.yaml`, `--cloture` au tag) :
+   - `J1-C1` cœur macro stock-flux, finances publiques, règles européennes en bornes, paire de juillet ; `J1-C2` leviers
+     du budget ; `J1-C3` opinion complète, Parlement simplifié, SMIC ; `J1-C4` travail, retraites, logement, mobilité ;
+     `J1-C5` années 2 et 3 ; `J1-IR2020` épisode IR-2020.
+   - Épisodes : IR-2020 → `J1-IR2020` ; CICE → `J1-C1` ; ISF-IFI-2018 (et variantes) → `J1-C2` ; RETR-2010 (et
+     variantes) → `J1-C4` ; TAUX-2022 → `J1-C4`. Ajouter ce champ à IR-2020.yaml, gelé, est autorisé : il ne touche ni
+     la cible, ni les marges, ni les témoins.
