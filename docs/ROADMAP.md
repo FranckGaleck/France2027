@@ -97,6 +97,8 @@ en cours s'inscrit ici, pas dans le code.
 - conformite : licence de l'export 2042 (clause générale du portail) ; numpy et CC0-1.0 ; nettoyage du
   point ouvert 2 de `docs/licenses.md`.
 - Page de banc hors du build de production (avant la bêta).
+- CI : `F2027_EXIGER_MOTEUR=1` aussi sur le job web (vitest) ; `web/test-results/` envoyé en artefact
+  quand le job web échoue ; types de commit `perf` et `ci` à ajouter ou à proscrire dans la convention.
 - Journal des tâches : durée active mesurée et part d'outillage par tâche (condition de révision 1 de
   l'ADR 0001).
 - Alignement de `docs/spec/60-validation.md` sur l'épisode IR-REC (tranches de RFR au lieu de déciles).
