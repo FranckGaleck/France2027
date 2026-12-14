@@ -1,4 +1,4 @@
-.PHONY: help install check test lint valider data data-check perf robots agents-stats wasm py dev e2e licences licences-rust licences-npm licences-python check-commits i18n i18n-squelette
+.PHONY: help install check test lint valider data data-check perf robots agents-stats wasm py dev e2e licences licences-rust licences-npm licences-python check-commits i18n i18n-squelette test-sans-web worktree-init
 
 UV ?= uv
 # Machine à mémoire limitée (WSL2 ~6 Go) : limiter la compilation Rust en parallèle.
@@ -24,6 +24,7 @@ check: ## Vérifications rapides : registres, traçabilité, catalogues i18n, te
 	$(PY) tools/check_i18n.py
 	$(PY) tools/check_aveuglement.py
 	$(UV) run pytest tests/tools
+	$(UV) run pytest tests/pipeline/test_params_a_jour.py
 
 i18n: ## Génère libellés fr des paramètres, types des clés (cles.gen.ts), catalogues compilés (build/i18n) et pseudo-langue xx
 	$(PY) tools/i18n_generer.py
@@ -38,7 +39,13 @@ test: check ## Tous les tests disponibles (sans réseau)
 	@if [ -f engine/Cargo.toml ]; then cd engine && cargo test; fi
 	@$(MAKE) --no-print-directory py
 	F2027_EXIGER_MOTEUR=1 $(UV) run --no-sync pytest
-	@if [ -f web/package.json ]; then $(MAKE) --no-print-directory wasm && cd web && F2027_EXIGER_MOTEUR=1 npm test --silent; fi
+	@if [ -f web/package.json ] && [ -z "$(SANS_WEB)" ]; then $(MAKE) --no-print-directory wasm && cd web && F2027_EXIGER_MOTEUR=1 npm test --silent; elif [ -n "$(SANS_WEB)" ]; then echo "SANS_WEB : tests web ignorés (réservé aux tâches qui ne touchent pas web/ ; la CI les lance)"; fi
+
+test-sans-web: ## make test sans les tests web (agents qui ne touchent pas web/) ; équivaut à make test SANS_WEB=1
+	@$(MAKE) --no-print-directory test SANS_WEB=1
+
+worktree-init: ## Prépare un worktree en réutilisant npm, cargo, WASM, module Python et caches de données du dépôt principal
+	@tools/worktree_init.sh
 
 lint: ## Linters disponibles
 	$(UV) run ruff check $(DOSSIERS_PY)

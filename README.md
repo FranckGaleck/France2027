@@ -45,6 +45,8 @@ contrôles que la CI refait de toute façon.
 - Commandes utiles : `make wasm` (moteur en WebAssembly), `make py` (module Python, à relancer après chaque
   `uv sync` qui le désinstalle), `make dev` (serveur de l'interface), `make e2e`, `make licences`,
   `make check-commits` (messages de commit de la branche depuis `main`).
+- Worktree git d'une tâche : `make worktree-init` (réutilise npm, cargo, WASM, module Python et caches de données du
+  dépôt principal, sans réseau). Sans toucher `web/` : `make test-sans-web`. Voir `docs/equipe.md`.
 - Deux suites e2e en parallèle : le port de `vite preview` et le dossier de build se règlent par variables
   d'environnement, `F2027_PORT_E2E` (défaut `4173`) et `F2027_DIST` (défaut `dist`), par exemple
   `F2027_PORT_E2E=4174 F2027_DIST=dist-b make e2e`. Les dossiers `web/dist-*/` sont ignorés par git.

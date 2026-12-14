@@ -152,7 +152,13 @@ Ajouts par famille :
   `params/` déjà lu par le moteur ou le pipeline, ils l'écrivent dans le rapport (« params consommés
   modifiés ») et le manager lance `make test` à l'intégration.
 - **Le manager ou `qa`** lance `make test` complet sur l'arbre intégré avant chaque commit approuvé.
-- **Worktrees** : `make worktree-init` prépare un worktree en réutilisant les caches npm et cargo.
+- **Worktrees** : `make worktree-init` (idempotent, sans réseau) relie `node_modules` (liens durs, `package-lock.json`
+  identique), copie le `target/` cargo du principal sans `incremental`, réutilise WASM et module Python si le
+  moteur est identique et à jour, sinon les reconstruit, et copie `data/cache` et `data/interim`. Il affiche ce
+  qu'il a réutilisé. Pas de `CARGO_TARGET_DIR` partagé (verrous et conflits entre compilations simultanées).
+- **Sans `web/`** : `make test-sans-web` (ou `make test SANS_WEB=1`) saute les tests web ; la CI lance tout.
+- **Fraîcheur de `params.json`** : `make check` (donc `make test`) échoue si `data/jeu/params.json` est périmé
+  (`tests/pipeline/test_params_a_jour.py`) ; régénérer par `python -m pipeline params`.
 - **CI** : aucun `Monitor` sur une commande déjà terminée ; un agent qui attend la CI rend la main au
   lieu d'attendre.
 - **Identité git** : aucun agent ne la modifie (`AGENTS.md`).
