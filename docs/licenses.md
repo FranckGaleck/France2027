@@ -165,8 +165,9 @@ OpenFisca (AGPL) reste hors du code du jeu.
 1. `LICENSE` racine sans les mentions Karpathy et Astruc : à compléter avant toute diffusion du code porté
    (voir « Code repris »).
 2. Le registre des sources doit fixer l'URL exacte et la licence de chaque fichier (IRCOM : `fr-lo` en 1.0 ;
-   Filosofi régional ; statistiques nationales de l'IR) ; deux lignes restent « OK sous conditions » ou
-   « non vérifiable » tant que `verificateur-sources` ne l'a pas fait.
+   Filosofi régional) ; ces deux lignes restent « OK sous conditions » tant que `verificateur-sources` ne
+   l'a pas fait. (Statistiques nationales de l'IR : point levé par conformite le 2026-12-14, voir la ligne
+   des 16 classeurs d'impots.gouv.fr.)
 3. Avant diffusion (hors périmètre J0, rappel) : conformité des partis (`content/partis.yaml`), absence de
    sondage réel, devoir de réserve et déclaration de cumul d'activités si le jeu devient rémunéré : décisions
    de l'humain, non évaluées ici.

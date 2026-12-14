@@ -18,8 +18,8 @@ d'un contrat est faite ici d'abord, puis des deux côtés, et `make data-check` 
   NUTS 2024 pour les territoires du jeu, ISO 3166 alpha-2 pour les pays.
 * **Ordre** : tout ordre de liste qui sert d'indice est fixé et écrit ici (territoires, pays, cases).
 * **Fichiers du jeu** : objet racine avec `format` et `version_format` (1) ; UTF-8 ; pas de NaN ;
-  construits de façon déterministe (deux `make data` sur le même cache donnent les mêmes octets, sauf
-  `sources.json` qui date les téléchargements).
+  construits de façon déterministe (deux `make data` sur le même cache donnent les mêmes octets ;
+  `sources.json` reprend les dates de téléchargement du manifeste, donc change après un `fetch --force`).
 * **Aucune microdonnée** : les communes de l'IRCOM restent dans `data/interim/` (non versionné) ; seuls
   des agrégats publiés ou des sommes par territoire sortent du pipeline.
 
@@ -34,7 +34,7 @@ chaque fichier porté le mentionne en tête.
 | `make data` = `uv run python -m pipeline all` | fetch, process, build, puis check |
 | `make data-check` = `uv run python -m pipeline check` | `check()` de chaque constructeur ; un `ECHEC` fait échouer |
 | `python -m pipeline <source>` | fetch + process d'une source (`dgfip_ircom`, `dgfip_ir_stats`, `insee_filosofi`, `ign_admin_express`, `natural_earth`) |
-| `python -m pipeline <constructeur>` | build d'un constructeur (`params`, `territoires`, `carte`, `validation`, `almanach`) ; `params` ne lit que `params/` ; `validation` écrit `validation/donnees/` |
+| `python -m pipeline <constructeur>` | build d'un constructeur (`params`, `territoires`, `carte`, `validation`, `population`, `almanach`) ; `params` ne lit que `params/` ; `validation` écrit `validation/donnees/` ; `population` (= l'ancienne commande `python -m pipeline population`) ne lit que des fichiers versionnés |
 | `python -m pipeline fetch\|process\|build [noms]`, `list` | étapes séparées |
 | `--offline` | aucun accès réseau : un fichier absent du cache lève une erreur |
 
@@ -69,9 +69,11 @@ registre de chacun dans son manifeste (`registre`, et `page` : l'adresse node/<n
 ### Constructeurs (`pipeline/build/*.py`)
 
 Chaque module déclare `REQUIRES` (intermédiaires lus), `PRODUCES`, `build()` et
-`check(jeu_dir) -> [(niveau, message)]`, niveau parmi `OK`, `NOTE`, `ALERTE`, `ECHEC`. Règles du check :
+`check(jeu_dir) -> [(niveau, message)]`, niveau parmi `OK`, `NOTE`, `ALERTE`, `ECHEC` ; `LIT` (facultatif)
+décrit pour `list` les fichiers versionnés lus par un constructeur sans intermédiaire. Règles du check :
 ne lire que `jeu_dir` (et, s'ils existent, les intermédiaires et le cache, sinon `NOTE`) ; un check qui lève
-compte comme `ECHEC` ; `menages.json` absent est une `NOTE` tant que la population synthétique (T9) n'existe pas.
+compte comme `ECHEC` ; un fichier du jeu absent est un `ECHEC`. Ordre de construction : celui du tableau
+ci-dessous (`population` après `params`, `territoires` et `validation`, dont il lit les sorties).
 
 | Constructeur | Écrit | Contrôles principaux |
 | --- | --- | --- |
@@ -79,14 +81,15 @@ compte comme `ECHEC` ; `menages.json` absent est une `NOTE` tant que la populati
 | `territoires` | `territoires.json` | 14 territoires, ordre, codes COG et noms contre la couche IGN, à jour avec la nomenclature |
 | `carte` | `carte.json` | longueurs, bornes, cohérence pays/territoire, chaque territoire et encart a des cases, cadres d'encart sans terre de la carte principale, contours de chaque région, taille ≤ 1,5 Mo |
 | `validation` | `validation/donnees/*.json` (hors `data/jeu/`) | voir « Données de validation » : en-tête de provenance, entrées du registre, valeurs de la cible égales à celles relevées dans le registre, sommes des tranches = totaux, cible et témoins dans les fourchettes gelées d'IR-REC, à jour avec les intermédiaires, ≤ 80 ko par fichier |
+| `population` | `menages.json` | voir « `menages.json` » : taille, contrat D15 et colonnes de FIS-001, cohérence de la fiche, graine 1, chaque marge d'IR-REC recalculée depuis le fichier dans sa tolérance gelée, chargement par le moteur, RFR et parts identiques à ceux du moteur |
 | `almanach` (dernier) | `sources.json` | licence, mention, millésime, entrée du registre, sha256 identiques au manifeste du cache, fichiers = fichiers utilisés, taille ≤ 0,1 Mo |
 
 ## Fichiers du jeu (`data/jeu/`, versionnés)
 
 | Fichier | Constructeur | Taille (J0) | Budget | Lu par |
 | --- | --- | --- | --- | --- |
-| `menages.json` | population synthétique (T9, `data-scientist`) | — | 0,3 Mo (binaire au J1) | moteur |
-| `params.json` | `params` | 50 ko | 0,5 Mo (avec `rules/`, `events/`, `content/`) | moteur |
+| `menages.json` | `population` (code de `data-scientist`, `pipeline/population/`) | 476 ko | 1,5 Mo en JSON (plafond du check) ; 0,3 Mo en binaire au J1 (`53-pipeline.md`) | moteur, validation |
+| `params.json` | `params` | 61 ko | 0,5 Mo (avec `rules/`, `events/`, `content/`) | moteur |
 | `territoires.json` | `territoires` | 2 ko | 0,8 Mo | moteur, interface |
 | `carte.json` | `carte` | 212 ko | 1,5 Mo | interface (`dev-carte`) seulement |
 | `sources.json` | `almanach` | 15 ko | 0,1 Mo | interface (Almanach) |
@@ -96,29 +99,99 @@ octets de l'hôte ; il n'ouvre aucun fichier.
 
 ### `menages.json` (`format: "france2027.menages"`)
 
-Produit par la population synthétique (T9), pas par ce pipeline au J0. Contrat de l'ADR 0003 D15 :
-stockage **en colonnes** (un tableau par variable, de même longueur dans une table).
+Population synthétique du jeu : 5 000 foyers fiscaux **résidents**, un foyer par ménage (ADR 0002 D5),
+revenus 2024, hauts revenus sur-représentés avec des poids (ADR 0002 D4), calés sur les six marges gelées
+d'IR-REC. Code et méthode : `pipeline/population/` (`data-scientist`, J0-T9), décrits dans
+`pipeline/population/README.md` ; écarts aux marges : `pipeline/population/rapport_calage.md` (régénéré à
+chaque construction, ne pas éditer). Construit par le constructeur `population` (`make data`). Contrat de
+l'ADR 0003 D15 : stockage **en colonnes** (un tableau par variable, de même longueur dans une table).
+
+**Version de référence** : graine 1, 475 795 octets, sha256
+`074916899f0d372e918bb75e27089261fee9df6ee141d2c2a68736065f7da279` (2026-12-14).
 
 | Clé | Type | Contenu |
 | --- | --- | --- |
 | `format`, `version_format` | texte, entier | `"france2027.menages"`, `1` |
-| `millesime` | entier | année des revenus de la population (celle des marges et de la cible d'IR-REC) |
-| `graine_population` | entier | graine du tirage versionné (une seule population versionnée, ADR 0002 D9) |
-| `methode` | texte | renvoi vers cette section et vers le rapport de calage |
-| `menages.id` | u32[] | strictement croissant |
-| `menages.territoire` | texte[] | `id` de `territoires.json` |
-| `menages.poids` | f64[] > 0 | ménages représentés (hauts revenus sur-échantillonnés, ADR 0002 D4) |
-| `colonnes_foyers` | liste | description de chaque colonne variable des foyers : `{nom, type, valeurs?}`, `type` parmi `entier`, `euros_entiers`, `reel`, `booleen`, `code` (liste fermée `valeurs`) |
-| `foyers.id` | u32[] | strictement croissant |
-| `foyers.menage` | u32[] | indice (base 0) dans `menages`, non décroissant |
-| `foyers.<colonne>` | selon `colonnes_foyers` | **à fixer par FIS-001** (eco-fiscalite) : catégories de revenus, situation familiale et ses codes, personnes à charge, cases de demi-parts (ou parts calculées). Proposition en cours de revue : `docs/mecanismes/FIS-001.md`, section « Entrées » (`variables_entree`) ; ce contrat sera recopié ici quand la fiche sera validée |
+| `millesime` | entier | `2024` : année des revenus (celle des marges et de la cible d'IR-REC) |
+| `graine_population` | entier | `1` : seule population versionnée (ADR 0002 D9) |
+| `methode` | texte | renvoi vers le README, le rapport de calage et cette section |
+| `menages.id` | u32[] | `1` à `n`, strictement croissant |
+| `menages.territoire` | texte[] | `id` de `territoires.json` (14 territoires, NUTS 2024) |
+| `menages.poids` | f64[] > 0 | foyers représentés ; arrondis au centième, au moins 0,01 ; somme = foyers résidents d'IRCOM (41 337 236 à l'arrondi près) |
+| `colonnes_foyers` | liste | les 13 colonnes ci-dessous, dans cet ordre : `{nom, type, valeurs?}`, `type` parmi `entier`, `euros_entiers`, `booleen`, `code` (liste fermée `valeurs`) ; identique à `population.COLONNES` |
+| `foyers.id` | u32[] | égal à `menages.id` au J0 |
+| `foyers.menage` | u32[] | indice (base 0) dans `menages` : `0` à `n − 1` au J0 |
+| `foyers.<colonne>` | selon `colonnes_foyers` | voir le tableau suivant |
 
-* Ménage et foyer sont deux tables dès le J0 ; au J0 un ménage a exactement un foyer (ADR 0002 D5). Le
-  territoire et le poids sont portés par le ménage ; un foyer prend le poids de son ménage.
-* Ordre : ménages triés par `id`, foyers par `(menage, id)` ; le moteur refuse un fichier non trié.
-* `null` refusé dans une colonne déclarée en entrée par FIS-001 ; montants `_euros` entiers.
-* Marges de calage, cible et témoin d'IR-REC : choisis par `econometre` (T7) dans les intermédiaires
-  `dgfip_ircom/*` ci-dessous, gelés dans `validation/episodes/IR-REC.yaml` avant la construction.
+Colonnes de foyers (entrées de FIS-001, `docs/mecanismes/FIS-001.md`, section « Entrées », fiche validée),
+dans l'ordre du fichier. Montants : euros courants **entiers**, annuels, revenus 2024.
+
+| Colonne | Type | Unité, valeurs, contrainte contrôlée |
+| --- | --- | --- |
+| `situation_familiale` | `code` | `celibataire`, `marie_pacse`, `divorce_separe`, `veuf` |
+| `nb_enfants_charge` | `entier` | enfants à charge (cases F et J), 0 à 12 |
+| `parent_isole` | `booleen` | case T ; vrai seulement si `celibataire` ou `divorce_separe` et au moins un enfant |
+| `ancien_parent_isole` | `booleen` | case L ; vrai seulement hors `marie_pacse` et sans enfant ; jamais vrai avec `parent_isole` |
+| `nb_declarants_65_ans_ou_plus` | `entier` | 0 à 2 si `marie_pacse`, 0 à 1 sinon |
+| `salaires_declarant1_euros` | `euros_entiers` | ≥ 0, avant déduction de 10 % (case 1AJ) |
+| `salaires_declarant2_euros` | `euros_entiers` | ≥ 0 ; 0 hors `marie_pacse` (case 1BJ) |
+| `pensions_declarant1_euros` | `euros_entiers` | ≥ 0, avant abattement de 10 % (case 1AS) |
+| `pensions_declarant2_euros` | `euros_entiers` | ≥ 0 ; 0 hors `marie_pacse` (case 1BS) |
+| `autres_revenus_nets_euros` | `euros_entiers` | signe quelconque : résidu qui ramène le RFR recalculé à sa cible de tirage |
+| `charges_deductibles_euros` | `euros_entiers` | ≥ 0 ; **0 pour tous les foyers au J0** (charges nettées dans les autres revenus, biais documenté) |
+| `complement_rfr_euros` | `euros_entiers` | ≥ 0 (CGI art. 1417 IV) |
+| `zone_outre_mer` | `code` | `metropole`, `guadeloupe_martinique_reunion`, `guyane_mayotte` ; ≠ `metropole` si et seulement si le territoire a `outre_mer: true` |
+
+* **Ordre** : ménages triés par territoire (ordre de `territoires.json`), puis RFR recalculé croissant, puis
+  rang de tirage ; `id` attribués dans cet ordre. Foyers dans l'ordre des ménages. Le moteur refuse un
+  fichier non trié par `id` ou par `(menage, id)`.
+* **Aucun `null`** : toutes les colonnes sont des entrées de FIS-001 ; aucune n'est imputée au sens du
+  pipeline, mais les colonnes sans marge publiée (situation, enfants, âge, partage entre déclarants,
+  complément de RFR) suivent la structure a priori de `pipeline/population/structure_a_priori.yaml`,
+  relevés de la déclaration n° 2042 (`dgfip-ir-declarations-2042-nat`) et hypothèses marquées `estime`
+  avec leur méthode. Ce sont des foyers **synthétiques**, aucun n'est un foyer réel.
+* **Sérialisation** (`population.octets`) : en-tête, une ligne par colonne, UTF-8, saut de ligne final ;
+  octets identiques d'une exécution à l'autre et quel que soit le nombre de fils BLAS.
+* **Provenance** : n'entrent que des fichiers versionnés, sans cache ni réseau :
+  `validation/donnees/ircom_regions.json`, `ircom_national.json`, `par003_parts_dixiemes.json` (copies hors
+  ligne d'IRCOM 2025 et de PAR_003, section « Données de validation »), `validation/episodes/IR-REC.yaml`
+  (marges et tolérances gelées), `data/jeu/params.json` (paramètres de FIS-001), `data/jeu/territoires.json`
+  et `structure_a_priori.yaml`. Les sources primaires sont donc celles de `sources.json` (IRCOM, PAR_003)
+  plus le relevé 2042 cité dans la structure a priori. L'impôt n'entre dans aucune marge (ADR 0002 D3).
+* **Reproductibilité** : `make data` reconstruit le fichier à l'identique (vérifié : deux `make data`
+  successifs laissent `data/jeu/` inchangé). Il change si l'une des entrées ci-dessus change (en
+  particulier un paramètre de FIS-001 dans `params/` : RFR et parts sont recalculés) ; le test
+  `tests/pipeline/test_population.py::test_fichier_versionne_reproduit` échoue alors tant que le fichier
+  n'est pas reconstruit et revu.
+
+Contrôles (`population.check`, lancé par `make data-check`) :
+
+| Contrôle | Niveau en cas d'écart |
+| --- | --- |
+| Taille ≤ 1 500 000 octets | `ECHEC` |
+| En-tête, longueurs des tables, `id` strictement croissants, un foyer par ménage, poids > 0, territoires connus | `ECHEC` |
+| `colonnes_foyers` identique à FIS-001 ; chaque colonne présente, sans `null`, du bon type, codes dans la liste | `ECHEC` |
+| Contraintes de cohérence de FIS-001 (cases T et L, déclarant 2 hors couple, bornes, montants ≥ 0, zone outre-mer) | `ECHEC` |
+| `graine_population` = 1 | `ECHEC` |
+| Écart de chaque marge d'IR-REC (1 à 6), **recalculé depuis le fichier**, dans sa tolérance gelée (1 %, 1 %, 5 %, 2 %, 2 %, 2 %) | `ECHEC` |
+| Chargement par le moteur (`france2027_moteur.Partie`) | `ECHEC` ; `NOTE` si le module n'est pas construit (`make py`) |
+| Revenu imposable, RFR et parts de `fiscal.py` identiques aux sorties de FIS-001 du moteur | `ECHEC` ; `NOTE` si le moteur ne les publie pas |
+
+**API Python pour la validation** (ensemble de graines d'IR-REC ; aucune autre graine n'est écrite sur disque) :
+
+```python
+from pipeline import population
+
+e = population.Entrees.charger()          # fichiers versionnés ci-dessus, à charger une fois
+for g in range(1, 31):
+    r = population.construire(g, e)       # déterministe pour (g, entrées) ; environ 0,5 s
+    octets = r.octets()                   # contenu de menages.json pour la graine g, à passer au moteur
+    # r.document : dict ; r.rapport : écarts aux marges, poids, effectif de Kish
+```
+
+`population.verifier_document(doc, territoires)` renvoie la liste des erreurs de contrat (vide si conforme) ;
+`population.ecarts_document(doc, e)` l'écart relatif maximal par marge. `construire(1, e).octets()` égale les
+octets de `data/jeu/menages.json`.
 
 ### `params.json` (`format: "france2027.params"`)
 

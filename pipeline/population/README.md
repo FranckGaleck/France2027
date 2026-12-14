@@ -3,7 +3,7 @@
 Produit `data/jeu/menages.json` (contrat : ADR 0003-D15, colonnes de foyers de FIS-001) : 5 000 foyers
 fiscaux résidents, un foyer par ménage (ADR 0002-D5), hauts revenus sur-représentés avec des poids
 (ADR 0002-D4), calés sur les six marges gelées d'IR-REC (`validation/episodes/IR-REC.yaml`). Auteur :
-data-scientist (J0-T9). Ce document décrit la méthode ; `docs/DATA_CONTRACTS.md` en reprendra le contrat.
+data-scientist (J0-T9). Ce document décrit la méthode ; le contrat de `menages.json` est dans `docs/DATA_CONTRACTS.md`.
 
 ## Commandes et API
 
@@ -56,7 +56,7 @@ arrondi ; le test `test_fichier_versionne_reproduit` le détecterait.
 3. **Structure a priori** (`structure_a_priori.yaml`) : présence et montants de salaires et pensions,
    autres revenus, complément de RFR, situation familiale, enfants, cases T et L, âge, partage entre
    déclarants, zone de réfaction outre-mer. Valeurs publiées (« relevés ») de la déclaration n° 2042
-   (`dgfip-ir-declarations-2042-nat`, revenus 2024, statut `a_verifier`) et d'IRCOM hors marges
+   (`dgfip-ir-declarations-2042-nat`, revenus 2024, statut `verifiee` le 2026-12-14 par verificateur-sources) et d'IRCOM hors marges
    (composition des tranches fines nationales, foyers des cinq DOM par tranche) ; formes non publiées en
    hypothèses `estime`, chacune avec sa méthode. Les niveaux des hypothèses sont résolus à chaque tirage
    pour que la population a priori reproduise le relevé cité (rapport : « niveaux résolus »).

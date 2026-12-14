@@ -8,7 +8,7 @@
   list                   sources et constructeurs
   <source>               fetch + process de cette source (ex. dgfip_ircom)
   <constructeur>         build de ce constructeur (ex. params, qui ne lit que params/)
-  population             population synthétique versionnée data/jeu/menages.json (graine 1) et son rapport
+  population             constructeur : population synthétique data/jeu/menages.json (graine 1) et son rapport
 
 --offline : ne touche jamais au réseau. Un fichier absent du cache lève une erreur ; `fetch` ne fait
 alors que vérifier que le cache est complet.
@@ -109,7 +109,8 @@ def cmd_list():
         print(f"  {s.id:20} {s.info.titre}")
     print("constructeurs (dans l'ordre) :")
     for nom, mod in BUILDERS.items():
-        print(f"  {nom:20} lit {', '.join(mod.REQUIRES) or 'params/'} → {', '.join(mod.PRODUCES)}")
+        lit = getattr(mod, "LIT", None) or ", ".join(mod.REQUIRES) or "params/"
+        print(f"  {nom:20} lit {lit} → {', '.join(mod.PRODUCES)}")
 
 
 def main(argv=None):
@@ -136,11 +137,6 @@ def main(argv=None):
         sys.exit(cmd_check())
     elif c == "list":
         cmd_list()
-    elif c == "population":
-        from . import population
-
-        print("[population]")
-        population.build()
     elif c in BY_ID:
         cmd_fetch([c], a.force)
         cmd_process([c])

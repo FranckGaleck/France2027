@@ -26,13 +26,6 @@ def lancer(jeu_dir: Path | None = None) -> list[tuple[str, str, str]]:
                 resultats.append((nom, niveau, message))
         except Exception as exc:  # un check qui lève est un échec
             resultats.append((nom, "ECHEC", f"le contrôle a levé {exc!r}\n{traceback.format_exc()}"))
-    from . import population
-
-    try:
-        for niveau, message in population.check(jeu_dir):
-            resultats.append(("population", niveau, message))
-    except Exception as exc:  # un check qui lève est un échec
-        resultats.append(("population", "ECHEC", f"le contrôle a levé {exc!r}\n{traceback.format_exc()}"))
     return resultats
 
 
