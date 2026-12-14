@@ -88,3 +88,8 @@ sur des grandeurs hors impôt, relève des défauts de construction de la popula
 15. **Texte gelé sur les revenus au quotient.** Le sens du biais écrit dans IR-REC.yaml est faux
     (le modèle les impose au barème plein, donc il est plus haut). La phrase est corrigée par
     econometre avec une trace dans le fichier ; cible, marges et témoins sont inchangés.
+16. **Clôture du J0 avec IR-REC en échec (décision de l'humain, 14 décembre 2026).** Après la passe
+    unique de correction, la médiane est de 94,070 Md€ (−3,9 %), hors de la fourchette. L'humain a
+    choisi de clore le jalon avec l'échec écrit dans `validation/decisions.yaml`, plutôt qu'une seconde
+    passe sur la part hors barème au sommet. Le critère « IR-REC dans ± 3 % » du J0 n'est donc pas
+    atteint ; l'épisode est repris au J1, avec un contrôle du sommet fixé par écrit avant tout calcul.
