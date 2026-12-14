@@ -1753,3 +1753,389 @@ Un paramètre légal ne figure que dans un levier au plus.
   - `vue_joueur.leviers` et `banc` (point 19) ;
   - les niveaux de `Prevision` (point 24).
 - Pour `qa` : les références J1-Q2 sont régénérées après C1-0.
+
+### A5 (2026-12-14) — Socle des événements à choix et des cartes de décret, J1-EV-A (amende A4a, points 3, 5, 8, 9, 10, 13, 15, 17 et 19 ; A4b, points 9 et 25 ; complète D11 et D15 ; amende l'ADR 0008, points 3.2 et 3.3)
+
+**Contexte.** `designer-evenements` a spécifié le socle (tâche J1-EV1, commit d989436) :
+`docs/evenements/systeme.md` (besoins B1 à B12, §13 ; découpage, §15 ; questions, §16), `docs/evenements/demo.md`,
+`docs/evenements/evenement.schema.json`, `content/evenements/demo/` et `docs/mecanismes/JEU-002.md`. Le chemin
+critique est EV-A → EV-D → EV-M1 → EV-M3 → EV-I ; le coupe-circuit tombe le **18 janvier 2027**
+(`content/evenements/demo/regles.yaml`).
+
+**Décision du manager, inscrite ici** : un événement en attente de choix **bloque l'avance du mois**, par un refus
+structuré `EVENEMENT_EN_ATTENTE`, sur le modèle de `COMMANDES_EN_ATTENTE` (A4b, point 9). Les robots choisissent
+par leur politique. Aucun choix par défaut n'est jamais appliqué automatiquement, ni par le moteur, ni par l'hôte,
+ni par le harnais des robots.
+
+Lecteurs : `dev-moteur`, `data-engineer`, `dev-interface`, `devops`, `qa`, `designer-evenements`,
+`game-designer-systemes`, `narrative-designer`, `ux-designer`, `neutralite`, `testeur-de-jeu`, `dev-perf`. Les noms
+de types et de fonctions sont des contrats, sauf mention « indicatif ». Les formes JSON sont dans
+`docs/DATA_CONTRACTS.md`, section « Socle des cartes (ADR 0003-A5) ».
+
+#### 1. Décrets et événements : une seule machine (question 3)
+
+| Critère | (a) Deux machines : événements en section 22, décrets en section 19 | (b) **Une machine de cartes**, section 19 |
+| --- | --- | --- |
+| Simplicité | Deux états, deux commandes, deux prix, deux cartes à l'écran, deux jeux de tests | Un état, une commande, un prix, une carte à l'écran |
+| Réversibilité | Fusionner plus tard coûterait un changement de disposition et de commande | Séparer plus tard reste possible : la catégorie est déjà une donnée |
+| Déterminisme | Deux ordres de résolution dans le même mois, à accorder entre eux | Un seul ordre (point 5) |
+| Performance | Identique | Identique |
+| Coût | Machine des décrets en phase D : 4 à 5 jours-agent (`dev-moteur` 3, `dev-interface` 2) | Socle, plus 1 à 1,5 jour pour ce qui est propre aux décrets |
+
+**Retenu : (b).** Les décrets de la démo (D1, D2, D3, D8) ont la forme d'un événement : déclencheur au calendrier
+(`calendrier.avant_decret`, mois de `reglages`) ou hors bande (D3, D8, comme E7), 2 à 4 options, prix par
+`Partie::prix`, choix au journal. Ce qui leur est propre tient dans le format :
+- `categorie: decret` (les événements portent `categorie: evenement`). Une carte de catégorie `decret` est hors du
+  plafond mensuel (`regles.hors_plafond`) et passe avant les événements dans l'ordre du mois (point 5) ;
+- un effet `commande.decret` : il porte un `Lot` de nature `Decret`, dont les valeurs sont des identifiants de
+  `params/` (aucun nombre dans la carte). Il ajoute le vocabulaire du §7.4 de `systeme.md`. Sa forme exacte est
+  fixée par `game-designer-systemes` avec les fiches des décrets ; elle ne demande pas d'amendement ;
+- le coût de rupture d'un engagement (E9), dans le prix de chaque option de la carte (point 4).
+
+Les crises gardent leur section 20 (comptes à rebours, issues, défaite). Un choix ouvert par une crise pourra être
+une carte de catégorie `crise`, ajoutée en fin de la liste des catégories, sans amendement.
+
+**Coût.** +1 jour pour `dev-moteur` dans EV-M7 (effet `commande.decret`, catégorie, ordre) et +0,5 jour pour
+`dev-interface` (mention « décret » sur la même carte). Le code des décrets prévu en phase D disparaît. **Caduque
+si** un décret exige un état que n'a pas un événement (par exemple une négociation en plusieurs tours) : il prendrait
+alors des champs ajoutés en fin de la section, sans seconde machine.
+
+#### 2. Place dans l'état : la section 19 devient `cartes` (question 1)
+
+- La section 19 `decrets: Decrets`, vide en v2, est renommée **`cartes: Cartes`**. Elle porte les événements et
+  les décrets. **Pas de section 22** : `Etat` garde ses 21 sections. Renommer un champ ne change pas le postcard ;
+  la disposition change parce que la section se remplit (point 3).
+- Contenu (noms indicatifs pour les champs internes ; vecteurs triés, ni `HashMap` ni `HashSet`, aucun `f64` nu,
+  D3) :
+
+| Champ | Contenu | Ordre |
+| --- | --- | --- |
+| `prochaine_occurrence: u32` | Numéro de la prochaine carte affichée, à partir de 1, toutes catégories confondues | — |
+| `affichees: Vec<Instance>` | Cartes affichées à l'indice courant, toutes en attente de choix | par `occurrence` |
+| `reportees: Vec<Reportee>` | `{id, objet?, mois_vise_initial}` : candidates non affichées, au tirage déjà réussi (règle `report`) | rang de priorité, `id`, `objet` |
+| `suites: Vec<Suite>` | `{carte, origine: (id, occurrence), echeance: Mois}` ou `{carte, origine, fenetre: (debut, fin), cle}` | échéance ou début, puis `carte`, puis `origine` |
+| `marqueurs: Vec<Marqueur>` | `{id, origine, debut, fin, objet?, a_echeance?: CapitalPolitique}` (§9 de `systeme.md`) | `fin`, `id`, `origine` |
+| `engagements: Vec<Engagement>` | `{decret, option_engagee, echeance, origine}` (§9.2) | `echeance`, `decret` |
+| `historique: Vec<Choix>` | `{id, categorie, occurrence, mois, objet?, issue?, option, contexte_immediat}` | par `occurrence` |
+
+- `Instance` : `{id, categorie, occurrence, mois, objet?, issue?, origine?, contexte: Vec<(nom, ValeurContexte)>,
+  options: Vec<id>, repli?: id}`. `options` est la liste des options **disponibles**, dans l'ordre d'affichage
+  (`ordre_options` appliqué), calculée une fois à l'affichage ; une option absente ne revient pas dans le mois.
+  `ValeurContexte` reprend les types d'ADR 0008, point 3.3, plus `variable` (chaîne d'une énumération fermée), avec
+  les types de `f27_core::unites`.
+- **Contexte immédiat et contexte différé.** Une source de contexte est **immédiate** si elle se lit dans l'état
+  (publications rangées, parlement, R gardé avec la mesure, ministre, tirages) : sa valeur est copiée dans
+  l'instance. Elle est **différée** si elle demande une prévision d'ensemble : `prevision.solde_public.mediane`,
+  `prevision.solde_public.bande`, `ecart.trajectoire_solde`, `prevision.k1_conseillers`, et toute source
+  `prevision.*` future. Une valeur différée n'est pas rangée : elle se calcule à la lecture
+  (`Partie::contexte_carte`, point 8) sur la prévision de base `Ans3` de l'indice, par le cache ou en séquence. Elle
+  reste figée par construction : la carte ne vit qu'à l'indice de son affichage, et l'état ne change pas avant le
+  choix. Une condition (déclencheur, `disponible_si`, `si_issue`) ne lit **jamais** une source différée ; le
+  chargeur le refuse (`DonneesInvalides`).
+- **Ministre et hypothèse de croissance** (règle du design §17.6, besoin B8) : leurs champs s'ajoutent **en fin de
+  la section 15 `parlement`** (gouvernement en place ; hypothèse rattachée au texte budgétaire), par la tâche §17.6,
+  sans nouvel amendement. Le socle les lit par `vue_evenements`.
+- **Pourquoi** : une machine (point 1) appelle une section, et la section 19, réservée aux cartes de décret, est la
+  place naturelle ; elle évite une section morte. **Caduque si** la section dépasse 50 Ko dans une partie de 60
+  mois : on élaguerait l'historique des contextes, par amendement.
+
+#### 3. Sauvegarde, empreinte et rejeu (question 1, suite)
+
+- **Format : la version reste 2 sur la branche du J1.** A4a, point 15 : `version_format` augmente à chaque fusion
+  sur `main` qui change la disposition ; sur une branche, il reste « `main` + 1 ». `main` est en v1 ; la v2 sera
+  celle de la PR du J1. Le changement de disposition (section 19 remplie, `Commande::ChoisirOption`, champs ajoutés
+  à `Prix`, donc à `CommandeValidee`) reste donc dans la v2. La v3 sera le premier changement de disposition après la
+  fusion du J1.
+- **Sauvegarde de référence** : `engine/tests/sauvegardes/partie_j0_v2.sav` n'est pas encore fusionnée sur `main`.
+  EV-M1 la régénère, avec une partie qui affiche et choisit au moins une carte, et met à jour `SHA256SUMS` dans le
+  même commit. Elle est figée à la fusion du J1.
+- **Builds internes** : une sauvegarde v2 d'un build interne antérieur peut ne plus se décoder. Le refus doit être
+  propre (`PaquetDifferent`, puisque l'empreinte du paquet change aussi, point 9 ; sinon `DonneesInvalides`), jamais
+  une panique. Le test de chargement des anciennes sauvegardes d'A4a, point 15, le couvre.
+- **Empreinte d'état** : elle couvre la section 19. Elle change dès l'indice 0, car les vecteurs vides de `Cartes`
+  prennent un octet chacun en postcard. Les références de déterminisme de J1-Q2 (`qa`) sont donc régénérées **une
+  fois**, après l'intégration commune d'EV-D et d'EV-M1 (point 9).
+- **Rejeu** : l'affichage est une fonction pure de l'état (étape 12 bis) ; le choix est une commande du journal.
+  `rejouer(journal)` reproduit la partie au bit près, prix compris (A4a, point 15). Une sauvegarde faite pendant
+  qu'une carte attend se recharge sur la même carte, avec le même contexte immédiat, la même issue et, par
+  construction, le même contexte différé.
+- **Un choix est définitif** dès qu'`appliquer` l'accepte : comme toute commande, il n'a pas d'annulation.
+  L'interface demande une confirmation.
+
+#### 4. `Commande::ChoisirOption`, refus et prix (question 2)
+
+- **Commande** ajoutée en fin d'énumération (A4a, point 10) : `ChoisirOption { carte: String, occurrence: u32,
+  option: String }`. JSON : `{"type": "ChoisirOption", "carte": "e2", "occurrence": 4, "option": "soutenir"}`.
+  Le champ s'appelle `carte` (et non `evenement`) parce qu'il sert aussi aux décrets ; `systeme.md` se lit ainsi.
+  `occurrence` est le numéro d'affichage de la carte dans la partie (`prochaine_occurrence` au moment de
+  l'affichage).
+- **Validation par `appliquer`**, dans cet ordre ; le premier refus l'emporte :
+  1. `PARTIE_TERMINEE` ;
+  2. `EVENEMENT_INCONNU` : aucune instance de `cartes.affichees` n'a cet `id` et cette `occurrence` ;
+  3. `CHOIX_DEJA_FAIT` : un `ChoisirOption` de la même carte et de la même occurrence attend déjà dans la file ;
+  4. `OPTION_INDISPONIBLE` : l'option n'est pas dans `options` de l'instance (absente, exclue par `si_issue` ou par
+     `disponible_si`) ;
+  5. refus propres à la commande que l'option porte (`commande.deposer_retrait`, `commande.decret`, ralliement…) :
+     ceux de cette commande, avec sa contrainte (`HORS_CALENDRIER`, place manquante…) ;
+  6. `RESSOURCE_INSUFFISANTE` contre les ressources **projetées** (A4a, point 10), avec `date_possible: null` (une
+     carte n'attend pas). Ce refus ne vise jamais l'option de repli quand elle est servie au coût ramené (point
+     suivant).
+- **Motifs de refus** ajoutés en fin, dans cet ordre, après `COMMANDES_EN_ATTENTE` : `EVENEMENT_INCONNU`,
+  `OPTION_INDISPONIBLE`, `CHOIX_DEJA_FAIT`, `EVENEMENT_EN_ATTENTE`. `Refus` gagne deux clés, en fin et toujours
+  présentes : `cartes` (liste de `{id, occurrence}`, `[]` si sans objet) et `option` (`null` si sans objet). Un
+  `Refus` n'est ni rangé ni haché : la sauvegarde n'est pas touchée.
+- **`EVENEMENT_EN_ATTENTE`** (contrainte `cartes.en_attente`, `cartes` = toutes les instances affichées sans
+  `ChoisirOption` dans la file) est rendu par :
+  - `avancer_mois`, après `PartieTerminee` et après `HORS_CALENDRIER` d'`indice_fin` (A4b, point 9) ;
+  - `Terminer`, après `COMMANDES_EN_ATTENTE`. Ce cas ne se produit pas en jeu, puisqu'aucune carte ne s'affiche aux
+    indices où `Terminer` est permis (point 5). C'est une garde ;
+  - `pas_mensuel` lui-même, si les commandes reçues ne contiennent pas exactement un `ChoisirOption` par instance
+    affichée. Cette garde rend le pas pur, sans compter sur la `Partie` : `rejouer` et les tests appellent le pas
+    directement.
+- **Commandes ordinaires pendant l'attente** : permises. La carte ne bloque que l'avance et la clôture.
+- **Prix**. `Partie::prix(&ChoisirOption)` reste la seule fonction de coût. `Prix.capital_politique` gagne deux
+  champs, en fin : `option` (coût propre de l'option : un paramètre, ou `conversion_rejet_prevu_mesure`, soit
+  `entier_le_plus_proche(plafond × min(1, R / R_sat))` sur le R gardé avec la mesure, B4 ; ou le coût ramené du
+  repli) et `engagement` (coût de rupture d'un engagement, carte de catégorie `decret` seulement). On a donc
+  `total = base + rejet_prevu + ralliement + option + engagement`. Le prix ordinaire de la commande que l'option
+  porte (`cout.ordinaire`) remplit `base`, `rejet_prevu`, `ralliement`, `capacite`, `places` et `depense_euros`,
+  comme pour la commande seule. `Prix` gagne aussi `repli: bool`, en fin : `true` quand le coût de l'option de repli
+  a été ramené au capital projeté (débit jusqu'au plancher, §7.3 de `systeme.md`). `prix_immediat` rend
+  `rejet_prevu: null` et `complet: false` si l'option porte un lot. Une option sans coût rend un `Prix` à zéro.
+- **Préparé pendant l'avance** (amende A4a, point 9) : `previsions_a_preparer` liste la base `Ans3`, puis le lot de
+  chaque option de chaque carte affichée qui en porte un (ordre des occurrences, puis ordre d'affichage des options),
+  puis les demandes de groupe, puis la base `Ans10`.
+- **Application au pas** (étape 2, ordre du journal) : débit exact du `Prix` rangé ; effets de l'option dans l'ordre
+  déclaré ; suites programmées ; marqueurs et engagements ouverts ; instance déplacée dans `historique`. Un lot porté
+  par une option (retrait, décret) est dérivé de l'**état d'entrée du pas** (l'état de l'indice du choix), jamais de
+  l'état en cours de pas : `appliquer`, `prix` et le pas voient donc le même lot. Les effets `interface.*` ne changent
+  pas l'état ; l'hôte les rend dès que le choix est accepté.
+- **Pourquoi** : la carte suit exactement le chemin de toute commande (validation, prix, journal, débit). « Coût
+  affiché = coût payé » s'obtient donc sans code propre. **Caduque si** une option devait coûter au moment d'une
+  adoption ultérieure : ce serait un marqueur à échéance (§9), pas un prix différé.
+
+#### 5. Étape 12 bis du pas et `vue_evenements`
+
+Nouvelle étape de `pas_mensuel` (amende A4a, point 8), entre l'étape 12 (opinion, ressources) et l'étape 13
+(`mois ← k+1`). Elle prépare les cartes de l'indice k+1 :
+
+1. **Aucune carte** si k+1 vaut `jeu.calendrier.indice_bilan` ou `jeu.calendrier.indice_fin` (A4b, point 5), ou si
+   une défaite est déclarée au pas (section 20). Les candidates à `report: si_condition_tient` passent dans
+   `reportees`, les autres tombent. Le bilan s'ouvre donc toujours sans carte en attente, et `Terminer` n'est jamais
+   bloqué en jeu. `etat_initial` ne joue pas cette étape : il n'y a aucune carte à l'indice 0 (écran de lancement).
+   La règle `fin: aucun_evenement_a_l_indice_de_fin` de `regles.yaml` se lit ainsi.
+2. Fermeture des marqueurs et des engagements dont la fin vaut k+1, et application de leur effet à échéance (débit
+   dans la limite du plancher). Un marqueur est actif aux indices `debut ≤ i < fin` ; une fenêtre de suite suit la
+   même convention. La fermeture précède donc l'évaluation des conditions de l'indice k+1.
+3. `vue ← vue_evenements(&Etat, &Donnees)`, dans `api::vue`, à côté de `contexte_prevision`. C'est la **seule**
+   fonction qui construit la vue des déclencheurs. Elle ne lit jamais les sections 7 (`monde_cache`) ni 10
+   (`economie`) ; elle lit les publications rangées (observations) et les sections publiques. Point de revue
+   unique, comme A4a, point 4.
+4. Candidates, dans l'ordre de constitution de `systeme.md`, §6.1, point 3 (reportées dont la condition tient,
+   sans nouveau tirage ; suites échues ; déclenchements), pour chaque carte présente dans la partie (point 9,
+   capacités).
+5. **Ordre du mois** : d'abord les cartes de catégorie `decret`, par `id` ; puis les événements : reportés d'abord,
+   puis rang dans `priorites`, puis `id` ASCII, puis identifiant d'objet ASCII. Les décrets sont tous affichés ;
+   les `max_par_mois` premiers événements aussi ; les autres sont reportés ou tombent (§6.1, point 6).
+6. Pour chaque carte affichée, dans l'ordre : `occurrence ← prochaine_occurrence++`, issue tirée, contexte immédiat
+   copié, options disponibles calculées et ordonnées.
+
+- **Budget de l'étape** : aucune prévision d'ensemble, aucune passe de microsimulation, aucun appel à `trimestre`.
+  Elle ne lit que l'état et le paquet. Cible : moins de 1 ms en natif pour l'ensemble de la démo, mesurée par
+  `dev-perf` avec le pas. C'est la raison du contexte différé (point 2).
+- **Aveuglement** : le code du socle vit dans le module `api::cartes`. `vue_evenements` y entre seule, et les
+  fonctions de faits ne prennent que `&VueEvenements`. Un contrôle textuel de `make check` (`devops`) refuse sous
+  `engine/crates/api/src/cartes/` les noms `monde_cache`, `economie`, `reel::` et `tirage_indexe` (les tirages
+  passent par `tirage_carte`, point 6). Une crate séparée, comme `f27-conseil`, donnerait la garantie au
+  compilateur, mais elle obligerait à déplacer les types du parlement et des publications : ce coût n'est pas pris
+  avant le 18 janvier. **Caduque si** le contrôle textuel laisse passer une lecture réelle en revue : on passe alors
+  à la crate.
+- **Ordre d'affichage des options** (`parite_graine`) : parité de `graine.valeur()`, clés ASCII comparées en octets,
+  sans collation (ADR 0008, point 5.2).
+
+#### 6. Tirages (question 4)
+
+- **La clé ne change pas.** `Cle::Evenement { id: String, mois: u32 }` existe déjà (A4a, point 5) ; sa disposition
+  postcard est inchangée, donc ni `version_format` ni aucun tirage existant ne bouge. Seul son commentaire change :
+  « cartes (événements et décrets) », au lieu de « réservé à la phase D ».
+- **Flux séparé.** Tous les tirages du socle passent par `tirage_carte(graine, id, mois)`, qui appelle
+  `tirage_indexe(graine, "evenements", &Cle::Evenement { id, mois })`. Ils sont indépendants :
+  - du monde caché et des chocs réels, qui ont d'autres noms de flux (`monde`, `chocs`) et d'autres variantes
+    (`Epsilon`, `Choc`) ;
+  - des conseillers, qui tirent avec la clé dérivée `CleConseillers` sous un autre contexte BLAKE3 (A4b, point 8).
+  Une collision demanderait la même entrée BLAKE3, donc le même nom de flux et la même variante.
+- `mois` est l'indice d'affichage visé (k+1). Les usages et l'ordre de consommation sont ceux du §10.1 de
+  `systeme.md`. Pour un déclenchement par objet, le moteur forme `id = "<cle_tirage>/<objet>"`. L'identifiant
+  d'objet est stable : `t<numero>` pour un texte et la mesure qu'il porte (`numero` de la section 15, jamais
+  réutilisé), `<decret>/<mois>` pour un décret.
+- **Une clé appartient à une seule carte.** Le chargeur refuse qu'une même chaîne `cle_tirage` soit déclarée par
+  deux cartes (`DonneesInvalides`). Un nœud de chaîne qui doit reprendre une valeur de son origine la copie par la
+  source de contexte nouvelle **`origine.<nom>`** (contexte de l'instance d'origine), et non par un second tirage.
+  Correction demandée : `e2b` et `e2c` déclarent aujourd'hui `cle_tirage: e2/sujet`. Tirée à un autre mois, cette
+  clé donnerait un **autre** sujet que celui d'`e2`, contrairement à ce que dit leur note.
+- Tests : vecteurs figés de `Cle::Evenement` en postcard et de `tirage_carte` ; ajouter une carte ne change aucun
+  tirage existant ; même suite de tirages pour les sept familles (§12 de `systeme.md`).
+
+#### 7. Politique « statu quo » des cartes
+
+- Le moteur simule lui-même le robot « statu quo » (`ecart_reel_statu_quo`, A4a, point 13), et les tests avancent
+  souvent sans commandes. Avec des cartes bloquantes, ils ont besoin d'une politique explicite. Ce n'est **pas** un
+  choix par défaut du joueur.
+- Chaque carte déclare **`statu_quo`** : l'id d'une option, ou une table issue → option pour une carte à issues.
+  Le chargeur vérifie que l'option existe et qu'elle est disponible pour chaque issue (une option `disponible_si` ne
+  peut pas être l'option de statu quo). `neutralite` relit ce champ avec la carte : il doit désigner l'option qui
+  laisse les choses en l'état, sans dépendre de la famille ni du sens d'une mesure.
+- `f27_api::cartes::choix_statu_quo(&Instance, &Donnees) -> ChoisirOption`. Elle est utilisée par
+  `ecart_reel_statu_quo`, par les tests Rust et par la liaison Python (`choix_statu_quo`, pour les robots qui la
+  veulent comme politique). Elle n'est **pas** exposée en WASM. Un contrôle textuel de `make check` refuse
+  `choixStatuQuo` et `statu_quo` sous `web/src/` hors des tests.
+- Robots : le robot reçoit `vue_joueur` et rend un `ChoisirOption` par carte en attente, selon sa politique. Si
+  l'avance est refusée par `EVENEMENT_EN_ATTENTE`, le harnais lève une erreur de robot, sans choisir à sa place.
+
+#### 8. Ce que voit l'hôte : `vue_joueur`, contexte des cartes et faits publics datés
+
+- `VueJoueur` gagne `cartes` : `en_attente` (instances affichées, avec leur contexte immédiat, les entrées
+  différées marquées `differe: true` et `valeur: null`, les options disponibles dans l'ordre d'affichage avec
+  `recit`, `repli` et leurs effets `interface.*`, et `choix`, l'option déjà choisie dans la file ou `null`),
+  `marqueurs`, `engagements` et `historique`. Lecture **publique**. Les lectures séparées proposées en B11
+  (`evenementsAffiches`, `marqueurs`, `historiqueEvenements`) ne sont **pas** créées : `vue_joueur` les contient, et
+  c'est la seule entrée des robots.
+- **`Partie::contexte_carte(id, occurrence) -> Vec<(nom, ValeurContexte)>`** (publique) : contexte complet,
+  différé compris (prévision de base par le cache, sinon en séquence). WASM `contexteCarte`, Python `contexte_carte`.
+- **Occasions de texte** (amende l'ADR 0008, point 3.2) : `occasions_texte` produit, pour chaque carte en attente,
+  l'occasion `evenement.<id>.corps` avec **tout** le contexte de l'instance, différé compris. Elle reste une lecture
+  publique, fonction de l'état : le contexte différé ne lit que la prévision de base, qui ne lit pas le monde caché.
+  Le fichier de carte ne porte donc aucun champ de texte (point 9).
+- **Faits publics datés** (demande d'`ux-designer`, pour la carte de fin). `VueJoueur.faits` est une liste de
+  `{mois, type, objet, valeurs}`, où `valeurs` suit les types de contexte, triée par `mois`, puis rang du `type`,
+  puis `objet`. Elle est calculée à la lecture par `faits_publics`, dans `api::vue`, depuis les sections publiques
+  seulement ; elle n'est **pas** rangée dans l'état. Il n'y a donc qu'une vérité par fait, et rien de plus à hacher.
+  Liste fermée des types (ajouts en fin, chacun relu par `neutralite`) :
+
+| # | `type` | Valeurs | Source | Livré par |
+| --- | --- | --- | --- | --- |
+| 1 | `carte.choix` | `categorie`, `carte`, `option` (`objet` = `<id>#<occurrence>`) | section 19, `historique` | EV-M1 |
+| 2 | `texte.issue` | `nature` (`TexteBudgetaire` pour le sort du budget), `issue` (`adopte`, `rejete`, `adopte_sans_vote` pour le 49.3, `loi_speciale`), `ecart_voix` (entier, ou `null` sans vote) | section 15 | EV-M1 pour ce que la procédure de B3b date déjà ; le reste avec la procédure |
+| 3 | `texte.non_depose` | `nature` (daté du dernier mois de dépôt du calendrier) | section 15 et calendrier | idem |
+| 4 | `texte.decision_cc` | `censure` (`aucune`, `partielle`, `totale`), `articles` (entier) | section 15 | tâche du Conseil constitutionnel (`institutions-fr`) |
+| 5 | `censure.vote` | `issue` (`adoptee`, `rejetee`), `ecart_voix` | section 15 | tâche de la censure (`institutions-fr`, `POL-`) |
+| 6 | `ministre.depart` | `personnage`, `cause` (`affaire`, `hypothese`, `remaniement`) | section 15, fin (point 2) | tâche §17.6 |
+| 7 | `ministre.nomination` | `personnage` | idem | tâche §17.6 |
+| 8 | `mobilisation` | `forme`, `base` (entité, ou `null` dans la forme scénarisée), `mesure`, `duree` | section 19 (e4, e4_k3) ou section 20 (appel K3 rangé) | EV-M4 ; phase D pour K3 |
+| 9 | `crise.ouverture`, `crise.issue` | `crise`, `issue` (`close`, `defaite`), `duree` | section 20 | phase D |
+
+Ces types couvrent les faits du §5.1 de `docs/ux/j1-carte-de-fin.md`, sauf `variation_extreme`, qui se lit dans les
+publications. Les noms d'affichage (`budget_49_3`, `mise_en_cause`…) et leurs formes restent du contenu de la carte
+de fin, relu par `neutralite` (revue J1-N8, EV9).
+
+- **Règle de rétention** : le propriétaire d'une section source garde chaque fait daté pendant toute la partie
+  (texte clos, motion, ministre parti). Un type dont la source n'existe pas encore est simplement absent de la
+  liste : son ajout ne change pas le contrat.
+- La carte de fin (ADR 0010, point 2.2) lit `VueJoueur` : `faits` y entre sans amender l'ADR 0010. Le choix des 2
+  ou 3 faits marquants reste la règle déterministe écrite en données par le directeur de jeu. Un fait ne porte
+  aucune famille, voie ni jugement sur le sens d'une mesure.
+
+#### 9. Paquet : `evenements.json` dans `Donnees` (question 6)
+
+- **Cinquième fichier du paquet** (après `menages.json`, `params.json`, `territoires.json` et `macro.json`, A4b,
+  point 15) : `data/jeu/evenements.json`, format `france2027.evenements`, `version_format` 1. Il est construit par
+  `pipeline/build/evenements.py` (`data-engineer`, EV-D) depuis `content/evenements/<ensemble>/` et
+  `content/decrets/`, et lu par le moteur en octets. Le contrat détaillé est dans `docs/DATA_CONTRACTS.md`.
+- **Forme compilée** : seulement ce qui change le jeu (catégorie, entrée, déclencheur, issues, contexte, options,
+  ordre, `statu_quo`, règles de l'ensemble). Aucun champ de texte ni de documentation (`textes`, `intention`,
+  `symetrie`, `emprunt_au_genre`, `lecture_publique`, `limites`, `questions`, `note`, `etiquette`, `statut`) : les
+  clés de texte suivent la convention `evenements.<id>.…` d'ADR 0008, contrôlée par `make check`. Corriger un texte
+  n'invalide donc aucune sauvegarde (ADR 0008, point 3.2). Les nombres restent des identifiants de `params/`.
+- **Un ensemble par paquet** au J1 (`demo`). Un paquet sans carte est valide (ensemble vide) : c'est celui des
+  fixtures de test, ce qui garde les tests existants sans carte bloquante.
+- **Capacités** (`entree`, §4.3 de `systeme.md`) : la liste des capacités de la partie est une **donnée**, le champ
+  `capacites` de `regles.yaml`, recopié dans `evenements.json`. Le moteur tient la liste de celles qu'il sait servir
+  (`CAPACITES_SERVIES`). Il refuse au chargement (`DonneesInvalides`) une capacité déclarée qu'il ne sert pas, et
+  la présence simultanée de `crise.k3` et `crise.k3_absente`. Une carte dont une exigence n'est pas déclarée
+  n'existe pas dans la partie. Ainsi le comportement ne dépend que du paquet et du code, jamais d'une détection
+  implicite.
+- **Contrôles du chargeur** (`DonneesInvalides`, au chargement et jamais dans le pas) : chaque identifiant de
+  `params/` cité existe, avec la nature `jeu` et l'unité attendue par son usage (probabilité en `part` dans [0, 1] ;
+  délai, fenêtre et durée en `mois` entiers ≥ 0 ; indices en `entier` ; coûts et plafonds en `capital_politique` ;
+  seuil en `sans_dimension` ; `max_par_mois` entier ≥ 1). Les paramètres sont résolus **une fois**, sans recherche
+  par chaîne dans le pas. Le chargeur contrôle aussi : suites sans cycle, clés de tirage uniques (point 6), aucune
+  source différée dans une condition (point 2), `statu_quo` valide (point 7), et chaque carte présente dans
+  `priorites` (catégorie `evenement`).
+- **Signature** : `Donnees::depuis_paquet(&OctetsPaquet)`, avec `OctetsPaquet<'a> { menages, params, territoires,
+  macro_, evenements: &'a [u8] }` (champs nommés). Elle remplace `depuis_octets` à trois arguments. La première des
+  tâches EV-M1 et J1-C1 (C1-4) qui la touche l'introduit, et l'autre y ajoute son champ. Les hôtes reçoivent les
+  fichiers dans **cet ordre fixé dès maintenant** : WASM `new Partie(menages, params, territoires, macro,
+  evenements, graine)`, de même pour `charger` et `rejouer` ; Python, des arguments nommés. Tant que C1-4 n'a pas
+  livré la lecture de `macro.json`, l'argument `macro` est accepté vide (zéro octet). L'ordre ne dépend donc pas de
+  l'ordre des fusions.
+- **Empreinte des données** : la forme canonique d'`evenements.json` s'ajoute **en fin** de la forme hachée
+  (`Contenu`, D11). L'empreinte de tout paquet change, même vide. Une sauvegarde faite avec d'autres cartes est
+  refusée par `PaquetDifferent`. Deux builds de défi ne sont compatibles que si leurs `empreinte_donnees` sont
+  égales (ADR 0010, point 3.3) : les cartes en font partie, ce qui est voulu, puisqu'elles changent le jeu.
+- **Paramètres** : les 23 paramètres de `params/jeu/propositions/evenements.yaml` passent **tels quels** dans
+  `params/jeu/evenements.yaml` (`git mv`, statut `hypothese_de_jeu`), par EV-D. `game-designer-equilibrage` les
+  ajuste ensuite par commit, comme tout paramètre de jeu. Attendre sa décision bloquerait le chemin critique.
+  `jeu.capital_politique.rejet_prevu_saturation` (R_sat, POL-001) doit exister avant que le moteur serve e4
+  (EV-M4) : le chargeur refuse sinon la fonction `conversion_rejet_prevu_mesure`.
+- **Une seule invalidation** : le passage des paramètres change `params.json`, donc l'empreinte du paquet et celle
+  de l'état (section 5). EV-D est développée en décembre, mais **intégrée dans `j1-budget-2028` avec EV-M1** : le
+  paquet, l'état et les références de `qa` ne changent qu'une fois.
+
+#### 10. Fiche de traçabilité (`systeme.md`, §16, question 2)
+
+Le socle est une machinerie de commandes, comme la file parlementaire ou les études : son contrat est cet
+amendement, **sans fiche `JEU-`**, et son code ne porte pas d'annotation `#[mecanisme]`. Ce qu'un événement fait au
+jeu au-delà du socle reste sous fiche : la règle de JEU-002 (seuil et coût de « tenir »), POL-004 (forme K3), la
+règle du §17.6 et les fiches des décrets. Le code de ces règles porte leur annotation.
+
+#### 11. Tests imposés (en plus de `systeme.md`, §12)
+
+| Test | Qui | Critère |
+| --- | --- | --- |
+| Blocage | `dev-moteur` | Avec une carte en attente : `avancer_mois` est refusé par `EVENEMENT_EN_ATTENTE`, `cartes` liste l'instance, l'état est inchangé ; `pas_mensuel` sans le choix est refusé de même ; après `ChoisirOption`, l'avance passe ; aucune carte n'est affichée à `indice_bilan`, à `indice_fin` ni à l'indice 0 |
+| Refus de `ChoisirOption` | `dev-moteur` | Chacun des six refus du point 4, dans l'ordre ; commande refusée absente du journal ; deux choix de la même carte : le second est refusé par `CHOIX_DEJA_FAIT` |
+| Statu quo | `dev-moteur`, `qa` | `ecart_reel_statu_quo` termine sur 20 graines avec l'ensemble de la démo ; `choix_statu_quo` absent du module WASM ; contrôle textuel sous `web/src/` |
+| Contexte différé | `dev-moteur` | Le contexte complet est identique avec un cache vide et avec un cache plein, et après `charger` ; aucune condition ne lit une source différée (chargeur) |
+| Faits | `dev-moteur` | `faits` est identique quand le monde caché est remplacé, à publications égales ; tri stable ; un fait par choix de carte |
+| Paquet | `dev-moteur`, `data-engineer` | Capacité non servie, paramètre absent ou d'une mauvaise unité, clé de tirage en double, cycle de suites : `DonneesInvalides` ; le paquet vide est valide ; l'empreinte change d'un octet changé dans `evenements.json` et pas d'un texte changé |
+| Budget de l'étape 12 bis | `dev-perf` | Mesurée avec le pas ; aucun appel à `trimestre` ni à FIS-001 dans l'étape (compteur de test) |
+
+#### 12. Découpage, critères d'acceptation et calendrier (question 7)
+
+Estimations en jours-agent. « Avant janvier » signifie : peut commencer, et finir, en décembre.
+
+| # | Tâche | Agent | Contenu | Dépend de | Taille | Avant janvier ? | Critère d'acceptation |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| EV-C | Ajustements du contenu | `designer-evenements` | `statu_quo` sur chaque carte ; `origine.sujet` dans e2b et e2c ; `capacites` et `fin` dans `regles.yaml` ; `cle_tirage: e6` (le moteur ajoute `/<objet>`) | EV-A | 0,5 | oui | Schéma et vérificateur d'EV-S verts sur les 14 fichiers ; aucune clé de tirage partagée ; relecture `neutralite` du champ `statu_quo` demandée |
+| EV-S | Schéma et contrôle | `devops` | Schéma dans `schemas/`, avec les ajouts d'A5 (`categorie`, `statu_quo`, `origine.<nom>`, `capacites`, `commande.decret`) ; `tools/check_evenements.py` (§14 de `systeme.md`, plus clés uniques et sources différées hors conditions) ; contrôles textuels des points 5 et 7 | EV-A | 1 | oui | `make check` vert ; un test par contrôle dans `tests/tools`, avec un cas qui échoue ; les contrôles textuels échouent sur un fichier piégé |
+| EV-D | Paquet | `data-engineer` | `pipeline/build/evenements.py` (forme compilée, contrôles, `check()`) ; `data/jeu/evenements.json` ; `git mv` des 23 paramètres ; `params.json` reconstruit ; tableau « Fichiers du jeu » | EV-S, EV-C | 1,5 | oui ; **intégration avec EV-M1** | `make data-check` vert ; deux constructions donnent les mêmes octets ; contrat de `DATA_CONTRACTS.md` tenu ; un nombre ou un champ de texte dans la forme compilée fait échouer ; taille ≤ 0,3 Mo |
+| EV-M1 | Socle du moteur | `dev-moteur` | `OctetsPaquet` et lecture d'`evenements.json` (point 9) ; section 19 `cartes` ; `ChoisirOption` et ses refus (prix : coût propre en paramètre seulement) ; étape 12 bis (calendrier, historique, marqueurs, plafond, priorités, report) ; `vue_evenements`, `tirage_carte` ; `vue_joueur.cartes` et `faits` (types 1 et 2) ; `contexte_carte` ; `choix_statu_quo` et statu quo du bilan ; WASM et Python ; `partie_j0_v2.sav` régénérée ; formes JSON | EV-D (fixture d'ensemble vide et ensemble de test possibles avant) | 4 | préparation possible (`OctetsPaquet`, section 19, commande et refus sur un ensemble de test) ; **cœur du 4 au 8 janvier** | Tests du point 11 (sauf budget) et du §12 de `systeme.md` (rythme, rejeu, aveuglement, tirages) ; `make test`, `make lint` verts ; `qa` régénère J1-Q2 juste après |
+| EV-M2 | Suites et marqueurs | `dev-moteur` | Suites, fenêtres, issues, énumérations, `origine.<nom>`, marqueurs à échéance, engagements, repli | EV-M1 | 1,5 | non | Tests « tirages » et « option toujours possible » de `systeme.md`, §12 |
+| EV-M3 | Prix | `dev-moteur` | `Partie::prix` complet de `ChoisirOption` (`option`, `engagement`, `repli`, `cout.ordinaire`), `prix_immediat`, `previsions_a_preparer` | EV-M1 | 1,5 | non | « Coût affiché = coût payé » pour chaque option de chaque carte de la démo servie, cache plein et cache vide, à la hausse et à la baisse ; refus `RESSOURCE_INSUFFISANTE` avec `date_possible: null` |
+| EV-I | Carte à l'écran | `dev-interface` | Carte unique (événement et décret) : titre, corps, options sans présélection, bandeaux par `prix`, mention de récit ; avance désactivée tant qu'une carte attend, refus `EVENEMENT_EN_ATTENTE` traité ; « jusqu'au prochain événement » arrêté ; panneau des marqueurs ; constructeur à cinq fichiers | Contrat d'A5 (types et maquette dès décembre) ; EV-M1 et EV-M3 pour l'intégration | 3 | types, maquette et composant sur une `VueJoueur` simulée : oui | Playwright (Chromium, Firefox, WebKit) : une carte s'affiche, aucune option n'est présélectionnée, l'avance est impossible avant le choix, le débit égale le bandeau ; test vitest des refus |
+
+- **Chemin et marge.** EV-C, EV-S et EV-D en décembre. EV-M1 du 4 au 8 janvier, EV-M3 du 11 au 12 janvier, EV-I
+  intégrée du 12 au 14 janvier, à partir d'un composant écrit sur la `VueJoueur` simulée. Il reste 2 jours ouvrés
+  avant le 18 janvier. EV-M2, puis EV-M4 à EV-M7 (`systeme.md`, §15.1, avec +1 jour dans EV-M7 pour les décrets,
+  point 1) ne sont pas sur le chemin critique du coupe-circuit.
+- **Critère du coupe-circuit** (18 janvier) : EV-M1, EV-M3 et EV-I sont fusionnées dans `j1-budget-2028`. Une carte
+  de l'ensemble de test, puis e1 dès que ses sources de contexte existent (J1-C1), s'affiche, bloque l'avance, se
+  choisit, se paie au prix affiché, et se rejoue au bit près.
+- **Total** : 13 jours-agent sur les tâches ci-dessus, dont 7 pour `dev-moteur`.
+
+**Conséquences.**
+- `designer-evenements` : EV-C ; `systeme.md` se lit avec ce point (champ `carte` de la commande, section 19,
+  étape 12 bis, contexte différé, statu quo).
+- `devops` : EV-S et les contrôles textuels des points 5 et 7.
+- `data-engineer` : EV-D, et le tableau « Fichiers du jeu » de `DATA_CONTRACTS.md`.
+- `dev-moteur` : EV-M1, EV-M2, EV-M3, puis EV-M4 à EV-M7 ; renommage de `Decrets` en `Cartes`.
+- `dev-interface` : EV-I ; nouvel ordre des fichiers du constructeur.
+- `qa` : une seule régénération des références J1-Q2, après l'intégration d'EV-D et d'EV-M1 ; banc « statu quo »
+  sur 20 graines.
+- `game-designer-systemes` : décrets au format des cartes (`categorie: decret`, `commande.decret`) dans
+  `content/decrets/`.
+- `neutralite` : relecture du champ `statu_quo` et de la liste des types de faits.
+- `ux-designer` : `faits` pour la carte de fin ; maquette de la carte unique et du blocage de l'avance.
+- `narrative-designer` : le corps des cartes reçoit tout le contexte (point 8).
+- Tâche §17.6 : état de la ministre et de l'hypothèse en fin de section 15 (point 2) ; types de faits 4 et 5.
+- `manager` : intégration commune d'EV-D et d'EV-M1 ; mise à jour de `systeme.md`, §15 et §16, par son auteur.

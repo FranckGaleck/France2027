@@ -112,9 +112,12 @@ ci-dessous (`population` après `params`, `territoires` et `validation`, dont il
 | `carte.json` | `carte` | 212 ko | 1,5 Mo | interface (`dev-carte`) seulement |
 | `sources.json` | `almanach` | 24 ko | 0,1 Mo | interface (Almanach) |
 | `macro.json` | `macro` | 69 ko | 0,2 Mo (plafond du check) | moteur (à partir de J1-C1), interface (historique) |
+| `evenements.json` (ADR 0003-A5, EV-D) | `evenements` | à mesurer | 0,3 Mo | moteur |
 
 Le moteur ne lit que `menages.json`, `params.json` et `territoires.json` (ADR 0003, D11 et D15), reçus en
-octets de l'hôte ; il n'ouvre aucun fichier.
+octets de l'hôte ; il n'ouvre aucun fichier. S'y ajoutent `macro.json` (A4b, point 15, J1-C1) et
+`evenements.json` (A5, point 9, EV-M1), dans l'ordre fixé par A5 : `menages`, `params`, `territoires`, `macro`,
+`evenements`.
 
 ### `menages.json` (`format: "france2027.menages"`)
 
@@ -899,19 +902,29 @@ l'interface, Python, robots). Règles communes :
 | `FixerParametreLegal` | `id`, `valeur` | Commande de banc du J0 (erreurs du J0 conservées) |
 | `Deposer` | `lot` | Le texte entre dans la file parlementaire au pas ; prix débité au pas |
 | `LancerEtude` | `question` | Étude lancée au pas (rang et mois de rendu fixés au pas) |
-| `Terminer` | — | Clôture (indices `indice_bilan` et `indice_fin`, ou après une défaite) ; n'ajoute aucune empreinte. **A4b** : refusée par `COMMANDES_EN_ATTENTE` si une commande attend dans la file ; à `indice_fin`, c'est la seule commande acceptée (les autres et `avancerMois` : `HORS_CALENDRIER`, contrainte `calendrier.fin`) |
+| `Terminer` | — | Clôture (indices `indice_bilan` et `indice_fin`, ou après une défaite) ; n'ajoute aucune empreinte. **A4b** : refusée par `COMMANDES_EN_ATTENTE` si une commande attend dans la file ; à `indice_fin`, c'est la seule commande acceptée (les autres et `avancerMois` : `HORS_CALENDRIER`, contrainte `calendrier.fin`). **A5** : refusée par `EVENEMENT_EN_ATTENTE` si une carte attend son choix (garde : aucune carte ne s'affiche à ces indices) |
+| `ChoisirOption` (A5, point 4) | `carte`, `occurrence`, `option` | Choix d'une option d'une carte affichée (événement ou décret) ; prix débité et effets appliqués au pas. Refus, dans l'ordre : `PARTIE_TERMINEE`, `EVENEMENT_INCONNU`, `CHOIX_DEJA_FAIT`, `OPTION_INDISPONIBLE`, refus de la commande portée, `RESSOURCE_INSUFFISANTE` (`date_possible: null`). Définitif une fois accepté |
+
+**A5** : `avancerMois` est refusé par `EVENEMENT_EN_ATTENTE` (contrainte `cartes.en_attente`) tant qu'une carte de
+`vueJoueur().cartes.en_attente` n'a pas de `ChoisirOption` dans la file. Aucun choix n'est fait à la place du joueur
+ou du robot.
 
 ### `Prix` (sortie de `appliquer`, `prix`, `prixImmediat`)
 
 ```json
-{"capital_politique": {"base": 0, "rejet_prevu": 0, "ralliement": 0, "total": 0},
+{"capital_politique": {"base": 0, "rejet_prevu": 0, "ralliement": 0, "option": 0, "engagement": 0, "total": 0},
  "capacite": {"points": 0, "debut": null, "liberation": null},
  "places": {"nombre": 0, "jusqu_a": null},
  "depense_euros": 0.0,
- "complet": true}
+ "complet": true,
+ "repli": false}
 ```
 
-* Entiers pour les trois ressources ; `total = base + rejet_prevu + ralliement`.
+* Entiers pour les trois ressources ; `total = base + rejet_prevu + ralliement + option + engagement`.
+* **A5, point 4** : `option` est le coût propre d'une option de carte (paramètre, ou conversion du R gardé avec la
+  mesure) ; `engagement`, le coût de rupture d'un engagement (carte de décret) ; tous deux valent 0 pour les autres
+  commandes. `repli` vaut `true` quand le coût de l'option de repli a été ramené au capital projeté. Le prix ordinaire
+  d'une commande portée par l'option remplit les autres champs.
 * `capacite.debut` et `capacite.liberation`, `places.jusqu_a` : indices de mois, ou `null`.
 * `prixImmediat` rend `complet: false` et `rejet_prevu: null` (bandeau partiel, sans ensemble).
 * Le prix rendu par `appliquer` est celui qui est rangé au journal et débité au pas, à l'unité près.
@@ -933,7 +946,11 @@ WASM : message `REFUS: ` suivi de ce JSON ; Python : attribut `refus` (un `dict`
 
 * `motif` (liste fermée, ajouts en fin) : `HORS_BORNE`, `INCOHERENCE`, `PARAMETRE_INCONNU`,
   `PARAMETRE_NON_MODIFIABLE`, `RESSOURCE_INSUFFISANTE`, `CAPACITE_ETUDES_PLEINE`, `QUESTION_INCONNUE`,
-  `HORS_CALENDRIER`, `LOT_VIDE`, `PARTIE_TERMINEE`, puis `COMMANDES_EN_ATTENTE` (A4b, point 9).
+  `HORS_CALENDRIER`, `LOT_VIDE`, `PARTIE_TERMINEE`, puis `COMMANDES_EN_ATTENTE` (A4b, point 9), puis
+  `EVENEMENT_INCONNU`, `OPTION_INDISPONIBLE`, `CHOIX_DEJA_FAIT`, `EVENEMENT_EN_ATTENTE` (A5, point 4).
+* **A5** : deux clés en fin, toujours présentes : `"cartes": [{"id": "e2", "occurrence": 4}]` (`[]` si sans objet ;
+  pour `EVENEMENT_EN_ATTENTE`, toutes les cartes en attente) et `"option": null` (l'option demandée, pour
+  `OPTION_INDISPONIBLE`).
 * Levier fermé (A4b, point 19) : `PARAMETRE_NON_MODIFIABLE` avec `contrainte: "levier.ferme"`, même `detail` à la
   hausse et à la baisse ; `bornes` rend ce même refus.
 * `contrainte` : identifiant stable de la règle (`unite.part`, `unite.positif`, `quantum`,
@@ -1027,6 +1044,7 @@ WASM : message `REFUS: ` suivi de ce JSON ; Python : attribut `refus` (un `dict`
   * `"leviers": [{"id": "…", "parametres": ["…"], "etiquette": "effet_mecanique"}]`, qui liste les **seuls**
     leviers exposés : un levier fermé en est absent ;
   * `"banc": false`, qui vaut `true` si le journal contient une commande `FixerParametreLegal`.
+* **Ajouts d'A5** (point 8) : `"cartes": {…}` et `"faits": […]`, forme dans « Socle des cartes » ci-dessous.
 
 ### Journal (sortie de `journal`)
 
@@ -1036,8 +1054,8 @@ d'application, avec le prix rangé au journal (`CommandeValidee`).
 ### `previsionsAPreparer`
 
 `[{"lot": {"nature": "Base", "changements": []}, "horizon": "Ans3"}, {"lot": …, "horizon": "Ans10"}]` : dans
-l'ordre de préparation (base `Ans3`, options des cartes de décret affichées et demandes de groupe à partir de
-la phase D, base `Ans10`). Une variante s'intègre après la base de son horizon (`PREVISION_INCOHERENTE` sinon).
+l'ordre de préparation : base `Ans3`, lot de chaque option qui en porte un, pour chaque carte en attente (ordre des
+occurrences, puis ordre d'affichage des options ; A5, point 4), demandes de groupe, base `Ans10`. Une variante s'intègre après la base de son horizon (`PREVISION_INCOHERENTE` sinon).
 
 ### Révélation et écart au statu quo (après `Terminer` seulement, sinon `PARTIE_EN_COURS`)
 
@@ -1073,6 +1091,10 @@ la phase D, base `Ans10`). Une variante s'intègre après la base de son horizon
 | `revelation`, `ecartReelStatuQuo` | — | JSON ci-dessus |
 | `bancMath` (fonction libre) | — | `{"sorties": [...], "empreinte": "…"}`, référence `engine/tests/reference/banc_math.json` |
 | `baseDeReference` (A4b, point 22) | — | `Lot` (`TexteBudgetaire`) : législation en vigueur, avec les paramètres indexés « prix » multipliés par `1 + π̂` |
+| `contexteCarte` (A5, point 8) | `carte`, `occurrence` | contexte complet de la carte, différé compris : `[{"nom", "type", "valeur"}]` |
+| constructeur, `charger`, `rejouer` (A5, point 9) | `menages`, `params`, `territoires`, `macro`, `evenements` (octets, dans cet ordre ; `macro` vide accepté avant J1-C1), puis graine ou sauvegarde | `Partie` |
+
+`choix_statu_quo` (A5, point 7) n'existe qu'en Rust et en Python : jamais en WASM.
 
 L'accès de test au monde caché (`acces_test_monde_cache`, JSON `{"ids", "z", "theta"}`) n'existe que dans le
 module Python construit avec la fonction `acces-test` ; il n'est jamais compilé en WASM.
@@ -1315,9 +1337,107 @@ Les dixièmes de RFR par part sont assimilés aux déciles de niveau de vie de l
 ### Sauvegarde, version de format 2
 
 Même enveloppe qu'au J0 (magique, `version_format` = 2, zlib de postcard). Le journal range des
-`CommandeValidee` (commande et prix) ; l'instantané est l'`Etat` v2 à 21 sections. Une sauvegarde de version 1
+`CommandeValidee` (commande et prix) ; l'instantané est l'`Etat` v2 à 21 sections. **A5, point 3** : la section 19
+s'appelle `cartes` et se remplit ; `ChoisirOption` et les champs ajoutés à `Prix` changent la disposition, qui reste
+la v2 jusqu'à la fusion du J1 sur `main` (A4a, point 15) ; `partie_j0_v2.sav` est régénérée par EV-M1. Une sauvegarde de version 1
 est refusée (`VERSION_INCOMPATIBLE`), sans migration avant la bêta. Le rejeu compare aussi chaque prix recalculé
 au prix rangé (`REJEU_DIVERGENT` au premier écart).
+
+### Socle des cartes (ADR 0003-A5)
+
+Section fixée par l'architecte. `data-engineer` (EV-D) tient la partie « `evenements.json` » à jour avec son
+constructeur ; `dev-moteur` (EV-M1) précise les formes de sortie sans changer leurs clés.
+
+**`evenements.json`** (`format: "france2027.evenements"`, `version_format` 1) : 5e fichier du paquet, inclus dans
+son empreinte (en fin de la forme hachée), lu en octets. Constructeur `evenements`
+(`pipeline/build/evenements.py`), depuis `content/evenements/<ensemble>/*.yaml` et `content/decrets/*.yaml`.
+
+```json
+{"format": "france2027.evenements", "version_format": 1,
+ "ensemble": {"id": "demo", "max_par_mois": "jeu.evenements.max_par_mois",
+              "priorites": ["e4", "e4_k3", "e2"], "capacites": ["socle.evenements", "crise.k3_absente"]},
+ "cartes": [
+  {"id": "e2", "categorie": "evenement", "chaine": "ministre",
+   "entree": {"exige": ["socle.evenements"], "facultatif": []},
+   "declencheur": {"type": "tirage_mensuel", "condition": {"tous": []}, "probabilite": "jeu.…",
+                   "cle_tirage": "e2", "par_objet": false, "occurrences": "une_par_partie", "objet": null,
+                   "delai_min_mois": null, "report": "si_condition_tient"},
+   "issues": null,
+   "contexte": [{"nom": "sujet", "type": "variable", "source": "tirage.enumeration", "genre_entite": null,
+                 "valeurs": ["conflit_interets", "cumul_fonctions"], "cle_tirage": "e2/sujet", "differe": false}],
+   "options": [{"id": "soutenir", "cle_ordre": null, "si_issue": null, "disponible_si": null,
+                "cout": {"capital_politique": "jeu.…"}, "repli": false, "effets": [], "suites": [], "recit": false}],
+   "ordre_options": "fixe",
+   "statu_quo": "enquete"}]}
+```
+
+* `cartes` : triées par `id` (ordre des octets) ; `id` unique, ASCII minuscule. `categorie` : `evenement` ou
+  `decret` (ajouts en fin). Les conditions, effets, suites et issues gardent la forme du schéma des cartes
+  (`schemas/`, EV-S), sans les champs de documentation.
+* **Aucun champ de texte ni de documentation** : `textes`, `intention`, `symetrie`, `emprunt_au_genre`,
+  `lecture_publique`, `limites`, `questions`, `note`, `etiquette`, `statut`, `valide_par` restent dans les YAML. Les
+  clés de texte suivent la convention d'ADR 0008 (`evenements.<id>.titre`, `.options.<option>`,
+  `.simplification`).
+* **Aucun nombre** hors de `version_format` : toute valeur est un identifiant de `params/` (nature `jeu`), résolu
+  et contrôlé au chargement (unité selon l'usage : A5, point 9).
+* `cle_tirage` : chaîne unique dans l'ensemble ; `par_objet: true` quand le moteur ajoute `/<objet>`.
+* `differe` : `true` pour une source de contexte qui demande une prévision (`prevision.*`,
+  `ecart.trajectoire_solde`) ; jamais dans une condition.
+* `statu_quo` : id d'option, ou objet `{"<issue>": "<option>"}` pour une carte à issues.
+* `ensemble.capacites` : capacités déclarées de la partie (`regles.yaml`) ; le moteur refuse une capacité qu'il ne
+  sert pas, et `crise.k3` avec `crise.k3_absente`.
+* Un ensemble vide (`"priorites": [], "cartes": []`) est valide : fixtures de test.
+* `make data-check` : schéma, contrôles du chargeur reproduits (paramètres, unités, cycles, clés, `statu_quo`),
+  `ALERTE` pour une carte au statut autre que `valide`, constructions déterministes, taille ≤ 0,3 Mo.
+
+**`VueJoueur.cartes`** :
+
+```json
+{"en_attente": [
+   {"id": "e2", "categorie": "evenement", "occurrence": 4, "mois": 5, "objet": null, "issue": null,
+    "origine": null,
+    "contexte": [{"nom": "ministre", "type": "entite", "valeur": {"genre_entite": "personnage", "id": "…"},
+                  "differe": false},
+                 {"nom": "solde_prevu", "type": "taux", "valeur": null, "differe": true}],
+    "options": [{"id": "soutenir", "recit": false, "repli": false, "effets_interface": []},
+                {"id": "enquete", "recit": false, "repli": false, "effets_interface": []}],
+    "choix": null}],
+ "marqueurs": [{"id": "affaire_ouverte", "origine": {"id": "e2", "occurrence": 4}, "debut": 6, "fin": 9,
+                "objet": null, "cout_a_echeance": null, "probabilite_mensuelle": 0.083}],
+ "engagements": [{"decret": "d2", "option_engagee": "…", "echeance": 5, "origine": {"id": "e9", "occurrence": 3}}],
+ "historique": [{"id": "e1", "categorie": "evenement", "occurrence": 1, "mois": 1, "objet": null, "issue": null,
+                 "option": "etude"}]}
+```
+
+* `en_attente` : cartes affichées à l'indice courant, par `occurrence` ; `options` : options **disponibles**, dans
+  l'ordre d'affichage, sans présélection ; `effets_interface` : effets `interface.*` de l'option, avec leurs
+  arguments ; `choix` : option déjà choisie dans la file, sinon `null`.
+* Valeurs de contexte : types d'ADR 0008, point 3.3, plus `variable` (chaîne) ; une valeur différée vaut `null`
+  ici et se lit par `contexteCarte`.
+* `marqueurs` : `cout_a_echeance` (entier, ou `null`) est le coût débité à la fin si la condition du marqueur n'est
+  pas remplie ; `probabilite_mensuelle` (`part`, ou `null`) est celle de la suite en fenêtre liée au marqueur
+  (`affaire_ouverte`), pour que le risque se lise (§9.1 de `systeme.md`).
+* Prix des options : `prix({"type": "ChoisirOption", …})`, jamais dans la vue.
+
+**`VueJoueur.faits`** (A5, point 8) :
+
+```json
+[{"mois": 1, "type": "carte.choix", "objet": "e1#1",
+  "valeurs": [{"nom": "categorie", "type": "variable", "valeur": "evenement"},
+              {"nom": "carte", "type": "variable", "valeur": "e1"},
+              {"nom": "option", "type": "variable", "valeur": "etude"}]},
+ {"mois": 7, "type": "texte.issue", "objet": "t3",
+  "valeurs": [{"nom": "nature", "type": "variable", "valeur": "TexteBudgetaire"},
+              {"nom": "issue", "type": "variable", "valeur": "adopte"},
+              {"nom": "ecart_voix", "type": "entier", "valeur": 12}]}]
+```
+
+* `mois` : indice où le fait devient public. Tri : `mois`, rang du `type` dans la liste fermée d'A5 (point 8 :
+  `carte.choix`, `texte.issue`, `texte.non_depose`, `texte.decision_cc`, `censure.vote`, `ministre.depart`,
+  `ministre.nomination`, `mobilisation`, `crise.ouverture`, `crise.issue`, ajouts en fin), puis `objet`. Les
+  valeurs de chaque type sont dans le tableau d'A5, point 8.
+* Calculée à la lecture depuis les sections publiques ; jamais rangée dans l'état. Un type dont la source n'est pas
+  encore codée est absent.
 
 ## Hôte (ADR 0007 et ADR 0010)
 
