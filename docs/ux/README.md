@@ -9,7 +9,7 @@ Dossier de `ux-designer` (et `palette.md`, de `directeur-artistique`).
 | `j1-tutoriel.md` | Script du tutoriel « Budget 2028 », mois 1 à 7, par questions (J1-A5) |
 | `j1-chiffres.md` | États d'un chiffre, étiquette « effet mécanique, avant comportements » (R2), bandes et précision (R3), vocabulaire (J1-A5) |
 | `j1-accessibilite.md` | Règles communes et listes de contrôle par écran (J1-A5) |
-| `j1-carte-de-fin.md` | Carte de fin partageable (A1) et lien « fais mieux que moi » (A2) : hiérarchie, règles de choix des événements et de l'accroche, états, accessibilité (J1-DIF1) |
+| `j1-carte-de-fin.md` | Carte de fin partageable (A1) et lien de défi (A2) : hiérarchie, règles de choix des événements et de l'accroche, états, accessibilité (J1-DIF1) |
 | `j1-mobile.md` | La démo sur téléphone (A3) : repli M0 et parcours jouable M1, simplifications, ce qui tient avant le gel (J1-DIF1) |
 | `j1-diffusion-perimetre.md` | Périmètre « diffusion » de la démo, A1 à A8 : priorité, coût, ce qui tient avant le gel (J1-DIF1, à valider par `directeur-jeu`) |
 | `maquettes/` | Maquettes basse fidélité en HTML statique (`NN-nom.html`, feuille `maquettes.css` aux couleurs du thème) et leurs captures PNG (`captures/`) |

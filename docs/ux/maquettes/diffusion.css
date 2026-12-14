@@ -63,6 +63,8 @@ body.large { width: 1280px; }
 .cf table.duel td { font-size: 30px; padding: 6px 8px; white-space: nowrap; border-bottom: 1px solid var(--bordure-legere); vertical-align: baseline; }
 .cf table.duel td.n { font-family: var(--chiffres); font-size: 38px; letter-spacing: -1px; font-weight: 700; text-align: right; white-space: nowrap; }
 .cf table.duel td.diff { font-size: 26px; color: var(--texte-2); }
+/* Colonne « Écart » : séparée de « Vous » pour qu'on ne lise pas « Vous Écart » comme un seul en-tête. */
+.cf table.duel td.diff, .cf table.duel th:last-child { padding-left: 28px; }
 
 /* Réduction pour les aperçus (transform, pour rester à l'identique de la carte réelle). */
 .reduit { overflow: hidden; position: relative; flex: none; }

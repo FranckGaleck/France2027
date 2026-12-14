@@ -1,10 +1,12 @@
-# Carte de fin partageable (A1) et lien « fais mieux que moi » (A2)
+# Carte de fin partageable (A1) et lien de défi (A2)
 
-- Auteur : `ux-designer` (version du prompt 1), tâche J1-DIF1
+- Auteur : `ux-designer` (version du prompt 1), tâche J1-DIF1 ; mise à jour J1-DIF1b
 - Date : 2026-12-14
-- Statut : proposition. Le directeur de jeu valide le périmètre (`j1-diffusion-perimetre.md`) et fixe la liste
-  `BILAN_V1` ; `neutralite` relit les règles de choix ; `narrative-designer` écrit les fragments ; `dev-interface`
-  réalise (tâches J1-DIF-2 et J1-DIF-3 de l'ADR 0010).
+- Statut : **décisions du directeur de jeu reportées** (`docs/spec/design-annexes/j1-perimetre-demo.md` §12, tâche
+  J1-DJ4 : quatre indicateurs, `BILAN_V1`, libellés, lien de défi, classements), avec les réserves EV9 et EV10 de
+  `docs/neutralite/revue-evenements-demo-j1.md` (§11). En cas d'écart, le §12 du cadrage fait foi.
+  `narrative-designer` écrit les fragments ; `dev-interface` réalise (tâches J1-DIF-2 et J1-DIF-3 de l'ADR 0010).
+  Condition du directeur de jeu : l'identifiant `pib.croissance_annuelle` existe avant J1-DIF-2 (§4).
 - Décisions de l'humain : ADR 0006, points 27 et 28 (1 et 2).
 - **Cadre technique : ADR 0010** (architecte, accepté le 2026-12-14), points 2 et 3, et `DATA_CONTRACTS.md`, section
   « Hôte ». Ce document en reprend les contraintes ; en cas d'écart, l'ADR fait foi.
@@ -46,7 +48,7 @@ d'une seconde. Elle doit donc :
 | R-C6 | **Aucune personne réelle** | Seulement les personnages et les partis fictifs de `content/` |
 | R-C7 | **Mention obligatoire dans l'image** | « Jeu de simulation · monde tiré au hasard · ni chiffrage de programme ni sondage » (clé `fin.carte.mention`, texte exact à fixer avec `neutralite`) |
 | R-C8 | **Aucun jugement** | Ni « bravo », ni « échec », ni « réussi », ni adjectif de valeur (« courageux », « laxiste », « rigueur »…), ni point d'exclamation. Le vocabulaire de `j1-chiffres.md` §7 s'applique. Le ton parodique est permis s'il vise la situation (la procédure, le hasard, le gouvernement fictif), jamais un camp ni le sens d'une mesure |
-| R-C9 | **Aucun bloc ne recouvre un autre** | Dans les deux formats et avec les contenus les plus longs permis (accroche de 60 caractères, libellés d'événement de 45, ou leur libellé court de 30 quand le long ne tient pas sur une ligne, code de partie à version sur deux chiffres, valeurs à 5 signes, titre d'en-tête de 40), les blocs de la carte (en-tête, accroche, bilan, événements, rejouer, mention, signature) ont des boîtes englobantes **deux à deux disjointes**, toutes dans la carte, à l'intérieur des marges (72 px sur les côtés, 34 px en bas) et, en vertical, hors des zones masquées du §7.1. Aucun texte ne déborde de son bloc ; chaque événement tient sur une ligne. La mise en page est **en flux** : le pied suit le contenu, il n'est jamais posé en position absolue. **Test de `qa`** au rendu (J1-DIF-3) : boîtes englobantes disjointes sur le modèle de la carte, pour chaque état du §8 et pour une carte aux contenus maximaux, sur Chromium, Firefox et WebKit. Contrôle des maquettes : `maquettes/verifier-boites.mjs` et `maquettes/30-carte-de-fin-limites.html` |
+| R-C9 | **Aucun bloc ne recouvre un autre** | Dans les deux formats et avec les contenus les plus longs permis (accroche de 60 caractères, libellés d'événement de 45, ou leur libellé court de 30 quand le long ne tient pas sur une ligne, code de partie à version sur deux chiffres, valeurs à 5 signes, titre d'en-tête de 42), les blocs de la carte (en-tête, accroche, bilan, événements, rejouer, mention, signature) ont des boîtes englobantes **deux à deux disjointes**, toutes dans la carte, à l'intérieur des marges (72 px sur les côtés, 34 px en bas) et, en vertical, hors des zones masquées du §7.1. Aucun texte ne déborde de son bloc ; chaque événement tient sur une ligne. La mise en page est **en flux** : le pied suit le contenu, il n'est jamais posé en position absolue. **Test de `qa`** au rendu (J1-DIF-3) : boîtes englobantes disjointes sur le modèle de la carte, pour chaque état du §8 et pour une carte aux contenus maximaux, sur Chromium, Firefox et WebKit. Contrôle des maquettes : `maquettes/verifier-boites.mjs` et `maquettes/30-carte-de-fin-limites.html` |
 
 ## 3. Hiérarchie de l'information
 
@@ -56,7 +58,7 @@ qui veut rejouer.
 | Niveau | Élément | Temps de lecture | Taille (sur 1 080 px) | Contenu |
 | --- | --- | --- | --- | --- |
 | N1 | **Phrase d'accroche** | 1 s | 64 px en carré, 76 px en vertical ; second palier 48 px et 62 px | 60 caractères au plus, tirée des fragments (§6) |
-| N2 | **Contexte**, dans le bandeau d'en-tête | 1 s | 30 à 34 px, sur une ligne | « ⟨Nom du jeu⟩ » à gauche ; « Budget 2028 · juin 2027 → mai 2028 » à droite ; sur une défaite : « Fin de partie : ⟨mois⟩ » ; 40 caractères au plus (« Modèle modifié · fin en septembre 2027 » est le plus long) |
+| N2 | **Contexte**, dans le bandeau d'en-tête | 1 s | 30 à 34 px, sur une ligne | « ⟨Nom du jeu⟩ » à gauche ; « Budget 2028 · juin 2027 → mai 2028 » à droite ; sur une défaite : « Fin de partie : ⟨mois⟩ » ; sur un essai du défi de la semaine : « Défi de la semaine · Budget 2028 », ou « Défi de la semaine · fin en ⟨mois⟩ » sur une défaite (§8) ; 42 caractères au plus (« Défi de la semaine · fin en septembre 2027 » est le plus long) |
 | N3 | **Bilan chiffré** | 5 s | valeurs 52 px, libellés 30 px | 4 indicateurs publiés et leur variation en un an (§4) |
 | N4 | **Événements marquants** | 5 s | 31 px | 2 ou 3 lignes « ⟨mois⟩ ⟨événement⟩ », une ligne chacune, dans l'ordre chronologique (§5) |
 | N5 | **Rejouer** | 30 s | 30 px, code en chasse fixe | « Rejouez ce monde : ⟨domaine⟩ · code ⟨code de partie⟩ » |
@@ -87,44 +89,66 @@ Les entrées de la carte sont une liste fermée (ADR 0010, point 2.2) : `VueJoue
 publiées, ressources, mois, issue), le journal, les fragments, le code de partie et le bilan annoncé d'un défi.
 Le bilan de la carte se lit donc dans les **publications publiées**, et dans elles seulement.
 
-**Quatre indicateurs fixes**, les mêmes pour tous les joueurs, dans cet ordre (proposition au directeur de jeu,
-question Q1) :
+**Quatre indicateurs fixes**, les mêmes pour tous les joueurs, dans cet ordre (décision du directeur de jeu,
+`j1-perimetre-demo.md` §12.1 ; Q1 close). Grille 2 × 2 : l'activité sur la première ligne (croissance, chômage),
+les prix et les finances publiques sur la seconde (inflation, dette).
 
-| Indicateur (identifiant de `DATA_CONTRACTS.md`) | Forme | Variation en un an |
-| --- | --- | --- |
-| Dette publique (`apu.dette_part_pib`) | `114,8 % du PIB` | `+1,6 point` |
-| Solde public (`apu.solde_part_pib`) | `−5,1 % du PIB` | `+0,3 point` |
-| Chômage (`chomage.taux`) | `7,2 %` | `−0,3 point` |
-| Inflation (`prix.inflation`) | `1,9 %` | `+0,2 point` |
+| Ordre | Indicateur (identifiant de `DATA_CONTRACTS.md`) | Forme | Variation en un an |
+| --- | --- | --- | --- |
+| 1 | Croissance du PIB sur un an (`pib.croissance_annuelle` : volume, glissement annuel, `t` sur `t − 4`) | `0,8 % sur un an` | `−0,4 point`, depuis le glissement annuel publié au lancement |
+| 2 | Chômage (`chomage.taux`) | `7,2 %` | `−0,3 point` |
+| 3 | Inflation (`prix.inflation`, déjà un glissement annuel) | `1,9 %` | `+0,2 point` |
+| 4 | Dette publique (`apu.dette_part_pib`) | `114,8 % du PIB` | `+1,6 point` |
 
+- **Le solde public sort de la carte** (réserve EV9, point 4) : il ne quitte que l'image et reste à sa place sur
+  l'écran de bilan et au tableau de bord.
+- **Jamais la croissance d'un seul trimestre** (`pib.croissance_trimestrielle`) : un trimestre bruité ferait de la
+  carte un tirage, et l'ami qui rejoue le même monde verrait un écart qui ne dit rien. Le glissement annuel se lit
+  comme l'inflation : les quatre chiffres parlent de la même année. La forme écrit toujours « sur un an ».
+- **Condition** : `pib.croissance_annuelle` doit figurer au tableau « Variables publiées » de `DATA_CONTRACTS.md`
+  (publié par le moteur, ou dérivé par l'hôte des quatre derniers trimestres publiés : choix de l'`architecte`).
+  S'il manque au moment de J1-DIF-2, J1-DIF-2 attend : on ne revient pas au solde et on ne montre pas un trimestre
+  seul.
 - **Valeur publiée au dernier trimestre publié** (1er trimestre 2028 pour une partie complète), et **variation
-  depuis le dernier trimestre publié au lancement** (1er trimestre 2027), lue dans `publications.historique_initial`.
-  Les deux sont publiques : rien du monde caché.
+  depuis le dernier trimestre publié au lancement** (1er trimestre 2027), lue dans `publications.historique_initial`
+  (8 trimestres au moins, ce qui couvre le glissement annuel du lancement). Les deux sont publiques : rien du monde
+  caché.
 - **Ligne d'en-tête du bloc**, toujours présente : « ● publié au ⟨1er trim. 2028⟩ · variation depuis le
   ⟨1er trim. 2027⟩ » (abrégé dans l'image pour tenir en une ligne ; en toutes lettres dans le texte alternatif). Elle porte l'état « publié » et les dates pour toutes les valeurs du bloc, comme l'en-tête
   d'un tableau (`j1-chiffres.md` §2).
 - **Ce que la variation ne dit pas** : elle mêle l'effet des mesures et celui du monde. La carte ne l'attribue pas
   au joueur ; aucune accroche ne dit « grâce à » ou « à cause de ». Seul l'écran de bilan, qui ne circule pas,
   montre l'écart à la France tendancielle.
-- **Pourquoi ces quatre** : deux grandeurs de finances publiques, deux d'activité et de prix. Aucun camp ne
-  « gagne » sur les quatre par construction ; la sélection ne dépend pas du joueur (pas de chiffre choisi pour se
-  mettre en valeur). La popularité n'est pas dans `VueJoueur` aujourd'hui : si l'opinion y entre, elle pourra
-  remplacer un indicateur, avec sa marge.
+- **Pourquoi ces quatre : la couverture, pas le résultat.** Ils couvrent quatre domaines distincts : activité,
+  emploi, prix, finances publiques. Dette et solde comptaient deux fois les finances publiques (le solde fait la
+  dette) ; la croissance prend la place du solde. Ce sont les quatre chiffres qu'un lecteur reconnaît en une
+  seconde dans un fil. Le choix ne s'est pas fait en regardant quelle voie « sort mieux » : aucune campagne de
+  robots n'a été lue pour le faire. Les doctrines pondèrent ces quatre sens différemment ; la carte n'en juge aucun
+  (R-C8) et la sélection ne dépend pas du joueur (pas de chiffre choisi pour se mettre en valeur).
+- **Candidats pour plus tard** : le revenu disponible réel des ménages, agrégé, dès que le moteur le publie dans
+  `VueJoueur` (ROADMAP, J2), toujours sur le critère de couverture ; la popularité, si l'opinion y entre, avec sa
+  marge. Chacun remplacerait un des quatre et créerait la version `2` du bilan.
 - **Précision** : celle du tableau de bord (`j1-chiffres.md` §4.3, pas propre de l'indicateur : 0,1 point).
 - **Indicateur non publié** : « non publié à cette date », en texte secondaire, à sa place. On ne le remplace pas.
 - **Aucune ventilation par décile ni par région** sur la carte, tant que la condition §11.4 s'applique.
 
-**`BILAN_V1`**, bilan annoncé dans le lien de défi (ADR 0010, point 3.4 ; 6 identifiants au plus, fixés par le
-directeur de jeu). Proposition : les 4 indicateurs de la carte, puis `taux.prime_de_risque` et la ressource
-`capital_politique`. Les deux derniers ne sont pas sur la carte ; ils servent aux classements locaux des défis
-qui portent sur la procédure ou les ressources (`j1-diffusion-perimetre.md` §4).
+**`BILAN_V1`**, bilan annoncé dans le lien de défi (ADR 0010, point 3.4 ; décision du directeur de jeu,
+`j1-perimetre-demo.md` §12.2) : **[`pib.croissance_annuelle`, `chomage.taux`, `prix.inflation`,
+`apu.dette_part_pib`]**, dans cet ordre, après l'issue et le mois atteint. Le lien ne porte que ce que la carte
+comparée montre : 4 chiffres, 18 symboles de bilan.
+- **`capital_politique` n'y figure pas** (réserve EV10, point 2c) : un joueur inactif finit au plafond, et tout
+  classement qui le lirait mettrait le statu quo en tête par construction.
+- **`taux.prime_de_risque` non plus** : il ne servait qu'à des classements par indicateur, qui n'existent pas
+  (§10.5).
+- Une liste plus longue plus tard crée la version `2` du bilan ; la version `1` reste lisible (ADR 0010,
+  point 3.4).
 
 ## 5. Événements marquants : règles de choix
 
 ### 5.1 Ce qui peut figurer sur la carte
 
 Seuls des **faits publics de la partie**, lus dans `VueJoueur` ou le journal, jamais déduits du monde caché.
-Plusieurs faits ci-dessous (censure, démission, grève, crise) ne sont pas des commandes du journal : il faut que
+Plusieurs faits ci-dessous (censure, démission, mobilisation, crise) ne sont pas des commandes du journal : il faut que
 `VueJoueur` expose une liste de faits publics datés (besoin envers `architecte`, §13).
 
 | Type (`fin.carte.evenement.<type>`) | Fait | Priorité | Famille | Forme indicative (à écrire) |
@@ -134,16 +158,16 @@ Plusieurs faits ci-dessous (censure, démission, grève, crise) ne sont pas des 
 | `loi_speciale` | Budget tombé, loi spéciale | 90 | budget | « Décembre · Pas de budget : loi spéciale » |
 | `ministre_demission` | Démission d'un ministre (n dans l'année) | 85 | gouvernement | « Avril · Démission de la ministre des Comptes publics » ; pluriel si n ≥ 2 |
 | `crise_k1` | Tension sur la dette déclenchée (sans défaite) | 85 | dette | « Février · Tension sur la dette, ⟨n⟩ mois de crise » |
-| `mobilisation` | Grève ou blocages (K3 ou grève scénarisée) | 80 | rue | « Novembre · ⟨n⟩ semaines de grève » |
+| `mobilisation` | Mobilisation contre une mesure (forme K3, ou forme scénarisée de l'événement E4) | 80 | rue | « Novembre · Mobilisation contre la mesure » (29 caractères, libellé long et court à la fois) ; « Novembre · Grève contre la mesure » seulement si le fait vient de la forme K3 avec une base de salariés ou de la fonction publique (POL-004). Jamais de nombre de semaines : la forme scénarisée dure une journée |
 | `budget_non_depose` | Aucun texte budgétaire déposé | 80 | budget | « Octobre · Aucun budget déposé » |
-| `scandale` | Scandale d'un ministre | 75 | gouvernement | « Mars · Scandale au ministère de ⟨…⟩ » |
+| `mise_en_cause` | Un ministre mis en cause | 75 | gouvernement | « Mars · Ministre mise en cause » (22 caractères) ; l'accord suit le personnage (trou du fragment), jamais écrit en dur. « Scandale » n'est pas employé : il serait faux pour une affaire close sans suite (EV5, EV9) |
 | `budget_49_3` | Budget adopté par le 49.3 | 70 | budget | « Décembre · Budget adopté par le 49.3 » |
 | `cc_censure` | Censure, totale ou partielle, du Conseil constitutionnel | 65 | budget | « Décembre · ⟨n⟩ articles censurés par le Conseil constitutionnel » |
 | `censure_rejetee` | Motion de censure rejetée | 60 | parlement | « Décembre · Motion de censure rejetée à ⟨n⟩ voix près » |
 | `evenement_choix` | Un événement à choix de la démo (ADR 0006, point 20) | celle de sa fiche, entre 30 et 70 | celle de sa fiche | Le **titre** de l'événement, jamais l'option choisie (§5.3) |
 | `budget_vote` | Budget adopté par un vote | 50 | budget | « Décembre · Budget adopté à ⟨n⟩ voix d'écart » |
 | `texte_juillet` | Texte de la session extraordinaire adopté ou rejeté | 45 | parlement | « Juillet · Texte de la session extraordinaire ⟨adopté / rejeté⟩ » |
-| `variation_extreme` | Une variation en un an d'un des 4 indicateurs dépasse ⟨seuil⟩, dans un sens ou dans l'autre | 35 | chiffres | « En un an · Chômage ⟨en hausse / en baisse⟩ de ⟨n⟩ point » (une forme par sens, même registre) |
+| `variation_extreme` | Une variation en un an d'un des 4 indicateurs du §4 (croissance sur un an, chômage, inflation, dette) dépasse ⟨seuil⟩, dans un sens ou dans l'autre ; à égalité de nombre de seuils, l'ordre du §4 départage | 35 | chiffres | « En un an · Chômage ⟨en hausse / en baisse⟩ de ⟨n⟩ point » (une forme par sens, même registre) |
 
 Candidats écartés pour l'instant, faute d'entrée permise : `publication_hors_bande` (publication hors de la bande
 prévue) et `toutes_dans_la_bande`. Ils sont neutres et parlants, mais demandent les prévisions, absentes de la
@@ -190,7 +214,13 @@ point 2.1).
 3. **Assemblage** : sinon, la **forme courte** du premier fait, puis, si l'ensemble tient en 60 caractères, celle
    du second, séparées par une virgule : « Budget au 49.3, ministre démissionnaire ». Chaque type du §5.1 a une
    forme courte (`accroche.court.<type>`), écrite pour s'assembler (participe ou groupe nominal, sans majuscule
-   après la virgule).
+   après la virgule). Formes fixées par le directeur de jeu (`j1-perimetre-demo.md` §12.4) :
+   `mise_en_cause` → « ministre mise en cause » (l'accord suit le personnage) ; `mobilisation` → « mobilisation
+   contre la mesure », ou « grève contre la mesure » seulement en forme K3 avec une base de salariés ou de la
+   fonction publique. Exemple : « Budget au 49.3, mobilisation contre la mesure » (45 caractères). La même règle
+   vaut pour les titres de « une » de journal (`j1-diffusion-perimetre.md` §3).
+   « Mobilisation contre la mesure » est aussi le titre de l'événement E4 : le joueur retrouve sur sa carte les
+   mots lus en jeu ; hors contexte, le lecteur ne sait pas quelle mesure, et c'est voulu (R-C2).
 4. **Bilan** : si aucun fait n'a une priorité d'au moins 60, une accroche tirée des variations (§6.3).
 5. **Année calme** : sinon, une accroche de la famille `accroche.calme` (§8).
 
@@ -209,14 +239,16 @@ que si elle ne porte sur aucun sens.
 | Clé | Condition (variations en un an du §4) | Miroir | Forme indicative (à écrire) |
 | --- | --- | --- | --- |
 | `accroche.bilan.immobile` | Les 4 variations restent sous leur seuil | aucun (pas de sens) | « Un an au pouvoir, des courbes qui n'ont pas bougé » |
+| `accroche.bilan.croissance_haut` / `_bas` | Variation de la croissance sur un an ≥ / ≤ ±⟨seuil⟩ | l'autre | « Un an, une croissance de ⟨n⟩ point plus haute / plus basse » |
 | `accroche.bilan.chomage_haut` / `_bas` | Variation du chômage ≥ / ≤ ±⟨seuil⟩ | l'autre | « Un an, ⟨n⟩ point de chômage en plus / en moins » |
-| `accroche.bilan.dette_haut` / `_bas` | Variation de la dette ≥ / ≤ ±⟨seuil⟩ | l'autre | « Un an, ⟨n⟩ points de dette en plus / en moins » |
-| `accroche.bilan.solde_haut` / `_bas` | Variation du solde ≥ / ≤ ±⟨seuil⟩ | l'autre | « Un an, un solde public de ⟨n⟩ point plus haut / plus bas » |
 | `accroche.bilan.inflation_haut` / `_bas` | Variation de l'inflation ≥ / ≤ ±⟨seuil⟩ | l'autre | « Un an, une inflation de ⟨n⟩ point plus haute / plus basse » |
-| — | Plusieurs conditions vraies : on prend la variation la plus grande **en nombre de seuils** (\|variation\| / seuil), à égalité l'ordre du §4 | — | — |
+| `accroche.bilan.dette_haut` / `_bas` | Variation de la dette ≥ / ≤ ±⟨seuil⟩ | l'autre | « Un an, ⟨n⟩ points de dette en plus / en moins » |
+| — | Plusieurs conditions vraies : on prend la variation la plus grande **en nombre de seuils** (\|variation\| / seuil) ; à égalité, l'ordre du §4 départage (croissance, chômage, inflation, dette) | — | — |
 
-Les seuils sont des valeurs de jeu (`params/jeu/`, `hypothese_de_jeu`), fixés par `game-designer-equilibrage`,
-**les mêmes dans les deux sens**. Test exigé : pour chaque paire, une variation de +x et une de −x choisissent deux
+La paire `solde_haut` / `_bas` est remplacée par `croissance_haut` / `_bas` (`j1-perimetre-demo.md` §12.1) : même
+règle de miroir, même longueur à ±10 caractères. Les seuils sont des valeurs de jeu (`params/jeu/`,
+`hypothese_de_jeu`), fixés par `game-designer-equilibrage`, **les mêmes dans les deux sens**, dont un seuil
+propre à la croissance sur un an. Test exigé : pour chaque paire, une variation de +x et une de −x choisissent deux
 fragments miroirs de même longueur à ±10 caractères.
 
 ### 6.4 Contraintes d'écriture (pour `narrative-designer`)
@@ -271,7 +303,7 @@ qui n'a plus de ligne à part. Ordre proposé de l'écran de fin, à valider par
 
 1. titre de fait et résumé ;
 2. Rejouer ce monde · Autre monde ;
-3. **Votre carte de fin** : aperçu, choix du format, actions, lien « fais mieux que moi », code de partie ;
+3. **Votre carte de fin** : aperçu, choix du format, actions, lien de défi, code de partie ;
 4. exporter la sauvegarde ;
 5. suivre le développement (Steam, A8) ;
 6. mentions.
@@ -288,9 +320,9 @@ disponible ensuite dans le menu de la partie close (« Relire le bilan » › «
 | **Télécharger l'image** | `Blob` et `download` | Idem (sur iOS, le fichier va dans Fichiers) | « Image enregistrée : ⟨nom du fichier⟩ » |
 | **Copier l'image** | Presse-papiers (`image/png`), si la capacité existe | Idem | « Image copiée. Collez-la dans votre publication. » |
 | **Partager…** | Si `navigator.share` accepte un fichier | **Action principale** : feuille de partage du système, avec l'image et le texte | Rien (le système prend la main) |
-| **Copier le texte** | Texte prêt à coller : accroche, lien « fais mieux que moi » | Idem | « Texte copié » |
+| **Copier le texte** | Texte prêt à coller : accroche, nom du jeu, lien de défi | Idem | « Texte copié » |
 | **Copier la description de l'image** | Texte alternatif (§9), pour le champ « texte alternatif » de X, Bluesky, Mastodon ou Instagram | Idem | « Description copiée » |
-| **Copier le lien « fais mieux que moi »** | Lien du §10 | Idem | « Lien copié. Votre ami jouera le même monde. » |
+| **Copier le lien de défi (même monde)** | Lien du §10 | Idem | « Lien copié. Votre ami jouera le même monde. » |
 
 - Un bouton dont la capacité manque **n'est pas affiché** (ADR 0010, point 2.5) : pas de bouton qui échoue.
 - **Rien n'est envoyé par le jeu.** Phrase sous les actions, en texte secondaire : « Rien n'est envoyé : l'image
@@ -298,8 +330,18 @@ disponible ensuite dans le menu de la partie close (« Relire le bilan » › «
 - Les retours sont annoncés au lecteur d'écran (région polie) et restent visibles 5 s au moins.
 - Le choix « Carré / Vertical » est un groupe de deux boutons radio ; l'aperçu change, les actions portent sur le
   format choisi.
+- **Vocabulaire** (réserve EV9, point 3 ; `j1-perimetre-demo.md` §12.3) : partout dans l'interface, on dit « lien
+  de défi ». Le jeu ne dit jamais « fais mieux que moi » : ce serait prendre à son compte un ordre entre deux
+  bilans.
 - Texte prêt à coller (forme, à écrire) : « ⟨accroche⟩. Budget 2028, ⟨nom du jeu⟩. Même monde pour toi : ⟨lien⟩ ».
-  280 caractères au plus, lien compris.
+  280 caractères au plus, lien compris. **Il ne contient pas « fais mieux que moi »** : le joueur l'ajoute s'il le
+  veut, dans son application ; c'est sa parole, pas celle du jeu.
+- **Deux liens distincts** (ADR 0010, point 7) : le lien de la page Steam (bloc « Suivre le développement »,
+  `j1-perimetre-demo.md` §7.3) ne transmet rien de la partie, et cela reste vrai. Le lien de défi est un autre
+  objet : il porte le code de partie et, si le joueur le veut, son bilan, dans le fragment de l'adresse, et il
+  n'existe que lorsque le joueur le copie ou le partage. Les deux phrases de l'écran le disent chacune à sa place
+  (« Lien externe. Il ne transmet rien de votre partie. » sous le bouton Steam ; « Ce lien contient… » sous le lien
+  de défi, §10.2).
 
 ## 8. États
 
@@ -311,8 +353,9 @@ disponible ensuite dans le menu de la partie close (« Relire le bilan » › «
 | **Défaite avant le vote du budget** (cas limite) | Un seul événement, la défaite, puis la ligne fixe « Partie arrêtée avant le vote du budget » | 27 |
 | Indicateur non publié à la date | « non publié à cette date » à sa place (§4) | 27 |
 | Aucune variation au-dessus de son seuil | Accroche `bilan.immobile` | — |
-| Partie avec modèle modifié (`banc: true` dans `VueJoueur`) | Bandeau d'en-tête « modèle modifié, hors validation », en texte, au même niveau que le titre | — |
-| Partie issue d'un lien « fais mieux que moi » | Carte comparée (§10.4) ; la carte seule reste disponible par le choix « Ma carte seule » | 26 |
+| Partie avec modèle modifié (`banc: true` dans `VueJoueur`) | Bandeau d'en-tête « modèle modifié, hors validation », en texte, au même niveau que le titre. Il prend la place de « Défi de la semaine » : une partie hors validation ne se présente pas comme comparable aux autres cartes de la semaine | — |
+| **Essai du défi de la semaine** (J1b, `j1-diffusion-perimetre.md` §4) | En-tête « Défi de la semaine · Budget 2028 », ou « Défi de la semaine · fin en ⟨mois⟩ » sur une défaite, en plus du code de partie de la ligne « Rejouez ce monde ». **Sans numéro de semaine** : les cartes publiées la même semaine se comparent d'elles-mêmes, et la discussion « qui a fait mieux » reste entre joueurs, chacun avec ses valeurs (`j1-perimetre-demo.md` §12.3). Ni l'objectif déclaré, ni le rang du classement local ne sont sur la carte | 27 (D), 30 |
+| Partie issue d'un lien de défi | Carte comparée (§10.4) ; la carte seule reste disponible par le choix « Ma carte seule » | 26 |
 | Police non chargée | La carte n'est pas générée ; le bloc dit « La carte n'a pas pu être préparée » et propose « Copier le texte » (ADR 0010, point 2.3 : jamais de police du système en repli) | — |
 | Rendu impossible (canvas refusé, mémoire) | Même repli : contenu de la carte en texte HTML et « Copier le texte » ; aucun message technique | — |
 
@@ -322,12 +365,15 @@ disponible ensuite dans le menu de la partie close (« Relire le bilan » › «
   - forme longue, pour l'attribut `alt` de l'aperçu et l'action « Copier la description » (900 caractères au plus,
     sous la limite de 1 000 de X) :
     « Carte de fin de partie, ⟨nom du jeu⟩, démo Budget 2028, de juin 2027 à mai 2028. Accroche : ⟨accroche⟩.
-    Chiffres publiés au 1er trimestre 2028, et variation depuis le 1er trimestre 2027 : dette publique 114,8 % du
-    PIB, plus 1,6 point ; solde public moins 5,1 % du PIB, plus 0,3 point ; chômage 7,2 %, moins 0,3 point ;
-    inflation 1,9 %, plus 0,2 point. Événements : novembre, six semaines de grève ; décembre, budget adopté par le
-    49.3 ; avril, démission de la ministre. Code de partie B28-7-0000-01ZB. Jeu de simulation, monde tiré au
+    Chiffres publiés au 1er trimestre 2028, et variation depuis le 1er trimestre 2027 : croissance du PIB sur un
+    an 0,8 %, moins 0,4 point ; chômage 7,2 %, moins 0,3 point ; inflation 1,9 %, plus 0,2 point ; dette publique
+    114,8 % du PIB, plus 1,6 point. Événements : novembre, mobilisation contre la mesure ; décembre, budget adopté
+    par le 49.3 ; avril, démission de la ministre. Code de partie B28-7-0000-01ZB. Jeu de simulation, monde tiré au
     hasard, ni chiffrage de programme ni sondage. » ;
-  - forme courte (250 caractères au plus) pour les applications qui la limitent : accroche, 4 valeurs, code.
+  - sur un essai du défi de la semaine, la première phrase devient « Carte de fin de partie, ⟨nom du jeu⟩, défi de
+    la semaine, démo Budget 2028… » ;
+  - forme courte (250 caractères au plus) pour les applications qui la limitent : accroche, 4 valeurs dans l'ordre
+    du §4, code.
 - Les signes sont écrits en toutes lettres (« moins », « plus ») dans le texte alternatif (`j1-accessibilite.md`,
   L3).
 - **Contrastes dans l'image** : seulement les jetons de `palette.md` §4. Aucune information par la seule couleur :
@@ -338,7 +384,7 @@ disponible ensuite dans le menu de la partie close (« Relire le bilan » › «
 - **Lecteur d'écran** : à l'ouverture de l'écran de fin, rien n'est annoncé automatiquement de la carte (L4) ; le
   titre du bloc « Votre carte de fin » est un `h2`.
 
-## 10. A2 : lien « fais mieux que moi » et carte comparée
+## 10. A2 : lien de défi et carte comparée
 
 ### 10.1 Principe
 
@@ -356,9 +402,12 @@ les deux bilans. Il n'y a pas de serveur : tout le défi tient dans le fragment 
 - Le lien vise `/v/N/`, immuable : l'ami joue le même jeu par construction. La compatibilité entre versions suit
   le tableau de l'ADR 0010, point 3.3.
 - **Ce que le joueur voit avant de partager** : le lien codé n'est pas lisible ; l'écran affiche donc, sous le
-  lien, ce qu'il contient, **décodé par notre code** : « Ce lien contient le code de partie et 6 chiffres publiés de
-  votre année. Il ne contient ni votre famille, ni vos mesures, ni votre nom. » Une case « Joindre mon bilan »,
-  cochée par défaut, permet de partager le code seul.
+  lien, ce qu'il contient, **décodé par notre code** : « Ce lien contient le code de partie et 4 chiffres publiés de
+  votre année. Il ne contient ni votre famille, ni vos mesures, ni votre nom. » (forme, à écrire ; les 4 chiffres
+  sont ceux de `BILAN_V1`, §4, ceux-là mêmes que la carte comparée montre). Une case « Joindre mon bilan », cochée
+  par défaut, permet de partager le code seul.
+- Le bouton s'appelle **« Copier le lien de défi (même monde) »** ; le retour reste « Lien copié. Votre ami jouera
+  le même monde. »
 - **N'y figurent jamais** : la famille, la voie, les objectifs, les mesures, le journal, un nom, les événements,
   l'accroche, rien du monde caché.
 
@@ -379,21 +428,31 @@ les deux bilans. Il n'y a pas de serveur : tout le défi tient dans le fragment 
 ### 10.4 Carte comparée (maquette 26)
 
 - Même hiérarchie que la carte simple. L'accroche est une accroche de duel (`accroche.duel.*`).
-- Le bilan devient un tableau à trois colonnes sur les mêmes 4 indicateurs, **même monde, même date** : « Le
-  lien » (bilan annoncé), « Vous », et « Pour vous », qui écrit la différence en mots neutres : « 0,6 point de
-  plus », « 0,4 point de moins ». Ni vainqueur, ni score, ni couleur : le jeu n'a pas de score unique et ne décide
-  pas qu'une dette plus basse vaut mieux qu'un chômage plus bas (10-vision, « Conditions de victoire » ; ADR 0010,
-  point 3.6, première option).
-- Sur le même monde et à la même date, la différence des valeurs publiées est exactement la différence des deux
-  politiques : la comparaison est honnête sans rien lire du monde caché.
+- Le bilan devient un tableau à trois colonnes sur les mêmes 4 indicateurs, dans l'ordre du §4, **même monde, même
+  date** : « Le lien » (bilan annoncé), « Vous », et **« Écart »**, qui écrit la différence de vos valeurs à
+  celles du lien en mots neutres : « 0,6 point de plus », « 0,4 point de moins ». L'en-tête « Pour vous » est
+  abandonné : il se lisait aussi « en votre faveur » (réserve EV10). Ni vainqueur, ni score, ni couleur : le jeu
+  n'a pas de score unique et ne décide pas qu'une dette plus basse vaut mieux qu'un chômage plus bas (10-vision,
+  « Conditions de victoire » ; ADR 0010, point 3.6, première option, approuvée par `neutralite`).
+- Sur le même monde et à la même date, la différence des valeurs publiées est la différence des deux politiques,
+  **dans ce monde-là** : la comparaison est honnête sans rien lire du monde caché, et elle ne dit rien de ce que
+  ces politiques donneraient dans un autre monde. La carte ne suggère jamais une portée générale.
 - Ligne « Le lien » de l'issue : « mois 12 atteint » ou « fin de partie en ⟨mois⟩ » (le lien ne porte pas
   d'événement). Les événements de la carte sont ceux de l'ami.
 - Accroches de duel, même règle de miroir, sur l'issue ou sur l'écart le plus grand en nombre de seuils. Exemples
   de forme : « Même monde, 0,6 point de chômage d'écart » ; « Même monde : l'un au mois 12, l'autre en février ».
 - Mention « bilan annoncé par le lien, non vérifié par le jeu » sous le tableau.
-- L'en-tête dit « Même monde, deux bilans ». L'invitation « fais mieux que moi » vit dans le texte prêt à coller,
-  que le joueur modifie à son gré.
+- L'en-tête dit « Même monde, deux bilans ». Le texte prêt à coller ne dit pas « fais mieux que moi » (§7.3) :
+  le joueur l'écrit s'il le veut.
 - Le lien que l'ami partage à son tour porte **son** bilan seulement (pas de chaîne de défis).
+
+### 10.5 Ni classement ni verdict sur la carte
+
+Le lien de défi compare côte à côte, sans ordre. Les classements n'existent que pour les défis du J1b, selon le
+critère choisi par le joueur (son objectif de lancement) ou selon un fait de procédure, avec le taux de réussite
+par famille affiché ; jamais sur un indicateur macroéconomique seul, jamais sur le capital politique
+(`j1-perimetre-demo.md` §12.3 ; règles et défauts dans `j1-diffusion-perimetre.md` §4). Aucun rang ne figure sur
+la carte de fin, ni dans l'image ni dans le texte alternatif.
 
 ## 11. Télémétrie (ADR 0010, point 5)
 
@@ -413,31 +472,29 @@ d'`ecran`. Revue par `neutralite` et `conformite` (ADR 0007, point 6.4).
 | A2 : code, lien, bilan annoncé, accueil du défi, carte comparée (J1-DIF-2 et la variante comparée de J1-DIF-3) | M (3 à 4 jours) | oui |
 | A2 vérifiée (journal de l'auteur rejoué) | L | non : J2 au plus tôt (ADR 0010, point 3.4) |
 
-Dépendances : faits publics dans `VueJoueur` (§13), `BILAN_V1` (directeur de jeu), polices (`directeur-artistique`,
-`conformite`), écran de fin (phase D).
+Dépendances : faits publics dans `VueJoueur` (§13), identifiant `pib.croissance_annuelle` (`architecte`, avant
+J1-DIF-2), polices (`directeur-artistique`, `conformite`), écran de fin (phase D). `BILAN_V1` est fixé (§4).
 
 ## 13. Besoins envers d'autres agents
 
 | Agent | Besoin |
 | --- | --- |
-| `directeur-jeu` | Valider les 4 indicateurs de la carte et `BILAN_V1` (§4), la table des priorités (§5.1), l'ordre de l'écran de fin (§7.2) |
-| `narrative-designer` | Écrire `content/textes/fin_carte.yaml` selon §5.1, §6 et §10.4 (environ 80 fragments, paires de même registre) |
-| `neutralite` | Relire R-C1 à R-C9, les 4 indicateurs, la table des priorités et chaque paire de fragments, **ensemble** ; confirmer que la famille reste hors de la carte (Q2) |
-| `architecte` | Liste de **faits publics datés** dans `VueJoueur` (censure, démission, grève, crise, sort du budget, événements à choix), sans quoi le §5.1 n'a pas d'entrée permise ; schéma de `fin_carte.yaml` avec ses longueurs maximales ; ajouts à `moyen` (§11) ; dire si les prévisions peuvent entrer dans la liste fermée pour `publication_hors_bande` (recommandation : plus tard) |
+| `directeur-jeu` | Fait : 4 indicateurs, `BILAN_V1`, libellés, lien de défi et classements (`j1-perimetre-demo.md` §12, J1-DJ4) ; ordre de l'écran de fin (§10.1, décision 7). Reste : la table des priorités (§5.1) et la préséance de « modèle modifié » sur « Défi de la semaine » dans l'en-tête (§8) |
+| `narrative-designer` | Écrire `content/textes/fin_carte.yaml` selon §5.1, §6 et §10.4 (environ 80 fragments, paires de même registre), dont « Ministre mise en cause », « Mobilisation contre la mesure », « Grève contre la mesure » (K3 seulement) et la paire `croissance_haut` / `_bas` ; aucun « fais mieux que moi » dans les textes du jeu |
+| `neutralite` | Relire chaque paire de fragments, **ensemble**, et la table des priorités ; vérifier le report d'EV9 et EV10 dans ce document (§4, §5.1, §7.3, §10.4) |
+| `architecte` | Identifiant **`pib.croissance_annuelle`** au tableau « Variables publiées » et `BILAN_V1` à 4 identifiants, bilan de 18 symboles (`DATA_CONTRACTS.md`, avant J1-DIF-2) ; état des objectifs de lancement lisible dans `VueJoueur` (atteint, mois d'atteinte) pour le classement selon l'objectif (J1b) ; liste de **faits publics datés** dans `VueJoueur` (censure, démission, mise en cause, mobilisation et sa forme, crise, sort du budget, événements à choix), sans quoi le §5.1 n'a pas d'entrée permise ; schéma de `fin_carte.yaml` avec ses longueurs maximales ; ajouts à `moyen` (§11) ; dire si les prévisions peuvent entrer dans la liste fermée pour `publication_hors_bande` (recommandation : plus tard) |
 | `dev-interface` | Réalisation (§12) ; tests : même modèle de carte pour un même journal sur Chromium, Firefox et WebKit, paires miroirs, aucune clé de famille ou de levier lue par `partage/` |
-| `game-designer-equilibrage` | Seuils de `variation_extreme` et des accroches de variation, mêmes dans les deux sens |
+| `game-designer-equilibrage` | Seuils de `variation_extreme` et des accroches de variation pour les 4 indicateurs du §4, dont la croissance sur un an, mêmes dans les deux sens |
 | `designer-evenements` | Champs `priorite_carte` et `famille_carte` dans chaque événement à choix de la démo |
 | `directeur-artistique` | Habillage dans les jetons, polices embarquées (ADR 0010, point 2.3) |
 | `qa` | Test R-C9 (boîtes englobantes disjointes, dans les marges et les zones sûres, pour chaque état et pour les contenus maximaux) ; une partie rejouée produit le même modèle de carte ; le lien de défi ouvre la bonne version ; aucun contenu d'URL à l'écran |
 
 ## 14. Questions
 
-1. **Q1 (`directeur-jeu`, `neutralite`)** : les 4 indicateurs (dette, solde, chômage, inflation) conviennent-ils ?
-   Variante : la croissance à la place de l'inflation. La croissance trimestrielle d'un seul trimestre est bruitée ;
-   c'est pourquoi je ne la propose pas.
-2. **Q2 (`neutralite`, puis l'humain)** : la famille jouée reste hors de la carte (recommandation : elle ferait de
-   l'image un marqueur partisan). L'ADR 0010, point 2.2, laisse la décision au directeur de jeu avec l'avis de
-   `neutralite`.
+1. **Q1 : close.** Croissance du PIB sur un an, chômage, inflation, dette (`j1-perimetre-demo.md` §12.1, sur la
+   réserve EV9, point 4) : §4.
+2. **Q2 : avis de `neutralite` rendu** (revue des événements de la démo, §11.1) : la famille jouée reste hors de la
+   carte. Décision du directeur de jeu à consigner (ADR 0010, point 2.2).
 3. **Q3 (`directeur-jeu`)** : faut-il montrer les objectifs de lancement atteints (« 2 objectifs sur 3 ») ?
    Recommandation : non dans la démo, ils ne sont pas comparables d'un joueur à l'autre.
 4. **Q4 (`marketing`, quand il existera)** : vérifier les zones sûres du format vertical et le texte prêt à coller.

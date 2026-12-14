@@ -1,19 +1,19 @@
 <!doctype html>
 <html lang="fr">
-<head><meta charset="utf-8"><title>26 Carte de fin comparée (partie issue d'un lien « fais mieux que moi ») — maquette J1</title><link rel="stylesheet" href="maquettes.css"><link rel="stylesheet" href="diffusion.css"></head>
+<head><meta charset="utf-8"><title>26 Carte de fin comparée (partie issue d'un lien de défi) — maquette J1</title><link rel="stylesheet" href="maquettes.css"><link rel="stylesheet" href="diffusion.css"></head>
 <body>
-<div class="maquette"><span>Maquette basse fidélité · J1-DIF1 · 26 Carte de fin comparée (partie issue d'un lien « fais mieux que moi »)</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
-<main style="padding:12px 12px 0"><div class="cf carre" role="img" aria-label="Carte de fin comparée. Même monde, deux bilans, au 1er trimestre 2028. Accroche : Même monde, 0,4 point de chômage d&#x27;écart. Dette : le lien 114,8, vous 115,4 % du PIB ; solde : le lien moins 5,1, vous moins 5,6 % du PIB ; chômage : le lien 7,2, vous 6,8 % ; inflation : le lien 1,9, vous 2,0 %. Bilan annoncé par le lien, non vérifié. Code B28-7-0000-01ZB. Jeu de simulation.">
+<div class="maquette"><span>Maquette basse fidélité · J1-DIF1 · 26 Carte de fin comparée (partie issue d'un lien de défi)</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
+<main style="padding:12px 12px 0"><div class="cf carre" role="img" aria-label="Carte de fin comparée. Même monde, deux bilans, au 1er trimestre 2028. Accroche : Même monde, 0,4 point de chômage d&#x27;écart. Croissance du PIB sur un an : le lien 0,8, vous 1,1 % ; chômage : le lien 7,2, vous 6,8 % ; inflation : le lien 1,9, vous 2,0 % ; dette : le lien 114,8, vous 115,4 % du PIB. Bilan annoncé par le lien, non vérifié. Code B28-7-0000-01ZB. Jeu de simulation.">
   <div class="entete" data-bloc="entete"><b>⟨Nom du jeu⟩</b><span>Même monde, deux bilans · mai 2028</span></div>
   <div class="corps">
     <p class="accroche" data-bloc="accroche">Même monde, 0,4 point de chômage d'écart</p>
     
     <div data-bloc="bilan"><div class="tete-bilan">● publié au 1er trim. 2028 · même monde, même date</div>
-<table class="duel"><thead><tr><th></th><th style="text-align:right">Le lien</th><th style="text-align:right">Vous</th><th>Pour vous</th></tr></thead><tbody>
-<tr><td>Dette, % du PIB</td><td class="n">114,8</td><td class="n">115,4</td><td class="diff">0,6 point de plus</td></tr>
-<tr><td>Solde, % du PIB</td><td class="n">−5,1</td><td class="n">−5,6</td><td class="diff">0,5 point de moins</td></tr>
+<table class="duel"><thead><tr><th></th><th style="text-align:right">Le lien</th><th style="text-align:right">Vous</th><th>Écart</th></tr></thead><tbody>
+<tr><td>Croissance sur un an, %</td><td class="n">0,8</td><td class="n">1,1</td><td class="diff">0,3 point de plus</td></tr>
 <tr><td>Chômage, %</td><td class="n">7,2</td><td class="n">6,8</td><td class="diff">0,4 point de moins</td></tr>
 <tr><td>Inflation, %</td><td class="n">1,9</td><td class="n">2,0</td><td class="diff">0,1 point de plus</td></tr>
+<tr><td>Dette, % du PIB</td><td class="n">114,8</td><td class="n">115,4</td><td class="diff">0,6 point de plus</td></tr>
 </tbody></table>
 <p style="font-size:26px;color:var(--texte-2);margin:-14px 0 18px">Bilan annoncé par le lien, non vérifié par le jeu</p></div>
     <ul class="evts" data-bloc="evenements"><li class=""><b>Le lien</b>Mois 12 atteint</li><li class=""><b>Vous</b>Décembre · budget voté à 9 voix d'écart</li></ul>
@@ -23,7 +23,7 @@
   
 </div></main>
 <div class="notes"><b>Repères</b><ol>
-<li>A2 : la carte de celui qui a reçu le lien compare ses valeurs publiées au bilan annoncé par le lien, sur le même monde et à la même date : la différence est exactement celle des deux politiques, sans rien lire du monde caché.</li><li>Colonne « Pour vous » en mots neutres (« de plus », « de moins »). Ni vainqueur, ni score, ni couleur : le jeu n'a pas de score unique (10-vision).</li><li>Titre descriptif « Même monde, deux bilans » ; l'invitation « fais mieux que moi » vit dans le texte prêt à coller, que le joueur modifie à son gré.</li><li>Le bilan du lien est « annoncé », non vérifié (ADR 0010, point 3.4) ; il n'est montré qu'à cet écran de fin, jamais avant la partie. Le lien ne porte pas d'événements : la ligne « Le lien » donne l'issue (mois 12 atteint ou défaite).</li><li>Accroche de duel (accroche.duel.*), même règle de miroir que les autres.</li>
+<li>A2 : la carte de celui qui a reçu le lien compare ses valeurs publiées au bilan annoncé par le lien, sur le même monde et à la même date : la différence des valeurs publiées est la différence des deux politiques, dans ce monde-là (réserve EV10), sans rien lire du monde caché ; elle ne vaut pas en général. Mêmes 4 indicateurs que la carte, dans le même ordre (BILAN_V1).</li><li>Colonne « Écart » (vos valeurs par rapport au lien) en mots neutres (« de plus », « de moins ») ; l'en-tête « Pour vous », qui se lisait « en votre faveur », est abandonné (réserve EV10). Ni vainqueur, ni score, ni couleur, ni rang : le jeu n'a pas de score unique (10-vision).</li><li>Titre descriptif « Même monde, deux bilans ». Le texte prêt à coller ne dit pas « fais mieux que moi » : le joueur l'écrit s'il le veut, c'est sa parole, pas celle du jeu.</li><li>Le bilan du lien est « annoncé », non vérifié (ADR 0010, point 3.4) ; il n'est montré qu'à cet écran de fin, jamais avant la partie. Le lien ne porte pas d'événements : la ligne « Le lien » donne l'issue (mois 12 atteint ou défaite).</li><li>Accroche de duel (accroche.duel.*), même règle de miroir que les autres.</li>
 </ol></div>
 </body>
 </html>
