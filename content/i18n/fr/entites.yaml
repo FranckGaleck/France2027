@@ -1,6 +1,66 @@
-# Entités nommées (ADR 0008, point 4). Rempli par narrative-designer (J1-I18N-4) ; les noms des partis attendent
-# le choix de l'humain (ADR 0006, point 12). En en, `make i18n-squelette` ajoute les identifiants de fr avec nom: null.
-partis: {}
+# Noms des entités affichées, en français (ADR 0008, point 4.1). Fichier remplaçable : voir docs/modding/noms.md.
+# Section `partis` : jeu de noms parodiques retenu par l'humain le 2026-12-14 (jeu 1 « le mot voisin », corrigé
+# N16, N17, N19 par la revue de neutralité J1-N6). Justification : docs/narration/j1-noms-de-partis.md.
+# La colonne « parti réel évoqué » du document de narration n'entre jamais ici.
+# Crédits : « personnages et partis fictifs ; toute ressemblance est fortuite ».
+# Les sections territoires, segments, institutions, personnages et écoles viennent avec J1-I18N-4.
+partis:
+  gauche_radicale:
+    nom: La France Indignée
+    sigle: FRI
+    genre: f
+    nombre: s
+    elision: false
+    formes: {}
+  sociale_democratie:
+    nom: Parti Sociétaire
+    sigle: PSO
+    genre: m
+    nombre: s
+    elision: false
+    formes: {}
+  ecologistes:
+    nom: Les Écologiques
+    sigle: ÉCQ
+    genre: m
+    nombre: p
+    elision: false
+    formes: {}
+  centre_liberal:
+    nom: Le Renouvellement
+    sigle: RNL
+    genre: m
+    nombre: s
+    elision: false
+    formes: {}
+  droite:
+    nom: Les Constitutionnels
+    sigle: CST
+    genre: m
+    nombre: p
+    elision: false
+    formes: {}
+  droite_nationale:
+    nom: Rassemblement Hexagonal
+    sigle: RHX
+    genre: m
+    nombre: s
+    elision: false
+    formes: {}
+  souverainistes:
+    nom: Debout le Pays
+    sigle: DLP
+    genre: m
+    nombre: s
+    elision: false
+    formes: {de: "de Debout le Pays"}
+  divers:
+    nom: Listes Variées
+    sigle: LVR
+    genre: f
+    nombre: p
+    elision: false
+    formes: {}
 territoires: {}
 segments: {}
 institutions: {}

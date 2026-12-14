@@ -18,9 +18,11 @@ personnages fictifs ; un joueur peut y mettre ses propres versions.
 | Voix des personnages | `content/i18n/<langue>/textes/` | fragments avec emplacements |
 | Identifiants et familles | `content/partis.yaml` | `id` et `famille` seulement (ADR 0008, point 1.3 : `nom_affiche` en part) |
 
-Tant que l'humain n'a pas choisi un jeu de noms, `content/partis.yaml` porte encore `nom_affiche: "à nommer"` ; les
-propositions sont dans `docs/narration/j1-noms-de-partis.md`. Les personnages n'existent pas encore dans
-`content/personnages/`.
+L'humain a retenu le **jeu 1 « le mot voisin »** le 2026-12-14. Il est inscrit dans
+`content/i18n/fr/entites.yaml` (section `partis`, avec les sigles) : c'est le fichier à remplacer pour un mod de noms.
+La justification du jeu, et le jeu 2 archivé « non retenu », sont dans `docs/narration/j1-noms-de-partis.md`.
+`content/partis.yaml` porte encore `nom_affiche: "à nommer"` jusqu'à la migration prévue par l'ADR 0008 (point 1.3).
+Les personnages n'existent pas encore dans `content/personnages/`.
 
 ## 2. Comment les remplacer
 
@@ -52,6 +54,11 @@ plus dans `content/i18n/langues.yaml`, qui ne définit que `entites.yaml` et se 
 Règle de contenu (ADR 0006, points 15 et 16) pour le jeu de base : aucun nom, sigle ou logo réel n'est repris
 et aucun jeu de mots ne vise une personne réelle. Un mod est de la responsabilité de son auteur : il est signalé
 « non officiel ».
+
+**Avertissement (conformité).** Un mod qui reprend des noms de partis réels, des noms de personnes réelles, des
+sigles ou des logos réels relève de **son seul auteur** : le jeu de base et son éditeur n'en répondent pas. Ces
+noms peuvent engager la responsabilité de l'auteur du mod (droit des marques, droit à l'image, diffamation, droit
+électoral). Le jeu ne les fournit pas, ne les relit pas, et les signale « non officiels ».
 
 ## 4. Un mod ne change pas les règles
 

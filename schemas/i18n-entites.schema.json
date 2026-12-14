@@ -24,6 +24,7 @@
       "additionalProperties": false,
       "properties": {
         "nom": {"type": ["string", "null"]},
+        "sigle": {"type": ["string", "null"]},
         "genre": {"enum": ["m", "f"]},
         "nombre": {"enum": ["s", "p"]},
         "elision": {"type": "boolean"},
