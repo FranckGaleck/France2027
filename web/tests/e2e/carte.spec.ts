@@ -43,20 +43,30 @@ async function trouverPoint(page: Page, aplat: Aplat): Promise<{ x: number; y: n
 
 test("la carte se charge et se dessine : canvas non vide, plusieurs aplats", async ({ page }) => {
   await carteDessinee(page);
-  const couleurs = await page.evaluate((sel) => {
-    const c = document.querySelector<HTMLCanvasElement>(sel);
-    const ctx = c?.getContext("2d");
-    if (!c || !ctx) return 0;
-    const vues = new Set<string>();
-    for (let y = 0; y < c.height; y += 8) {
-      for (let x = 0; x < c.width; x += 8) {
-        const p = ctx.getImageData(x, y, 1, 1).data;
-        vues.add(`${String(p[0])},${String(p[1])},${String(p[2])}`);
-      }
-    }
-    return vues.size;
-  }, SELECTEUR);
-  expect(couleurs).toBeGreaterThanOrEqual(3);
+  // Le premier dessin peut précéder la mise en page finale (taille du canvas, cadrage) : on attend que la toile
+  // ait sa taille finale (celle de son cadre CSS) et porte au moins 3 couleurs d'aplat.
+  await expect
+    .poll(
+      () =>
+        page.evaluate((sel) => {
+          const c = document.querySelector<HTMLCanvasElement>(sel);
+          const ctx = c?.getContext("2d");
+          if (!c || !ctx) return 0;
+          const r = c.getBoundingClientRect();
+          const k = window.devicePixelRatio || 1;
+          if (r.width < 100 || r.height < 100 || Math.abs(c.width - r.width * k) > 3 * k) return 0;
+          const vues = new Set<string>();
+          for (let y = 0; y < c.height; y += 8) {
+            for (let x = 0; x < c.width; x += 8) {
+              const p = ctx.getImageData(x, y, 1, 1).data;
+              vues.add(`${String(p[0])},${String(p[1])},${String(p[2])}`);
+            }
+          }
+          return vues.size;
+        }, SELECTEUR),
+      { timeout: 15_000 },
+    )
+    .toBeGreaterThanOrEqual(3);
 });
 
 async function survolerUneRegion(page: Page, aplat: Aplat) {
