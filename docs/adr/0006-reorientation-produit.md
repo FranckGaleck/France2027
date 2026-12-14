@@ -168,6 +168,14 @@ a demandé à la voir.
 33. **Noms de partis : jeu 1 corrigé** (« le mot voisin »), avec les corrections N16 à N19 de la neutralité :
     « Les Écologiques » et « Les Constitutionnels ».
 34. **Crédits** : la mention « personnages et partis fictifs ; toute ressemblance est fortuite » est gardée.
+35. **Téléphones de référence** : un Android haut de gamme (Chrome) fourni par l'humain, et un iPhone sous Safari
+    trouvé d'ici la mi-janvier 2027. Le bas de gamme Android est simulé dans Chrome (processeur et réseau ralentis)
+    et vérifié par la CI avec un profil d'émulation.
+36. **Pas de CI macOS en continu.** WebKit reste testé sous Linux par Playwright. Un build macOS de la version de
+    bureau est fait à la demande (déclenchement manuel) avant chaque version Steam. Cela remplace la tâche arm64
+    nocturne proposée par l'ADR 0010.
+37. **Push forcé** permis sur la seule branche `j1-budget-2028`, avec `--force-with-lease`, après la réécriture des
+    auteurs. Jamais sur `main`.
 
 ## Correction de dates
 
