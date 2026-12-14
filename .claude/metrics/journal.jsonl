@@ -17,3 +17,7 @@
 {"type": "tache", "date": "2026-12-14", "jalon": 0, "tache": "J0-T8c", "agent": "data-engineer", "version": "1", "modele": "opus", "domaine": "donnees", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 0, "tache": "J0-T12", "agent": "dev-moteur", "version": "1", "modele": "opus", "domaine": "moteur", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 0, "tache": "J0-T16", "agent": "qa", "version": "1", "modele": "opus", "domaine": "qualite", "essais": 1, "verdict": "approuve"}
+{"type": "defaut", "date": "2026-12-14", "jalon": 0, "tache": "J0-T15", "agent": "dev-carte", "trouve_par": "qa", "description": "D1 test e2e carte suppose l'absence de données"}
+{"type": "defaut", "date": "2026-12-14", "jalon": 0, "tache": "J0-T13", "agent": "dev-interface", "trouve_par": "qa", "description": "D2 test e2e à deux branches selon le dépôt"}
+{"type": "defaut", "date": "2026-12-14", "jalon": 0, "tache": "J0-T12", "agent": "dev-moteur", "trouve_par": "qa", "description": "D3-D5-D6-D8 assertions faibles et skip silencieux"}
+{"type": "defaut", "date": "2026-12-14", "jalon": 0, "tache": "J0-T9", "agent": "data-scientist", "trouve_par": "qa", "description": "D4 test de chargement trop faible"}
