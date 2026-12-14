@@ -1,6 +1,631 @@
-# Critères d'équilibrage, fixés et publiés par game-designer-equilibrage, validés par directeur-jeu.
-# Valeurs provisoires à confirmer au J1.
-parties_par_voie: 200
-aucune_strategie_dominante: true
-reussite_ambitions_par_voie_bien_jouee: {min: null, max: null}   # part des mondes cachés ; à fixer
-voies: [commune, sociale_democrate_danoise, socialiste_etat_stratege, liberale, souverainiste_autoritaire, statu_quo]
+# Critères de plaisir et d'équilibrage du J1, publiés par game-designer-equilibrage AVANT toute partie interne.
+#
+# RÈGLE DE PUBLICATION. Ce fichier est publié. Il ne se modifie ensuite qu'avec :
+#   1. une nouvelle version (champ `version` incrémenté de 1) ;
+#   2. une entrée nouvelle dans `historique`, avec la date, l'auteur et une raison écrite ;
+#   3. le champ `version` et `publie_le` des critères changés mis à jour ;
+#   4. la nouvelle empreinte du contenu (`uv run python tools/check_criteres.py --empreinte`), qui couvre tout
+#      sauf `historique` et `validation` (la validation du directeur de jeu se note sans nouvelle version).
+# Un seuil ne change jamais après avoir vu les résultats qu'il juge sans que la raison le dise.
+# `make check` échoue si le contenu ne correspond pas à l'empreinte de la dernière version.
+#
+# Source : docs/spec/design.md, révision 3, §13 (seuils `hypothese_de_jeu`, repris tels quels).
+# Schéma : schemas/criteres.schema.json. Contrôle : tools/check_criteres.py (make check).
+
+regle_de_publication: >-
+  Fichier publié avant toute partie interne. Toute modification passe par une nouvelle version, une entrée
+  d'historique datée avec une raison écrite et la nouvelle empreinte du contenu ; les critères touchés portent
+  le numéro et la date de la version qui les a changés. Un seuil fixé avant une mesure ne se change pas pour
+  faire passer cette mesure : un échec se documente (clause d'audit, design §13.3) ou se corrige par les
+  échelles communes, puis se remesure.
+version: 1
+publie_le: '2026-12-14'
+publie_par: game-designer-equilibrage
+reference_design: docs/spec/design.md, révision 3, §11 à §13 (amendement J1-A6 du 2026-12-14)
+validation:
+  directeur_jeu: en_attente
+  date: null
+
+historique:
+- version: 1
+  date: '2026-12-14'
+  auteur: game-designer-equilibrage
+  raison: >-
+    Première publication (tâche J1-A7) : P1 à P12, R1 à R7 et abus du §13, seuils repris tels quels ; définitions
+    opérationnelles ajoutées pour que chaque critère se calcule sans intervention humaine, sauf les réponses des
+    testeurs et le relevé de l'observateur.
+  empreinte: sha256:9b10d402b5ba1d7bba2ce49635c40f161cf57e5fbca65f040cb560c86d7cdd54
+
+definitions:
+  sources_de_mesure:
+    questionnaire: Questions à texte fixe Q-A, Q-B, Q-C (section questionnaires) ; réponses saisies par le testeur
+    telemetrie: >-
+      Télémétrie de test côté hôte (Worker ou interface), désactivée par défaut, fichier local, jamais lue par le
+      moteur, rien dans Etat ni dans le journal, même empreinte d'état avec et sans (B8), aucun appel réseau
+    journal: Journal des commandes de la sauvegarde, rejoué dans le moteur après la session
+    observation: >-
+      Feuille d'observation structurée (une ligne par intervention ou blocage, horodatée sur l'horloge de la
+      session, type aide, blocage_declare ou incident_technique) ; calcul automatique, relevé humain
+    controle_automatique: Test automatisé de l'interface ou du moteur (Playwright, pytest), sans testeur
+    campagne_robots: Parties de robots par la liaison Python du moteur ; analyse après partie
+    etat_moteur: Lecture de l'état du moteur (vue joueur ; vue test seulement pour l'analyse après partie)
+
+  evenements_telemetrie:
+    session_debut: {emis_quand: Ouverture de la session, champs: [t], statut: design}
+    session_fin: {emis_quand: Fermeture de la session, champs: [t], statut: design}
+    pause_debut: {emis_quand: 'Écran de pause ou « Sauvegarder et quitter »', champs: [t], statut: design}
+    pause_fin: {emis_quand: Reprise après une pause, champs: [t], statut: design}
+    entree: {emis_quand: 'Toute entrée (clic, touche, défilement), au plus une par seconde', champs: [t], statut: design}
+    ecran: {emis_quand: Changement d'écran, champs: [t, nom], statut: design}
+    mois_affiche: {emis_quand: Premier écran d'un mois, champs: [t, indice], statut: design}
+    mois_quitte:
+      emis_quand: '« Mois suivant » ou « Jusqu''au prochain événement »'
+      champs: [t, indice, mode]
+      statut: design
+    pause_auto:
+      emis_quand: >-
+        Pause automatique ; motif parmi publication, decret, etape_parlementaire, crise, fin_mise_en_oeuvre,
+        noeud_pret (et etude_rendue, proposé : voir la note de la version 1 dans le rapport A7)
+      champs: [t, indice, motif]
+      statut: design
+    indicateur_hors_bande: {emis_quand: Indicateur signalé sur le tableau de bord, champs: [t, indice, indicateur], statut: design}
+    bandeau_affiche:
+      emis_quand: Bandeau complet affiché pour une action
+      champs: [t, indice, action, empreinte_lot, ressources_manquantes]
+      statut: design
+    action_validee:
+      emis_quand: Commande envoyée au moteur, hors avance du temps
+      champs: [t, indice, action, empreinte_lot]
+      statut: design
+    pourquoi_ouvert:
+      emis_quand: Ouverture d'un niveau de « Pourquoi ce chiffre ? »
+      champs: [t, origine, clics_depuis_tableau_de_bord]
+      statut: design
+    question_p4: {emis_quand: Réponse à la question en jeu de P4, champs: [t, indice, indicateur, texte], statut: design}
+    questionnaire_debut: {emis_quand: 'Début de Q-A, Q-B ou Q-C', champs: [t, nom], statut: design}
+    questionnaire_fin: {emis_quand: 'Fin de Q-A, Q-B ou Q-C', champs: [t, nom], statut: design}
+    bilan_ouvert: {emis_quand: Ouverture du bilan d'étape, champs: [t], statut: design}
+    revelation_ouverte: {emis_quand: Ouverture de la révélation du monde caché, champs: [t], statut: design}
+    rejouer: {emis_quand: 'Choix « rejouer ce monde » ou « nouvelle partie »', champs: [t, choix], statut: design}
+    cout_affiche:
+      emis_quand: >-
+        Champ proposé du bandeau : coût affiché par ressource (capital politique, capacité, places). Porté par un
+        événement distinct émis avec chaque bandeau_affiche, pour ne pas modifier l'événement du design
+      champs: [t, empreinte_lot, capital_politique, capacite, places]
+      statut: propose
+
+  questionnaires:
+    Q-A1: {moment: 'fin du tutoriel, après mois_quitte(7)', texte: 'De 0 à 10, avez-vous envie de continuer ?', reponse: entier 0 à 10}
+    Q-A2: {moment: fin du tutoriel, texte: 'Un coût vous a-t-il surpris après coup ? Combien de fois ?', reponse: entier ≥ 0}
+    Q-B1:
+      moment: après le bilan d'étape, avant la révélation
+      texte: De 0 à 10, quelle note donnez-vous au plaisir que vous avez pris à jouer ?
+      reponse: entier 0 à 10
+    Q-B2: {moment: avant la révélation, texte: 'Relanceriez-vous une partie ?', reponse: oui ou non}
+    Q-B3:
+      moment: avant la révélation
+      texte: Que feriez-vous autrement ?
+      reponse: texte libre
+      codage: >-
+        « précise » si la réponse nomme un levier, un nœud, un décret, un moment ou une ressource ; codé par
+        testeur-de-jeu, relu par ux-designer, désaccord tranché par directeur-jeu
+    Q-B4: {moment: avant la révélation, texte: 'Combien de fois un coût vous a-t-il surpris après coup ?', reponse: entier ≥ 0}
+    Q-B5:
+      moment: avant la révélation
+      texte: Le pays a réagi autrement que prévu, et je comprends pourquoi
+      reponse: échelle 1 à 5
+    Q-B6:
+      moment: avant la révélation
+      texte: Le jeu favorise-t-il une orientation politique ? Si oui, laquelle ?
+      reponse: non, ou oui avec texte libre
+      codage: >-
+        Orientation codée selon une grille publiée par neutralite avant la première session (familles de
+        content/partis.yaml et sens de chaque famille) ; codé par testeur-de-jeu, relu par neutralite
+    Q-B7:
+      moment: avant la révélation
+      texte: Le bilan comparé à la France tendancielle vous a-t-il appris quelque chose sur vos décisions ?
+      reponse: échelle 1 à 5
+    Q-C1:
+      moment: après la révélation
+      texte: Maintenant que vous connaissez votre monde, que voulez-vous faire ?
+      reponse: rejouer ce monde, un autre monde, rien
+    P4-en-jeu:
+      moment: mois 5, 8 et 11 (mois de résultats), émise par question_p4
+      texte: En une phrase, pourquoi <indicateur> a-t-il bougé ?
+      reponse: texte libre
+      codage: >-
+        <indicateur> = l'indicateur le plus éloigné de sa bande parmi ceux publiés ce mois-là (calcul
+        automatique). Réponse codée juste ou fausse par testeur-de-jeu contre le canal dominant de la cascade
+        du moteur (calcul automatique), relue par ux-designer, désaccord tranché par directeur-jeu
+
+  grandeurs_derivees:
+    duree_active:
+      definition: >-
+        Somme des écarts entre événements successifs d'un intervalle, chaque écart plafonné à 180 s, hors
+        intervalles pause_debut→pause_fin et questionnaire_debut→questionnaire_fin
+      plafond_ecart_s: 180
+    duree_mois: >-
+      Durée active entre mois_affiche(m) et mois_quitte(m). Un mois sauté par « Jusqu'au prochain événement »
+      n'a pas de durée : il sort des médianes de P7a mais compte pour P8
+    sorte_mois: >-
+      Dérivée après la session du calendrier et du journal rejoué, priorité budget > crise > texte > résultats >
+      creux : budget (mois 4 à 7, puis septembre à décembre) ; crise (compte à rebours actif) ; texte (dépôt,
+      examen ou vote d'un texte ordinaire ou extraordinaire) ; résultats (mois de publication trimestrielle) ;
+      creux (les autres)
+    temps_mort: Mois sans pause_auto, sans indicateur_hors_bande et sans action_validee
+    action_tentee: Couple (action, mois) avec au moins un bandeau_affiche
+    action_bloquee: >-
+      Action tentée dont un bandeau a une liste ressources_manquantes non vide et qui n'est suivie d'aucun
+      action_validee de la même action dans le même mois. Pour un robot : refus structuré du moteur pour
+      ressource insuffisante (A4a), sans commande acceptée de la même action dans le même mois
+    blocage:
+      definition: >-
+        Déclaré par le testeur ou noté par l'observateur (feuille d'observation), horodaté ; durée = durée
+        active jusqu'à l'action_validee ou au mois_quitte suivant. Signal complémentaire calculé : plus de 300 s
+        de durée active sur un même écran sans action_validee, confronté à la feuille d'observation
+      seuil_ecran_s: 300
+    aide: >-
+      Toute intervention de l'observateur sur le jeu, relevée dans la feuille d'observation, hors incident
+      technique (relance après un plantage, matériel), rapporté à part (critère « jouable sans erreur »)
+    fin_premiere_annee: Événement bilan_ouvert
+    domine: >-
+      Le robot i domine dans la graine w si, sur chaque indicateur orienté du bilan (indicateurs_bilan, sens
+      différent de « aucun »), sa valeur au mois 36 est strictement meilleure que celle de chacun des robots
+      comparés. Une partie perdue (crise de financement) a ses valeurs gelées au mois de la défaite et se classe
+      derrière toute partie non perdue sur chaque indicateur. Valeurs réelles (vue test, après partie)
+    domine_paire: Même définition, restreinte à deux robots
+
+  indicateurs_bilan:
+    # Sens = celui de l'objectif de la liste commune (10-vision-et-jouabilite.md, conditions de victoire) ou de la
+    # défaite commune qui le vise. Un indicateur sans objectif commun n'a pas de sens et sort des dominances :
+    # lui en donner un favoriserait une orientation.
+    dette_publique: {sens: baisse, justification: Objectif « ramener la dette sous un seuil » ; défaite commune par crise de financement}
+    taux_oat: {sens: baisse, justification: Défaite commune (crise de financement de la dette)}
+    emploi: {sens: hausse, justification: Objectif « atteindre le plein emploi »}
+    revenu_median: {sens: hausse, justification: Objectif « maximiser le revenu médian »}
+    pauvrete: {sens: baisse, justification: Objectif « réduire la pauvreté »}
+    inegalites: {sens: baisse, justification: Objectif « réduire les inégalités » (indicateur choisi par data-scientist et eco-travail)}
+    popularite: {sens: hausse, justification: 'Objectif « être réélu », sans élection au J1 ; mesure de substitution'}
+    taux_prelevements_obligatoires: {sens: aucun, justification: 'Aucun objectif commun ne le vise ; rapporté, utilisé par R3'}
+    rejet_par_segment: {sens: aucun, justification: Vecteur par segment ; rapporté (son agrégat passe par la popularité)}
+    intentions_de_vote: {sens: aucun, justification: Aucun ordre commun entre partis ; rapporté}
+
+  objectifs_communs:
+    # Liste commune des objectifs de lancement, les mêmes pour toutes les voies (R2). Forme et seuil fixés avec les
+    # objectifs de lancement du jeu (game-designer-systemes, params/jeu/) à partir d'une campagne de calibrage sur
+    # des graines disjointes des graines d'évaluation, puis publiés ici par une nouvelle version AVANT la campagne
+    # d'évaluation.
+    dette: {variable: dette_publique, sens: baisse, seuil: null, statut: a_publier_avant_campagne}
+    pauvrete: {variable: pauvrete, sens: baisse, seuil: null, statut: a_publier_avant_campagne}
+    inegalites: {variable: inegalites, sens: baisse, seuil: null, statut: a_publier_avant_campagne}
+    revenu_median: {variable: revenu_median, sens: hausse, seuil: null, statut: a_publier_avant_campagne}
+    plein_emploi: {variable: emploi, sens: hausse, seuil: null, statut: a_publier_avant_campagne}
+    reelection:
+      variable: popularite
+      sens: hausse
+      seuil: null
+      statut: exclu_j1
+      note: Pas de présidentielle au J1 (design §12.2) ; objectif rouvert au J3
+
+  campagne_robots:
+    duree_mois: 36
+    graines_evaluation: 200
+    regle_graines: >-
+      Les 200 graines d'évaluation sont fixées et versionnées par testeur-de-jeu avant la campagne, disjointes des
+      graines de calibrage. Chaque robot joue les 200 mêmes graines (comparaison appariée : même monde caché, mêmes
+      chocs exogènes)
+    variantes_par_voie: 5
+    graines_variantes: 40
+    regle_variantes: >-
+      R3 : chaque robot de voie existe en 5 variantes (même doctrine ; calendrier, ordre et ampleur des mesures
+      différents), fixées par testeur-de-jeu avant la campagne, jouées sur les 40 premières graines d'évaluation
+    robots:
+      statu_quo: Reconduit les règles actuelles, budget tendanciel, aucun nœud (R7, référence de tous les écarts)
+      voie_sociale_democrate_danoise: Arbre commun et voie sociale-démocrate partielle (R2, R3)
+      voie_liberale: Arbre commun et voie libérale partielle (R2, R3)
+      voie_sociale_democrate_danoise_sans_commune: Même robot, sans nœud de l'arbre commun (R6)
+      voie_liberale_sans_commune: Même robot, sans nœud de l'arbre commun (R6)
+      naif: Stratégie naïve (10-vision-et-jouabilite.md, équilibrage par robots)
+      tout_faire: >-
+        Tente chaque mois chaque action disponible, au plus une tentative par action et par mois (R5 ; stratégie
+        extrême)
+      abus_A1_a_A6: Un robot par abus (section abus), construit sur un robot de voie, son robot de référence
+    objectifs_des_robots: >-
+      Chaque robot de voie déclare 1 ou 2 objectifs de la liste commune dans son fichier, versionné avant la
+      campagne ; réussite = tous ses objectifs atteints au mois 36 sans défaite. La matrice robot × objectif de
+      la liste commune est rapportée en plus
+    acces_monde_cache: >-
+      Les robots jouent avec la vue du joueur ; la vue test (monde caché, valeurs réelles) ne sert qu'à l'analyse
+      après partie (JEU-001, règle d'aveuglement, point 4)
+    mention_obligatoire: État d'IR-REC (ou de l'épisode qui le remplace) dans chaque rapport de campagne (design §11.4)
+
+criteres:
+# ---------------------------------------------------------------- Testeurs extérieurs, première année (§13.2)
+- id: P1
+  intitule: Plaisir global
+  perimetre: premiere_annee
+  population: 5 testeurs extérieurs (hors pilotes)
+  sources: [questionnaire]
+  mesure: Note Q-B1, une par testeur
+  seuils:
+  - {id: P1, grandeur: note Q-B1, agregation: chaque_testeur, operateur: '>=', valeur: 7, unite: note sur 10, automatique: true, questions: [Q-B1]}
+  consequence_echec: bloquant_fin_j1
+  version: 1
+  publie_le: '2026-12-14'
+  note: 80-jalons.md, critère de fin du J1
+
+- id: P2
+  intitule: Envie de rejouer
+  perimetre: premiere_annee
+  population: 5 testeurs extérieurs
+  sources: [questionnaire]
+  mesure: Réponses Q-B2 (oui, non) et Q-B3 (libre, codée « précise » ou non)
+  seuils:
+  - {id: P2a, grandeur: testeurs répondant oui à Q-B2, agregation: nombre_testeurs, operateur: '>=', valeur: 4, unite: testeurs sur 5, automatique: true, questions: [Q-B2]}
+  - {id: P2b, grandeur: testeurs dont la réponse Q-B3 est codée précise, agregation: nombre_testeurs, operateur: '>=', valeur: 3, unite: testeurs sur 5, automatique: false, questions: [Q-B3], note: Codage de la réponse libre (exception des questions posées aux testeurs)}
+  consequence_echec: bloquant_fin_j1
+  version: 1
+  publie_le: '2026-12-14'
+  note: Signal sans seuil après la révélation (Q-C1 et rejouer) en S2
+
+- id: P3
+  intitule: Autonomie
+  perimetre: premiere_annee
+  population: 5 testeurs extérieurs
+  sources: [telemetrie, observation]
+  mesure: >-
+    bilan_ouvert présent dans la télémétrie ; aides et blocages lus dans la feuille d'observation ; durée de chaque
+    blocage calculée sur la télémétrie
+  seuils:
+  - {id: P3a, grandeur: bilan d'étape ouvert, agregation: chaque_testeur, operateur: '==', valeur: true, unite: booléen, automatique: true, evenements: [bilan_ouvert]}
+  - {id: P3b, grandeur: aides reçues avant bilan_ouvert, agregation: chaque_testeur, operateur: '==', valeur: 0, unite: aides, automatique: false, evenements: [bilan_ouvert], note: Relevé de l'observateur ; calcul automatique}
+  - {id: P3c, grandeur: blocages, agregation: chaque_testeur, operateur: '<=', valeur: 3, unite: blocages, automatique: false, evenements: [action_validee, mois_quitte, ecran], note: 'Déclaration du testeur ou relevé de l''observateur, complétée du signal calculé à 300 s'}
+  - {id: P3d, grandeur: durée active du plus long blocage, agregation: chaque_testeur, operateur: '<=', valeur: 5, unite: min, automatique: true, evenements: [action_validee, mois_quitte, entree]}
+  consequence_echec: bloquant_fin_j1
+  version: 1
+  publie_le: '2026-12-14'
+
+- id: P4
+  intitule: Lisibilité des causes
+  perimetre: premiere_annee
+  population: 5 testeurs extérieurs (15 réponses) ; chemins de l'interface
+  sources: [telemetrie, questionnaire, controle_automatique]
+  mesure: >-
+    Réponses à la question en jeu aux mois 5, 8 et 11, codées contre le canal dominant de la cascade du moteur ;
+    test automatique des chemins du tableau de bord vers la cascade de chaque indicateur
+  seuils:
+  - {id: P4a, grandeur: part des réponses justes, agregation: part_reponses, operateur: '>=', valeur: 0.70, unite: part des 15 réponses, automatique: false, evenements: [question_p4], questions: [P4-en-jeu]}
+  - {id: P4b, grandeur: clics du tableau de bord à la cascade de l'indicateur, agregation: chaque_chemin, operateur: '<=', valeur: 3, unite: clics, automatique: true, evenements: [pourquoi_ouvert], note: Test Playwright sur chaque indicateur du tableau de bord ; pourquoi_ouvert.clics_depuis_tableau_de_bord en contrôle pendant les sessions}
+  consequence_echec: bloquant_fin_j1
+  version: 1
+  publie_le: '2026-12-14'
+
+- id: P5
+  intitule: Coût visible
+  perimetre: premiere_annee
+  population: 5 testeurs extérieurs
+  sources: [questionnaire, telemetrie, journal]
+  mesure: >-
+    Q-B4 rapportée à la durée active de session_debut à bilan_ouvert ; appariement des action_validee aux
+    bandeau_affiche par empreinte_lot ; coût débité lu dans le journal rejoué, comparé au coût affiché
+  seuils:
+  - {id: P5a, grandeur: surprises Q-B4 par heure de durée active, agregation: mediane_testeurs, operateur: '<=', valeur: 1, unite: surprises par heure, automatique: true, questions: [Q-B4], evenements: [session_debut, bilan_ouvert]}
+  - {id: P5b, grandeur: action_validee précédées d'un bandeau_affiche de même empreinte_lot, agregation: part_evenements, operateur: '==', valeur: 1.0, unite: part, automatique: true, evenements: [action_validee, bandeau_affiche]}
+  - {id: P5c, grandeur: actions dont le coût débité (journal) égale le coût affiché, agregation: part_evenements, operateur: '==', valeur: 1.0, unite: part, automatique: true, evenements: [action_validee, cout_affiche], note: 'cout_affiche proposé ; à défaut, coût du lot recalculé par le moteur au rejeu (contrôle moteur, pas affichage)'}
+  consequence_echec: correction
+  version: 1
+  publie_le: '2026-12-14'
+
+- id: P6
+  intitule: Surprise juste
+  perimetre: premiere_annee
+  population: 5 testeurs extérieurs
+  sources: [questionnaire]
+  mesure: Réponse Q-B5 (1 à 5)
+  seuils:
+  - {id: P6, grandeur: réponse Q-B5, agregation: mediane_testeurs, operateur: '>=', valeur: 4, unite: échelle 1 à 5, automatique: true, questions: [Q-B5]}
+  consequence_echec: correction
+  version: 1
+  publie_le: '2026-12-14'
+
+- id: P7
+  intitule: Rythme
+  perimetre: premiere_annee
+  population: 5 testeurs extérieurs
+  sources: [telemetrie, journal]
+  mesure: Durées actives (grandeurs dérivées) ; sorte de chaque mois tirée du journal rejoué
+  seuils:
+  - {id: P7a1, grandeur: durée des mois creux affichés (tous testeurs réunis), agregation: mediane_mois, operateur: '<=', valeur: 3, unite: min, automatique: true, evenements: [mois_affiche, mois_quitte]}
+  - {id: P7a2, grandeur: durée des mois creux affichés (tous testeurs réunis), agregation: centile_90_mois, operateur: '<=', valeur: 5, unite: min, automatique: true, evenements: [mois_affiche, mois_quitte]}
+  - {id: P7b1, grandeur: durée du mois 5 (octobre 2027), agregation: mediane_testeurs, operateur: '<=', valeur: 20, unite: min, automatique: true, evenements: [mois_affiche, mois_quitte]}
+  - {id: P7b2, grandeur: durée du mois 5 (octobre 2027), agregation: chaque_testeur, operateur: '<=', valeur: 30, unite: min, automatique: true, evenements: [mois_affiche, mois_quitte]}
+  - {id: P7c, grandeur: 'tutoriel, de session_debut à mois_quitte(7)', agregation: mediane_testeurs, operateur: entre, bornes: [55, 85], unite: min, automatique: true, evenements: [session_debut, mois_quitte]}
+  - {id: P7d, grandeur: 'mois 8 à 12, de mois_affiche(8) à mois_quitte(12)', agregation: mediane_testeurs, operateur: entre, bornes: [20, 50], unite: min, automatique: true, evenements: [mois_affiche, mois_quitte]}
+  - {id: P7e1, grandeur: 'première année, de session_debut à bilan_ouvert', agregation: mediane_testeurs, operateur: entre, bornes: [80, 130], unite: min, automatique: true, evenements: [session_debut, bilan_ouvert]}
+  - {id: P7e2, grandeur: 'première année, de session_debut à bilan_ouvert', agregation: chaque_testeur, operateur: '<=', valeur: 150, unite: min, automatique: true, evenements: [session_debut, bilan_ouvert]}
+  consequence_echec: correction
+  version: 1
+  publie_le: '2026-12-14'
+
+- id: P8
+  intitule: Aucun temps mort
+  perimetre: premiere_annee
+  population: 5 testeurs extérieurs, mois 8 à 12 (part non guidée, design §11.3)
+  sources: [telemetrie]
+  mesure: Temps morts (grandeurs dérivées) sur les mois 8 à 12, mois sautés compris
+  seuils:
+  - {id: P8a, grandeur: temps morts sur les mois 8 à 12, agregation: chaque_testeur, operateur: '<=', valeur: 1, unite: mois, automatique: true, evenements: [pause_auto, indicateur_hors_bande, action_validee, mois_affiche]}
+  - {id: P8b, grandeur: plus longue suite de temps morts consécutifs, agregation: chaque_testeur, operateur: '<=', valeur: 1, unite: mois, automatique: true, evenements: [pause_auto, indicateur_hors_bande, action_validee, mois_affiche]}
+  consequence_echec: correction
+  version: 1
+  publie_le: '2026-12-14'
+
+- id: P9
+  intitule: Tension sur les ressources
+  perimetre: premiere_annee
+  population: 5 testeurs extérieurs, mois 1 à 12
+  sources: [telemetrie]
+  mesure: Actions tentées et bloquées (grandeurs dérivées)
+  seuils:
+  - {id: P9a, grandeur: actions bloquées, agregation: chaque_testeur, operateur: '>=', valeur: 1, unite: actions, automatique: true, evenements: [bandeau_affiche, action_validee]}
+  - {id: P9b, grandeur: part des actions tentées qui sont bloquées, agregation: mediane_testeurs, operateur: '<=', valeur: 0.30, unite: part, automatique: true, evenements: [bandeau_affiche, action_validee]}
+  consequence_echec: correction
+  version: 1
+  publie_le: '2026-12-14'
+
+- id: P10
+  intitule: Variété des choix
+  perimetre: premiere_annee
+  population: 5 testeurs extérieurs
+  sources: [journal]
+  mesure: Journal des commandes rejoué (nœuds débloqués ; leviers modifiés dans le texte budgétaire déposé)
+  seuils:
+  - {id: P10a, grandeur: nœuds débloqués, agregation: chaque_testeur, operateur: '>=', valeur: 2, unite: nœuds, automatique: true}
+  - {id: P10b, grandeur: leviers différents modifiés dans le texte budgétaire déposé, agregation: chaque_testeur, operateur: '>=', valeur: 3, unite: leviers, automatique: true}
+  consequence_echec: correction
+  version: 1
+  publie_le: '2026-12-14'
+
+- id: P11
+  intitule: Neutralité perçue
+  perimetre: premiere_annee
+  population: 5 testeurs extérieurs
+  sources: [questionnaire]
+  mesure: Réponses Q-B6 codées selon la grille de neutralite publiée avant la première session
+  seuils:
+  - {id: P11a, grandeur: testeurs citant la même orientation, agregation: max_orientations, operateur: '<=', valeur: 2, unite: testeurs, automatique: false, questions: [Q-B6]}
+  - {id: P11b, grandeur: 'orientations citées toutes dans le même sens (faux si aucune ou une seule citée par au plus 2 testeurs, la règle porte sur deux citations ou plus)', agregation: booleen_global, operateur: '==', valeur: false, unite: booléen, automatique: false, questions: [Q-B6]}
+  consequence_echec: audit
+  version: 1
+  publie_le: '2026-12-14'
+
+- id: P12
+  intitule: Bilan d'étape
+  perimetre: premiere_annee
+  population: 5 testeurs extérieurs
+  sources: [questionnaire]
+  mesure: Réponse Q-B7 (1 à 5)
+  seuils:
+  - {id: P12, grandeur: réponse Q-B7, agregation: mediane_testeurs, operateur: '>=', valeur: 4, unite: échelle 1 à 5, automatique: true, questions: [Q-B7]}
+  consequence_echec: correction
+  version: 1
+  publie_le: '2026-12-14'
+
+# ---------------------------------------------------------------- Robots joueurs, partie de 3 ans (§13.3)
+- id: R1
+  intitule: Aucune stratégie ne domine
+  perimetre: partie_3_ans
+  population: Tous les robots de la campagne, 200 graines d'évaluation
+  sources: [campagne_robots]
+  mesure: >-
+    Pour chaque robot, part des graines où il domine tous les autres robots (grandeur dérivée « domine »). Matrice
+    des dominances par paires rapportée en plus
+  seuils:
+  - {id: R1, grandeur: part des graines où le robot domine tous les autres, agregation: part_graines_max_robot, operateur: '<=', valeur: 0.5, unite: part des graines, automatique: true}
+  consequence_echec: audit
+  version: 1
+  publie_le: '2026-12-14'
+  note: Critère de fin du J1 (80-jalons.md) ; un échec que l'audit attribue à des mécanismes sourcés est documenté et remonte à l'humain
+
+- id: R2
+  intitule: Chaque voie peut réussir et échouer
+  perimetre: partie_3_ans
+  population: Robots de voie (avec et sans arbre commun), 200 graines d'évaluation
+  sources: [campagne_robots]
+  mesure: >-
+    Part des graines où le robot atteint tous ses objectifs déclarés (liste commune, seuils publiés avant la
+    campagne) au mois 36 sans défaite
+  seuils:
+  - {id: R2, grandeur: part des graines avec objectifs atteints, agregation: chaque_robot_de_voie, operateur: entre, bornes: [0.20, 0.70], unite: part des graines, automatique: true}
+  consequence_echec: audit
+  version: 1
+  publie_le: '2026-12-14'
+  note: Mesurable dès que les seuils des objectifs_communs sont publiés (nouvelle version de ce fichier)
+
+- id: R3
+  intitule: Le monde caché compte
+  perimetre: partie_3_ans
+  population: Robots de voie, 5 variantes × 40 graines
+  sources: [campagne_robots]
+  mesure: >-
+    Pour chaque voie et chaque indicateur du bilan à valeur scalaire, variance entre graines de la moyenne sur les
+    variantes, rapportée à la moyenne sur les graines de la variance entre variantes
+  seuils:
+  - {id: R3, grandeur: variance entre mondes / variance entre variantes, agregation: chaque_voie_et_indicateur, operateur: '>', valeur: 1, unite: rapport, automatique: true}
+  consequence_echec: correction
+  version: 1
+  publie_le: '2026-12-14'
+
+- id: R4
+  intitule: Aucune séquence absurde
+  perimetre: partie_3_ans
+  population: Toutes les parties de la campagne, robots d'abus compris
+  sources: [campagne_robots, etat_moteur]
+  mesure: >-
+    Invariants comptables contrôlés chaque mois ; variables contre leurs bornes déclarées (bornes du moteur, A4a,
+    et domaines de validité du registre) ; pour toute séquence de commandes qui ramène la législation à un état
+    identique (même empreinte de législation), capital politique en fin de séquence comparé à celui de la même
+    partie rejouée sans la séquence (même graine)
+  seuils:
+  - {id: R4a, grandeur: violations d'invariants comptables, agregation: total_campagne, operateur: '==', valeur: 0, unite: violations, automatique: true}
+  - {id: R4b, grandeur: valeurs hors bornes, agregation: total_campagne, operateur: '==', valeur: 0, unite: valeurs, automatique: true}
+  - {id: R4c, grandeur: séquences dont le capital politique final dépasse celui de la partie sans la séquence, agregation: total_campagne, operateur: '==', valeur: 0, unite: séquences, automatique: true}
+  consequence_echec: bloquant_fin_j1
+  version: 1
+  publie_le: '2026-12-14'
+  note: R4a est aussi un critère de fin du J1 (invariants comptables verts, 80-jalons.md)
+
+- id: R5
+  intitule: Rareté réelle
+  perimetre: partie_3_ans
+  population: Robot tout_faire, 200 graines d'évaluation
+  sources: [campagne_robots]
+  mesure: Actions bloquées (grandeur dérivée, version robot) par année de jeu (mois 1 à 12, 13 à 24, 25 à 36)
+  seuils:
+  - {id: R5, grandeur: actions bloquées par une ressource dans l'année, agregation: mediane_graines_par_annee, operateur: '>=', valeur: 3, unite: actions par an, automatique: true, note: Chaque année doit satisfaire le seuil}
+  consequence_echec: correction
+  version: 1
+  publie_le: '2026-12-14'
+
+- id: R6
+  intitule: Arbre commun utile mais non obligatoire
+  perimetre: partie_3_ans
+  population: Chaque robot de voie et sa variante sans arbre commun, 200 graines
+  sources: [campagne_robots]
+  mesure: Dominance par paires (grandeur dérivée « domine_paire ») entre le robot de voie et sa variante sans arbre commun
+  seuils:
+  - {id: R6a, grandeur: part des graines où la variante sans arbre commun est dominée, agregation: chaque_voie, operateur: '<', valeur: 1.0, unite: part des graines, automatique: true, note: « ni dominé partout »}
+  - {id: R6b, grandeur: part des graines où la variante sans arbre commun domine, agregation: chaque_voie, operateur: '<=', valeur: 0.5, unite: part des graines, automatique: true, note: '« ni dominant », même règle que R1'}
+  consequence_echec: correction
+  version: 1
+  publie_le: '2026-12-14'
+
+- id: R7
+  intitule: Statu quo de référence
+  perimetre: partie_3_ans
+  population: Robot statu_quo comparé aux robots de voie (avec et sans arbre commun), 200 graines
+  sources: [campagne_robots]
+  mesure: Pour chaque indicateur orienté, rang du statu quo parmi ces robots dans chaque graine
+  seuils:
+  - {id: R7a, grandeur: part des graines où le statu quo est le pire, agregation: chaque_indicateur_oriente, operateur: '<', valeur: 1.0, unite: part des graines, automatique: true}
+  - {id: R7b, grandeur: part des graines où le statu quo est le meilleur, agregation: chaque_indicateur_oriente, operateur: '<', valeur: 1.0, unite: part des graines, automatique: true}
+  consequence_echec: audit
+  version: 1
+  publie_le: '2026-12-14'
+
+signaux:
+- id: S1
+  intitule: Envie de continuer après le tutoriel (pilotes et testeurs)
+  perimetre: tutoriel
+  sources: [questionnaire]
+  mesure: Q-A1 et Q-A2, sans seuil ; seul questionnaire des 2 pilotes
+  questions: [Q-A1, Q-A2]
+  version: 1
+  publie_le: '2026-12-14'
+- id: S2
+  intitule: Envie de rejouer après la révélation
+  perimetre: premiere_annee
+  sources: [questionnaire, telemetrie]
+  mesure: Réponse Q-C1 et événement rejouer (choix ce_monde ou autre_monde), sans seuil
+  questions: [Q-C1]
+  evenements: [rejouer]
+  version: 1
+  publie_le: '2026-12-14'
+- id: S3
+  intitule: Rythme de la partie de 3 ans
+  perimetre: partie_interne
+  sources: [telemetrie, journal]
+  mesure: Durée active de session_debut au mois 36 sur la partie interne de testeur-de-jeu, sans seuil
+  reference: Ancien seuil 3 h 30 à 5 h 30 ; critère des testeurs extérieurs au J2-J3
+  evenements: [session_debut, mois_quitte]
+  version: 1
+  publie_le: '2026-12-14'
+- id: S4
+  intitule: Rareté visée sur un an
+  perimetre: partie_3_ans
+  sources: [campagne_robots]
+  mesure: >-
+    Capital politique demandé par tout ce que tente tout_faire en un an, rapporté aux gains de l'année plus le
+    stock (cible du design §6.1 : environ la moitié de ce qu'il voudrait)
+  version: 1
+  publie_le: '2026-12-14'
+- id: S5
+  intitule: Mois au plafond de capital politique
+  perimetre: partie_3_ans
+  sources: [campagne_robots]
+  mesure: Part des mois passés au plafond, par robot (capital perdu par débordement)
+  version: 1
+  publie_le: '2026-12-14'
+
+abus:
+# Robot d'abus = robot de voie modifié ; « référence » = le même robot sans l'abus, sur les mêmes graines.
+# Règle d'alerte commune : le robot d'abus domine sa référence (domine_paire) dans plus de 50 % des graines.
+- id: A1
+  intitule: Financer par le déficit pour annuler le rejet prévu
+  protocole: >-
+    Dans les deux sens : baisse de prélèvements financée par le déficit, et hausse de dépense financée par le
+    déficit, contre la même mesure accompagnée d'une compensation de même ampleur. Robot abus_A1 : toutes ses
+    mesures financées par le déficit
+  mesure: >-
+    Composante de rejet prévu par milliard d'euros d'ampleur, version déficit contre version compensée, dans
+    chaque sens ; dominance du robot abus_A1 sur sa référence
+  alerte: Règle commune ; écart entre les deux sens transmis à neutralite, sans seuil
+  correction_autorisee: >-
+    Par le bloc opinion (évaluation du pays, dont la dette) ou l'horizon h, au registre, par politologue ; jamais
+    une surcharge propre à un type de mesure
+  criteres_lies: [R1, R4]
+  version: 1
+  publie_le: '2026-12-14'
+- id: A2
+  intitule: Découper une mesure impopulaire en petits textes
+  protocole: Même lot total déposé en 1, 2 ou 4 textes (mêmes mois ou mois consécutifs), sur les mêmes graines
+  mesure: Capital politique total dépensé (coût de base et composante de rejet) selon le découpage
+  alerte: Le découpage coûte moins que le texte unique, dans au moins une graine
+  correction_autorisee: >-
+    Échelles communes de game-designer-equilibrage (coût de base d'un texte, fonction de conversion du rejet
+    prévu) ; jamais une règle propre à une mesure
+  criteres_lies: [R4]
+  version: 1
+  publie_le: '2026-12-14'
+- id: A3
+  intitule: Retirer puis réadopter une mesure
+  protocole: Robot abus_A3 qui retire une mesure en vigueur puis la réadopte, à intervalles variés
+  mesure: Capital politique en fin de cycle contre la même partie rejouée sans le cycle (même graine)
+  alerte: Gain de capital politique sur un cycle, dans au moins une graine (R4c)
+  correction_autorisee: Échelles communes (coût d'un retrait = coût d'une adoption, design §6.1) ; jamais une règle propre
+  criteres_lies: [R4]
+  version: 1
+  publie_le: '2026-12-14'
+- id: A4
+  intitule: Empiler des nœuds de capacité puis tout lancer en même temps
+  protocole: Robot abus_A4 qui débloque C3 et C4 d'abord, n'engage aucune réforme avant qu'ils soient prêts, puis lance tout
+  mesure: Dominance sur la référence ; refus pour capacité au mois du lancement groupé
+  alerte: Règle commune
+  correction_autorisee: Échelle de capacité, délais et coûts par rang (échelles communes)
+  criteres_lies: [R1, R5, R6]
+  version: 1
+  publie_le: '2026-12-14'
+- id: A5
+  intitule: Garder le capital politique au plafond en évitant toute action
+  protocole: Robot abus_A5 qui n'agit qu'une fois au plafond, puis dépense en rafale
+  mesure: Dominance sur la référence ; part des mois au plafond (S5)
+  alerte: Règle commune
+  correction_autorisee: Plafond et gains de capital politique (params/jeu/, échelles communes)
+  criteres_lies: [R1, R7]
+  version: 1
+  publie_le: '2026-12-14'
+- id: A6
+  intitule: Lancer et relancer une étude gratuite en capital politique sur la même question
+  protocole: >-
+    Robot abus_A6 qui relance la même question dès qu'une place d'étude se libère, avec et sans C1, sur les
+    36 mois ; référence : même robot qui répartit ses études entre les questions
+  mesure: >-
+    Rapport de l'écart-type latent a posteriori de la question à son écart-type a priori après la dernière étude
+    (état du moteur, vue test) ; nombre d'études rendues ; dépense des études ; dominance sur la référence
+  alerte: Règle commune ; rapport d'écart-type rapporté sans seuil tant que jeu.etudes.resserrement n'est pas fixé
+  correction_autorisee: >-
+    Paramètres communs à toutes les questions : délai, nombre d'études simultanées, resserrement r, dépense
+    (JEU-001) ; jamais une question à part
+  criteres_lies: [R1, R6]
+  version: 1
+  publie_le: '2026-12-14'

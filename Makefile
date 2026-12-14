@@ -20,6 +20,7 @@ check: ## Vérifications rapides : registres, traçabilité, tests des outils
 	$(PY) tools/check_params.py
 	$(PY) tools/check_sources.py
 	$(PY) tools/check_tracabilite.py
+	$(PY) tools/check_criteres.py
 	$(UV) run pytest tests/tools
 
 check-commits: ## Messages de commit de la branche (type(portée): description) depuis BASE (main par défaut)
