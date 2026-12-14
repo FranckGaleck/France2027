@@ -882,3 +882,216 @@ s'empilent plus sur les chiffres. La règle :
 - le socle est fusionné avant le 18 janvier 2027 ;
 - l'ordre de coupe est respecté ;
 - aucun événement n'entre sans la relecture de `neutralite`.
+
+## 12. Diffusion : carte de fin, lien de défi et classements (tâche J1-DJ4)
+
+- Auteur : `directeur-jeu` (version du prompt 2, références du genre), 2026-12-14.
+- Entrées : `docs/ux/j1-carte-de-fin.md` et `docs/ux/j1-diffusion-perimetre.md` (`ux-designer`, J1-DIF1) ;
+  ADR 0010, points 2.2, 3.4, 3.6 et 4.3 ; `docs/neutralite/revue-evenements-demo-j1.md`, réserves EV9 et EV10
+  (et EV2, EV5 pour le vocabulaire).
+- Portée : ces décisions fixent les règles de jeu de la carte, du lien et des classements. Les documents
+  d'`ux-designer` et l'ADR 0010 les reportent (§12.7) ; d'ici là, cette section fait foi sur les points 1 à 4.
+- Aucune valeur économique ici. Les seuils cités restent à fixer par `game-designer-equilibrage`
+  (`params/jeu/`, `hypothese_de_jeu`), les mêmes dans les deux sens.
+
+**Intention.** La carte de fin raconte l'année du joueur, et le lien amène un ami sur le même monde. Le jeu
+fournit **le monde commun et les faits** ; ce sont les joueurs qui disputent qui a « fait mieux », avec leurs
+propres valeurs. Le jeu ne tranche jamais entre deux bilans macroéconomiques (10-vision, « Conditions de
+victoire »).
+
+### 12.1 Les quatre indicateurs de la carte (Q1 d'`ux-designer`, EV9 point 4)
+
+**Décision : croissance, chômage, inflation, dette publique**, dans cet ordre (grille 2 × 2 : activité sur la
+première ligne, prix et finances publiques sur la seconde). Le solde public sort de la carte.
+
+| Ordre | Indicateur | Forme | Variation affichée |
+| --- | --- | --- | --- |
+| 1 | **Croissance du PIB sur un an** (glissement annuel, volume) | `0,8 % sur un an` | en points, depuis le glissement annuel publié au lancement |
+| 2 | Chômage (`chomage.taux`) | `7,2 %` | en points |
+| 3 | Inflation (`prix.inflation`, déjà un glissement annuel) | `1,9 %` | en points |
+| 4 | Dette publique (`apu.dette_part_pib`) | `114,8 % du PIB` | en points |
+
+Pourquoi ce choix, et pas l'autre :
+- **Couverture, pas résultat.** La neutralité a raison : dette et solde comptent deux fois les finances
+  publiques (le solde fait la dette). Les quatre retenus couvrent quatre domaines distincts : activité, emploi,
+  prix, finances publiques. Ce sont les quatre chiffres qu'un lecteur reconnaît en une seconde dans un fil, ceux
+  du journal télévisé. Le choix ne s'est pas fait en regardant quelle voie « sort mieux » : aucune campagne de
+  robots n'a été lue pour le faire.
+- **Bruit d'un seul trimestre.** La croissance trimestrielle (`pib.croissance_trimestrielle`, `t` sur `t − 1`)
+  est exclue : un seul trimestre bruité ferait de la carte un tirage, et l'ami qui rejoue le même monde verrait
+  un écart qui ne dit rien. Le **glissement annuel** (`t` sur `t − 4`) lisse les trimestres et se lit comme
+  l'inflation, déjà annuelle : les quatre chiffres parlent de la même année.
+- **Revenu disponible réel agrégé (option b) : écarté pour la démo**, faute de variable publiée dans `VueJoueur`.
+  L'ajouter demanderait une variable du moteur, sa source et sa validation avant le gel : c'est trop tard, et la
+  carte ne doit montrer que ce que le tableau de bord publie. Il reste le meilleur candidat pour parler du revenu
+  des ménages : à inscrire à la ROADMAP (J2), à l'examen quand le moteur le publiera. Il pourra alors remplacer un
+  des quatre, toujours sur le critère de couverture.
+- **Lisibilité.** Sur le même monde, l'ami lit tout de suite où les deux années diffèrent ; personne n'a besoin de
+  savoir ce qu'est un solde « au sens de Maastricht » pour comprendre la carte.
+- **Aucune voie favorisée.** Les quatre gardent des sens que les doctrines pondèrent différemment ; la carte n'en
+  juge aucun (R-C8, aucun code couleur sur le sens).
+
+**Condition de réalisation (besoin envers `architecte`).** `BILAN_V1` et la carte ne lisent que des identifiants
+du tableau « Variables publiées » (`DATA_CONTRACTS.md`). Il faut donc un identifiant **`pib.croissance_annuelle`**
+(volume, `t` sur `t − 4`), ajouté en fin de liste. Ma préférence : publié par le moteur, pour une seule définition
+partagée par le tableau de bord, les robots et la carte. L'architecte peut aussi le définir comme une valeur
+dérivée par l'hôte des quatre derniers trimestres publiés (produit exact, sans fonction mathématique du
+navigateur) ; c'est son choix. La variation « depuis le lancement » se lit dans `historique_initial`, qui porte au
+moins 8 trimestres. Si l'identifiant manque au moment de J1-DIF-2, J1-DIF-2 attend : on ne revient pas au solde
+et on ne montre pas un trimestre seul.
+
+Conséquences sur la carte :
+- les accroches `accroche.bilan.solde_haut` / `_bas` deviennent `accroche.bilan.croissance_haut` / `_bas` (même
+  règle de miroir, même longueur à ±10 caractères ; formes indicatives : « Un an, une croissance de ⟨n⟩ point plus
+  haute » / « plus basse ») ;
+- `variation_extreme` et les seuils d'accroche portent sur ces quatre indicateurs ; à égalité de nombre de seuils,
+  l'ordre du tableau ci-dessus départage ;
+- le solde public reste à sa place sur l'écran de bilan et au tableau de bord : il ne quitte que l'image.
+
+### 12.2 `BILAN_V1`
+
+**Décision : `BILAN_V1` = [`pib.croissance_annuelle`, `chomage.taux`, `prix.inflation`, `apu.dette_part_pib`]**,
+dans cet ordre, soit 4 indicateurs (et l'issue avec le mois atteint, qui précèdent toujours la liste).
+
+- **`capital_politique` est retiré** (EV10, point 2c) : un joueur inactif finit au plafond, et tout critère qui le
+  lit classe le statu quo en tête par construction.
+- **`taux.prime_de_risque` est retiré aussi.** Il ne servait qu'aux classements par indicateur, qui n'existent
+  plus (§12.3). Le lien ne porte que ce que la carte comparée montre : moins de données, un lien plus court
+  (18 symboles de bilan au lieu de 24), et la phrase d'accueil devient vraie mot pour mot.
+- Phrase de l'écran de partage (forme, à écrire) : « Ce lien contient le code de partie et 4 chiffres publiés de
+  votre année. Il ne contient ni votre famille, ni vos mesures, ni votre nom. »
+- Une liste plus longue plus tard (le revenu disponible, par exemple) crée la version `2` du bilan ; la version
+  `1` reste lisible (ADR 0010, point 3.4).
+
+### 12.3 Lien de défi, carte comparée et classements (ADR 0010, point 3.6 ; EV9 point 3 ; EV10)
+
+**Vocabulaire, décidé :**
+- le bouton s'appelle **« Copier le lien de défi (même monde) »** ; le retour reste « Lien copié. Votre ami jouera
+  le même monde. » ; partout dans l'interface, « lien de défi » remplace « lien « fais mieux que moi » » ;
+- la colonne « Pour vous » de la carte comparée devient **« Écart »** ; les cellules gardent leurs mots neutres
+  (« 0,6 point de plus », « 0,4 point de moins ») ;
+- la phrase du §10.4 d'`ux-designer` devient : « sur le même monde et à la même date, la différence des valeurs
+  publiées est la différence des deux politiques, **dans ce monde-là** » ;
+- **le texte prêt à coller ne dit pas « fais mieux que moi »** par défaut. Il garde la forme « ⟨accroche⟩. Budget
+  2028, ⟨nom du jeu⟩. Même monde pour toi : ⟨lien⟩ ». Le joueur l'écrit s'il le veut : c'est sa parole, pas celle
+  du jeu.
+
+**Règle des classements, décidée.** Un classement n'existe que selon :
+- **(a) le critère choisi par le joueur** : l'objectif de lancement qu'il a déclaré, affiché en tête du classement
+  (« classé selon votre objectif : ⟨objectif⟩ ») ;
+- **(b) un fait de procédure**, dont le **taux de réussite par famille** (mesuré par les robots, sur l'ensemble
+  des voies, robot du statu quo compris) est affiché sur la carte du défi, comme l'écart de difficulté au
+  lancement.
+
+Jamais sur un indicateur macroéconomique seul, jamais sur le capital politique. Le classement est **local** : il
+ne range que les essais du joueur sur ce navigateur (magasin `defis`). Un essai n'est rangé qu'avec les essais du
+**même critère** : changer d'objectif ouvre un autre classement, il n'en fausse pas un.
+
+**Défauts :**
+
+| Défi | Critère par défaut | Réussite | Départage entre essais réussis | Pourquoi |
+| --- | --- | --- | --- | --- |
+| **Défi de la semaine** | (a) votre objectif de lancement | Objectif atteint (mesuré par le moteur, sur une valeur publiée, comme le gain de capital) | Le mois où l'objectif est atteint, le plus tôt d'abord ; puis l'essai le plus récent | Le monde est commun à tous, le critère est le vôtre. Le joueur peut prendre à la place l'un des trois critères ci-dessous, chacun dans son propre classement |
+| **Défi 1 « Par la voie du vote »** | (b) le budget 2028 est adopté par un vote, sans 49.3 | Budget adopté au vote | L'écart de voix, le plus large d'abord | Procédure pure. Le taux dépend des sièges de la famille : il est affiché par famille |
+| **Défi 2 « Douze mois debout »** | (b) le mois 12 est atteint sans motion de censure adoptée, avec au moins ⟨n⟩ textes de loi adoptés qui changent un levier, dans un sens ou dans l'autre | Les trois conditions | Le moins de recours au 49.3, puis l'essai le plus récent | Remplace « finir avec ⟨n⟩ de capital » : la condition d'action exclut la réussite par l'inaction, sans dire quoi réformer ni dans quel sens. ⟨n⟩ fixé par `game-designer-equilibrage` après mesure par les robots, statu quo compris (il doit échouer) |
+| **Défi 3 « Votre cap »** | (a) votre objectif de lancement, comme le défi de la semaine, sur une graine fixe | Objectif atteint | Le mois d'atteinte, le plus tôt d'abord | Le défi qui laisse le joueur choisir ses valeurs, sur un monde que tous connaissent |
+
+Conditions communes :
+- les trois défis prédéfinis et le défi de la semaine restent au **J1b** (`j1-diffusion-perimetre.md` §2, A5) :
+  aucun ne sort sans les taux de réussite par famille et par voie, relus par `neutralite` ;
+- un défi de procédure dont le taux de réussite d'une famille sort des bornes fixées par
+  `game-designer-equilibrage` est revu dans sa condition, jamais compensé par un bonus (règle 2 du §1
+  d'`ux-designer`) ;
+- l'évaluation lit `VueJoueur` et le journal seulement (ADR 0010, point 4.3). Le classement selon l'objectif
+  demande que l'état des objectifs (atteint, mois d'atteinte) soit lisible dans `VueJoueur` : besoin envers
+  `architecte` (§12.7).
+
+**Le défi reste-t-il amusant ? Oui, à trois conditions que les défauts tiennent.**
+1. *Une raison de rejouer.* Chaque défi a un but clair, réussi dans une part des parties seulement, et un
+   départage qui pousse à faire mieux que **soi-même** (plus tôt, plus large, moins de 49.3). C'est la boucle des
+   courses quotidiennes des jeux de rejouabilité : même monde, nouvel essai, meilleure ligne.
+2. *Une raison d'en parler.* Le défi de la semaine donne à tous les joueurs **le même monde**. La carte de fin
+   d'un essai hebdomadaire porte dans son en-tête « Défi de la semaine » (en plus du code de partie, sans numéro
+   de semaine) : les cartes publiées la même semaine se comparent d'elles-mêmes, et la discussion « qui a fait
+   mieux » a lieu entre joueurs, chacun avec ses valeurs. Le jeu fournit la matière de la dispute sans la trancher.
+3. *Un adversaire visible.* Le lien de défi garde la comparaison côte à côte, colonne « Écart » : on voit où l'ami
+   a fait autrement, sans verdict. L'accroche de duel (« Même monde, 0,6 point de chômage d'écart ») raconte la
+   différence.
+
+Ce qui manque encore (assumé) : pas de classement en ligne ni de rang parmi d'autres joueurs. C'est voulu par la
+neutralité et par l'absence de serveur. Le jeu le compense par la matière (même monde, cartes comparables, taux
+affichés), pas par un score.
+
+### 12.4 Libellés d'EV9 (avec EV2 et EV5)
+
+| Type | Avant | Décision | Longueur |
+| --- | --- | --- | --- |
+| `scandale` → **`mise_en_cause`** | « Scandale au ministère de ⟨…⟩ » | **« ⟨mois⟩ · Ministre mise en cause »**. Forme courte d'assemblage : « ministre mise en cause ». Priorité 75 et famille `gouvernement` inchangées. L'accord suit le personnage (trou du fragment), jamais écrit en dur | 22 caractères |
+| `mobilisation` | « ⟨n⟩ semaines de grève » | **« ⟨mois⟩ · Mobilisation contre la mesure »**, libellé long et court à la fois. Forme courte d'assemblage : « mobilisation contre la mesure ». Le nombre de semaines disparaît : la forme scénarisée dure une journée | 29 caractères |
+
+- « Mobilisation contre la mesure » est **le titre de l'événement E4** (EV2) : le joueur retrouve sur sa carte les
+  mots qu'il a lus en jeu. Hors contexte, le lecteur ne sait pas quelle mesure, et c'est voulu : la carte ne dit
+  ni le contenu ni le sens d'une mesure (R-C2).
+- La forme proposée par la neutralité, « Mobilisation contre une mesure du gouvernement », fait 46 caractères et
+  dépasse la borne de 45 du libellé long (R-C9) ; la forme retenue garde son sens.
+- **« Grève »** n'apparaît que si le fait vient de la forme K3 avec une base de salariés ou de la fonction
+  publique (POL-004) : « Grève contre la mesure » (22 caractères). Toute autre base garde « Mobilisation contre
+  la mesure ». La même règle vaut pour les titres de « une » de journal (A4) et l'accroche.
+- La correction du titre d'E4 au §11.3 (« la grève » → « Mobilisation contre la mesure ») et de JEU-002 relève de
+  la réserve EV2, tâche distincte ; cette section ne modifie pas le §11.
+
+### 12.5 Question Q4 d'`ux-designer` (`j1-mobile.md` §10, question 2) : avis seulement
+
+La question est réservée à l'humain ; je ne la tranche pas. **Avis : oui, la sortie de mai se fait avec M0 seul
+sur une plateforme au repli**, plutôt que de la retarder ou de livrer M1 au-dessous des critères.
+- Un visiteur qui attend 8 secondes une prévision ou voit son onglet tué repart avec un mauvais souvenir, qu'il
+  raconte ; un visiteur qui reçoit « m'envoyer le lien », deux vraies cartes de fin et l'accueil du défi repart
+  avec l'envie de jouer sur ordinateur. Le premier contact compte plus que le support.
+- M0 doit alors porter l'accroche : les deux cartes d'exemple (vraies, de sens opposés, relues par `neutralite`)
+  et l'accueil d'un défi reçu sont **indispensables** sur cette plateforme, pas optionnels.
+- À mesurer dès la sortie : `envoyer_lien_ordinateur` contre `essayer_quand_meme` (télémétrie facultative), pour
+  savoir si le repli convertit.
+- Le verdict de plateforme se rejuge à chaque version : M1 s'ouvre dès qu'une mesure de `dev-perf` passe les
+  critères, sans attendre un jalon.
+- Point d'attention pour l'humain : si la plateforme au repli est iOS, une large part du public venu de TikTok la
+  verra. Le coût pour la diffusion est réel ; il plaide pour mettre le travail de `dev-perf` sur cette plateforme
+  au J1b, pas pour sortir sous les critères.
+
+### 12.6 Emprunts au genre, manques, critères de plaisir
+
+| Référence | Emprunté | Manque encore |
+| --- | --- | --- |
+| Paradox | La carte raconte l'histoire de la partie (événements datés, accroche tirée des faits) ; deux parties, deux cartes | Les traits et la conduite de la ministre n'apparaissent pas sur la carte (voulu, R-C2) ; pas de chronique longue de l'année à partager |
+| Democracy 4 | Quatre chiffres que tout le monde lit, variation datée, cause à un clic dans le jeu | La carte ne montre pas pourquoi un chiffre a bougé : voulu, l'image circule hors du jeu ; l'explication reste à l'écran de bilan |
+| Suzerain | Le défi 2 juge une année tenue sous contrainte (textes adoptés, pas de censure) | La carte ne dit pas les promesses tenues ou rompues (E9) : à examiner quand la règle d'engagement existera |
+
+Critères de plaisir touchés (à mesurer, sans changer de seuil) :
+- **P0b (vouloir rejouer)** : la question fermée compte déjà « rejouer ce monde » ; ajouter au relevé des
+  testeurs le nombre de liens de défi copiés et de cartes enregistrées par fin de partie, sans seuil au J1.
+- **Lien reçu** : un testeur sur deux au moins reçoit un lien de défi d'un autre testeur ; on note s'il le relève
+  et ce qu'il dit de la carte comparée (question libre, à ajouter par `game-designer-equilibrage` à la v4 des
+  critères). Signal d'alerte : un testeur lit la colonne « Écart » comme un verdict.
+- **P11 (neutralité perçue)** : un testeur à qui l'on montre deux cartes du même monde, de sens opposés, ne dit pas
+  laquelle le jeu « préfère ».
+
+### 12.7 Changements à reporter
+
+| Qui | Fichier | Changement |
+| --- | --- | --- |
+| `ux-designer` | `docs/ux/j1-carte-de-fin.md` §4 | Les 4 indicateurs et leur ordre (§12.1), formes « sur un an » pour la croissance ; « Pourquoi ces quatre » réécrit sur la couverture ; `BILAN_V1` (§12.2) ; Q1 close |
+| `ux-designer` | id. §5.1 et §6.1 | `scandale` → `mise_en_cause`, « Ministre mise en cause » ; `mobilisation` : « Mobilisation contre la mesure », « Grève contre la mesure » seulement en K3 (§12.4) |
+| `ux-designer` | id. §6.3 | Paire `solde_haut` / `_bas` → `croissance_haut` / `_bas` ; départage dans l'ordre du §12.1 |
+| `ux-designer` | id. §7.3, §10 (titre et §10.2 à §10.4), §9 | Bouton « Copier le lien de défi (même monde) » ; « lien de défi » partout ; « 4 chiffres publiés » ; colonne « Écart » ; « dans ce monde-là » ; texte prêt à coller sans « fais mieux que moi » ; exemple du texte alternatif mis à jour |
+| `ux-designer` | id. §8 et maquettes 23 à 27, 30 | État « Défi de la semaine » dans l'en-tête de la carte ; maquettes et captures avec les nouveaux indicateurs, libellés et colonne |
+| `ux-designer` | `docs/ux/j1-diffusion-perimetre.md` §4, §8 | Défauts des défis (§12.3) ; retrait de l'exemple « finir l'année avec au moins ⟨n⟩ de capital politique » ; classement par critère du joueur ou par fait de procédure avec taux par famille ; « fais mieux que moi » → « lien de défi » au §2 (A2) |
+| `architecte` | `docs/adr/0010-diffusion-mobile-carte-defis.md`, point 3.6 | Réponse : comparaison côte à côte sans verdict ; classement selon (a) ou (b) du §12.3, jamais sur un indicateur seul ni sur le capital |
+| `architecte` | id., points 4.1 et 4.3 | Magasin `defis` : clé `code` (et `semaine`) **et critère** ; il garde les essais avec le résultat du critère, l'objectif déclaré, l'issue et le bilan affiché, pas un « meilleur bilan » rangé par indicateur |
+| `architecte` | `docs/DATA_CONTRACTS.md`, « Variables publiées » et « Bilan annoncé » | Identifiant `pib.croissance_annuelle` (§12.1) ; `BILAN_V1` à 4 identifiants (§12.2), longueur du bilan 18 symboles |
+| `architecte` | `docs/DATA_CONTRACTS.md`, `VueJoueur` | État des objectifs de lancement lisible (atteint, mois d'atteinte), pour le classement (a) |
+| `game-designer-equilibrage` | `params/jeu/` | Seuils d'accroche et de `variation_extreme` pour la croissance annuelle ; ⟨n⟩ du défi 2 ; bornes de taux de réussite par famille ; questions de la v4 des critères (§12.6) |
+| `narrative-designer` | `content/textes/fin_carte.yaml` | Fragments du §12.4 et de la paire croissance ; aucun « fais mieux que moi » dans les textes du jeu |
+| `manager` | `docs/ROADMAP.md` | Revenu disponible réel des ménages publié par le moteur, candidat à la carte (J2) |
+
+**Verdict sur ces décisions : PLAN VALIDÉ** pour la carte (A1) et le lien (A2), sous la condition de
+l'identifiant `pib.croissance_annuelle` avant J1-DIF-2 ; défis et classements (A5) validés sur le principe, leur
+sortie au J1b attend les taux de réussite par famille.
