@@ -5,7 +5,54 @@ parametres:
     eri:
       ensemble: Élasticité du revenu imposable au taux de rétention, ensemble des ménages
       top1: Élasticité du revenu imposable au taux de rétention, 1 % le plus aisé
+  fin:
+    affectation:
+      tva:
+        part_apuc: Part de la TVA nette affectée à l'État et aux organismes d'administration centrale
+        part_asso: Part de la TVA nette affectée aux administrations de sécurité sociale
+    depense:
+      achats:
+        facteur_volume: Facteur de volume des achats courants publics (consommation intermédiaire et prestations
+          en nature achetées)
+      autres:
+        facteur_volume: Facteur de volume des autres dépenses (subventions, autres transferts courants et en capital,
+          impôts payés)
+      investissement:
+        facteur_volume: Facteur de volume de l'investissement public
+      pensions:
+        facteur_volume: Facteur de volume des pensions (vieillesse et survivants, en espèces)
+      remunerations:
+        facteur_volume: Facteur de volume des rémunérations publiques (emploi public)
+      transferts_actifs:
+        facteur_volume: Facteur de volume des transferts en espèces aux actifs (chômage, famille, minima, logement,
+          maladie)
+    dette:
+      maturite_moyenne: Durée de vie moyenne de la dette publique (renouvellement des titres)
+    prime:
+      sensibilite_dette: Sensibilité de l'écart de taux OAT-Bund au ratio de dette publique
+      sensibilite_instabilite: Effet de l'indice d'instabilité politique sur l'écart de taux OAT-Bund
+      sensibilite_solde: Sensibilité de l'écart de taux OAT-Bund au déficit public (4 derniers trimestres)
   fiscal:
+    csg:
+      pensions:
+        exoneration:
+          majoration_demi_part: Majoration du seuil d'exonération de CSG sur les pensions par demi-part supplémentaire
+            (métropole)
+          seuil_rfr_une_part: Seuil de revenu fiscal de référence d'exonération de CSG sur les pensions, pour 1
+            part (métropole)
+      taux:
+        activite: Taux de la CSG sur les revenus d'activité
+        patrimoine_placements: Taux de la CSG sur les revenus du patrimoine et les produits de placement
+        remplacement:
+          chomage: Taux normal de la CSG sur les allocations chômage et les indemnités journalières
+          pension_median: Taux médian de la CSG sur les pensions de retraite et d'invalidité
+          pension_normal: Taux normal de la CSG sur les pensions de retraite et d'invalidité
+          pension_reduit: Taux réduit de la CSG sur les pensions de retraite et d'invalidité
+    energie:
+      carbone:
+        incidence:
+          part_menages: Part des émissions taxées à la composante carbone qui proviennent des ménages (logement
+            et carburants)
     ir:
       abattement_age:
         montant_1: Abattement des personnes âgées, montant plein par personne éligible
@@ -66,6 +113,20 @@ parametres:
           (case T)
         reduction_complementaire_veuf: Réduction d'impôt complémentaire maximale des veufs ayant au moins un enfant
           à charge en cas de plafonnement
+    is:
+      taux:
+        normal: Taux normal de l'impôt sur les sociétés
+        reduit_pme: Taux réduit de l'impôt sur les sociétés des PME
+      taux_reduit_pme:
+        plafond_benefice: Plafond de bénéfice imposé au taux réduit de l'IS des PME
+    tva:
+      incidence:
+        part_apu: Part de la TVA nette payée par les administrations publiques sur leurs achats
+        part_menages: Part de la TVA nette supportée par les ménages (consommation finale et investissement)
+      taux:
+        intermediaire: Taux intermédiaire de la TVA
+        normal: Taux normal de la TVA (métropole et Corse)
+        reduit: Taux réduit de la TVA
   ia:
     ptf:
       gain_10ans: Gain de productivité globale des facteurs dû à l'IA sur 10 ans
@@ -175,9 +236,62 @@ parametres:
     prix:
       elasticite_nombre: Élasticité du prix des logements à leur nombre
   macro:
+    chocs:
+      demande:
+        ecart_type: Écart-type du choc trimestriel de demande (macro.demande), en logarithme de la consommation
+      prix_importes:
+        ecart_type: Écart-type du choc trimestriel de prix étrangers (macro.prix_importes), en logarithme
+      productivite:
+        ecart_type: Écart-type du choc trimestriel de productivité (macro.productivite), permanent en niveau
+    conso:
+      effet_chomage_impact: Baisse de la consommation par point de hausse du chômage, trimestre même (épargne de
+        précaution)
+      elasticite_revenu_impact: Élasticité de la consommation des ménages au revenu disponible réel, trimestre même
+      taux_epargne:
+        quintile_1: Taux d'épargne du premier cinquième de niveau de vie (2017), avant recentrage sur le taux agrégé
+          de départ
+        quintile_2: Taux d'épargne du deuxième cinquième de niveau de vie (2017), avant recentrage
+        quintile_3: Taux d'épargne du troisième cinquième de niveau de vie (2017), avant recentrage
+        quintile_4: Taux d'épargne du quatrième cinquième de niveau de vie (2017), avant recentrage
+        quintile_5: Taux d'épargne du cinquième cinquième de niveau de vie (2017), avant recentrage
+      vitesse_ajustement: Vitesse trimestrielle de rappel de la consommation vers sa cible de long terme
+    emploi:
+      elasticite_va_retardee: Élasticité de l'emploi salarié marchand à la valeur ajoutée marchande du trimestre
+        précédent
+      vitesse_ajustement: Vitesse trimestrielle de rappel de l'emploi salarié marchand vers sa cible
+    exportations:
+      elasticite_demande_impact: Élasticité des exportations à la demande mondiale, trimestre même
+      elasticite_prix: Élasticité de long terme des exportations à la compétitivité-prix
+      vitesse_ajustement: Vitesse trimestrielle de rappel des exportations vers leur cible
+    importations:
+      elasticite_demande_impact: Élasticité des importations à la demande pondérée par les contenus importés, trimestre
+        même
+      elasticite_prix: Élasticité de long terme des importations à la compétitivité-prix
+      vitesse_ajustement: Vitesse trimestrielle de rappel des importations vers leur cible
+    inflation:
+      ancrage_annuel: Inflation annuelle du sentier de référence (prix et salaires nominaux)
+    investissement:
+      accelerateur: Coefficient d'accélérateur de l'investissement des entreprises (croissance de la valeur ajoutée
+        du trimestre précédent)
+      vitesse_ajustement: Vitesse trimestrielle de rappel du rapport investissement sur valeur ajoutée
     multiplicateur:
       depense:
         an1: Multiplicateur de dépense publique, première année, France
+    prix:
+      repercussion_taxes_produits: Répercussion des taxes sur les produits (TVA, accises, carbone) dans le prix
+        à la consommation
+      tension_demande: Effet transitoire de la croissance de l'écart de production sur le prix hors taxes
+      vitesse_ajustement: Vitesse trimestrielle d'ajustement du prix hors taxes vers son prix cible (coûts salariaux
+        et importés)
+    productivite:
+      croissance_tendancielle: Croissance annuelle tendancielle de la productivité du travail
+    salaires:
+      indexation_prix_impact: Indexation du salaire moyen sur les prix à la consommation, trimestre même
+      indexation_prix_retardee: Indexation du salaire moyen sur les prix à la consommation du trimestre précédent
+      semi_elasticite_chomage: Semi-élasticité de long terme du salaire au taux de chômage (logarithme du salaire
+        par point de chômage)
+      vitesse_ajustement: Vitesse trimestrielle de rappel du salaire moyen vers son niveau de long terme (courbe
+        WS)
   mobilite:
     benefices:
       semi_elasticite: Semi-élasticité des bénéfices déclarés au taux d'IS
@@ -227,3 +341,11 @@ parametres:
   retraites:
     age_legal:
       effet_activite: Effet d'un recul de 2 ans de l'âge légal sur l'activité des personnes concernées
+  travail:
+    cout:
+      elasticite_emploi_bas_salaires: Élasticité (en valeur absolue) de l'emploi au coût réel du travail, salaires
+        jusqu'au seuil bas
+      elasticite_emploi_hauts_salaires: Élasticité (en valeur absolue) de l'emploi au coût réel du travail, salaires
+        au-delà du seuil haut
+      seuil_bas_salaires: Salaire (en multiples du SMIC) jusqu'auquel s'applique l'élasticité des bas salaires
+      seuil_hauts_salaires: Salaire (en multiples du SMIC) au-delà duquel s'applique l'élasticité des hauts salaires

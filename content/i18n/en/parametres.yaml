@@ -3,7 +3,48 @@ parametres:
     eri:
       ensemble: null
       top1: null
+  fin:
+    affectation:
+      tva:
+        part_apuc: null
+        part_asso: null
+    depense:
+      achats:
+        facteur_volume: null
+      autres:
+        facteur_volume: null
+      investissement:
+        facteur_volume: null
+      pensions:
+        facteur_volume: null
+      remunerations:
+        facteur_volume: null
+      transferts_actifs:
+        facteur_volume: null
+    dette:
+      maturite_moyenne: null
+    prime:
+      sensibilite_dette: null
+      sensibilite_instabilite: null
+      sensibilite_solde: null
   fiscal:
+    csg:
+      pensions:
+        exoneration:
+          majoration_demi_part: null
+          seuil_rfr_une_part: null
+      taux:
+        activite: null
+        patrimoine_placements: null
+        remplacement:
+          chomage: null
+          pension_median: null
+          pension_normal: null
+          pension_reduit: null
+    energie:
+      carbone:
+        incidence:
+          part_menages: null
     ir:
       abattement_age:
         montant_1: null
@@ -56,6 +97,20 @@ parametres:
         plafond_demi_part: null
         plafond_parent_isole: null
         reduction_complementaire_veuf: null
+    is:
+      taux:
+        normal: null
+        reduit_pme: null
+      taux_reduit_pme:
+        plafond_benefice: null
+    tva:
+      incidence:
+        part_apu: null
+        part_menages: null
+      taux:
+        intermediaire: null
+        normal: null
+        reduit: null
   ia:
     ptf:
       gain_10ans: null
@@ -135,9 +190,53 @@ parametres:
     prix:
       elasticite_nombre: null
   macro:
+    chocs:
+      demande:
+        ecart_type: null
+      prix_importes:
+        ecart_type: null
+      productivite:
+        ecart_type: null
+    conso:
+      effet_chomage_impact: null
+      elasticite_revenu_impact: null
+      taux_epargne:
+        quintile_1: null
+        quintile_2: null
+        quintile_3: null
+        quintile_4: null
+        quintile_5: null
+      vitesse_ajustement: null
+    emploi:
+      elasticite_va_retardee: null
+      vitesse_ajustement: null
+    exportations:
+      elasticite_demande_impact: null
+      elasticite_prix: null
+      vitesse_ajustement: null
+    importations:
+      elasticite_demande_impact: null
+      elasticite_prix: null
+      vitesse_ajustement: null
+    inflation:
+      ancrage_annuel: null
+    investissement:
+      accelerateur: null
+      vitesse_ajustement: null
     multiplicateur:
       depense:
         an1: null
+    prix:
+      repercussion_taxes_produits: null
+      tension_demande: null
+      vitesse_ajustement: null
+    productivite:
+      croissance_tendancielle: null
+    salaires:
+      indexation_prix_impact: null
+      indexation_prix_retardee: null
+      semi_elasticite_chomage: null
+      vitesse_ajustement: null
   mobilite:
     benefices:
       semi_elasticite: null
@@ -178,3 +277,9 @@ parametres:
   retraites:
     age_legal:
       effet_activite: null
+  travail:
+    cout:
+      elasticite_emploi_bas_salaires: null
+      elasticite_emploi_hauts_salaires: null
+      seuil_bas_salaires: null
+      seuil_hauts_salaires: null
