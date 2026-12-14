@@ -8,23 +8,21 @@ pub mod banc;
 pub mod commande;
 pub mod donnees;
 pub mod etat;
+pub mod fis001;
 pub mod moteur;
 pub mod parametres;
 pub mod partie;
 pub mod population;
 pub mod sauvegarde;
 
-// Mécanismes économiques (D1) : appelés par `moteur::calculer_sorties` à partir de FIS-001 (T12).
-use f27_econ as _;
-
 pub use agregats::{AgregatNational, AgregatTerritoire, SortiesFoyers};
 pub use banc::{BancLibm, banc_libm};
 pub use commande::Commande;
 pub use donnees::Donnees;
-pub use etat::{Etat, Sorties, empreinte_etat};
+pub use etat::{Etat, Sorties, ValeursSortie, empreinte_etat};
 pub use f27_core::unites::Mois;
 pub use f27_core::{Empreinte, ErreurMoteur, Graine};
-pub use moteur::{etat_initial, pas_mensuel};
+pub use moteur::{etat_initial, pas_mensuel, verifier_legislation};
 pub use partie::Partie;
 
 /// Version du moteur (version du paquet `f27-api`), inscrite dans les sauvegardes.

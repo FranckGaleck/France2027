@@ -6,6 +6,7 @@ use f27_core::{ErreurMoteur, FluxAleatoires, Graine};
 use crate::commande::Commande;
 use crate::donnees::Donnees;
 use crate::etat::{Etat, Sorties};
+use crate::fis001;
 use crate::parametres::{EntreeParametre, Nature, TableParametres};
 
 /// État au mois 0 : législation et monde pris à leur valeur centrale (le tirage du monde caché arrive au
@@ -42,16 +43,26 @@ pub fn pas_mensuel(etat: &Etat, commandes: &[Commande], donnees: &Donnees) -> Re
     let mut suivant = etat.clone();
     for c in commandes {
         c.valider(&suivant.legislation, &suivant.monde)?;
-        match c {
-            Commande::FixerParametreLegal { id, valeur } => suivant.legislation.fixer(id, *valeur)?,
-        }
+        c.appliquer_a(&mut suivant.legislation)?;
     }
+    // `Partie::appliquer` a déjà refusé toute commande incohérente (législation projetée, A1) ; ce contrôle
+    // protège les appels directs de cette fonction publique.
+    verifier_legislation(&suivant.legislation)?;
     suivant.mois = suivant.mois.suivant();
     suivant.sorties = calculer_sorties(&suivant, donnees)?;
     Ok(suivant)
 }
 
-/// Sorties des mécanismes pour l'état courant. Aucun mécanisme au J0 avant FIS-001 (T12) : sorties vides.
-fn calculer_sorties(_etat: &Etat, _donnees: &Donnees) -> Result<Sorties, ErreurMoteur> {
-    Ok(Sorties::default())
+/// Cohérence de la législation entre paramètres (ADR 0003-A1, point 4) : contraintes de chaque mécanisme
+/// (FIS-001 au J0). Erreur : `ValeurHorsDomaine`.
+pub fn verifier_legislation(legislation: &TableParametres) -> Result<(), ErreurMoteur> {
+    fis001::legislation(legislation).map(|_| ())
+}
+
+/// Sorties des mécanismes pour l'état courant, avec sa législation : FIS-001 (droits simples de l'IR).
+pub fn calculer_sorties(etat: &Etat, donnees: &Donnees) -> Result<Sorties, ErreurMoteur> {
+    let legislation = fis001::legislation(&etat.legislation)?;
+    let foyers = fis001::foyers(&etat.population, donnees.territoires())
+        .map_err(|d| ErreurMoteur::donnees("menages.json", d))?;
+    fis001::sorties(&foyers, &legislation)
 }

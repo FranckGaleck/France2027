@@ -35,10 +35,10 @@ impl Partie {
         })
     }
 
-    /// Valide la commande, la met en attente pour le prochain pas et l'inscrit au journal avec le mois
+    /// Valide la commande (domaine, pas de la loi, cohérence de la législation projetée), la met en attente pour le prochain pas et l'inscrit au journal avec le mois
     /// courant. Une commande refusée n'entre pas au journal. L'empreinte ne change qu'au pas.
     pub fn appliquer(&mut self, commande: Commande) -> Result<(), ErreurMoteur> {
-        commande.valider(&self.etat.legislation, &self.etat.monde)?;
+        commande.valider_projetee(&self.etat.legislation, &self.etat.monde, &self.en_attente)?;
         self.journal.push((self.etat.mois, commande.clone()));
         self.en_attente.push(commande);
         Ok(())
@@ -125,7 +125,11 @@ impl Partie {
         let mut en_attente = Vec::new();
         for (m, c) in &corps.journal {
             if *m == mois {
-                c.valider(&corps.instantane.legislation, &corps.instantane.monde)?;
+                c.valider_projetee(
+                    &corps.instantane.legislation,
+                    &corps.instantane.monde,
+                    &en_attente,
+                )?;
                 en_attente.push(c.clone());
             }
         }

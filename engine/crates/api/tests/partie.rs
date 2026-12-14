@@ -3,13 +3,13 @@
 mod commun;
 
 use commun::*;
-use f27_api::etat::ColonneSortie;
+use f27_api::etat::{ColonneSortie, ValeursSortie};
 use f27_api::{Empreinte, Graine, Mois, Partie, empreinte_etat, pas_mensuel};
 use f27_core::unites::Euros;
 use serde_json::{Value, json};
 
-const TAUX_2: &str = "test.bareme.tranche_2.taux";
-const SEUIL_2: &str = "test.bareme.tranche_2.seuil";
+const TAUX_2: &str = "fiscal.ir.bareme.tranche_2.taux";
+const SEUIL_2: &str = "fiscal.ir.bareme.tranche_2.seuil";
 
 /// Partie jouée : 5 mois, commandes aux mois 1 et 3.
 fn partie_jouee(graine: u64) -> Partie {
@@ -126,7 +126,7 @@ fn etat_non_fini_refuse() {
     let infini = Euros::nouveau(f64::MAX).unwrap() + Euros::nouveau(f64::MAX).unwrap();
     etat.sorties.colonnes.push(ColonneSortie {
         nom: "essai_euros".into(),
-        valeurs: vec![infini],
+        valeurs: ValeursSortie::Euros(vec![infini]),
     });
     assert_eq!(empreinte_etat(&etat).unwrap_err().code(), "VALEUR_NON_FINIE");
 }
@@ -239,7 +239,7 @@ fn sauvegardes_refusees() {
 }
 
 #[test]
-fn agregats_sans_fis001() {
+fn agregats_fis001() {
     let p = partie(2027);
     let t = p.agregats_territoires();
     let ids: Vec<&str> = t.iter().map(|a| a.id.as_str()).collect();
@@ -249,27 +249,56 @@ fn agregats_sans_fis001() {
     // Un foyer prend le poids de son ménage : le ménage 3 (95,25) a deux foyers.
     let poids: Vec<f64> = t.iter().map(|a| a.foyers_representes.valeur()).collect();
     assert_eq!(poids, [812.5 + 1204.0 + 10.0, 95.25 + 95.25 + 300.0, 50.0]);
-    assert!(
-        t.iter()
-            .all(|a| a.revenu_apres_ir_median_euros.is_none() && a.ir_droits_simples_total_euros.is_none())
+
+    // Foyers de la fixture = cas types C1, C3, C8, C4, C9, C10, C7 (2024) de la fiche FIS-001.
+    let sf: Value = serde_json::from_str(&p.sorties_foyers_json().unwrap()).unwrap();
+    assert_eq!(sf["id"], json!([1, 2, 3, 4, 5, 6, 7]));
+    assert_eq!(sf["poids"][3], json!(95.25));
+    assert_eq!(sf.as_object().unwrap().len(), 2 + 9);
+    assert_eq!(
+        sf["ir_droits_simples_euros"],
+        json!([1588.0, 3085.0, 3799.0, 2441.0, 1996.0, 4665.0, 646.0])
     );
+    assert_eq!(sf["parts_fiscales"], json!([1.0, 3.0, 2.5, 2.0, 1.5, 1.0, 1.0]));
+    assert_eq!(sf["tranche_marginale"], json!([2, 2, 2, 2, 2, 3, 2]));
+    assert_eq!(
+        sf["revenu_apres_ir_euros"],
+        json!([28412.0, 66915.0, 62868.0, 47559.0, 34671.0, 45335.0, 24354.0])
+    );
+    assert_eq!(sf["revenu_fiscal_reference_euros"][1], json!(63_000.0 + 1_200.0));
+
+    // Totaux : somme pondérée dans l'ordre des foyers (D7) ; national = somme des territoires dans l'ordre.
+    let fr1 = ((0.0 + 1588.0 * 812.5) + 3085.0 * 1204.0) + 646.0 * 10.0;
+    let frk = ((0.0 + 3799.0 * 95.25) + 2441.0 * 95.25) + 1996.0 * 300.0;
+    let fry = 0.0 + 4665.0 * 50.0;
+    let totaux: Vec<f64> = t
+        .iter()
+        .map(|a| a.ir_droits_simples_total_euros.unwrap().valeur())
+        .collect();
+    assert_eq!(totaux, [fr1, frk, fry]);
+    let medianes: Vec<f64> = t
+        .iter()
+        .map(|a| a.revenu_apres_ir_median_euros.unwrap().valeur())
+        .collect();
+    assert_eq!(medianes, [66915.0, 34671.0, 45335.0]);
 
     let n = p.agregat_national();
     assert_eq!(n.foyers_synthetiques, 7);
     assert_eq!(n.foyers_representes.valeur(), poids[0] + poids[1] + poids[2]);
+    assert_eq!(
+        n.ir_droits_simples_total_euros.unwrap().valeur().to_bits(),
+        ((0.0 + fr1) + frk + fry).to_bits()
+    );
+    assert_eq!(n.revenu_apres_ir_median_euros.unwrap().valeur(), 62868.0);
 
     let jt: Value = serde_json::from_str(&p.agregats_territoires_json().unwrap()).unwrap();
     assert_eq!(
-        jt[0],
-        json!({"id": "FR1", "foyers_synthetiques": 3, "foyers_representes": 2026.5,
-               "revenu_apres_ir_median_euros": null, "ir_droits_simples_total_euros": null})
+        jt[2],
+        json!({"id": "FRY", "foyers_synthetiques": 1, "foyers_representes": 50.0,
+               "revenu_apres_ir_median_euros": 45335.0, "ir_droits_simples_total_euros": fry})
     );
     let jn: Value = serde_json::from_str(&p.agregat_national_json().unwrap()).unwrap();
     assert!(jn.get("id").is_none());
-    let sf: Value = serde_json::from_str(&p.sorties_foyers_json().unwrap()).unwrap();
-    assert_eq!(sf["id"], json!([1, 2, 3, 4, 5, 6, 7]));
-    assert_eq!(sf["poids"][3], json!(95.25));
-    assert_eq!(sf.as_object().unwrap().len(), 2);
 }
 
 #[test]

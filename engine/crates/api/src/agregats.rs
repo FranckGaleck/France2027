@@ -2,7 +2,7 @@
 //!
 //! Ordre de sommation fixé (D7) : un seul passage dans l'ordre croissant des foyers remplit les
 //! accumulateurs par territoire ; les totaux nationaux sont la somme des totaux territoriaux dans l'ordre
-//! de `territoires.json`. Les indicateurs de FIS-001 sont `null` tant que ses sorties n'existent pas.
+//! de `territoires.json`. Une médiane est `null` pour un territoire sans foyer synthétique.
 
 use f27_core::somme::{mediane_ponderee, somme_ordonnee};
 use f27_core::unites::{Euros, Poids};
@@ -10,12 +10,12 @@ use serde::ser::SerializeMap;
 use serde::{Serialize, Serializer};
 
 use crate::donnees::Donnees;
-use crate::etat::{ColonneSortie, Etat};
+use crate::etat::{ColonneSortie, ColonneSortieJson, Etat};
 
 /// Colonne de sortie : droits simples d'impôt sur le revenu (définie par la fiche FIS-001).
-pub const SORTIE_IR_DROITS_SIMPLES: &str = "ir_droits_simples_euros";
+pub const SORTIE_IR_DROITS_SIMPLES: &str = f27_econ::fis001::colonnes::IR_DROITS_SIMPLES;
 /// Colonne de sortie : revenu après impôt sur le revenu (définie par la fiche FIS-001).
-pub const SORTIE_REVENU_APRES_IR: &str = "revenu_apres_ir_euros";
+pub const SORTIE_REVENU_APRES_IR: &str = f27_econ::fis001::colonnes::REVENU_APRES_IR;
 
 /// Agrégat d'un territoire.
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -39,8 +39,8 @@ pub struct AgregatNational {
 pub(crate) fn calculer(etat: &Etat, donnees: &Donnees) -> (Vec<AgregatTerritoire>, AgregatNational) {
     let pop = &etat.population;
     let nt = donnees.territoires().len();
-    let ir = etat.sorties.colonne(SORTIE_IR_DROITS_SIMPLES);
-    let revenu = etat.sorties.colonne(SORTIE_REVENU_APRES_IR);
+    let ir = etat.sorties.colonne_euros(SORTIE_IR_DROITS_SIMPLES);
+    let revenu = etat.sorties.colonne_euros(SORTIE_REVENU_APRES_IR);
 
     let mut nombre = vec![0u32; nt];
     let mut poids = vec![Poids::ZERO; nt];
@@ -107,7 +107,7 @@ impl Serialize for SortiesFoyers {
         m.serialize_entry("id", &self.id)?;
         m.serialize_entry("poids", &self.poids)?;
         for c in &self.colonnes {
-            m.serialize_entry(&c.nom, &c.valeurs)?;
+            m.serialize_entry(&c.nom, &ColonneSortieJson(&c.valeurs))?;
         }
         m.end()
     }

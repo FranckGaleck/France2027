@@ -7,7 +7,9 @@ use f27_core::empreinte::{CONTEXTE_PAQUET, empreinte_de};
 use f27_core::unites::{Euros, Poids, Reel};
 use f27_core::{Empreinte, ErreurMoteur};
 
-use crate::parametres::{Distribution, Nature, Parametre, Statut, Unite, Valeur};
+use crate::parametres::{
+    Distribution, EntreeParametre, Nature, Parametre, Statut, TableParametres, Unite, Valeur,
+};
 use crate::population::{Colonne, DonneesColonne, Foyers, Menages, Population};
 
 const MENAGES: &str = "menages.json";
@@ -45,6 +47,7 @@ impl Donnees {
         let territoires = lire_territoires(territoires)?;
         let (millesime, graine_population, population) = lire_menages(menages, &territoires)?;
         let parametres = lire_params(params, millesime)?;
+        verifier_mecanismes(&parametres, &population, &territoires)?;
         let contenu = Contenu {
             millesime,
             graine_population,
@@ -100,6 +103,27 @@ fn verifier_entete(fichier: &str, format: &str, attendu: &str, version: u32) -> 
             format!("version_format {version} inconnue (attendue : {VERSION_FORMAT})"),
         ));
     }
+    Ok(())
+}
+
+/// Contrats des mécanismes (FIS-001 au J0) : législation légale cohérente (`params.json`) et colonnes
+/// d'entrée des foyers présentes, typées, sans `null` et cohérentes (`menages.json`).
+fn verifier_mecanismes(
+    parametres: &[Parametre],
+    population: &Population,
+    territoires: &[Territoire],
+) -> Result<(), ErreurMoteur> {
+    let legales = parametres
+        .iter()
+        .filter(|p| p.nature == Nature::Legal)
+        .map(|p| EntreeParametre {
+            id: p.id.clone(),
+            valeur: p.centrale,
+        })
+        .collect();
+    crate::moteur::verifier_legislation(&TableParametres::nouvelle(legales))
+        .map_err(|e| ErreurMoteur::donnees(PARAMS, format!("législation de FIS-001 : {e}")))?;
+    crate::fis001::foyers(population, territoires).map_err(|d| ErreurMoteur::donnees(MENAGES, d))?;
     Ok(())
 }
 
@@ -228,12 +252,19 @@ fn lire_params(octets: &[u8], millesime_paquet: u16) -> Result<Vec<Parametre>, E
                     "millésime {m} différent de celui du paquet ({millesime_paquet})"
                 )));
             }
-            crate::parametres::verifier_domaine(&x.id, unite, x.centrale).map_err(|e| err(e.to_string()))?;
         }
+        // Paramètre légal : valeur au pas de la loi, conservée sous sa forme canonique (ADR 0003-A1).
+        let canon = |v: f64| -> Result<f64, ErreurMoteur> {
+            if nature == Nature::Legal {
+                crate::parametres::verifier_domaine(&x.id, unite, v).map_err(|e| err(e.to_string()))
+            } else {
+                Ok(v)
+            }
+        };
         sortie.push(Parametre {
-            centrale: Valeur::nouvelle(unite, x.centrale)?,
-            basse: Valeur::nouvelle(unite, x.basse)?,
-            haute: Valeur::nouvelle(unite, x.haute)?,
+            centrale: Valeur::nouvelle(unite, canon(x.centrale)?)?,
+            basse: Valeur::nouvelle(unite, canon(x.basse)?)?,
+            haute: Valeur::nouvelle(unite, canon(x.haute)?)?,
             id: x.id,
             nature,
             distribution,

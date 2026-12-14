@@ -100,7 +100,7 @@ def test_erreurs_typees():
         (lambda: moteur.Partie(b"{", *_donnees()[1:], 1), "DONNEES_INVALIDES"),
         (lambda: moteur.Partie(*_donnees(), 1).appliquer("pas du json"), "COMMANDE_INVALIDE"),
         (
-            lambda: moteur.Partie(*_donnees(), 1).appliquer(commande("test.bareme.tranche_2.taux", 1.5)),
+            lambda: moteur.Partie(*_donnees(), 1).appliquer(commande("fiscal.ir.bareme.tranche_2.taux", 1.5)),
             "VALEUR_HORS_DOMAINE",
         ),
         (lambda: moteur.Partie(*_donnees(), 1).appliquer(commande("test.jeu.rythme", 2)), "PARAMETRE_NON_LEGAL"),
@@ -129,5 +129,12 @@ def test_agregats_json():
     assert [t["id"] for t in territoires] == ["FR1", "FRK", "FRY"]
     national = json.loads(partie.agregat_national())
     assert national["foyers_synthetiques"] == 7
-    assert national["ir_droits_simples_total_euros"] is None
-    assert json.loads(partie.sorties_foyers())["id"] == [1, 2, 3, 4, 5, 6, 7]
+    # Somme séquentielle sans compensation (ADR 0003-D7) ; `sum()` de Python 3.12 compense, d'où la boucle.
+    total = 0.0
+    for t in territoires:
+        total += t["ir_droits_simples_total_euros"]
+    assert national["ir_droits_simples_total_euros"] == total > 0
+    assert all(t["revenu_apres_ir_median_euros"] > 0 for t in territoires)
+    sorties = json.loads(partie.sorties_foyers())
+    assert sorties["id"] == [1, 2, 3, 4, 5, 6, 7]
+    assert len(sorties["ir_droits_simples_euros"]) == 7

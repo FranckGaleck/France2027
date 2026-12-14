@@ -55,9 +55,33 @@ impl Commande {
                         ErreurMoteur::ParametreInconnu { id: id.clone() }
                     });
                 };
-                verifier_domaine(id, v.unite(), *valeur)
+                verifier_domaine(id, v.unite(), *valeur).map(|_| ())
             }
         }
+    }
+
+    /// Applique la commande à une table de législation (valeur ramenée au pas de la loi).
+    pub fn appliquer_a(&self, legislation: &mut TableParametres) -> Result<(), ErreurMoteur> {
+        match self {
+            Commande::FixerParametreLegal { id, valeur } => legislation.fixer(id, *valeur),
+        }
+    }
+
+    /// Contrôles à `appliquer` (ADR 0003-A1, point 4) : ceux de [`Commande::valider`], puis la cohérence de
+    /// la législation **projetée** (législation courante, commandes en attente, puis cette commande). Une
+    /// commande qui la rendrait incohérente est refusée (`ValeurHorsDomaine`), dans les deux sens.
+    pub fn valider_projetee(
+        &self,
+        legislation: &TableParametres,
+        monde: &TableParametres,
+        en_attente: &[Commande],
+    ) -> Result<(), ErreurMoteur> {
+        self.valider(legislation, monde)?;
+        let mut projetee = legislation.clone();
+        for c in en_attente.iter().chain(core::iter::once(self)) {
+            c.appliquer_a(&mut projetee)?;
+        }
+        crate::moteur::verifier_legislation(&projetee)
     }
 }
 

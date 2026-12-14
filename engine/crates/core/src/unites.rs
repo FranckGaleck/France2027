@@ -167,7 +167,48 @@ unite!(
     Reel
 );
 
+/// Erreur d'une conversion entière refusée (ADR 0003-A1) : valeur hors du pas de la loi.
+fn non_quantifiee(x: f64, quoi: &str) -> ErreurMoteur {
+    ErreurMoteur::ValeurHorsDomaine {
+        id: quoi.to_owned(),
+        valeur: x,
+        detail: "valeur non quantifiée au pas de la loi (ADR 0003-A1)".to_owned(),
+    }
+}
+
+/// Entier `k` tel que `x = k / q` exactement (valeur canonique de l'état).
+fn exact(x: f64, q: i64, quoi: &str) -> Result<i64, ErreurMoteur> {
+    match crate::arrondi::quantifier(x, q) {
+        Some(k) if crate::arrondi::canonique(k, q) == x => Ok(k),
+        _ => Err(non_quantifiee(x, quoi)),
+    }
+}
+
+impl Taux {
+    /// Taux en dix-millièmes entiers (ADR 0003-A1) ; refuse une valeur hors du pas de 0,0001.
+    pub fn en_dix_milliemes(self) -> Result<i64, ErreurMoteur> {
+        exact(self.0, 10_000, "taux en dix-millièmes")
+    }
+}
+
+impl PartsFiscales {
+    /// Parts en quarts de part entiers (ADR 0003-A1) ; refuse une valeur hors du pas de 0,25.
+    pub fn en_quarts(self) -> Result<i64, ErreurMoteur> {
+        exact(self.0, 4, "parts en quarts")
+    }
+
+    /// Parts depuis un nombre entier de quarts de part.
+    pub fn depuis_quarts(quarts: i64) -> Result<PartsFiscales, ErreurMoteur> {
+        PartsFiscales::nouveau(crate::arrondi::canonique(quarts, 4))
+    }
+}
+
 impl Euros {
+    /// Montant en euros entiers (ADR 0003-A1) ; refuse une valeur non entière ou au-delà de 2^53.
+    pub fn en_entier(self) -> Result<i64, ErreurMoteur> {
+        exact(self.0, 1, "euros entiers")
+    }
+
     /// Montant entier du paquet de données (D7) ; refusé au-delà de 2^53 en valeur absolue.
     pub fn depuis_entier(montant: i64) -> Result<Euros, ErreurMoteur> {
         if montant.unsigned_abs() > ENTIER_EXACT_MAX as u64 {
@@ -280,6 +321,21 @@ mod tests {
                 .valeur(),
             10.0
         );
+    }
+
+    #[test]
+    fn conversions_entieres() {
+        assert_eq!(Taux::nouveau(0.4525).unwrap().en_dix_milliemes(), Ok(4_525));
+        assert!(Taux::nouveau(0.45251).unwrap().en_dix_milliemes().is_err());
+        assert_eq!(PartsFiscales::nouveau(2.5).unwrap().en_quarts(), Ok(10));
+        assert!(PartsFiscales::nouveau(2.4).unwrap().en_quarts().is_err());
+        assert_eq!(PartsFiscales::depuis_quarts(10).unwrap().valeur(), 2.5);
+        assert_eq!(Euros::nouveau(-17_065.0).unwrap().en_entier(), Ok(-17_065));
+        assert_eq!(
+            Euros::nouveau(0.5).unwrap().en_entier().unwrap_err().code(),
+            "VALEUR_HORS_DOMAINE"
+        );
+        assert!(Euros::nouveau(1e17).unwrap().en_entier().is_err());
     }
 
     #[test]

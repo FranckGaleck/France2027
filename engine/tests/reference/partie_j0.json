@@ -1,26 +1,26 @@
 {
-  "description": "Partie de référence du J0 (ADR 0003, D4) : jouée sur les fixtures de test de engine/tests/fixtures (sans valeur économique). Au mois k, appliquer les commandes du journal datées k, puis avancer d'un mois ; empreintes[k] = empreinte de l'état au mois k. Lue par cargo test, pytest et Playwright.",
+  "description": "Partie de référence du J0 (ADR 0003, D4) : jouée sur les fixtures de test de engine/tests/fixtures (barème 2024 de FIS-001 copié du registre, 7 foyers repris des cas types de la fiche). Au mois k, appliquer les commandes du journal datées k, puis avancer d'un mois ; empreintes[k] = empreinte de l'état au mois k. Lue par cargo test, pytest et Playwright.",
   "fixtures": {
     "menages": "engine/tests/fixtures/menages.json",
     "params": "engine/tests/fixtures/params.json",
     "territoires": "engine/tests/fixtures/territoires.json"
   },
-  "empreinte_donnees": "663ad3d14114ed30709d0122ba4a05276b6d00058459617d7e0891f3de04fdf3",
+  "empreinte_donnees": "e7bb5c1c0c1b28a547686c8b87b0ee603bda5e875985dd0799c1a5de5d25470d",
   "graine": "0000-01ZB",
   "mois_final": 6,
   "journal": [
-    {"mois": 1, "commande": {"type": "FixerParametreLegal", "id": "test.bareme.tranche_2.taux", "valeur": 0.12}},
-    {"mois": 3, "commande": {"type": "FixerParametreLegal", "id": "test.bareme.tranche_2.seuil", "valeur": 12000.0}},
-    {"mois": 3, "commande": {"type": "FixerParametreLegal", "id": "test.bareme.tranche_2.taux", "valeur": 0.08}}
+    {"mois": 1, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.bareme.tranche_2.taux", "valeur": 0.12}},
+    {"mois": 3, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.bareme.tranche_2.seuil", "valeur": 12000.0}},
+    {"mois": 3, "commande": {"type": "FixerParametreLegal", "id": "fiscal.ir.bareme.tranche_2.taux", "valeur": 0.08}}
   ],
   "empreintes": [
-    "4ead425e44d4b402f1baea2a29246bea93cc961d867bdb391f646e56a1e037a9",
-    "203359f59c8c7eb7dd0f5e4aedd4b4540ab2494a15288facd7ffcef3737f9c4b",
-    "ab4f70729d3fa35e483e3e97ef2c864d81c08b659b9d25f9d584c78a06133976",
-    "4620ef6b46d6e95144c689e69ba9596e894011320e00e6e0efefc46d6977ad76",
-    "bbcb3cd534acf2df8372a26800432f5e9f219b261c6226ebdc46fe59091cfe30",
-    "453f6be81ec4fdc7ea78c36eec5bc18eda76571e367ac4ef9cd2e7f8825f900a",
-    "f00ed124adb16220579b14c34299791bbb3abaa5ceedf83c8ff10e95f78c1b3d"
+    "04f5118fa3159445e6c1bd35d7bfcaee533dd7bfe6d69558661fc013741a95c1",
+    "612a29f0c3ac70023e056685faa137e39c404c4b7cd5042ecd47b27b9f4735a3",
+    "027cbf0d4fa0e5c936594cd5652908a2f6eace29c8d47c56187467cf5f0eb9bd",
+    "9ffc321ac08503f93f836048d527734dc6e4e523e8f22bf5c2b5249d228e7031",
+    "101c00f8d9eaa3ee0c9b82f02b38570ead888f3070a387ff9425d40048858dd3",
+    "e344da00398871648f438dcc7268d95caa77bb8232d65b7dfe014a6245625346",
+    "7a343f88bb87130a28dc28052d8b14894af9f0496f58801b33d2cdbf800bf04b"
   ],
   "banc_libm": {
     "graine": "0000-0000",

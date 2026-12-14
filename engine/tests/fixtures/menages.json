@@ -3,7 +3,7 @@
   "version_format": 1,
   "millesime": 2024,
   "graine_population": 1,
-  "methode": "Fixture de test, sans valeur économique : valeur fictive pour les tests du moteur.",
+  "methode": "Fixture de test du moteur : 7 foyers repris des cas types C1, C3, C8, C4, C9, C10 et C7 de la fiche FIS-001 ; colonnes génériques fictives.",
   "menages": {
     "id": [
       1,
@@ -37,8 +37,8 @@
       "valeurs": [
         "celibataire",
         "marie_pacse",
-        "veuf",
-        "divorce"
+        "divorce_separe",
+        "veuf"
       ]
     },
     {
@@ -60,6 +60,59 @@
     {
       "nom": "quotite_travail",
       "type": "reel"
+    },
+    {
+      "nom": "nb_enfants_charge",
+      "type": "entier"
+    },
+    {
+      "nom": "parent_isole",
+      "type": "booleen"
+    },
+    {
+      "nom": "ancien_parent_isole",
+      "type": "booleen"
+    },
+    {
+      "nom": "nb_declarants_65_ans_ou_plus",
+      "type": "entier"
+    },
+    {
+      "nom": "salaires_declarant1_euros",
+      "type": "euros_entiers"
+    },
+    {
+      "nom": "salaires_declarant2_euros",
+      "type": "euros_entiers"
+    },
+    {
+      "nom": "pensions_declarant1_euros",
+      "type": "euros_entiers"
+    },
+    {
+      "nom": "pensions_declarant2_euros",
+      "type": "euros_entiers"
+    },
+    {
+      "nom": "autres_revenus_nets_euros",
+      "type": "euros_entiers"
+    },
+    {
+      "nom": "charges_deductibles_euros",
+      "type": "euros_entiers"
+    },
+    {
+      "nom": "complement_rfr_euros",
+      "type": "euros_entiers"
+    },
+    {
+      "nom": "zone_outre_mer",
+      "type": "code",
+      "valeurs": [
+        "metropole",
+        "guadeloupe_martinique_reunion",
+        "guyane_mayotte"
+      ]
     }
   ],
   "foyers": {
@@ -86,8 +139,8 @@
       "marie_pacse",
       "veuf",
       "celibataire",
-      "divorce",
-      "marie_pacse",
+      "divorce_separe",
+      "celibataire",
       "celibataire"
     ],
     "personnes_a_charge": [
@@ -134,6 +187,114 @@
       1.0,
       1.0,
       1.0
+    ],
+    "nb_enfants_charge": [
+      0,
+      2,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "parent_isole": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "ancien_parent_isole": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false
+    ],
+    "nb_declarants_65_ans_ou_plus": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "salaires_declarant1_euros": [
+      30000,
+      40000,
+      66667,
+      50000,
+      36667,
+      50000,
+      0
+    ],
+    "salaires_declarant2_euros": [
+      0,
+      30000,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "pensions_declarant1_euros": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      25000
+    ],
+    "pensions_declarant2_euros": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "autres_revenus_nets_euros": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "charges_deductibles_euros": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "complement_rfr_euros": [
+      0,
+      1200,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "zone_outre_mer": [
+      "metropole",
+      "metropole",
+      "metropole",
+      "metropole",
+      "metropole",
+      "guadeloupe_martinique_reunion",
+      "metropole"
     ]
   }
 }

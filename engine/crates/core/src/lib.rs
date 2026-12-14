@@ -14,7 +14,7 @@ pub mod somme;
 pub mod unites;
 
 pub use alea::{Graine, Xoshiro256pp};
-pub use arrondi::Arrondi;
+pub use arrondi::{Arrondi, canonique, quantifier};
 pub use empreinte::Empreinte;
 pub use erreur::ErreurMoteur;
 pub use flux::FluxAleatoires;

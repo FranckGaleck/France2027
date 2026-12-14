@@ -2,8 +2,8 @@
 
 use std::collections::BTreeMap;
 
-use f27_core::ErreurMoteur;
 use f27_core::unites::{Annees, DureeMois, Euros, PartsFiscales, Personnes, Points, Ratio, Taux};
+use f27_core::{ErreurMoteur, canonique, quantifier};
 use serde::{Deserialize, Serialize};
 
 /// Vocabulaire fermé des unités du registre (D8). Ordre des variantes gelé.
@@ -175,22 +175,46 @@ impl Valeur {
     }
 }
 
+/// Pas de la loi d'une unité légale (ADR 0003-A1, point 1) : `x` est accepté s'il est multiple de `1 / q`.
+/// `euros` → euros entiers ; `part` → 0,0001 ; `parts_fiscales` → 0,25. Les autres unités n'ont pas de pas.
+pub fn quantum(unite: Unite) -> Option<i64> {
+    match unite {
+        Unite::Euros => Some(1),
+        Unite::Part => Some(10_000),
+        Unite::PartsFiscales => Some(4),
+        _ => None,
+    }
+}
+
 /// Contrôle de domaine d'une valeur légale, identique à la hausse et à la baisse (neutralité, D10) :
-/// valeur finie ; `part` dans [0, 1].
-pub fn verifier_domaine(id: &str, unite: Unite, x: f64) -> Result<(), ErreurMoteur> {
+/// valeur finie ; `part` dans [0, 1] ; valeur au pas de la loi (A1). Renvoie la valeur **canonique** `k / q`
+/// conservée dans l'état, pour que deux hôtes qui envoient `0.12` et `0.12000000000000001` produisent la
+/// même empreinte. La cohérence entre paramètres se contrôle à part, sur la législation projetée.
+pub fn verifier_domaine(id: &str, unite: Unite, x: f64) -> Result<f64, ErreurMoteur> {
     if !x.is_finite() {
         return Err(ErreurMoteur::ValeurNonFinie {
             contexte: format!("valeur du paramètre {id}"),
         });
     }
+    let hors = |detail: &str| ErreurMoteur::ValeurHorsDomaine {
+        id: id.to_owned(),
+        valeur: x,
+        detail: detail.to_owned(),
+    };
     if unite == Unite::Part && !(0.0..=1.0).contains(&x) {
-        return Err(ErreurMoteur::ValeurHorsDomaine {
-            id: id.to_owned(),
-            valeur: x,
-            detail: "une part doit être comprise entre 0 et 1".to_owned(),
-        });
+        return Err(hors("une part doit être comprise entre 0 et 1"));
     }
-    Ok(())
+    match quantum(unite) {
+        None => Ok(x),
+        Some(q) => match quantifier(x, q) {
+            Some(k) => Ok(canonique(k, q)),
+            None => Err(hors(match unite {
+                Unite::Euros => "montant légal en euros entiers (ADR 0003-A1)",
+                Unite::Part => "taux légal multiple de 0,0001, un centième de point (ADR 0003-A1)",
+                _ => "nombre de parts multiple de 0,25 (ADR 0003-A1)",
+            })),
+        },
+    }
 }
 
 /// Paramètre du paquet sous forme canonique (D11) : ce que le moteur lit, sans libellés ni notes.
@@ -322,15 +346,16 @@ impl TableParametres {
         "mois"
     );
 
-    /// Remplace la valeur d'un paramètre existant, dans son unité ; contrôle de domaine compris.
+    /// Remplace la valeur d'un paramètre légal existant, dans son unité ; contrôle de domaine compris
+    /// (valeur ramenée au pas de la loi, A1).
     pub fn fixer(&mut self, id: &str, x: f64) -> Result<(), ErreurMoteur> {
         let i = self
             .entrees
             .binary_search_by(|e| e.id.as_str().cmp(id))
             .map_err(|_| ErreurMoteur::ParametreInconnu { id: id.to_owned() })?;
         let unite = self.entrees[i].valeur.unite();
-        verifier_domaine(id, unite, x)?;
-        self.entrees[i].valeur = Valeur::nouvelle(unite, x)?;
+        let v = verifier_domaine(id, unite, x)?;
+        self.entrees[i].valeur = Valeur::nouvelle(unite, v)?;
         Ok(())
     }
 
@@ -422,5 +447,30 @@ mod tests {
         );
         t.fixer("a.seuil", 2000.0).unwrap();
         t.fixer("a.seuil", 500.0).unwrap();
+    }
+
+    #[test]
+    fn pas_de_la_loi_et_valeur_canonique() {
+        let mut t = table();
+        t.fixer("a.serie.tranche_2.taux", 0.1 + 0.05).unwrap();
+        assert_eq!(
+            t.taux("a.serie.tranche_2.taux").unwrap().valeur().to_bits(),
+            0.15f64.to_bits()
+        );
+        for (id, x) in [("a.serie.tranche_2.taux", 0.12345), ("a.seuil", 1000.5)] {
+            assert_eq!(t.fixer(id, x).unwrap_err().code(), "VALEUR_HORS_DOMAINE");
+        }
+        assert_eq!(
+            verifier_domaine("p", Unite::PartsFiscales, 0.3)
+                .unwrap_err()
+                .code(),
+            "VALEUR_HORS_DOMAINE"
+        );
+        assert_eq!(verifier_domaine("p", Unite::PartsFiscales, 0.75), Ok(0.75));
+        assert_eq!(verifier_domaine("p", Unite::Points, 0.123_456), Ok(0.123_456));
+        assert_eq!(
+            verifier_domaine("p", Unite::Euros, 1e17).unwrap_err().code(),
+            "VALEUR_HORS_DOMAINE"
+        );
     }
 }
