@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>17 Bilan d'étape, objectifs et année — maquette J1</title><link rel="stylesheet" href="maquettes.css"></head>
+<body>
+<div class="maquette"><span>Maquette basse fidélité · J1-A5 · 17 Bilan d'étape, écrans 1 et 2 : objectifs, ce que l'année a fait (fin du mois 12)</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
+<main class="page sans-carnet">
+  <div class="pile">
+    <p class="secondaire">Bilan d'étape · mai 2028 · <b>1. Objectifs</b> › <b>2. L'année</b> › 3. La suite › 4. Écart à la France tendancielle <span class="repere">1</span></p>
+    <div class="grille2">
+      <section class="zone" aria-labelledby="t-obj"><h1 id="t-obj">1. Vos objectifs de lancement</h1>
+        <p class="secondaire">Mesurés par le moteur sur les derniers chiffres publiés (1er trimestre 2028) ou, pour l'opinion, sur mai 2028. Évaluation définitive en fin de partie.</p>
+        <table><thead><tr><th scope="col">Objectif</th><th scope="col">Seuil</th><th class="n" scope="col">Aujourd'hui</th><th scope="col">État</th></tr></thead>
+          <tbody>
+            <tr><td>Plein emploi</td><td class="petit">chômage ≤ ⟨seuil⟩</td><td class="n">7,4 % <span class="etat publie">publié</span></td><td>en cours · seuil non atteint</td></tr>
+            <tr><td>Inégalités de niveau de vie en baisse</td><td class="petit">⟨indicateur⟩, écart ≤ ⟨seuil⟩</td><td class="n">−0,002 <span class="secondaire">(−0,006 à +0,002)</span> <span class="etat prevu">estimé</span></td><td>en cours · la bande contient zéro</td></tr>
+          </tbody></table>
+        <p class="secondaire">Trois états seulement : atteint, en cours, manqué. Le mot « manqué » n'est employé que lorsque le seuil ne peut plus être atteint d'ici la fin de partie selon la règle de jeu publiée. <span class="repere">2</span></p>
+      </section>
+      <section class="zone" aria-labelledby="t-an"><h1 id="t-an">2. Ce que l'année a fait</h1>
+        <table><tbody>
+          <tr><th scope="row">Textes adoptés</th><td>Texte de juillet (session extraordinaire) · Budget 2028 (vote, décembre)</td></tr>
+          <tr><th scope="row">Décrets</th><td>Aides au logement : indexation · SMIC : règle légale</td></tr>
+          <tr><th scope="row">Nœuds</th><td>C1 (prêt en décembre) · C3 (en préparation, prêt en juin 2028)</td></tr>
+          <tr><th scope="row">Recours au 49.3</th><td>aucun</td></tr>
+          <tr><th scope="row">Études rendues</th><td>⟨question 1⟩ : rendue en février 2028 · fourchette des conseillers a à b → a′ à b′ <button>Voir</button><br>⟨question 2⟩ : <b>rendue à l'ouverture du bilan</b> · fourchette c à d → c′ à d′ <button>Voir</button> <span class="repere">3</span></td></tr>
+          <tr><th scope="row">Études en cours</th><td>aucune</td></tr>
+        </tbody></table>
+        <h2 style="margin-top:8px">Capital politique, gagné et dépensé</h2>
+        <table><thead><tr><th scope="col">Poste</th><th class="n" scope="col">Points</th></tr></thead><tbody>
+          <tr><td>Départ (juin 2027)</td><td class="n">60</td></tr>
+          <tr><td>Gains mensuels (popularité)</td><td class="n">+21</td></tr>
+          <tr><td>Texte adopté par un vote</td><td class="n">+4</td></tr>
+          <tr><td>Session extraordinaire, texte de juillet</td><td class="n">−9</td></tr>
+          <tr><td>Texte budgétaire (rejet prévu)</td><td class="n">−13</td></tr>
+          <tr><td>Nœuds (C1, C3)</td><td class="n">−16</td></tr>
+          <tr><td>Décrets et ralliements</td><td class="n">−6</td></tr>
+          <tr><th scope="row">Mai 2028</th><td class="n"><b>41</b></td></tr></tbody></table>
+        <p class="secondaire">Capacité administrative occupée en moyenne : 2 sur 10.</p>
+      </section>
+    </div>
+    <p style="text-align:right"><button class="principal">Suite : 3. La suite de la partie ›</button></p>
+  </div>
+</main>
+<div class="notes"><b>Repères</b><ol>
+<li>Ordre de design.md §12.1 ; s'ouvre quand le joueur quitte le mois 12 (télémétrie <code>bilan_ouvert</code>, fin de la première année). Retour arrière possible entre les écrans 1 à 3.</li>
+<li>États descriptifs ; aucun score, aucune note globale. Un chiffre estimé porte sa bande ; condition §11.4 : l'indicateur d'inégalités suit la règle si data-scientist le juge sensible au biais du sommet.</li>
+<li>Études (design.md §11.3, A6b) : délai 6 mois, 3 avec C1. Une étude rendue à l'indice 12 s'affiche ici avec la mention « rendue à l'ouverture du bilan » et le déplacement de la fourchette qu'elle produit ; pas de pause séparée. Les fourchettes sont celles des conseillers ; la vraie valeur n'apparaît qu'à la révélation.</li>
+</ol></div>
+</body>
+</html>

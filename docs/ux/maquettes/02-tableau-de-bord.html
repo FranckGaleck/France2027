@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>02 Tableau de bord — maquette J1</title><link rel="stylesheet" href="maquettes.css"></head>
+<body>
+<div class="maquette"><span>Maquette basse fidélité · J1-A5 · 02 Tableau de bord, mois creux guidé (juin 2027, mois 1)</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
+<header class="barre" aria-label="Situation et avance du temps">
+  <div class="date">Juin 2027 <small>Mois 1 sur 12 · mois creux</small></div>
+  <div class="ressource">Capital politique <span class="repere">1</span><b class="chiffre">60 / 100</b><span>+2 à +3 par mois au niveau actuel</span></div>
+  <div class="ressource">Capacité administrative<span class="blocs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>10 libres sur 10</span></div>
+  <div class="ressource">Ordre du jour<b>Hors session</b><span>juillet : session extraordinaire possible</span></div>
+  <div class="ressource">Popularité<b class="chiffre">52 % <span class="secondaire">± 3</span></b><span>projection du modèle</span></div>
+  <div class="avancer"><button>Mois suivant</button><button class="principal">Jusqu'au prochain événement ▸</button></div>
+</header>
+<nav class="nav" aria-label="Écrans"><a class="actif" aria-current="page">Tableau de bord</a><a>Carte</a><a>Atelier de loi</a><a>Parlement</a><a>Arbres</a><a>Journal</a><a>Agenda</a></nav>
+<main class="page">
+  <div class="pile">
+    <div class="resume">Juin 2027 : situation de départ. Aucun indicateur hors de sa bande. Prochain événement : publication du 2e trimestre, en juillet. <span class="repere">2</span></div>
+    <section aria-labelledby="t-ind">
+      <h2 id="t-ind">Indicateurs nationaux <span class="repere">3</span></h2>
+      <div class="grille3">
+        <div class="tuile"><div class="nom">Croissance du PIB</div><div class="secondaire">1er trimestre 2027, sur un trimestre</div><div class="valeur">+0,2 %</div><span class="etat publie">publié (1re estimation)</span><div class="pied"><span class="secondaire">▲ par rapport au trimestre précédent</span><button>Pourquoi ?</button></div></div>
+        <div class="tuile"><div class="nom">Taux de chômage</div><div class="secondaire">2e trimestre 2027</div><div class="valeur">7,5 %</div><div class="bande">bande 7,3 à 7,8</div><span class="etat provisoire">estimation provisoire des conseillers</span><div class="pied"><span class="secondaire">= stable</span><button>Pourquoi ?</button></div></div>
+        <div class="tuile"><div class="nom">Inflation sur un an</div><div class="secondaire">mai 2027</div><div class="valeur">1,4 %</div><div class="bande">bande 1,1 à 1,8</div><span class="etat provisoire">estimation provisoire des conseillers</span><div class="pied"><span class="secondaire">▼</span><button>Pourquoi ?</button></div></div>
+        <div class="tuile"><div class="nom">Solde public 2027</div><div class="secondaire">en % du PIB, année en cours</div><div class="valeur">−5,2 %</div><div class="bande">bande −5,6 à −4,8</div><span class="etat prevu">prévu par les conseillers</span><div class="pied"><span class="secondaire">= </span><button>Pourquoi ?</button></div></div>
+        <div class="tuile"><div class="nom">Dette publique</div><div class="secondaire">fin 2027, en % du PIB</div><div class="valeur">117 %</div><div class="bande">bande 116 à 118</div><span class="etat prevu">prévu par les conseillers</span><div class="pied"><span class="secondaire">▲</span><button>Pourquoi ?</button></div></div>
+        <div class="tuile"><div class="nom">Prime de risque</div><div class="secondaire">écart de taux à 10 ans, référence zone euro</div><div class="valeur">0,8 pt</div><div class="bande">bande 0,6 à 1,0</div><span class="etat provisoire">estimation provisoire des conseillers</span><div class="pied"><span class="secondaire">=</span><button>Pourquoi ?</button></div></div>
+      </div>
+    </section>
+    <div class="grille2">
+      <section class="zone" aria-labelledby="t-agenda"><h2 id="t-agenda">Agenda : ce mois et les deux suivants <span class="repere">4</span></h2>
+        <table><tbody>
+          <tr><th scope="row">Juin</th><td>Aucune échéance.</td></tr>
+          <tr><th scope="row">Juillet</th><td>Publication du 2e trimestre 2027 · Session extraordinaire possible : 1 place, sur décision (capital politique 5).</td></tr>
+          <tr><th scope="row">Août</th><td>Pas de séance.</td></tr>
+        </tbody></table></section>
+      <section class="zone" aria-labelledby="t-journal"><h2 id="t-journal">Journal : trois titres</h2>
+        <ol class="petit"><li>⟨titre 1 : fragment de content/textes, rempli par le moteur⟩</li><li>⟨titre 2⟩</li><li>⟨titre 3 : ambiance⟩</li></ol>
+        <p class="secondaire">Chaque titre s'ouvre sur le chiffre qu'il cite.</p></section>
+    </div>
+  </div>
+  <aside class="carnet" aria-labelledby="t-carnet" aria-live="polite">
+    <h2 id="t-carnet">Carnet · Budget 2028 <span class="repere">5</span></h2>
+    <p class="question">Où en est le pays le jour de votre arrivée ?</p>
+    <p class="secondaire">Ouvrez la tuile qui vous intrigue le plus.</p>
+    <ol>
+      <li>Où en est le pays le jour de votre arrivée ?</li>
+      <li>Ce chiffre est-il connu ou estimé ?</li>
+      <li>Combien de crédit politique avez-vous, et qu'est-ce qui le fera bouger ?</li>
+      <li>Où le gouvernement est-il le plus rejeté aujourd'hui ?</li>
+      <li>Qu'est-ce qui vous attend en juillet ?</li>
+    </ol>
+    <div class="actions"><button>Passer cette question</button><button>Masquer le carnet</button></div>
+  </aside>
+</main>
+<div class="notes"><b>Repères</b><ol>
+<li>Les trois ressources du J1 restent visibles sur tous les écrans ; chacune s'ouvre sur son détail (gain, dépense, plafond) et sur « Pourquoi ce chiffre ? ».</li>
+<li>Résumé en une ligne (51-carte-et-interface, principes) : au plus trois indicateurs « qui ont bougé au-delà de leur bande » les autres mois.</li>
+<li>État de chaque chiffre : publié, estimation provisoire, prévu. Un chiffre prévu ou provisoire a toujours sa bande ; un chiffre publié n'en a pas, il porte sa date et son millésime. Flèches identiques à la hausse et à la baisse, sans couleur de jugement.</li>
+<li>Agenda sur trois mois (design.md §2). Les coûts cités sont des valeurs de <code>params/jeu/</code>.</li>
+<li>Carnet du tutoriel : une question, les autres du mois en liste ; il n'empêche aucune action. Télémétrie : <code>mois_affiche</code>(1), <code>ecran</code>(tableau_de_bord), <code>pourquoi_ouvert</code> depuis une tuile.</li>
+</ol></div>
+</body>
+</html>

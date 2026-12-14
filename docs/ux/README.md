@@ -1,0 +1,50 @@
+# docs/ux — expérience du joueur
+
+Dossier de `ux-designer` (et `palette.md`, de `directeur-artistique`).
+
+| Document | Contenu |
+| --- | --- |
+| `palette.md` | Palette neutre, échelles des calques, contrastes, motifs (J1-A8, directeur-artistique) |
+| `j1-parcours.md` | Parcours de la première année (mois 1 à 12), écrans, règles de passage, télémétrie, frictions (J1-A5) |
+| `j1-tutoriel.md` | Script du tutoriel « Budget 2028 », mois 1 à 7, par questions (J1-A5) |
+| `j1-chiffres.md` | États d'un chiffre, étiquette « effet mécanique, avant comportements » (R2), bandes et précision (R3), vocabulaire (J1-A5) |
+| `j1-accessibilite.md` | Règles communes et listes de contrôle par écran (J1-A5) |
+| `maquettes/` | Maquettes basse fidélité en HTML statique (`NN-nom.html`, feuille `maquettes.css` aux couleurs du thème) et leurs captures PNG (`captures/`) |
+
+Régénérer les captures (Playwright de `web/node_modules`, sans réseau) :
+
+```sh
+node docs/ux/maquettes/rendre-captures.mjs            # toutes ; F2027_NAVIGATEUR=chromium|firefox|webkit
+node docs/ux/maquettes/rendre-captures.mjs 07         # une seule
+```
+
+Les maquettes ne sont pas du code de production : elles n'importent rien de `web/` ni du moteur, et ne sont
+pas dans le build. Les valeurs affichées sont des exemples fictifs ; les valeurs réelles viennent du moteur et
+de `params/`.
+
+## Maquettes, dans l'ordre du parcours
+
+| Mois | Maquette | Capture |
+| --- | --- | --- |
+| 0 | Lancement | `captures/01-lancement.png` |
+| 1 | Tableau de bord, mois creux guidé | `captures/02-tableau-de-bord.png` |
+| 2 | Juillet : session extraordinaire, paire de textes (emplacements) | `captures/21-juillet-session-extraordinaire.png` |
+| 3 | Carte, calque « ce qui a bougé » | `captures/05-carte-ce-qui-a-bouge.png` |
+| 4 | Atelier, étape 1 « Partir de la base » | `captures/06-atelier-1-base.png` |
+| 4 | Arbres, déblocage d'un nœud | `captures/14-arbres-noeud.png` |
+| 5 | Mois de résultats, pause automatique | `captures/03-mois-de-resultats-pause.png` |
+| 5 | Pourquoi ce chiffre ? | `captures/04-pourquoi-ce-chiffre.png` |
+| 5 | Atelier, étape 2 « Composer » | `captures/07-atelier-2-composer.png` |
+| 5 | Atelier, étape 3 « Prévoir », en cours | `captures/08-atelier-3-prevision-en-cours.png` |
+| 5 | Atelier, étape 3 « Prévoir », complète | `captures/09-atelier-3-prevu.png` |
+| 5 | Atelier, étape 4 « Peser » | `captures/10-atelier-4-peser.png` |
+| 5 | Atelier, étape 5 « Déposer » et variantes | `captures/11-atelier-5-deposer.png` |
+| 6 | Parlement | `captures/12-parlement.png` |
+| 6 | Carte de décret | `captures/13-carte-de-decret.png` |
+| 7 | « À vous » | `captures/16-a-vous.png` |
+| 9 | Pause « étude rendue », panneau des études | `captures/22-etude-rendue.png` |
+| 11 | Question P4 (version de test) | `captures/15-question-p4.png` |
+| Bilan | Objectifs et année | `captures/17-bilan-objectifs-annee.png` |
+| Bilan | Choix de la suite | `captures/18-bilan-choix-suite.png` |
+| Bilan | Écart à la France tendancielle | `captures/19-bilan-ecart-tendanciel.png` |
+| Bilan | Révélation | `captures/20-revelation.png` |

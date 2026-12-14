@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>21 Juillet, session extraordinaire et paire de textes — maquette J1</title><link rel="stylesheet" href="maquettes.css"></head>
+<body>
+<div class="maquette"><span>Maquette basse fidélité · J1-A5 · 21 Juillet 2027 (mois 2) : session extraordinaire, choix d'un texte court parmi deux (paire non choisie)</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
+<header class="barre" aria-label="Situation et avance du temps">
+  <div class="date">Juillet 2027 <small>Mois 2 sur 12 · résultats et texte</small></div>
+  <div class="ressource">Capital politique<b class="chiffre">62 / 100</b></div>
+  <div class="ressource">Capacité administrative<span class="blocs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div class="ressource">Ordre du jour<b>Session extraordinaire</b><span>1 place, à ouvrir (5)</span></div>
+  <div class="ressource">Popularité<b class="chiffre">50 % <span class="secondaire">± 3</span></b><span>projection du modèle</span></div>
+  <div class="avancer"><button>Mois suivant</button><button class="principal">Jusqu'au prochain événement ▸</button></div>
+</header>
+<nav class="nav" aria-label="Écrans"><a>Tableau de bord</a><a>Carte</a><a class="actif" aria-current="page">Atelier de loi</a><a>Parlement</a><a>Arbres</a><a>Journal</a><a>Agenda</a></nav>
+<main class="page">
+  <div class="zone pile">
+    <h1>Session extraordinaire de juillet : un texte court <span class="repere">1</span></h1>
+    <p>Deux textes sont prêts. Ils ont une enveloppe comparable et le même mode de financement ; leurs orientations diffèrent. Vous pouvez en ouvrir un, comparer, ou n'en déposer aucun.</p>
+    <div class="grille2">
+      <div class="choix" style="border-style:dashed"><h2>Texte A · ⟨emplacement réservé⟩</h2>
+        <p class="petit">Intitulé, levier et enveloppe : choisis par game-designer-systemes et neutralite (design.md §11.5). Exemple de la spec : hausse de l'investissement public financée par la dette.</p>
+        <div class="cout" style="flex-direction:column;align-items:flex-start"><span class="terme"><b>Capital politique</b> 5 (session) + 4 (texte) + rejet prévu ⟨a⟩</span><span class="terme"><b>Capacité</b> ⟨0 à 4⟩ points</span><span class="terme"><b>Ordre du jour</b> la place de la session extraordinaire</span><span class="terme"><b>Solde public à 1 an</b> ⟨médiane⟩ (bande ⟨…⟩)</span></div>
+        <p><button>Ouvrir dans l'atelier</button></p></div>
+      <div class="choix" style="border-style:dashed"><h2>Texte B · ⟨emplacement réservé⟩</h2>
+        <p class="petit">Exemple de la spec : baisse des cotisations patronales au voisinage du SMIC financée par la dette. Rejet prévu à moins de 2 points de celui du texte A dans l'état initial (test sur l'état de départ).</p>
+        <div class="cout" style="flex-direction:column;align-items:flex-start"><span class="terme"><b>Capital politique</b> 5 (session) + 4 (texte) + rejet prévu ⟨b⟩</span><span class="terme"><b>Capacité</b> ⟨0 à 4⟩ points</span><span class="terme"><b>Ordre du jour</b> la place de la session extraordinaire</span><span class="terme"><b>Solde public à 1 an</b> ⟨médiane⟩ (bande ⟨…⟩)</span></div>
+        <p><button>Ouvrir dans l'atelier</button></p></div>
+    </div>
+    <p class="secondaire">Ordre des deux cartes : fixé une fois pour toutes par neutralite (par exemple alphabétique de l'intitulé) ; même gabarit, même largeur. <span class="repere">2</span></p>
+    <p><button>Ne rien déposer cette session</button></p>
+  </div>
+  <aside class="carnet" aria-labelledby="t-carnet">
+    <h2 id="t-carnet">Carnet · Budget 2028</h2>
+    <p class="question">Deux textes courts sont prêts. Lequel correspond à ce que vous voulez changer d'abord ?</p>
+    <p class="secondaire">Ouvrir un texte ne vous engage à rien.</p>
+    <ol><li>Lequel correspond… ?</li><li>Sans rien changer, où en seraient le solde et la dette dans un an ?</li><li>Que change ce texte, le jour où il s'applique ?</li><li>Et une fois que les ménages et les entreprises auront réagi ?</li><li>Ce texte est financé par la dette : où le verrez-vous ?</li><li>Que vous coûte ce texte, et que vous restera-t-il ?</li></ol>
+    <div class="actions"><button>Passer cette question</button><button>Masquer le carnet</button></div>
+  </aside>
+</main>
+<div class="notes"><b>Repères</b><ol>
+<li>Les deux textes sont des emplacements ; rien dans le parcours ni dans le tutoriel ne dépend de leur contenu, sauf la question 5 (financement par la dette), commune aux deux par construction (§11.5).</li>
+<li>Bandeaux complets dès l'affichage, les deux options étant prévues pendant l'avance du mois (comme une carte de décret). Télémétrie : <code>bandeau_affiche</code> pour chaque texte ouvert ; <code>action_validee</code> (actions <code>session_extraordinaire</code> puis <code>deposer_texte</code>).</li>
+</ol></div>
+</body>
+</html>

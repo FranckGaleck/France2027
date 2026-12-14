@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>06 Atelier de loi, étape 1 « Partir de la base » — maquette J1</title><link rel="stylesheet" href="maquettes.css"></head>
+<body>
+<div class="maquette"><span>Maquette basse fidélité · J1-A5 · 06 Atelier de loi, étape 1 « Partir de la base » (septembre 2027, mois 4)</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
+<header class="barre" aria-label="Situation et avance du temps">
+  <div class="date">Septembre 2027 <small>Mois 4 sur 12 · budget (cadrage)</small></div>
+  <div class="ressource">Capital politique<b class="chiffre">52 / 100</b></div>
+  <div class="ressource">Capacité administrative<span class="blocs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>10 libres sur 10</span></div>
+  <div class="ressource">Ordre du jour<b>Cadrage budgétaire</b><span>pas de séance en septembre</span></div>
+  <div class="ressource">Popularité<b class="chiffre">46 % <span class="secondaire">± 3</span></b><span>projection du modèle</span></div>
+  <div class="avancer"><button>Mois suivant</button><button class="principal">Jusqu'au prochain événement ▸</button></div>
+</header>
+<nav class="nav" aria-label="Écrans"><a>Tableau de bord</a><a>Carte</a><a class="actif" aria-current="page">Atelier de loi</a><a>Parlement</a><a>Arbres</a><a>Journal</a><a>Agenda</a></nav>
+<main class="page">
+  <div class="zone">
+    <h1>Texte budgétaire 2028 <span class="secondaire" style="font-size:13px;font-weight:400">· brouillon · dépôt possible en octobre</span></h1>
+    <div class="etapes" role="tablist" aria-label="Étapes de l'atelier"><span class="actif" role="tab" aria-selected="true">1. Partir de la base</span><span role="tab">2. Composer</span><span role="tab">3. Prévoir</span><span role="tab">4. Peser</span><span role="tab">5. Déposer</span></div>
+    <div class="resume">La France « à règles inchangées » : ce que donne 2028 si vous ne changez aucun levier. Calcul fait pendant l'avance du mois. <span class="repere">1</span></div>
+    <table>
+      <caption class="secondaire" style="text-align:left;caption-side:top;padding-bottom:4px">Médiane des 30 conseillers, avec la bande où tombent 8 prévisions sur 10. <span class="etat prevu">prévu</span></caption>
+      <thead><tr><th scope="col">Indicateur</th><th class="n" scope="col">À 1 an (2028)</th><th class="n" scope="col">À 3 ans (2030)</th><th class="n" scope="col">À 10 ans (2037)</th><th scope="col"></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Solde public, % du PIB</th><td class="n">−5,0 <span class="secondaire">(−5,6 à −4,4)</span></td><td class="n">−4,6 <span class="secondaire">(−6,0 à −3,4)</span></td><td class="n">−4 <span class="secondaire">(−7 à −2)</span></td><td><button>Pourquoi ?</button></td></tr>
+        <tr><th scope="row">Dette publique, % du PIB</th><td class="n">119 <span class="secondaire">(118 à 120)</span></td><td class="n">124 <span class="secondaire">(120 à 128)</span></td><td class="n">135 <span class="secondaire">(120 à 150)</span></td><td><button>Pourquoi ?</button></td></tr>
+        <tr><th scope="row">Prime de risque, points</th><td class="n">0,8 <span class="secondaire">(0,6 à 1,0)</span></td><td class="n">0,9 <span class="secondaire">(0,5 à 1,4)</span></td><td class="n">1,0 <span class="secondaire">(0,4 à 2,0)</span></td><td><button>Pourquoi ?</button></td></tr>
+      </tbody>
+    </table>
+    <p class="secondaire">Plus l'horizon est lointain, plus la bande est large : les chiffres à 10 ans sont arrondis en conséquence. <span class="repere">2</span></p>
+    <div class="grille2" style="margin-top:10px">
+      <section aria-labelledby="t-prio"><h2 id="t-prio">Vos priorités notées (2 ou 3) <span class="repere">3</span></h2>
+        <ul class="petit" style="padding-left:16px"><li>Investissement public</li><li>Allègements de cotisations</li></ul>
+        <button>Noter un levier comme priorité</button></section>
+      <section aria-labelledby="t-avis0"><h2 id="t-avis0">Premiers avis sur la base</h2>
+        <p class="petit">Trois centres d'études fictifs commentent la base : <a href="#">lire les avis</a>. Mêmes chiffres, trois grilles de lecture.</p>
+        <p class="note-r1">Barème de l'impôt sur le revenu et prélèvement forfaitaire unique : leviers en cours de validation dans cette version. <span class="repere">4</span></p></section>
+    </div>
+  </div>
+  <aside class="carnet" aria-labelledby="t-carnet">
+    <h2 id="t-carnet">Carnet · Budget 2028</h2>
+    <p class="question">Sans rien changer, où en serait le pays en 2028 ? Qu'est-ce qui vous paraît prioritaire ?</p>
+    <ol><li class="fait">Sans rien changer, où en serait le pays… ?</li><li>Qu'est-ce que l'administration peut mettre en place en même temps ?</li><li>Quel nœud de l'arbre commun vous servirait d'ici un an ?</li><li>(rappel, une fois, si aucune étude n'est lancée) Une question de vos conseillers mérite-t-elle une étude ?</li></ol>
+    <div class="actions"><button>Passer cette question</button><button>Masquer le carnet</button></div>
+  </aside>
+</main>
+<div class="notes"><b>Repères</b><ol>
+<li>Étape 1, lecture seule, prête à l'ouverture (design.md §6.4.2). Onglets, pas un assistant : chaque étape reste accessible.</li>
+<li>Règle de précision (j1-chiffres.md §4) : le pas d'arrondi suit la largeur de la bande ; les colonnes à 10 ans sont moins précises.</li>
+<li>Priorités notées : brouillon du joueur, conservé d'un mois à l'autre, sans effet dans le moteur.</li>
+<li>Condition §11.4 : mention descriptive, la même quel que soit le sens envisagé.</li>
+</ol></div>
+</body>
+</html>

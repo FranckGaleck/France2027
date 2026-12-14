@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>22 Pause « étude rendue » — maquette J1</title><link rel="stylesheet" href="maquettes.css"></head>
+<body>
+<div class="maquette"><span>Maquette basse fidélité · J1-A5 · 22 Pause automatique « étude rendue » (février 2028, mois 9, non guidé) et panneau des études</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
+<header class="barre" aria-label="Situation et avance du temps">
+  <div class="date">Février 2028 <small>Mois 9 sur 12 · mois creux</small></div>
+  <div class="ressource">Capital politique<b class="chiffre">31 / 100</b></div>
+  <div class="ressource">Capacité administrative<span class="blocs"><i class="occupe"></i><i class="occupe"></i><i class="prep"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div class="ressource">Ordre du jour<b>1 texte en navette</b><span>1 place libre</span></div>
+  <div class="ressource">Popularité<b class="chiffre">40 % <span class="secondaire">± 3</span></b><span>projection du modèle</span></div>
+  <div class="avancer"><button>Mois suivant</button><button class="principal">Jusqu'au prochain événement ▸</button></div>
+</header>
+<nav class="nav" aria-label="Écrans"><a class="actif" aria-current="page">Tableau de bord</a><a>Carte</a><a>Atelier de loi</a><a>Parlement</a><a>Arbres</a><a>Journal</a><a>Agenda</a></nav>
+<main class="page sans-carnet">
+  <div class="pile">
+    <div class="pause" role="status" aria-labelledby="t-pause"><span class="icone" aria-hidden="true"><b>II</b></span>
+      <div style="flex:1"><h2 id="t-pause" style="margin:0">Pause : étude rendue <span class="repere">1</span></h2>
+      <p class="secondaire" style="margin:0">Lancée en août 2027 : « ⟨question choisie par le joueur⟩ ». Les fourchettes de vos conseillers sont mises à jour.</p></div>
+      <button>Voir le résultat</button><button>Régler les pauses</button></div>
+    <div class="grille2" style="grid-template-columns: 1.3fr 1fr;">
+      <section class="zone" aria-labelledby="t-res"><h2 id="t-res">Résultat de l'étude <span class="repere">2</span></h2>
+        <p>Paramètre étudié : <b>⟨paramètre⟩</b> · registre ⟨id⟩ · <a href="#">fiche de mécanisme</a></p>
+        <table>
+          <thead><tr><th scope="col"></th><th scope="col" style="width:55%">Fourchette des conseillers</th><th class="n" scope="col">Médiane et bande</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Avant l'étude</th><td><div class="axe" aria-hidden="true"><span class="bd" style="left:10%;width:70%"></span><span class="md" style="left:45%"></span></div></td><td class="n">0,9 <span class="secondaire">(0,4 à 1,4)</span></td></tr>
+            <tr><th scope="row">Après l'étude</th><td><div class="axe" aria-hidden="true"><span class="bd" style="left:40%;width:35%"></span><span class="md" style="left:58%"></span></div></td><td class="n">1,1 <span class="secondaire">(0,8 à 1,3)</span></td></tr>
+          </tbody>
+        </table>
+        <p class="secondaire">La fourchette s'est resserrée et déplacée vers le haut. Ce n'est pas la valeur du monde : c'est ce que vos conseillers en savent désormais. La valeur du monde n'apparaît qu'à la révélation.</p>
+        <p class="secondaire">Prévisions concernées : les textes et décrets prévus après aujourd'hui utilisent la nouvelle fourchette ; une prévision faite avant reste affichée avec la mention « prévision d'une version précédente ».</p>
+      </section>
+      <section class="zone pile" aria-labelledby="t-etu"><h2 id="t-etu">Études <span class="repere">3</span></h2>
+        <p class="petit">Une étude à la fois (deux avec C1). Délai : 6 mois (3 avec C1). Aucun capital politique ; dépense de l'étude passée par le moteur.</p>
+        <table class="petit"><tbody>
+          <tr><th scope="row">Rendues</th><td>⟨question⟩ · février 2028</td></tr>
+          <tr><th scope="row">En cours</th><td>aucune</td></tr>
+          <tr><th scope="row">Lancer maintenant</th><td>résultat en août 2028 (indice 14), après le bilan de mai</td></tr>
+        </tbody></table>
+        <div class="cout" style="flex-direction:column;align-items:flex-start"><span class="terme"><b>Capital politique</b> 0</span><span class="terme"><b>Études simultanées</b> 1 sur 1</span><span class="terme"><b>Dépense</b> ⟨montant⟩ <span class="etat mecanique">effet mécanique, avant comportements</span></span></div>
+        <p><button>Choisir une question…</button></p>
+      </section>
+    </div>
+  </div>
+</main>
+<div class="notes"><b>Repères</b><ol>
+<li>Motif de pause <code>etude_rendue</code> (design.md §2, A6b) : au premier écran du mois de jeu k + D + 1 pour une étude lancée à l'indice k. Télémétrie : <code>pause_auto</code> (motif <code>etude_rendue</code>). Une étude rendue à l'indice 12 n'ouvre pas de pause : elle s'affiche dans le bilan (écran 2), « rendue à l'ouverture du bilan ».</li>
+<li>Résultat = déplacement de la fourchette des conseillers (avant, après), jamais la valeur du monde caché (JEU-001, règle d'aveuglement). Mots neutres : « resserrée », « déplacée vers le haut / le bas ».</li>
+<li>Panneau des études, aussi ouvert depuis l'écran des arbres et depuis le niveau 2 de « Pourquoi ce chiffre ? » (« commander une étude sur ce paramètre ») ; le jeu ne propose aucune question par défaut. Télémétrie : <code>bandeau_affiche</code>, <code>cout_affiche</code>, <code>action_validee</code> (action <code>lancer_etude</code>).</li>
+</ol></div>
+</body>
+</html>

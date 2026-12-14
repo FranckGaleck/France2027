@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>11 Atelier de loi, étape 5 « Déposer » — maquette J1</title><link rel="stylesheet" href="maquettes.css"></head>
+<body>
+<div class="maquette"><span>Maquette basse fidélité · J1-A5 · 11 Atelier de loi, étape 5 « Déposer » et ses deux variantes (prévision périmée, ressource manquante)</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
+<header class="barre" aria-label="Situation et avance du temps">
+  <div class="date">Octobre 2027 <small>Mois 5 sur 12 · budget et résultats</small></div>
+  <div class="ressource">Capital politique<b class="chiffre">47 / 100</b></div>
+  <div class="ressource">Capacité administrative<span class="blocs"><i class="prep"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div class="ressource">Ordre du jour<b>Budget : place réservée</b></div>
+  <div class="ressource">Popularité<b class="chiffre">44 % <span class="secondaire">± 3</span></b><span>projection du modèle</span></div>
+  <div class="avancer"><button>Mois suivant</button><button class="principal">Jusqu'au prochain événement ▸</button></div>
+</header>
+<nav class="nav" aria-label="Écrans"><a>Tableau de bord</a><a>Carte</a><a class="actif" aria-current="page">Atelier de loi</a><a>Parlement</a><a>Arbres</a><a>Journal</a><a>Agenda</a></nav>
+<main class="page">
+  <div class="pile">
+    <div class="zone">
+      <h1>Texte budgétaire 2028 <span class="secondaire" style="font-size:13px;font-weight:400">· version 2 · prévue</span></h1>
+      <div class="etapes" role="tablist"><span role="tab">1. Partir de la base <span class="ok">✓</span></span><span role="tab">2. Composer <span class="ok">✓</span></span><span role="tab">3. Prévoir <span class="ok">✓</span></span><span role="tab">4. Peser <span class="ok">✓</span></span><span class="actif" role="tab" aria-selected="true">5. Déposer</span></div>
+      <h2>Ce que contient le texte</h2>
+      <ul class="petit" style="padding-left:16px"><li>Allègements de cotisations patronales : étendus jusqu'à ⟨seuil proposé⟩</li><li>TVA, taux normal : t + 0,3 point</li></ul>
+      <h2>Ce que vous payez en le déposant <span class="repere">1</span></h2>
+      <div class="cout" role="region" aria-label="Bandeau de coût complet">
+        <span class="terme"><b>Capital politique</b> 13 (dont rejet prévu 13)</span>
+        <span class="terme"><b>Capacité</b> 0 point</span>
+        <span class="terme"><b>Ordre du jour</b> place réservée au budget, jusqu'en décembre</span>
+        <span class="terme"><b>Solde public à 1 an</b> +1,4 Md€ (bande −0,2 à +3,0)</span>
+      </div>
+      <p class="secondaire">Après le dépôt : capital politique 47 → 34. Calendrier : examen en novembre, vote ou 49.3 en décembre, entrée en vigueur au 1er janvier 2028.</p>
+      <p><button class="principal focus">Déposer le texte budgétaire</button> <button>Revenir à « Composer »</button> <span class="repere">2</span></p>
+    </div>
+    <div class="grille2">
+      <section class="zone" aria-labelledby="t-var1"><h2 id="t-var1">Variante A · le texte a changé depuis la prévision <span class="repere">3</span></h2>
+        <div class="cout"><span class="terme"><b>Capital politique</b> <i class="secondaire">13 (dont rejet prévu 13)</i> <span class="etat perime">prévision d'une version précédente</span></span><span class="terme"><b>Solde public à 1 an</b> <i class="secondaire">+1,4 Md€ (−0,2 à +3,0)</i> <span class="etat perime">prévision d'une version précédente</span></span></div>
+        <p style="margin-top:6px"><button disabled>Déposer le texte budgétaire</button> <span class="secondaire">Déposer : après la prévision de la version 3.</span> <button>Prévoir maintenant</button></p></section>
+      <section class="zone" aria-labelledby="t-var2"><h2 id="t-var2">Variante B · une ressource manque <span class="repere">4</span></h2>
+        <div class="cout"><span class="terme manque"><b>Capital politique</b> 21 demandés, 17 disponibles : il manque 4</span><span class="terme"><b>Capacité</b> 0 point</span></div>
+        <p class="petit" style="margin-top:6px">Au rythme actuel (+2 par mois), possible en décembre 2027. Autres pistes : réduire le rejet prévu en modifiant le texte (voir « Pourquoi ce chiffre ? » sur le terme).</p>
+        <p><button disabled>Déposer le texte budgétaire</button> <span class="secondaire">Déposer : capital politique insuffisant.</span></p></section>
+    </div>
+  </div>
+  <aside class="carnet" aria-labelledby="t-carnet">
+    <h2 id="t-carnet">Carnet · Budget 2028</h2>
+    <p class="question">Êtes-vous prêt à payer ce que dit le bandeau ? Que vous restera-t-il pour la suite de l'année ?</p>
+    <p class="secondaire">Ne pas déposer ce mois-ci est aussi un choix : l'agenda dit ce qui se passe alors.</p>
+    <ol><li class="fait">Le trimestre publié… ?</li><li class="fait">Quels leviers… ?</li><li class="fait">Combien… ?</li><li class="fait">Qui paie cette mesure ?</li><li class="fait">Les centres d'études… ?</li><li>Êtes-vous prêt à payer… ?</li><li>Combien de voix… ?</li></ol>
+    <div class="actions"><button>Passer cette question</button><button>Masquer le carnet</button></div>
+  </aside>
+</main>
+<div class="notes"><b>Repères</b><ol>
+<li>Bandeau complet = coût payé (design.md §6.4.2, « Coût affiché = coût payé »). Télémétrie : <code>bandeau_affiche</code> et <code>cout_affiche</code> à l'affichage, <code>action_validee</code> (action <code>deposer_texte</code>, même <code>empreinte_lot</code>) au clic.</li>
+<li>« Déposer » n'est actif que si la prévision est complète et porte sur le texte affiché.</li>
+<li>Péremption : chiffres en italique, gris de texte secondaire (contraste 8:1, jamais le gris des contrôles inactifs), mention « prévision d'une version précédente ».</li>
+<li>Ressource manquante : le bandeau dit ce qui manque, combien, et la prochaine date possible (§6.4.4). Télémétrie : <code>ressources_manquantes</code> non vide (action bloquée si aucun <code>action_validee</code> ce mois-ci, P9). Teinte d'attention + icône + texte.</li>
+</ol></div>
+</body>
+</html>

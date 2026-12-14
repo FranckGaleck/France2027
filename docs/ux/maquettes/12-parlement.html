@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>12 Parlement — maquette J1</title><link rel="stylesheet" href="maquettes.css"></head>
+<body>
+<div class="maquette"><span>Maquette basse fidélité · J1-A5 · 12 Parlement : décompte prévu, demandes des groupes, voie du 49.3 (novembre 2027, mois 6)</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
+<header class="barre" aria-label="Situation et avance du temps">
+  <div class="date">Novembre 2027 <small>Mois 6 sur 12 · budget</small></div>
+  <div class="ressource">Capital politique<b class="chiffre">36 / 100</b></div>
+  <div class="ressource">Capacité administrative<span class="blocs"><i class="prep"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div class="ressource">Ordre du jour<b>Budget en examen</b><span>session ordinaire : 2 places libres</span></div>
+  <div class="ressource">Popularité<b class="chiffre">42 % <span class="secondaire">± 3</span></b><span>projection du modèle</span></div>
+  <div class="avancer"><button>Mois suivant</button><button class="principal">Jusqu'au prochain événement ▸</button></div>
+</header>
+<nav class="nav" aria-label="Écrans"><a>Tableau de bord</a><a>Carte</a><a>Atelier de loi</a><a class="actif" aria-current="page">Parlement</a><a>Arbres</a><a>Journal</a><a>Agenda</a></nav>
+<main class="page">
+  <div class="pile">
+    <div class="resume">Texte budgétaire 2028, en examen. Décompte prévu : sous la majorité, bande comprise. Trois demandes de groupes en attente. <span class="repere">1</span></div>
+    <p class="secondaire">Procédure : Dépôt ✓ (octobre) › <b>Examen (novembre)</b> › Vote ou 49.3 (décembre) › Conseil constitutionnel › Promulgation › En vigueur au 1er janvier</p>
+    <div class="grille2" style="grid-template-columns: 1fr 1.2fr;">
+      <section class="zone" aria-labelledby="t-dec">
+        <h2 id="t-dec">Décompte prévu <span class="repere">2</span></h2>
+        <svg viewBox="0 0 360 190" width="100%" role="img" aria-label="Hémicycle : voix pour prévues, 271, sous la ligne de majorité ; détail dans le tableau">
+          <g fill="none" stroke-width="34">
+            <path d="M 30 175 A 150 150 0 0 1 165.9 25.7" stroke="#4c276e"/>
+            <path d="M 165.9 25.7 A 150 150 0 0 1 330 175" stroke="#d9cde6"/>
+          </g>
+          <line x1="180" y1="8" x2="180" y2="60" stroke="#14181d" stroke-dasharray="3 2"/>
+          <text x="186" y="18" font-size="11" fill="#14181d">majorité</text>
+        </svg>
+        <table><tbody>
+          <tr><th scope="row">Pour</th><td class="n">271 <span class="secondaire">(258 à 284)</span></td></tr>
+          <tr><th scope="row">Majorité absolue des exprimés</th><td class="n">⟨n⟩ selon la participation</td></tr>
+          <tr><th scope="row">Contre</th><td class="n">262 <span class="secondaire">(249 à 275)</span></td></tr>
+        </tbody></table>
+        <p class="secondaire">Les groupes sont désignés par leur parti fictif, une seule couleur pour tous ; « pour » en aplat foncé, « incertain ou contre » en clair, et toujours en texte.</p>
+        <div class="zone" style="margin-top:6px"><h3>Voie du 49.3 en décembre <span class="repere">3</span></h3>
+          <p class="petit">Coût : 15 points de capital politique · Risque de censure estimé : 22 % <span class="secondaire">(9 à 38)</span> <span class="etat prevu">prévu</span>. Affiché, jamais imposé.</p></div>
+      </section>
+      <section class="zone" aria-labelledby="t-dem">
+        <h2 id="t-dem">Demandes des groupes <span class="repere">4</span></h2>
+        <table>
+          <thead><tr><th scope="col">Groupe</th><th scope="col">Demande (modification de levier)</th><th scope="col">Effet prévu</th><th scope="col"></th></tr></thead>
+          <tbody>
+            <tr><td><span class="parti"></span>Groupe C</td><td>Ramener la hausse de TVA à +0,1 point</td><td class="petit">Solde à 1 an −0,9 Md€ (−1,3 à −0,5) · voix +18 (12 à 24)</td><td><button>Accepter</button><br><button>Refuser</button></td></tr>
+            <tr><td><span class="parti"></span>Groupe E</td><td>Investissement public : +1,0 Md€</td><td class="petit">Solde à 1 an −0,8 Md€ (−1,0 à −0,6) · voix +9 (5 à 13)</td><td><button>Accepter</button><br><button>Refuser</button></td></tr>
+            <tr><td><span class="parti"></span>Groupe B</td><td colspan="2" class="petit">Rallier sans concession : 6 points de capital politique · voix +14 (10 à 18)</td><td><button>Rallier</button></td></tr>
+          </tbody>
+        </table>
+        <p class="secondaire">Accepter une demande modifie le texte : la prévision est relancée avant la mise à jour du décompte. Chaque demande a déjà été prévue pendant l'avance du mois.</p>
+      </section>
+    </div>
+  </div>
+  <aside class="carnet" aria-labelledby="t-carnet">
+    <h2 id="t-carnet">Carnet · Budget 2028</h2>
+    <p class="question">Les groupes ont des demandes : lesquelles acceptez-vous, et à quel prix ?</p>
+    <p class="secondaire">Une concession coûte dans le budget ; un ralliement sans concession coûte du capital politique.</p>
+    <ol><li>Les groupes ont des demandes… ?</li><li>Une carte de décret : que coûte chaque option ?</li><li>Comment l'opinion a-t-elle réagi à l'annonce du budget ?</li></ol>
+    <div class="actions"><button>Passer cette question</button><button>Masquer le carnet</button></div>
+  </aside>
+</main>
+<div class="notes"><b>Repères</b><ol>
+<li>Résumé en une ligne ; étapes de la procédure (règles de <code>rules/institutions/</code>).</li>
+<li>Décompte prévu avec sa bande ; l'hémicycle double le tableau, jamais l'inverse. Aucun groupe n'a de teinte propre (palette.md §4).</li>
+<li>49.3 : coût de <code>params/jeu/</code> et risque de censure avec bande, montrés dès que le décompte reste sous la majorité.</li>
+<li>Chaque demande : un levier, son coût en euros et ses voix prévus (avec bande) ; bandeau de coût complet au focus. Télémétrie : <code>bandeau_affiche</code> puis <code>action_validee</code> (actions <code>accepter_demande</code>, <code>rallier_groupe</code>).</li>
+</ol></div>
+</body>
+</html>

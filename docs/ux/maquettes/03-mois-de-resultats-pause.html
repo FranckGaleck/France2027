@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>03 Mois de résultats et pause automatique — maquette J1</title><link rel="stylesheet" href="maquettes.css"></head>
+<body>
+<div class="maquette"><span>Maquette basse fidélité · J1-A5 · 03 Arrivée sur un mois de résultats, pause automatique (octobre 2027, mois 5)</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
+<header class="barre" aria-label="Situation et avance du temps">
+  <div class="date">Octobre 2027 <small>Mois 5 sur 12 · budget et résultats</small></div>
+  <div class="ressource">Capital politique<b class="chiffre">47 / 100</b><span>+2 ce mois (popularité 44 %)</span></div>
+  <div class="ressource">Capacité administrative<span class="blocs"><i class="prep"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>1 en préparation (C1, prêt en décembre)</span></div>
+  <div class="ressource">Ordre du jour<b>Budget : place réservée</b><span>session ordinaire : 2 places libres</span></div>
+  <div class="ressource">Popularité<b class="chiffre">44 % <span class="secondaire">± 3</span></b><span>projection du modèle</span></div>
+  <div class="avancer"><button>Mois suivant</button><button class="principal">Jusqu'au prochain événement ▸</button></div>
+</header>
+<nav class="nav" aria-label="Écrans"><a class="actif" aria-current="page">Tableau de bord</a><a>Carte</a><a>Atelier de loi</a><a>Parlement</a><a>Arbres</a><a>Journal</a><a>Agenda</a></nav>
+<main class="page">
+  <div class="pile">
+    <div class="pause" role="status" aria-labelledby="t-pause"><span class="icone" aria-hidden="true"><b>II</b></span>
+      <div style="flex:1"><h2 id="t-pause" style="margin:0">Pause : publication du 3e trimestre 2027 <span class="repere">1</span></h2>
+      <p class="secondaire" style="margin:0">Le trimestre publié remplace l'estimation provisoire. Arrêt réglable dans « Pauses automatiques ».</p></div>
+      <button>Voir ce qui a changé</button><button>Régler les pauses</button></div>
+    <div class="resume">Octobre 2027 : un indicateur publié sort de la bande prévue en juillet (croissance, au-dessous). Le texte budgétaire est à déposer ce mois-ci.</div>
+    <section aria-labelledby="t-chg">
+      <h2 id="t-chg">Ce qui a changé : au plus trois indicateurs <span class="repere">2</span></h2>
+      <div class="grille3">
+        <div class="tuile horsbande"><div class="nom">Croissance du PIB</div><div class="secondaire">3e trimestre 2027, sur un trimestre</div><div class="valeur">+0,0 %</div><span class="etat publie">publié (1re estimation)</span>
+          <div class="axe" aria-hidden="true"><span class="bd" style="left:40%;width:40%"></span><span class="md" style="left:59%"></span><span class="reel" style="left:22%"></span></div>
+          <div class="bande">prévu en juillet : +0,3 (bande +0,1 à +0,5)</div>
+          <div class="pied"><span class="marque-hb">hors de la bande prévue, au-dessous</span><button class="focus">Pourquoi ?</button></div></div>
+        <div class="tuile"><div class="nom">Taux de chômage</div><div class="secondaire">3e trimestre 2027</div><div class="valeur">7,6 %</div><span class="etat publie">publié (1re estimation)</span>
+          <div class="axe" aria-hidden="true"><span class="bd" style="left:30%;width:40%"></span><span class="md" style="left:49%"></span><span class="reel" style="left:56%"></span></div>
+          <div class="bande">prévu en juillet : 7,5 (bande 7,3 à 7,8)</div>
+          <div class="pied"><span class="secondaire">dans la bande prévue</span><button>Pourquoi ?</button></div></div>
+        <div class="tuile"><div class="nom">Croissance du PIB</div><div class="secondaire">2e trimestre 2027, révision</div><div class="valeur">+0,1 %</div><span class="etat publie">publié (révisé, 2e estimation)</span>
+          <div class="bande">1re estimation en juillet : +0,2</div>
+          <div class="pied"><span class="secondaire">révision de −0,1 point</span><button>Pourquoi ?</button></div></div>
+      </div>
+      <p class="secondaire">▼ ▲ marquent le sens, jamais un jugement. Le contour et la mention « hors de la bande » sont les mêmes au-dessus et au-dessous. <span class="repere">3</span></p>
+    </section>
+    <div class="grille2">
+      <section class="zone"><h2>Agenda</h2><table><tbody>
+        <tr><th scope="row">Octobre</th><td>Déposer le texte budgétaire · Demandes des groupes</td></tr>
+        <tr><th scope="row">Novembre</th><td>Examen du texte budgétaire · Carte de décret attendue</td></tr>
+        <tr><th scope="row">Décembre</th><td>Vote ou 49.3 · SMIC au 1er janvier · C1 prêt</td></tr></tbody></table></section>
+      <section class="zone"><h2>Avancer d'un mois <span class="repere">4</span></h2>
+        <p>Pendant le calcul : <span class="etat encours">calcul de novembre en cours</span> · la barre reste lisible, les commandes sont suspendues.</p>
+        <p class="secondaire">Fin de mois : résumé en une ligne, par exemple « capital politique +2 (popularité 44 %) ».</p></section>
+    </div>
+  </div>
+  <aside class="carnet" aria-labelledby="t-carnet">
+    <h2 id="t-carnet">Carnet · Budget 2028</h2>
+    <p class="question">Le trimestre publié s'écarte-t-il de ce que prévoyaient vos conseillers ? Pourquoi ?</p>
+    <p class="secondaire">Chaque chiffre a un bouton « Pourquoi ? ».</p>
+    <ol><li>Le trimestre publié s'écarte-t-il… ?</li><li>Quels leviers voulez-vous changer pour 2028 ?</li><li>Combien ce budget vous coûtera-t-il en crédit politique ?</li><li>Qui paie cette mesure ?</li><li>Les centres d'études lisent-ils ces chiffres de la même façon ?</li><li>Êtes-vous prêt à payer ce que dit le bandeau ?</li><li>Combien de voix ce texte a-t-il aujourd'hui ?</li></ol>
+    <div class="actions"><button>Passer cette question</button><button>Masquer le carnet</button></div>
+  </aside>
+</main>
+<div class="notes"><b>Repères</b><ol>
+<li>Pause automatique : bandeau non modal en tête, le focus clavier y est placé ; motifs du §2 (publication, décret, étape parlementaire, crise, fin de mise en œuvre, nœud prêt, étude rendue). Télémétrie : <code>pause_auto</code> (motif <code>publication</code>).</li>
+<li>Indicateurs qui ont bougé au-delà de leur bande, puis révisions. Télémétrie : <code>indicateur_hors_bande</code> pour la tuile marquée.</li>
+<li>Repère du réel (triangle) placé sur la bande de la prévision d'origine (butées), médiane en trait ; jamais de rouge ou de vert.</li>
+<li>Avancer : cible 1 s, défaut au-delà de 3 s (design.md §6.4.3). <code>mois_quitte</code> (mode <code>mois_suivant</code> ou <code>prochain_evenement</code>) puis <code>mois_affiche</code>.</li>
+</ol></div>
+</body>
+</html>

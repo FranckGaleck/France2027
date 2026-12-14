@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>13 Carte de décret — maquette J1</title><link rel="stylesheet" href="maquettes.css"></head>
+<body>
+<div class="maquette"><span>Maquette basse fidélité · J1-A5 · 13 Carte de décret, une option par colonne, bandeau complet pour chacune</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
+<header class="barre" aria-label="Situation et avance du temps">
+  <div class="date">Novembre 2027 <small>Mois 6 sur 12 · budget</small></div>
+  <div class="ressource">Capital politique<b class="chiffre">36 / 100</b></div>
+  <div class="ressource">Capacité administrative<span class="blocs"><i class="prep"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div class="ressource">Ordre du jour<b>Budget en examen</b></div>
+  <div class="ressource">Popularité<b class="chiffre">42 % <span class="secondaire">± 3</span></b><span>projection du modèle</span></div>
+  <div class="avancer"><button disabled>Mois suivant</button><button disabled>Jusqu'au prochain événement ▸</button></div>
+</header>
+<main class="page">
+  <div class="zone pile" role="dialog" aria-labelledby="t-dec" aria-describedby="d-dec">
+    <p class="secondaire">Pause : carte de décret · <span class="repere">1</span></p>
+    <h1 id="t-dec">Aides au logement : revalorisation annuelle</h1>
+    <p id="d-dec">Décision à prendre ce mois-ci. Chaque option est déjà prévue par vos conseillers ; son effet passe par le moteur.</p>
+    <div class="grille3">
+      <div class="choix"><h3>Gel</h3>
+        <p class="petit">Montants inchangés en 2028.</p>
+        <div class="cout" style="flex-direction:column;align-items:flex-start"><span class="terme"><b>Capital politique</b> 6 (dont rejet prévu 6)</span><span class="terme"><b>Capacité</b> 0 point</span><span class="terme"><b>Solde public à 1 an</b> +0,4 Md€ (+0,3 à +0,5)</span></div>
+        <p class="petit">Perdent le plus : locataires du parc privé modestes (−110 €/an, −130 à −90).<br>Gagnent le plus : aucun segment au-delà de +10 €/an.</p>
+        <button>Choisir le gel</button></div>
+      <div class="choix"><h3>Indexation</h3>
+        <p class="petit">Montants indexés selon la règle en vigueur.</p>
+        <div class="cout" style="flex-direction:column;align-items:flex-start"><span class="terme"><b>Capital politique</b> 0 (dont rejet prévu 0)</span><span class="terme"><b>Capacité</b> 0 point</span><span class="terme"><b>Solde public à 1 an</b> 0 Md€ (référence)</span></div>
+        <p class="petit">Option de référence de la base : aucun écart.</p>
+        <button>Choisir l’indexation</button></div>
+      <div class="choix"><h3>Revalorisation au-delà de l'indexation</h3>
+        <p class="petit">+⟨x⟩ % au-delà de la règle.</p>
+        <div class="cout" style="flex-direction:column;align-items:flex-start"><span class="terme"><b>Capital politique</b> 1 (dont rejet prévu 1)</span><span class="terme"><b>Capacité</b> 0 point</span><span class="terme"><b>Solde public à 1 an</b> −0,5 Md€ (−0,6 à −0,4)</span></div>
+        <p class="petit">Gagnent le plus : locataires du parc privé modestes (+120 €/an, +90 à +140).<br>Loyers : capture partielle, +⟨y⟩ % (bande) <button>Pourquoi ?</button></p>
+        <button>Choisir la revalorisation</button></div>
+    </div>
+    <p class="secondaire">Options dans l’ordre de la carte (du montant le plus bas au plus haut) ; aucune option n'est présélectionnée par le jeu. <span class="repere">2</span></p>
+  </div>
+  <aside class="carnet" aria-labelledby="t-carnet">
+    <h2 id="t-carnet">Carnet · Budget 2028</h2>
+    <p class="question">Trois options, trois bandeaux : que coûte chacune, et à qui ?</p>
+    <p class="secondaire">Garder la règle actuelle est une option comme les autres.</p>
+    <ol><li class="fait">Les groupes ont des demandes… ?</li><li>Que coûte chaque option ?</li><li>Comment l'opinion a-t-elle réagi… ?</li></ol>
+    <div class="actions"><button>Passer cette question</button><button>Masquer le carnet</button></div>
+  </aside>
+</main>
+<div class="notes"><b>Repères</b><ol>
+<li>La carte de décret est une pause automatique (motif <code>decret</code>) ; l'avance du temps attend la décision. Dialogue : focus sur le titre, Échap le ferme sans décider (la carte reste dans l'agenda du mois).</li>
+<li>Décret retenu pour la maquette : D5 (design.md §10.2) ; le décret de novembre réel est fixé par game-designer-systemes. Même largeur, même mise en forme pour chaque option ; options affichées de part et d'autre du maintien. Télémétrie : <code>bandeau_affiche</code> par option, <code>action_validee</code> (action <code>decret</code>).</li>
+</ol></div>
+</body>
+</html>

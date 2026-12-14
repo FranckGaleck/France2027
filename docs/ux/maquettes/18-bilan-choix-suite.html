@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>18 Bilan d'étape, choix de la suite — maquette J1</title><link rel="stylesheet" href="maquettes.css"></head>
+<body>
+<div class="maquette"><span>Maquette basse fidélité · J1-A5 · 18 Bilan d'étape, écran 3 : choix de la suite (version complète et version de test)</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
+<main class="page sans-carnet">
+  <div class="pile">
+    <p class="secondaire">Bilan d'étape · mai 2028 · 1. Objectifs › 2. L'année › <b>3. La suite</b> › 4. Écart à la France tendancielle</p>
+    <div class="grille2">
+      <section class="zone pile" aria-labelledby="t-c"><h1 id="t-c">Version complète <span class="repere">1</span></h1>
+        <p>Deux suites possibles. Ce que vous verrez ensuite dépend de votre choix.</p>
+        <div class="choix"><h2>Terminer la première année</h2>
+          <ul class="petit" style="padding-left:16px"><li>La partie s'arrête au mois 12.</li><li>Vous voyez l'<b>écart réel</b> entre votre France et la France tendancielle sur le même monde.</li><li>Puis la <b>révélation du monde caché</b> : la partie est alors close ; la sauvegarde reste lisible mais ne peut plus avancer.</li></ul>
+          <button>Terminer la première année</button></div>
+        <div class="choix"><h2>Continuer jusqu'en mai 2030</h2>
+          <ul class="petit" style="padding-left:16px"><li>Vous voyez l'<b>écart estimé par vos conseillers</b>, avec sa bande.</li><li>L'écart réel et la révélation attendent la fin de partie : les montrer maintenant vous donnerait une information qu'aucun gouvernement n'a.</li></ul>
+          <button>Continuer</button></div>
+        <p class="secondaire">Les deux boutons ont la même forme ; aucun n'est présélectionné.</p>
+        <p class="info">La graine est affichée et la partie peut être sauvegardée : rien n'empêche de revenir à ce choix après la révélation, ou de rejouer ce monde. Le jeu ne le contrôle pas ; la révélation est inscrite au journal de la partie. <span class="repere">3</span></p>
+      </section>
+      <section class="zone pile" aria-labelledby="t-t"><h1 id="t-t">Version de test <span class="repere">2</span></h1>
+        <p>Cette version de test s'arrête au mois 12.</p>
+        <div class="choix"><h2>Terminer la première année</h2>
+          <ul class="petit" style="padding-left:16px"><li>Écart réel à la France tendancielle.</li><li>Questionnaire (environ 5 minutes).</li><li>Révélation du monde caché, puis un dernier questionnaire.</li></ul>
+          <button class="principal">Terminer la première année</button></div>
+        <p class="note-r1">« Continuer » n'existe pas dans cette version ; il est vérifié par la partie interne et les robots.</p>
+        <p class="info">La graine est affichée et la partie peut être sauvegardée : rien n'empêche de revenir à ce choix après la révélation, ou de rejouer ce monde. Le jeu ne le contrôle pas ; la révélation est inscrite au journal de la partie.</p>
+      </section>
+    </div>
+  </div>
+</main>
+<div class="notes"><b>Repères</b><ol>
+<li>Design.md §12.1 point 3 : le joueur sait, avant de choisir, ce que chaque suite montre et ce qu'elle ferme. Si l'architecte juge l'écart estimé trop coûteux (A4a), la carte « Continuer » dit seulement « écart annoncé pour la fin de partie ».</li>
+<li>Configuration de test : « Terminer » seul (comme §11.4, une configuration, pas une règle du moteur). Télémétrie : <code>ecran</code> (nom <code>bilan.suite</code>).</li>
+<li>Limite connue « sauvegarder puis recharger » (design.md §12.1 point 3, ADR 0004) : texte exact du design, descriptif, sous les deux boutons ; la même ligne figure sur la révélation.</li>
+</ol></div>
+</body>
+</html>

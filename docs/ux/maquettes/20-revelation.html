@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>20 Révélation du monde caché — maquette J1</title><link rel="stylesheet" href="maquettes.css"></head>
+<body>
+<div class="maquette"><span>Maquette basse fidélité · J1-A5 · 20 Révélation du monde caché (après « Terminer » et le questionnaire)</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
+<main class="page sans-carnet">
+  <div class="pile">
+    <div class="zone">
+      <h1>Votre monde <span class="repere">1</span></h1>
+      <p>École du monde tiré : <b>⟨école⟩</b>. Graine <span class="chiffre">7F3A-21C9</span>. La partie est close : vous pouvez relire le bilan et le journal.</p>
+      <p class="info">La graine est affichée et la partie peut être sauvegardée : rien n'empêche de revenir à ce choix après la révélation, ou de rejouer ce monde. Le jeu ne le contrôle pas ; la révélation est inscrite au journal de la partie. <span class="repere">4</span></p>
+      <h2>Les paramètres qui ont le plus pesé, placés dans la fourchette de vos conseillers <span class="repere">2</span></h2>
+      <table>
+        <thead><tr><th scope="col">Paramètre</th><th scope="col" style="width:45%">Fourchette des conseillers (butées) et valeur du monde (triangle)</th><th scope="col">Position</th></tr></thead>
+        <tbody>
+          <tr><td>Multiplicateur de l'investissement public</td><td><div class="axe" aria-hidden="true"><span class="bd" style="left:15%;width:70%"></span><span class="md" style="left:50%"></span><span class="reel" style="left:76%"></span></div></td><td>quart haut de la fourchette</td></tr>
+          <tr><td>Répercussion de la TVA sur les prix</td><td><div class="axe" aria-hidden="true"><span class="bd" style="left:15%;width:70%"></span><span class="md" style="left:50%"></span><span class="reel" style="left:45%"></span></div></td><td>près du centre</td></tr>
+          <tr><td>Réaction de l'emploi au coût du travail près du SMIC</td><td><div class="axe" aria-hidden="true"><span class="bd" style="left:15%;width:70%"></span><span class="md" style="left:50%"></span><span class="reel" style="left:22%"></span></div></td><td>quart bas de la fourchette</td></tr>
+        </tbody>
+      </table>
+      <h2 style="margin-top:10px">Les prévisions qui se sont trompées, et pourquoi</h2>
+      <table><thead><tr><th scope="col">Prévision</th><th class="n" scope="col">Prévu</th><th class="n" scope="col">Publié</th><th scope="col">Canal qui explique le plus l'écart</th></tr></thead>
+        <tbody><tr><td>Croissance, 3e trimestre 2027 (prévue en juillet)</td><td class="n">+0,3 (+0,1 à +0,5)</td><td class="n">+0,0</td><td>demande intérieure <button>Cascade</button></td></tr>
+        <tr><td>Solde public 2028, effet du budget (prévu en octobre)</td><td class="n">+1,4 Md€ (−0,2 à +3,0)</td><td class="n">+0,9 Md€ estimé au T1</td><td>comportements (emploi) <button>Cascade</button></td></tr></tbody></table>
+    </div>
+    <p style="display:flex;gap:8px;justify-content:flex-end"><button>Relire le bilan</button><button>Nouvelle partie (autre monde)</button><button class="principal">Rejouer ce monde</button> <span class="repere">3</span></p>
+  </div>
+</main>
+<div class="notes"><b>Repères</b><ol>
+<li>Demande explicite et journalisée au moteur (JEU-001, lecteur autorisé du monde caché) ; l'interface ne lit jamais le monde caché autrement. Télémétrie : <code>revelation_ouverte</code>.</li>
+<li>Position décrite en mots (« quart haut », « près du centre ») en plus du dessin ; aucune qualification du monde comme favorable ou défavorable à une politique.</li>
+<li>Télémétrie : <code>rejouer</code> (choix <code>ce_monde</code> ou <code>autre_monde</code>) ; version de test : Q-C avant ces boutons (« que voulez-vous faire ? »).</li>
+<li>Ligne de la limite connue, identique à celle du choix de la suite (design.md §12.1 point 3).</li>
+</ol></div>
+</body>
+</html>

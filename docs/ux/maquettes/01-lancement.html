@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>01 Lancement — maquette J1</title><link rel="stylesheet" href="maquettes.css"></head>
+<body>
+<div class="maquette"><span>Maquette basse fidélité · J1-A5 · 01 Écran de lancement (indice 0)</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
+<main class="page sans-carnet">
+  <div class="pile">
+    <div class="resume">Nouvelle partie : vous gouvernez à partir de juin 2027. Choisissez votre famille politique et vos objectifs ; aucun arbre de doctrines n'est fermé par ces choix.</div>
+
+    <section class="zone" aria-labelledby="t-famille">
+      <h2 id="t-famille">1. Votre famille politique <span class="repere">1</span></h2>
+      <p class="secondaire">L'Assemblée de départ est la même pour toutes les familles (hypothèse de scénario). Votre choix ne change que les sièges du groupe qui vous soutient, donc le coût pour rallier les autres groupes. Ordre : celui de la liste des partis du jeu.</p>
+      <div class="grille3" role="radiogroup" aria-labelledby="t-famille" style="grid-template-columns: repeat(4, 1fr);">
+        <div class="choix" role="radio" aria-checked="false"><span class="parti"></span><b>Gauche radicale</b><br><span class="secondaire">Parti fictif : ⟨nom à choisir⟩</span><br><span class="petit">Sièges du groupe de soutien : <span class="chiffre">n₁</span></span><br><span class="petit">Ralliement d'un groupe : <span class="chiffre">x₁</span> pts en moyenne (écart <span class="chiffre">±y₁</span>)</span></div>
+        <div class="choix selectionne" role="radio" aria-checked="true"><span class="parti"></span><b>Sociale-démocrate</b><br><span class="secondaire">Parti fictif : ⟨nom à choisir⟩</span><br><span class="petit">Sièges du groupe de soutien : <span class="chiffre">n₂</span></span><br><span class="petit">Ralliement d'un groupe : <span class="chiffre">x₂</span> pts en moyenne (écart <span class="chiffre">±y₂</span>)</span></div>
+        <div class="choix" role="radio" aria-checked="false"><span class="parti"></span><b>Écologiste</b><br><span class="secondaire">Parti fictif : ⟨nom à choisir⟩</span><br><span class="petit">Sièges du groupe de soutien : <span class="chiffre">n₃</span></span><br><span class="petit">Ralliement d'un groupe : <span class="chiffre">x₃</span> pts en moyenne (écart <span class="chiffre">±y₃</span>)</span></div>
+        <div class="choix" role="radio" aria-checked="false"><span class="parti"></span><b>Centre libéral</b><br><span class="secondaire">Parti fictif : ⟨nom à choisir⟩</span><br><span class="petit">Sièges du groupe de soutien : <span class="chiffre">n₄</span></span><br><span class="petit">Ralliement d'un groupe : <span class="chiffre">x₄</span> pts en moyenne (écart <span class="chiffre">±y₄</span>)</span></div>
+        <div class="choix" role="radio" aria-checked="false"><span class="parti"></span><b>Droite</b><br><span class="secondaire">Parti fictif : ⟨nom à choisir⟩</span><br><span class="petit">Sièges du groupe de soutien : <span class="chiffre">n₅</span></span><br><span class="petit">Ralliement d'un groupe : <span class="chiffre">x₅</span> pts en moyenne (écart <span class="chiffre">±y₅</span>)</span></div>
+        <div class="choix" role="radio" aria-checked="false"><span class="parti"></span><b>Droite nationale</b><br><span class="secondaire">Parti fictif : ⟨nom à choisir⟩</span><br><span class="petit">Sièges du groupe de soutien : <span class="chiffre">n₆</span></span><br><span class="petit">Ralliement d'un groupe : <span class="chiffre">x₆</span> pts en moyenne (écart <span class="chiffre">±y₆</span>)</span></div>
+        <div class="choix" role="radio" aria-checked="false"><span class="parti"></span><b>Souverainiste</b><br><span class="secondaire">Parti fictif : ⟨nom à choisir⟩</span><br><span class="petit">Sièges du groupe de soutien : <span class="chiffre">n₇</span></span><br><span class="petit">Ralliement d'un groupe : <span class="chiffre">x₇</span> pts en moyenne (écart <span class="chiffre">±y₇</span>)</span></div>
+        <div class="choix" style="border-style: dashed;"><b>Comment lire l'écart</b> <span class="repere">2</span><br><span class="petit">Écart au coût moyen de ralliement, toutes familles confondues. Un écart positif veut dire que rallier un groupe vous coûtera en moyenne plus de capital politique qu'à la moyenne des familles. Calcul : modèle des groupes parlementaires sur l'Assemblée de départ (hypothèse de scénario). <a href="#">Pourquoi ce chiffre ?</a></span></div>
+      </div>
+    </section>
+
+    <div class="grille2">
+      <section class="zone" aria-labelledby="t-obj">
+        <h2 id="t-obj">2. Vos objectifs (un ou plusieurs) <span class="repere">3</span></h2>
+        <p class="secondaire">Mesurés par le moteur. Seuils publiés avec le jeu, les mêmes pour toutes les familles. Ordre alphabétique.</p>
+        <table>
+          <thead><tr><th scope="col"></th><th scope="col">Objectif</th><th scope="col">Mesure et seuil</th></tr></thead>
+          <tbody>
+            <tr><td>☐</td><td>Dette publique sous un seuil</td><td class="petit">dette en % du PIB, fin de partie ≤ ⟨seuil⟩</td></tr>
+            <tr class="choisi"><td>☑</td><td>Inégalités de niveau de vie en baisse</td><td class="petit">indicateur de dispersion ⟨à choisir⟩ <span class="repere">4</span></td></tr>
+            <tr><td>☐</td><td>Pauvreté en baisse</td><td class="petit">taux de pauvreté, écart ≤ ⟨seuil⟩</td></tr>
+            <tr class="choisi"><td>☑</td><td>Plein emploi</td><td class="petit">taux de chômage ≤ ⟨seuil⟩</td></tr>
+            <tr><td>☐</td><td>Revenu médian en hausse</td><td class="petit">niveau de vie médian, écart ≥ ⟨seuil⟩</td></tr>
+          </tbody>
+        </table>
+        <p class="secondaire">Point d'étape au bilan de mai 2028 ; évaluation en fin de partie (mai 2030). Être réélu : à partir de la version avec élection présidentielle.</p>
+      </section>
+      <section class="zone pile" aria-labelledby="t-monde">
+        <h2 id="t-monde">3. Votre monde</h2>
+        <p>Campagne : le « vrai » fonctionnement de l'économie est tiré au hasard et vous reste caché. Vos conseillers en donnent une fourchette.</p>
+        <p>Graine : <span class="chiffre">7F3A-21C9</span> <button>Copier</button> <button>Saisir une graine</button> <span class="repere">5</span></p>
+        <h2>4. Tutoriel « Budget 2028 »</h2>
+        <p>☑ Jouer avec le tutoriel (juin à décembre 2027, environ une heure). Il pose des questions ; il ne change aucune règle.</p>
+        <div class="info">Version de test : certains leviers sont en cours de validation et seront grisés (liste dans « À propos de cette version »).</div>
+        <p style="text-align: right; margin-top: 10px;"><button class="principal">Commencer en juin 2027</button></p>
+      </section>
+    </div>
+  </div>
+</main>
+<div class="notes"><b>Repères</b><ol>
+<li>Les sept familles de <code>content/partis.yaml</code>, toutes avec la même pastille de parti fictif (sarcelle, palette.md §4) : aucune teinte par famille. Valeurs n, x, y : modèle du politologue (B1), non disponibles, laissées en variables.</li>
+<li>L'écart est montré avant le choix (design.md §6.1) ; formulation descriptive, ni « facile » ni « difficile ».</li>
+<li>Liste commune des objectifs (10-vision, conditions de victoire) ; seuils de <code>params/jeu/</code>, identiques pour tous.</li>
+<li>Indicateur d'inégalités : soumis à la règle §11.4 point 6 si data-scientist le juge sensible au biais du sommet.</li>
+<li>La graine est affichée et copiable (rejouer ce monde).</li>
+<li>Télémétrie : <code>session_debut</code> à l'ouverture ; <code>ecran</code> nom = <code>lancement</code>.</li>
+</ol></div>
+</body>
+</html>
