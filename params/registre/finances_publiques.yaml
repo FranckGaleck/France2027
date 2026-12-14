@@ -14,7 +14,7 @@
   domaine_validite: 'Réel ≥ 0 ; pas : 0,001 ; 1 = volume de l''état de départ ; bornes du levier et validité dans FIN-001'
   statut: a_verifier
   nature: legal
-  millesime: 2027
+  millesime: 2024
   sources:
   - id: insee-comptes-apu-2025
     page: 't_3201_fr.xlsx, APU (S13), colonne 2025 : Rémunération des salariés (D1) 370,0 Md€'
@@ -24,8 +24,10 @@
   verifie_le: null
   note: 'Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Normalisation : la dépense nominale du
     type est le montant de départ de macro.json × ce facteur × l''indice de prix (FIN-001, section Dépense typée). Montant
-    2025 de référence : 370,0 Md€ ; le montant de 2027 est une donnée du pipeline (data-engineer). Indexation (A4b, point
-    22) : aucune, car l''indexation sur les prix est dans l''équation.'
+    2025 de référence : 370,0 Md€. Millésime 2024, celui du paquet (ADR 0003, D1 et D8 ; ADR 0005) : le facteur,
+    neutre à 1, multiplie les montants de départ du paquet ; le passage aux montants de 2027 et la législation de départ
+    relèvent du scénario de macro.json (B3b), pas d''un millésime légal différent (J1-C2b, 2026-12-14). Indexation
+    (A4b, point 22) : aucune, car l''indexation sur les prix est dans l''équation.'
 - id: fin.depense.achats.facteur_volume
   libelle: Facteur de volume des achats courants publics (consommation intermédiaire et prestations en nature achetées)
   unite: sans_dimension
@@ -36,7 +38,7 @@
   domaine_validite: 'Réel ≥ 0 ; pas : 0,001 ; 1 = volume de l''état de départ ; bornes du levier et validité dans FIN-001'
   statut: a_verifier
   nature: legal
-  millesime: 2027
+  millesime: 2024
   sources:
   - id: insee-comptes-apu-2025
     page: 't_3201_fr.xlsx, APU (S13), colonne 2025 : P2 163,5 + D632 190,1 Md€'
@@ -46,8 +48,10 @@
   verifie_le: null
   note: 'Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Normalisation : la dépense nominale du
     type est le montant de départ de macro.json × ce facteur × l''indice de prix (FIN-001, section Dépense typée). Montant
-    2025 de référence : 353,6 Md€ ; le montant de 2027 est une donnée du pipeline (data-engineer). Indexation (A4b, point
-    22) : aucune, car l''indexation sur les prix est dans l''équation.'
+    2025 de référence : 353,6 Md€. Millésime 2024, celui du paquet (ADR 0003, D1 et D8 ; ADR 0005) : le facteur,
+    neutre à 1, multiplie les montants de départ du paquet ; le passage aux montants de 2027 et la législation de départ
+    relèvent du scénario de macro.json (B3b), pas d''un millésime légal différent (J1-C2b, 2026-12-14). Indexation
+    (A4b, point 22) : aucune, car l''indexation sur les prix est dans l''équation.'
 - id: fin.depense.investissement.facteur_volume
   libelle: Facteur de volume de l'investissement public
   unite: sans_dimension
@@ -58,7 +62,7 @@
   domaine_validite: 'Réel ≥ 0 ; pas : 0,001 ; 1 = volume de l''état de départ ; bornes du levier et validité dans FIN-001'
   statut: a_verifier
   nature: legal
-  millesime: 2027
+  millesime: 2024
   sources:
   - id: insee-comptes-apu-2025
     page: 't_3201_fr.xlsx, APU (S13), colonne 2025 : P51g 132,2 + autres acquisitions d''actifs non financiers 5,5 Md€'
@@ -68,8 +72,10 @@
   verifie_le: null
   note: 'Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Normalisation : la dépense nominale du
     type est le montant de départ de macro.json × ce facteur × l''indice de prix (FIN-001, section Dépense typée). Montant
-    2025 de référence : 137,7 Md€ ; le montant de 2027 est une donnée du pipeline (data-engineer). Indexation (A4b, point
-    22) : aucune, car l''indexation sur les prix est dans l''équation.'
+    2025 de référence : 137,7 Md€. Millésime 2024, celui du paquet (ADR 0003, D1 et D8 ; ADR 0005) : le facteur,
+    neutre à 1, multiplie les montants de départ du paquet ; le passage aux montants de 2027 et la législation de départ
+    relèvent du scénario de macro.json (B3b), pas d''un millésime légal différent (J1-C2b, 2026-12-14). Indexation
+    (A4b, point 22) : aucune, car l''indexation sur les prix est dans l''équation.'
 - id: fin.depense.pensions.facteur_volume
   libelle: Facteur de volume des pensions (vieillesse et survivants, en espèces)
   unite: sans_dimension
@@ -80,7 +86,7 @@
   domaine_validite: 'Réel ≥ 0 ; pas : 0,001 ; 1 = volume de l''état de départ ; bornes du levier et validité dans FIN-001'
   statut: a_verifier
   nature: legal
-  millesime: 2027
+  millesime: 2024
   sources:
   - id: insee-comptes-apu-2025
     page: 't_3201_fr.xlsx, APU (S13), colonne 2025 : D62 580,9 Md€, dont fonctions 10.2 et 10.3 = 374,7 + 41,1 (insee-depenses-fonction-2025,
@@ -91,8 +97,10 @@
   verifie_le: null
   note: 'Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Normalisation : la dépense nominale du
     type est le montant de départ de macro.json × ce facteur × l''indice de prix (FIN-001, section Dépense typée). Montant
-    2025 de référence : 415,9 Md€ ; le montant de 2027 est une donnée du pipeline (data-engineer). Indexation (A4b, point
-    22) : aucune, car l''indexation sur les prix est dans l''équation.'
+    2025 de référence : 415,9 Md€. Millésime 2024, celui du paquet (ADR 0003, D1 et D8 ; ADR 0005) : le facteur,
+    neutre à 1, multiplie les montants de départ du paquet ; le passage aux montants de 2027 et la législation de départ
+    relèvent du scénario de macro.json (B3b), pas d''un millésime légal différent (J1-C2b, 2026-12-14). Indexation
+    (A4b, point 22) : aucune, car l''indexation sur les prix est dans l''équation.'
 - id: fin.depense.transferts_actifs.facteur_volume
   libelle: Facteur de volume des transferts en espèces aux actifs (chômage, famille, minima, logement, maladie)
   unite: sans_dimension
@@ -103,7 +111,7 @@
   domaine_validite: 'Réel ≥ 0 ; pas : 0,001 ; 1 = volume de l''état de départ ; bornes du levier et validité dans FIN-001'
   statut: a_verifier
   nature: legal
-  millesime: 2027
+  millesime: 2024
   sources:
   - id: insee-comptes-apu-2025
     page: 't_3201_fr.xlsx, APU (S13), colonne 2025 : D62 580,9 − pensions 415,9 Md€'
@@ -113,8 +121,10 @@
   verifie_le: null
   note: 'Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Normalisation : la dépense nominale du
     type est le montant de départ de macro.json × ce facteur × l''indice de prix (FIN-001, section Dépense typée). Montant
-    2025 de référence : 165,0 Md€ ; le montant de 2027 est une donnée du pipeline (data-engineer). Indexation (A4b, point
-    22) : aucune, car l''indexation sur les prix est dans l''équation.'
+    2025 de référence : 165,0 Md€. Millésime 2024, celui du paquet (ADR 0003, D1 et D8 ; ADR 0005) : le facteur,
+    neutre à 1, multiplie les montants de départ du paquet ; le passage aux montants de 2027 et la législation de départ
+    relèvent du scénario de macro.json (B3b), pas d''un millésime légal différent (J1-C2b, 2026-12-14). Indexation
+    (A4b, point 22) : aucune, car l''indexation sur les prix est dans l''équation.'
 - id: fin.depense.autres.facteur_volume
   libelle: Facteur de volume des autres dépenses (subventions, autres transferts courants et en capital, impôts payés)
   unite: sans_dimension
@@ -125,7 +135,7 @@
   domaine_validite: 'Réel ≥ 0 ; pas : 0,001 ; 1 = volume de l''état de départ ; bornes du levier et validité dans FIN-001'
   statut: a_verifier
   nature: legal
-  millesime: 2027
+  millesime: 2024
   sources:
   - id: insee-comptes-apu-2025
     page: 't_3201_fr.xlsx, APU (S13), colonne 2025 : D3 56,5 + D7 94,0 + D9 41,5 + D29 13,9 + D4 hors intérêts 0,1 + D5 0,2
@@ -136,8 +146,10 @@
   verifie_le: null
   note: 'Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Normalisation : la dépense nominale du
     type est le montant de départ de macro.json × ce facteur × l''indice de prix (FIN-001, section Dépense typée). Montant
-    2025 de référence : 206,1 Md€ ; le montant de 2027 est une donnée du pipeline (data-engineer). Indexation (A4b, point
-    22) : aucune, car l''indexation sur les prix est dans l''équation.'
+    2025 de référence : 206,1 Md€. Millésime 2024, celui du paquet (ADR 0003, D1 et D8 ; ADR 0005) : le facteur,
+    neutre à 1, multiplie les montants de départ du paquet ; le passage aux montants de 2027 et la législation de départ
+    relèvent du scénario de macro.json (B3b), pas d''un millésime légal différent (J1-C2b, 2026-12-14). Indexation
+    (A4b, point 22) : aucune, car l''indexation sur les prix est dans l''équation.'
 - id: fin.dette.maturite_moyenne
   libelle: Durée de vie moyenne de la dette publique (renouvellement des titres)
   unite: annees
