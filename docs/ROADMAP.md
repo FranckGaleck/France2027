@@ -81,10 +81,10 @@ sans le tutoriel). Il voit la révélation (« votre monde n'était pas la médi
 | Levier carbone/énergie en « effet mécanique » ; famille écologiste parmi les familles de départ, avec les mêmes règles que les autres | haute | M | décision de l'humain |
 | Paire « retraites et patrimoine » (âge et indexation ; ISF/IFI en un levier) | haute | L | indivisible : les deux si leurs épisodes sont verts au gel, sinon aucun |
 | 4 à 5 décrets (SMIC, point d'indice, crédits, aide exceptionnelle) ; crises K1 et K3 simplifiée | moyenne / haute | S-M | K3 seulement si ses 7 assiettes sont prêtes (POL-004), sinon absente |
-| **Drame** (avancé du J2, ADR 0006 point 20) : une dizaine d'événements à choix, une grève, un scandale ou une démission possible de la ministre | haute | M | périmètre J1-DJ3 ; structure par `designer-evenements`, textes par `narrative-designer` |
+| **Drame** (avancé du J2, ADR 0006 point 20) : une dizaine d'événements à choix, une « mobilisation contre la mesure », une ministre mise en cause ou démissionnaire | haute | M | périmètre J1-DJ3 ; socle des cartes (ADR 0003-A5) **fusionné avant le 18 janvier** ; structure par `designer-evenements`, textes par `narrative-designer` ; la mobilisation n'existe que si K3 est prête ou si la réserve P1-d est levée (JEU-002) |
 | Étiquettes de prudence : une mention discrète par écran, détail dans « Pourquoi ce chiffre ? » | haute | S | ADR 0006 point 22 |
 | **Diffusion 1 : carte de fin partageable** (image au mois 12, carré et vertical, phrase d'accroche tirée des fragments, code de partie, rien n'est envoyé) | très haute | M | ADR 0006 point 28 ; lancé en premier |
-| **Diffusion 2 : lien « fais mieux que moi »** (scénario et graine dans l'URL, comparaison des bilans) | très haute | S | |
+| **Diffusion 2 : lien de défi (même monde)** (code de partie et bilan annoncé dans le fragment de l'URL, comparaison côte à côte sans verdict, colonne « Écart ») | très haute | S | ADR 0010-A1 ; attend `pib.croissance_annuelle` (J1-C1-4) |
 | **Diffusion 3 : mobile jouable**, au moins en lecture et en décisions simples, sinon un écran d'accueil mobile soigné | très haute | M-L | **bloquant pour la sortie publique** ; amende l'ADR 0007 ; lancé en premier |
 | Diffusion 4 : moments spectaculaires (hémicycle animé, carte qui s'allume, « une » de journal) | haute | M | 3 s de vidéo chacun |
 | Diffusion 5 à 8 : défis (3 et un hebdomadaire, classement local), succès symétriques, mode présentation, appel à l'action Steam | moyenne à haute | S-M | ce qui ne tient pas avant le gel passe au J1b ou au J2, dans cet ordre |
@@ -157,6 +157,7 @@ Ce qui rend le jeu vendable et la bande-annonce possible : on comble l'écart av
 | Événements à choix (80 à 120) | haute | L |
 | Dissolution, référendum ; cascade institutionnelle de la voie autoritaire | haute | M |
 | Scénarios « Tension sur les taux » et « Récession » (pendant sourcé) | haute | S-M |
+| Revenu disponible réel agrégé publié par le moteur (candidat pour la carte de fin, J1-DJ4) | moyenne | S |
 
 **Critères de passage :** CARBONE-2018 et RETR-2023 verts ; résultats de 2024 reproduits par département à moins de 5 points.
 
@@ -214,6 +215,7 @@ Ce qui rend le jeu vendable et la bande-annonce possible : on comble l'écart av
 | La récompense arrive trop tard pour un public venu du web | Moins de 35 % des parties ayant passé le dépôt du budget atteignent le bilan (télémétrie) | Première décision en moins de 5 min, retours mensuels, enjeu d'avril, tutoriel désactivable |
 | Tauri : overlay Steam, webviews | Banc de déterminisme rouge sur une plateforme | Étude dès la fin mars ; Electron en repli |
 | Devoir de réserve de l'humain | — | Avis du référent déontologue avant toute publication (section 7) |
+| Démo sans mobilisation (E4 absente : ni K3 ni levée de P1-d au gel) | POL-004 non prête et J1-C3 non fusionné au 15 janvier | Le drame repose sur la chaîne de la ministre et les événements E1, E5 à E10 ; le directeur de jeu arbitre avant le gel |
 | Budget de tokens et périmètre | Un jalon qui dépasse le double de son estimation | Revue de périmètre par le manager et l'architecte |
 
 ## 5. Prochaines étapes (les 3 prochains jalons)
