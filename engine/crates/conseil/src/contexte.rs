@@ -5,7 +5,7 @@
 use f27_core::calendrier::{Calendrier, TrimestreCivil};
 use f27_core::empreinte::{CONTEXTE_PREVISION, depuis_octets_canoniques, empreinte_de, octets_canoniques};
 use f27_core::unites::Mois;
-use f27_core::{Empreinte, ErreurMoteur, Graine};
+use f27_core::{CleConseillers, Empreinte, ErreurMoteur};
 use f27_econ::parametres::{TableParametres, Valeur};
 use f27_econ::population::Population;
 use f27_econ::territoire::Territoire;
@@ -74,7 +74,8 @@ pub struct ApplicationConnue {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct DonneesContexte {
     pub mois: Mois,
-    pub graine: Graine,
+    /// Clé dérivée des conseillers (A4b, point 8), à la place de la graine : seule source de leurs tirages.
+    pub cle_conseillers: CleConseillers,
     pub calendrier: Calendrier,
     pub legislation: TableParametres,
     pub historique: HistoriqueLegislation,

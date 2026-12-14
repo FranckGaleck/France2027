@@ -1,5 +1,5 @@
 {
-  "empreinte": "3ef0b3d09c81605fed1dca2d8818255613713d5081e5e6acbe141512dcb181f3",
+  "empreinte": "f5a74227b376101d6a4b8866a40d36922bda3c14107b93dbd4bde7822defb920",
   "note": "Banc mathématique (ADR 0003-A4a, point 7), identique sur les hôtes natif, WASM et Python. Régénération : voir engine/crates/api/tests/banc_math.rs.",
   "taille": 30658,
   "temoins": [
@@ -64,22 +64,22 @@
       "valeur": 0.8660254037844386
     },
     {
-      "bits": "c003065d97a447bb",
+      "bits": "bffa3dcb42fc1fb8",
       "indice": 29529,
       "nature": "première normale indexée",
-      "valeur": -2.3781082007417047
+      "valeur": -1.6400864235492758
     },
     {
-      "bits": "bfd7633b8bb755ae",
+      "bits": "bfedf36f9228a4d9",
       "indice": 30552,
       "nature": "dernière normale indexée",
-      "valeur": -0.36543167728572257
+      "valeur": -0.9359662871039759
     },
     {
-      "bits": "3fc812a0a358f49f",
+      "bits": "3fcd193de89f9eb8",
       "indice": 30657,
       "nature": "dernier quantile de type 7",
-      "valeur": 0.18806846595717716
+      "valeur": 0.22733281954355333
     }
   ]
 }

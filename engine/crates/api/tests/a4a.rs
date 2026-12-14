@@ -508,10 +508,12 @@ fn immediat_effet_mecanique() {
 #[test]
 fn cloture_par_terminer() {
     let mut p = partie(29);
-    for _ in 0..12 {
+    for _ in 0..11 {
         p.avancer_mois().unwrap();
     }
+    // Une commande au mois 11, appliquée et payée au pas ; `Terminer` à l'indice 12, file vide (A4b, point 9).
     p.appliquer(fixer(TAUX_2, 0.12)).unwrap();
+    p.avancer_mois().unwrap();
     p.terminer().unwrap();
     assert!(p.est_terminee());
     let empreinte = p.empreinte().unwrap();

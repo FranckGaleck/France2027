@@ -105,7 +105,8 @@ impl BancMath {
 /// 3. quantiles triangulaires (trois lois) et uniforme sur la même grille de `p` ;
 /// 4. facteurs de Cholesky (triangle inférieur) de trois familles de matrices définies positives, n = 1 à 12
 ///    (Hilbert : n = 1 à 8) ;
-/// 5. 1 024 normales du tirage indexé `Membres{0, "banc.math"}` du flux `ensemble` ;
+/// 5. 1 024 normales du tirage des conseillers `Membres{0, "banc.math"}` du flux `ensemble`, avec la clé
+///    dérivée de la graine 0 (A4b, point 8) ;
 /// 6. quantiles de type 7 (0,1 ; 0,5 ; 0,9) de ces normales par paquets de 30.
 pub fn banc_math() -> Result<BancMath, f27_core::ErreurMoteur> {
     use f27_core::algebre::{cholesky, indice, taille_triangle};
@@ -157,9 +158,10 @@ pub fn banc_math() -> Result<BancMath, f27_core::ErreurMoteur> {
             sorties.extend(cholesky(&hilbert, n)?);
         }
     }
-    let graine = Graine::depuis_u64(0)?;
-    let mut g = f27_core::tirage_indexe(
-        graine,
+    // Tirage des conseillers (A4b, point 8) : la clé dérivée de la graine 0, sur la clé `Membres`.
+    let cle = f27_core::CleConseillers::depuis_graine(Graine::depuis_u64(0)?);
+    let mut g = f27_core::tirage_conseillers(
+        &cle,
         flux::ENSEMBLE,
         &f27_core::Cle::Membres {
             revision: 0,

@@ -5,7 +5,7 @@ use core::fmt;
 use serde::{Deserialize, Deserializer, Serialize, Serializer, de};
 
 use crate::calendrier::TrimestreCivil;
-use crate::empreinte::CONTEXTE_TIRAGE_INDEXE;
+use crate::empreinte::{CONTEXTE_CLE_CONSEILLERS, CONTEXTE_TIRAGE_CONSEILLERS, CONTEXTE_TIRAGE_INDEXE};
 use crate::erreur::ErreurMoteur;
 
 /// Plus grande graine admise : 2^40 − 1.
@@ -238,23 +238,107 @@ pub enum Cle {
     Evenement { id: String, mois: u32 },
 }
 
-/// Sous-générateur d'un tirage indexé : BLAKE3 en dérivation de clé (contexte
-/// « france2027 2026-12 tirage indexe ») sur `graine.to_le_bytes()` ‖ nom du flux en UTF-8 ‖ `0x00` ‖
-/// `postcard(cle)` ; les 32 octets donnent l'état du xoshiro256++. Pour une clé, l'appelant consomme les
-/// valeurs dans un ordre fixé. Le nom de flux doit figurer dans `flux::NOMS`.
-pub fn tirage_indexe(graine: Graine, nom_flux: &str, cle: &Cle) -> Xoshiro256pp {
+impl Cle {
+    /// Vrai pour les trois variantes des conseillers (A4b, point 8) : `Membres`, `ChocMembre` et `Provisoire`.
+    /// Elles ne se tirent que par [`tirage_conseillers`] ; toutes les autres, que par [`tirage_indexe`].
+    pub fn est_des_conseillers(&self) -> bool {
+        matches!(
+            self,
+            Cle::Membres { .. } | Cle::ChocMembre { .. } | Cle::Provisoire { .. }
+        )
+    }
+
+    /// Flux propre à une variante des conseillers : `ensemble` pour `Membres` et `ChocMembre`, `estimation`
+    /// pour `Provisoire` ; `None` pour les variantes du côté réel.
+    fn flux_des_conseillers(&self) -> Option<&'static str> {
+        match self {
+            Cle::Membres { .. } | Cle::ChocMembre { .. } => Some(crate::flux::ENSEMBLE),
+            Cle::Provisoire { .. } => Some(crate::flux::ESTIMATION),
+            _ => None,
+        }
+    }
+}
+
+/// Sous-générateur : BLAKE3 en dérivation de clé (contexte donné) sur `secret` ‖ nom du flux en UTF-8 ‖
+/// `0x00` ‖ `postcard(cle)` ; les 32 octets donnent l'état du xoshiro256++.
+fn sous_generateur(contexte: &str, secret: &[u8], nom_flux: &str, cle: &Cle) -> Xoshiro256pp {
     assert!(
         crate::flux::NOMS.contains(&nom_flux),
         "flux non déclaré : {nom_flux}"
     );
     // Une énumération de chaînes et d'entiers se sérialise toujours.
     let octets = postcard::to_allocvec(cle).unwrap_or_else(|_| unreachable!());
-    let mut h = blake3::Hasher::new_derive_key(CONTEXTE_TIRAGE_INDEXE);
-    h.update(&graine.valeur().to_le_bytes());
+    let mut h = blake3::Hasher::new_derive_key(contexte);
+    h.update(secret);
     h.update(nom_flux.as_bytes());
     h.update(&[0u8]);
     h.update(&octets);
     Xoshiro256pp::depuis_octets(h.finalize().as_bytes())
+}
+
+/// Sous-générateur d'un tirage indexé **du côté réel** : BLAKE3 en dérivation de clé (contexte
+/// « france2027 2026-12 tirage indexe ») sur `graine.to_le_bytes()` ‖ nom du flux en UTF-8 ‖ `0x00` ‖
+/// `postcard(cle)` ; les 32 octets donnent l'état du xoshiro256++. Pour une clé, l'appelant consomme les
+/// valeurs dans un ordre fixé. Le nom de flux doit figurer dans `flux::NOMS`.
+///
+/// Réservé au côté réel et à la création de l'état (A4b, point 8) : `Epsilon`, `Choc`, `Revision`, `Etude`
+/// (et `Evenement`). Une clé des conseillers (`Membres`, `ChocMembre`, `Provisoire`) est refusée : elle se
+/// tire par [`tirage_conseillers`].
+pub fn tirage_indexe(graine: Graine, nom_flux: &str, cle: &Cle) -> Xoshiro256pp {
+    assert!(
+        !cle.est_des_conseillers(),
+        "clé des conseillers tirée avec la graine : {cle:?} (A4b, point 8)"
+    );
+    sous_generateur(
+        CONTEXTE_TIRAGE_INDEXE,
+        &graine.valeur().to_le_bytes(),
+        nom_flux,
+        cle,
+    )
+}
+
+/// Clé dérivée des conseillers (A4b, point 8) : BLAKE3 en dérivation de clé, contexte
+/// « france2027 2026-12 cle conseillers », sur `graine.to_le_bytes()`. Fonction à sens unique : la clé ne
+/// permet de recalculer ni la graine, ni le monde caché (`Epsilon`), ni les chocs réels (`Choc`). C'est la
+/// seule part de la graine que voient les conseillers (`ContextePrevision`).
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+pub struct CleConseillers([u8; 32]);
+
+impl CleConseillers {
+    /// Dérive la clé de la graine. Seul `f27-api` l'appelle (création de l'état, contexte de prévision).
+    pub fn depuis_graine(graine: Graine) -> CleConseillers {
+        let mut h = blake3::Hasher::new_derive_key(CONTEXTE_CLE_CONSEILLERS);
+        h.update(&graine.valeur().to_le_bytes());
+        CleConseillers(*h.finalize().as_bytes())
+    }
+
+    /// Clé depuis ses 32 octets (décodage, tests). Sans lien avec une graine, elle n'en révèle aucune.
+    pub fn depuis_octets(octets: [u8; 32]) -> CleConseillers {
+        CleConseillers(octets)
+    }
+
+    /// Octets de la clé.
+    pub fn octets(&self) -> &[u8; 32] {
+        &self.0
+    }
+}
+
+impl fmt::Debug for CleConseillers {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "CleConseillers({})", crate::Empreinte(self.0).hex())
+    }
+}
+
+/// Sous-générateur d'un tirage indexé **des conseillers** (A4b, point 8) : même construction que
+/// [`tirage_indexe`], avec le contexte « france2027 2026-12 tirage indexe conseillers » et les 32 octets de la
+/// clé à la place de la graine. N'accepte que `Membres` et `ChocMembre` sur le flux `ensemble`, et
+/// `Provisoire` sur le flux `estimation`.
+pub fn tirage_conseillers(cle_conseillers: &CleConseillers, nom_flux: &str, cle: &Cle) -> Xoshiro256pp {
+    assert!(
+        cle.flux_des_conseillers() == Some(nom_flux),
+        "tirage des conseillers refusé : clé {cle:?} sur le flux {nom_flux} (A4b, point 8)"
+    );
+    sous_generateur(CONTEXTE_TIRAGE_CONSEILLERS, &cle_conseillers.0, nom_flux, cle)
 }
 
 #[cfg(test)]
@@ -444,6 +528,135 @@ mod tests {
         // Le séparateur 0x00 distingue (flux « ab », clé …) de (flux « a », clé « b… »).
         let n = tirage_indexe(g, crate::flux::ESTIMATION, &cle).normale();
         assert!(n.is_finite());
+    }
+
+    #[test]
+    fn cle_conseillers_derivee() {
+        // Vecteur figé de la dérivation (A4b, point 8) : BLAKE3 en dérivation de clé, contexte
+        // « france2027 2026-12 cle conseillers », sur les 8 octets petit-boutistes de la graine.
+        let k = CleConseillers::depuis_graine(Graine::depuis_u64(2027).unwrap());
+        assert_eq!(crate::Empreinte(*k.octets()).hex(), CLE_2027);
+        assert_eq!(format!("{k:?}"), format!("CleConseillers({CLE_2027})"));
+        // Une graine, une clé ; deux graines, deux clés ; la clé n'est pas la graine.
+        assert_eq!(
+            k,
+            CleConseillers::depuis_graine(Graine::depuis_u64(2027).unwrap())
+        );
+        assert_ne!(
+            k,
+            CleConseillers::depuis_graine(Graine::depuis_u64(2028).unwrap())
+        );
+        assert_ne!(&k.octets()[..8], &2027u64.to_le_bytes());
+        // Postcard : 32 octets bruts, sans préfixe.
+        assert_eq!(postcard::to_allocvec(&k).unwrap(), k.octets().to_vec());
+    }
+
+    const CLE_2027: &str = "e130042a14244df7e663624b81daa5f63f0438da1ff0c54c502533b9c55f6fed";
+
+    #[test]
+    fn tirages_des_conseillers() {
+        let k = CleConseillers::depuis_graine(Graine::depuis_u64(2027).unwrap());
+        let t = TrimestreCivil {
+            annee: 2027,
+            trimestre: 3,
+        };
+        let membres = Cle::Membres {
+            revision: 0,
+            parametre: "a.b".into(),
+        };
+        let choc = Cle::ChocMembre {
+            m: 1,
+            t,
+            type_choc: "x".into(),
+        };
+        let provisoire = Cle::Provisoire {
+            variable: "v".into(),
+            t,
+            n: 1,
+        };
+        let a = tirage_conseillers(&k, crate::flux::ENSEMBLE, &membres).suivant_u64();
+        assert_eq!(
+            tirage_conseillers(&k, crate::flux::ENSEMBLE, &membres).suivant_u64(),
+            a
+        );
+        assert_ne!(
+            tirage_conseillers(&k, crate::flux::ENSEMBLE, &choc).suivant_u64(),
+            a
+        );
+        assert_ne!(
+            tirage_conseillers(&k, crate::flux::ESTIMATION, &provisoire).suivant_u64(),
+            a
+        );
+        let autre = CleConseillers::depuis_graine(Graine::depuis_u64(2028).unwrap());
+        assert_ne!(
+            tirage_conseillers(&autre, crate::flux::ENSEMBLE, &membres).suivant_u64(),
+            a
+        );
+        // Partage exact des variantes entre les deux côtés.
+        let reel = [
+            Cle::Epsilon {
+                parametre: "a".into(),
+            },
+            Cle::Choc {
+                t,
+                type_choc: "x".into(),
+            },
+            Cle::Revision {
+                variable: "v".into(),
+                t,
+            },
+            Cle::Etude {
+                question: "q".into(),
+                rang: 1,
+                parametre: "a".into(),
+            },
+            Cle::Evenement {
+                id: "e".into(),
+                mois: 1,
+            },
+        ];
+        assert!(reel.iter().all(|c| !c.est_des_conseillers()));
+        assert!([membres, choc, provisoire].iter().all(Cle::est_des_conseillers));
+    }
+
+    #[test]
+    #[should_panic(expected = "clé des conseillers tirée avec la graine")]
+    fn tirage_indexe_refuse_les_cles_des_conseillers() {
+        let _ = tirage_indexe(
+            Graine::depuis_u64(1).unwrap(),
+            crate::flux::ENSEMBLE,
+            &Cle::Membres {
+                revision: 0,
+                parametre: "a".into(),
+            },
+        );
+    }
+
+    #[test]
+    #[should_panic(expected = "tirage des conseillers refusé")]
+    fn tirage_conseillers_refuse_le_monde_cache() {
+        let k = CleConseillers::depuis_graine(Graine::depuis_u64(1).unwrap());
+        let _ = tirage_conseillers(
+            &k,
+            crate::flux::MONDE,
+            &Cle::Epsilon {
+                parametre: "a".into(),
+            },
+        );
+    }
+
+    #[test]
+    #[should_panic(expected = "tirage des conseillers refusé")]
+    fn tirage_conseillers_refuse_un_autre_flux() {
+        let k = CleConseillers::depuis_graine(Graine::depuis_u64(1).unwrap());
+        let _ = tirage_conseillers(
+            &k,
+            crate::flux::ESTIMATION,
+            &Cle::Membres {
+                revision: 0,
+                parametre: "a".into(),
+            },
+        );
     }
 
     #[test]

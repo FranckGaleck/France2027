@@ -3,9 +3,9 @@
 
 use f27_conseil::contexte::ValeurLegale;
 use f27_conseil::ensemble::conseillers_initiaux;
-use f27_core::calendrier::{Calendrier, MoisCivil};
+use f27_core::calendrier::{Calendrier, INDICE_FIN, MoisCivil};
 use f27_core::unites::Mois;
-use f27_core::{ErreurMoteur, FluxAleatoires, Graine, MotifRefus, Refus};
+use f27_core::{CleConseillers, ErreurMoteur, FluxAleatoires, Graine, MotifRefus, Refus};
 use f27_econ::parametres::Distribution;
 
 use crate::commande::{Commande, CommandeValidee};
@@ -110,7 +110,7 @@ pub fn etat_initial(donnees: &Donnees, graine: Graine) -> Result<Etat, ErreurMot
         sorties: Sorties::default(),
         economie: reel::economie_initiale(),
         publications: Default::default(),
-        conseillers: conseillers_initiaux(graine, ids, nb_membres)?,
+        conseillers: conseillers_initiaux(&CleConseillers::depuis_graine(graine), ids, nb_membres)?,
         etudes: Default::default(),
         ressources: Ressources::default(),
         parlement: Parlement::default(),
@@ -136,9 +136,17 @@ pub fn pas_mensuel(
     commandes: &[CommandeValidee],
     donnees: &Donnees,
 ) -> Result<Etat, ErreurMoteur> {
-    // 1. Partie terminée.
+    // 1. Partie terminée ; à l'indice de fin, le mois suivant n'est jamais simulé (A4b, point 9).
     if commandes.iter().any(|c| c.commande == Commande::Terminer) {
         return Err(ErreurMoteur::PartieTerminee);
+    }
+    if etat.mois.valeur() >= INDICE_FIN {
+        let mut r = Refus::nouveau(
+            MotifRefus::HorsCalendrier,
+            format!("indice de fin ({INDICE_FIN}) atteint : le mois suivant n'est pas simulé"),
+        );
+        r.contrainte = Some("calendrier.fin".to_owned());
+        return Err(ErreurMoteur::refus(r));
     }
     let mut suivant = etat.clone();
     let k = etat.mois;

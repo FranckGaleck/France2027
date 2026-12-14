@@ -6,6 +6,11 @@
 //! `f27_api::vue::contexte_prevision`, et des nombres. Elle n'emploie jamais les flux `monde` ni `chocs`
 //! (contrôlé par un test de ce module).
 //!
+//! **Clé dérivée (A4b, point 8).** Ses tirages (`Membres`, `ChocMembre`, `Provisoire`) passent par la clé
+//! dérivée des conseillers, que porte le contexte ; elle ne nomme ni le type de la graine de partie ni le
+//! tirage indexé du côté réel. Le test ci-dessous et `tools/check_aveuglement.py` (dans `make check`) le
+//! contrôlent.
+//!
 //! JEU-001 est au statut brouillon : ce code pose la structure fixée par A4a, sans équation de la fiche
 //! (mises à jour bayésiennes, estimations provisoires, C2 viendront avec la fiche validée).
 
@@ -43,6 +48,17 @@ mod tests {
                 "\"chocs\"",
             ] {
                 assert!(!s.contains(interdit), "« {interdit} » employé dans f27-conseil");
+            }
+            // A4b, point 8 : ni la graine, ni le tirage indexé du côté réel. Les noms sont assemblés ici pour
+            // que ce fichier passe lui-même le contrôle textuel de `make check`.
+            for interdit in [concat!("Gra", "ine"), concat!("tirage", "_indexe")] {
+                let mot = s.match_indices(interdit).any(|(i, _)| {
+                    let avant = s[..i].chars().next_back();
+                    let apres = s[i + interdit.len()..].chars().next();
+                    let lettre = |c: Option<char>| c.is_some_and(|c| c.is_alphanumeric() || c == '_');
+                    !lettre(avant) && !lettre(apres)
+                });
+                assert!(!mot, "« {interdit} » employé dans f27-conseil (A4b, point 8)");
             }
         }
     }

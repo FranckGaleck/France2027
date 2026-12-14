@@ -133,3 +133,27 @@ def test_acces_test_et_cloture():
     with pytest.raises(moteur.ErreurMoteur) as e:
         partie.avancer_mois()
     assert e.value.code == "PARTIE_TERMINEE"
+
+
+def test_cloture_a4b_point_9():
+    """A4b, point 9 : `Terminer` exige une file vide ; à l'indice de fin, seul `Terminer` passe."""
+    partie = moteur.Partie(*_donnees(), 9)
+    for _ in range(12):
+        partie.avancer_mois()
+    partie.appliquer(_deposer((TAUX_2, 0.12)))
+    with pytest.raises(moteur.ErreurMoteur) as e:
+        partie.terminer()
+    assert e.value.refus["motif"] == "COMMANDES_EN_ATTENTE"
+    assert e.value.refus["contrainte"] == "calendrier.terminer"
+    assert not partie.est_terminee()
+    for _ in range(24):
+        partie.avancer_mois()
+    for commande in (_deposer((TAUX_2, 0.13)), _deposer((TAUX_2, 0.10))):
+        with pytest.raises(moteur.ErreurMoteur) as e:
+            partie.appliquer(commande)
+        assert (e.value.refus["motif"], e.value.refus["contrainte"]) == ("HORS_CALENDRIER", "calendrier.fin")
+    with pytest.raises(moteur.ErreurMoteur) as e:
+        partie.avancer_mois()
+    assert (e.value.refus["motif"], e.value.refus["contrainte"]) == ("HORS_CALENDRIER", "calendrier.fin")
+    partie.terminer()
+    assert partie.est_terminee()

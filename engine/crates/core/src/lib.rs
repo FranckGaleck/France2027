@@ -18,7 +18,7 @@ pub mod somme;
 pub mod stats;
 pub mod unites;
 
-pub use alea::{Cle, Graine, Xoshiro256pp, tirage_indexe};
+pub use alea::{Cle, CleConseillers, Graine, Xoshiro256pp, tirage_conseillers, tirage_indexe};
 pub use arrondi::{Arrondi, canonique, quantifier};
 pub use calendrier::{Calendrier, MoisCivil, TrimestreCivil};
 pub use empreinte::Empreinte;

@@ -22,6 +22,7 @@ check: ## Vérifications rapides : registres, traçabilité, catalogues i18n, te
 	$(PY) tools/check_tracabilite.py
 	$(PY) tools/check_criteres.py
 	$(PY) tools/check_i18n.py
+	$(PY) tools/check_aveuglement.py
 	$(UV) run pytest tests/tools
 
 i18n: ## Génère libellés fr des paramètres, types des clés (cles.gen.ts), catalogues compilés (build/i18n) et pseudo-langue xx

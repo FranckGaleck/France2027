@@ -1,13 +1,14 @@
 //! Ensemble des conseillers (ADR 0003-A4a, point 6) : lois marginales du registre, tirage des membres par
 //! hypercube latin dans la loi latente `N(μ, Σ)`. Structure seulement : la fiche JEU-001 (brouillon) fixera
-//! les valeurs ; ce module ne lit jamais le monde caché ni le flux `monde`.
+//! les valeurs ; ce module ne lit jamais le monde caché ni le flux `monde`. Ses tirages passent par la clé
+//! dérivée des conseillers (A4b, point 8), jamais par la graine de la partie.
 
 use f27_core::algebre::{cholesky, identite, produit_triangle_vecteur};
 use f27_core::flux::ENSEMBLE;
 use f27_core::lois::{quantile_triangulaire, quantile_uniforme};
 use f27_core::math::{phi, phi_inv};
 use f27_core::unites::Ratio;
-use f27_core::{Cle, ErreurMoteur, Graine, tirage_indexe};
+use f27_core::{Cle, CleConseillers, ErreurMoteur, tirage_conseillers};
 use f27_econ::parametres::{Distribution, Unite, Valeur};
 use serde::{Deserialize, Serialize};
 
@@ -53,17 +54,18 @@ impl LoiMarginale {
 const SOUS_UN: f64 = 1.0 - f64::EPSILON / 2.0;
 
 /// Normales de l'hypercube latin pour le paramètre `id` : permutation `π` de 1..M (Fisher-Yates) puis `M`
-/// uniformes ouvertes, toutes tirées de la clé `Membres{revision, id}` du flux `ensemble`, dans cet ordre ;
+/// uniformes ouvertes, toutes tirées de la clé `Membres{revision, id}` du flux `ensemble` (tirage des
+/// conseillers, A4b, point 8), dans cet ordre ;
 /// `n_m = Φ⁻¹((π(m) − 1 + U_m) / M)`. Le quotient est ramené sous 1 s'il l'atteint par arrondi (règle fixe,
 /// pour toute valeur de `M`).
 pub fn normales_hypercube(
-    graine: Graine,
+    cle: &CleConseillers,
     revision: u32,
     id: &str,
     m: usize,
 ) -> Result<Vec<f64>, ErreurMoteur> {
-    let mut g = tirage_indexe(
-        graine,
+    let mut g = tirage_conseillers(
+        cle,
         ENSEMBLE,
         &Cle::Membres {
             revision,
@@ -87,7 +89,7 @@ pub fn normales_hypercube(
 
 /// Tire les `M` membres `z_m = μ + L_Σ n_m` (A4a, point 6), sans Iman-Conover.
 pub fn tirer_membres(
-    graine: Graine,
+    cle: &CleConseillers,
     ids: &[String],
     mu: &[Ratio],
     sigma: &[Ratio],
@@ -99,7 +101,7 @@ pub fn tirer_membres(
     let l = cholesky(&sigma_f, p)?;
     let normales: Vec<Vec<f64>> = ids
         .iter()
-        .map(|id| normales_hypercube(graine, revision, id, m))
+        .map(|id| normales_hypercube(cle, revision, id, m))
         .collect::<Result<_, _>>()?;
     (0..m)
         .map(|k| {
@@ -115,14 +117,18 @@ pub fn tirer_membres(
 
 /// Conseillers au lancement : `μ = 0`, `Σ = C` (`C = I` tant qu'A4b n'a pas fixé les corrélations par école),
 /// membres tirés à la révision 0.
-pub fn conseillers_initiaux(graine: Graine, ids: Vec<String>, m: usize) -> Result<Conseillers, ErreurMoteur> {
+pub fn conseillers_initiaux(
+    cle: &CleConseillers,
+    ids: Vec<String>,
+    m: usize,
+) -> Result<Conseillers, ErreurMoteur> {
     let p = ids.len();
     let mu = vec![Ratio::ZERO; p];
     let sigma: Vec<Ratio> = identite(p)
         .into_iter()
         .map(Ratio::depuis_reel)
         .collect::<Result<_, _>>()?;
-    let membres = tirer_membres(graine, &ids, &mu, &sigma, 0, m)?;
+    let membres = tirer_membres(cle, &ids, &mu, &sigma, 0, m)?;
     Ok(Conseillers {
         ids,
         mu,
@@ -136,9 +142,14 @@ pub fn conseillers_initiaux(graine: Graine, ids: Vec<String>, m: usize) -> Resul
 mod tests {
     use super::*;
 
+    /// Clé de test : 32 octets fixés (la dérivation relève de `f27-api`).
+    fn cle(n: u8) -> CleConseillers {
+        CleConseillers::depuis_octets([n; 32])
+    }
+
     #[test]
     fn hypercube_une_normale_par_strate() {
-        let g = Graine::depuis_u64(2027).unwrap();
+        let g = &cle(27);
         let n = normales_hypercube(g, 0, "a.b", 30).unwrap();
         assert_eq!(n.len(), 30);
         // Chaque strate ](k − 1)/M, k/M[ contient exactement une valeur.
@@ -151,7 +162,7 @@ mod tests {
 
     #[test]
     fn membres_initiaux() {
-        let g = Graine::depuis_u64(1).unwrap();
+        let g = &cle(1);
         let ids = vec!["a.x".to_owned(), "b.y".to_owned()];
         let c = conseillers_initiaux(g, ids.clone(), 30).unwrap();
         assert_eq!(c.nb_membres(), 30);

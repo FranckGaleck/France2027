@@ -1,16 +1,17 @@
 //! Lectures **publiques** de l'état (ADR 0003-A4a, point 4) : elles ne dépendent pas du monde caché.
 //!
 //! [`contexte_prevision`] est la **seule** fonction qui construit les entrées des conseillers : elle copie
-//! les sections 1, 2, 4, 5, 6, 8, 11, 12, 13 et 16, la partie publique de 14 et 15 et la base législative
-//! connue, et **ne lit jamais** les sections 7 (`monde_cache`) ni 10 (`economie`). C'est le point de revue
+//! les sections 1, 4, 5, 6, 8, 11, 12, 13 et 16, la partie publique de 14 et 15 et la base législative
+//! connue ; de la section 2 (graine), elle ne passe que la clé dérivée des conseillers (A4b, point 8). Elle
+//! **ne lit jamais** les sections 7 (`monde_cache`) ni 10 (`economie`). C'est le point de revue
 //! unique. Elle prend aussi le paquet de données, public : lois marginales des paramètres incertains et
 //! territoires (nécessaires à la microsimulation des membres).
 
 use f27_conseil::contexte::DonneesContexte;
 use f27_conseil::ensemble::LoiMarginale;
 use f27_conseil::{ContextePrevision, Horizon};
-use f27_core::ErreurMoteur;
 use f27_core::calendrier::{est_mois_de_resultats, rang_dans_trimestre};
+use f27_core::{CleConseillers, ErreurMoteur};
 use f27_econ::parametres::{Distribution, Nature};
 use serde_json::json;
 
@@ -51,7 +52,9 @@ pub fn contexte_prevision(etat: &Etat, donnees: &Donnees) -> Result<ContextePrev
         .collect::<Result<Vec<_>, _>>()?;
     ContextePrevision::nouveau(DonneesContexte {
         mois: etat.mois,
-        graine: etat.graine,
+        // A4b, point 8 : la clé dérivée, jamais la graine (qui permettrait de recalculer le monde caché et
+        // les chocs réels).
+        cle_conseillers: CleConseillers::depuis_graine(etat.graine),
         calendrier: etat.calendrier,
         legislation: etat.legislation.clone(),
         historique: etat.historique.clone(),

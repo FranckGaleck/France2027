@@ -17,6 +17,8 @@ pub enum MotifRefus {
     HorsCalendrier,
     LotVide,
     PartieTerminee,
+    /// `Terminer` demandé alors qu'une commande attend dans la file (A4b, point 9).
+    CommandesEnAttente,
 }
 
 /// Intervalle admissible d'un paramètre, dans l'unité du registre.
@@ -87,6 +89,7 @@ fn serde_json_motif(m: MotifRefus) -> String {
         MotifRefus::HorsCalendrier => "HORS_CALENDRIER",
         MotifRefus::LotVide => "LOT_VIDE",
         MotifRefus::PartieTerminee => "PARTIE_TERMINEE",
+        MotifRefus::CommandesEnAttente => "COMMANDES_EN_ATTENTE",
     }
     .to_owned()
 }

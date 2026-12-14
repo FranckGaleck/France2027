@@ -103,6 +103,15 @@ impl Partie {
                 "la partie est terminée",
             ));
         }
+        let k = self.etat.mois.valeur();
+        // A4b, point 9 : à l'indice de fin, seul `Terminer` est accepté (le mois suivant n'est jamais simulé).
+        if k >= INDICE_FIN && *commande != Commande::Terminer {
+            return Err(refus(
+                MotifRefus::HorsCalendrier,
+                "calendrier.fin",
+                format!("indice de fin ({INDICE_FIN}) atteint : seul Terminer est accepté"),
+            ));
+        }
         match commande {
             Commande::FixerParametreLegal { id, valeur } => {
                 let mut projetee = self.legislation_projetee(en_attente)?;
@@ -144,19 +153,28 @@ impl Partie {
                 Err(ErreurMoteur::refus(r))
             }
             Commande::Terminer => {
-                let k = self.etat.mois.valeur();
-                if k == INDICE_BILAN || k == INDICE_FIN {
-                    Ok(Commande::Terminer)
-                } else {
-                    let mut r = Refus::nouveau(
+                if k != INDICE_BILAN && k != INDICE_FIN {
+                    return Err(refus(
                         MotifRefus::HorsCalendrier,
+                        "calendrier.terminer",
                         format!(
                             "Terminer n'est accepté qu'aux indices {INDICE_BILAN} et {INDICE_FIN} (indice {k})"
                         ),
-                    );
-                    r.contrainte = Some("calendrier.terminer".to_owned());
-                    Err(ErreurMoteur::refus(r))
+                    ));
                 }
+                // A4b, point 9 : toute commande du journal autre que `Terminer` est appliquée et payée ; on
+                // ne clôt donc pas une partie dont la file n'est pas vide.
+                if !en_attente.is_empty() {
+                    return Err(refus(
+                        MotifRefus::CommandesEnAttente,
+                        "calendrier.terminer",
+                        format!(
+                            "{} commande(s) en attente du prochain pas : Terminer exige une file vide",
+                            en_attente.len()
+                        ),
+                    ));
+                }
+                Ok(Commande::Terminer)
             }
         }
     }
@@ -223,7 +241,8 @@ impl Partie {
         self.terminee
     }
 
-    /// Avance d'un mois et renvoie la nouvelle empreinte. En cas d'erreur, la partie est inchangée.
+    /// Avance d'un mois et renvoie la nouvelle empreinte. En cas d'erreur, la partie est inchangée. À
+    /// l'indice de fin, refus `HORS_CALENDRIER` (contrainte `calendrier.fin`, A4b point 9).
     pub fn avancer_mois(&mut self) -> Result<Empreinte, ErreurMoteur> {
         if self.terminee {
             return Err(ErreurMoteur::PartieTerminee);

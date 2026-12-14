@@ -29,6 +29,10 @@ pub const CONTEXTE_LOT: &str = "france2027 2026-12 lot";
 pub const CONTEXTE_PREVISION: &str = "france2027 2026-12 contexte prevision";
 /// Contexte BLAKE3 du prix d'une commande, comparé au rejeu (A4a, point 15).
 pub const CONTEXTE_PRIX: &str = "france2027 2026-12 prix";
+/// Contexte BLAKE3 de la clé dérivée des conseillers (A4b, point 8).
+pub const CONTEXTE_CLE_CONSEILLERS: &str = "france2027 2026-12 cle conseillers";
+/// Contexte BLAKE3 des tirages indexés des conseillers (A4b, point 8).
+pub const CONTEXTE_TIRAGE_CONSEILLERS: &str = "france2027 2026-12 tirage indexe conseillers";
 
 /// Empreinte BLAKE3 de 32 octets, affichée en 64 caractères hexadécimaux minuscules.
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
