@@ -81,7 +81,7 @@ sans le tutoriel). Il voit la révélation (« votre monde n'était pas la médi
 | Levier carbone/énergie en « effet mécanique » ; famille écologiste parmi les familles de départ, avec les mêmes règles que les autres | haute | M | décision de l'humain |
 | Paire « retraites et patrimoine » (âge et indexation ; ISF/IFI en un levier) | haute | L | indivisible : les deux si leurs épisodes sont verts au gel, sinon aucun |
 | 4 à 5 décrets (SMIC, point d'indice, crédits, aide exceptionnelle) ; crises K1 et K3 simplifiée | moyenne / haute | S-M | K3 seulement si ses 7 assiettes sont prêtes (POL-004), sinon absente |
-| Arbre commun + 3 nœuds jouables par voie partielle (SD1-3, L1, L2, L5), les autres visibles et fermés | haute | S | symétrie |
+| Arbre commun + 3 nœuds jouables par voie partielle (SD1-3, L1-3 : L5 n'est jamais prêt avant le mois 12 ; réserves de démo pour SD3 et L3, voir `j1-perimetre-demo.md`), les autres visibles et fermés | haute | S | symétrie |
 | Ministre des Comptes publics comme voix du budget ; choix de l'hypothèse de croissance (basse, centrale, haute), jugé en avril | haute | M | règle après J1-C1, coupe-circuit si C1 n'est pas fusionné 4 semaines avant le gel |
 | Carte « ce qui a bougé », flux de mobilité s'ils tiennent | haute | M | |
 | Environ 200 fragments des mois 1 à 12, priorité aux variantes | haute | M | |
@@ -186,6 +186,7 @@ Ce qui rend le jeu vendable et la bande-annonce possible : on comble l'écart av
 | Retraites par génération (cible du COR), prestations détaillées | J6 | moyenne / basse | L / M |
 | Procédure parlementaire complète, Sénat, CMP, ordonnances, révision constitutionnelle | J3 | basse à moyenne | M |
 | Modding documenté, atelier Steam (mods signalés « non officiels ») | J7 | moyenne | M |
+| Objectif climatique et voie écologique ouverte à toutes les familles (comme les autres voies), avec le levier carbone complet et son épisode CARBONE-2018 | J3 | haute | M |
 
 ## 4. Risques
 
