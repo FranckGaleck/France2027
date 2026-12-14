@@ -5,19 +5,11 @@ Date : 2026-12-14. Auteur : narrative-designer. Références : design.md §17.6 
 La ministre est ici une **voix** : aucun effet sur le jeu, aucune démission, aucune règle. Si la règle de jugement de
 l'hypothèse (J1-C1) est fusionnée, ses fragments de démission s'ajouteront (MV4 : lettre descriptive).
 
-## 1. Noms proposés (fictifs)
+## 1. Nom de la ministre
 
-| Nom | Vérification d'homonymie (recherche web du 2026-12-14) |
-| --- | --- |
-| Aurélie Vantrenne | Aucun résultat pour ce nom exact ; aucune personnalité publique trouvée. |
-| Solène Brédart | Aucun résultat pour ce nom exact. « Brédart » existe comme nom de famille rare : un homonyme privé reste possible. |
-| Inès Maurevert | Aucun résultat pour ce nom exact. |
-
-Écarté : « Mathilde Corvisart » (nom d'un médecin historique et d'un lieu parisien : ressemblance avec une personne
-réelle, même ancienne). Recommandation : **Aurélie Vantrenne** (la plus rare, aucun résultat). `conformite` refera le
-contrôle (Légifrance, presse, réseaux). Le prénom « Aurélie » est proche d'un prénom porté par des responsables
-actuels ; si `conformite` le juge trop proche, prendre « Inès Maurevert ». Le nom est une donnée de contenu
-(`content/personnages/`), pas une constante de code.
+**Aurélie Vantrenne**, choix de l'humain (ADR 0006, point 18). Personnage fictif ; `conformite` refait le contrôle
+d'homonymie (Légifrance, presse, réseaux). Le nom est une donnée de contenu (`content/personnages/`, forme dans
+`entites.yaml`, ADR 0008 point 4), pas une constante de code, et le joueur peut le remplacer (`docs/modding/noms.md`).
 
 ## 2. Règles d'écriture appliquées
 
@@ -44,7 +36,9 @@ actuels ; si `conformite` le juge trop proche, prendre « Inès Maurevert ». Le
 | `mois` | `mois` (nom de mois) | octobre |
 | `solde` | `eur_md_signe` | −85 Md€ |
 | `probabilite` | `chance_sur_n` | 1 chance sur 4 |
-| `hypothese` | `enum` : basse, centrale, haute | haute |
+| `hypothese` | `enum` : basse, centrale, haute (celle du joueur) | haute |
+| `hypothese_reco` | `enum` : basse, centrale, haute (celle que la ministre recommandait) | centrale |
+| `delta_segment_signe` | `pct_1d_signe` (pourcentage à une décimale, signe affiché) ; **nouveau type à créer** | +0,4 % ou −0,4 % |
 | `croissance_pub`, `seuil` | `pct_1d` | 0,4 % |
 | `canal` | `canal_id` (libellé du canal) | demande des ménages |
 | `n_leviers` | `entier` | 3 |
@@ -70,8 +64,8 @@ une condition, jamais une chaîne assemblée.
 - id: ministre.atelier.mesure
   moment: atelier_modification
   conditions: {}
-  emplacements: {delta_signe: eur_md_signe, segment: segment_id}
-  texte: "Cette mesure change le solde de {delta_signe} l'an prochain. Le segment le plus touché est {segment}."
+  emplacements: {delta_signe: eur_md_signe, segment: segment_id, delta_segment_signe: pct_1d_signe}
+  texte: "Cette mesure change le solde de {delta_signe} l'an prochain. Le revenu {segment, forme, de} est celui qui change le plus ({delta_segment_signe})."
   poids: 1
 
 - id: ministre.depot.prudente
@@ -113,7 +107,7 @@ une condition, jamais une chaîne assemblée.
   moment: vote_decembre
   conditions: {issue: engage_49_3}
   emplacements: {mois: mois}
-  texte: "J'engage la responsabilité du Gouvernement sur ce texte. Une motion de censure peut être déposée ; le texte est adopté si elle ne l'est pas, et le résultat est connu en {mois}."
+  texte: "Le Premier ministre engage la responsabilité du Gouvernement sur ce texte (article 49, alinéa 3 de la Constitution). Une motion de censure peut être déposée ; le texte est adopté si elle ne l'est pas, et le résultat est connu en {mois}."
   poids: 1
 
 - id: ministre.loi_speciale.annonce
@@ -146,9 +140,16 @@ une condition, jamais une chaîne assemblée.
 
 - id: ministre.bilan.reco_aussi_echouee
   moment: bilan_avril
-  conditions: {hypothese_tenue: faux, reco_aurait_echoue: vrai}
-  emplacements: {hypothese: enum}
-  texte: "L'hypothèse {hypothese} que je recommandais n'aurait pas été tenue non plus."
+  conditions: {reco_suivie: faux, reco_tenue: faux}
+  emplacements: {hypothese_reco: enum}
+  texte: "L'hypothèse {hypothese_reco} que je recommandais n'aurait pas été tenue."
+  poids: 1
+
+- id: ministre.bilan.reco_aussi_tenue
+  moment: bilan_avril
+  conditions: {reco_suivie: faux, reco_tenue: vrai}
+  emplacements: {hypothese_reco: enum}
+  texte: "L'hypothèse {hypothese_reco} que je recommandais aurait été tenue."
   poids: 1
 ```
 
@@ -160,8 +161,8 @@ une condition, jamais une chaîne assemblée.
 | Dépôt (octobre) et recommandation | 4 | prudente et volontariste, chacune avec la même longueur |
 | Vote ou 49.3 (décembre) | 2 | adopté par vote ; 49.3 engagé. Cas « censuré » à ajouter dès que le moteur expose l'issue (aucune formule jugeante) |
 | Loi spéciale | 2 | sans budget adopté ; barème non indexé |
-| Bilan d'avril | 3 | tenue ; non tenue ; recommandation aussi échouée |
-| **Total** | **13** | |
+| Bilan d'avril | 4 | tenue ; non tenue ; recommandation non suivie, qu'elle aurait été tenue ou non |
+| **Total** | **14** | |
 
 Cas non couverts, à ajouter si le moteur les expose : budget rejeté puis texte de reprise ; censure adoptée ; aucun
 budget déposé (décision du joueur : un fragment « aucune hypothèse défendue » de même ton) ; lettre de démission
@@ -176,3 +177,19 @@ raison » ni « imprudence »).
   suffit à porter le caractère (sinon, un portrait ou un geste, sans mot de jugement).
 - `dev-interface` : rendu des types d'emplacement (`eur_md`, `chance_sur_n`, `pct_1d`) par le formateur de
   locale, jamais par concaténation.
+
+## 7. Corrections de la revue de neutralité (J1-N3, section 7)
+
+- **N13** : `atelier.mesure` ne dit plus « le segment le plus touché » (« touché » se lit comme une perte). La phrase
+  est « Le revenu {segment, forme, de} est celui qui change le plus ({delta_segment_signe}). » : l'emplacement est
+  signé, la même phrase sert pour un gain et pour une perte. Le type `pct_1d_signe` est à créer par `dev-interface`.
+- **N14** : `ministre.bilan.reco_aussi_tenue` ajouté. Le texte est le même que `reco_aussi_echouee`, sauf la
+  négation, sans « non plus » ni « j'avais raison ». Les deux fragments s'affichent quand le joueur n'a pas suivi la
+  recommandation (`reco_suivie: faux`), que l'hypothèse recommandée ait été tenue ou non. J'ai retiré la condition
+  `hypothese_tenue: faux` de `reco_aussi_echouee` : avec elle, le fragment ne s'affichait que quand le joueur avait
+  échoué, et la symétrie avec `reco_aussi_tenue` était rompue. **`neutralite` confirme ce choix.** La clé est renommée
+  `hypothese_reco` dans les deux fragments ; `hypothese` ne désigne plus que celle du joueur.
+- **N15** : l'engagement de responsabilité est prononcé par le **Premier ministre** (Constitution, article 49,
+  alinéa 3). La ministre le décrit et n'engage rien. Le texte nomme la source juridique ; c'est une référence
+  de droit, pas une valeur de jeu. `institutions-fr` confirme la formulation et `neutralite` accepte la référence
+  d'article écrite dans le texte.

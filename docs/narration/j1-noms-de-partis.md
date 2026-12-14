@@ -1,118 +1,226 @@
-# J1-B6a : trois jeux de noms de partis fictifs
+# J1-B6b : deux jeux de noms de partis parodiques
 
 Date : 2026-12-14. Auteur : narrative-designer. Statut : **propositions**. `content/partis.yaml` n'est pas modifié ;
-l'humain choisit un jeu, puis `neutralite` et `conformite` relisent (ADR 0006, point 12).
+l'humain choisit un jeu, puis `neutralite` et `conformite` relisent (ADR 0006, points 15 à 17).
 
-## Règles appliquées à chaque jeu
+Les jeux A, B et C (versions J1-B6a) sont abandonnés (ADR 0006, point 15) ; leurs réserves N1 à N8 tombent avec eux.
+Les phrases de présentation communes sont conservées et corrigées (section 2, N9 à N12).
 
-- Un nom, un sigle et une phrase de présentation par famille, plus un nom pour le bloc `divers`.
-- **Même registre et même longueur d'à peu près** pour toutes les familles d'un jeu ; aucun adjectif de valeur
-  (progrès, liberté, justice, avenir, renouveau, patriote, république...), aucun terme péjoratif.
-- Aucun nom, sigle, couleur ou symbole d'un parti réel. **Aucune couleur n'est proposée ici** : elle relève de
-  `directeur-artistique`, qui évitera les couleurs historiques de chaque famille réelle.
-- Les phrases de présentation décrivent le programme par ses axes, sans verbe de valeur ni comparaison entre familles,
-  et de même forme : « Défend ... ; propose ... ». Aucun chiffre.
-- Le moteur ne connaît que les identifiants. L'affectation d'un nom à une famille ne dit rien d'un parti réel.
+## 1. Règles communes aux deux jeux
 
-## Phrases de présentation (communes aux trois jeux)
+- Un nom, un sigle et une traduction par famille, plus un nom pour le bloc `divers`.
+- **Le nom évoque un parti réel sans le copier.** La colonne « Parti réel évoqué » sert à la relecture seulement :
+  elle n'entre jamais dans le jeu (ni dans `partis.yaml`, ni dans `entites.yaml`, ni dans un texte affiché).
+- **Chaque jeu applique un seul procédé, de la même façon à toutes les familles.** Aucune famille n'a de procédé
+  particulier.
+- **Le ressort vise le nom ou l'image de marque du parti**, jamais les électeurs, un programme ou une valeur. Aucun
+  mot péjoratif, aucun adjectif d'insulte, aucune allusion à un scandale, à une personne ou à un chiffre.
+- **Aucun jeu de mots sur une personne réelle** (ADR 0006, point 16). Les dirigeants sont des personnages fictifs, dans
+  `content/personnages/`.
+- **Échelle d'intensité** (1 à 5), appliquée à la forme du ressort et non à l'effet ressenti :
+  1. écho de structure seul ;
+  2. un seul mot remplacé par un voisin de sens, sans calembour ;
+  3. un mot d'ordre ou un mot de marque conservé, avec un complément fixe qui le prend à la lettre ;
+  4. retournement ou antiphrase du nom ;
+  5. moquerie directe, insulte ou trivialité.
+  Chaque jeu est tenu **exactement à un niveau** : 2 pour le jeu 1, 3 pour le jeu 2. Les niveaux 4 et 5 sont exclus.
+- **Sigles** : trois lettres tirées du nom, dans l'ordre, choisies pour être distinctes entre elles. Chacun est contrôlé
+  (section 5) contre la liste des pièges de la revue `docs/neutralite/revue-noms-ministre-j1.md` (PINE, MSEX, FLIC,
+  CON, SEX...), contre les sigles réels des partis français, et contre les abréviations courantes. Aucun sigle réel
+  n'est repris.
+- **Aucune couleur ni aucun symbole** : ils relèvent de `directeur-artistique`, qui évitera ceux des partis réels.
+- **Accompagnement à l'écran** : le libellé de famille et la phrase de présentation (section 2) accompagnent toujours
+  le nom. Le joueur ne doit jamais avoir à deviner la famille.
+- **Homonymie** : recherche web du 2026-12-14, nom exact entre guillemets. Elle ne remplace pas le contrôle de
+  `conformite` (répertoire des partis du ministère de l'Intérieur, INPI, Journal officiel) : « rien trouvé » veut dire
+  « rien dans les premiers résultats ».
+
+## 2. Phrases de présentation (communes aux deux jeux, corrigées N9 à N12)
+
+Elles décrivent le programme par ses axes, de même forme (« Place ... au centre ; propose ... »), sans verbe de
+valeur. Les verbes de mesure sont les mêmes pour toutes les familles : « baisser », « réduire », « étendre »,
+« réserver ». La mesure la plus forte de chaque famille est nommée avec la même précision.
 
 | id | Phrase (fr) | Phrase (en) |
 | --- | --- | --- |
 | gauche_radicale | Place la redistribution et la propriété publique au centre ; propose de réduire les écarts de revenus et de patrimoine par l'impôt et la dépense. | Puts redistribution and public ownership first; proposes to narrow income and wealth gaps through tax and spending. |
-| sociale_democratie | Place la protection sociale et la négociation avec les partenaires sociaux au centre ; propose d'ajuster l'impôt et la dépense par étapes. | Puts social protection and bargaining with unions and employers first; proposes adjusting tax and spending in stages. |
+| sociale_democratie | Place la protection sociale et la négociation avec les partenaires sociaux au centre ; propose de financer la protection sociale par les cotisations et l'impôt et d'étendre la négociation collective. | Puts social protection and bargaining with unions and employers first; proposes funding social protection through contributions and taxes and extending collective bargaining. |
 | ecologistes | Place la réduction des émissions et la préservation des milieux au centre ; propose d'orienter l'impôt et l'investissement vers la transition énergétique. | Puts emission cuts and the protection of natural habitats first; proposes steering tax and investment towards the energy transition. |
-| centre_liberal | Place l'initiative privée, la concurrence et l'ouverture des marchés au centre ; propose d'alléger les prélèvements sur les entreprises et de simplifier les règles. | Puts private initiative, competition and open markets first; proposes lighter levies on firms and simpler rules. |
-| droite | Place l'équilibre des comptes publics et la continuité des institutions au centre ; propose de maîtriser la dépense et d'alléger les prélèvements. | Puts balanced public accounts and institutional continuity first; proposes restraining spending and lightening levies. |
-| droite_nationale | Place l'identité nationale, la maîtrise des frontières et la préférence nationale au centre ; propose de conditionner certaines prestations et de réorienter l'effort public. | Puts national identity, border control and national preference first; proposes conditioning some benefits and redirecting public effort. |
+| centre_liberal | Place l'initiative privée, la concurrence et l'ouverture des marchés au centre ; propose de baisser les prélèvements sur les entreprises et de réduire la réglementation. | Puts private initiative, competition and open markets first; proposes lower taxes on firms and less regulation. |
+| droite | Place l'équilibre des comptes publics et la continuité des institutions au centre ; propose de réduire la dépense publique et de baisser les prélèvements. | Puts balanced public accounts and institutional continuity first; proposes cutting public spending and lowering taxes. |
+| droite_nationale | Place l'identité nationale, le contrôle de l'immigration et la préférence nationale au centre ; propose de réserver certaines prestations aux nationaux et de réduire l'immigration. | Puts national identity, immigration control and national preference first; proposes reserving some benefits for nationals and reducing immigration. |
 | souverainistes | Place la décision nationale sur les règles économiques et monétaires au centre ; propose de renégocier ou de quitter certains engagements européens. | Puts national decision-making over economic and monetary rules first; proposes renegotiating or leaving some European commitments. |
 | divers | Regroupe les listes et candidatures sans étiquette nationale commune. | Groups lists and candidacies with no common national label. |
 
-Remarque : la phrase de `droite_nationale` reprend les mots du programme (« préférence nationale ») sans nom de
-parti ni propos prêté ; `neutralite` vérifiera que l'intensité de la formulation est la même que pour les autres
-familles.
+Corrections de forme appliquées (revue de neutralité, section 7) :
+- **N9** : `sociale_democratie` reçoit une mesure, au lieu d'une méthode (« par étapes »). Formulation à faire valider
+  par `politologue`.
+- **N10** : « alléger » devient « baisser » ; « simplifier les règles » devient « réduire la réglementation » ;
+  « maîtriser la dépense » devient « réduire la dépense publique ».
+- **N11** : « maîtrise des frontières » devient « contrôle de l'immigration » ; la mesure de `droite_nationale` est
+  nommée (« réserver certaines prestations aux nationaux et réduire l'immigration »). « Préférence nationale » est
+  conservée : elle a la même précision que « propriété publique ».
+- **N12** : anglais mis à jour (« lower taxes on firms », « cutting public spending », « reserving some benefits for
+  nationals »).
 
-## Jeu A : noms descriptifs sobres (« Parti de + thème central »)
+## 3. Jeu 1 : « le mot voisin »
 
-Principe : le nom dit le thème central de la famille, par un nom commun de politique publique, sur une forme unique.
+**Procédé unique.** On prend le nom courant du parti réel. **Un seul mot de contenu est remplacé par un voisin de
+sens** (même catégorie grammaticale, même registre, aucun sens péjoratif). Les articles, l'ordre et le nombre de mots
+restent ceux du nom réel. **Intensité 2 pour tous** : un mot change, il n'y a pas de calembour.
 
-| id | Nom | Sigle | English | Homonymie (recherche web du 2026-12-14) |
-| --- | --- | --- | --- | --- |
-| gauche_radicale | Parti de la Redistribution | PRED | Redistribution Party | Aucun parti trouvé. Terme courant ; un mouvement réel emploie « redistribution » dans un programme (Nouvelle Donne), sans en faire son nom. |
-| sociale_democratie | Parti de la Concertation Sociale | PCSO | Social Concertation Party (ou Social Bargaining Party) | Aucun parti trouvé. |
-| ecologistes | Parti de la Transition Écologique | PTEC | Ecological Transition Party | Aucun parti trouvé. Proche de l'intitulé d'un ministère et d'un « Parti de la Résilience Écologique » (association enregistrée, nom différent) : risque de ressemblance faible à moyen, à faire examiner par `conformite`. |
-| centre_liberal | Parti de l'Initiative Économique | PINE | Economic Initiative Party | Aucun parti trouvé. « Initiative » est très courant dans des noms d'associations de financement ; pas de parti. |
-| droite | Parti de l'Équilibre Budgétaire | PEBU | Balanced Budget Party | Aucun parti trouvé. |
-| droite_nationale | Parti de la Communauté Nationale | PCNA | National Community Party | Aucun parti trouvé (le plus proche est le « Parti de l'Unité Nationale » centrafricain, nom différent). |
-| souverainistes | Parti de la Souveraineté | PSOV | Sovereignty Party | Aucun parti trouvé en France. Mot courant dans des associations ; sigle distinct de PSU. |
-| divers | Listes Non Affiliées | LNA | Unaffiliated Lists | Aucun parti trouvé. |
+| id | Nom | Sigle | Parti réel évoqué (relecture seulement) | Ressort comique | Int. | Anglais (gloss) | Homonymie (2026-12-14) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| gauche_radicale | La France Indignée | FRI | La France insoumise | « insoumise » devient « indignée », son voisin de sens ; le reste est inchangé. | 2 | Indignant France | Aucun parti. Le mot renvoie au mouvement citoyen des « Indignés » (2011), qui n'était pas un parti. Exemple de ton donné par l'humain. |
+| sociale_democratie | Parti Sociétaire | PSO | Parti socialiste | « socialiste » devient « sociétaire », mot voisin tiré de la même racine. | 2 | Member-Owner Party | Aucun parti. « Sociétaire » désigne un adhérent de mutuelle : aucune ressemblance de marque trouvée. |
+| ecologistes | Les Écologues | ÉCL | Les Écologistes | « écologistes » devient « écologues », mot voisin de la même racine. | 2 | The Ecologues | Aucun parti. |
+| centre_liberal | Le Renouvellement | RNL | Renaissance | « Renaissance » devient « Renouvellement », mot voisin de sens. | 2 | The Renewal | Aucun parti. **« Le Renouveau » est écarté** : « Renouveau français » est un ancien parti d'extrême droite (dissous en 2017). |
+| droite | Les Civiques | CIV | Les Républicains | « républicains » devient « civiques », mot voisin de même registre. | 2 | The Civics | Aucun parti. |
+| droite_nationale | Rassemblement Hexagonal | RHX | Rassemblement National | « national » devient « hexagonal », surnom courant du pays ; le reste est inchangé. | 2 | Hexagonal Rally | Aucun parti. « Rassemblement Wallonie France » (Belgique) existe : nom différent. |
+| souverainistes | Debout le Pays | DLP | Debout la France | « France » devient « Pays », mot voisin de même catégorie. | 2 | Rise Up, Country | Aucun parti. **À signaler à `conformite`** : « Debout ! » (mouvement réel, 2017) commence par le même mot. |
+| divers | Listes Variées | LVR | « Listes diverses » (nuance administrative) | « diverses » devient « variées ». | 2 | Assorted Lists | Aucun parti. Libellé administratif voisin, non protégé. |
 
-Atouts : lisible d'emblée, aucune invention de marque. Réserve : le thème choisi pour chaque famille est un choix
-éditorial ; `politologue` doit confirmer que chaque thème est bien celui que la famille met elle-même en avant.
-Anglais : « libéral » n'apparaît pas dans ce jeu, donc pas de risque de faux ami.
+Justification de l'intensité 2 : les huit noms suivent la même opération (un mot remplacé, aucun mot ajouté), et le
+mot remplacé est un mot courant, sans valeur ajoutée. Aucun ne provoque par lui-même un rire plus fort qu'un autre.
+La différence de longueur (12 à 23 caractères) vient du nom réel, pas du ressort.
 
-## Jeu B : noms de mouvement (« Mouvement + objet de navigation »)
+Réserves :
+- **La droite nationale est le nom le plus long** (Rassemblement Hexagonal, 23 caractères), parce que le parti réel
+  a le nom le plus long de la liste. À l'écran, le sigle sert de repli.
+- **Le ressort dépend de la connaissance du parti réel** ; sans elle, le nom se lit comme un nom ordinaire. C'est
+  voulu : le jeu n'en dépend pas.
+- **L'anglais ne rend pas le calembour** : le gloss est un sens, pas un nom. Recommandation : garder le nom français
+  dans la version anglaise (un nom de parti est un nom propre). Revue anglaise au J4.
 
-Principe : des noms sans contenu programmatique, tirés d'un même champ (instruments de navigation), pour que le nom
-ne dise rien du camp. **Affectation sans choix éditorial** : les noms sont attribués dans l'ordre alphabétique des
-identifiants de famille. C'est la phrase de présentation qui dit le programme.
+## 4. Jeu 2 : « le mot de marque pris à la lettre »
 
-| id (ordre alphabétique) | Nom | Sigle | English | Homonymie (recherche web du 2026-12-14) |
-| --- | --- | --- | --- | --- |
-| centre_liberal | Mouvement Astrolabe | MAST | Astrolabe Movement | Aucun parti trouvé. |
-| droite | Mouvement Balise | MBAL | Beacon Movement | Aucun parti trouvé. |
-| droite_nationale | Mouvement Cadran | MCAD | Dial Movement | Aucun parti trouvé. |
-| ecologistes | Mouvement Compas | MCOM | Compass Movement | Aucun parti trouvé. Sigle MCOM générique : à vérifier à l'INPI. |
-| gauche_radicale | Mouvement Gouvernail | MGOU | Rudder Movement | Aucun parti ni association trouvé. |
-| sociale_democratie | Mouvement Méridien | MMER | Meridian Movement | Aucun parti trouvé. |
-| souverainistes | Mouvement Sextant | MSEX | Sextant Movement | Aucun parti trouvé. |
-| divers | Autres Mouvements | AMV | Other Movements | Aucun parti trouvé (nom générique ; sigle à vérifier à l'INPI). « Indépendants » est écarté : des partis réels l'emploient. |
+**Procédé unique.** On garde **le mot porteur de la marque** du parti réel (celui qui le désigne dans l'usage), mis
+au nom commun, et on lui ajoute **toujours le même complément : « Perpétuel »**, accordé. Le même mot pour toutes
+les familles et le bloc `divers`. **Intensité 3 pour tous** : le mot de marque est pris à la lettre, comme une
+promesse sans date de fin.
 
-Écarté : « Boussole ». Un parti réel (Les Patriotes) en fait une image de communication, ce qui crée une ressemblance
-de symbole. « Équinoxe » et « Horizon » sont aussi écartés (parti réel nommé Équinoxe ; « Horizons » est un parti
-réel).
-Atouts : aucune connotation de camp, noms mémorisables. Réserves : le joueur ne devine pas la famille depuis le nom
-(la phrase de présentation et un libellé de famille doivent toujours l'accompagner à l'écran) ; l'ordre alphabétique
-doit être publié pour montrer l'absence de choix. Les noms de navigation sont un registre « neutre », mais
-`directeur-artistique` doit éviter de leur associer des icônes qui rappellent un emblème réel.
+| id | Nom | Sigle | Parti réel évoqué (relecture seulement) | Ressort comique | Int. | Anglais (gloss) | Homonymie (2026-12-14) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| gauche_radicale | Insoumission Perpétuelle | INP | La France insoumise | Le mot de marque « insoumise », mis au nom commun, devient durable. | 3 | Perpetual Defiance | Aucun parti. |
+| sociale_democratie | Socialisme Perpétuel | SCP | Parti socialiste | Le mot de marque « socialiste » devient durable. | 3 | Perpetual Socialism | Aucun parti. |
+| ecologistes | Écologie Perpétuelle | ÉCP | Les Écologistes | Le mot de marque « écologistes » devient durable. | 3 | Perpetual Ecology | Aucun parti. |
+| centre_liberal | Renaissance Perpétuelle | RNP | Renaissance | Le mot de marque « renaissance » devient durable : la naissance ne s'arrête pas. | 3 | Perpetual Renaissance | Aucun parti. Voir la remarque sur « Renouveau Perpétuel » ci-dessous. |
+| droite | République Perpétuelle | RPP | Les Républicains | Le mot de marque « républicains » devient durable. | 3 | Perpetual Republic | Aucun parti. |
+| droite_nationale | Rassemblement Perpétuel | RSP | Rassemblement National | Le mot de marque « rassemblement » devient durable. | 3 | Perpetual Rally | Aucun parti. « Perpetual Rally » évoque l'anglais « National Rally », voulu. |
+| souverainistes | Souveraineté Perpétuelle | SOP | Debout la France, Les Patriotes | Le mot de marque « souveraineté » (nom commun du mot d'ordre) devient durable. | 3 | Perpetual Sovereignty | Aucun parti. |
+| divers | Divers Perpétuels | DVP | « Divers » (nuance administrative) | Le libellé « divers » devient durable. | 3 | Perpetual Miscellany | Aucun parti. |
 
-## Jeu C : noms « à l'ancienne » (« Fédération + adjectif de famille »)
+Justification de l'intensité 3 : le procédé est identique pour les huit noms : un mot de marque, plus
+« Perpétuel(le) ». La seule variable est le mot de marque, tiré du nom réel de chaque parti. Le mot ajouté ne porte
+aucune valeur : il ne dit rien du programme.
 
-Principe : la forme d'un parti du début du XXe siècle, sur un seul type (« Fédération »), avec l'adjectif qui nomme la
-famille dans le vocabulaire courant de la science politique.
+Remarques :
+- **Exemple de l'humain** : « Renouveau Perpétuel ». Je propose « Renaissance Perpétuelle » : le procédé garde le mot
+  de marque réel, comme pour les sept autres noms. « Renouveau » est un synonyme, et il rapproche le nom de « Renouveau
+  français », un ancien parti d'extrême droite. L'humain peut reprendre « Renouveau Perpétuel » : le sigle (RNP) ne
+  change pas.
+- **Souverainistes** : le mot réel « Debout » est écarté, parce que « Debout ! » est aussi un mouvement d'une autre
+  famille. Le mot de marque est donc le nom commun du mot d'ordre (« souveraineté »). Cette exception est la seule du
+  jeu ; `neutralite` peut la contester.
+- **Limite honnête** : à procédé identique, l'effet dépend du mot. « Insoumission Perpétuelle » sonne comme une
+  contradiction, « Écologie Perpétuelle » comme un éloge. Je n'ai pas pu rendre l'effet strictement égal : je ne le
+  prétends pas. Le test de lecture (section 6) mesure l'écart.
 
-| id | Nom | Sigle | English | Homonymie (recherche web du 2026-12-14) |
-| --- | --- | --- | --- | --- |
-| gauche_radicale | Fédération Collectiviste | FCOL | Collectivist Federation | Aucun parti trouvé. |
-| sociale_democratie | Fédération Sociale-Démocrate | FSDE | Social-Democratic Federation | Aucun parti trouvé en France. Une « Social Democratic Federation » britannique existait au XIXe siècle (marxiste, dissoute) : sans rapport, mais nom anglais identique, **à signaler à `conformite`**. |
-| ecologistes | Fédération Écologiste | FECO | Ecologist Federation | Aucun parti trouvé. Proche de « Les Écologistes » (parti réel) : ressemblance par le mot, faible à moyenne. |
-| centre_liberal | Fédération Libérale-Centriste | FLIC | Centrist Market-Liberal Federation | Aucun parti trouvé. **Sigle FLIC : argot pour policier, à changer, par exemple « FLCE ».** |
-| droite | Fédération Conservatrice | FCON | Conservative Federation | Aucun parti trouvé en France. En anglais, « Conservative » renvoie à un parti réel britannique : **à éviter en version anglaise, préférer « Federation of the Right »**, ou conserver le français. |
-| droite_nationale | Fédération Nationale | FNAT | National Federation | Risque de ressemblance avec des partis réels portant « National » dans leur nom : **à écarter sauf avis contraire de `conformite`**. |
-| souverainistes | Fédération Souverainiste | FSOU | Sovereigntist Federation | Aucun parti trouvé. |
-| divers | Fédération des Sans-Étiquette | FSE | Federation of the Unlabelled | Aucun parti trouvé. |
+## 5. Contrôles
 
-Atouts : sonorité « historique ». Réserves : c'est le jeu le plus exposé aux ressemblances (adjectifs identiques à
-des noms de partis réels) et au registre inégal (« Nationale » nomme une idée, « Conservatrice » une disposition).
-Je le range troisième.
+### Sigles
 
-## Traduction anglaise : points d'attention
+| Sigle | Jeu | Contrôle |
+| --- | --- | --- |
+| FRI | 1 | Abréviation de « friday » : sans gêne. Hors liste de pièges. |
+| PSO | 1 | Hors liste de pièges. Aucun sigle de parti français. |
+| ÉCL | 1 | Hors liste de pièges. |
+| RNL | 1 | Hors liste de pièges. |
+| CIV | 1 | Code ISO de la Côte d'Ivoire, abréviation de « civil » : sans gêne. |
+| RHX | 1 | Hors liste de pièges. |
+| DLP | 1 | Hors liste de pièges. Distinct de DLF (Debout la France). |
+| LVR | 1 | Hors liste de pièges. |
+| INP | 2 | Institut national polytechnique : sans gêne. |
+| SCP | 2 | Société civile professionnelle : sans gêne. |
+| ÉCP | 2 | Hors liste de pièges. |
+| RNP | 2 | Hors liste de pièges. |
+| RPP | 2 | Hors liste de pièges. |
+| RSP | 2 | Hors liste de pièges. |
+| SOP | 2 | Hors liste de pièges. En anglais, mot courant (« sop ») sans sens gênant. |
+| DVP | 2 | Hors liste de pièges. |
 
-- « libéral » : en anglais américain, « liberal » désigne la gauche modérée. Pour `centre_liberal`, écrire
-  « market-liberal » ou « classical-liberal » dans toute chaîne de la famille ; le jeu A évite le problème
-  (« Economic Initiative »).
-- « droite », « conservateur » : éviter « Conservative » (parti réel) et « Republican » (parti réel).
-- « souverainiste » : « sovereigntist » est compris ; « Sovereignty Party » est plus clair.
-- « Fédération » : « Federation » ; « Mouvement » : « Movement » ; les sigles ne changent pas entre les langues.
+Sigles écartés :
+- **« LFI »** : la lecture des initiales de « La France Indignée » donne **le sigle exact du parti réel**. C'est un
+  piège de l'exemple de l'humain. Le sigle retenu, FRI, ne reprend ni les initiales ni l'article.
+- **« SVP »** (Souveraineté Perpétuelle) : gag et parti suisse réel. **« SNP »** : parti écossais réel. **« SRP »** :
+  ancien parti allemand d'extrême droite. **« DPE »** (Divers Perpétuels) : sigle du diagnostic de performance
+  énergétique, connu dans un jeu sur le logement. **« FIN »** (France Indignée) : lecture « la fin ».
+- Pièges de la revue (PINE, MSEX, FLIC, CON, SEX, FCON, PCON) : aucun n'apparaît ni ne se lit en filigrane, en
+  français comme en anglais.
+- Sigles de partis réels (LFI, PS, EELV, LR, RN, RE, UDI, LP, DLF, REC, UPR, PCF, NPA) : aucune reprise.
 
-## Recommandation
+### Même intensité
 
-Classement de mon point de vue : **A** (lisible, sans marque inventée, sigles sans collision relevée), puis **B**
-(le plus neutre par construction, au prix de la lisibilité), puis **C** (le plus exposé aux ressemblances). C'est
-l'humain qui tranche.
+| Contrôle | Jeu 1 | Jeu 2 |
+| --- | --- | --- |
+| Opérations par nom | une seule : un mot remplacé | une seule : « Perpétuel » ajouté |
+| Mots ajoutés | aucun | le même : « Perpétuel(le/s) » |
+| Mot péjoratif ou de valeur introduit | aucun | aucun |
+| Familles traitées différemment | aucune | une exception, signalée (souverainistes, voir section 4) |
 
-## Limites de la vérification d'homonymie
+### Symétrie droite nationale et gauche radicale
 
-La recherche web générale ne remplace pas le contrôle de `conformite` : aucune consultation du répertoire national
-des partis du ministère de l'Intérieur, du registre INPI des marques ni du Journal officiel (associations). Les
-résultats « aucun parti trouvé » signifient « rien dans les premiers résultats d'une recherche exacte ». Les noms
-de partis réels cités ci-dessus ne le sont que pour exclure une ressemblance.
+| | gauche_radicale | droite_nationale |
+| --- | --- | --- |
+| Jeu 1 | « insoumise » devient « indignée » : un mot, un voisin de sens | « national » devient « hexagonal » : un mot, un voisin de sens |
+| Mot remplacé | adjectif de la marque | adjectif de la marque |
+| Mot ajouté | aucun | aucun |
+| Jeu 2 | « Insoumission » + « Perpétuelle » | « Rassemblement » + « Perpétuel » |
+| Mot ajouté | le même | le même |
+| Ce que le ressort touche | le mot de marque | le mot de marque |
+| Ce qu'il ne touche pas | le programme, les électeurs | le programme, les électeurs |
+
+La phrase de présentation de chaque famille nomme sa mesure la plus forte avec la même précision (section 2) : c'est
+elle qui dit le programme, jamais le nom.
+
+### Aucune moquerie des électeurs ni d'une valeur
+
+Aucun nom ne contient de mot qui qualifie les électeurs (« naïfs », « aveugles »...). Aucun nom ne retourne un mot
+de valeur (« perpétuel » n'est ni positif ni négatif). Le jeu 1 ne change aucun mot en mot de sens opposé ; le jeu 2
+n'ajoute à la marque qu'une durée.
+
+## 6. À faire relire
+
+- **`neutralite`** :
+  - test de lecture à l'aveugle : retirer la colonne « parti réel » et vérifier que les huit noms d'un jeu se
+    lisent au même niveau ;
+  - l'exception « souverainistes » du jeu 2 ;
+  - la réserve sur « hexagonal » (jeu 1) : surnom courant du pays, sans connotation de camp à mon avis.
+- **`conformite`** : homonymies (répertoire des partis, INPI, Journal officiel), « Debout ! », « Perpetual Rally »
+  en anglais, accords de marque.
+- **`politologue`** : confirmer que le mot de marque de chaque parti réel est bien celui de l'usage (jeu 2) et la
+  formulation N9.
+- **`directeur-artistique`** : aucune couleur ni aucun symbole proche d'un parti réel.
+
+## 7. Formes pour `entites.yaml` (ADR 0008, point 4.1)
+
+| id | Nom jeu 1 : genre, nombre, élision | Nom jeu 2 : genre, nombre, élision |
+| --- | --- | --- |
+| gauche_radicale | f, s, non | f, s, oui |
+| sociale_democratie | m, s, non | m, s, non |
+| ecologistes | m, p, non | f, s, oui |
+| centre_liberal | m, s, non | f, s, non |
+| droite | m, p, non | f, s, non |
+| droite_nationale | m, s, non | m, s, non |
+| souverainistes | m, s, non | f, s, non |
+| divers | f, p, non | m, p, non |
+
+Pluriels : l'article défini pluriel ne s'élide pas, d'où « non ». « Debout le Pays » est traité comme un nom
+masculin singulier (« de Debout le Pays » : forme `de` écrite à la main dans `formes`).
+
+## 8. Aucune personne réelle
+
+Les dirigeants de chaque parti sont des personnages fictifs, écrits dans `content/personnages/` (vide à ce jour).
+Aucun nom ne joue sur une personne réelle : les noms de partis réels ne sont cités que dans la colonne de
+relecture. Mention des crédits (ADR 0006, point 19) : « personnages et partis fictifs ; toute ressemblance est
+fortuite ».
