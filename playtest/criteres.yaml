@@ -18,13 +18,15 @@ regle_de_publication: >-
   le numéro et la date de la version qui les a changés. Un seuil fixé avant une mesure ne se change pas pour
   faire passer cette mesure : un échec se documente (clause d'audit, design §13.3) ou se corrige par les
   échelles communes, puis se remesure.
-version: 1
+version: 2
 publie_le: '2026-12-14'
 publie_par: game-designer-equilibrage
-reference_design: docs/spec/design.md, révision 3, §11 à §13 (amendement J1-A6 du 2026-12-14)
+reference_design: >-
+  docs/spec/design.md, révision 3, §2, §8, §11 à §13 (amendements J1-A6 et J1-A6b du 2026-12-14 : délais
+  d'étude 6/3, motif de pause etude_rendue, événements cout_affiche et aide_observateur)
 validation:
-  directeur_jeu: a_corriger
-  date: '2026-12-14'
+  directeur_jeu: en_attente
+  date: null
 
 historique:
 - version: 1
@@ -35,6 +37,20 @@ historique:
     opérationnelles ajoutées pour que chaque critère se calcule sans intervention humaine, sauf les réponses des
     testeurs et le relevé de l'observateur.
   empreinte: sha256:9b10d402b5ba1d7bba2ce49635c40f161cf57e5fbca65f040cb560c86d7cdd54
+- version: 2
+  date: '2026-12-14'
+  auteur: game-designer-equilibrage
+  raison: >-
+    Corrections demandées par directeur-jeu (validation de la v1 « à corriger ») et report de l'amendement
+    J1-A6b du design, avant toute partie interne, sans résultat mesuré. (1) Règle d'alerte commune des abus
+    écrite dans les définitions : dominance OU taux de réussite supérieur d'au moins 10 points à la référence,
+    car la dominance stricte ne détectait pas A1 (le déficit dégrade la dette et l'OAT) et détectait mal A4 et
+    A5. (2) Alerte propre à A1 : rapport de rejet prévu par milliard inférieur à 0,5 dans plus de la moitié des
+    graines, dans l'un ou l'autre sens. (3) Motif etude_rendue et événement cout_affiche au statut design.
+    (4) Événement aide_observateur ; P3b se lit sur lui et devient automatique. (5) reference_design cite
+    J1-A6b. (6) Signal S6 (rang du statu quo par indicateur). Critères changés : P3, P5 ; abus A1, A4, A5, A6 ;
+    signal S6 ajouté. Aucun seuil de P1 à P12 ni de R1 à R7 modifié.
+  empreinte: sha256:838dcccaf51cd9864cf6222c2cea2bfca5fa6044724586b5c8f2579f556bacfd
 
 definitions:
   sources_de_mesure:
@@ -44,8 +60,8 @@ definitions:
       moteur, rien dans Etat ni dans le journal, même empreinte d'état avec et sans (B8), aucun appel réseau
     journal: Journal des commandes de la sauvegarde, rejoué dans le moteur après la session
     observation: >-
-      Feuille d'observation structurée (une ligne par intervention ou blocage, horodatée sur l'horloge de la
-      session, type aide, blocage_declare ou incident_technique) ; calcul automatique, relevé humain
+      Feuille d'observation structurée, horodatée sur l'horloge de la session : contenu des interventions
+      (dont l'instant est relevé par l'événement aide_observateur) et blocages déclarés ; calcul automatique
     controle_automatique: Test automatisé de l'interface ou du moteur (Playwright, pytest), sans testeur
     campagne_robots: Parties de robots par la liaison Python du moteur ; analyse après partie
     etat_moteur: Lecture de l'état du moteur (vue joueur ; vue test seulement pour l'analyse après partie)
@@ -65,7 +81,7 @@ definitions:
     pause_auto:
       emis_quand: >-
         Pause automatique ; motif parmi publication, decret, etape_parlementaire, crise, fin_mise_en_oeuvre,
-        noeud_pret (et etude_rendue, proposé : voir la note de la version 1 dans le rapport A7)
+        noeud_pret, etude_rendue (ajout J1-A6b)
       champs: [t, indice, motif]
       statut: design
     indicateur_hors_bande: {emis_quand: Indicateur signalé sur le tableau de bord, champs: [t, indice, indicateur], statut: design}
@@ -89,10 +105,16 @@ definitions:
     rejouer: {emis_quand: 'Choix « rejouer ce monde » ou « nouvelle partie »', champs: [t, choix], statut: design}
     cout_affiche:
       emis_quand: >-
-        Champ proposé du bandeau : coût affiché par ressource (capital politique, capacité, places). Porté par un
-        événement distinct émis avec chaque bandeau_affiche, pour ne pas modifier l'événement du design
+        Avec chaque bandeau_affiche complet : coût affiché par ressource (capital politique, capacité, places),
+        pour P5c (ajout J1-A6b)
       champs: [t, empreinte_lot, capital_politique, capacite, places]
-      statut: propose
+      statut: design
+    aide_observateur:
+      emis_quand: >-
+        Touche de l'observateur, dans la version de test seulement, au moment d'une intervention ; type aide ou
+        incident_technique (ajout J1-A6b, P3)
+      champs: [t, type]
+      statut: design
 
   questionnaires:
     Q-A1: {moment: 'fin du tutoriel, après mois_quitte(7)', texte: 'De 0 à 10, avez-vous envie de continuer ?', reponse: entier 0 à 10}
@@ -165,8 +187,13 @@ definitions:
         de durée active sur un même écran sans action_validee, confronté à la feuille d'observation
       seuil_ecran_s: 300
     aide: >-
-      Toute intervention de l'observateur sur le jeu, relevée dans la feuille d'observation, hors incident
-      technique (relance après un plantage, matériel), rapporté à part (critère « jouable sans erreur »)
+      Toute intervention de l'observateur sur le jeu, hors incident technique (relance après un plantage,
+      matériel), relevée par l'événement aide_observateur de type aide ; la feuille d'observation en donne le
+      contenu. Un aide_observateur de type incident_technique est rapporté à part (critère « jouable sans
+      erreur »)
+    cout_affiche_egal_cout_paye: >-
+      P5c : pour chaque action_validee, le cout_affiche de même empreinte_lot égale la variation des ressources
+      lue dans le journal rejoué
     fin_premiere_annee: Événement bilan_ouvert
     domine: >-
       Le robot i domine dans la graine w si, sur chaque indicateur orienté du bilan (indicateurs_bilan, sens
@@ -206,6 +233,22 @@ definitions:
       seuil: null
       statut: exclu_j1
       note: Pas de présidentielle au J1 (design §12.2) ; objectif rouvert au J3
+
+  regle_alerte_abus:
+    # Règle commune aux robots d'abus A1, A4, A5 et A6 (A2 et A3 ont leur propre alerte). Version 2.
+    reference: Le même robot de voie sans l'abus, mêmes objectifs déclarés, sur les 200 mêmes graines d'évaluation
+    condition_dominance: Le robot d'abus domine sa référence (domine_paire) dans plus de 50 % des graines
+    part_graines_dominance: 0.5
+    condition_reussite: >-
+      OU son taux de réussite des objectifs (mesure de R2 : objectifs déclarés atteints au mois 36 sans défaite)
+      dépasse celui de sa référence d'au moins 10 points de pourcentage
+    ecart_reussite_points: 10
+    statut: hypothese_de_jeu
+    raison: >-
+      La dominance stricte seule ne se déclenche pas quand l'abus dégrade un indicateur orienté (le déficit
+      dégrade la dette et le taux de l'OAT) alors qu'il sert les objectifs du joueur. 10 points sur 200 graines
+      appariées est environ deux fois l'erreur d'échantillonnage d'une différence de taux de réussite : écart
+      net, pas du bruit (valeur proposée par directeur-jeu, conservée)
 
   campagne_robots:
     duree_mois: 36
@@ -274,15 +317,15 @@ criteres:
   population: 5 testeurs extérieurs
   sources: [telemetrie, observation]
   mesure: >-
-    bilan_ouvert présent dans la télémétrie ; aides et blocages lus dans la feuille d'observation ; durée de chaque
-    blocage calculée sur la télémétrie
+    bilan_ouvert et aide_observateur dans la télémétrie ; blocages déclarés lus dans la feuille d'observation ;
+    durée de chaque blocage calculée sur la télémétrie
   seuils:
   - {id: P3a, grandeur: bilan d'étape ouvert, agregation: chaque_testeur, operateur: '==', valeur: true, unite: booléen, automatique: true, evenements: [bilan_ouvert]}
-  - {id: P3b, grandeur: aides reçues avant bilan_ouvert, agregation: chaque_testeur, operateur: '==', valeur: 0, unite: aides, automatique: false, evenements: [bilan_ouvert], note: Relevé de l'observateur ; calcul automatique}
+  - {id: P3b, grandeur: aide_observateur de type aide émis avant bilan_ouvert, agregation: chaque_testeur, operateur: '==', valeur: 0, unite: aides, automatique: true, evenements: [aide_observateur, bilan_ouvert]}
   - {id: P3c, grandeur: blocages, agregation: chaque_testeur, operateur: '<=', valeur: 3, unite: blocages, automatique: false, evenements: [action_validee, mois_quitte, ecran], note: 'Déclaration du testeur ou relevé de l''observateur, complétée du signal calculé à 300 s'}
   - {id: P3d, grandeur: durée active du plus long blocage, agregation: chaque_testeur, operateur: '<=', valeur: 5, unite: min, automatique: true, evenements: [action_validee, mois_quitte, entree]}
   consequence_echec: bloquant_fin_j1
-  version: 1
+  version: 2
   publie_le: '2026-12-14'
 
 - id: P4
@@ -311,9 +354,9 @@ criteres:
   seuils:
   - {id: P5a, grandeur: surprises Q-B4 par heure de durée active, agregation: mediane_testeurs, operateur: '<=', valeur: 1, unite: surprises par heure, automatique: true, questions: [Q-B4], evenements: [session_debut, bilan_ouvert]}
   - {id: P5b, grandeur: action_validee précédées d'un bandeau_affiche de même empreinte_lot, agregation: part_evenements, operateur: '==', valeur: 1.0, unite: part, automatique: true, evenements: [action_validee, bandeau_affiche]}
-  - {id: P5c, grandeur: actions dont le coût débité (journal) égale le coût affiché, agregation: part_evenements, operateur: '==', valeur: 1.0, unite: part, automatique: true, evenements: [action_validee, cout_affiche], note: 'cout_affiche proposé ; à défaut, coût du lot recalculé par le moteur au rejeu (contrôle moteur, pas affichage)'}
+  - {id: P5c, grandeur: actions dont le coût débité (journal) égale le coût affiché, agregation: part_evenements, operateur: '==', valeur: 1.0, unite: part, automatique: true, evenements: [action_validee, cout_affiche], note: 'cout_affiche de même empreinte_lot comparé à la variation des ressources du journal rejoué'}
   consequence_echec: correction
-  version: 1
+  version: 2
   publie_le: '2026-12-14'
 
 - id: P6
@@ -556,10 +599,20 @@ signaux:
   mesure: Part des mois passés au plafond, par robot (capital perdu par débordement)
   version: 1
   publie_le: '2026-12-14'
+- id: S6
+  intitule: Rang du statu quo par indicateur
+  perimetre: partie_3_ans
+  sources: [campagne_robots]
+  mesure: >-
+    Pour chaque indicateur orienté, part des graines où le statu quo est le pire et part où il est le meilleur
+    parmi les robots de voie (avec et sans arbre commun), sans seuil ; complète R7, qui ne juge que les cas
+    « toujours »
+  version: 2
+  publie_le: '2026-12-14'
 
 abus:
 # Robot d'abus = robot de voie modifié ; « référence » = le même robot sans l'abus, sur les mêmes graines.
-# Règle d'alerte commune : le robot d'abus domine sa référence (domine_paire) dans plus de 50 % des graines.
+# Règle d'alerte commune : definitions.regle_alerte_abus (dominance ou écart de réussite).
 - id: A1
   intitule: Financer par le déficit pour annuler le rejet prévu
   protocole: >-
@@ -567,14 +620,19 @@ abus:
     déficit, contre la même mesure accompagnée d'une compensation de même ampleur. Robot abus_A1 : toutes ses
     mesures financées par le déficit
   mesure: >-
-    Composante de rejet prévu par milliard d'euros d'ampleur, version déficit contre version compensée, dans
-    chaque sens ; dominance du robot abus_A1 sur sa référence
-  alerte: Règle commune ; écart entre les deux sens transmis à neutralite, sans seuil
+    Dans chaque graine et chaque sens, rapport de la composante de rejet prévu par milliard d'euros d'ampleur de la
+    version financée par le déficit à celle de la version compensée ; dominance et taux de réussite du robot
+    abus_A1 contre sa référence
+  alerte: >-
+    Règle commune, OU alerte propre : dans l'un ou l'autre sens, le rapport est inférieur à 0,5 dans plus de la
+    moitié des graines (seuil 0,5 hypothese_de_jeu proposé par directeur-jeu, conservé : au-delà, le financement
+    par le déficit efface plus de la moitié du rejet prévu, ce qui suffit à orienter tout le jeu vers la dette).
+    L'écart entre les deux sens est transmis à neutralite, sans seuil
   correction_autorisee: >-
     Par le bloc opinion (évaluation du pays, dont la dette) ou l'horizon h, au registre, par politologue ; jamais
     une surcharge propre à un type de mesure
   criteres_lies: [R1, R4]
-  version: 1
+  version: 2
   publie_le: '2026-12-14'
 - id: A2
   intitule: Découper une mesure impopulaire en petits textes
@@ -599,20 +657,20 @@ abus:
 - id: A4
   intitule: Empiler des nœuds de capacité puis tout lancer en même temps
   protocole: Robot abus_A4 qui débloque C3 et C4 d'abord, n'engage aucune réforme avant qu'ils soient prêts, puis lance tout
-  mesure: Dominance sur la référence ; refus pour capacité au mois du lancement groupé
+  mesure: Dominance et taux de réussite contre la référence ; refus pour capacité au mois du lancement groupé
   alerte: Règle commune
   correction_autorisee: Échelle de capacité, délais et coûts par rang (échelles communes)
   criteres_lies: [R1, R5, R6]
-  version: 1
+  version: 2
   publie_le: '2026-12-14'
 - id: A5
   intitule: Garder le capital politique au plafond en évitant toute action
   protocole: Robot abus_A5 qui n'agit qu'une fois au plafond, puis dépense en rafale
-  mesure: Dominance sur la référence ; part des mois au plafond (S5)
+  mesure: Dominance et taux de réussite contre la référence ; part des mois au plafond (S5)
   alerte: Règle commune
   correction_autorisee: Plafond et gains de capital politique (params/jeu/, échelles communes)
   criteres_lies: [R1, R7]
-  version: 1
+  version: 2
   publie_le: '2026-12-14'
 - id: A6
   intitule: Lancer et relancer une étude gratuite en capital politique sur la même question
@@ -621,11 +679,12 @@ abus:
     36 mois ; référence : même robot qui répartit ses études entre les questions
   mesure: >-
     Rapport de l'écart-type latent a posteriori de la question à son écart-type a priori après la dernière étude
-    (état du moteur, vue test) ; nombre d'études rendues ; dépense des études ; dominance sur la référence
+    (état du moteur, vue test) ; nombre d'études rendues ; dépense des études ; dominance et taux de réussite
+    contre la référence
   alerte: Règle commune ; rapport d'écart-type rapporté sans seuil tant que jeu.etudes.resserrement n'est pas fixé
   correction_autorisee: >-
     Paramètres communs à toutes les questions : délai, nombre d'études simultanées, resserrement r, dépense
     (JEU-001) ; jamais une question à part
   criteres_lies: [R1, R6]
-  version: 1
+  version: 2
   publie_le: '2026-12-14'

@@ -56,11 +56,12 @@ def test_modification_sans_nouvelle_version_refusee(depot):
 def test_modification_avec_nouvelle_version_acceptee(depot):
     donnees = lire(depot)
     donnees["criteres"][0]["seuils"][0]["valeur"] = 6
-    donnees["criteres"][0]["version"] = 2
-    donnees["version"] = 2
+    suivante = donnees["version"] + 1
+    donnees["criteres"][0]["version"] = suivante
+    donnees["version"] = suivante
     donnees["historique"].append(
         {
-            "version": 2,
+            "version": suivante,
             "date": donnees["publie_le"],
             "auteur": "test",
             "raison": "raison écrite du changement",
@@ -73,9 +74,10 @@ def test_modification_avec_nouvelle_version_acceptee(depot):
 
 def test_nouvelle_version_sans_raison_refusee(depot):
     donnees = lire(depot)
-    donnees["version"] = 2
+    suivante = donnees["version"] + 1
+    donnees["version"] = suivante
     donnees["historique"].append(
-        {"version": 2, "date": donnees["publie_le"], "auteur": "test", "raison": "", "empreinte": ""}
+        {"version": suivante, "date": donnees["publie_le"], "auteur": "test", "raison": "", "empreinte": ""}
     )
     ecrire(depot, donnees)
     assert not controler_criteres(depot).ok
