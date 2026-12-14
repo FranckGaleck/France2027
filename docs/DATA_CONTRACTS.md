@@ -90,14 +90,14 @@ ci-dessous (`population` après `params`, `territoires` et `validation`, dont il
 | `carte` | `carte.json` | longueurs, bornes, cohérence pays/territoire, chaque territoire et encart a des cases, cadres d'encart sans terre de la carte principale, contours de chaque région, taille ≤ 1,5 Mo |
 | `validation` | `validation/donnees/*.json` (hors `data/jeu/`), 9 fichiers | voir « Données de validation » : en-tête de provenance, entrées du registre, valeurs de la cible égales à celles relevées dans le registre, sommes des tranches = totaux, cible et témoins dans les fourchettes gelées d'IR-REC, contrôles hors impôt du diagnostic (RFR par part, cases 2042, foyers imposés), à jour avec les intermédiaires, ≤ 80 ko par fichier |
 | `ir_rec_sommet` | `validation/donnees/ir_rec_sommet.json` (hors `data/jeu/`) | voir « `ir_rec_sommet.json` » : provenances (a) à (d) complètes et sous Licence Ouverte 2.0, empreinte citée dans la note du registre (`ALERTE` sinon), série publiée identique au pré-enregistrement, masses en euros entiers, recoupées avec le pré-enregistrement et `decl2042_cases.json`, bloc `preenregistrement` cohérent (`ALERTE` s'il est en attente), à jour avec le cache, ≤ 80 ko |
-| `population` | `menages.json` | voir « `menages.json` » : taille, contrat D15 et colonnes de FIS-001, cohérence de la fiche, graine 1, chaque marge d'IR-REC recalculée depuis le fichier dans sa tolérance gelée, chargement par le moteur, RFR et parts identiques à ceux du moteur |
+| `population` | `menages.json` | voir « `menages.json` » : taille, contrat D15, colonnes de FIS-001 et colonne `segment`, cohérence de la fiche, graine 1, chaque marge d'IR-REC recalculée depuis le fichier dans sa tolérance gelée, segments (partition, recalcul, lisibilité, couverture par R1), chargement par le moteur, RFR et parts identiques à ceux du moteur |
 | `almanach` (dernier) | `sources.json` | licence, mention, millésime, entrée du registre, sha256 identiques au manifeste du cache, fichiers = fichiers utilisés, taille ≤ 0,1 Mo |
 
 ## Fichiers du jeu (`data/jeu/`, versionnés)
 
 | Fichier | Constructeur | Taille (J0) | Budget | Lu par |
 | --- | --- | --- | --- | --- |
-| `menages.json` | `population` (code de `data-scientist`, `pipeline/population/`) | 476 ko | 1,5 Mo en JSON (plafond du check) ; 0,3 Mo en binaire au J1 (`53-pipeline.md`) | moteur, validation |
+| `menages.json` | `population` (code de `data-scientist`, `pipeline/population/`) | 604 ko (478 ko avant J1-B0, + 126 ko pour la colonne `segment`) | 1,5 Mo en JSON (plafond du check) ; 0,3 Mo en binaire au J1 (`53-pipeline.md`) | moteur, validation |
 | `params.json` | `params` | 61 ko | 0,5 Mo (avec `rules/`, `events/`, `content/`) | moteur |
 | `territoires.json` | `territoires` | 2 ko | 0,8 Mo | moteur, interface |
 | `carte.json` | `carte` | 212 ko | 1,5 Mo | interface (`dev-carte`) seulement |
@@ -115,9 +115,14 @@ d'IR-REC. Code et méthode : `pipeline/population/` (`data-scientist`, J0-T9), d
 chaque construction, ne pas éditer). Construit par le constructeur `population` (`make data`). Contrat de
 l'ADR 0003 D15 : stockage **en colonnes** (un tableau par variable, de même longueur dans une table).
 
-**Version de référence** : graine 1, 478 348 octets, sha256
-`20f1a9d7455c39b11a00ad7200212fbbc4f2db3c48b3ff47eead4668b7c8e22c` (2026-12-14, population corrigée après le
-premier verdict d'IR-REC : complément de RFR de l'annexe FIS-001, salaires imposables seuls, commit 61cb573).
+**Version de référence** : graine 1, 603 876 octets, sha256
+`9c8ee73a8e33f2ce3c535318dc1d008799f8702ac07fbc7566bc4314a42f17cb` (2026-12-14, J1-B0 : ajout de la colonne
+`segment`, seul changement). Sans cette colonne (dernière ligne de `colonnes_foyers` et tableau `foyers.segment`
+retirés, puis `population.octets`), le fichier redonne au bit près la version précédente : 478 348 octets, sha256
+`20f1a9d7455c39b11a00ad7200212fbbc4f2db3c48b3ff47eead4668b7c8e22c` (population corrigée après le premier verdict
+d'IR-REC : complément de RFR de l'annexe FIS-001, salaires imposables seuls, commit 61cb573). Poids, colonnes de
+FIS-001, RFR, parts et impôt sont donc inchangés ; l'empreinte des données du moteur change, car elle couvre
+toutes les colonnes de foyers (ADR 0003, D11).
 
 | Clé | Type | Contenu |
 | --- | --- | --- |
@@ -128,7 +133,7 @@ premier verdict d'IR-REC : complément de RFR de l'annexe FIS-001, salaires impo
 | `menages.id` | u32[] | `1` à `n`, strictement croissant |
 | `menages.territoire` | texte[] | `id` de `territoires.json` (14 territoires, NUTS 2024) |
 | `menages.poids` | f64[] > 0 | foyers représentés ; arrondis au centième, au moins 0,01 ; somme = foyers résidents d'IRCOM (41 337 236 à l'arrondi près) |
-| `colonnes_foyers` | liste | les 13 colonnes ci-dessous, dans cet ordre : `{nom, type, valeurs?}`, `type` parmi `entier`, `euros_entiers`, `booleen`, `code` (liste fermée `valeurs`) ; identique à `population.COLONNES` |
+| `colonnes_foyers` | liste | les 13 colonnes de FIS-001 ci-dessous puis `segment`, dans cet ordre : `{nom, type, valeurs?}`, `type` parmi `entier`, `euros_entiers`, `booleen`, `code` (liste fermée `valeurs`) ; identique à `population.COLONNES` (= `COLONNES_FIS001` + `COLONNE_SEGMENT`) |
 | `foyers.id` | u32[] | égal à `menages.id` au J0 |
 | `foyers.menage` | u32[] | indice (base 0) dans `menages` : `0` à `n − 1` au J0 |
 | `foyers.<colonne>` | selon `colonnes_foyers` | voir le tableau suivant |
@@ -152,12 +157,18 @@ dans l'ordre du fichier. Montants : euros courants **entiers**, annuels, revenus
 | `complement_rfr_euros` | `euros_entiers` | ≥ 0 : tous les éléments du RFR hors revenu imposé au barème `R` (CGI art. 1417 IV), soit les 31 groupes S1 à E1 de `docs/mecanismes/annexes/FIS-001-rfr.md` (§ 2 : revenus exonérés, revenus à taux proportionnel ou libératoire, abattements et charges réintégrés) ; RFR = R + complément |
 | `zone_outre_mer` | `code` | `metropole`, `guadeloupe_martinique_reunion`, `guyane_mayotte` ; ≠ `metropole` si et seulement si le territoire a `outre_mer: true` |
 
+Colonne hors FIS-001 (J1-B0, `data-scientist`), dernière du fichier :
+
+| Colonne | Type | Unité, valeurs, contrainte contrôlée |
+| --- | --- | --- |
+| `segment` | `code` | 30 identifiants, dans l'ordre de `pipeline/population/segments.yaml` (`outremer_salaries` … `autres_revenus_d10`) ; noms affichables, règles d'appartenance, fusions et champ `couvert_r1` dans ce fichier. **Dérivée** des colonnes ci-dessus, du territoire et du dixième national de RFR par part aux bornes publiées (PAR_003, celles de la marge 6 ; RFR et parts de FIS-001) : aucun tirage, aucun poids. Chaque foyer est dans un et un seul segment. Fixée à la construction : ne suit pas les réformes jouées. Lue par le futur bloc opinion (rejet prévu par segment, design § 6.1) et l'interface (« Gagnants et perdants » par segment) ; FIS-001 ne la lit pas |
+
 * **Ordre** : ménages triés par territoire (ordre de `territoires.json`), puis RFR recalculé croissant, puis
   rang de tirage ; `id` attribués dans cet ordre. Foyers dans l'ordre des ménages. Le moteur refuse un
   fichier non trié par `id` ou par `(menage, id)`.
 * **Borne des montants** : le moteur refuse (`DonneesInvalides`) toute colonne `euros_entiers` d'un foyer
   au-delà de 2^49 € en valeur absolue (borne technique de FIS-001, ADR 0003-A3).
-* **Aucun `null`** : toutes les colonnes sont des entrées de FIS-001 ; aucune n'est imputée au sens du
+* **Aucun `null`** : toutes les colonnes sont des entrées de FIS-001, sauf `segment` (dérivée) ; aucune n'est imputée au sens du
   pipeline, mais les colonnes sans marge publiée (situation, enfants, âge, partage entre déclarants,
   complément de RFR) suivent la structure a priori de `pipeline/population/structure_a_priori.yaml`,
   relevés de la déclaration n° 2042 (`dgfip-ir-declarations-2042-nat`, via `decl2042_cases.json`) et
@@ -189,11 +200,15 @@ Contrôles (`population.check`, lancé par `make data-check`) :
 | --- | --- |
 | Taille ≤ 1 500 000 octets | `ECHEC` |
 | En-tête, longueurs des tables, `id` strictement croissants, un foyer par ménage, poids > 0, territoires connus | `ECHEC` |
-| `colonnes_foyers` identique à FIS-001 ; chaque colonne présente, sans `null`, du bon type, codes dans la liste | `ECHEC` |
+| `colonnes_foyers` identique à FIS-001 puis `segment` ; chaque colonne présente, sans `null`, du bon type, codes dans la liste | `ECHEC` |
 | Contraintes de cohérence de FIS-001 (cases T et L, déclarant 2 hors couple, bornes, montants ≥ 0, zone outre-mer) | `ECHEC` |
 | `graine_population` = 1 | `ECHEC` |
 | Fichier identique octet pour octet à la reconstruction de la graine 1 (`construire(1, e).octets()`) | `ECHEC` (la marge 4 n'est alors pas vérifiée) |
 | Écart de chaque marge d'IR-REC (1 à 6), **recalculé depuis le fichier**, dans sa tolérance gelée (1 %, 1 %, 5 %, 2 %, 2 %, 2 %) ; marge 4 avec les salaires exonérés S1, S2, S4, S5 repris de la reconstruction de la graine 1 | `ECHEC` |
+| `segments.yaml` est une partition du domaine des variables dérivées (vérification exhaustive) | `ECHEC` |
+| Colonne `segment` identique à la règle de `segments.yaml` recalculée depuis le fichier | `ECHEC` |
+| Chaque segment lisible à la graine 1 (au moins 50 foyers synthétiques, effectif de Kish d'au moins 40) ; les graines 1 à 30 sont rapportées dans `pipeline/population/rapport_segments.md` | `ECHEC` |
+| Champ `couvert_r1` de chaque segment égal à la règle D2 de la revue de neutralité (critère de revenu au dernier dixième, ou plus de la moitié des foyers en poids dans ce dixième), graine 1 | `ECHEC` |
 | Chargement par le moteur (`france2027_moteur.Partie`) | `ECHEC` ; `NOTE` si le module n'est pas construit (`make py`) |
 | Revenu imposable, RFR et parts de `fiscal.py` identiques aux sorties de FIS-001 du moteur | `ECHEC` ; `NOTE` si le moteur ne les publie pas |
 
@@ -221,6 +236,8 @@ l'ordre des foyers de `menages.json`. Ce ne sont pas des colonnes de FIS-001 ni 
 (`controles.part_sommet`) et l'ensemble des 30 graines avec verdict (`population.ensemble`) sont décrits
 dans `pipeline/population/README.md`.
 
+`population.segments.depuis_document(doc, territoires, legislation, bornes)` renvoie le segment et le dixième de
+chaque foyer d'un document (même règle que la construction ; `bornes` = `e.marges.bornes_parts`).
 `population.verifier_document(doc, territoires)` renvoie la liste des erreurs de contrat (vide si conforme) ;
 `population.ecarts_document(doc, e, salaires_exoneres=None)` l'écart relatif maximal par marge, recalculé
 depuis le fichier ; **sans le troisième argument, la marge 4 n'est pas recalculée** (absente du résultat) :

@@ -4,8 +4,9 @@ Produit `data/jeu/menages.json` (contrat : ADR 0003-D15, colonnes de foyers de F
 fiscaux résidents, un foyer par ménage (ADR 0002-D5), hauts revenus sur-représentés avec des poids
 (ADR 0002-D4), calés sur les six marges gelées d'IR-REC (`validation/episodes/IR-REC.yaml`). Auteur :
 data-scientist (J0-T9 ; corrections C2 à C4 du diagnostic `validation/diagnostics/IR-REC-2026-12-14.md`,
-2026-12-14 ; passe J1-T0.3 de la reprise d'IR-REC, 2026-12-14, voir « Passe J1-T0.3 »). Ce document décrit
-la méthode ; le contrat de `menages.json` est dans `docs/DATA_CONTRACTS.md`.
+2026-12-14 ; passe J1-T0.3 de la reprise d'IR-REC, 2026-12-14, voir « Passe J1-T0.3 » ; colonne `segment`,
+J1-B0, voir « Segments »). Ce document décrit la méthode ; le contrat de `menages.json` est dans
+`docs/DATA_CONTRACTS.md`.
 
 ## Commandes et API
 
@@ -15,6 +16,7 @@ la méthode ; le contrat de `menages.json` est dans `docs/DATA_CONTRACTS.md`.
 | Contrôles (taille, contrat, cohérence, reproduction, marges, chargement par le moteur) | `make data-check` (`population.check`) |
 | Population pour une graine (ensemble de validation d'IR-REC) | `population.construire(graine, entrees=None)` |
 | Contrôles hors impôt, marges et contrôle du sommet sur les graines 1 à 30, avec verdict | `population.ensemble(graines, entrees)` |
+| Segment de chaque foyer d'un document `menages.json` (règle de `segments.yaml`) | `segments.depuis_document(doc, territoires, legislation, bornes)` |
 
 ```python
 from pipeline import population
@@ -170,7 +172,7 @@ existants, en médiane et intervalle à 80 % sur les graines 1 à 30 (`validatio
 complets sont dans `rapport_calage.md`, section « Ensemble des graines 1 à 30 ».
 
 **Résultat : la population est inchangée.** `data/jeu/menages.json` garde ses octets (478 348 octets, sha256
-`20f1a9d7…c8e22c`).
+`20f1a9d7…c8e22c`, avant l'ajout de la colonne `segment` en J1-B0).
 
 1. **Contrôle du sommet tenu avec la structure du J0.** S (part des cases 2DC, 2TR, 3VG et 3UA dans le RFR
    des 0,1 % de parts au plus haut RFR par part, § 5) : médiane 60,93 %, intervalle à 80 % [59,34 ; 61,87] %,
@@ -212,6 +214,47 @@ complets sont dans `rapport_calage.md`, section « Ensemble des graines 1 à 30 
    `Controle.haute` (fourchette numérique de chaque contrôle, pour la règle de verdict sur l'ensemble) ;
    `Resultat.postes_complement` (§ 10) ; `population.ensemble` et la section « Ensemble des graines 1 à 30 »
    du rapport (livrable de la passe). Graine de construction 1 et plan de sondage inchangés.
+
+## Segments (J1-B0)
+
+Colonne `segment` de `menages.json` : 30 regroupements lisibles de foyers (spec 30, « Segments de
+population »), sur lesquels se calcule le rejet prévu (`docs/spec/design.md`, § 6.1) et s'affiche le tableau
+« Gagnants et perdants » par segment (§ 11.4). Définitions, règles d'appartenance, fusions et couverture par R1 :
+`segments.yaml` ; code : `segments.py` ; effectifs et part du dernier dixième : `rapport_segments.md` (régénéré
+par `uv run python -m pipeline population`, graines 1 à 30).
+
+- **Dérivée, sans tirage ni repondération** (ADR 0004, B0). Le segment d'un foyer est une fonction
+  déterministe de quatre variables calculées depuis ses colonnes : source principale de revenu (salaires,
+  pensions ou autres revenus, le plus grand montant), composition (seul ou couple, nombre d'enfants),
+  territoire (Île-de-France, autres régions, outre-mer) et dixième national de RFR par part aux bornes publiées
+  de PAR_003, exactement comme la marge 6 (RFR et parts de `fiscal.py`, sans impôt). Les poids n'y entrent pas
+  (test `test_segment_independant_des_poids`). `menages.json` ne change que par l'ajout de la colonne : retirée,
+  le fichier redonne au bit près les octets précédents (sha256 `20f1a9d7…c8e22c`, vérifié le 2026-12-14). Le
+  segment est fixé à la construction : une réforme jouée ne fait pas changer un foyer de segment.
+- **Partition** : chaque combinaison du domaine (3 sources × 2 compositions × 13 nombres d'enfants ×
+  3 territoires × 10 dixièmes) tombe dans un et un seul segment (`segments.verifier_partition`, testé et
+  contrôlé par `check`).
+- **Lisibilité et fusions** : au moins 50 foyers synthétiques et un effectif de Kish d'au moins 40 sur chacune
+  des graines 1 à 30. Grille de départ fixée avant mesure (salariés : territoire × 5 compositions ; retraités et
+  autres revenus : seul, couple ; outre-mer : 3 sources ; dixièmes 1 à 3, 4 à 6, 7 à 9 et 10) ; une cellule sous
+  le seuil est fusionnée avec sa voisine du même groupe, jamais le dernier dixième avec un autre dixième.
+  Chaque fusion est écrite dans `segments.yaml` (champ `fusion`) avec l'effectif minimal des cellules réunies.
+  Résultat : 30 segments, tous lisibles sur les 30 graines (le plus petit : 60 foyers synthétiques, Kish 45).
+- **Couverture par R1** (revue de neutralité de la phase A du J1, D2) : un segment est couvert si sa règle a
+  un critère de dixième qui atteint le dixième 10, ou si plus de la moitié de ses foyers (en poids) y sont. Les
+  5 segments du dernier dixième sont couverts (10,4 % des foyers en médiane) ; aucun autre segment ne dépasse
+  11 % de foyers du dernier dixième sur les 30 graines (salariés d'outre-mer : 9,9 % à la graine 1). Le champ
+  `couvert_r1` est contrôlé contre la règle sur chaque graine.
+- **Limites.** La population n'a ni statut d'occupation du logement, ni type de commune, ni âge en classes,
+  ni statut d'emploi, ni diplôme : les exemples de la spec qui en dépendent (« retraités locataires », « jeunes
+  actifs des grandes villes », « indépendants ruraux ») ne sont pas constructibles avant la reconstruction
+  groupée de la phase C. « Seul » désigne un foyer fiscal à un déclarant (une personne en union libre déclare
+  seule) ; « retraités » désigne les foyers dont les pensions, retraites et rentes (case 1AS) sont la première
+  source ; « indépendants et revenus du patrimoine » regroupe les foyers dont la première source n'est ni le
+  salaire ni la pension (autres revenus nets positifs et complément de RFR). L'indicateur « 65 ans ou plus »
+  n'est pas utilisé : c'est une hypothèse de construction liée aux pensions. Les dixièmes sont ceux du RFR par
+  part (fiscal), pas du niveau de vie de l'Insee. Le dernier dixième garde le biais du sommet documenté plus
+  bas : ses segments sont couverts par R1.
 
 ## Biais connus et limites
 

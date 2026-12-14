@@ -2,7 +2,7 @@
 
 Produit par `uv run python -m pipeline population` (data-scientist, J0-T9, corrections C2 à C4, passe
 J1-T0.3 de la reprise d'IR-REC) ; ne pas éditer à la main.
-Fichier : `data/jeu/menages.json`, sha256 `20f1a9d7455c39b11a00ad7200212fbbc4f2db3c48b3ff47eead4668b7c8e22c`.
+Fichier : `data/jeu/menages.json`, sha256 `9c8ee73a8e33f2ce3c535318dc1d008799f8702ac07fbc7566bc4314a42f17cb`.
 Méthode : `pipeline/population/README.md`. Marges : `validation/episodes/IR-REC.yaml` (gelé), appliquées
 telles quelles ; l'impôt n'entre dans aucune marge (ADR 0002-D3). Les témoins par taux marginal ne
 peuvent être comparés qu'avec FIS-001 (T12) : aucun ajustement n'en est tiré.

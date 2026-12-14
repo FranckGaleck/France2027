@@ -21,12 +21,13 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-from . import calage, construction, controles, marges
+from . import calage, construction, controles, marges, segments
 from .fiscal import SITUATIONS, ZONES, Legislation, erreurs_coherence, parts_en_quarts, revenus
 
 ICI = Path(__file__).resolve().parent
 STRUCTURE = ICI / "structure_a_priori.yaml"
 RAPPORT = ICI / "rapport_calage.md"
+RAPPORT_SEGMENTS = ICI / "rapport_segments.md"
 FORMAT = "france2027.menages"
 GRAINE_JEU = 1
 TAILLE_MAX = 1_500_000
@@ -36,7 +37,7 @@ METHODE = (
 )
 
 # Colonnes de foyers de FIS-001 (variables_entree), dans l'ordre de la fiche.
-COLONNES = [
+COLONNES_FIS001 = [
     {"nom": "situation_familiale", "type": "code", "valeurs": list(SITUATIONS)},
     {"nom": "nb_enfants_charge", "type": "entier"},
     {"nom": "parent_isole", "type": "booleen"},
@@ -51,6 +52,11 @@ COLONNES = [
     {"nom": "complement_rfr_euros", "type": "euros_entiers"},
     {"nom": "zone_outre_mer", "type": "code", "valeurs": list(ZONES)},
 ]
+# Colonne `segment` (J1-B0) : dérivée des colonnes ci-dessus par segments.yaml, sans tirage ni repondération ;
+# elle n'est pas une entrée de FIS-001. Valeurs du code dans l'ordre de segments.yaml.
+SEGMENTS = segments.charger()
+COLONNE_SEGMENT = {"nom": "segment", "type": "code", "valeurs": SEGMENTS.ids}
+COLONNES = COLONNES_FIS001 + [COLONNE_SEGMENT]
 
 
 def _chemins_defaut():
@@ -186,7 +192,12 @@ def construire(graine: int, entrees: Entrees | None = None) -> Resultat:
             "zone_outre_mer": [ZONES[int(a)] for a in tir.zone[ordre]],
         },
     }
+    # Segment (J1-B0) : calculé depuis les colonnes du document, comme le ferait un lecteur du fichier ; ne
+    # touche ni aux poids ni aux autres colonnes.
+    seg, dix = segments.depuis_document(document, e.territoires, e.legislation, e.marges.bornes_parts, SEGMENTS)
+    document["foyers"]["segment"] = seg
     rapport = _rapport(e, tir, contr, fusions, res, w, essais, strates)
+    rapport["segments"] = segments.mesurer(SEGMENTS, seg, dix, document["menages"]["poids"])
     postes = {p.nom: col(tir.postes[p.nom]) for p in e.postes}
     # Contrôle du sommet (validation/preenregistrement/IR-REC-sommet.md, § 5) : mesuré, jamais réglé.
     rapport["sommet"] = controles.part_sommet(
@@ -227,8 +238,11 @@ def ensemble(graines=GRAINES_ENSEMBLE, entrees: Entrees | None = None) -> dict:
     ctl: dict[tuple[str, str], list] = {}
     marges_max: dict[int, list[float]] = {}
     s, ab, g1 = [], [], []
+    segs: dict[str, list[segments.Mesure]] = {i: [] for i in SEGMENTS.ids}
     for g in graines:
         r = construire(int(g), e)
+        for k, m_ in r.rapport["segments"].items():
+            segs[k].append(m_)
         for c in r.rapport["controles"]:
             ctl.setdefault((c.code, c.libelle), []).append(c)
         for k, m in r.rapport["par_marge"].items():
@@ -262,6 +276,7 @@ def ensemble(graines=GRAINES_ENSEMBLE, entrees: Entrees | None = None) -> dict:
         "graines": [int(g) for g in graines],
         "controles": lignes,
         "marges": marges_res,
+        "segments": segs,
         "sommet": {
             "valeurs": s,
             "alpha": ab,
@@ -630,6 +645,12 @@ def build() -> Resultat:
     ens = ensemble(GRAINES_ENSEMBLE, e)
     atomic_write_bytes(paths.JEU / "menages.json", donnees)
     atomic_write_text(RAPPORT, rapport_markdown(r, hashlib.sha256(donnees).hexdigest(), ens))
+    atomic_write_text(
+        RAPPORT_SEGMENTS,
+        segments.rapport_markdown(
+            SEGMENTS, r.rapport["segments"], ens["segments"], hashlib.sha256(donnees).hexdigest()
+        ),
+    )
     print(f"    menages.json : {len(donnees)} octets, sha256 {hashlib.sha256(donnees).hexdigest()}")
     for k in sorted(r.rapport["par_marge"]):
         m = r.rapport["par_marge"][k]
@@ -676,7 +697,7 @@ def verifier_document(doc: dict, territoires: list[dict], leg: Legislation | Non
         err.append("territoire inconnu")
     noms = [c["nom"] for c in doc["colonnes_foyers"]]
     if noms != [c["nom"] for c in COLONNES] or doc["colonnes_foyers"] != COLONNES:
-        err.append("colonnes_foyers différentes de FIS-001")
+        err.append("colonnes_foyers différentes du contrat (colonnes de FIS-001 puis segment)")
     for c in COLONNES:
         v = foy.get(c["nom"])
         if v is None or len(v) != len(foy["id"]) or any(a is None for a in v):
@@ -789,7 +810,9 @@ def check(jeu_dir: Path) -> list[tuple[str, str]]:
     territoires = json.loads((Path(jeu_dir) / "territoires.json").read_text(encoding="utf-8"))["territoires"]
     err = verifier_document(doc, territoires)
     sortie.append(
-        ("ECHEC", "; ".join(err)) if err else ("OK", f"{len(doc['foyers']['id'])} foyers conformes à D15 et FIS-001")
+        ("ECHEC", "; ".join(err))
+        if err
+        else ("OK", f"{len(doc['foyers']['id'])} foyers conformes à D15, FIS-001 et segments.yaml")
     )
     if doc.get("graine_population") != GRAINE_JEU:
         sortie.append(("ECHEC", f"graine_population {doc.get('graine_population')} ≠ {GRAINE_JEU}"))
@@ -814,6 +837,7 @@ def check(jeu_dir: Path) -> list[tuple[str, str]]:
             sortie.append(
                 (niveau, f"marge {k} ({NOMS_MARGES[k]}) : écart {100 * ec[k]:.4f} % (tolérance {100 * tol:.0f} %)")
             )
+        sortie += _controler_segments(doc, e)
     # Chargement par le moteur.
     try:
         import france2027_moteur as moteur
@@ -833,6 +857,42 @@ def check(jeu_dir: Path) -> list[tuple[str, str]]:
         else:
             if not err:
                 sortie.append(_recouper_moteur(partie, doc, e.legislation))
+    return sortie
+
+
+def _controler_segments(doc: dict, e: Entrees) -> list[tuple[str, str]]:
+    """Colonne `segment` : partition, recalcul depuis le fichier, lisibilité et couverture par R1 (graine 1)."""
+    sortie = []
+    trous = segments.verifier_partition(SEGMENTS)
+    sortie.append(
+        ("ECHEC", f"segments.yaml n'est pas une partition : {trous[:3]}")
+        if trous
+        else ("OK", f"segments.yaml : {len(SEGMENTS.segments)} segments, partition du domaine vérifiée")
+    )
+    seg, dix = segments.depuis_document(doc, e.territoires, e.legislation, e.marges.bornes_parts, SEGMENTS)
+    diff = sum(a != b for a, b in zip(seg, doc["foyers"]["segment"], strict=True))
+    sortie.append(
+        ("ECHEC", f"colonne segment différente de la règle pour {diff} foyers")
+        if diff
+        else ("OK", "colonne segment identique à la règle de segments.yaml recalculée depuis le fichier")
+    )
+    mes = segments.mesurer(SEGMENTS, seg, dix, doc["menages"]["poids"])
+    illisibles = [s.id for s in SEGMENTS.segments if not segments.lisible(SEGMENTS, mes[s.id])]
+    sortie.append(
+        ("ECHEC", f"segments sous le seuil de lisibilité : {illisibles}")
+        if illisibles
+        else ("OK", "segments : tous au-dessus du seuil de lisibilité (graine 1)")
+    )
+    r1 = [
+        s.id
+        for s in SEGMENTS.segments
+        if segments.couvert_r1_calcule(s, mes[s.id].part_dernier_dixieme, SEGMENTS.seuil_r1) != s.couvert_r1
+    ]
+    sortie.append(
+        ("ECHEC", f"couvert_r1 différent de la règle D2 : {r1}")
+        if r1
+        else ("OK", "segments : couvert_r1 conforme à la règle D2 de la neutralité (graine 1)")
+    )
     return sortie
 
 
