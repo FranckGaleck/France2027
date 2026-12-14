@@ -6,7 +6,7 @@ en cours s'inscrit ici, pas dans le code.
 | Jalon | Objet | État |
 | --- | --- | --- |
 | J0 | Fondations : moteur minimal déterministe, pipeline, registres, un mécanisme de bout en bout (IR) | clos le 2026-12-14, avec IR-REC en échec par décision écrite (voir bilan) |
-| J1 | Tranche verticale « Budget 2028 » | à faire, prérequis ci-dessous |
+| J1 | Tranche verticale « Budget 2028 » | en cours (branche `j1-budget-2028`), ADR 0004 |
 | J2 | Fiscalité complète | à faire |
 | J3 | Politique complète | à faire |
 | J4 | Europe et monde | à faire |
@@ -105,6 +105,7 @@ en cours s'inscrit ici, pas dans le code.
 - Épisodes à préparer : IR-2020, QF-2013.
 
 ## Au-delà du J1
+- J2-J3 : tester le rythme de la partie de 3 ans avec des testeurs extérieurs (décision 2 de l'humain).
 - J2 : 30 000 ménages, oracle OpenFisca, départements, tous les impôts, binaire `menages.bin` (budget
   0,3 Mo).
 - Capital diplomatique au J4 ; zones franches reportées (design.md §6 et §9.2).

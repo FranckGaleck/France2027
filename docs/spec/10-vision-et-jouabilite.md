@@ -29,7 +29,7 @@ Le jeu n'impose pas de score unique, pour ne pas imposer de valeurs. Au lancemen
 
 ## Jouabilité : voies, arbres et plaisir de jeu
 
-Le joueur ne voit jamais une équation sauf s'il la demande. Il choisit une voie politique, débloque des instruments dans des arbres de doctrines, dépense des ressources rares (capital politique, capital diplomatique, capacité administrative) et voit le pays réagir sur la carte. Le modèle empirique travaille dessous ; il décide des conséquences, jamais des intentions.
+Le joueur ne voit jamais une équation sauf s'il la demande. Il choisit sa famille politique et ses objectifs ; tous les arbres de doctrines lui sont ouverts. Il débloque des instruments dans des arbres de doctrines, dépense des ressources rares (capital politique, capital diplomatique, capacité administrative) et voit le pays réagir sur la carte. Le modèle empirique travaille dessous ; il décide des conséquences, jamais des intentions.
 
 ### Trois niveaux de lecture
 
@@ -68,7 +68,7 @@ Chaque nœud débloque un levier, un décret ou un bonus de capacité. Il demand
 
 ### Rythme et difficulté
 
-- Un mois de jeu se joue en 1 à 3 minutes ; une partie complète dure 6 à 10 heures ; sauvegarde à tout moment.
+- Un mois ordinaire se joue en 1 à 3 minutes, un temps fort (saison budgétaire, crise, élection) en 5 à 20 minutes ; une année de jeu dure 80 à 100 minutes et un mandat complet 6 à 10 heures ; sauvegarde à tout moment.
 - Difficulté = monde caché plus ou moins hostile, conseillers plus ou moins fiables, opinion plus ou moins volatile.
 - Tutoriel jouable : le scénario « Budget 2028 » du J1.
 

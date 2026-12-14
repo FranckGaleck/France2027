@@ -705,6 +705,8 @@ une voie ou une équation.
 
 ## 15. Décisions demandées à l'humain
 
+> **Décisions de l'humain du 14 décembre 2026** : 1 acceptée (rythme reporté dans `10-vision-et-jouabilite.md`) ; 2 option légère (tutoriel et première année complète, environ 2 heures, reportée dans `80-jalons.md` ; le rythme de la partie de 3 ans sera testé au J2-J3) ; 3 acceptée (famille choisie, arbres ouverts) ; 4 lecture (a).
+
 1. **Rythme (modifie `10-vision-et-jouabilite.md`, section « Rythme et difficulté »).** Remplacer
    « Un mois de jeu se joue en 1 à 3 minutes ; une partie complète dure 6 à 10 heures » par :
    « Un mois ordinaire se joue en 1 à 3 minutes, un temps fort (saison budgétaire, crise, élection) en 5 à
