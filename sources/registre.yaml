@@ -1341,3 +1341,25 @@
   verifie_le: null
   note: 'Non ouvert par politologue (tâche J1-B1) ; repéré par recherche. Série annuelle des journées de grève, ordre de grandeur des effets de K3 sur la production (fiches MAC- de la phase C, POL-004).'
   auteurs: Dares
+- id: constitution-1958
+  titre: Constitution du 4 octobre 1958 (articles 12, 28 à 30, 39, 45, 47, 47-1, 49, 50)
+  url: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006071194/
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Non ouvert par institutions-fr (tâche J1-IF-B2) : Légifrance répond 403 aux clients automatiques le 2026-12-14 ; rien n''a été contourné. Articles cités de mémoire dans docs/spec/design-annexes/j1-revue-institutions.md ;
+    texte en vigueur à relever à la main avant toute règle de rules/institutions/.'
+  auteurs: République française
+  annee: 1958
+- id: lolf-2001-692
+  titre: Loi organique n° 2001-692 du 1er août 2001 relative aux lois de finances (articles 34, 35, 39, 40, 45)
+  url: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000005631614/
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Non ouvert par institutions-fr (tâche J1-IF-B2) : Légifrance répond 403 ; rien n''a été contourné. Numérotation des articles (surtout 39, 40 et 45, modifiés par la loi organique n° 2021-1836 du 28 décembre 2021)
+    à confirmer par relevé manuel ; identifiant LEGITEXT non vérifié.'
+  auteurs: République française
+  annee: 2001
