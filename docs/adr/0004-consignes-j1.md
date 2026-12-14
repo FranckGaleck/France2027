@@ -182,3 +182,18 @@ Colonne « Actif dès J1 » de `docs/equipe.md`, par phase ; `veille` et `eco-ia
    - Épisodes : IR-2020 → `J1-IR2020` ; CICE → `J1-C1` ; ISF-IFI-2018 (et variantes) → `J1-C2` ; RETR-2010 (et
      variantes) → `J1-C4` ; TAUX-2022 → `J1-C4`. Ajouter ce champ à IR-2020.yaml, gelé, est autorisé : il ne touche ni
      la cible, ni les marges, ni les témoins.
+8. **Cibles des épisodes du J1 (A3c, econometre)** :
+   - **CICE** : la fourchette « 50 000 à 250 000 emplois » de `60-validation.md` n'apparaît dans aucune source ouverte ;
+     la fourchette publiée de même nature la plus proche, 110 000 à 281 000 emplois (Ducoudré et Yol 2018, cités par la
+     Banque de France, bulletin 231-6), est retenue et la ligne de la spécification est corrigée. Le document de travail
+     de l'OFCE est ouvert et vérifié avant tout calibrage.
+   - **TAUX-2022** : aucune évaluation causale publiée ; la trajectoire historique des taux est imposée en exogène, et la
+     règle [0,5 v ; 1,5 v] (ou « même signe ou nulle » si |v| < 2 %) est approuvée, gelée avant toute lecture des valeurs.
+   - **ISF-IFI-2018** : l'épisode est un critère de fin du J1 ; une fiche « patrimoine des ménages et impôts sur la
+     fortune » (ISF et IFI comme un même mécanisme d'assiette paramétrable, qui sert aussi le levier « taxe sur la
+     détention immobilière ») est ajoutée au bloc `J1-C2` (eco-fiscalite avec eco-logement).
+   - **ISF-IFI-2018-DIVIDENDES** : la fourchette déduite (4,5 à 9 Md€) est gardée ; sa déduction est relue par
+     verificateur-sources et neutralite avec la fiche du PFU ; repli : statut `qualitative`.
+   - **Témoins qualitatifs** (investissement pour CICE et ISF) : règle de lecture « l'intervalle à 80 % de l'effet
+     contient 0 » ; rapportés, jamais bloquants.
+   - Les sources nouvelles des épisodes sont vérifiées par verificateur-sources avant que `jalon_courant` passe à 1.
