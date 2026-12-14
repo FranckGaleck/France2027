@@ -84,3 +84,7 @@
 {"type": "defaut", "date": "2026-12-14", "jalon": 1, "tache": "J1-B2-commit", "agent": "manager", "trouve_par": "dev-moteur", "description": "commit 13970e8 a emporté des renommages git mv indexés par dev-moteur : moteur non compilable à HEAD entre 13970e8 et le commit de B3a"}
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-VEILLE-STEAM", "agent": "veille", "version": "1", "modele": "opus", "domaine": "conseil", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-B6a", "agent": "narrative-designer", "version": "1", "modele": "opus", "domaine": "narration", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-I1", "agent": "integrateur", "version": "1", "modele": "opus", "domaine": "git", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-CF3", "agent": "conformite", "version": "1", "modele": "opus", "domaine": "conseil", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-N3", "agent": "neutralite", "version": "1", "modele": "opus", "domaine": "conseil", "essais": 1, "verdict": "approuve"}
+{"type": "defaut", "date": "2026-12-14", "jalon": 1, "tache": "J1-B6a", "agent": "narrative-designer", "trouve_par": "neutralite", "description": "jeu A : « Équilibre budgétaire » désigne un résultat, sigle PINE argotique ; jeu B : sigle MSEX ; jeu C : FLIC, FCON, FNAT"}
