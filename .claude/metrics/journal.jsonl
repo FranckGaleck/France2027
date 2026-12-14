@@ -60,3 +60,4 @@
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-IR2020-1", "agent": "architecte", "version": "1", "modele": "opus", "domaine": "architecture", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-A3e", "agent": "econometre", "version": "1", "modele": "opus", "domaine": "validation", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-A3f", "agent": "verificateur-sources", "version": "1", "modele": "sonnet", "domaine": "sources", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-B2", "agent": "game-designer-systemes", "version": "1", "modele": "opus", "domaine": "game-design", "essais": 1, "verdict": "approuve"}

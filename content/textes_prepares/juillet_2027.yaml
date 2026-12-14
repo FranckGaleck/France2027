@@ -1,0 +1,55 @@
+# Paire de textes de la session extraordinaire de juillet 2027 (design.md §11.5).
+# Auteur : game-designer-systemes (J1-B2). Statut : PROPOSITION, à valider par neutralite (règle U3,
+# docs/neutralite/revue-phase-a-j1.md §5b). Aucun schéma n'existe encore pour ce fichier : à créer avant que le
+# moteur ou l'interface ne le lise (architecte, phase C, bloc J1-C1).
+# Conception, alternatives écartées et tests : docs/spec/design-annexes/j1-ressources-et-calendrier.md §4.
+#
+# Règles communes aux deux textes (aucune n'est propre à un texte) :
+# - nature : texte rectificatif ; session extraordinaire de juillet ; un seul levier ; financé par la dette ;
+# - même enveloppe E en euros par an, en effet mécanique avant comportements, la même pour les deux textes ;
+#   E est À SOURCER (eco-macro avec eco-travail, fiches MAC- et TRA- du bloc J1-C1) : aucune valeur ici ;
+# - le joueur peut régler la valeur du levier dans les deux sens dans l'atelier, sans ajouter de levier ;
+# - capacité administrative : occupation « réglage » (0), dispositif existant ;
+# - aucun des deux ne touche un élément du design §11.4 (barème de l'IR, PFU, impatriés, vues par décile ou
+#   par région) ;
+# - coût en capital politique : session extraordinaire + coût de base d'un texte rectificatif + rejet prévu +
+#   ralliements éventuels, par les règles communes (params/jeu/ressources.yaml) ; aucune surcharge propre ;
+# - test sur l'état de départ (à écrire quand les fiches existent) : |rejet prévu A − rejet prévu B| ≤ 2 points,
+#   et effets mécaniques en année pleine égaux à E à la tolérance du quantum près ; s'il échoue, la paire revient
+#   à game-designer-systemes et neutralite (jamais d'ajustement du coût d'un seul texte).
+#
+# Ordre d'affichage (U3) : graine paire → ordre croissant de cle_ordre ; graine impaire → ordre décroissant.
+# cle_ordre est une clé ASCII fixe, pour que l'ordre ne dépende d'aucune collation locale (déterminisme) ; elle
+# reproduit l'ordre alphabétique des intitulés. Repli si la parité ne peut pas être livrée en B : ordre
+# croissant de cle_ordre pour toutes les graines.
+statut: proposition
+valide_par: null
+regle_ordre:
+  graine_paire: croissant
+  graine_impaire: decroissant
+  cle: cle_ordre
+  repli: croissant
+financement: dette
+nature_texte: rectificatif
+session: extraordinaire
+enveloppe:
+  grandeur: effet mécanique avant comportements, en euros par an, année pleine
+  valeur: a_sourcer
+  responsables: [eco-macro, eco-travail]
+textes:
+  - id: juillet_2027_allegements
+    cle_ordre: allegements_cotisations_patronales
+    intitule: "Allègements de cotisations patronales près du SMIC : hausse de ⟨E⟩ par an"
+    levier: allegements_cotisations_patronales
+    parametres: a_fixer_par_la_fiche
+    sens_preregle: hausse
+    fiches: [TRA-]
+    capacite: reglage
+  - id: juillet_2027_investissement
+    cle_ordre: investissement_public
+    intitule: "Investissement public : hausse de ⟨E⟩ par an"
+    levier: investissement_public
+    parametres: a_fixer_par_la_fiche
+    sens_preregle: hausse
+    fiches: [MAC-]
+    capacite: reglage
