@@ -109,8 +109,9 @@ d'IR-REC. Code et méthode : `pipeline/population/` (`data-scientist`, J0-T9), d
 chaque construction, ne pas éditer). Construit par le constructeur `population` (`make data`). Contrat de
 l'ADR 0003 D15 : stockage **en colonnes** (un tableau par variable, de même longueur dans une table).
 
-**Version de référence** : graine 1, 475 795 octets, sha256
-`074916899f0d372e918bb75e27089261fee9df6ee141d2c2a68736065f7da279` (2026-12-14).
+**Version de référence** : graine 1, 478 348 octets, sha256
+`20f1a9d7455c39b11a00ad7200212fbbc4f2db3c48b3ff47eead4668b7c8e22c` (2026-12-14, population corrigée après le
+premier verdict d'IR-REC : complément de RFR de l'annexe FIS-001, salaires imposables seuls, commit 61cb573).
 
 | Clé | Type | Contenu |
 | --- | --- | --- |
@@ -136,13 +137,13 @@ dans l'ordre du fichier. Montants : euros courants **entiers**, annuels, revenus
 | `parent_isole` | `booleen` | case T ; vrai seulement si `celibataire` ou `divorce_separe` et au moins un enfant |
 | `ancien_parent_isole` | `booleen` | case L ; vrai seulement hors `marie_pacse` et sans enfant ; jamais vrai avec `parent_isole` |
 | `nb_declarants_65_ans_ou_plus` | `entier` | 0 à 2 si `marie_pacse`, 0 à 1 sinon |
-| `salaires_declarant1_euros` | `euros_entiers` | ≥ 0, avant déduction de 10 % (case 1AJ) |
-| `salaires_declarant2_euros` | `euros_entiers` | ≥ 0 ; 0 hors `marie_pacse` (case 1BJ) |
+| `salaires_declarant1_euros` | `euros_entiers` | ≥ 0, **salaires imposables seuls** (case 1AJ et assimilées), avant déduction de 10 % ; sans les salaires exonérés S1, S2, S4, S5 de l'annexe FIS-001-rfr.md, qui sont dans `complement_rfr_euros` |
+| `salaires_declarant2_euros` | `euros_entiers` | ≥ 0 ; 0 hors `marie_pacse` ; salaires imposables seuls (case 1BJ et assimilées) |
 | `pensions_declarant1_euros` | `euros_entiers` | ≥ 0, avant abattement de 10 % (case 1AS) |
 | `pensions_declarant2_euros` | `euros_entiers` | ≥ 0 ; 0 hors `marie_pacse` (case 1BS) |
 | `autres_revenus_nets_euros` | `euros_entiers` | signe quelconque : résidu qui ramène le RFR recalculé à sa cible de tirage |
 | `charges_deductibles_euros` | `euros_entiers` | ≥ 0 ; **0 pour tous les foyers au J0** (charges nettées dans les autres revenus, biais documenté) |
-| `complement_rfr_euros` | `euros_entiers` | ≥ 0 (CGI art. 1417 IV) |
+| `complement_rfr_euros` | `euros_entiers` | ≥ 0 : tous les éléments du RFR hors revenu imposé au barème `R` (CGI art. 1417 IV), soit les 31 groupes S1 à E1 de `docs/mecanismes/annexes/FIS-001-rfr.md` (§ 2 : revenus exonérés, revenus à taux proportionnel ou libératoire, abattements et charges réintégrés) ; RFR = R + complément |
 | `zone_outre_mer` | `code` | `metropole`, `guadeloupe_martinique_reunion`, `guyane_mayotte` ; ≠ `metropole` si et seulement si le territoire a `outre_mer: true` |
 
 * **Ordre** : ménages triés par territoire (ordre de `territoires.json`), puis RFR recalculé croissant, puis
@@ -151,16 +152,23 @@ dans l'ordre du fichier. Montants : euros courants **entiers**, annuels, revenus
 * **Aucun `null`** : toutes les colonnes sont des entrées de FIS-001 ; aucune n'est imputée au sens du
   pipeline, mais les colonnes sans marge publiée (situation, enfants, âge, partage entre déclarants,
   complément de RFR) suivent la structure a priori de `pipeline/population/structure_a_priori.yaml`,
-  relevés de la déclaration n° 2042 (`dgfip-ir-declarations-2042-nat`) et hypothèses marquées `estime`
-  avec leur méthode. Ce sont des foyers **synthétiques**, aucun n'est un foyer réel.
+  relevés de la déclaration n° 2042 (`dgfip-ir-declarations-2042-nat`, via `decl2042_cases.json`) et
+  hypothèses marquées `estime` avec leur méthode. Ce sont des foyers **synthétiques**, aucun n'est un foyer réel.
 * **Sérialisation** (`population.octets`) : en-tête, une ligne par colonne, UTF-8, saut de ligne final ;
   octets identiques d'une exécution à l'autre et quel que soit le nombre de fils BLAS.
 * **Provenance** : n'entrent que des fichiers versionnés, sans cache ni réseau :
   `validation/donnees/ircom_regions.json`, `ircom_national.json`, `par003_parts_dixiemes.json` (copies hors
-  ligne d'IRCOM 2025 et de PAR_003, section « Données de validation »), `validation/episodes/IR-REC.yaml`
-  (marges et tolérances gelées), `data/jeu/params.json` (paramètres de FIS-001), `data/jeu/territoires.json`
-  et `structure_a_priori.yaml`. Les sources primaires sont donc celles de `sources.json` (IRCOM, PAR_003)
-  plus le relevé 2042 cité dans la structure a priori. L'impôt n'entre dans aucune marge (ADR 0002 D3).
+  ligne d'IRCOM 2025 et de PAR_003, marges), `decl2042_cases.json` (montants du complément de RFR, multipliés
+  par les coefficients de l'annexe FIS-001-rfr.md, et salaires exonérés S1, S2, S4, S5) et
+  `par003_rfr_dixiemes.json` (contrôles hors impôt seulement : RFR par part des dixièmes, parts du dernier
+  centième et du dernier millième), tous décrits dans la section « Données de validation » ;
+  `validation/episodes/IR-REC.yaml` (marges et tolérances gelées), `data/jeu/params.json` (paramètres de
+  FIS-001), `data/jeu/territoires.json` et `structure_a_priori.yaml`. Les sources primaires sont celles de
+  `sources.json` (IRCOM, PAR_003, déclarations n° 2042). L'impôt n'entre dans aucune marge (ADR 0002 D3).
+* **Marge 4 (salaires par territoire)** : les salaires d'IRCOM sont comparés aux salaires imposables du
+  fichier **plus** les salaires exonérés déclarés S1, S2, S4, S5 (heures supplémentaires, prime de partage,
+  salaires étrangers, impatriés), qui ne sont pas une colonne de FIS-001 (annexe FIS-001-rfr.md, note a et
+  règle 2 du § 7).
 * **Reproductibilité** : `make data` reconstruit le fichier à l'identique (vérifié : deux `make data`
   successifs laissent `data/jeu/` inchangé). Il change si l'une des entrées ci-dessus change (en
   particulier un paramètre de FIS-001 dans `params/` : RFR et parts sont recalculés) ; le test
@@ -176,7 +184,8 @@ Contrôles (`population.check`, lancé par `make data-check`) :
 | `colonnes_foyers` identique à FIS-001 ; chaque colonne présente, sans `null`, du bon type, codes dans la liste | `ECHEC` |
 | Contraintes de cohérence de FIS-001 (cases T et L, déclarant 2 hors couple, bornes, montants ≥ 0, zone outre-mer) | `ECHEC` |
 | `graine_population` = 1 | `ECHEC` |
-| Écart de chaque marge d'IR-REC (1 à 6), **recalculé depuis le fichier**, dans sa tolérance gelée (1 %, 1 %, 5 %, 2 %, 2 %, 2 %) | `ECHEC` |
+| Fichier identique octet pour octet à la reconstruction de la graine 1 (`construire(1, e).octets()`) | `ECHEC` (la marge 4 n'est alors pas vérifiée) |
+| Écart de chaque marge d'IR-REC (1 à 6), **recalculé depuis le fichier**, dans sa tolérance gelée (1 %, 1 %, 5 %, 2 %, 2 %, 2 %) ; marge 4 avec les salaires exonérés S1, S2, S4, S5 repris de la reconstruction de la graine 1 | `ECHEC` |
 | Chargement par le moteur (`france2027_moteur.Partie`) | `ECHEC` ; `NOTE` si le module n'est pas construit (`make py`) |
 | Revenu imposable, RFR et parts de `fiscal.py` identiques aux sorties de FIS-001 du moteur | `ECHEC` ; `NOTE` si le moteur ne les publie pas |
 
@@ -189,12 +198,15 @@ e = population.Entrees.charger()          # fichiers versionnés ci-dessus, à c
 for g in range(1, 31):
     r = population.construire(g, e)       # déterministe pour (g, entrées) ; environ 0,5 s
     octets = r.octets()                   # contenu de menages.json pour la graine g, à passer au moteur
-    # r.document : dict ; r.rapport : écarts aux marges, poids, effectif de Kish
+    exo = r.salaires_exoneres             # S1 + S2 + S4 + S5 déclarés par foyer, ordre du fichier (marge 4)
+    # r.document : dict ; r.rapport : écarts aux marges, poids, effectif de Kish, contrôles hors impôt
 ```
 
 `population.verifier_document(doc, territoires)` renvoie la liste des erreurs de contrat (vide si conforme) ;
-`population.ecarts_document(doc, e)` l'écart relatif maximal par marge. `construire(1, e).octets()` égale les
-octets de `data/jeu/menages.json`.
+`population.ecarts_document(doc, e, salaires_exoneres=None)` l'écart relatif maximal par marge, recalculé
+depuis le fichier ; **sans le troisième argument, la marge 4 n'est pas recalculée** (absente du résultat) :
+passer `r.salaires_exoneres` de la même graine. `construire(1, e).octets()` égale les octets de
+`data/jeu/menages.json`.
 
 ### `params.json` (`format: "france2027.params"`)
 
@@ -518,7 +530,7 @@ contiennent pas (contrôlé). Valeurs dans l'unité publiée et à la précision
 | `par003_impot_dixiemes.json` | dixièmes 1 à 10 (national, `a2024`) | `dixieme`, bornes, `impot_bareme_moyen_par_part_keuros` | répartition informative, jamais une marge |
 | `taux_marginal_2024.json` | 5 tranches du barème | `rang`, `tranche_marginale`, `quotient_libelle`, `taux_marginal`, `nb_foyers_milliers` | témoins |
 | `par003_rfr_dixiemes.json` | 13 : dixièmes 1 à 10, `dernier_centieme`, `dernier_millieme`, `ensemble` (national, `a2024`) | `ligne`, `dixieme`, bornes, `parts_moyen`, `rfr_moyen_par_part_keuros` (aucune colonne d'impôt) | contrôle de la structure a priori (corrections C3 et C4 : RFR par part des dixièmes, parts au sommet) ; jamais une marge (ADR 0002, décision 14) |
-| `decl2042_cases.json` | 170 cases de la déclaration n° 2042, chacune dans un seul `groupe` : les 31 groupes `S1` à `S7`, `P1`, `P2`, `K1` à `K9`, `V1` à `V7`, `I1` à `I4`, `C1`, `E1` de l'annexe `docs/mecanismes/annexes/FIS-001-rfr.md` (§ 2, éléments du RFR hors revenu imposé au barème ; montants déclarés, avant les coefficients de l'annexe ; `I1` en recettes avant abattements) ; `quotient_et_option_bareme` (0XX, 2OP, annexe § 4 et § 5) ; `salaires_imposables` (24 cases du contrôle des salaires) ; `exclusions` (cases écartées par l'annexe, § 3 et § 6 : 2CH, 2UU, 3VA, 3WP, 3WH, 3WG, 3SG, 3SL, 1UZ, 1WZ) | `case`, `groupe`, `libelle`, `nombre`, `montant` | contrôle du complément de RFR (correction C2) ; jamais une marge ; aucune case d'impôt |
+| `decl2042_cases.json` | 170 cases de la déclaration n° 2042, chacune dans un seul `groupe` : les 31 groupes `S1` à `S7`, `P1`, `P2`, `K1` à `K9`, `V1` à `V7`, `I1` à `I4`, `C1`, `E1` de l'annexe `docs/mecanismes/annexes/FIS-001-rfr.md` (§ 2, éléments du RFR hors revenu imposé au barème ; montants déclarés, avant les coefficients de l'annexe ; `I1` en recettes avant abattements) ; `quotient_et_option_bareme` (0XX, 2OP, annexe § 4 et § 5) ; `salaires_imposables` (24 cases du contrôle des salaires) ; `exclusions` (cases écartées par l'annexe, § 3 et § 6 : 2CH, 2UU, 3VA, 3WP, 3WH, 3WG, 3SG, 3SL, 1UZ, 1WZ) | `case`, `groupe`, `libelle`, `nombre`, `montant` | contrôle du complément de RFR (correction C2) et entrée de la structure a priori de la population (montants du complément, salaires exonérés de la marge 4) ; jamais une marge ; aucune case d'impôt |
 | `ircom_imposes.json` | 135, mêmes lignes que `ircom_regions.json` | `zone_ircom`, `territoire`, `rang`, `tranche_libelle`, `niveau`, `nb_foyers_imposes`, `rfr_foyers_imposes_euros` | diagnostic informatif (« foyers imposés » au sens d'IRCOM, distincts des droits simples positifs de FIS-001) ; jamais une marge ni un témoin |
 
 Contrôles du `check()` (passent sans cache) : présence et format de chaque fichier, ≤ 80 ko chacun ;
