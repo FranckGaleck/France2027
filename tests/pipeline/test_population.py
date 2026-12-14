@@ -209,12 +209,70 @@ def test_population_conforme_et_calee(pop1, entrees):
     assert tol == {1: 0.01, 2: 0.01, 3: 0.05, 4: 0.02, 5: 0.02, 6: 0.02}
     for k, m in pop1.rapport["par_marge"].items():
         assert abs(m["max"]) <= tol[k], (k, m)
-    # Recalcul depuis le fichier (RFR et parts par fiscal.py) : mêmes conclusions.
-    ec = population.ecarts_document(doc, entrees)
+    # Recalcul depuis le fichier (RFR et parts par fiscal.py) : mêmes conclusions. La marge 4 a besoin des
+    # salaires exonérés (S1, S2, S4, S5), qui ne sont pas une colonne de FIS-001.
+    ec = population.ecarts_document(doc, entrees, pop1.salaires_exoneres)
     assert set(ec) == {1, 2, 3, 4, 5, 6} and all(ec[k] <= tol[k] for k in ec)
+    assert set(population.ecarts_document(doc, entrees)) == {1, 2, 3, 5, 6}
     assert len(pop1.octets()) <= population.TAILLE_MAX
     # Hauts revenus sur-représentés : poids moyen au-delà de 100 000 € bien plus faible.
     assert pop1.rapport["hauts_revenus"] >= 400
+
+
+def test_postes_du_complement_suivent_l_annexe(entrees):
+    # Annexe de FIS-001 (§ 2 et § 7) : 145,70 Md€ retenus au national, non-résidents compris ; tous les groupes
+    # S1 à E1 rangés dans un poste et un seul.
+    postes = entrees.postes
+    assert abs(sum(p.rfr_national for p in postes) / 1e9 - 145.701) < 0.001
+    assert round(sum(p.rfr_national for p in postes)) == entrees.structure["releves"]["complement_rfr_euros"]
+    groupes = [g for p in postes for g in p.groupes]
+    assert len(groupes) == len(set(groupes)) == 31
+    for p in postes:
+        assert 0 < p.part_non_residents < 0.01 and p.rfr_residents < p.rfr_national
+    # Marge 4 : salaires imposables + S1 + S2 + S4 + S5 (annexe, note a) ; S3, S6, S7 et E1 hors IRCOM.
+    dans_ircom = sorted(g for p in postes if p.dans_salaires_ircom for g in p.groupes)
+    assert dans_ircom == ["S1", "S2", "S4", "S5"]
+    vl = next(p for p in postes if p.groupes == ["I1"])
+    assert abs(vl.rfr_national / 1e9 - 6.647) < 0.001  # recettes après abattements de 71 %, 50 %, 34 %
+
+
+def test_complement_et_salaires_de_la_population(pop1, entrees):
+    f = pop1.document["foyers"]
+    w = np.array(pop1.document["menages"]["poids"])
+    comp = np.array(f["complement_rfr_euros"])
+    releve = sum(p.rfr_residents for p in entrees.postes)
+    assert abs(float(w @ comp) / releve - 1) <= 0.02
+    # Chaque poste hors capitaux retrouve son relevé (taux résolus avec les poids calés).
+    for nom, _, rel, mod in pop1.rapport["postes"]:
+        if nom != "capitaux_et_plus_values":
+            assert abs(mod / rel - 1) < 1e-3, nom
+    # Salaires exonérés : présents seulement chez des salariés, au plus 90 % des salaires d'IRCOM du foyer.
+    exo = np.array(pop1.salaires_exoneres)
+    imp = np.array(f["salaires_declarant1_euros"]) + np.array(f["salaires_declarant2_euros"])
+    assert np.all(exo >= 0) and np.all(exo[imp == 0] == 0) and np.all(exo <= 9 * imp + 1)
+    # RFR recalculé = cible de tirage pour tous les foyers ; complément ≤ RFR.
+    assert pop1.rapport["ecart_rfr_cible_max"] == 0
+
+
+def test_controles_hors_impot(pop1):
+    # Contrôles des corrections C2 à C4 : structure a priori, pas des marges. Non-régression large ; les
+    # tolérances du brief (et leur respect, graine par graine) sont écrites dans le rapport de calage.
+    c = {x.libelle: x for x in pop1.rapport["controles"]}
+    assert len(c) == 24
+    assert all(x.dans_tolerance for x in pop1.rapport["controles"] if x.code in ("C2", "C4"))
+    for x in pop1.rapport["controles"]:
+        if x.unite == "%" and "dixième" in x.libelle:
+            assert abs(x.modele - 10) <= 2.5, x.libelle
+        elif x.unite == "k€":
+            assert abs(x.modele / x.releve - 1) <= 0.10, x.libelle
+
+
+def test_rfr_premiere_tranche_melange_conserve_la_moyenne():
+    gen = np.random.Generator(np.random.PCG64(7))
+    y = construction._tirer_rfr(gen, 20000, 0, 10000, 3500.0, 0.5, 400.0)
+    assert y.min() >= 0 and y.max() <= 10000
+    assert abs(y.mean() / 3500.0 - 1) < 0.01
+    assert 0.40 < np.mean(y < 1000) < 0.55  # masse de RFR nul ou faible
 
 
 def test_meme_graine_memes_octets_autre_graine_autres_octets(pop1, entrees):

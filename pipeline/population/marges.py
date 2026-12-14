@@ -54,6 +54,12 @@ class Marges:
     parts_moyennes: dict[int, float]  # dixièmes 2 à 10
     tolerances: dict[int, float]  # marge (1 à 6) → tolérance gelée
     zone_dom: list[list[float]]  # [k][zone 0..2] foyers d'outre-mer par zone de réfaction
+    non_residents: Cellule | None = None  # ligne « Total » de la zone ET d'IRCOM (hors marges)
+
+    def part_non_residents(self, grandeur: str) -> float:
+        """Part des non-résidents dans le total national IRCOM (résidents + ET) de `grandeur`."""
+        et = float(getattr(self.non_residents, grandeur))
+        return et / (et + sum(float(getattr(t, grandeur)) for t in self.totaux))
 
 
 def _borne_basse(ligne: dict) -> int:
@@ -116,6 +122,9 @@ def charger(dossier: Path, episode: Path, territoires: list[dict], structure: di
     # Marge 3 : tranches fines nationales, non-résidents retirés au prorata de chaque tranche.
     et = [x for x in regions if x["zone_ircom"] == "ET" and x["niveau"] == "tranche"]
     et_haut = max(et, key=lambda x: x["rang"])
+    et_total = [x for x in regions if x["zone_ircom"] == "ET" and x["niveau"] == "total"]
+    if len(et_total) != 1:
+        raise ValueError("ligne « Total » des non-résidents introuvable")
     if et_haut["borne_haute_euros"] is not None or _borne_basse(et_haut) != 100_001:
         raise ValueError("ligne « + de 100 000 » des non-résidents introuvable")
     brutes = sorted(
@@ -160,4 +169,5 @@ def charger(dossier: Path, episode: Path, territoires: list[dict], structure: di
         parts_moyennes=parts,
         tolerances=tolerances_gelees(episode),
         zone_dom=zone_dom,
+        non_residents=_cellule(et_total[0]),
     )

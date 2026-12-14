@@ -104,15 +104,40 @@ def _quantile_pareto(u: np.ndarray, a: float, c: float, moyenne: float) -> np.nd
     return a * (1.0 - u * (1.0 - (a / c) ** alpha)) ** (-1.0 / alpha)
 
 
-def _tirer_rfr(gen: np.random.Generator, n: int, lo: int, hi: int | None, moyenne: float) -> np.ndarray:
-    """n valeurs entières de RFR dans [lo, hi] (tirage stratifié de la fonction de répartition)."""
+def _quantile_cellule(u: np.ndarray, lo: int, hi: int, moyenne: float) -> np.ndarray:
+    """Quantiles de la loi exponentielle tronquée à [lo, hi + 1[ de moyenne donnée."""
+    mu = min(0.99, max(0.01, (moyenne - lo) / (hi - lo)))
+    theta = _bissection(lambda t: _moyenne_exp(t) - mu, -500.0, 500.0)
+    return lo + (hi - lo + 1) * _quantile_exp(u, theta)
+
+
+def _tirer_rfr(
+    gen: np.random.Generator,
+    n: int,
+    lo: int,
+    hi: int | None,
+    moyenne: float,
+    part_faible: float = 0.0,
+    moyenne_faible: float = 0.0,
+) -> np.ndarray:
+    """n valeurs entières de RFR dans [lo, hi] (tirage stratifié de la fonction de répartition).
+
+    Tranche commençant à 0 seulement : mélange de deux lois exponentielles tronquées à [0, hi], l'une de
+    moyenne `moyenne_faible` (RFR nul ou faible) pour une part `part_faible` des foyers, l'autre de moyenne
+    telle que celle de la cellule soit conservée.
+    """
     u = (gen.permutation(n) + gen.random(n)) / n
     if hi is None:
         y = _quantile_pareto(u, float(lo), 50.0 * lo, moyenne)
         return np.clip(np.floor(y), lo, 50 * lo).astype(np.int64)
-    mu = min(0.99, max(0.01, (moyenne - lo) / (hi - lo)))
-    theta = _bissection(lambda t: _moyenne_exp(t) - mu, -500.0, 500.0)
-    y = lo + (hi - lo + 1) * _quantile_exp(u, theta)
+    if lo == 0 and part_faible > 0:
+        f = part_faible
+        y_f = _quantile_cellule(np.minimum(u / f, 1.0), lo, hi, moyenne_faible)
+        reste = (moyenne - f * moyenne_faible) / (1.0 - f)
+        y_r = _quantile_cellule(np.clip((u - f) / (1.0 - f), 0.0, 1.0), lo, hi, reste)
+        y = np.where(u < f, y_f, y_r)
+    else:
+        y = _quantile_cellule(u, lo, hi, moyenne)
     return np.clip(np.floor(y), lo, hi).astype(np.int64)
 
 
@@ -232,19 +257,44 @@ class Tirage:
     rfr: np.ndarray = field(default_factory=lambda: np.zeros(0))
     quarts: np.ndarray = field(default_factory=lambda: np.zeros(0))
     resolus: dict = field(default_factory=dict)
+    # Salaires au sens d'IRCOM (imposables + S1, S2, S4, S5 déclarés) : colonne de la marge 4.
+    salaires_ircom: np.ndarray | None = None
+    # Éléments de construction du complément (repartir) : un tableau par foyer.
+    pensions_brutes: np.ndarray | None = None
+    autres_positifs: np.ndarray | None = None
+    deux_s: np.ndarray | None = None
+    part_s: np.ndarray | None = None
+    presence: dict = field(default_factory=dict)
+    postes: dict = field(default_factory=dict)  # poste → montant retenu dans le RFR, par foyer
+    salaires_exoneres: np.ndarray | None = None  # S1 + S2 + S4 + S5 déclarés, par foyer
+    ajustements_marches: tuple = (0, 0)  # foyers dont le complément absorbe une marche de l'abattement d'âge
 
 
-def tirer(gen: np.random.Generator, m: Marges, strates: list[Strate], structure: dict, leg: Legislation) -> Tirage:
+def tirer(
+    gen: np.random.Generator, m: Marges, strates: list[Strate], structure: dict, leg: Legislation, postes: list
+) -> Tirage:
+    """Population a priori : RFR cible, composition, famille, présence des postes du complément (sans montants)."""
     h = structure["hypotheses"]
+    postes_par_nom = {p.nom: p for p in postes}
+    nr_foyers = m.part_non_residents("nb_foyers")
     rel = structure["releves"]
     n = sum(s.effectif for s in strates)
 
     terr = np.concatenate([np.full(s.effectif, s.territoire) for s in strates])
     tranche = np.concatenate([np.full(s.effectif, s.tranche) for s in strates])
     d = np.concatenate([np.full(s.effectif, s.poids_sondage) for s in strates])
-    r = np.concatenate([_tirer_rfr(gen, s.effectif, s.lo, s.hi, s.moyenne) for s in strates])
-    lo = np.concatenate([np.full(s.effectif, s.lo) for s in strates])
-    hi = np.concatenate([np.full(s.effectif, s.hi if s.hi is not None else 50 * s.lo) for s in strates])
+    hr = h["rfr_dans_les_tranches"]
+    lois0 = (float(hr["part_rfr_faible_premiere_tranche"]), float(hr["moyenne_rfr_faible"]))
+    r = np.concatenate(
+        [
+            _tirer_rfr(gen, s.effectif, s.lo, s.hi, s.moyenne, *(lois0 if s.tranche == 0 else (0.0, 0.0)))
+            for s in strates
+        ]
+    )
+
+    def uni():
+        """Uniformes stratifiées dans chaque strate (une par foyer) : moins de bruit de tirage par strate."""
+        return np.concatenate([(gen.permutation(s.effectif) + gen.random(s.effectif)) / s.effectif for s in strates])
 
     # Composition du revenu (proportions et montants publiés de la cellule).
     hc = h["composition_revenu"]
@@ -262,11 +312,11 @@ def tirer(gen: np.random.Generator, m: Marges, strates: list[Strate], structure:
         i0 += s.effectif
     # Présence de salaires et de pensions : tirage couplé (antithétique, qui minimise les foyers sans l'un
     # ni l'autre) avec la probabilité κ, indépendant sinon ; les proportions de la cellule sont conservées.
-    u_s, u_p, u_k = gen.random(n), gen.random(n), gen.random(n)
+    u_s, u_p, u_k = uni(), uni(), uni()
     couple_sp = u_k < float(hc["couplage_salaires_pensions"])
     a_sal = u_s < ps
     a_pen = np.where(couple_sp, u_s > 1.0 - pp, u_p < pp)
-    a_aut = (gen.random(n) < po) | (~a_sal & ~a_pen)
+    a_aut = (uni() < po) | (~a_sal & ~a_pen)
     z = gen.standard_normal((3, n))
 
     def bruit(k, sigma):
@@ -314,17 +364,18 @@ def tirer(gen: np.random.Generator, m: Marges, strates: list[Strate], structure:
     situ = rel["situation"]
     n_decl = float(sum(situ.values()))
     sd = float(d.sum())
-    base = float(h["couple"]["pente"]) * (np.log(np.maximum(r, 1000)) - np.log(30000.0))
-    a_c = _niveau_logit(d, base, (situ["marie"] + situ["pacse"]) / n_decl * sd)
-    couple = gen.random(n) < _sigmoide(a_c + base)
+    base = float(h["couple"]["pente"]) * (np.log(np.maximum(r, float(h["couple"]["plancher_rfr"]))) - np.log(30000.0))
+    plafond_c = float(h["couple"]["plafond"])
+    a_c = _niveau_logit(d, base, (situ["marie"] + situ["pacse"]) / n_decl * sd / plafond_c)
+    couple = uni() < plafond_c * _sigmoide(a_c + base)
     seul = ~couple
     fv = np.where(retraite, float(h["veuf"]["rapport_retraite"]), 1.0)
     part_veuf = situ["veuf"] / (situ["celibataire"] + situ["divorce"] + situ["veuf"])
     v = _niveau_lineaire(d[seul], fv[seul], part_veuf * float(d[seul].sum()))
-    u_sit = gen.random(n)
+    u_sit = uni()
     veuf = seul & (u_sit < np.minimum(1.0, v * fv))
     p_div = situ["divorce"] / (situ["celibataire"] + situ["divorce"])
-    divorce = seul & ~veuf & (gen.random(n) < p_div)
+    divorce = seul & ~veuf & (uni() < p_div)
     sit = np.full(n, CELIBATAIRE)
     sit[couple] = MARIE
     sit[veuf] = VEUF
@@ -348,8 +399,8 @@ def tirer(gen: np.random.Generator, m: Marges, strates: list[Strate], structure:
     p_enf[sr] = float(he["p_enfant_seul_retraite"])
     cible = n_seul_enf / n_decl * sd - float(d[sr] @ p_enf[sr])
     p_enf[sn] = min(1.0, cible / float(d[sn].sum()))
-    a_enf = gen.random(n) < p_enf
-    u_nb = gen.random(n)
+    a_enf = uni() < p_enf
+    u_nb = uni()
     loi = np.where(
         couple[:, None], np.array(he["loi_nombre_couple"])[None, :], np.array(he["loi_nombre_seul"])[None, :]
     )
@@ -358,19 +409,19 @@ def tirer(gen: np.random.Generator, m: Marges, strates: list[Strate], structure:
     # Cases T et L.
     p_t = rel["parent_isole_case_t"] / n_seul_enf
     case_t = (sit == CELIBATAIRE) | (sit == DIVORCE)
-    case_t &= (enfants >= 1) & (gen.random(n) < p_t)
+    case_t &= (enfants >= 1) & (uni() < p_t)
     eligible_l = seul & (enfants == 0)
     fl = np.where((sit == DIVORCE) | (sit == VEUF), float(h["case_l"]["rapport_divorce_veuf"]), 1.0)
     lv = _niveau_lineaire(d[eligible_l], fl[eligible_l], rel["ancien_parent_isole_case_l"] / n_decl * sd)
-    case_l = eligible_l & (gen.random(n) < np.minimum(1.0, lv * fl))
+    case_l = eligible_l & (uni() < np.minimum(1.0, lv * fl))
 
     # Âge (65 ans ou plus) des déclarants.
     ha = h["age_65_ans"]
     p1_age = np.where(
         retraite, ha["p_pensions_seules"], np.where(a_pen, ha["p_pensions_et_salaires"], ha["p_sans_pension"])
     )
-    age1 = gen.random(n) < p1_age
-    age2 = couple & (gen.random(n) < np.where(age1, ha["p_conjoint_si_declarant1"], ha["p_conjoint_sinon"]))
+    age1 = uni() < p1_age
+    age2 = couple & (uni() < np.where(age1, ha["p_conjoint_si_declarant1"], ha["p_conjoint_sinon"]))
     nb65 = age1.astype(np.int64) + age2.astype(np.int64)
 
     # Partage entre déclarants d'un couple.
@@ -378,60 +429,34 @@ def tirer(gen: np.random.Generator, m: Marges, strates: list[Strate], structure:
     cs, cp = couple & a_sal, couple & a_pen
     q_s = min(1.0, rel["salaires_declarant2_case_1bj"] / n_decl * sd / max(float(d[cs].sum()), 1e-9))
     q_p = min(1.0, rel["pensions_declarant2_case_1bs"] / n_decl * sd / max(float(d[cp].sum()), 1e-9))
-    deux_s = cs & (gen.random(n) < q_s)
-    deux_p = cp & (gen.random(n) < q_p)
+    deux_s = cs & (uni() < q_s)
+    deux_p = cp & (uni() < q_p)
     part_s = np.clip(float(hp["part_moyenne"]) + float(hp["ecart_type"]) * gen.standard_normal(n), 0.05, 0.95)
     part_p = np.clip(float(hp["part_moyenne"]) + float(hp["ecart_type"]) * gen.standard_normal(n), 0.05, 0.95)
 
     # Zone de réfaction outre-mer (département tiré selon les foyers publiés de la tranche).
     zone = np.zeros(n, dtype=np.int64)
-    u_z = gen.random(n)
+    u_z = uni()
     for i in np.flatnonzero(np.array(m.outre_mer)[terr]):
         poids_z = np.array(m.zone_dom[int(tranche[i])])
         zone[i] = 1 if u_z[i] < poids_z[1] / (poids_z[1] + poids_z[2]) else 2
 
-    # Montants bruts (net / 0,9, partagés entre déclarants), en euros entiers.
+    # Montants bruts (net / 0,9), en euros entiers. Les salaires sont ceux d'IRCOM (imposables et éléments
+    # exonérés S1, S2, S4, S5) : leur partage entre imposable et complément est fait par `repartir`.
     def entier(v):
         return np.floor(v + 0.5).astype(np.int64)
 
-    brut_s, brut_p = net_s / 0.9, net_p / 0.9
-    s1 = entier(brut_s * np.where(deux_s, 1.0 - part_s, 1.0))
-    s2 = entier(brut_s * np.where(deux_s, part_s, 0.0))
-    p1 = entier(brut_p * np.where(deux_p, 1.0 - part_p, 1.0))
-    p2 = entier(brut_p * np.where(deux_p, part_p, 0.0))
-    # Foyer à RFR cible nul : salaire ou pension sous l'abattement minimal, pour garder sa présence.
     nul = r == 0
-    s1 = np.where(nul & a_sal, 300, s1)
-    p1 = np.where(nul & a_pen & ~a_sal, 300, p1)
-    s2 = np.where(nul, 0, s2)
-    p2 = np.where(nul, 0, p2)
-
-    # Autres revenus positifs : partage entre barème et complément de RFR (part croissante avec le RFR).
+    # Foyer à RFR cible nul : salaire ou pension sous l'abattement minimal, pour garder sa présence.
+    b_sal = np.where(nul, np.where(a_sal, 300, 0), entier(net_s / 0.9))
+    b_pen = np.where(nul, np.where(a_pen & ~a_sal, 300, 0), entier(net_p / 0.9))
+    deux_s = deux_s & ~nul
+    deux_p = deux_p & ~nul
+    p2 = np.where(deux_p, entier(b_pen * part_p), 0)
+    p1 = b_pen - p2
     o_pos = np.where(nul, 0.0, np.maximum(r - net_s - net_p, 0.0))
-    hcomp = h["complement_rfr"]
-    base_phi = float(hcomp["pente"]) * (np.log(np.maximum(r, 1)) - np.log(1e6))
-    cible_c = rel["complement_rfr_euros"] / n_decl * sd
-    a_phi = _bissection(lambda a: float((d * o_pos) @ _sigmoide(a + base_phi)) - cible_c, -40.0, 40.0)
-    c_rfr = np.minimum(entier(o_pos * _sigmoide(a_phi + base_phi)), r)
+
     zero = np.zeros(n, dtype=np.int64)
-
-    # Autres revenus au barème : résidu entier tel que le RFR recalculé (FIS-001) atteigne la cible.
-    def rfr_de(x_):
-        return revenus(s1, s2, p1, p2, x_, zero, nb65, c_rfr, leg)[1]
-
-    bas = -(s1 + s2 + p1 + p2) - 1  # RFR(bas) = complément ≤ cible
-    haut = r + 2 * leg.m1 + 1  # RFR(haut) ≥ cible
-    for _ in range(64):
-        mi = (bas + haut) // 2
-        ok = rfr_de(mi) >= r
-        haut = np.where(ok, mi, haut)
-        bas = np.where(ok, bas, mi)
-    # haut : plus petit x de RFR ≥ cible ; bas = haut − 1 : RFR < cible (marche de l'abattement d'âge).
-    r_haut, r_bas = rfr_de(haut), rfr_de(bas)
-    prend_bas = (r_haut > hi) & (r_bas >= lo)
-    x = np.where(nul, 0, np.where(prend_bas, bas, haut))
-    rfr = np.where(nul, rfr_de(zero), np.where(prend_bas, r_bas, r_haut))
-
     t = Tirage(
         territoire=terr,
         strate_tranche=tranche,
@@ -441,18 +466,22 @@ def tirer(gen: np.random.Generator, m: Marges, strates: list[Strate], structure:
         t=case_t,
         l=case_l,
         nb65=nb65,
-        s1=s1,
-        s2=s2,
+        s1=b_sal.copy(),
+        s2=zero.copy(),
         p1=p1,
         p2=p2,
-        x=x,
+        x=zero.copy(),
         c=zero.copy(),
-        complement=c_rfr,
+        complement=zero.copy(),
         zone=zone,
         rfr_cible=r,
     )
-    t.rfr = rfr
     t.quarts = parts_en_quarts(sit, enfants, case_t, case_l, leg)
+    t.salaires_ircom = b_sal
+    t.pensions_brutes = b_pen
+    t.autres_positifs = o_pos
+    t.deux_s = deux_s
+    t.part_s = part_s
     t.resolus = {
         "niveau_couple": a_c,
         "niveau_veuf": v,
@@ -461,9 +490,169 @@ def tirer(gen: np.random.Generator, m: Marges, strates: list[Strate], structure:
         "niveau_case_l": lv,
         "p_declarant2_salaires": q_s,
         "p_declarant2_pensions": q_p,
-        "niveau_complement": a_phi,
     }
+
+    # Présence des postes du complément de RFR (tirée une fois ; probabilités résolues avec les poids de sondage).
+    eligibles = {
+        "salaries": (b_sal > 0) & ~nul,
+        "pensionnes": (b_pen > 0) & ~nul,
+        "actifs": ~retraite & ~nul,
+        "autres_revenus": a_aut & ~nul,
+        "tous": ~nul,
+    }
+    rpp = 4.0 * r / t.quarts
+    for nom, regle in structure["hypotheses"]["complement_rfr"]["postes"].items():
+        elig = eligibles[regle["eligibilite"]].copy()
+        if "plafond_rfr_par_part" in regle:
+            elig &= rpp <= float(regle["plafond_rfr_par_part"])
+        u = uni()
+        mode = regle["presence"]
+        if mode == "toujours":
+            t.presence[nom] = elig
+            continue
+        poste = postes_par_nom[nom]
+        cible = poste.foyers_national * (1.0 - nr_foyers)
+        if mode == "uniforme":
+            p = min(1.0, cible / max(float(d[elig].sum()), 1e-9))
+            t.presence[nom] = elig & (u < p)
+            t.resolus[f"presence_{nom}"] = p
+        elif mode == "logistique":
+            base_p = float(regle["pente_presence"]) * (np.log(np.maximum(r, 1000)) - np.log(30000.0))
+            a_p = _niveau_logit(d[elig], base_p[elig], cible)
+            t.presence[nom] = elig & (u < _sigmoide(a_p + base_p))
+            t.resolus[f"niveau_presence_{nom}"] = a_p
+        else:
+            raise ValueError(f"poste {nom} : présence {mode} inconnue")
     return t
+
+
+def _resoudre_taux(w: np.ndarray, base: np.ndarray, plafond: np.ndarray, cible: float) -> float:
+    """ρ ≥ 0 tel que Σ w min(ρ base, plafond) = cible (ρ maximal si la cible dépasse Σ w plafond)."""
+    if cible <= 0 or float(w @ base) <= 0:
+        return 0.0
+    hi = 1.0
+    while float(w @ np.minimum(hi * base, plafond)) < cible and hi < 1e9:
+        hi *= 2.0
+    return _bissection(lambda rho: float(w @ np.minimum(rho * base, plafond)) - cible, 0.0, hi)
+
+
+def repartir(tir: Tirage, poids: np.ndarray, postes: list, structure: dict, leg: Legislation) -> dict:
+    """Complément de RFR par poste, salaires imposables, autres revenus et RFR recalculé, pour les poids donnés.
+
+    Les taux des postes sont résolus pour que Σ poids × poste égale le relevé des résidents. Ne modifie ni les
+    salaires d'IRCOM, ni les pensions, ni les parts : seulement leur partage et le résidu `x`.
+    """
+
+    def entier(v):
+        return np.floor(v + 0.5).astype(np.int64)
+
+    w = np.asarray(poids, dtype=np.float64)
+    r = tir.rfr_cible
+    rf = r.astype(np.float64)
+    b_sal = tir.salaires_ircom.astype(np.float64)
+    b_pen = tir.pensions_brutes.astype(np.float64)
+    n_sal = 1.0 + tir.deux_s
+    regles = structure["hypotheses"]["complement_rfr"]["postes"]
+    bases = {"salaires": b_sal, "pensions": b_pen, "rfr": rf}
+    montants: dict[str, np.ndarray] = {}  # montant retenu dans le RFR
+    declares: dict[str, np.ndarray] = {}  # montant déclaré (salaires d'IRCOM)
+    taux: dict[str, float] = {}
+    capital = None
+    for p in postes:
+        regle = regles[p.nom]
+        pres = tir.presence[p.nom].astype(np.float64)
+        if regle["base"] == "autres_revenus_restants":
+            capital = p
+            continue
+        base = bases[regle["base"]] * pres
+        plafond = np.full(len(r), np.inf)
+        if "plafond_part" in regle:
+            plafond = np.minimum(plafond, float(regle["plafond_part"]) * base)
+        if "plafond_part_rfr" in regle:
+            plafond = np.minimum(plafond, float(regle["plafond_part_rfr"]) * rf * pres)
+        if "plafond_par_salarie" in regle:
+            plafond = np.minimum(plafond, float(regle["plafond_par_salarie"]) * n_sal * pres)
+        if p.dans_salaires_ircom:
+            rho = _resoudre_taux(w, base, plafond, p.declare_residents)
+            declares[p.nom] = entier(np.minimum(rho * base, plafond))
+            montants[p.nom] = entier(declares[p.nom] * p.coefficient)
+        else:
+            rho = _resoudre_taux(w, base, plafond, p.rfr_residents)
+            montants[p.nom] = entier(np.minimum(rho * base, plafond))
+        taux[p.nom] = rho
+    # Salaires exonérés déclarés : au plus 90 % des salaires d'IRCOM du foyer (le reste est imposable).
+    exo = sum((v for v in declares.values()), np.zeros(len(r), dtype=np.int64))
+    trop = exo > 0.9 * b_sal
+    if np.any(trop):
+        k = np.where(trop, 0.9 * b_sal / np.maximum(exo, 1), 1.0)
+        for nom, p in ((p.nom, p) for p in postes if p.nom in declares):
+            declares[nom] = np.floor(declares[nom] * k).astype(np.int64)
+            montants[nom] = entier(declares[nom] * p.coefficient)
+        exo = sum((v for v in declares.values()), np.zeros(len(r), dtype=np.int64))
+    # Capitaux et plus-values : part logistique des autres revenus positifs restant après les indépendants.
+    independants = [
+        p.nom for p in postes if regles[p.nom]["base"] == "rfr" and regles[p.nom]["eligibilite"] == "autres_revenus"
+    ]
+    autres = sum((montants[nom] for nom in independants), np.zeros(len(r), dtype=np.int64))
+    deja = sum((v for v in montants.values()), np.zeros(len(r), dtype=np.int64))
+    if capital is not None:
+        regle = regles[capital.nom]
+        reste = np.maximum(tir.autres_positifs - autres, 0.0) * tir.presence[capital.nom]
+        place = np.maximum(r - deja, 0).astype(np.float64)
+        base_phi = float(regle["pente"]) * (np.log(np.maximum(rf, 1.0)) - np.log(1e6))
+
+        def cap(a):
+            return np.minimum(reste * _sigmoide(a + base_phi), place)
+
+        a_phi = _bissection(lambda a: float(w @ cap(a)) - capital.rfr_residents, -40.0, 40.0)
+        montants[capital.nom] = entier(cap(a_phi))
+        taux[capital.nom] = a_phi
+    comp = sum((v for v in montants.values()), np.zeros(len(r), dtype=np.int64))
+    # Complément borné au RFR (R ≥ 0) : réduction proportionnelle des postes, rare.
+    trop = comp > r
+    if np.any(trop):
+        k = np.where(trop, rf / np.maximum(comp, 1), 1.0)
+        for nom in montants:
+            montants[nom] = np.floor(montants[nom] * k).astype(np.int64)
+        comp = sum((v for v in montants.values()), np.zeros(len(r), dtype=np.int64))
+
+    # Salaires imposables : salaires d'IRCOM moins les éléments exonérés, partagés entre déclarants.
+    imposables = tir.salaires_ircom - exo
+    s2 = np.where(tir.deux_s, entier(imposables * tir.part_s), 0)
+    s1 = imposables - s2
+    zero = np.zeros(len(r), dtype=np.int64)
+    nul = r == 0
+
+    # Autres revenus au barème : résidu entier tel que le RFR recalculé (FIS-001) atteigne la cible.
+    def rfr_de(x_):
+        return revenus(s1, s2, tir.p1, tir.p2, x_, zero, tir.nb65, comp, leg)[1]
+
+    bas = -(s1 + s2 + tir.p1 + tir.p2) - 1  # RFR(bas) = complément ≤ cible
+    haut = r + 2 * leg.m1 + 1  # RFR(haut) ≥ cible
+    for _ in range(64):
+        mi = (bas + haut) // 2
+        ok = rfr_de(mi) >= r
+        haut = np.where(ok, mi, haut)
+        bas = np.where(ok, bas, mi)
+    # haut : plus petit x de RFR ≥ cible ; bas = haut − 1 : RFR < cible. Aux marches de l'abattement des
+    # personnes âgées, RFR(haut) dépasse la cible : l'excédent est retiré du poste des capitaux s'il le permet,
+    # sinon on prend bas et le manque y est ajouté. Le RFR recalculé égale alors toujours la cible, quel que
+    # soit le partage du complément : les colonnes de calage n'en dépendent pas.
+    r_haut, r_bas = rfr_de(haut), rfr_de(bas)
+    exces = np.where(nul, 0, r_haut - r)
+    cle = capital.nom if capital is not None else next(iter(montants))
+    retire = (exces > 0) & (montants[cle] >= exces)
+    ajoute = (exces > 0) & ~retire
+    montants[cle] = montants[cle] - np.where(retire, exces, 0) + np.where(ajoute, r - r_bas, 0)
+    comp = sum((v for v in montants.values()), np.zeros(len(r), dtype=np.int64))
+    tir.s1, tir.s2 = s1, s2
+    tir.x = np.where(nul, 0, np.where(ajoute, bas, haut))
+    tir.complement = comp
+    tir.rfr = revenus(s1, s2, tir.p1, tir.p2, tir.x, zero, tir.nb65, comp, leg)[1]
+    tir.ajustements_marches = (int(np.count_nonzero(retire)), int(np.count_nonzero(ajoute)))
+    tir.postes = montants
+    tir.salaires_exoneres = exo
+    return taux
 
 
 # --------------------------------------------------------------------------------------------- calage
@@ -537,7 +726,7 @@ def contraintes(m: Marges, tir: Tirage, tolerances: dict, seuil_fusion: int) -> 
         res.append(Contrainte(3, f"foyers {nom}", c.nb_foyers, dedans, tolerances[3], c.nb_foyers))
         res.append(Contrainte(3, f"RFR {nom}", c.rfr, dedans * rfr, tolerances[3], c.rfr))
     # Marges 4 et 5 : salaires et pensions par territoire.
-    sal = (tir.s1 + tir.s2).astype(np.float64)
+    sal = (tir.salaires_ircom if tir.salaires_ircom is not None else tir.s1 + tir.s2).astype(np.float64)
     pen = (tir.p1 + tir.p2).astype(np.float64)
     for ti, tid in enumerate(m.territoires):
         dans_t = (tir.territoire == ti).astype(np.float64)

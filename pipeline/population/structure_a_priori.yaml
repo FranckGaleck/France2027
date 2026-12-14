@@ -1,4 +1,5 @@
-# Structure a priori de la population synthétique (TÂCHE J0-T9, data-scientist).
+# Structure a priori de la population synthétique (TÂCHE J0-T9, data-scientist ; corrections C2 à C4 du
+# diagnostic validation/diagnostics/IR-REC-2026-12-14.md, 2026-12-14).
 #
 # Ce fichier ne contient aucune marge de calage : les six marges d'IR-REC sont lues dans les copies
 # hors ligne validation/donnees/ (ircom_regions.json, ircom_national.json, par003_parts_dixiemes.json),
@@ -28,9 +29,11 @@ releves:
   enfants_majeurs_rattaches_case_j: {declarations: 1720889, personnes: 2014392}  # 0DJ
   salaires_declarant2_case_1bj: 6401545  # déclarations
   pensions_declarant2_case_1bs: 4315408  # déclarations
-  # Revenus compris dans le RFR mais pas dans le revenu imposable au barème (CGI art. 1417 IV) : cases
-  # 2DC, 2TR, 2TS, 2CH, 2DH, 2EE, 2ZZ, 2FU, 3VG, 3UA, 3VZ (montants en euros), somme 94 955 813 546 €.
-  complement_rfr_euros: 94955813546
+  # Complément de RFR (CGI art. 1417 IV), national, non-résidents compris : somme des groupes S1 à E1 de
+  # validation/donnees/decl2042_cases.json (même source) multipliés par les coefficients de l'annexe de
+  # FIS-001 (hypotheses.complement_rfr), arrondie à l'euro. La construction recalcule ce total depuis le
+  # fichier, par poste (un test vérifie l'égalité) ; la valeur est gardée ici pour validation/ir_rec.py.
+  complement_rfr_euros: 145701111930
 
 # Relevés de dgfip-ircom-2025-revenus-2024 hors marges, utilisés comme structure a priori seulement.
 releves_ircom:
@@ -71,10 +74,34 @@ hypotheses:
   couple:
     statut: estime
     methode: >-
-      P(marié ou pacsé | RFR r) = logistique(a + pente × (ln max(r, 1 000) − ln 30 000)) ; niveau a résolu
-      pour que la part des couples égale (0AM + 0AO) / total des situations (31,4 %). La pente traduit le
-      fait qu'un couple cumule le plus souvent deux revenus ; elle n'est pas publiée.
-    pente: 1.0
+      P(marié ou pacsé | RFR r) = plafond × logistique(a + pente × (ln max(r, plancher_rfr) − ln 30 000)) ;
+      niveau a résolu pour que la part des couples égale (0AM + 0AO) / total des situations (31,4 %). Forme
+      révisée par la correction C3-C4 du 2026-12-14 (avant : pente 1,0, plafond 1, plancher 1 000 €) :
+      probabilité constante sous plancher_rfr (les foyers à RFR nul ou faible comptent aussi des couples :
+      1,53 part en moyenne au premier dixième de PAR_003), forte pente au-delà (un couple cumule le plus
+      souvent deux revenus), plafonnée au sommet (une part élevée de personnes seules parmi les plus hauts
+      RFR par part : 1,73 et 1,82 part au dernier centième et au dernier millième). Aucune de ces trois
+      valeurs n'est publiée : elles sont choisies sur une grille (pente 1 à 4, plafond 0,5 à 1, plancher
+      1 000 à 40 000 €) pour que les contrôles hors impôt C3 et C4 (effectifs et RFR moyen par part des
+      dixièmes, parts du dernier centième et du dernier millième, par003_rfr_dixiemes.json), en médiane sur
+      les graines 1 à 8, soient dans leur tolérance ; ni l'impôt ni les témoins n'ont été calculés. Ce sont
+      des contrôles de structure a priori, pas des marges (ADR 0002, décision 14).
+    pente: 3.0
+    plafond: 0.55
+    plancher_rfr: 20000
+  rfr_dans_les_tranches:
+    statut: estime
+    methode: >-
+      Dans chaque cellule, le RFR cible suit une loi exponentielle tronquée aux bornes de la tranche, de
+      moyenne publiée (IRCOM). Correction C3 du 2026-12-14 : la première tranche (0 à 10 000 €) est un mélange
+      de deux lois de ce type, l'une de moyenne moyenne_rfr_faible pour une part
+      part_rfr_faible_premiere_tranche de ses foyers (RFR nul ou faible), l'autre de moyenne telle que la
+      moyenne publiée de la cellule soit conservée. PAR_003 publie un premier dixième de RFR par part sous
+      1 970 € avec 310 € par part en moyenne (environ 470 € par foyer), soit à peu près la moitié des foyers
+      de la tranche (19,1 % des foyers, 3 480 € en moyenne). Valeurs non publiées, choisies avec la forme du
+      couple (même grille, mêmes contrôles hors impôt, médiane des graines 1 à 8).
+    part_rfr_faible_premiere_tranche: 0.51
+    moyenne_rfr_faible: 400
   veuf:
     statut: estime
     methode: >-
@@ -148,8 +175,10 @@ hypotheses:
       plafond_salaires_pensions_sur_rfr × RFR. Les autres revenus positifs se partagent entre barème et
       complément de RFR (complement_rfr) ; autres_revenus_nets_euros est ensuite le résidu entier qui rend le
       RFR recalculé par FIS-001 égal à la cible (négatif quand frais réels, charges ou déficits ramènent le RFR
-      sous les revenus nets). Les charges déductibles (environ 18 Md€, 1,3 % du RFR, cases 6DE, 6GU, 6EL, 6NS,
-      6QS, 6RS) sont donc nettées dans les autres revenus : charges_deductibles_euros = 0.
+      sous les revenus nets). Les charges déductibles (cases 6DE, 6GU, 6EL…) sont donc nettées dans les autres
+      revenus : charges_deductibles_euros = 0 ; les cotisations d'épargne retraite déduites (6NS, 6QS, 6RS…),
+      réintégrées au RFR, sont un poste du complément (complement_rfr.postes.epargne_retraite) qui abaisse
+      d'autant ce résidu.
     # Probabilité de tirer salaires et pensions de façon couplée (antithétique) plutôt qu'indépendante :
     # IRCOM ne publie pas les foyers qui déclarent les deux ; un tirage indépendant laisse trop de foyers
     # sans salaire ni pension (20 % entre 20 000 et 30 000 €), dont tout le RFR passerait en autres revenus.
@@ -169,12 +198,124 @@ hypotheses:
   complement_rfr:
     statut: estime
     methode: >-
-      Les autres revenus du foyer se partagent entre revenus imposés au barème (autres_revenus_nets_euros) et
-      complément de RFR (revenus au prélèvement forfaitaire, plus-values) ; la part du complément croît avec le
-      RFR : logistique(a + pente × (ln r − ln 1 000 000)), niveau a résolu pour retrouver le relevé
-      complement_rfr_euros (les revenus de capitaux imposés au barème sur option, case 2OP, y sont comptés :
-      biais qui abaisse l'impôt au barème du modèle, de sens connu).
-    pente: 1.5
+      Correction C2 (2026-12-14). Le complément de RFR d'un foyer est la somme de ses postes ci-dessous ; un
+      poste regroupe des groupes de cases de l'annexe docs/mecanismes/annexes/FIS-001-rfr.md (§ 2), dont les
+      montants déclarés et les nombres de déclarations sont lus dans validation/donnees/decl2042_cases.json
+      (dgfip-ir-declarations-2042-nat, national, non-résidents compris) et multipliés par les coefficients de
+      l'annexe (montant retenu dans le RFR). Part des non-résidents retirée de chaque poste selon sa nature
+      (salaires, pensions ou autres : part de la zone ET d'IRCOM dans les salaires, les pensions ou le RFR
+      nationaux), la source ne la publiant pas par case. Présence : un foyer éligible porte le poste avec une
+      probabilité résolue (poids de sondage) pour retrouver le nombre de déclarations des cases_presence
+      (déclarant 1, ou toutes les cases du groupe : un foyer pouvant remplir plusieurs cases, c'est un
+      majorant), uniforme ou logistique en ln RFR (pente_presence). Montant : taux × base, borné par
+      plafond_part × base et plafond_par_salarie × nombre de déclarants salariés ; le taux est résolu, avec
+      les poids calés, pour retrouver le relevé des résidents (le partage du complément n'entre dans aucune
+      colonne de calage : salaires d'IRCOM, pensions, RFR et parts en sont indépendants). Les postes
+      dans_salaires_ircom sont pris sur les salaires du foyer, calés sur IRCOM (marge 4 = salaires imposables +
+      S1 + S2 + S4 + S5, annexe § 7 règle 2) : seuls les salaires imposables passent à FIS-001. Le poste des
+      capitaux garde la forme du J0 : part logistique(a + pente × (ln r − ln 1 000 000)) des autres revenus
+      positifs restant après les postes d'indépendants, niveau a résolu ; tous les foyers sont traités sans
+      option pour le barème (annexe § 5, biais de sens connu). Complément borné au RFR du foyer (R ≥ 0).
+    # Coefficients de l'annexe (§ 2) : part du montant déclaré retenue dans le RFR ; 1 pour les autres groupes.
+    coefficients:
+      S4: 0.9
+      P1: 0.9
+      P2: 0.9
+      I1: {5TA: 0.29, 5UA: 0.29, 5VA: 0.29, 5TB: 0.50, 5UB: 0.50, 5VB: 0.50, 5TE: 0.66, 5UE: 0.66, 5VE: 0.66}
+    postes:
+      heures_supplementaires:
+        groupes: [S1]
+        nature: salaires
+        dans_salaires_ircom: true
+        cases_presence: [1GH]
+        eligibilite: salaries
+        presence: uniforme
+        base: salaires
+        # Plafond d'exonération des heures supplémentaires, par salarié (annexe § 7 règle 5, brochure p. 104).
+        plafond_par_salarie: 7500
+      prime_partage_valeur:
+        groupes: [S2]
+        nature: salaires
+        dans_salaires_ircom: true
+        cases_presence: [1AD]
+        eligibilite: salaries
+        presence: uniforme
+        base: salaires
+        # Borne de construction par salarié (estime ; ordre de grandeur du plafond d'exonération de la prime,
+        # brochure p. 104-105, non relu par data-scientist).
+        plafond_par_salarie: 6000
+      salaires_etrangers_et_impatries:
+        groupes: [S4, S5]
+        nature: salaires
+        dans_salaires_ircom: true
+        cases_presence: [1AC, 1DY]
+        eligibilite: salaries
+        # Montants moyens élevés (44 000 € en S4, 63 000 € en S5 par déclaration) : présence croissante avec
+        # le revenu ; pente non publiée.
+        presence: logistique
+        pente_presence: 1.0
+        base: salaires
+        plafond_part: 0.9
+      salaires_exoneres_hors_ircom:
+        # Pourboires, agents d'assurance en ZFU-TE, CET affecté à l'épargne retraite, fonctionnaires
+        # internationaux (0,25 Md€) : hors des salaires d'IRCOM (annexe, note b), au prorata des salaires.
+        groupes: [S3, S6, S7, E1]
+        nature: salaires
+        eligibilite: salaries
+        presence: toujours
+        base: salaires
+      pensions_exonerees_et_capital:
+        groupes: [P1, P2]
+        nature: pensions
+        cases_presence: [1AH, 1AT]
+        eligibilite: pensionnes
+        # Montants moyens élevés (42 000 € par déclaration en P2) : présence croissante avec le revenu ; pente
+        # non publiée.
+        presence: logistique
+        pente_presence: 1.0
+        base: pensions
+        # Le capital de P2 est versé en une fois et peut dépasser la pension annuelle : seule borne, 90 % du RFR
+        # du foyer (borne de construction).
+        plafond_part_rfr: 0.9
+      epargne_retraite:
+        groupes: [C1]
+        nature: autres
+        cases_presence: [6NS, 6QS, 6RS]
+        eligibilite: actifs
+        presence: logistique
+        # Présence croissante avec le revenu (diagnostic § 3.1) ; pente non publiée.
+        pente_presence: 1.0
+        base: rfr
+        # Déduction plafonnée à 10 % des revenus professionnels (CGI art. 163 quatervicies, ordre de grandeur).
+        plafond_part: 0.10
+      micro_versement_liberatoire:
+        groupes: [I1]
+        nature: autres
+        cases_presence: [5TA, 5TB, 5TE]
+        eligibilite: autres_revenus
+        presence: uniforme
+        base: rfr
+        plafond_part: 0.9
+        # Éligibilité : RFR ≤ 27 478 € par part (annexe, note g ; RFR de 2022, approché par celui de 2024).
+        plafond_rfr_par_part: 27478
+      independants_autres:
+        groupes: [I2, I3, I4]
+        nature: autres
+        cases_presence: groupes
+        eligibilite: autres_revenus
+        # Bénéfices moyens élevés (30 000 € par déclaration) : présence croissante avec le revenu ; pente non
+        # publiée.
+        presence: logistique
+        pente_presence: 1.0
+        base: rfr
+        plafond_part: 0.9
+      capitaux_et_plus_values:
+        groupes: [K1, K2, K3, K4, K5, K6, K7, K8, K9, V1, V2, V3, V4, V5, V6, V7]
+        nature: autres
+        eligibilite: tous
+        presence: toujours
+        base: autres_revenus_restants
+        pente: 1.5
 
 # Plan de sondage (construction, pas une valeur économique). Hauts revenus sur-représentés (ADR 0002-D4).
 plan:

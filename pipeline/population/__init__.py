@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-from . import calage, construction, marges
+from . import calage, construction, controles, marges
 from .fiscal import SITUATIONS, ZONES, Legislation, erreurs_coherence, parts_en_quarts, revenus
 
 ICI = Path(__file__).resolve().parent
@@ -70,17 +70,24 @@ class Entrees:
     structure: dict
     legislation: Legislation
     territoires: list[dict]
+    postes: list[controles.Poste]
+    publies: dict[str, controles.Dixieme]
+    salaires_imposables_national: float  # cases de salaires imposables de la déclaration n° 2042 (informatif)
 
     @classmethod
     def charger(cls, donnees=None, episode=None, params_json=None, territoires_json=None, structure=None) -> Entrees:
         dd, ep, pj, tj = _chemins_defaut()
         territoires = json.loads(Path(territoires_json or tj).read_text(encoding="utf-8"))["territoires"]
         struct = structure or yaml.safe_load(STRUCTURE.read_text(encoding="utf-8"))
+        m = marges.charger(Path(donnees or dd), Path(episode or ep), territoires, struct)
         return cls(
-            marges=marges.charger(Path(donnees or dd), Path(episode or ep), territoires, struct),
+            marges=m,
             structure=struct,
             legislation=Legislation.depuis_fichier(Path(params_json or pj)),
             territoires=territoires,
+            postes=controles.postes_complement(Path(donnees or dd), struct, m),
+            publies=controles.dixiemes_publies(Path(donnees or dd)),
+            salaires_imposables_national=controles.montant_groupe(Path(donnees or dd), "salaires_imposables"),
         )
 
 
@@ -89,6 +96,9 @@ class Resultat:
     document: dict
     rapport: dict
     duree_s: float
+    # Salaires exonérés déclarés (S1, S2, S4, S5) par foyer, dans l'ordre du fichier : hors des colonnes de
+    # FIS-001, nécessaires pour recalculer la marge 4 (salaires d'IRCOM) depuis le fichier.
+    salaires_exoneres: list[int] | None = None
 
     def octets(self) -> bytes:
         return octets(self.document)
@@ -122,24 +132,20 @@ def construire(graine: int, entrees: Entrees | None = None) -> Resultat:
     plan = e.structure["plan"]
     gen = np.random.Generator(np.random.PCG64(int(graine)))
     strates = construction.plan_de_sondage(e.marges, plan)
-    tir = construction.tirer(gen, e.marges, strates, e.structure, e.legislation)
-
+    tir = construction.tirer(gen, e.marges, strates, e.structure, e.legislation, e.postes)
+    # Complément réparti avec les poids de sondage, calage, puis taux des postes résolus avec les poids calés.
+    # Le partage du complément ne change aucune colonne de calage (salaires d'IRCOM, pensions, parts, RFR égal
+    # à sa cible) : un seul calage.
+    construction.repartir(tir, tir.d, e.postes, e.structure, e.legislation)
     contr, fusions = construction.contraintes(e.marges, tir, e.marges.tolerances, int(plan["seuil_fusion"]))
-    x = np.stack([c.colonne for c in contr], axis=1)
-    cibles = np.array([c.cible for c in contr])
-    res = None
-    essais = []
-    for lo, hi in plan["bornes_calage"]:
-        res = calage.caler(tir.d, x, cibles, bornes=(float(lo), float(hi)), iterations_max=40)
-        essais.append({"bornes": [lo, hi], "converge": res.converge, "iterations": res.iterations})
-        if res.converge:
-            break
-    if res is None or not res.converge:
-        res = calage.caler(tir.d, x, cibles, bornes=None)
-        essais.append({"bornes": None, "converge": res.converge, "iterations": res.iterations})
-    if not res.converge:
-        raise RuntimeError(f"calage non convergent pour la graine {graine} : {essais}")
+    essais: list[dict] = []
+    res = _caler(tir.d, contr, plan, graine, essais)
     w = np.maximum(np.round(res.poids, 2), 0.01)
+    taux = construction.repartir(tir, w, e.postes, e.structure, e.legislation)
+    if not np.array_equal(tir.rfr, tir.rfr_cible):
+        raise RuntimeError(f"graine {graine} : RFR recalculé différent de sa cible après le partage du complément")
+    for k, v in taux.items():
+        tir.resolus["niveau_capitaux" if k == "capitaux_et_plus_values" else f"taux_{k}"] = v
 
     # Ordre de sortie : territoire, puis RFR, puis rang de tirage.
     n = len(w)
@@ -177,7 +183,23 @@ def construire(graine: int, entrees: Entrees | None = None) -> Resultat:
         },
     }
     rapport = _rapport(e, tir, contr, fusions, res, w, essais, strates)
-    return Resultat(document, rapport, time.perf_counter() - debut)
+    return Resultat(document, rapport, time.perf_counter() - debut, col(tir.salaires_exoneres))
+
+
+def _caler(d, contr, plan, graine, essais):
+    x = np.stack([c.colonne for c in contr], axis=1)
+    cibles = np.array([c.cible for c in contr])
+    res = None
+    for lo, hi in plan["bornes_calage"]:
+        res = calage.caler(d, x, cibles, bornes=(float(lo), float(hi)), iterations_max=40)
+        essais.append({"bornes": [lo, hi], "converge": res.converge, "iterations": res.iterations})
+        if res.converge:
+            return res
+    res = calage.caler(d, x, cibles, bornes=None)
+    essais.append({"bornes": None, "converge": res.converge, "iterations": res.iterations})
+    if not res.converge:
+        raise RuntimeError(f"calage non convergent pour la graine {graine} : {essais}")
+    return res
 
 
 def _rapport(e, tir, contr, fusions, res, w, essais, strates) -> dict:
@@ -207,8 +229,11 @@ def _rapport(e, tir, contr, fusions, res, w, essais, strates) -> dict:
         "parts moyennes (tous foyers)": (float(w @ tir.quarts) / 4.0 / sw, 1.63),
         "déclarant 2 salarié": (float(w[tir.s2 > 0].sum()) / sw, rel["salaires_declarant2_case_1bj"] / n_decl),
         "déclarant 2 pensionné": (float(w[tir.p2 > 0].sum()) / sw, rel["pensions_declarant2_case_1bs"] / n_decl),
-        "complément de RFR (Md€)": (float(w @ tir.complement) / 1e9, rel["complement_rfr_euros"] / 1e9),
     }
+    ctl = controles.mesurer(
+        w, tir.rfr, tir.quarts, tir.complement, tir.salaires_ircom, tir.territoire, e.marges, e.postes, e.publies
+    )
+    postes = [(p.nom, "+".join(p.groupes), p.rfr_residents / 1e9, float(w @ tir.postes[p.nom]) / 1e9) for p in e.postes]
     return {
         "ecarts": ec,
         "par_marge": par_marge,
@@ -230,6 +255,18 @@ def _rapport(e, tir, contr, fusions, res, w, essais, strates) -> dict:
         "resolus": tir.resolus,
         "structure": structure_obtenue,
         "ecart_rfr_cible_max": int(np.max(np.abs(tir.rfr - tir.rfr_cible))),
+        "marches": tir.ajustements_marches,
+        "controles": ctl,
+        "informations": controles.informations(w, tir.rfr, tir.quarts, tir.complement, e.publies),
+        "postes": postes,
+        "salaires": {
+            "imposables": float(w @ (tir.s1 + tir.s2)) / 1e9,
+            "imposables_releve": e.salaires_imposables_national * (1 - e.marges.part_non_residents("salaires")) / 1e9,
+            "exoneres": float(w @ tir.salaires_exoneres) / 1e9,
+            "exoneres_releve": sum(p.declare_residents for p in e.postes if p.dans_salaires_ircom) / 1e9,
+            "ircom": sum(t.salaires for t in e.marges.totaux) / 1e9,
+        },
+        "part_non_residents": {k: e.marges.part_non_residents(k) for k in ("nb_foyers", "rfr", "salaires", "pensions")},
     }
 
 
@@ -262,7 +299,8 @@ def rapport_markdown(r: Resultat, sha256: str) -> str:
         "# Rapport de calage de la population synthétique (graine "
         f"{r.document['graine_population']}, millésime {r.document['millesime']})",
         "",
-        "Produit par `uv run python -m pipeline population` (data-scientist, J0-T9) ; ne pas éditer à la main.",
+        "Produit par `uv run python -m pipeline population` (data-scientist, J0-T9, corrections C2 à C4) ; ne pas",
+        "éditer à la main.",
         f"Fichier : `data/jeu/menages.json`, sha256 `{sha256}`.",
         "Méthode : `pipeline/population/README.md`. Marges : `validation/episodes/IR-REC.yaml` (gelé), appliquées",
         "telles quelles ; l'impôt n'entre dans aucune marge (ADR 0002-D3). Les témoins par taux marginal ne",
@@ -281,6 +319,7 @@ def rapport_markdown(r: Resultat, sha256: str) -> str:
         l_.append(
             f"| {k}. `{NOMS_MARGES[k]}` | {m['n']} | {_pct(m['max'], 6)} | {_pct(m['tolerance'], 0)} | {m['pire']} |"
         )
+    l_ += _controles_markdown(rp)
     l_ += ["", "## Fusions de cellules (règle gelée : moins de 10 foyers synthétiques)", ""]
     if rp["fusions"]:
         for f in rp["fusions"]:
@@ -304,8 +343,9 @@ def rapport_markdown(r: Resultat, sha256: str) -> str:
         f"| Effectif équivalent de Kish (Σw)² / Σw² | {_nb(p['n_effectif'])} |",
         f"| Rapport poids calé / poids de sondage : min, max | {_nb(p['g_min'], 3)} ; {_nb(p['g_max'], 3)} |",
         f"| Strates du plan de sondage | {rp['strates']} |",
-        "| Écart maximal du RFR recalculé à sa cible de tirage (marches de l'abattement d'âge) | "
-        f"{_nb(rp['ecart_rfr_cible_max'])} € |",
+        f"| Écart maximal du RFR recalculé à sa cible de tirage | {_nb(rp['ecart_rfr_cible_max'])} € |",
+        "| Foyers dont le poste des capitaux absorbe une marche de l'abattement d'âge (retrait ; ajout) | "
+        f"{rp['marches'][0]} ; {rp['marches'][1]} |",
         "",
         "Calage logit borné, essais successifs : "
         + " ; ".join(
@@ -349,6 +389,58 @@ def rapport_markdown(r: Resultat, sha256: str) -> str:
         "",
     ]
     return "\n".join(l_)
+
+
+def _controles_markdown(rp: dict) -> list[str]:
+    nr = rp["part_non_residents"]
+    sal = rp["salaires"]
+    l_ = [
+        "",
+        "## Contrôles hors impôt (corrections C2 à C4 du diagnostic d'IR-REC)",
+        "",
+        "Structure a priori contrôlée, **pas des marges de calage** (ADR 0002, décisions 13 et 14). Relevés :",
+        "`validation/donnees/decl2042_cases.json` (complément de RFR, coefficients de l'annexe",
+        "`docs/mecanismes/annexes/FIS-001-rfr.md`) et `validation/donnees/par003_rfr_dixiemes.json` (PAR_003",
+        "national, non-résidents compris). RFR moyen par part : Σ poids × RFR / Σ poids × parts, sur les dixièmes",
+        "du modèle à effectif pondéré égal ; effectifs et parts du sommet : bornes publiées. Ni l'impôt ni les",
+        "témoins n'ont été calculés pour construire ou régler la population.",
+        "",
+        "| Code | Contrôle | Relevé | Modèle | Tolérance | Dans la tolérance |",
+        "| --- | --- | --- | --- | --- | --- |",
+    ]
+    for c in rp["controles"]:
+        ch = 3 if c.unite in ("Md€", "k€") else 2
+        rel = "0 (écart)" if c.libelle.startswith("salaires imposables") else f"{_nb(c.releve, ch)} {c.unite}"
+        l_.append(
+            f"| {c.code} | {c.libelle} | {rel} | {_nb(c.modele, ch)} {c.unite} | {c.tolerance} | "
+            f"{'oui' if c.dans_tolerance else '**non**'} |"
+        )
+    l_ += [
+        "",
+        f"Part des non-résidents retirée des relevés nationaux (zone ET d'IRCOM) : {_pct(nr['salaires'], 2)} pour",
+        f"les postes de salaires, {_pct(nr['pensions'], 2)} pour les pensions, {_pct(nr['rfr'], 2)} (part du RFR)",
+        f"pour les autres postes ; {_pct(nr['nb_foyers'], 2)} pour les nombres de déclarations.",
+        "",
+        "### Complément de RFR par poste (résidents, Md€)",
+        "",
+        "| Poste | Groupes de l'annexe | Relevé | Population calée |",
+        "| --- | --- | --- | --- |",
+    ]
+    for nom, groupes, releve, modele in rp["postes"]:
+        l_.append(f"| {nom} | {groupes} | {_nb(releve, 3)} | {_nb(modele, 3)} |")
+    l_ += [
+        "",
+        "Salaires (Md€, résidents) : imposables passés à FIS-001 "
+        f"{_nb(sal['imposables'], 3)} (cases de salaires imposables de la déclaration n° 2042 : "
+        f"{_nb(sal['imposables_releve'], 3)}, informatif) ; S1, S2, S4, S5 déclarés {_nb(sal['exoneres'], 3)} "
+        f"(relevé {_nb(sal['exoneres_releve'], 3)}) ; somme calée sur IRCOM (marge 4) {_nb(sal['ircom'], 3)}.",
+        "",
+        "### Grandeurs hors impôt sans tolérance (informatif)",
+        "",
+    ]
+    for k, v in rp["informations"].items():
+        l_.append(f"- {k} : {_nb(v, 2)}")
+    return l_
 
 
 # ----------------------------------------------------------------------------------- build et check
@@ -445,8 +537,13 @@ COLONNES_POSITIVES = [
 ]
 
 
-def ecarts_document(doc: dict, e: Entrees) -> dict[int, float]:
-    """Écart relatif maximal par marge, recalculé depuis le fichier (RFR et parts par fiscal.py)."""
+def ecarts_document(doc: dict, e: Entrees, salaires_exoneres: list[int] | None = None) -> dict[int, float]:
+    """Écart relatif maximal par marge, recalculé depuis le fichier (RFR et parts par fiscal.py).
+
+    La marge 4 compare les salaires d'IRCOM aux salaires imposables du fichier plus les salaires exonérés
+    S1, S2, S4, S5 (`salaires_exoneres`, dans l'ordre du fichier : `Resultat.salaires_exoneres`), qui ne sont
+    pas une colonne de FIS-001 ; sans eux, la marge 4 n'est pas recalculée.
+    """
     c = _colonnes_numpy(doc)
     leg = e.legislation
     _, rfr = revenus(
@@ -484,9 +581,17 @@ def ecarts_document(doc: dict, e: Entrees) -> dict[int, float]:
     )
     tir.rfr = rfr
     tir.quarts = parts_en_quarts(c["sit"], c["nb_enfants_charge"], c["t"], c["l"], leg)
+    if salaires_exoneres is not None:
+        tir.salaires_ircom = (
+            c["salaires_declarant1_euros"]
+            + c["salaires_declarant2_euros"]
+            + np.array(salaires_exoneres, dtype=np.int64)
+        )
     contr, _ = construction.contraintes(e.marges, tir, e.marges.tolerances, int(e.structure["plan"]["seuil_fusion"]))
     res: dict[int, float] = {}
     for ct, _v, r in construction.ecarts(contr, w):
+        if ct.marge == 4 and salaires_exoneres is None:
+            continue
         res[ct.marge] = max(res.get(ct.marge, 0.0), abs(r))
     return res
 
@@ -512,7 +617,16 @@ def check(jeu_dir: Path) -> list[tuple[str, str]]:
         e = Entrees.charger(
             params_json=Path(jeu_dir) / "params.json", territoires_json=Path(jeu_dir) / "territoires.json"
         )
-        ec = ecarts_document(doc, e)
+        # Marge 4 : les salaires exonérés (S1, S2, S4, S5) ne sont pas une colonne du fichier ; on les reprend
+        # de la reconstruction de la graine 1, après avoir vérifié qu'elle redonne les mêmes octets.
+        r1 = construire(GRAINE_JEU, e)
+        exo = None
+        if r1.octets() == donnees:
+            exo = r1.salaires_exoneres
+            sortie.append(("OK", "menages.json identique à la reconstruction de la graine 1"))
+        else:
+            sortie.append(("ECHEC", "menages.json diffère de la reconstruction de la graine 1 : marge 4 non vérifiée"))
+        ec = ecarts_document(doc, e, exo)
         for k in sorted(ec):
             tol = e.marges.tolerances[k]
             niveau = "OK" if ec[k] <= tol else "ECHEC"
