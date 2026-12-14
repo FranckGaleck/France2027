@@ -1,0 +1,42 @@
+# Relais du manager — J1 (reconstitué le 2026-12-14 après le plantage de WSL)
+
+Besoins entre agents à créer en tâches. Cocher en supprimant la ligne une fois la tâche lancée.
+
+## Chemin critique C1 (cœur macro) et barème
+- Revues avant `validee` de MAC-001, TRA-001, FIN-001, FIS-002 à 005 : econometre (J1-C1-R1), eco-travail (R2), verificateur-sources (VS4, ~50 sources), neutralite (N9). Puis architecte (champs `etat_depart` figés avec eco-macro et eco-fiscalite, `ExogenesTrimestre`).
+- data-engineer C1-3b : μ_k (entrées-sorties), revenus distribués, détention de la dette ; recettes_observees, assiettes_legales, depenses[θ][k], chômage, APUL, retraités, part taux normal ; tranches de salaire (jeu et 2012) ; champs `question_etude` et `localisation_c2` au schéma des fiches ; `B10-biais-sommet-ir.json` dans `data/jeu/`.
+- dev-moteur C1-4 : MAC/TRA/FIN + `pib.croissance_annuelle` (ADR 0010-A1 point 8) ; retirer le repli `avec_parametres_jeu`, constantes v2 et contrôle SHA256SUMS en Rust ; READMEs du moteur.
+- econometre C1-5 (CICE) ; C-B10-b (calage foyers par tranche) avec data-scientist en phase C, avant le 15 janvier pour la décision, reconstruction groupée.
+- devops : unités `euros_par_tonne_co2`, `tonnes_co2` (décommenter `fiscal.energie.carbone.taux`) ; motif `J1b` dans le schéma des épisodes ; `tools/check_exposition.py` (spécification rendement d'un point §5).
+- Relevés humains : AFT (maturité, titres indexés), Trésor-Éco 371, textes de loi (CSS, CGI, CIBS…), directives 2006/112/CE et 2022/2523.
+
+## Événements (coupe-circuit 18 janvier)
+- EV-S devops : schéma A5, `check_evenements.py`, contrôles textuels (`api::cartes`, `statu_quo` absent de `web/src/`), ids de `base`.
+- EV-D data-engineer (décembre, intégrée avec EV-M1) ; EV-M1 dev-moteur 4-8 janvier ; EV-M3 ; EV-I.
+- capacites de `regles.yaml` réduites à `CAPACITES_SERVIES` à l'intégration EV-D+EV-M1.
+- architecte : `affichage.rejet_prevu` ; suffixe `/<objet>` pour `e6/reponse` et `e6/groupe` ; valeur `fin`.
+- neutralite : relire `statu_quo` des 13 cartes et les faits publics.
+- gds + neutralite : seuil du recul dans K3 ; décrets au format des cartes.
+- directeur-jeu : §11.3 (titres E4/E2b, E9 avant D1, E10 variante b) ; **démo sans mobilisation** si ni K3 ni P1-d levée ; deux objectifs déclarés ; « Modèle modifié » prioritaire sur « Défi de la semaine ».
+- politologue : encadré POL-004, colonne `id` des bases, sources des demandes D1, `rejet_prevu_saturation` avant EV-M4.
+- narrative-designer : ~45 fragments d'événements + libellés ; simplification E4 ; ~80 fragments de carte de fin ; texte biais carbone ; formes `fr` des 7 bases ; textes M0 (« chaque chiffre a sa source » trop fort).
+- dev-moteur B13 (R de la mesure amendée), B14 (`mesure.leviers_biais_affiche`), B15 (`origine.<nom>`, départage `e6/groupe`).
+- game-designer-equilibrage : critères v4 (K1 à K6 de J1-DJ2), seuils des paramètres d'événements, croissance annuelle, ⟨n⟩ du défi 2.
+
+## Diffusion
+- devops : matrice CI des projets Playwright mobiles (chromium-mobile, webkit-mobile) — diff de dev-interface J1-DIF-1.
+- dev-interface : J1-DIF-2 (lien de défi, attend `pib.croissance_annuelle`), J1-DIF-3 (carte de fin), J1-I18N-2 (t() définitif, 11 textes en dur de la carte), J1-HOTE-1 (sauvegarde en arrière-plan, Hote.liens), transmission du `WebAssembly.Module` aux Workers.
+- dev-perf J1-DIF-PERF (avant le 1er février ; `perf/machine_reference.yaml`, `f_bas`).
+- qa J1-DIF-5 ; test R-C9 (en-tête 42 caractères) ; test R1 sur la carte d'E4 ; exclusivité des deux formes d'E4.
+- devops : schéma `fin_carte.yaml` (avec narrative-designer).
+- directeur-artistique + conformite : polices embarquées et licences.
+- veille : faits Safari iOS « à confirmer » (ADR 0010).
+- testeur-de-jeu + neutralite : cartes d'exemple de M0 (après DIF-3).
+- Tâche moteur de la section 21 (lancement, objectifs, gain ponctuel) : J1-B3c, dev-moteur.
+- Manager : `50-moteur.md` colonne téléphone de référence.
+
+## Divers
+- conformite CF4 (avec accès web) : homonymies ÉCQ, CST, « Les Constitutionnels » ; licence SDMX BDM, conditions BCE.
+- eco-comparee : un cas comparé par voie (SD et libérale).
+- qa/dev-carte : rien en suspens sur `carte.spec.ts` (corrigé).
+- Bibliothèques Playwright locales (`libasound2t64`, `libnss3`, `libnspr4`) : demandé à l'humain.

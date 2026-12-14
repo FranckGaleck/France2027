@@ -163,6 +163,19 @@ Ajouts par famille :
   lieu d'attendre.
 - **Identité git** : aucun agent ne la modifie (`AGENTS.md`).
 
+## Worktrees des agents (règles communes)
+
+- Chaque tâche tourne dans son worktree `.claude/worktrees/agent-*`. Avant tout travail :
+  `git reset --hard j1-budget-2028` (ou la branche du jalon), puis `make worktree-init`.
+- La branche du J1 a été réécrite le 2026-12-14 (auteurs) : ne jamais fusionner ni rebaser sur un
+  commit antérieur à `4dadb96`.
+- L'agent commite dans son worktree avec `git commit` simple (identité de l'humain, sans
+  `Co-Authored-By`) et ne pousse pas ; le manager intègre par cherry-pick et pousse.
+- Si `git commit` échoue, laisser les changements indexés et lister les fichiers exacts.
+- Le rapport donne le SHA, la liste exacte des fichiers et la ligne « params consommés modifiés ».
+- Les fichiers temporaires vont dans le scratchpad de la session ; rien d'important n'y reste
+  (`/tmp` est effacé au redémarrage de WSL).
+
 ## Exigences transverses (tous les agents)
 
 - Déterminisme : aucune source d'aléa hors des flux du moteur, aucune dépendance à l'heure.
