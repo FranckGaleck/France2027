@@ -26,8 +26,9 @@ cible:
   unite: Md€
   texte: >-
     Fourchette formée par les deux estimations publiées du coût de 2018, sans resserrement : 3,1 Md€ (« le comité
-    dans son premier rapport estimait que la transformation de l'ISF en IFI avait conduit en 2018 à une perte de
-    recettes de 3,1 milliards d'euros », p. 213) et 3,44 Md€ (Sicsic et Paquier, 2021, « à comportements
+    dans son premier rapport estimait que le remplacement de l'ISF par l'IFI avait conduit en 2018 à une perte de
+    recettes de 3,1 milliards d'euros », p. 213, texte de la version de référence de strategie-plan.gouv.fr ; la
+    copie DILA 292639.pdf écrit « la transformation de l'ISF en IFI ») et 3,44 Md€ (Sicsic et Paquier, 2021, « à comportements
     inchangés », p. 213, note 2 ; 3,3 Md€ en dynamique, p. 215, qui est dans la fourchette). Écart à la
     spécification : 60-validation.md cite « coût supérieur à 4 Md€ » (vie-publique-isf-cout) ; c'est l'estimation
     du comité pour 2022 (p. 213-214), sous l'hypothèse que l'assiette de l'ISF aurait crû comme celle de l'IFI, à
@@ -37,7 +38,7 @@ jalon: 1
 bloquant_des: J1-C2
 sources:
 - id: france-strategie-isf-2023
-  page: p. 213 (section « En 2022, le coût budgétaire du remplacement de l'ISF par l'IFI serait vraisemblablement de plus de 4 milliards d'euros », 3e paragraphe et note 2) et p. 215 (coût dynamique) ; pages imprimées, égales aux pages de la copie DILA 292639.pdf
+  page: p. 213 (section « En 2022, le coût budgétaire du remplacement de l'ISF par l'IFI serait vraisemblablement de plus de 4 milliards d'euros », 3e paragraphe de la section, « Quelles auraient été les recettes de l'ISF », et note 2) et p. 215 (coût dynamique) ; pages imprimées (page du PDF = page imprimée + 2 dans la version de référence, = page imprimée dans la copie DILA 292639.pdf)
 temoins:
 - id: cout_2022
   grandeur: Coût budgétaire du remplacement de l'ISF par l'IFI en 2022
@@ -65,7 +66,7 @@ temoins:
   grandeur: Recettes de l'ISF en 2017
   source:
     id: france-strategie-isf-2023
-    page: p. 213, 4e paragraphe
+    page: p. 213, 3e paragraphe de la section « En 2022, le coût budgétaire du remplacement de l'ISF par l'IFI »
   cible:
     basse: 4.2
     haute: 4.2
@@ -90,7 +91,7 @@ temoins:
   grandeur: Effet des réformes de 2018 sur l'investissement et l'activité des entreprises
   source:
     id: france-strategie-isf-2023
-    page: p. 15 (avis du comité, dernier paragraphe) et p. 215 (« Les études financées par le comité n'ayant pas réussi à identifier d'impact mesurable sur l'activité économique »)
+    page: p. 15 (avis du comité, avant-dernier paragraphe, « Au total ») et p. 215 (« Les études financées par le comité n'ayant pas réussi à identifier d'impact mesurable sur l'activité économique »)
   note: >-
     Qualitatif : aucun impact mesurable identifié, et pas de baisse de l'investissement. Pas de fourchette publiée
     à 3 ans ; règle de lecture à fixer par le manager (par exemple : l'intervalle à 80 % de l'effet du moteur sur
@@ -103,4 +104,7 @@ note: >-
   PFU (FIS-, levier de la livraison J1-C2), patrimoine par ménage (immobilier et financier) dans la population,
   comportements de distribution des dividendes (FIS-, comportement ; MAC-, entreprises). Devient bloquant à la PR
   de la livraison J1-C2 (leviers du budget ; champ bloquant_des) si la fiche d'impôt sur la fortune y est livrée ; sinon décision
-  écrite du manager nécessaire (épisode non évaluable au J1).
+  écrite du manager nécessaire (épisode non évaluable au J1). Corrections J1-A3e (econometre, 2026-12-14), avant tout calibrage, sans changer
+  la cible : citation de la p. 213 alignée sur la version de référence (« le remplacement de l'ISF par l'IFI ») ;
+  paragraphe de la p. 15 corrigé pour le témoin investissement (avant-dernier, « Au total ») ; paragraphe de la
+  p. 213 précisé (3e de la section, 4e de la page).

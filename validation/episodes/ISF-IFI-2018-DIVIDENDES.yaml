@@ -27,8 +27,13 @@ cible:
     D'où la borne basse 4,5 Md€ (moitié de 9 Md€) et la borne haute 9,0 Md€ (totalité de la hausse observée ; le
     comité écrit aussi que la hausse « pourrait ne pas être exclusivement due à l'instauration du PFU », p. 15).
     Les équipes de recherche n'ont pas pu estimer d'ordre de grandeur macroéconomique (p. 13) : la fourchette est
-    celle du jugement du comité, pas d'une estimation économétrique. Règle de verdict de 60-validation.md sans
-    changement.
+    celle du jugement du comité, pas d'une estimation économétrique. Réserve de verificateur-sources (J1-A3d),
+    reprise sans changer les bornes : la « hausse observée » de la p. 216 n'est pas définie par le rapport ; il
+    parle de « dividendes versés aux ménages » sans dire quelles années sont comparées (2018 contre 2017 est
+    l'hypothèse de lecture) ni si les montants sont versés (comptabilité nationale) ou déclarés (fichiers
+    fiscaux), alors que la p. 13 donne des dividendes déclarés. Le moteur compare les dividendes reçus par les
+    ménages en 2018, variante moins référence ; le rapport de validation rappellera cette réserve à côté du
+    verdict. Règle de verdict de 60-validation.md sans changement.
 usage: validation
 jalon: 1
 bloquant_des: J1-C2
@@ -56,4 +61,5 @@ note: >-
   IR-2020) : la déduction est écrite ci-dessus et ne sera plus modifiée. Blocs : PFU et barème de l'impôt sur le
   revenu (FIS-), réponse des dividendes à leur taxation (FIS-, comportement micro), distribution des entreprises
   (MAC-) ; population : dividendes par foyer. Devient bloquant à la livraison J1-C2 (champ bloquant_des ; leviers du budget,
-  dont le PFU).
+  dont le PFU). Correction J1-A3e (econometre, 2026-12-14), avant tout calibrage : réserve de
+  verificateur-sources sur la « hausse observée » ajoutée au texte de la cible ; bornes inchangées.
