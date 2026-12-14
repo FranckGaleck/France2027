@@ -581,11 +581,13 @@
   statut: verifiee
   verifie_par: verificateur-sources
   verifie_le: '2026-12-13'
-  note: 'Ouvert le 2026-12-13 (classeur et PDF dgfip_stat_53_ir_2025.pdf du même dossier). Tableau 2, ligne « Total » : impôt au barème 2025 = 101 704 203 623 €, évolution 2,8638705 % ; niveau 2024 déduit
-    98,873 Md€, et 98,877 Md€ par le graphique 1 (variation de +2,827 Md€). Encadré 1 : 2025 = 3e émission, provisoire ; l''évolution est appliquée à 2024 « élaborée à partir de données exhaustives ». Encadré
-    3 : l''impôt au barème est calculé par le barème progressif sur le quotient familial ; il exclut l''impôt hors barème (PFU), la CEHR, la CDHR et les RICI. Le document ne dit rien de la décote, de la réfaction
-    outre-mer, des revenus au quotient ni des non-résidents. Incohérence interne : le texte de la p. 1 appelle « IR brut avant RICI » les 101,7 Md€, qui sont en fait l''impôt au barème seul ; s''en tenir
-    au tableau 2. Licence : Etalab 2.0.'
+  note: 'Ouvert le 2026-12-13 (classeur et PDF dgfip_stat_53_ir_2025.pdf du même dossier). Tableau 2, ligne « Total » : impôt au barème 2025 = 101 704 203 623 €, évolution 2,8638705 % ; niveau 2024
+    déduit 98,873 Md€, et 98,877 Md€ par le graphique 1 (variation de +2,827 Md€). Encadré 1 : 2025 = 3e émission, provisoire ; l''évolution est appliquée à 2024 « élaborée à partir de données
+    exhaustives ». Encadré 3 : l''impôt au barème est calculé par le barème progressif sur le quotient familial ; il exclut l''impôt hors barème (PFU), la CEHR, la CDHR et les RICI. Le document
+    ne dit rien de la décote, de la réfaction outre-mer, des revenus au quotient ni des non-résidents. Incohérence interne : le texte de la p. 1 appelle « IR brut avant RICI » les 101,7 Md€, qui
+    sont en fait l''impôt au barème seul ; s''en tenir au tableau 2. Licence : Etalab 2.0. Empreinte ajoutée le 2026-12-14 par verificateur-sources (tâche J1-V1) : SHA-256 du classeur
+    da182bc9fe100e5bfb60decd4b08b96eca05298411278ae845db041129592682 (44 791 octets), recalculé sur data/cache/dgfip_stat_ir/dgfip_stat_53_ir_2025.xlsx, identique à
+    pipeline/sources/dgfip_stat_ir.py et à validation/donnees/2020/ir_2020_cible.json.'
   auteurs: 'DGFiP'
   annee: 2026
 - id: dgfip-statistiques-41-ir-2024
@@ -600,10 +602,12 @@
   annee: 2025
   note: 'Ouvert le 2026-12-13 par econometre (classeur de 44 115 octets et PDF dgfip_stat_41.pdf du même dossier ; page de présentation
     https://www.impots.gouv.fr/dgfip-statistiques-limpot-sur-le-revenu-2024-ete-plus-dynamique-que-les-revenus). Tableau 2, ligne « Total » : impôt au barème des revenus 2024 = 98 843 486 993 €,
-    3e émission (provisoire, « données arrêtées à septembre, hors reliquats ultérieurs »), champ « ensemble des foyers fiscaux déclarant l''IR » (non-résidents compris) ; impôt au barème moyen par foyer
-    par dixième de RFR par part (dixième 4 : 5,26 € ; dixième 5 : 95,54 €). Ni le classeur ni le PDF ne définissent l''impôt au barème au regard de la décote, de la réfaction outre-mer ou des revenus
-    au quotient. Usage : contrôle de cohérence du niveau national (98,84 Md€ en 3e émission contre 98,87 Md€ déduits du n° 53 sur données exhaustives) et argument chiffré pour « après décote »
-    (question 3 de FIS-001) ; ni cible ni marge d''IR-REC.'
+    3e émission (provisoire, « données arrêtées à septembre, hors reliquats ultérieurs »), champ « ensemble des foyers fiscaux déclarant l''IR » (non-résidents compris) ; impôt au barème moyen
+    par foyer par dixième de RFR par part (dixième 4 : 5,26 € ; dixième 5 : 95,54 €). Ni le classeur ni le PDF ne définissent l''impôt au barème au regard de la décote, de la réfaction outre-mer
+    ou des revenus au quotient. Usage : contrôle de cohérence du niveau national (98,84 Md€ en 3e émission contre 98,87 Md€ déduits du n° 53 sur données exhaustives) et argument chiffré pour «
+    après décote » (question 3 de FIS-001) ; ni cible ni marge d''IR-REC. Empreinte ajoutée le 2026-12-14 par verificateur-sources (tâche J1-V1) : SHA-256 du classeur
+    0d7fd5b950231738da88f7f62827fbd41da8247dac6ca1f3d93812452a76a4f8 (44 115 octets), recalculé sur data/cache/dgfip_stat_ir/dgfip_stat_41.xlsx, identique à pipeline/sources/dgfip_stat_ir.py et
+    à validation/donnees/2020/ir_2020_cible.json.'
 - id: dgfip-ir-deciles-rfr-part-auvergne-rhone-alpes
   titre: Impôt sur le revenu - répartition de l'impôt moyen par dixièmes de RFR par part, région Auvergne-Rhône-Alpes (série PAR_003 régionale), onglets 2003 à 2024
   url: https://www.impots.gouv.fr/node/25521
@@ -1132,11 +1136,15 @@
   statut: a_verifier
   verifie_par: null
   verifie_le: null
-  note: 'Page ouverte le 2026-12-14 par verificateur-sources (tâche J1-A3d) : l''URL répond ; c''est la page « Révision des données » de l''indicateur (parue le 26/11/2026), pas une série. Elle décrit
-    quatre versions des indices France, France métropolitaine et province (provisoire avancée vers 2 mois après le trimestre, provisoire vers 3 mois, semi-définitive vers 5 mois, définitive vers 6
-    mois), deux publications seulement pour l''Île-de-France, et une refonte complète tous les cinq ans environ (dernière en 2018). Licence non indiquée sur la page. Non vérifié : séries de la BDM, base
-    100 en 2015, identifiants ; à relever par data-engineer selon validation/specifications/TAUX-2022-donnees.md, avec la version de l''indice (définitive ou provisoire) et la date d''extraction. Cité
-    par TAUX-2022 et, provisoirement, par TAUX-2022-TRANSACTIONS.'
+  note: 'Page ouverte le 2026-12-14 par verificateur-sources (tâche J1-A3d) : l''URL répond ; c''est la page « Révision des données » de l''indicateur (parue le 26/11/2026), pas une série. Elle
+    décrit quatre versions des indices France, France métropolitaine et province (provisoire avancée vers 2 mois après le trimestre, provisoire vers 3 mois, semi-définitive vers 5 mois,
+    définitive vers 6 mois), deux publications seulement pour l''Île-de-France, et une refonte complète tous les cinq ans environ (dernière en 2018). Licence non indiquée sur la page. Non
+    vérifié : séries de la BDM, base 100 en 2015, identifiants ; à relever par data-engineer selon validation/specifications/TAUX-2022-donnees.md, avec la version de l''indice (définitive ou
+    provisoire) et la date d''extraction. Cité par TAUX-2022 et, provisoirement, par TAUX-2022-TRANSACTIONS. Relevés de TAUX-2022 ajoutés le 2026-12-14 par verificateur-sources (tâche J1-V1),
+    contrôlés sur l''API SDMX de la BDM (www.bdm.insee.fr/series/sdmx) : les six séries appartiennent au flux IPLA-IPLNA-2015 ; titres relevés : 010567118 (brute) et 010567119 (CVS), France hors
+    Mayotte, ensemble ; 010567078 (brute) et 010567079 (CVS), Île-de-France, ensemble ; 010567072 (brute) et 010567073 (CVS), province, ensemble ; toutes base 100 en moyenne annuelle 2015,
+    trimestrielles, dernière mise à jour 2026-11-24 ; statut des observations par trimestre (P provisoire, A définitive) à garder avec chaque extraction. Statut laissé a_verifier : valeurs de
+    TAUX-2022 pas encore extraites, licence propre de la BDM non relevée.'
   auteurs: Insee, notaires
 - id: sdes-sitadel-series-mensuelles
   titre: Logements autorisés et commencés, nombre et surfaces, séries mensuelles (données estimées), Sit@del2
@@ -1147,10 +1155,12 @@
   verifie_par: null
   verifie_le: null
   note: 'Ouvert le 2026-12-14 par verificateur-sources (tâche J1-A3d) : l''URL redirige vers
-    https://www.data.gouv.fr/datasets/logements-autorises-et-commences-nombre-et-surfaces-series-mensuelles-donnees-estimees-1 ; producteur SDES ; licence déclarée sur data.gouv.fr : fr-lo (Licence
-    ouverte) ; mise à jour mensuelle (dernière le 2026-12-13). Ressources : séries mensuelles nationales, régionales et départementales des logements (CSV de l''API DiDo du SDES) ; le CSV national a les
-    colonnes ANNEE, MOIS, TYPE_LGT, NAT_SERIES (Brute, CVS-CJO), LOG_AUT, LOG_COM, SDP_AUT, SDP_COM. Depuis septembre 2025, les estimations en date réelle suivent une nouvelle méthode (DR++) et sont
-    révisées : millésime et date d''extraction à consigner. Découpage régional non contrôlé. Valeurs non extraites (data-engineer). Cité par TAUX-2022-CHANTIERS.'
+    https://www.data.gouv.fr/datasets/logements-autorises-et-commences-nombre-et-surfaces-series-mensuelles-donnees-estimees-1 ; producteur SDES ; licence déclarée sur data.gouv.fr : fr-lo
+    (Licence ouverte) ; mise à jour mensuelle (dernière le 2026-12-13). Ressources : séries mensuelles nationales, régionales et départementales des logements (CSV de l''API DiDo du SDES) ; le
+    CSV national a les colonnes ANNEE, MOIS, TYPE_LGT, NAT_SERIES (Brute, CVS-CJO), LOG_AUT, LOG_COM, SDP_AUT, SDP_COM. Depuis septembre 2025, les estimations en date réelle suivent une nouvelle
+    méthode (DR++) et sont révisées : millésime et date d''extraction à consigner. Découpage régional non contrôlé. Valeurs non extraites (data-engineer). Cité par TAUX-2022-CHANTIERS. Millésime
+    ajouté le 2026-12-14 par verificateur-sources (tâche J1-V1), lu sur l''API DiDo du SDES (fichier 175486a6-76a3-4c6c-a34b-aeb96758910b, données mensuelles nationales) : millesime 2026-11,
+    diffusé le 2026-11-27, couverture de janvier 2002 à octobre 2026, 2 980 lignes. Statut laissé a_verifier : valeurs non extraites.'
   auteurs: SDES
 - id: dgfip-dvf
   titre: Demandes de valeurs foncières (DVF)
@@ -1161,10 +1171,14 @@
   verifie_par: null
   verifie_le: null
   note: 'Ouvert le 2026-12-14 par verificateur-sources (tâche J1-A3d) : l''URL redirige vers https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres ; organisation : ministères économiques et
-    financiers (DGFiP) ; licence déclarée : lov2 (Licence ouverte 2.0), avec des conditions générales d''utilisation (pas de réidentification des personnes, article R112 A-3 du LPF ; pas d''indexation
-    par les moteurs de recherche externes). Champ : transactions des cinq dernières années, hors Alsace, Moselle et Mayotte ; mise à jour semestrielle. Fichiers en ligne au 2026-12-14 : du second
-    semestre 2021 au premier semestre 2026 (mis en ligne le 2026-10-12). La fenêtre de TAUX-2022-TRANSACTIONS commence en juillet 2021 : le fichier 2021-S2 est le plus ancien en ligne et risque de
-    disparaître à la prochaine mise à jour ; à archiver avec son empreinte par data-engineer. Valeurs non extraites. Cité par TAUX-2022-TRANSACTIONS.'
+    financiers (DGFiP) ; licence déclarée : lov2 (Licence ouverte 2.0), avec des conditions générales d''utilisation (pas de réidentification des personnes, article R112 A-3 du LPF ; pas
+    d''indexation par les moteurs de recherche externes). Champ : transactions des cinq dernières années, hors Alsace, Moselle et Mayotte ; mise à jour semestrielle. Fichiers en ligne au
+    2026-12-14 : du second semestre 2021 au premier semestre 2026 (mis en ligne le 2026-10-12). La fenêtre de TAUX-2022-TRANSACTIONS commence en juillet 2021 : le fichier 2021-S2 est le plus
+    ancien en ligne et risque de disparaître à la prochaine mise à jour ; à archiver avec son empreinte par data-engineer. Valeurs non extraites. Cité par TAUX-2022-TRANSACTIONS. Archive ajoutée
+    le 2026-12-14 par verificateur-sources (tâche J1-V1) : valeursfoncieres-2021-s2.txt.zip (mise à jour du jeu du 2026-10-12, 46 916 061 octets), SHA-256
+    1ea3f6dde2502ce91597c9fa545e6d801b956faa081a59230ee4b5e8e1a6098d, recalculé sur data/cache/dgfip_dvf/, identique à pipeline/sources/dgfip_dvf.py et à docs/DATA_CONTRACTS.md ; SHA-1 recalculé
+    96e904ced87f4ead78bee79af42da5d6ef97c896, égal à celui de pipeline/sources/dgfip_dvf.py (somme publiée par data.gouv.fr selon data-engineer, non relue). Le fichier brut reste hors du dépôt
+    (CGU).'
   auteurs: DGFiP
 - id: bce-taux-directeurs
   titre: Key ECB interest rates
@@ -1198,11 +1212,16 @@
   titre: Meta-analysis of Empirical Estimates of Loss Aversion
   url: https://www.aeaweb.org/doi/10.1257/jel.20221698
   type: article
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Journal of Economic Literature 62(2), juin 2024, p. 485-516. Résumé lu par politologue le 2026-12-14 (tâche J1-B1) sur la page de l''AEA : 607 estimations tirées de 150 articles (1992-2017), coefficient
-    moyen d''aversion à la perte 1,955, intervalle à 95 % [1,820 ; 2,102]. Texte intégral non ouvert ; page et tableau à confirmer par verificateur-sources. Cité par POL-001 (politique.opinion.aversion_perte).'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-14'
+  note: 'Journal of Economic Literature 62(2), juin 2024, p. 485-516. Vérifiée par verificateur-sources, 2026-12-14 (tâche J1-V1) : page de l''AEA (résumé : 607 estimations, 150 articles, 1992-2017,
+    moyenne 1,955, intervalle [1,820 ; 2,102]) ; valeur retrouvée dans le texte de l''annexe en ligne publiée par l''AEA avec l''article (https://www.aeaweb.org/content/file?id=20862, SHA-256
+    6937d49488feedff1c387a0315f32fa490d42fda253c82dbb8a5e032cb6c4897), tableau C.1, p. 18 : modèle M2 (observation normale, article Student, population log-normale), moyenne de λ0 = 1,955,
+    écart-type 0,072, quantiles 2,5 % et 97,5 % = 1,820 et 2,102 ; hétérogénéité entre études τ = 0,743 [0,604 ; 0,904]. Autres modèles du même tableau : 1,809, 1,826, 2,052. Précisions pour la
+    fiche : (1) l''intervalle est un intervalle de crédibilité bayésien de la moyenne de population, pas la dispersion des individus ; (2) le texte principal (PDF de l''AEA) répond 403 : la page
+    « résumé, p. 485 » du paramètre n''est pas contrôlée, citer plutôt « annexe en ligne, tableau C.1, p. 18 (modèle M2) ». Version de travail de 2021 (LMU, Discussion Paper 275) : « entre 1,8
+    et 2,1 », sans la valeur 1,955.'
   auteurs: Brown, Imai, Vieider, Camerer
   annee: 2024
 - id: tversky-kahneman-1992
@@ -1212,7 +1231,9 @@
   statut: a_verifier
   verifie_par: null
   verifie_le: null
-  note: 'Journal of Risk and Uncertainty 5(4). Non ouvert par politologue (tâche J1-B1) ; valeur de 2,25 pour le coefficient d''aversion à la perte, à relever avec sa page. Cité par POL-001.'
+  note: 'Journal of Risk and Uncertainty 5(4), p. 297-323 (notice RePEc). Non ouvert par politologue (tâche J1-B1) ni par verificateur-sources, 2026-12-14 (tâche J1-V1) : PDF de Springer payant ; la
+    copie de cours repérée (psych.fullerton.edu) répond 404. Valeur de 2,25 non relevée. Sans effet sur la centrale de politique.opinion.aversion_perte, qui repose sur
+    brown-imai-vieider-camerer-2024 (verifiee). Cité par POL-001.'
   auteurs: Tversky, Kahneman
   annee: 1992
 - id: healy-lenz-2014
@@ -1222,8 +1243,8 @@
   statut: a_verifier
   verifie_par: null
   verifie_le: null
-  note: 'American Journal of Political Science 58(1), p. 31-47. Non ouvert par politologue (tâche J1-B1) ; repéré par ses notices bibliographiques. Appui qualitatif de l''horizon h (POL-001) : les électeurs jugent
-    sur la fin de période.'
+  note: 'American Journal of Political Science 58(1), p. 31-47. Non ouvert par politologue (tâche J1-B1) ni par verificateur-sources, 2026-12-14 (tâche J1-V1) : le DOI mène à Wiley, qui répond 403 ;
+    aucune version ouverte trouvée. Appui qualitatif de l''horizon h (POL-001, paramètre en hypothese_de_jeu) : non vérifié.'
   auteurs: Healy, Lenz
   annee: 2014
 - id: soroka-2006-jop
@@ -1233,29 +1254,36 @@
   statut: a_verifier
   verifie_par: null
   verifie_le: null
-  note: 'The Journal of Politics 68(2). Non ouvert par politologue (tâche J1-B1). Appui qualitatif du transfert de l''aversion à la perte à l''opinion politique (POL-001, Limites).'
+  note: 'The Journal of Politics 68(2). Non ouvert par politologue (tâche J1-B1) ni par verificateur-sources, 2026-12-14 (tâche J1-V1) : le DOI mène à l''éditeur, qui répond 403. Appui qualitatif de
+    POL-001 (Limites) non vérifié.'
   auteurs: Soroka
   annee: 2006
 - id: an-effectifs-groupes-17e-legislature
   titre: Assemblée nationale, XVIIe législature, effectif des groupes politiques
   url: https://www2.assemblee-nationale.fr/instances/liste/groupes_politiques/effectif
   type: donnees
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Page lue par politologue le 2026-12-14 (tâche J1-B1), sans date de mise à jour affichée : 11 groupes, 516 membres et 46 apparentés (562), 12 non-inscrits, 574 sièges pourvus sur 577. Page vivante : à
-    archiver avec sa date et son empreinte par data-engineer. Les noms des groupes n''entrent pas dans le contenu du jeu (POL-003) ; le regroupement par famille est dans la table de correspondance de pipeline/.'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-14'
+  note: 'Page ouverte par verificateur-sources, 2026-12-14 (tâche J1-V1) : tableau des effectifs des groupes politiques, XVIIe législature, sans date de mise à jour affichée (SHA-256 du HTML reçu
+    1a0c3f3af1312f04ca258f45e9db28c9dd18c64a9469143bfa73f6c95875d2b2, page dynamique). Total (membres + apparentés) : RN 117 + 3 = 120 ; EPR 72 + 17 = 89 ; LFI-NFP 68 + 2 = 70 ; Socialistes 59 +
+    8 = 67 ; Droite Républicaine 40 + 7 = 47 ; Écologiste et Social 39 ; Les Démocrates 35 + 2 = 37 ; Horizons & Indépendants 28 + 7 = 35 ; LIOT 24 ; GDR 17 ; UDR 17 ; total des groupes 516 + 46
+    = 562 ; non-inscrits 12 ; sièges pourvus 574 ; vacants 3 ; total 577. Identique à l''annexe de POL-003. Écart hors source : params/registre/politique.yaml porte la variante V1 (droite 47,
+    droite_nationale 137) alors que la répartition retenue de POL-003 met l''UDR en droite (64 et 120). Page vivante : à archiver avec date et empreinte par data-engineer. Licence non relevée.'
   auteurs: Assemblée nationale
   annee: 2026
 - id: sainte-marie-2020-rpp
   titre: Charles de Gaulle et l'opinion publique
   url: https://www.revuepolitique.fr/?p=13817
   type: article
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Revue politique et parlementaire, 6 juillet 2020. Lu par politologue le 2026-12-14 (tâche J1-B1) : d''après l''Ifop, tout président nouvellement élu dépasse 50 % de satisfaits sauf en 1974 ; 67 % de satisfaits
-    en décembre 1958 ; de 64 % (janvier 1963) à 42 % (mars 1963) pendant la grève des mineurs ; des présidents impopulaires « parfois quelques mois seulement après leur élection ». Cité par POL-002 et POL-004.'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-14'
+  note: 'Revue politique et parlementaire, 6 juillet 2020, J. Sainte-Marie (https://www.revuepolitique.fr/charles-de-gaulle-et-lopinion-publique/). Lu par politologue puis vérifié par
+    verificateur-sources, 2026-12-14 (tâche J1-V1) : 67 % de satisfaits contre 12 % après l''élection du 21 décembre 1958 ; d''après l''Ifop, tout président nouvellement élu dépasse 50 % de
+    satisfaits, sauf en 1974 ; chute de 64 % (janvier 1963) à 42 % (mars 1963), soit − 22 points, pendant la grève des mineurs (1er mars au 5 avril) ; présidents impopulaires « parfois quelques
+    mois seulement après leur élection ». Réserves : source secondaire (article qui cite les séries de l''Ifop, sans tableau) ; elle juxtapose la baisse de 1963 et la grève sans établir le lien
+    de cause, alors que POL-004 écrit que la source « donne le coût en popularité » de l''épisode. Cité par POL-002 et POL-004.'
   auteurs: Sainte-Marie
   annee: 2020
 - id: ifop-indices-popularite-2025-10
@@ -1265,8 +1293,9 @@
   statut: a_verifier
   verifie_par: null
   verifie_le: null
-  note: 'Non ouvert par politologue (tâche J1-B1 ; certificat du site refusé par l''outil de lecture). Baromètre mensuel de popularité de l''exécutif : à relever par verificateur-sources la taille de l''échantillon
-    et les niveaux de milieu de mandat de la série (POL-002). Aucune donnée d''institut ni nom de personne réelle n''entre dans le contenu du jeu.'
+  note: 'Non ouvert par politologue (tâche J1-B1) ni par verificateur-sources, 2026-12-14 (tâche J1-V1) : le serveur de l''Ifop présente une chaîne de certificats TLS incomplète ; ni curl ni l''outil
+    de lecture ne l''acceptent, et la vérification TLS n''a pas été désactivée. Taille de l''échantillon et niveaux de milieu de mandat non relevés (paramètres de POL-002 en hypothese_de_jeu). À
+    relever à la main ou après correction du certificat. Aucune donnée d''institut ni nom de personne réelle n''entre dans le contenu du jeu.'
   auteurs: Ifop
   annee: 2025
 - id: info-gouv-moratoire-carburants-2018
@@ -1276,18 +1305,21 @@
   statut: a_verifier
   verifie_par: null
   verifie_le: null
-  note: 'Non ouvert par politologue (tâche J1-B1) ; repéré par recherche. Moratoire du 4 décembre 2018 sur la hausse de la taxe carbone et la convergence diesel-essence. Épisode de K3, section A (POL-004).'
+  note: 'Non ouvert par politologue (tâche J1-B1) ni par verificateur-sources, 2026-12-14 (tâche J1-V1) : info.gouv.fr répond 403 aux clients automatiques ; rien n''a été contourné. Moratoire du 4
+    décembre 2018 non vérifié. Épisode de K3, section A (POL-004).'
   auteurs: Gouvernement
   annee: 2018
 - id: senat-r13-543-ecotaxe-synthese
   titre: Commission d'enquête sur le contrat de l'écotaxe poids lourds, note de synthèse (rapport n° 543, 2013-2014)
   url: https://www.senat.fr/rap/r13-543-1/r13-543-1-syn.pdf
   type: rapport
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Non ouvert par politologue (tâche J1-B1) ; repéré par recherche. Date de la suspension de l''écotaxe à confirmer (annonce du 9 octobre ou décision du 29 octobre 2013 selon les documents du Sénat). Épisode de
-    K3, section A (POL-004).'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-14'
+  note: 'Note de synthèse du rapport n° 543 (2013-2014), datée du 28 mai 2014, 4 pages, ouverte par verificateur-sources, 2026-12-14 (tâche J1-V1) : p. 3 : la décision « prise en octobre 2013 » de
+    suspendre l''écotaxe, pour des raisons d''ordre public ; p. 4 : suspension qualifiée de décision politique sans fondement juridique. La note ne donne pas le jour (9 ou 29 octobre) ; elle ne
+    parle ni de l''abandon de 2014 (postérieur à sa date) ni des groupes mobilisés : la colonne « abandon en 2014 » et la colonne des bases de POL-004 demandent une autre source. Épisode de K3,
+    section A (POL-004).'
   auteurs: Sénat
   annee: 2014
 - id: info-gouv-mesures-agricoles-2024
@@ -1297,8 +1329,8 @@
   statut: a_verifier
   verifie_par: null
   verifie_le: null
-  note: 'Non ouvert par politologue (tâche J1-B1) ; repéré par recherche. Annonces du 26 janvier 2024, dont la suppression de la hausse de la fiscalité du gazole non routier agricole. Épisode de K3, section A
-    (POL-004).'
+  note: 'Non ouvert par politologue (tâche J1-B1) ni par verificateur-sources, 2026-12-14 (tâche J1-V1) : info.gouv.fr répond 403 ; rien n''a été contourné. Annonces du 26 janvier 2024 non vérifiées.
+    Épisode de K3, section A (POL-004).'
   auteurs: Gouvernement
   annee: 2024
 - id: eurofound-cpe-2006
@@ -1308,7 +1340,8 @@
   statut: a_verifier
   verifie_par: null
   verifie_le: null
-  note: 'Non ouvert par politologue (tâche J1-B1) ; repéré par recherche. Abrogation de l''article créant le contrat première embauche (avril 2006). Épisode de K3, section B (POL-004).'
+  note: 'Non ouvert par politologue (tâche J1-B1) ni par verificateur-sources, 2026-12-14 (tâche J1-V1) : eurofound.europa.eu répond 429 (trop de requêtes) à curl et à l''outil de lecture. Abrogation
+    d''avril 2006 non vérifiée ; à retenter. Épisode de K3, section B (POL-004).'
   auteurs: Eurofound
   annee: 2006
 - id: dares-conflits-1995
@@ -1318,7 +1351,8 @@
   statut: a_verifier
   verifie_par: null
   verifie_le: null
-  note: 'Non ouvert par politologue (tâche J1-B1) ; repéré par recherche. Journées individuelles non travaillées de 1995 et comparaison à la moyenne 1982-1994. Épisode de K3, section B (POL-004).'
+  note: 'Non ouvert par politologue (tâche J1-B1) ni par verificateur-sources, 2026-12-14 (tâche J1-V1) : l''URL renvoie une page de vérification de sécurité (code image) au lieu du PDF ; rien n''a
+    été contourné. Journées non travaillées de 1995 non relevées. Épisode de K3, section B (POL-004).'
   auteurs: Dares
   annee: 1996
 - id: vie-publique-greves-2023
@@ -1328,8 +1362,8 @@
   statut: a_verifier
   verifie_par: null
   verifie_le: null
-  note: 'Page tentée par politologue le 2026-12-14 (tâche J1-B1), contenu non rendu par l''outil ; non lue. Journées individuelles non travaillées pour 1 000 salariés en 2023 (d''après la Dares), à relever.
-    Épisode de K3, section B (POL-004).'
+  note: 'Non lu par politologue (tâche J1-B1) ni par verificateur-sources, 2026-12-14 (tâche J1-V1) : vie-publique.fr renvoie une page de défi JavaScript et cookies ; rien n''a été contourné.
+    Journées non travaillées pour 1 000 salariés en 2023 non relevées. Épisode de K3, section B (POL-004).'
   auteurs: Vie publique (DILA)
   annee: 2025
 - id: dares-jint-depuis-2005
@@ -1339,7 +1373,10 @@
   statut: a_verifier
   verifie_par: null
   verifie_le: null
-  note: 'Non ouvert par politologue (tâche J1-B1) ; repéré par recherche. Série annuelle des journées de grève, ordre de grandeur des effets de K3 sur la production (fiches MAC- de la phase C, POL-004).'
+  note: 'Ouvert par verificateur-sources, 2026-12-14 (tâche J1-V1) : jeu data.gouv.fr de l''organisation « Dares - statistiques Travail », licence déclarée « notspecified », mis à jour le 2026-02-05
+    ; définition : jours de grève multipliés par le nombre de salariés concernés. La ressource (export CSV de data.dares.travail-emploi.gouv.fr, jeu dares_jint_depuis2005, SHA-256
+    930923348697bee0b3877f897e6ab556fc547852a83ef834b90d0813a35a24ec) est mal formée : l''en-tête « Date, Champ, Nombre de Jint pour 1000 salariés » tient dans un seul champ et les 20 lignes ne
+    contiennent que les années 2005 à 2024, sans champ ni valeur (même résultat par l''API records). Aucune valeur relevable ; licence à faire préciser (conformite). Cité par POL-004.'
   auteurs: Dares
 - id: constitution-1958
   titre: Constitution du 4 octobre 1958 (articles 12, 28 à 30, 39, 45, 47, 47-1, 49, 50)
@@ -1348,8 +1385,10 @@
   statut: a_verifier
   verifie_par: null
   verifie_le: null
-  note: 'Non ouvert par institutions-fr (tâche J1-IF-B2) : Légifrance répond 403 aux clients automatiques le 2026-12-14 ; rien n''a été contourné. Articles cités de mémoire dans docs/spec/design-annexes/j1-revue-institutions.md ;
-    texte en vigueur à relever à la main avant toute règle de rules/institutions/.'
+  note: 'Non ouvert par institutions-fr (tâche J1-IF-B2) : Légifrance répond 403 aux clients automatiques le 2026-12-14 ; rien n''a été contourné. Articles cités de mémoire dans
+    docs/spec/design-annexes/j1-revue-institutions.md ; texte en vigueur à relever à la main avant toute règle de rules/institutions/. Ajoutée le 2026-12-14 par verificateur-sources (tâche
+    J1-V1) à la liste des relevés à faire à la main sur Légifrance (articles 12, 28 à 30, 39, 45, 47, 47-1, 49, 50 ; texte en vigueur et identifiant LEGITEXT) ; aucune tentative d''accès
+    automatisé.'
   auteurs: République française
   annee: 1958
 - id: lolf-2001-692
@@ -1359,142 +1398,166 @@
   statut: a_verifier
   verifie_par: null
   verifie_le: null
-  note: 'Non ouvert par institutions-fr (tâche J1-IF-B2) : Légifrance répond 403 ; rien n''a été contourné. Numérotation des articles (surtout 39, 40 et 45, modifiés par la loi organique n° 2021-1836 du 28 décembre 2021)
-    à confirmer par relevé manuel ; identifiant LEGITEXT non vérifié.'
+  note: 'Non ouvert par institutions-fr (tâche J1-IF-B2) : Légifrance répond 403 ; rien n''a été contourné. Numérotation des articles (surtout 39, 40 et 45, modifiés par la loi organique n° 2021-1836
+    du 28 décembre 2021) à confirmer par relevé manuel ; identifiant LEGITEXT non vérifié. Ajoutée le 2026-12-14 par verificateur-sources (tâche J1-V1) à la liste des relevés à faire à la main
+    sur Légifrance (articles 34, 35, 39, 40, 45, version consolidée après la loi organique n° 2021-1836 ; identifiant LEGITEXT) ; aucune tentative d''accès automatisé.'
   auteurs: République française
   annee: 2001
 - id: bofip-boi-ir-liq-20-10-2021
   titre: 'BOI-IR-LIQ-20-10, IR - Liquidation - Calcul de l''impôt - Détermination de l''impôt brut (version du 30/03/2021, revenus 2020)'
   url: https://bofip.impots.gouv.fr/bofip/2491-PGP.html/identifiant=BOI-IR-LIQ-20-10-20210330
   type: texte_legal
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Ouvert le 2026-12-14 par eco-fiscalite (tâche J1-IR2020-2) ; à vérifier par verificateur-sources. § 1 et 10 : méthode du quotient, impôt brut arrondi. § 40 : barème des revenus 2020 (tranches
-    n''excédant pas 10 084 € à 0 %, 10 084 à 25 710 € à 11 %, 25 710 à 73 516 € à 30 %, 73 516 à 158 122 € à 41 %, au-delà 45 %) ; remarque : indexation de 0,2 % par l''article 2 de la loi n° 2020-1721
-    du 29 décembre 2020. Annexe docs/mecanismes/annexes/FIS-001-millesime-2020.md. Licence à relever (même site que bofip-boi-ir-liq-20-10-2025).'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-14'
+  note: 'Vérifiée le 2026-12-14 par verificateur-sources (tâche J1-V1), document téléchargé à nouveau et lu au paragraphe ; version affichée : identifiant BOI-IR-LIQ-20-10-20210330, en vigueur du
+    30/03/2021 au 16/05/2022. § 40 : barème des revenus 2020, tranches n''excédant pas 10 084 € (0 %), de 10 084 à 25 710 € (11 %), de 25 710 à 73 516 € (30 %), de 73 516 à 158 122 € (41 %),
+    au-delà 45 % ; remarque du § 40 : indexation de 0,2 % par l''article 2 de la loi n° 2020-1721. Valeurs identiques à l''annexe FIS-001-millesime-2020.md (10 paramètres du barème). Licence :
+    même site que bofip-boi-ir-liq-20-10-2025.'
   auteurs: DGFiP
   annee: 2021
 - id: bofip-boi-ir-liq-20-20-20-2021
   titre: 'BOI-IR-LIQ-20-20-20, IR - Liquidation - Plafonnement des effets du quotient familial (version du 30/03/2021, revenus 2020)'
   url: https://bofip.impots.gouv.fr/bofip/2494-PGP.html/identifiant=BOI-IR-LIQ-20-20-20-20210330
   type: texte_legal
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Ouvert le 2026-12-14 par eco-fiscalite (tâche J1-IR2020-2) ; à vérifier par verificateur-sources. Revenus 2020 : § 40, 1 570 € par demi-part ; § 70, 3 704 € pour la part du premier enfant
-    des parents isolés ; § 100, 938 € (case L) ; § 150, 1 565 € (réduction complémentaire des invalides et anciens combattants) ; § 210, 1 748 € (réduction complémentaire des veufs). Exemple du § 20 :
-    5,5 parts, 130 000 €, impôt plafonné 14 457 €.'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-14'
+  note: 'Vérifiée le 2026-12-14 par verificateur-sources (tâche J1-V1), document téléchargé à nouveau et lu au paragraphe ; version affichée BOI-IR-LIQ-20-20-20-20210330. Revenus 2020 : § 40, 1 570 €
+    par demi-part ; § 70, 3 704 € pour la part du premier enfant des parents isolés (soit 1 852 € par demi-part) ; § 100, 938 € (case L) ; § 150, 1 565 € (invalides et anciens combattants) ; §
+    210, 1 748 € (veufs). Exemple du § 20 : 5,5 parts, 130 000 €, impôt plafonné 14 457 €. Aucun écart avec l''annexe.'
   auteurs: DGFiP
   annee: 2021
 - id: bofip-boi-ir-liq-20-20-30-2021
   titre: 'BOI-IR-LIQ-20-20-30, IR - Liquidation - Décote prévue au 4 du I de l''article 197 du CGI (version du 30/03/2021, revenus 2020)'
   url: https://bofip.impots.gouv.fr/bofip/2495-PGP.html/identifiant=BOI-IR-LIQ-20-20-30-20210330
   type: texte_legal
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Ouvert le 2026-12-14 par eco-fiscalite (tâche J1-IR2020-2) ; à vérifier par verificateur-sources. § 1 : seuils 1 722 € et 2 849 € (« 1/45,25 % de 779 euros et […] de 1 289 euros ») ; § 10
-    et 30 : décote après plafonnement et, outre-mer, après la réfaction ; § 40 : 779 € (célibataires, divorcés, veufs), 1 289 € (imposition commune), 45,25 % ; § 70 : plafond de 779 € pour les veufs
-    gardant le quotient conjugal ; § 80 à 100 (réduction de 20 %) retirés.'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-14'
+  note: 'Vérifiée le 2026-12-14 par verificateur-sources (tâche J1-V1), document téléchargé à nouveau et lu au paragraphe ; version affichée BOI-IR-LIQ-20-20-30-20210330. § 1 : seuils 1 722 € et 2
+    849 € (1/45,25 % de 779 € et de 1 289 €) ; § 10 et § 30 : décote après plafonnement et, outre-mer, après la réfaction ; § 40 : 779 €, 1 289 €, 45,25 % pour les revenus 2020 ; § 70 : plafond
+    de 779 € pour les veufs gardant le quotient conjugal ; mention que les § 80 à 100 (réduction de 20 %) sont retirés. Écart d''un euro sur les seuils dérivés (1 721 / 2 848 € dans la
+    brochure), sans effet : ce ne sont pas des paramètres (annexe, § 2).'
   auteurs: DGFiP
   annee: 2021
 - id: bofip-boi-ir-liq-20-20-30-2020
   titre: 'BOI-IR-LIQ-20-20-30, IR - Liquidation - Décote et réduction d''impôt prévues au 4 du I de l''article 197 du CGI (version du 15/05/2020, revenus 2019)'
   url: https://bofip.impots.gouv.fr/bofip/2495-PGP.html/identifiant=BOI-IR-LIQ-20-20-30-20200515
   type: texte_legal
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Ouvert le 2026-12-14 par eco-fiscalite (tâche J1-IR2020-2) ; à vérifier par verificateur-sources. Revenus 2019 : § 40, décote 1 208 € ou 1 990 € moins les trois quarts de l''impôt ; remarque
-    du § 40 : la loi n° 2019-1479 (art. 2, I, 3°, b, deuxième alinéa) fixe, à partir des revenus 2020, 777 € ou 1 286 € et 45,25 %. § 80 à 100 : réduction de 20 % sous condition de revenus (21 249 €
-    et 42 498 €, zone dégressive à partir de 19 176 € et 38 352 €) ; remarque du § 80 : abrogée à partir de l''imposition des revenus de 2020 (même article, troisième alinéa). Établit que la structure
-    de FIS-001 vaut à partir des revenus 2020 et non avant.'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-14'
+  note: 'Vérifiée le 2026-12-14 par verificateur-sources (tâche J1-V1), document téléchargé à nouveau et lu au paragraphe ; version affichée BOI-IR-LIQ-20-20-30-20200515 (revenus 2019). § 40 : décote
+    1 208 € ou 1 990 € moins les 3/4 de l''impôt ; remarque du § 40 : la loi n° 2019-1479 (art. 2, I, 3°, b, deuxième alinéa) fixe à partir des revenus 2020 777 € / 1 286 € et 45,25 %. § 80 :
+    réduction de 20 % des revenus 2019 (21 249 € et 42 498 €, majorés de 3 836 € par demi-part) ; § 100 : zone dégressive à partir de 19 176 € et 38 352 €. Remarque du § 80, confirmée mot à mot
+    : le troisième alinéa du même b « abroge la réduction d''impôt » du b du 4 du I de l''article 197 à compter de l''imposition des revenus de 2020. Confirmé aussi par
+    dgfip-brochure-ir-2021-nouveautes p. 47 et par le retrait des § 80 à 100 dans la version du 30/03/2021.'
   auteurs: DGFiP
   annee: 2020
 - id: bofip-boi-ir-base-40-2021
   titre: 'BOI-IR-BASE-40, IR - Base d''imposition - Abattements spéciaux pour personnes âgées, invalides ou enfants à charge ayant fondé un foyer distinct (version du 30/03/2021, revenus 2020)'
   url: https://bofip.impots.gouv.fr/bofip/2036-PGP.html/identifiant=BOI-IR-BASE-40-20210330
   type: texte_legal
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Ouvert le 2026-12-14 par eco-fiscalite (tâche J1-IR2020-2) ; à vérifier par verificateur-sources. § 60 : revenu net global n''excédant pas 15 340 €, abattement de 2 448 € (4 896 € si les deux
-    conjoints remplissent les conditions) ; entre 15 340 € et 24 690 €, 1 224 € (2 448 €) ; au-delà de 24 690 €, aucun abattement.'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-14'
+  note: 'Vérifiée le 2026-12-14 par verificateur-sources (tâche J1-V1), document téléchargé à nouveau et lu au paragraphe ; version affichée BOI-IR-BASE-40-20210330. § 60, revenus 2020 : revenu net
+    global n''excédant pas 15 340 €, abattement de 2 448 € (4 896 € si les deux conjoints remplissent les conditions) ; entre 15 340 € et 24 690 €, 1 224 € (2 448 €). Aucun écart.'
   auteurs: DGFiP
   annee: 2021
 - id: bofip-boi-bareme-000035-2021
   titre: 'BOI-BAREME-000035, barème des frais professionnels (version du 04/05/2021, colonnes 2019 et 2020)'
   url: https://bofip.impots.gouv.fr/bofip/10855-PGP.html/identifiant=BOI-BAREME-000035-20210504
   type: texte_legal
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Ouvert le 2026-12-14 par eco-fiscalite (tâche J1-IR2020-2) ; à vérifier par verificateur-sources. § 70 : déduction forfaitaire de 10 %, minimum 441 € et plafond 12 627 € (colonne 2019), 442 €
-    et 12 652 € (colonne 2020). Recoupé sur la version du 23/05/2022 (identifiant BOI-BAREME-000035-20220523, § 70 : 442 € et 12 652 € en 2020 ; 448 € et 12 829 € en 2021).'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-14'
+  note: 'Vérifiée le 2026-12-14 par verificateur-sources (tâche J1-V1), document téléchargé à nouveau et lu au paragraphe ; version affichée BOI-BAREME-000035-20210504. § 70 : déduction forfaitaire
+    de 10 %, minimum 441 € et plafond 12 627 € (colonne 2019), 442 € et 12 652 € (colonne 2020). Recoupé sur la version BOI-BAREME-000035-20220523, § 70 : 442 € et 12 652 € (2020), 448 € et 12
+    829 € (2021). Aucun écart.'
   auteurs: DGFiP
   annee: 2021
 - id: dgfip-brochure-ir-2021-calcul
   titre: 'Brochure pratique impôt sur le revenu 2021 (revenus 2020), chapitre « Calcul de l''impôt », pages 351 à 364 (copie archivée)'
   url: http://web.archive.org/web/20240716014125/https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2021/pdf_som/21-calcul_impot_351a364.pdf
   type: rapport
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Ouvert le 2026-12-14 par eco-fiscalite (tâche J1-IR2020-2) ; à vérifier par verificateur-sources. L''URL d''origine sur impots.gouv.fr répond 404 (brochure retirée du site) : copie de la Wayback
-    Machine, SHA-256 dcec128d33ef542d64d0a64f65298b35467603d702df7a39516e68e20528ad02. p. 351 tableau 1 (parts) ; p. 352 (abattement des personnes âgées 2 448 / 1 224 €, seuils 15 340 / 24 690 € ;
-    plafond 1 570 € ; 1 565 €) ; p. 353 (1 748, 3 704, 938 € ; tableau 5 du barème ; décote 779 / 1 289 €, 45,25 % ; exemples) ; p. 354 (outre-mer 30 % plafonné à 2 450 €, 40 % à 4 050 € ; arrondis ;
-    tableaux 6 et 7) ; p. 355 à 360 : barèmes de lecture directe, recalculés à l''identique avec les paramètres de 2020 (558 lignes, 3 315 cellules, aucun écart ; annexe FIS-001-millesime-2020.md, § 3) ;
-    p. 361 à 364 : fiche de calcul n° 2041-FDC (déduction de 10 % 442 / 12 652 €, pensions 394 / 3 858 € ; ordre des corrections p. 363). Les tableaux 6 et 7 s''écartent de 1 à 5 € des barèmes de
-    lecture directe (annexe, § 3).'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-14'
+  note: 'Copie de la Wayback Machine téléchargée à nouveau le 2026-12-14 par verificateur-sources (tâche J1-V1) : SHA-256 recalculé identique à celui d''eco-fiscalite ; métadonnées du PDF (InDesign,
+    création le 16/03/2021) cohérentes avec la brochure 2021 de la DGFiP. SHA-256 dcec128d33ef542d64d0a64f65298b35467603d702df7a39516e68e20528ad02 (14 pages, p. 351 à 364). Attention :
+    l''instantané demandé (20240716014125) redirige vers l''instantané réel 20240518181014, à reporter dans l''URL par l''auteur de l''entrée. Relevés : p. 351 tableau 1 (parts : 1 ; 2 ; 2,5 ; 3
+    ; 4… pour les mariés ; renvois 2 et 6) ; p. 352 (abattement 2 448 / 1 224 €, seuils 15 340 / 24 690 € ; 1 570 € ; 1 565 €) ; p. 353 (1 748, 3 704, 938 € ; tableau 5 ; décote 779 / 1 289 € et
+    45,25 %, exemples 2 612 € et 2 140 → 1 819 €) ; p. 354 (outre-mer 30 % plafonné à 2 450 €, 40 % à 4 050 €, avant la décote ; arrondis) ; p. 361 à 363 (fiche de calcul : 442 / 12 652 €, 394 /
+    3 858 €, sans réduction de 20 %). Contrôle indépendant des barèmes de lecture directe p. 355 à 360, recalculés hors du moteur avec les 37 paramètres : 558 lignes, 3 315 cellules, aucun écart
+    ; une seule valeur modifiée (1 567, 3 697, 935, 0 au lieu de 1 748, 777, 1 286, 10 083) crée de 52 à 319 lignes en écart. Copie archivée acceptée à trois conditions : (1) l''URL garde
+    l''horodatage de l''instantané et le registre garde le SHA-256 ; (2) le fichier est archivé localement avec son empreinte (data-engineer, validation/donnees/2020 ou data/cache) ; (3) chaque
+    montant est recoupé par une source DGFiP en ligne (BOFiP daté ou aide-mémoire de la brochure 2024). Seules les six règles de parts reposent sur cette copie seule (p. 351 et p. 362) ; le même
+    tableau 1 figure dans la brochure 2025 en ligne (dgfip-brochure-ir-2025-calcul, p. 359, verifiee au J0) pour les revenus 2024, sans changement de structure.'
   auteurs: DGFiP
   annee: 2021
 - id: dgfip-brochure-ir-2021-salaires
   titre: 'Brochure pratique impôt sur le revenu 2021 (revenus 2020), chapitre « Traitements et salaires », pages 91 à 118 (copie archivée)'
   url: http://web.archive.org/web/20220302172406/https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2021/pdf_som/06-traitements_salaires_91a118.pdf
   type: rapport
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Ouvert le 2026-12-14 par eco-fiscalite (tâche J1-IR2020-2) ; à vérifier par verificateur-sources. URL d''origine en 404 ; copie de la Wayback Machine, SHA-256
-    9a7910a5716be32b658fc2f6b35720259022c8ca1fc1874b46d6270538b2777b. p. 110 : déduction forfaitaire de 10 %, minimum 442 €, maximum 12 652 € pour chaque membre du foyer.'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-14'
+  note: 'Copie de la Wayback Machine téléchargée à nouveau le 2026-12-14 par verificateur-sources (tâche J1-V1) : SHA-256 recalculé identique à celui d''eco-fiscalite ; métadonnées du PDF (InDesign,
+    création le 16/03/2021) cohérentes avec la brochure 2021 de la DGFiP. SHA-256 9a7910a5716be32b658fc2f6b35720259022c8ca1fc1874b46d6270538b2777b. Le fichier couvre en fait les p. 89 à 118 (30
+    pages), pas 91 à 118. p. 110 : déduction de 10 % calculée pour chaque bénéficiaire, minimum 442 €, maximum 12 652 € pour chaque membre du foyer. Recoupé en ligne : BOI-BAREME-000035 § 70 et
+    aide-mémoire de la brochure 2024 (impots.gouv.fr, ir_2024/pdf_som/aide_memoire.pdf, p. 53, colonne 2020). Copie archivée acceptée à trois conditions : (1) l''URL garde l''horodatage de
+    l''instantané et le registre garde le SHA-256 ; (2) le fichier est archivé localement avec son empreinte (data-engineer, validation/donnees/2020 ou data/cache) ; (3) chaque valeur est
+    recoupée par une source DGFiP en ligne (BOFiP daté ou aide-mémoire de la brochure 2024).'
   auteurs: DGFiP
   annee: 2021
 - id: dgfip-brochure-ir-2021-pensions
   titre: 'Brochure pratique impôt sur le revenu 2021 (revenus 2020), chapitre « Pensions, retraites et rentes viagères », pages 119 à 124 (copie archivée)'
   url: http://web.archive.org/web/20220302052102/https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2021/pdf_som/07-pensions_119a124.pdf
   type: rapport
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Ouvert le 2026-12-14 par eco-fiscalite (tâche J1-IR2020-2) ; à vérifier par verificateur-sources. URL d''origine en 404 ; copie de la Wayback Machine, SHA-256
-    701599b8c489929f6ee2bd28d55badd59b70dd8b32aded049de75e20f254073a. p. 121 : abattement de 10 % au minimum de 394 € par titulaire de pensions, au plus 3 858 € par foyer.'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-14'
+  note: 'Copie de la Wayback Machine téléchargée à nouveau le 2026-12-14 par verificateur-sources (tâche J1-V1) : SHA-256 recalculé identique à celui d''eco-fiscalite ; métadonnées du PDF (InDesign,
+    création le 16/03/2021) cohérentes avec la brochure 2021 de la DGFiP. SHA-256 701599b8c489929f6ee2bd28d55badd59b70dd8b32aded049de75e20f254073a (p. 119 à 124). p. 121 : abattement de 10 %, au
+    minimum 394 € pour chacun des titulaires de pensions, au plus 3 858 € par foyer. Recoupé en ligne : aide-mémoire de la brochure 2024 (impots.gouv.fr, ir_2024/pdf_som/aide_memoire.pdf,
+    SHA-256 f5ce5a0751c48702ad742fceb33ff89fcaa4ad52250b0d684bb00dfb67ae7f8d, p. 53, colonne 2020 : 394 et 3 858 €). Copie archivée acceptée à trois conditions : (1) l''URL garde l''horodatage
+    de l''instantané et le registre garde le SHA-256 ; (2) le fichier est archivé localement avec son empreinte (data-engineer, validation/donnees/2020 ou data/cache) ; (3) chaque valeur est
+    recoupée par une source DGFiP en ligne (BOFiP daté ou aide-mémoire de la brochure 2024).'
   auteurs: DGFiP
   annee: 2021
 - id: dgfip-brochure-ir-2021-aide-memoire
   titre: 'Brochure pratique impôt sur le revenu 2021, aide-mémoire des années non prescrites (montants 2017 à 2020), pages 55 à 66 (copie archivée)'
   url: http://web.archive.org/web/20220308060031/https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2021/pdf_som/aide_memoire.pdf
   type: rapport
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Ouvert le 2026-12-14 par eco-fiscalite (tâche J1-IR2020-2) ; à vérifier par verificateur-sources. URL d''origine en 404 ; copie de la Wayback Machine, SHA-256
-    cfd4b2add4e8f9ce5c277c6be2b4501bc9253da76d8610b23b124f80eaf8aa0b. p. 55 (colonnes 2017 à 2020) : plafonds du quotient familial 1 570, 3 704, 938 € ; réductions complémentaires 1 565 et 1 748 € ;
-    déduction de 10 % 442 / 12 652 € ; pensions 394 / 3 858 €. p. 65 : abattement des personnes âgées 15 340 / 2 448 €, 24 690 / 1 224 € ; outre-mer 2 450 et 4 050 € ; décote (note 6 : 779 € ou
-    1 289 € et 45,25 % ; notes 3 à 5 : 3/4 pour 2017 à 2019).'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-14'
+  note: 'Copie de la Wayback Machine téléchargée à nouveau le 2026-12-14 par verificateur-sources (tâche J1-V1) : SHA-256 recalculé identique à celui d''eco-fiscalite ; métadonnées du PDF (InDesign,
+    création le 16/03/2021) cohérentes avec la brochure 2021 de la DGFiP. SHA-256 cfd4b2add4e8f9ce5c277c6be2b4501bc9253da76d8610b23b124f80eaf8aa0b (13 pages, p. 55 à 67). p. 55, colonne 2020 : 1
+    570, 3 704, 938 € ; 1 565 et 1 748 € ; 442 / 12 652 € ; 394 / 3 858 € ; colonnes 2019 : 1 567, 3 697, 936, 441, 12 627, 393, 3 850. p. 65 : 15 340 / 2 448 €, 24 690 / 1 224 € ; outre-mer 2
+    450 et 4 050 € (2018 à 2020) ; note 6 : décote 779 € ou 1 289 € et 45,25 % ; notes 3 à 5 : 3/4 de 2017 à 2019. Copie DGFiP en ligne trouvée : aide-mémoire de la brochure 2024
+    (https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2024/pdf_som/aide_memoire.pdf, SHA-256 f5ce5a0751c48702ad742fceb33ff89fcaa4ad52250b0d684bb00dfb67ae7f8d, colonnes 2020 à
+    2023), p. 53 et p. 64 : mêmes valeurs 2020 pour les plafonds du quotient familial, les abattements de 10 %, l''abattement des personnes âgées, l''outre-mer (30 % et 40 %, 2 450 et 4 050 €)
+    et la décote (779 / 1 289 €, 45,25 %). Entrée à créer pour cette copie en ligne ; elle sera retirée à son tour quand 2020 sera prescrit : à archiver. Copie archivée acceptée à trois
+    conditions : (1) l''URL garde l''horodatage de l''instantané et le registre garde le SHA-256 ; (2) le fichier est archivé localement avec son empreinte (data-engineer,
+    validation/donnees/2020 ou data/cache) ; (3) chaque valeur est recoupée par une source DGFiP en ligne (BOFiP daté ou aide-mémoire de la brochure 2024).'
   auteurs: DGFiP
   annee: 2021
 - id: dgfip-brochure-ir-2021-nouveautes
   titre: 'Brochure pratique impôt sur le revenu 2021 (revenus 2020), « Principales nouveautés », pages 47 à 54 (copie archivée)'
   url: http://web.archive.org/web/20220302052309/https://www.impots.gouv.fr/www2/fichiers/documentation/brochure/ir_2021/pdf_som/nouveautes.pdf
   type: rapport
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Ouvert le 2026-12-14 par eco-fiscalite (tâche J1-IR2020-2) ; à vérifier par verificateur-sources. URL d''origine en 404 ; copie de la Wayback Machine, SHA-256
-    7234f75b770b0183c3d3f99fbaf4536fcec3240a20f18e7c7c5f285af32fa168. p. 47 : taux de 14 % ramené à 11 %, décote modifiée, réduction d''impôt sous condition de revenu supprimée (LF 2020) ; heures
-    supplémentaires du 16/03 au 10/07/2020 exonérées dans la limite de 7 500 € (2e LFR 2020, art. 4) ; prime exceptionnelle de pouvoir d''achat ; majoration des revenus non adhérents à un CGA fixée
-    à 20 % pour les revenus 2020 (LF 2021, art. 34).'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-14'
+  note: 'Copie de la Wayback Machine téléchargée à nouveau le 2026-12-14 par verificateur-sources (tâche J1-V1) : SHA-256 recalculé identique à celui d''eco-fiscalite ; métadonnées du PDF (InDesign,
+    création le 16/03/2021) cohérentes avec la brochure 2021 de la DGFiP. SHA-256 7234f75b770b0183c3d3f99fbaf4536fcec3240a20f18e7c7c5f285af32fa168 (p. 47 à 54). p. 47 : tranches modifiées, taux
+    de 14 % ramené à 11 %, décote modifiée, réduction d''impôt sous condition de revenu supprimée (« elle est intégrée dans le barème », LF 2020) ; heures supplémentaires du 16/03 au 10/07/2020
+    exonérées dans la limite de 7 500 € (2e LFR 2020, art. 4) ; prime exceptionnelle de pouvoir d''achat ; majoration pour non-adhésion à un CGA de 20 % pour les revenus 2020 (LF 2021, art. 34).
+    Copie archivée acceptée à trois conditions : (1) l''URL garde l''horodatage de l''instantané et le registre garde le SHA-256 ; (2) le fichier est archivé localement avec son empreinte
+    (data-engineer, validation/donnees/2020 ou data/cache) ; (3) chaque valeur est recoupée par une source DGFiP en ligne (BOFiP daté ou aide-mémoire de la brochure 2024).'
   auteurs: DGFiP
   annee: 2021
 - id: lfi-2021-art-2
@@ -1504,8 +1567,9 @@
   statut: a_verifier
   verifie_par: null
   verifie_le: null
-  note: 'Non ouvert par eco-fiscalite (tâche J1-IR2020-2, 2026-12-14) : Légifrance répond 403 avec une page de défi Cloudflare ; rien n''a été contourné. L''URL du registre est la page d''accueil :
-    identifiant JORFTEXT à relever à la main. Référence et taux d''indexation vérifiés indirectement sur bofip-boi-ir-liq-20-10-2021 (remarque du § 40). Valeurs à relever : annexe
+  note: 'Non ouvert par eco-fiscalite ni par verificateur-sources (tâches J1-IR2020-2 et J1-V1, 2026-12-14) : Légifrance répond 403 avec une page de défi Cloudflare ; rien n''a été contourné. L''URL
+    du registre est la page d''accueil : identifiant JORFTEXT à relever à la main (liste des relevés pour l''humain). Référence et taux d''indexation (0,2 %) confirmés indirectement par
+    bofip-boi-ir-liq-20-10-2021 (remarque du § 40, verifiee) ; montants confirmés par les BOI datés du 30/03/2021 (verifiee). Valeurs à relever : annexe
     docs/mecanismes/annexes/FIS-001-millesime-2020.md, § 6.'
   auteurs: Parlement
   annee: 2020
@@ -1516,8 +1580,9 @@
   statut: a_verifier
   verifie_par: null
   verifie_le: null
-  note: 'Non ouvert par eco-fiscalite (tâche J1-IR2020-2, 2026-12-14) : Légifrance refuse l''accès automatisé ; rien n''a été contourné. Identifiant JORFTEXT à relever. Contenu cité d''après
-    bofip-boi-ir-liq-20-20-30-2020 (remarques des § 40 et § 80 : I, 3°, b, deuxième et troisième alinéas) et dgfip-brochure-ir-2021-nouveautes, p. 47.'
+  note: 'Non ouvert par eco-fiscalite ni par verificateur-sources (tâches J1-IR2020-2 et J1-V1, 2026-12-14) : Légifrance refuse l''accès automatisé ; rien n''a été contourné. Identifiant JORFTEXT à
+    relever à la main. Contenu (I, 3°, b, deuxième alinéa : décote 777 / 1 286 € et 45,25 % ; troisième alinéa : abrogation de la réduction de 20 % à partir des revenus 2020) confirmé
+    indirectement par bofip-boi-ir-liq-20-20-30-2020 (remarques des § 40 et § 80, verifiee) et dgfip-brochure-ir-2021-nouveautes, p. 47 (verifiee).'
   auteurs: Parlement
   annee: 2019
 - id: brender-drazen-2008
@@ -1527,48 +1592,69 @@
   statut: a_verifier
   verifie_par: null
   verifie_le: null
-  note: 'American Economic Review 98(5), p. 2203-2220. Non ouvert par politologue (tâche J1-B1, essai 2) ; référence citée par neutralite (revue des fiches POL, P1), DOI relevé sur les notices RePEc. D''après le
-    résumé des notices : dans les pays développés et les démocraties anciennes, les déficits réduisent la probabilité de réélection. Borne haute candidate du solde perçu (politique.opinion.perception_solde).'
+  note: 'American Economic Review 98(5), p. 2203-2220. Ouvert par verificateur-sources, 2026-12-14 (tâche J1-V1) : le texte de l''AER (PDF de l''AEA) et le document de travail NBER 11862 répondent
+    403 ; page de l''AEA lue (résumé) : aucun groupe de pays où les déficits aident à la réélection ; dans les pays développés et les démocraties anciennes, les déficits de l''année électorale
+    ou du mandat réduisent la probabilité de réélection. Texte intégral lu dans la version de travail d''août 2006 (Foerder Institute, Tel Aviv, n° 13-2006, copie AgEcon Search, SHA-256
+    e2d5c76d11aaae74f9c71251c33af4287435372195b388c735c9c47dff214bb9) : p. 15 et tableau 5, + 1 point de solde de l''administration centrale rapporté au PIB sur le mandat = + 3 à 4,5 points de
+    probabilité de réélection dans les pays développés ou démocraties anciennes, + 7 à 9 points en année électorale ; conclusion identique. Ce que POL-001 lui fait dire (sanction des déficits,
+    borne haute de α) est conforme au résumé et à la version de travail, mais la version publiée n''est pas ouverte : statut a_verifier. Les grandeurs de 2006 ne valent pas pour l''AER sans
+    relecture ; une entrée distincte pour la version de travail permettrait de la citer. Ordre de grandeur en probabilité de réélection, non en perte perçue par foyer : sa conversion en α serait
+    une hypothèse de jeu.'
   auteurs: Brender, Drazen
   annee: 2008
 - id: alesina-perotti-tavares-1998
   titre: The Political Economy of Fiscal Adjustments
   url: https://www.brookings.edu/wp-content/uploads/1998/01/1998a_bpea_alesina_perotti_tavares_obstfeld_eichengreen.pdf
   type: article
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Brookings Papers on Economic Activity 1998(1), p. 197-266 selon la notice de Harvard (197-248 selon le NBER : à trancher). Non ouvert par politologue (tâche J1-B1, essai 2) ; référence citée par neutralite
-    (P1). Ordre des auteurs différent selon les notices. Coût électoral des consolidations budgétaires, pour la fourchette du solde perçu.'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-14'
+  note: 'Brookings Papers on Economic Activity 1998(1). Ouvert par verificateur-sources, 2026-12-14 (tâche J1-V1) : PDF de Brookings (SHA-256
+    fd02379c8780d431399e26436410a18529ceaf960f7a7244542a27fbd4648069, 70 pages). Ordre des auteurs sur l''article : Alesina, Perotti, Tavares. Pagination : article p. 197-248 (pagination du
+    NBER), commentaires d''Obstfeld et d''Eichengreen et discussion générale p. 249-266 (d''où 197-266 chez Harvard) : citer 197-248. Contenu, p. 198-199 : sur 19 pays de l''OCDE, les
+    gouvernements qui réduisent le déficit ne sont pas plus souvent remplacés et leur popularité ne baisse pas juste après l''ajustement (« a loud no ») ; aucune preuve qu''une politique
+    budgétaire plus lâche allonge la durée au pouvoir ; les auteurs penchent pour des électeurs eux-mêmes prudents en matière budgétaire. Écart avec la note de politologue (« coût électoral des
+    consolidations ») : la source conclut à l''absence de coût, pas à un coût. Pour POL-001 : appui de α ≥ 0 (la réduction du déficit n''est pas perçue comme une perte nette), sans valeur
+    chiffrée de α.'
   auteurs: Alesina, Perotti, Tavares
   annee: 1998
 - id: bansak-bechtel-margalit-2021
   titre: 'Why Austerity? The Mass Politics of a Contested Policy'
   url: https://doi.org/10.1017/S0003055420001136
   type: article
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'American Political Science Review 115(2), p. 486-505. Non ouvert par politologue (tâche J1-B1, essai 2) ; référence citée par neutralite (P1), DOI relevé sur les notices. D''après le résumé des notices :
-    dans cinq pays européens, une majorité d''électeurs préfère la consolidation en principe, selon sa composition (dépenses ou impôts) et les partis qui la portent.'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-14'
+  note: 'American Political Science Review 115(2), mai 2021, p. 486-505. Texte intégral en accès ouvert lu par verificateur-sources, 2026-12-14 (tâche J1-V1) : sur Cambridge Core. Enquête en ligne de
+    mai 2015 en France, Grèce, Italie, Espagne et Royaume-Uni (N total = 14 800) : dans les cinq pays, une majorité préfère l''austérité à la relance comme réponse générale à la crise (figure 1
+    ; France N = 3 886) ; seconde enquête en Italie et en Espagne (janvier 2019, expérience conjointe) : le soutien dépend fortement de la composition des paquets (coupes et hausses d''impôts)
+    et des partis qui les portent (figure 4). Conforme à la note de politologue. Pour POL-001 : préférence déclarée en enquête, pas un effet mesuré sur le vote ni une perte perçue par foyer ;
+    elle appuie α ≥ 0 en principe, sans valeur de α.'
   auteurs: Bansak, Bechtel, Margalit
   annee: 2021
 - id: parlgov
   titre: 'ParlGov : parliaments and governments database (familles de partis)'
   url: https://www.parlgov.org/
   type: donnees
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Non ouvert par politologue (tâche J1-B1, essai 2). Classification externe des partis par famille, critère unique de POL-003 (réserve S1) : à relever pour chaque parti de l''annexe de POL-003,
-    avec la version de la base et la date ; couverture du parti créé en 2024 à vérifier. Licence à relever par conformite.'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-14'
+  note: 'Ouvert par verificateur-sources, 2026-12-14 (tâche J1-V1) : table des partis de la version de développement (https://www.parlgov.org/data/parlgov-development_csv-utf-8/view_party.csv,
+    téléchargée le 2026-12-14, SHA-256 df757e62f647a1b0a9366236dfe835a1e607888229f7e0a58d919093e4cd520d ; numéro de version non affiché). Familles des partis de l''annexe de POL-003 : RN
+    (party_id 270) Right-wing ; Renaissance (2643) Liberal ; LFI (2644) Communist/Socialist ; PS (1539) Social democracy ; LR (658, UMP|LR) Conservative ; Écologistes (2813 « Parti écologiste »,
+    et 873 Les Verts) Green/Ecologist ; Horizons (2857) Liberal ; PCF (686) Communist/Socialist ; Mouvement démocrate (509, entrée commune UDF|MD) Conservative. Union des droites pour la
+    République (2024) : absente de la table. Écart avec l''annexe de POL-003 : le MoDem y est noté « libéraux » d''après ParlGov, alors que ParlGov le classe Conservative ; la règle 1 le
+    placerait hors de centre_liberal (décision de politologue et de neutralite). Licence à relever par conformite.'
   auteurs: Döring, Manow et al.
 - id: ches-chapel-hill-expert-survey
   titre: Chapel Hill Expert Survey (familles idéologiques des partis)
   url: https://www.chesdata.eu/
   type: donnees
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Non ouvert par politologue (tâche J1-B1, essai 2). Classification de repli de POL-003 (règle 1) quand ParlGov ne couvre pas un parti ; vague la plus récente à relever. Licence à relever par conformite.'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-14'
+  note: 'Ouvert par verificateur-sources, 2026-12-14 (tâche J1-V1) : vague CHES-Europe 2024 (CHES_2024_final_v2.csv, https://github.com/chesdata/chesdata.github.io/releases/download/ches-europe/,
+    SHA-256 1c1ec0532afa2a0a13317122cbbe40eb9ff35425191892d1fff24fbef6acc6a8 ; codebook CHES.2024.Codebook.pdf, SHA-256 20b46e1b25f3b43473f979ad9abe1f4f0ae1fa3f6ee5ab3e55b5df53839fc0f5, codes de
+    famille 1 à 11). Dix partis français : PCF (601) et FI (627) Radical Left ; PS (602) Socialist ; LE/EELV (605) Green ; LR (609) Conservatives ; RN (610) et REC (630) Radical Right ; MoDem
+    (613), RE (626) et Horizons (631) Liberal. UDR absente : ni ParlGov ni CHES ne couvrent ce parti, la règle 2 de POL-003 (orientation déclarée) s''applique. Licence à relever par conformite.'
   auteurs: Chapel Hill Expert Survey

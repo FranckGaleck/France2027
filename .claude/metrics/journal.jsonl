@@ -78,3 +78,4 @@
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-N-PDX+POL2", "agent": "neutralite", "version": "1", "modele": "opus", "domaine": "conseil", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-B1c", "agent": "politologue", "version": "1", "modele": "opus", "domaine": "politique", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-DJ-PDX", "agent": "directeur-jeu", "version": "1", "modele": "opus", "domaine": "direction-jeu", "essais": 2, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-V1", "agent": "verificateur-sources", "version": "1", "modele": "sonnet", "domaine": "sources", "essais": 1, "verdict": "approuve"}
