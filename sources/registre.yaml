@@ -965,8 +965,8 @@
     renforcé 3,7 Md€ (égaux à 0,1 Md€ près aux cases 2DC, 2TR, 3VG, 3UA de la déclaration n° 2042 de 2020). p. 3-4, tableau 1 : distribution par montants déclarés. p. 7, graphique 4, « Part des revenus
     du capital éligibles au PFU dans le revenu total au sein des 1 % des foyers les plus aisés » : foyers classés selon le RFR par part, chaque groupe contenant le même nombre de parts fiscales ; lecture :
     « en 2020, les revenus du capital éligibles au PFU représentent 54 % du revenu des 0,1 % des foyers les plus aisés » ; texte : entre 7 % et 25 % pour les autres fractiles du 1 %. Valeurs des fractiles
-    et des années 2017 à 2019 lues sur le graphique (précision d''environ 0,5 point) : voir validation/preenregistrement/IR-REC-sommet.md. Grandeur de revenu, non d''impôt. Licence non relevée (à
-    faire par conformite avant toute copie dans validation/donnees/ au-delà des valeurs citées).'
+    et des années 2017 à 2019 lues sur le graphique (précision d''environ 0,5 point) : voir validation/preenregistrement/IR-REC-sommet.md. Grandeur de revenu, non d''impôt. Licence (conformite, 2026-12-14) : Licence Ouverte Etalab 2.0 selon les mentions légales de https://www.strategie-plan.gouv.fr/mentions-legales ; mention de la source et de la date ; OK sous conditions pour copier
+    quelques valeurs avec provenance, sans graphique ni texte ; voir docs/licenses.md.'
 - id: france-strategie-fiscalite-capital-3e-rapport-2021
   titre: 'Comité d''évaluation des réformes de la fiscalité du capital, troisième rapport (France Stratégie, octobre 2021)'
   url: https://www.vie-publique.fr/files/rapport/pdf/281944.pdf
@@ -980,4 +980,18 @@
     du PDF), graphique 9, « Part des revenus du capital dans le revenu total depuis 2017 », de D1 à > 99,9, années 2017 à 2019 ; note : « la part des revenus du capital est calculée en rapportant au
     revenu fiscal de référence les revenus du capital taxables au PFU (dividendes, plus-values mobilières et intérêts) » ; texte : « En 2018 et en 2019 les revenus du capital taxables au PFU représentent
     plus de 55 % du revenu fiscal de référence des 0,1 % les plus aisés, contre 45 % en 2017 » ; part stable depuis 2017 sous la médiane du 1 %. Source : fichiers POTE de la DGFiP. Sert à fixer le
-    dénominateur (RFR) du contrôle du sommet d''IR-REC. Licence non relevée.'
+    dénominateur (RFR) du contrôle du sommet d''IR-REC. Licence (conformite, 2026-12-14) : publication de France Stratégie (Licence Ouverte 2.0 sur son site) ; la copie vie-publique.fr (DILA) n''a pas pu être lue (page de réutilisation protégée) ;
+    OK sous conditions pour quelques valeurs avec provenance (citer l''URL officielle et la copie DILA), sans graphique ni texte ; voir docs/licenses.md.'
+- id: ofce-aurissergues-2025-revisions
+  titre: L'économie française va mieux qu'on ne le pensait (billet de blog de l'OFCE, 24 novembre 2025)
+  url: https://ife.eco/ofce/blog2024/fr/2025/20251124_EA/index.html
+  type: article
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Citée par la fiche JEU-001 (sens et ampleur des révisions de la croissance annuelle du PIB entre première estimation et compte définitif). Adresse d''origine https://ofce.sciences-po.fr/blog2024/fr/2025/20251124_EA/index.html,
+    redirigée (301) vers ife.eco. Lecture automatique par econometre le 2026-12-14, à vérifier par verificateur-sources : graphique 3 « Historique des révisions des taux de croissance du PIB » (depuis 2001) ; 16 révisions
+    à la hausse contre 6 à la baisse, 2023 exclue (compte semi-définitif seulement) ; « La révision moyenne est de 0,2 point de pourcentage à la hausse » (biais moyen, pas la dispersion). Porte sur la croissance annuelle,
+    pas trimestrielle. Version PDF : https://ofce.sciences-po.fr/blog2024/fr/2025/20251124_EA/post_revisions.fr.pdf.'
+  auteurs: Aurissergues (OFCE)
+  annee: 2025
