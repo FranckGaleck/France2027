@@ -279,6 +279,158 @@
      "registre": "dgfip-ir-declarations-2042-nat"
     }
    ]
+  },
+  {
+   "id": "insee_bdm",
+   "titre": "Banque de données macro-économiques de l'Insee : comptes trimestriels (base 2020), dette des APU, chômage, prix, emploi salarié régional",
+   "editeur": "Insee",
+   "page": "https://www.insee.fr/fr/information/2868055",
+   "licence": "Licence Ouverte 2.0 (conditions générales de l'Insee, https://www.insee.fr/fr/information/2008466)",
+   "mention": "Source : Insee, comptes nationaux trimestriels (base 2020), dette trimestrielle des administrations publiques, enquête Emploi, indice des prix à la consommation, estimations d'emploi",
+   "registre": "insee-bdm-cnt-2020",
+   "millesime": "BDM de l'Insee, comptes trimestriels base 2020 (versions du manifeste)",
+   "description": "Séries trimestrielles nationales (PIB et ses emplois, comptes des secteurs institutionnels, comptes de branches, dette de Maastricht, taux de chômage BIT, IPC) et emploi salarié par région et branche.",
+   "utilise_pour": [
+    "Comptes de départ du cœur macro (macro.json) : PIB, emplois, comptes des quatre secteurs, recettes et dépenses des administrations, dette, emploi, chômage, prix",
+    "Historique initial des variables publiées et dix branches d'affichage",
+    "Paquet de validation de 2012 (épisode CICE)"
+   ],
+   "fichiers": [
+    {
+     "chemin": "chomage_ipc.xml",
+     "url": "https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/001688527+011814630",
+     "sha256": "46d9bf170a3f3ee9a64abb1bd7f756aae4f60f7a636ba97ebb05149c7a30472d",
+     "octets": 61088,
+     "recupere_le": "2026-12-14T20:54:16+00:00",
+     "empreinte_contenu": "6fe90452f3e8937490872200649c2a7464975fe12b9a2a0ef5aef4c332f00fff",
+     "registre": "insee-bdm-emploi-chomage-ipc"
+    },
+    {
+     "chemin": "cnt_branches.xml",
+     "url": "https://bdm.insee.fr/series/sdmx/data/CNT-2020-CB?startPeriod=2009",
+     "sha256": "95a559b70fe1863735343841a42d60f88e81134196044d8361467d3fb3b933f0",
+     "octets": 4296058,
+     "recupere_le": "2026-12-14T20:54:10+00:00",
+     "empreinte_contenu": "5ffdaa80d7a4929e7a5078139b1412d5da5c30a14d701e3786ffc6f9ca3e0169",
+     "registre": "insee-bdm-cnt-2020"
+    },
+    {
+     "chemin": "cnt_pib.xml",
+     "url": "https://bdm.insee.fr/series/sdmx/data/CNT-2020-PIB-EQB-RF?startPeriod=2009",
+     "sha256": "6ddabcad7ee2816e89d42ba20c06ba8a8e1eaa13d82090c3bf624b531fa2cb71",
+     "octets": 492827,
+     "recupere_le": "2026-12-14T20:54:03+00:00",
+     "empreinte_contenu": "7f408cc030c7aad287f30ea3896a7adf1c3f02ef53680102ec35e2548988d8b4",
+     "registre": "insee-bdm-cnt-2020"
+    },
+    {
+     "chemin": "cnt_secteurs.xml",
+     "url": "https://bdm.insee.fr/series/sdmx/data/CNT-2020-CSI?startPeriod=2009",
+     "sha256": "5ad78d2ae712730355bf4d0b8b46c3e97f4bd32d68fff456629075642f720612",
+     "octets": 2365056,
+     "recupere_le": "2026-12-14T20:54:05+00:00",
+     "empreinte_contenu": "2f07cc264d03aadc325b1080414298ae4a653bb86b17e88f6df07b0d674b9cb1",
+     "registre": "insee-bdm-cnt-2020"
+    },
+    {
+     "chemin": "dette_apu.xml",
+     "url": "https://bdm.insee.fr/series/sdmx/data/DETTE-TRIM-APU-2020?startPeriod=2009",
+     "sha256": "65c9533398eaa6f2480141a93aaaf6ef5a8057365867816caa68b521907076ca",
+     "octets": 144309,
+     "recupere_le": "2026-12-14T20:54:10+00:00",
+     "empreinte_contenu": "9edb26f84a359f083350fdeb38c918460482668986df9e7c273b6051eb921362",
+     "registre": "insee-bdm-dette-trim-apu-2020"
+    },
+    {
+     "chemin": "emploi_regional.xml",
+     "url": "https://bdm.insee.fr/series/sdmx/data/TCRED-EMPLOI-SALARIE-TRIM?startPeriod=2011",
+     "sha256": "f40f00999739fe63f8c806f4d85c4e38ecb8c519c8ffc9349b859e4f07782e67",
+     "octets": 8905189,
+     "recupere_le": "2026-12-14T20:54:15+00:00",
+     "empreinte_contenu": "3eac42aec5131d2c5c8ae5903e29b0c88da1da5fc4374cce4fad8cb51e237487",
+     "registre": "insee-bdm-emploi-chomage-ipc"
+    }
+   ]
+  },
+  {
+   "id": "insee_comptes",
+   "titre": "Insee : comptes de patrimoine (tableau 8.200), projection de population active 2022-2070, structure des dépenses par décile (Budget de famille 2017, TF206)",
+   "editeur": "Insee",
+   "page": "https://www.insee.fr/fr/statistiques/8988859",
+   "licence": "Licence Ouverte 2.0 (conditions générales de l'Insee, https://www.insee.fr/fr/information/2008466)",
+   "mention": "Source : Insee, comptes nationaux annuels (base 2020), projections de population active 2022-2070, enquête Budget de famille 2017",
+   "registre": "insee-cna-2020-patrimoine-t8200",
+   "millesime": "Comptes de patrimoine 2025 (base 2020) ; projection de population active 2022 ; Budget de famille 2017",
+   "description": "Patrimoine financier net des secteurs institutionnels en fin d'année (2012 et 2025), population active projetée en moyenne annuelle, coefficients budgétaires par décile de niveau de vie.",
+   "utilise_pour": [
+    "Patrimoine financier net de départ des quatre secteurs (macro.json)",
+    "Scénario de population active (macro.json, scenario_exogene)",
+    "Parts de l'énergie dans la consommation par segment (macro.json, segments)"
+   ],
+   "fichiers": [
+    {
+     "chemin": "ECRT2022_EC1.xlsx",
+     "url": "https://www.insee.fr/fr/statistiques/fichier/6453758/ECRT2022_EC1.xlsx",
+     "sha256": "670e599b7724761622fb1150eb8c8df6a761ec16c4b5ba459b0749267bd1de01",
+     "octets": 46083,
+     "recupere_le": "2026-12-14T20:54:19+00:00",
+     "registre": "insee-projection-population-active-2022"
+    },
+    {
+     "chemin": "TF206.csv",
+     "url": "https://www.insee.fr/fr/statistiques/fichier/4648335/TF206.csv",
+     "sha256": "a90587abe7da57949b503bf2cda5ee2afc27870fd23461df5bafec0d7f05ce7a",
+     "octets": 7591,
+     "recupere_le": "2026-12-14T20:54:19+00:00",
+     "registre": "insee-budget-famille-2017-tf206"
+    },
+    {
+     "chemin": "T_8200_1959_2019_fr.zip",
+     "url": "https://www.insee.fr/fr/statistiques/fichier/8988859/T_8200_1959_2019_fr.zip",
+     "sha256": "8a2ba41097266a0436c0d5c3b32d786f375d8c3181786d4536f8dfadc75b2a3d",
+     "octets": 770570,
+     "recupere_le": "2026-12-14T20:54:18+00:00",
+     "registre": "insee-cna-2020-patrimoine-t8200"
+    },
+    {
+     "chemin": "T_8200_2025_fr.xlsx",
+     "url": "https://www.insee.fr/fr/statistiques/fichier/8988859/T_8200_2025_fr.xlsx",
+     "sha256": "d289d4c8c46a7acb30c6b0980d7fc2044b691e182c8d7d28a8e40fd57eb61b13",
+     "octets": 14897,
+     "recupere_le": "2026-12-14T20:54:18+00:00",
+     "registre": "insee-cna-2020-patrimoine-t8200"
+    }
+   ]
+  },
+  {
+   "id": "bce_irs",
+   "titre": "Taux d'intérêt à long terme harmonisés (10 ans), France et Allemagne, moyennes mensuelles (BCE, IRS)",
+   "editeur": "Banque centrale européenne",
+   "page": "https://data.ecb.europa.eu/data/datasets/IRS",
+   "licence": "Réutilisation libre sous les conditions de la BCE (citer la source, reproduire fidèlement, signaler les transformations) : https://www.ecb.europa.eu/services/disclaimer/html/index.en.html",
+   "mention": "Source : Banque centrale européenne, taux d'intérêt à long terme (IRS) ; moyennes trimestrielles calculées par France2027",
+   "registre": "bce-irs-taux-longs-fr-de-2009",
+   "millesime": "IRS de la BCE, 2009-01 à 2026-11",
+   "description": "Rendement des emprunts d'État à 10 ans, France et Allemagne, moyenne mensuelle, en pour cent.",
+   "utilise_pour": [
+    "Taux allemand à 10 ans et écart OAT-Bund de départ (macro.json)"
+   ],
+   "fichiers": [
+    {
+     "chemin": "irs_DE.csv",
+     "url": "https://data-api.ecb.europa.eu/service/data/IRS/M.DE.L.L40.CI.0000.EUR.N.Z?startPeriod=2009-01&format=csvdata",
+     "sha256": "ed369331e198791b4a85ab266f538e172b70b0a9a90beaeb4b5197294c40e117",
+     "octets": 77835,
+     "recupere_le": "2026-12-14T20:54:20+00:00"
+    },
+    {
+     "chemin": "irs_FR.csv",
+     "url": "https://data-api.ecb.europa.eu/service/data/IRS/M.FR.L.L40.CI.0000.EUR.N.Z?startPeriod=2009-01&format=csvdata",
+     "sha256": "aab853b4ed744c314e6d90902a16cd2b2809579959b803d86ba1b3c08895eee5",
+     "octets": 77524,
+     "recupere_le": "2026-12-14T20:54:20+00:00"
+    }
+   ]
   }
  ]
 }

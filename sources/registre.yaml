@@ -2333,3 +2333,133 @@
     ASS 1 727, ensemble 31 625 M€ (1,1 % du PIB). Sert au contrôle RDT-MINIMA.'
   auteurs: DREES
   annee: 2025
+- id: insee-bdm-cnt-2020
+  titre: Comptes nationaux trimestriels (base 2020) de l'Insee, flux SDMX de la BDM CNT-2020-PIB-EQB-RF (équilibre du PIB), CNT-2020-CSI (comptes des secteurs institutionnels) et CNT-2020-CB (comptes de branches)
+  url: https://bdm.insee.fr/series/sdmx/data/CNT-2020-CSI?startPeriod=2009
+  type: donnees
+  licence: Licence Ouverte 2.0 (conditions générales de l'Insee, https://www.insee.fr/fr/information/2008466), à confirmer par conformite pour le service SDMX de la BDM
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  auteurs: Insee
+  annee: 2026
+  note: >-
+    Fichiers du pipeline (source insee_bdm), téléchargés le 2026-12-14 par data-engineer (tâche J1-C1-3) : cnt_pib.xml
+    (https://bdm.insee.fr/series/sdmx/data/CNT-2020-PIB-EQB-RF?startPeriod=2009, 492 827 octets, empreinte du contenu
+    7f408cc030c7aad287f30ea3896a7adf1c3f02ef53680102ec35e2548988d8b4), cnt_secteurs.xml (CNT-2020-CSI, 2 365 056
+    octets, empreinte 2f07cc264d03aadc325b1080414298ae4a653bb86b17e88f6df07b0d674b9cb1), cnt_branches.xml (CNT-2020-CB,
+    4 296 058 octets, empreinte 5ffdaa80d7a4929e7a5078139b1412d5da5c30a14d701e3786ffc6f9ca3e0169). Le sha256 des
+    fichiers change à chaque requête (horodatage de l'en-tête SDMX) : l'empreinte du contenu (séries et observations)
+    est celle qui identifie la version. Dernier trimestre publié : 2026T3 (résultats détaillés). Relevés
+    (millions d'euros, CVS-CJO, 2026T3) : PIB en valeur 764 798 (idbank 011794859) ; capacités de financement S11 −95,
+    S12 −3 875, S13 −43 159, S14 41 561, S15 −317, S2 5 885 (somme nulle) ; recettes des APU 398 368, dépenses
+    441 527. Sert à macro.json (cœur macro, A4b point 15) et au paquet de validation de 2012. Page de présentation de la
+    BDM : https://www.insee.fr/fr/information/2868055. À vérifier par verificateur-sources ; licence du service à
+    confirmer par conformite.
+- id: insee-bdm-dette-trim-apu-2020
+  titre: Dette trimestrielle des administrations publiques au sens de Maastricht (base 2020), flux SDMX DETTE-TRIM-APU-2020 de la BDM de l'Insee
+  url: https://bdm.insee.fr/series/sdmx/data/DETTE-TRIM-APU-2020?startPeriod=2009
+  type: donnees
+  licence: Licence Ouverte 2.0 (conditions générales de l'Insee, https://www.insee.fr/fr/information/2008466), à confirmer par conformite pour le service SDMX de la BDM
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  auteurs: Insee
+  annee: 2026
+  note: >-
+    Fichier du pipeline (source insee_bdm) dette_apu.xml, téléchargé le 2026-12-14 par data-engineer (tâche J1-C1-3),
+    144 309 octets, empreinte du contenu 9edb26f84a359f083350fdeb38c918460482668986df9e7c273b6051eb921362. Dernier
+    trimestre publié : 2026T2. Relevés : dette de Maastricht des APU 3 595,5 Md€ (idbank 010777616), 119,0 % du PIB
+    (010777608) ; État 2 942,1 ; ODAC 69,2 ; APUL 274,9 ; ASSO 309,4 Md€. 2012T4 : 1 915,8 Md€, 91,7 % du PIB. À vérifier
+    par verificateur-sources.
+- id: insee-bdm-emploi-chomage-ipc
+  titre: Emploi salarié trimestriel par région et branche (flux TCRED-EMPLOI-SALARIE-TRIM), taux de chômage au sens du BIT (idbank 001688527) et indice des prix à la consommation base 2025 (idbank 011814630), BDM de l'Insee
+  url: https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/001688527+011814630
+  type: donnees
+  licence: Licence Ouverte 2.0 (conditions générales de l'Insee, https://www.insee.fr/fr/information/2008466), à confirmer par conformite pour le service SDMX de la BDM
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  auteurs: Insee
+  annee: 2026
+  note: >-
+    Fichiers du pipeline (source insee_bdm), téléchargés le 2026-12-14 par data-engineer (tâche J1-C1-3) :
+    chomage_ipc.xml (adresse ci-dessus, 61 088 octets, empreinte du contenu
+    6fe90452f3e8937490872200649c2a7464975fe12b9a2a0ef5aef4c332f00fff) et emploi_regional.xml
+    (https://bdm.insee.fr/series/sdmx/data/TCRED-EMPLOI-SALARIE-TRIM?startPeriod=2011, 8 905 189 octets, empreinte
+    3eac42aec5131d2c5c8ae5903e29b0c88da1da5fc4374cce4fad8cb51e237487). Relevés : chômage BIT, France hors Mayotte, CVS,
+    8,2 % en 2026T3 et 10,2 % en 2012T4 ; IPC base 2025, ensemble des ménages, France, 103,46 en octobre 2026 ; emploi
+    salarié en fin de trimestre par région (13 régions métropolitaines, Guadeloupe, Martinique, Guyane, La Réunion ;
+    Mayotte absente) et par branche A17. À vérifier par verificateur-sources.
+- id: insee-cna-2020-patrimoine-t8200
+  titre: Comptes nationaux annuels (base 2020), tableau 8.200, comptes de patrimoine des secteurs institutionnels en fin d'année (2025, et archive 1959-2019)
+  url: https://www.insee.fr/fr/statistiques/fichier/8988859/T_8200_2025_fr.xlsx
+  type: donnees
+  licence: Licence Ouverte 2.0 (conditions générales de l'Insee, https://www.insee.fr/fr/information/2008466)
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  auteurs: Insee
+  annee: 2026
+  note: >-
+    Fichiers du pipeline (source insee_comptes), page https://www.insee.fr/fr/statistiques/8988859 (« Comptes de
+    patrimoine en 2025 »), téléchargés le 2026-12-14 par data-engineer (tâche J1-C1-3) : T_8200_2025_fr.xlsx (14 897
+    octets, sha256 d289d4c8c46a7acb30c6b0980d7fc2044b691e182c8d7d28a8e40fd57eb61b13) et T_8200_1959_2019_fr.zip
+    (https://www.insee.fr/fr/statistiques/fichier/8988859/T_8200_1959_2019_fr.zip, 770 570 octets, sha256
+    8a2ba41097266a0436c0d5c3b32d786f375d8c3181786d4536f8dfadc75b2a3d, membre T_8200_2012.xlsx). Lignes lues : F (total
+    des actifs financiers, total des passifs financiers) et B90, en milliards d'euros. Patrimoine financier net (actifs
+    − passifs) fin 2025 : S11 −2 700,348 ; S12 −605,272 ; S13 −2 134,326 ; S14 5 242,551 ; S15 101,639 ; S2 95,756. Fin
+    2012 : S13 −1 383,534 ; S2 457,437. À vérifier par verificateur-sources.
+- id: insee-projection-population-active-2022
+  titre: Projections de population active 2022-2070, figure 1 (population active observée et projetée en moyenne annuelle, scénario central), Insee
+  url: https://www.insee.fr/fr/statistiques/fichier/6453758/ECRT2022_EC1.xlsx
+  type: donnees
+  licence: Licence Ouverte 2.0 (conditions générales de l'Insee, https://www.insee.fr/fr/information/2008466)
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  auteurs: Insee
+  annee: 2022
+  note: >-
+    Fichier du pipeline (source insee_comptes), page https://www.insee.fr/fr/statistiques/6453758 (« Projections de
+    population active : le nombre d'actifs diminuerait à partir de 2040 »), téléchargé le 2026-12-14 par data-engineer
+    (tâche J1-C1-3), 46 083 octets, sha256 670e599b7724761622fb1150eb8c8df6a761ec16c4b5ba459b0749267bd1de01. Onglet
+    Figure_1, en milliers : population active simulée 30 123,6 en 2027, 30 193,6 en 2030, 30 460,7 en 2040. Exercice
+    antérieur à la réforme des retraites de 2023. Sert au scénario de population active de macro.json (rythme
+    seulement, raccordé au niveau de départ). À vérifier par verificateur-sources.
+- id: insee-budget-famille-2017-tf206
+  titre: Enquête Budget de famille 2017, France hors Mayotte, tableau TF206, structure des dépenses selon le niveau de vie (coefficients budgétaires par décile)
+  url: https://www.insee.fr/fr/statistiques/fichier/4648335/TF206.csv
+  type: donnees
+  licence: Licence Ouverte 2.0 (conditions générales de l'Insee, https://www.insee.fr/fr/information/2008466)
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  auteurs: Insee
+  annee: 2020
+  note: >-
+    Fichier du pipeline (source insee_comptes), page https://www.insee.fr/fr/statistiques/4648335 (« Les dépenses des
+    ménages en France en 2017 »), téléchargé le 2026-12-14 par data-engineer (tâche J1-C1-3), 7 591 octets, sha256
+    a90587abe7da57949b503bf2cda5ee2afc27870fd23461df5bafec0d7f05ce7a. Postes lus : 045 (électricité, gaz et autres
+    combustibles) et 072 (dépenses d'utilisation des véhicules personnels), par décile de niveau de vie (DECUC 1 à 10).
+    Relevés : 045 : 6,0 % au 1er décile, 4,0 % au 10e, 4,9 % pour l'ensemble ; 072 : 5,6 % au 1er décile, 4,7 % au 10e,
+    6,1 % pour l'ensemble. Sert à l'estimation (majorant) de la part de l'énergie fossile par segment, en attente de
+    FIN-001. À vérifier par verificateur-sources.
+- id: bce-irs-taux-longs-fr-de-2009
+  titre: Taux d'intérêt à long terme harmonisés (critère de convergence, 10 ans), France et Allemagne, moyennes mensuelles depuis janvier 2009 (série IRS de la BCE), copie du pipeline
+  url: https://data-api.ecb.europa.eu/service/data/IRS/M.FR.L.L40.CI.0000.EUR.N.Z?startPeriod=2009-01&format=csvdata
+  type: donnees
+  licence: 'Copyright BCE ; réutilisation libre sous 4 conditions (https://www.ecb.europa.eu/services/disclaimer/html/index.en.html) : citer la BCE comme source, reproduire fidèlement, indiquer toute modification, pas de cadrage. Pas la Licence Ouverte. À confirmer par conformite pour les données du portail.'
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  auteurs: Banque centrale européenne
+  annee: 2026
+  note: >-
+    Fichiers du pipeline (source bce_irs), téléchargés le 2026-12-14 par data-engineer (tâche J1-C1-3) : irs_FR.csv
+    (adresse ci-dessus, 77 524 octets, sha256 aab853b4ed744c314e6d90902a16cd2b2809579959b803d86ba1b3c08895eee5) et
+    irs_DE.csv (même adresse avec DE, 77 835 octets, sha256
+    ed369331e198791b4a85ab266f538e172b70b0a9a90beaeb4b5197294c40e117). Mêmes séries que bce-irs-taux-long-terme-fr-de
+    (eco-macro, fenêtre depuis 2023) sur une fenêtre plus longue. Relevés : novembre 2026, France 4,81 %, Allemagne
+    3,293 % ; 2026T3 (moyenne des trois mois) : écart de 0,854 point. Transformation : moyenne trimestrielle et
+    conversion en part. À vérifier par verificateur-sources ; conditions de réutilisation à confirmer par conformite.

@@ -62,6 +62,9 @@ table intermédiaire : nom, type, unité, libellé exact de la source, descripti
 | `dgfip_ircom` | `ircom-2025-revenus-2024.zip` (IRCOM 2025, revenus 2024) | Licence Ouverte (fr-lo) | `dgfip-ircom-2025-revenus-2024` |
 | `dgfip_ir_stats` | 16 classeurs d'impots.gouv.fr : `nid_25518_ir_deciles_rfr_par_part.xlsx` (PAR_003 national, onglet `a2024`), `nid_25519_ir_taux_marginal.xlsx` (onglet `2024`), `nid_25521…25534_ir_deciles_rfr_par_part_<région>.xlsx` (PAR_003 régionaux, onglet `2024`) | Licence Ouverte Etalab 2.0 | une entrée par classeur : `dgfip-ir-deciles-rfr-part`, `dgfip-ir-taux-marginal`, `dgfip-ir-deciles-rfr-part-<région>` (champ `registre` du manifeste) |
 | `dgfip_ir_2042` | `ir-declarations-2042-nat-2024.json` : export JSON de data.economie.gouv.fr, jeu `ir-declarations-2042-nat` filtré sur `annee = 2024` (1 213 cases, mise à jour du 07/04/2026) | Licence Ouverte Etalab 2.0 (clause générale du portail) | `dgfip-ir-declarations-2042-nat` (sha256 de l'export cité dans la note) |
+| `insee_bdm` | 6 réponses SDMX de la BDM de l'Insee (`bdm.insee.fr/series/sdmx/data/`) : `cnt_pib.xml` (`CNT-2020-PIB-EQB-RF`), `cnt_secteurs.xml` (`CNT-2020-CSI`), `cnt_branches.xml` (`CNT-2020-CB`), `dette_apu.xml` (`DETTE-TRIM-APU-2020`), `emploi_regional.xml` (`TCRED-EMPLOI-SALARIE-TRIM`), `chomage_ipc.xml` (idbanks 001688527 et 011814630) ; depuis 2009 (2011 pour l'emploi régional), comptes publiés jusqu'à 2026T3 | Licence Ouverte 2.0 (Insee), à confirmer par conformite pour le service SDMX | `insee-bdm-cnt-2020`, `insee-bdm-dette-trim-apu-2020`, `insee-bdm-emploi-chomage-ipc` (champ `registre` du manifeste) |
+| `insee_comptes` | `T_8200_2025_fr.xlsx` et `T_8200_1959_2019_fr.zip` (comptes de patrimoine, tableau 8.200, base 2020), `ECRT2022_EC1.xlsx` (projection de population active 2022-2070), `TF206.csv` (Budget de famille 2017, coefficients budgétaires par décile) | Licence Ouverte 2.0 (Insee) | `insee-cna-2020-patrimoine-t8200`, `insee-projection-population-active-2022`, `insee-budget-famille-2017-tf206` |
+| `bce_irs` | `irs_FR.csv`, `irs_DE.csv` : taux longs harmonisés à 10 ans (série IRS de la BCE, `M.<pays>.L.L40.CI.0000.EUR.N.Z`), mensuels depuis 2009-01 | Conditions de réutilisation de la BCE (citer, reproduire fidèlement, signaler les modifications), à confirmer par conformite | `bce-irs-taux-longs-fr-de-2009` |
 
 `dgfip_ircom` lit l'intermédiaire de `ign_admin_express` (attribut `after`) pour la table officielle
 départements → régions. Une source qui réunit plusieurs classeurs (`dgfip_ir_stats`) inscrit l'entrée du
@@ -74,6 +77,10 @@ requête, `annee=date'2020'` et `date'2021'` ; empreintes complètes figées dan
 lit pas : ils ne servent qu'au constructeur `ir_rec_sommet` (contrôle de validation), n'ont pas d'intermédiaire et
 ne figurent pas dans l'Almanach, qui ne cite que les fichiers des données du jeu.
 
+Les réponses SDMX de la BDM portent un horodatage (`Prepared`) : leur sha256 change à chaque requête. Le
+manifeste d'`insee_bdm` inscrit donc aussi `empreinte_contenu`, sha256 des séries (attributs triés) et des
+observations ; c'est elle que cite la note du registre. Une valeur absente (`NaN` ou vide) est lue `null`.
+
 ### Constructeurs (`pipeline/build/*.py`)
 
 Chaque module déclare `REQUIRES` (intermédiaires lus), `PRODUCES`, `build()` et
@@ -81,7 +88,8 @@ Chaque module déclare `REQUIRES` (intermédiaires lus), `PRODUCES`, `build()` e
 décrit pour `list` les fichiers versionnés lus par un constructeur sans intermédiaire. Règles du check :
 ne lire que `jeu_dir` (et, s'ils existent, les intermédiaires et le cache, sinon `NOTE`) ; un check qui lève
 compte comme `ECHEC` ; un fichier du jeu absent est un `ECHEC`. Ordre de construction : celui du tableau
-ci-dessous (`population` après `params`, `territoires` et `validation`, dont il lit les sorties).
+ci-dessous (`population` après `params`, `territoires` et `validation`, dont il lit les sorties ; `macro` après
+`population`, dont il lit `menages.json`).
 
 | Constructeur | Écrit | Contrôles principaux |
 | --- | --- | --- |
@@ -91,6 +99,7 @@ ci-dessous (`population` après `params`, `territoires` et `validation`, dont il
 | `validation` | `validation/donnees/*.json` (hors `data/jeu/`), 9 fichiers | voir « Données de validation » : en-tête de provenance, entrées du registre, valeurs de la cible égales à celles relevées dans le registre, sommes des tranches = totaux, cible et témoins dans les fourchettes gelées d'IR-REC, contrôles hors impôt du diagnostic (RFR par part, cases 2042, foyers imposés), à jour avec les intermédiaires, ≤ 80 ko par fichier |
 | `ir_rec_sommet` | `validation/donnees/ir_rec_sommet.json` (hors `data/jeu/`) | voir « `ir_rec_sommet.json` » : provenances (a) à (d) complètes et sous Licence Ouverte 2.0, empreinte citée dans la note du registre (`ALERTE` sinon), série publiée identique au pré-enregistrement, masses en euros entiers, recoupées avec le pré-enregistrement et `decl2042_cases.json`, bloc `preenregistrement` cohérent (`ALERTE` s'il est en attente), à jour avec le cache, ≤ 80 ko |
 | `population` | `menages.json` | voir « `menages.json` » : taille, contrat D15, colonnes de FIS-001 et colonne `segment`, cohérence de la fiche, graine 1, chaque marge d'IR-REC recalculée depuis le fichier dans sa tolérance gelée, segments (partition, recalcul, lisibilité, couverture par R1), chargement par le moteur, RFR et parts identiques à ceux du moteur |
+| `macro` | `macro.json`, `validation/paquets/2012/macro.json`, `validation/paquets/2012/population_ir.json` | voir « Entrées du cœur macro » : format, millésime égal à celui de `menages.json`, `trimestre_depart` égal au calendrier, invariants I2 à I7 sur les comptes de départ, dette sur PIB recalculée égale au ratio publié à 0,15 point, historique (≥ 8 trimestres) et scénario (≥ 52 trimestres) consécutifs, 10 branches dont les parts somment à 1, segments dans l'ordre de `menages.json`, entrées du registre, à jour avec les intermédiaires, ≤ 0,2 Mo par fichier |
 | `almanach` (dernier) | `sources.json` | licence, mention, millésime, entrée du registre, sha256 identiques au manifeste du cache, fichiers = fichiers utilisés, taille ≤ 0,1 Mo |
 
 ## Fichiers du jeu (`data/jeu/`, versionnés)
@@ -101,7 +110,8 @@ ci-dessous (`population` après `params`, `territoires` et `validation`, dont il
 | `params.json` | `params` | 61 ko | 0,5 Mo (avec `rules/`, `events/`, `content/`) | moteur |
 | `territoires.json` | `territoires` | 2 ko | 0,8 Mo | moteur, interface |
 | `carte.json` | `carte` | 212 ko | 1,5 Mo | interface (`dev-carte`) seulement |
-| `sources.json` | `almanach` | 15 ko | 0,1 Mo | interface (Almanach) |
+| `sources.json` | `almanach` | 24 ko | 0,1 Mo | interface (Almanach) |
+| `macro.json` | `macro` | 69 ko | 0,2 Mo (plafond du check) | moteur (à partir de J1-C1), interface (historique) |
 
 Le moteur ne lit que `menages.json`, `params.json` et `territoires.json` (ADR 0003, D11 et D15), reçus en
 octets de l'hôte ; il n'ouvre aucun fichier.
@@ -521,6 +531,84 @@ IRCOM, somme des 11 cases du complément de RFR du J0 = 94 955 813 546 € (vale
 | `libelle` | texte | | `libelle` | libellé publié, espaces réduits |
 | `nombre` | entier | déclarations | `nombre` | déclarations où la case est renseignée ; `null` si absent |
 | `montant` | entier | euros | `montant` | montant déclaré ; pour les cases d'effectifs (enfants 0CF, 0DJ…) un nombre de personnes, pour une case à cocher (2OP) le nombre de cases cochées, selon le libellé ; `null` si absent, jamais zéro |
+
+### `insee_bdm` (BDM de l'Insee, comptes nationaux trimestriels base 2020, dette, emploi, chômage, prix)
+
+Sélection des séries par leurs attributs (`pipeline/build/macro.py`, `Bdm.une`) : une sélection qui ne trouve pas
+exactement une série non arrêtée lève une erreur. Les idbanks utilisés sont cités dans les `sources` de
+`macro.json`.
+
+#### `insee_bdm/series` (2 494 lignes)
+
+| Colonne | Type | Unité | Libellé source | Description |
+| --- | --- | --- | --- | --- |
+| `idbank` | texte |  | IDBANK | Identifiant Insee de la série (10 chiffres). |
+| `fichier` | texte |  |  | Fichier du cache (data/cache/insee_bdm/) qui contient la série. |
+| `flux` | texte |  | (flux SDMX) | Flux de la BDM, ou SERIES_BDM pour une requête par idbank. |
+| `titre` | texte |  | TITLE_FR | Libellé Insee de la série. |
+| `frequence` | texte |  | FREQ | T (trimestrielle), A (annuelle) ou M (mensuelle). |
+| `indicateur` | texte |  | INDICATEUR | Indicateur Insee (par exemple CNT-EQUILIBRE_PIB). |
+| `operation` | texte |  | OPERATION | Opération de comptabilité nationale (SEC 2010), ou null. |
+| `secteur` | texte |  | SECT-INST | Secteur institutionnel (S11…S2 ; S13111, S1313… pour la dette), ou null. |
+| `compte` | texte |  | COMPTE | R (ressource reçue), E (emploi versé), SO (solde), ou null. |
+| `valorisation` | texte |  | VALORISATION | V (prix courants), L (volume chaîné), SO, ou null. |
+| `produit` | texte |  | CNA_PRODUIT | Branche ou agrégat de branches (A17-…, D-CNT…), ou null. |
+| `naf` | texte |  | NAF2 | Branche de l'emploi salarié régional (A17-…, A5-…), ou null. |
+| `instrument` | texte |  | DETTE_MAASTRICHT_INTRUMENTS | Instrument de dette (F, F3…), ou null. |
+| `nature` | texte |  | NATURE | VALEUR_ABSOLUE, TAUX, INDICE… |
+| `correction` | texte |  | CORRECTION | CVS, CVS-CJO ou BRUT. |
+| `unite` | texte |  | UNIT_MEASURE | EUROS, INDIVIDUS, POURCENT… |
+| `puissance` | texte |  | UNIT_MULT | Puissance de 10 de l'unité (6 = millions). |
+| `zone` | texte |  | REF_AREA | FE (France), FR-D976 (France hors Mayotte), R11… (région), D971… |
+| `arretee` | booleen |  | SERIE_ARRETEE | Série arrêtée (plus mise à jour). |
+| `derniere_maj` | texte |  | LAST_UPDATE | Date de dernière mise à jour de la série par l'Insee. |
+
+#### `insee_bdm/observations` (158 034 lignes)
+
+| Colonne | Type | Unité | Libellé source | Description |
+| --- | --- | --- | --- | --- |
+| `idbank` | texte |  | IDBANK | Série. |
+| `periode` | texte |  | TIME_PERIOD | Période : AAAA-Qn, AAAA-MM ou AAAA. |
+| `valeur` | reel | unité et puissance de la série | OBS_VALUE | Valeur publiée, à pleine précision ; null si absente (jamais zéro). |
+
+### `insee_comptes` (comptes de patrimoine, projection de population active, Budget de famille)
+
+#### `insee_comptes/patrimoine` (72 lignes : fins 2012 et 2025, 6 secteurs et S1, F actif, F passif, B90)
+
+| Colonne | Type | Unité | Libellé source | Description |
+| --- | --- | --- | --- | --- |
+| `annee` | entier | année | Année | Fin d'année du compte de patrimoine. |
+| `secteur` | texte |  | REF_SECTOR | Secteur institutionnel (S1, S11… S2). |
+| `code` | texte |  | INSTR_ASSET | F (total des actifs ou des passifs financiers) ou B90. |
+| `cote` | texte |  |  | actif (1re ligne F), passif (2e ligne F) ou solde (B90). |
+| `libelle` | texte |  | Classe d'actifs passifs | Libellé Insee de la ligne. |
+| `valeur_milliards` | reel | milliards d'euros | (cellule) | Encours en fin d'année ; null si la cellule est vide (jamais zéro). |
+
+#### `insee_comptes/population_active` (96 lignes, 1975 à 2070)
+
+| Colonne | Type | Unité | Libellé source | Description |
+| --- | --- | --- | --- | --- |
+| `annee` | entier | année | (1re colonne) | Année. |
+| `observee_milliers` | reel | milliers | Population active observée | Moyenne annuelle ; null après 2021. |
+| `projetee_milliers` | reel | milliers | Population active simulée | Projection 2022-2070, scénario central, moyenne annuelle. |
+
+#### `insee_comptes/budget_famille` (671 lignes : postes × 11 (déciles 1 à 10 et ensemble))
+
+| Colonne | Type | Unité | Libellé source | Description |
+| --- | --- | --- | --- | --- |
+| `poste` | texte |  | NOMENCLATURE2 | Poste Coicop (01 à 12, sous-postes à 3 chiffres, CTOTALE). |
+| `decile` | texte |  | DECUC | Décile de niveau de vie (1 à 10) ou ensemble. |
+| `coefficient` | reel | part | COEFF_BUDG | Coefficient budgétaire publié en %, divisé par 100. |
+
+### `bce_irs` (taux longs harmonisés de la BCE)
+
+#### `bce_irs/taux_longs` (430 lignes)
+
+| Colonne | Type | Unité | Libellé source | Description |
+| --- | --- | --- | --- | --- |
+| `pays` | texte |  | REF_AREA | FR ou DE. |
+| `mois` | texte |  | TIME_PERIOD | Mois (AAAA-MM). |
+| `taux` | reel | part | OBS_VALUE | Taux publié en %, divisé par 100 ; null si absent. |
 
 ### Sources de validation (`SOURCES_VALIDATION`, hors de l'Almanach du jeu)
 
@@ -1072,6 +1160,157 @@ que la fiche `POL-` n'est pas implémentée, cette entrée vaut 0.
 
 **Erreur ajoutée** : `INVARIANT_COMPTABLE` (`{invariant, trimestre, ecart}`), à la suite de `CALCUL_NUMERIQUE`. C'est
 un bogue de modèle, sans repli.
+
+#### `macro.json` tel que construit (J1-C1-3, `data-engineer`)
+
+Le constructeur `macro` (`pipeline/build/macro.py`) lit `insee_bdm`, `insee_comptes`, `bce_irs`,
+`data/jeu/menages.json`, `data/jeu/territoires.json` et `params/jeu/calendrier.yaml`. Il n'a aucune constante
+économique. Les comptes publiés vont jusqu'à 2026T3 : le départ du jeu (2027T1) n'est pas publié.
+
+**Règles de construction**
+
+* Trimestre de base : `trimestre_depart`. Les volumes sont en euros de ce trimestre, donc le volume et la valeur du
+  PIB y sont égaux. Les indices de prix y valent 1.
+* Comptes de départ :
+  * si `trimestre_depart` est publié (paquet 2012), ce sont ses comptes ;
+  * sinon, c'est la moyenne des 4 derniers trimestres publiés, multipliée par
+    `PIB valeur(trimestre_depart) / PIB valeur moyen de ces 4 trimestres`.
+  Tous les flux ont le même facteur, ce qui conserve les identités publiées. Le PIB en volume et son déflateur
+  sont prolongés jusqu'au départ, chacun au rythme moyen géométrique de ses 8 derniers trimestres publiés.
+  Chaque déflateur suit la même règle.
+* Emploi et chômage au départ : derniers trimestres publiés, maintenus. La population active est déduite :
+  `emploi total / (1 − taux de chômage)`. Ainsi, I7 tient avec le taux publié.
+* Dette au départ : dette de Maastricht publiée (2026T2), moins les capacités de financement des APU des
+  trimestres suivants (I6, sans ajustement stock-flux).
+  * `dette` : par sous-secteur de FIN-001 (`apuc` = État + ODAC, `asso`, `apul`), publiés au même trimestre.
+    `ecart_consolidation` est l'écart à la dette consolidée de départ (flux internes et trimestres de raccord),
+    sans répartition inventée.
+* Patrimoines financiers nets : actifs financiers moins passifs financiers du tableau 8.200 à la fin de la dernière
+  année publiée avant le départ (2025 pour le jeu, 2012 pour le paquet). On y ajoute les capacités de
+  financement des trimestres suivants (I3, sans réévaluation).
+* Écarts de publication : les séries sont publiées au million près. L'écart de l'identité du PIB (I4) est porté
+  par `variation_stocks`. L'écart de la somme des capacités de financement (I2) est porté par le reste du monde,
+  et celui de `recettes − dépenses − solde des APU` par `autres_depenses`. Les trois montants sont inscrits dans
+  `comptes_depart.ecarts_publication`. Le check refuse un écart supérieur à 10⁻⁴ du PIB du trimestre.
+* Tous les montants sont en euros entiers. Les invariants sont vérifiés à 10⁻⁹ du PIB nominal du trimestre
+  (A4b, point 17).
+
+**Champs ajoutés au gabarit de l'architecte**
+
+* `dernier_trimestre_publie` : dernier trimestre publié.
+* `unites` : rappel des unités.
+* `comptes_depart`, avec :
+  * `pib_valeur` ;
+  * `demande` : composantes en valeur, dont `variation_stocks` ;
+  * `capacites_financement` des 4 secteurs ;
+  * `ecarts_publication` ;
+  * `administrations` : `recettes` par ligne, avec `autres_recettes` = TOTR − somme des lignes (I5) ;
+    `depenses` par ligne, avec `autres_depenses` ; `total_recettes`, `total_depenses`, `impots_publies` ;
+  * `taux_epargne_menages` : B8G / (B6 + D8) des ménages S14 + S15 ;
+  * `secteurs` : toutes les opérations en euros des comptes trimestriels, clé `<opération>_<compte>`, avec `R`
+    pour reçu, `E` pour versé et `SO` pour solde. Les secteurs sont sommés : ménages = S14 + S15,
+    entreprises = S11 + S12, administrations = S13, reste du monde = S2.
+* `raccords` : les données qui permettent au check de refaire I3 et I6, à savoir la dette publiée, son ratio au
+  PIB publié et les capacités de financement des trimestres de raccord.
+* Dans `historique_initial` et `scenario_exogene`, chaque valeur porte sa propre `nature`.
+* Chaque entrée de `sources` porte `nature` (`observe`, `scenario`, `derive` ou `estime`) et `methode`.
+
+**`etat_depart`**
+
+Liste du brouillon de MAC-001, plus 7 champs :
+* `consommation_apu`, `investissement_apu`, `variation_stocks` : nécessaires à I4 ;
+* `salaire_moyen_public` ;
+* `dette_apu` (total consolidé, à côté de `dette` par sous-secteur) ;
+* `taux_allemand_10_ans`, `prime_de_risque`.
+
+Particularités :
+* les listes de 4 valeurs (PIB, prix, `solde_4_trimestres`) vont de `t0 − 3` à `t0` ;
+* `salaire_moyen` est le salaire brut trimestriel par salarié hors APU ;
+* `taux_apparent` vaut les intérêts versés (D41) sur 4 trimestres, divisés par la dette moyenne des 4 fins de
+  trimestre (définition de FIN-001) ;
+* `solde_4_trimestres` : capacité de financement des APU des 4 derniers trimestres ;
+* `productivite_tendancielle` vaut 1 au départ.
+
+Les noms suivent le brouillon de MAC-001 et, pour la dette, le contrat de FIN-001 (`dette`, `taux_apparent`,
+`solde_4_trimestres`). Le moteur refuse un champ inconnu : la liste est à figer avec `eco-macro` et
+`eco-fiscalite` quand les fiches seront validées.
+
+**Données demandées par les fiches et pas encore fournies** (à construire dans une tâche suivante) :
+
+* MAC-001 :
+  * contenus en importations `μ_k` (tableau entrées-sorties) ;
+  * part des revenus distribués (`AUT`) ;
+  * parts de détention de la dette ;
+  * `ρ^cal`, qui se déduit de `comptes_depart` : `variation_stocks / pib_valeur`.
+  Les parts `ω_s` se calculent sur la population du paquet (MAC-001, section 4).
+* FIN-001 :
+  * `recettes_observees` par ligne de la table des impôts (les lignes de `comptes_depart.administrations` sont celles
+    des comptes trimestriels, pas celles de la table) ;
+  * `assiettes_legales` (fiches FIS-002 à FIS-005) ;
+  * `depenses[θ][k]` et `depense_chomage` ;
+  * scénario des APUL, `retraites_effectifs` ;
+  * `part_consommation_taux_normal` par segment.
+* TRA-001 : table des tranches de salaire (base « Tous salariés » ou DSN agrégée), pour le jeu et pour 2012.
+
+**`historique_initial`**
+
+* Croissance du PIB en volume chaîné.
+* Chômage BIT, France hors Mayotte.
+* Inflation : glissement annuel des moyennes trimestrielles de l'IPC base 2025.
+* Solde et dette des APU rapportés au PIB des 4 derniers trimestres.
+* Prime de risque : moyenne trimestrielle de l'écart OAT − Bund.
+
+Un trimestre vaut `observe` si toutes ses valeurs le sont. Le dernier trimestre publié des comptes (2026T3) vaut
+donc `scenario` : sa dette n'est pas encore publiée.
+
+**`scenario_exogene`**
+
+Quatre identifiants, dans l'ordre :
+
+| Identifiant | Jeu | Paquet 2012 |
+| --- | --- | --- |
+| `demande_mondiale.croissance` | `null` (`sentier_reference`) | `null` (`sentier_reference`) |
+| `prix_etrangers.croissance` | `null` (`sentier_reference`) | `observe` : déflateur des importations, tant qu'il est publié |
+| `population_active` | `projection` | `observe` : emploi / (1 − chômage), puis projection |
+| `taux_allemand_10_ans` | dernier trimestre complet maintenu (`scenario`) | `observe` |
+
+Notes :
+* `null` de nature `sentier_reference` : aucune donnée. Le moteur prend la valeur du sentier de référence de
+  MAC-001 (paramètre de `params/`), jamais zéro.
+* Projection de population active : projection Insee 2022 (scénario central), interpolée en log entre les milieux
+  d'années, puis raccordée au niveau de départ.
+
+**`branches`**
+
+* A10 de la NAF rév. 2 (`AZ`, `BE`, `FZ`, `GI`, `JZ`, `KZ`, `LZ`, `MN`, `OQ`, `RU`), regroupement des A17 des
+  comptes trimestriels.
+* Valeurs : valeur ajoutée, emploi en personnes physiques et rémunérations.
+* `part_emploi_territoire` : part de chaque territoire dans l'emploi **salarié** régional de fin de trimestre.
+  Mayotte n'y figure pas. Il s'agit d'une `simplification_de_jeu`.
+
+**`segments`**
+
+* `parts_dixiemes`, `parts_cinquiemes` : répartition pondérée des foyers du segment entre dixièmes de RFR par part.
+* `part_energie_logement` : poste 045 de TF206, pondéré par ces parts.
+* `part_utilisation_vehicules` : poste 072 de TF206, pondéré de même.
+* `part_energie_fossile` : somme des deux postes, statut `estime`. C'est un majorant, qui comprend l'électricité
+  et l'entretien des véhicules. FIN-001 le remplacera.
+
+Les dixièmes de RFR par part sont assimilés aux déciles de niveau de vie de l'enquête.
+
+**Paquet 2012** (`validation/paquets/2012/`, hors de `data/jeu/`)
+
+* `macro.json` : millésime 2012 et `trimestre_depart` 2012T4 (départ en janvier 2013). Les segments sont ceux de
+  `menages.json` de 2024 (biais déclaré).
+* `population_ir.json` (`format: "france2027.population_ir"`) : indices de revenu nominal de 2012 sur 2020,
+  calculés sur les sommes annuelles des comptes trimestriels des ménages (S14).
+  * `salaires` : D11 reçus. Le fichier donne aussi `indice_par_salarie`.
+  * `pensions` : D621 + D622 reçues, qui comprennent le chômage et les indemnités journalières.
+  * `autres` : B2 de S14A, plus D41, D42, D44 et D45 reçus.
+
+  Chaque indice cite ses séries. La population de 2020 est celle d'ADR 0005, à savoir `validation/donnees/2020` et
+  `validation/paquets/2020/params.json`. Le biais déclaré figure dans le fichier. Le choix entre indice agrégé et
+  indice par salarié revient à `econometre`, avant tout calcul.
 
 ### Sauvegarde, version de format 2
 

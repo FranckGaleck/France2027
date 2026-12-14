@@ -1,0 +1,56 @@
+{
+ "format": "france2027.population_ir",
+ "version_format": 1,
+ "millesime": 2012,
+ "population": {
+  "millesime": 2020,
+  "donnees": "validation/donnees/2020",
+  "parametres": "validation/paquets/2020/params.json",
+  "construction": "constructeur population, procédure d'ADR 0005 (une population par graine)"
+ },
+ "regle": "Population et législation de l'IR du paquet 2020 ; chaque colonne de revenu de FIS-001 est multipliée par l'indice de sa source (salaires, pensions, autres revenus) et arrondie à l'euro (A4b, points 15 et 18).",
+ "biais": "La structure des revenus est celle de 2020 (année de crise sanitaire), non celle de 2012 ; le nombre de foyers est celui de 2020. L'indice agrégé ramène la masse de chaque revenu à 2012 ; l'indice par salarié ramène le salaire moyen. Le choix, et l'écart de verdict qui exigerait une population de 2012, reviennent à econometre avant tout calcul (A4b, point 15).",
+ "definitions": {
+  "salaires": "D11 reçus par les ménages (S14)",
+  "pensions": "D621 + D622 reçues par les ménages (prestations d'assurance sociale en espèces : retraites, mais aussi chômage et indemnités journalières)",
+  "autres": "excédent brut d'exploitation et revenu mixte des entrepreneurs individuels (B2 S14A) et revenus de la propriété reçus (D41, D42, D44, D45) par les ménages"
+ },
+ "indices": {
+  "salaires": {
+   "indice": 0.89423092,
+   "montant_2012_euros": 800596000000,
+   "montant_2020_euros": 895290000000,
+   "series": [
+    "011794515"
+   ],
+   "indice_par_salarie": 0.93052146
+  },
+  "pensions": {
+   "indice": 0.84809427,
+   "montant_2012_euros": 412960000000,
+   "montant_2020_euros": 486927000000,
+   "series": [
+    "011794644",
+    "011794650"
+   ]
+  },
+  "autres": {
+   "indice": 1.14589905,
+   "montant_2012_euros": 236839000000,
+   "montant_2020_euros": 206684000000,
+   "series": [
+    "011794739",
+    "011794587",
+    "011794597",
+    "011794610",
+    "011794619"
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "insee-bdm-cnt-2020",
+   "tableau": "cnt_secteurs.xml, sommes des quatre trimestres CVS de 2012 et de 2020"
+  }
+ ]
+}

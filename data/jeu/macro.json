@@ -1,0 +1,3425 @@
+{
+ "format": "france2027.macro",
+ "version_format": 1,
+ "millesime": 2024,
+ "trimestre_depart": {
+  "annee": 2027,
+  "trimestre": 1
+ },
+ "dernier_trimestre_publie": {
+  "annee": 2026,
+  "trimestre": 3
+ },
+ "unites": {
+  "flux": "euros courants du trimestre (entiers)",
+  "volumes": "euros du trimestre de départ (2027-Q1)",
+  "prix": "indices égaux à 1 en 2027-Q1",
+  "emplois": "personnes",
+  "taux": "part (fraction), annuelle pour les taux d'intérêt",
+  "listes_de_4": "trimestres t0 − 3 à t0, du plus ancien au plus récent"
+ },
+ "etat_depart": {
+  "pib_volume": [
+   771976755345,
+   770117192113,
+   770674693667,
+   771232598806
+  ],
+  "pib_valeur": [
+   759604000000,
+   764798000000,
+   768008560566,
+   771232598806
+  ],
+  "consommation": 417391114287,
+  "consommation_apu": 186039045269,
+  "investissement_menages": 33914192122,
+  "investissement_entreprises": 102822238327,
+  "investissement_apu": 33902503619,
+  "variation_stocks": -362089504,
+  "exportations": 265381875683,
+  "importations": 267856280997,
+  "prix_hors_taxes": [
+   0.983336422,
+   0.994970979,
+   0.99748232,
+   1.0
+  ],
+  "prix_consommation": [
+   0.984912449,
+   0.99215834,
+   0.996071453,
+   1.0
+  ],
+  "prix_etrangers": 1.0,
+  "salaire_moyen": 11006.25,
+  "salaire_moyen_public": 9813.59,
+  "emploi_salarie_marchand": 20593300,
+  "emploi_public": 6451000,
+  "emploi_non_salarie": 3599100,
+  "population_active": 33380610,
+  "chomage_taux": 0.082,
+  "productivite_tendancielle": 1.0,
+  "patrimoine_financier_net": {
+   "menages": 5553905120598,
+   "entreprises": -3334606156412,
+   "administrations": -2336841993731,
+   "reste_du_monde": 117543029545
+  },
+  "dette_apu": 3717782993731,
+  "dette": {
+   "apuc": 3011300000000,
+   "asso": 309400000000,
+   "apul": 274900000000,
+   "ecart_consolidation": 122182993731
+  },
+  "taux_apparent": 0.0210052,
+  "solde_4_trimestres": [
+   -40463000000,
+   -43159000000,
+   -39479131754,
+   -39644861977
+  ],
+  "taux_allemand_10_ans": 0.03242667,
+  "prime_de_risque": 0.00854
+ },
+ "comptes_depart": {
+  "pib_valeur": 771232598806,
+  "demande": {
+   "consommation_menages": 417391114287,
+   "consommation_apu": 186039045269,
+   "investissement_menages": 33914192122,
+   "investissement_entreprises": 102822238327,
+   "investissement_apu": 33902503619,
+   "exportations": 265381875683,
+   "importations": 267856280997,
+   "variation_stocks": -362089504
+  },
+  "capacites_financement": {
+   "menages": 42231832659,
+   "entreprises": -5686965017,
+   "administrations": -39644861977,
+   "reste_du_monde": 3099994335
+  },
+  "ecarts_publication": {
+   "variation_stocks": -254100,
+   "capacite_financement_reste_du_monde": 0,
+   "autres_depenses_apu": 0
+  },
+  "administrations": {
+   "recettes": {
+    "tva": 54254982819,
+    "autres_impots_sur_les_produits": 33295971940,
+    "impots_sur_la_production": 34359371636,
+    "impots_courants_sur_le_revenu": 97576387258,
+    "autres_impots_courants": 1714652604,
+    "impots_en_capital": 5918702299,
+    "cotisations_sociales": 130351458510,
+    "autres_recettes": 46714627746
+   },
+   "total_recettes": 404186154812,
+   "impots_publies": 227119560360,
+   "depenses": {
+    "remunerations": 95179989998,
+    "consommations_intermediaires": 42430029019,
+    "prestations_sociales_en_especes": 149843054038,
+    "transferts_sociaux_en_nature_marchands": 49399172020,
+    "interets": 18947571932,
+    "subventions": 14065589050,
+    "investissement": 33902503619,
+    "autres_depenses": 40063107113
+   },
+   "total_depenses": 443831016789
+  },
+  "taux_epargne_menages": 0.17069462,
+  "secteurs": {
+   "menages": {
+    "secteurs_sec2010": [
+     "S14",
+     "S15"
+    ],
+    "operations": {
+     "B1_SO": 13732720806,
+     "B2_SO": 1560415181,
+     "B6_SO": 501636509513,
+     "B7_SO": 622497665694,
+     "B8G_SO": 85911006936,
+     "B9NF_SO": 42231832659,
+     "D11_E": 8876910007,
+     "D11_R": 297143096330,
+     "D121_E": 2965068352,
+     "D121_R": 89025738949,
+     "D122_R": 18947826030,
+     "D1_E": 11842232457,
+     "D291_E": 373269810,
+     "D292_E": 73180194,
+     "D29_E": 446195906,
+     "D39_E": -116122739,
+     "D41_E": 11595503400,
+     "D41_R": 13495901566,
+     "D42_R": 16388552018,
+     "D44_R": 18840596717,
+     "D45_E": 448736885,
+     "D45_R": 490408940,
+     "D51_E": 72821916102,
+     "D59_E": 1666882200,
+     "D611Z_E": 89025738949,
+     "D612_E": 18947826030,
+     "D613_E": 46124612431,
+     "D614_E": 1613013446,
+     "D61SC_E": -2790503097,
+     "D621_R": 118918323666,
+     "D622Z_R": 33128013231,
+     "D623Z_E": 161352164,
+     "D623Z_R": 14829661424,
+     "D631Z_E": 18150720929,
+     "D631Z_R": 89613213285,
+     "D632Z_R": 49399172020,
+     "D71_E": 13657761926,
+     "D72_R": 13448893456,
+     "D75_E": 12867771567,
+     "D75_R": 27911891615,
+     "D8_R": 1665865808,
+     "D91_E": -5918702299,
+     "D92_R": 990473600,
+     "D99_E": -895186889,
+     "D99_R": 1426251492,
+     "K2_E": -1055268563,
+     "P1EI_R": 20104733751,
+     "P2_E": 6372012946,
+     "P51M_E": 38156864696,
+     "P51P_E": 1727611597,
+     "PDA_SO": 4061500775
+    }
+   },
+   "entreprises": {
+    "secteurs_sec2010": [
+     "S11",
+     "S12"
+    ],
+    "operations": {
+     "B1_SO": 426756654549,
+     "B2_SO": 134484614892,
+     "B6_SO": 82019243556,
+     "B7_SO": 4116640018,
+     "B8G_SO": 80353377748,
+     "B9NF_SO": -5686965017,
+     "D11_E": 211361425223,
+     "D121_E": 63576818243,
+     "D122_E": 5539334139,
+     "D1_E": 280477831703,
+     "D291_E": 12041445208,
+     "D292_E": 10688628008,
+     "D29_E": 22729819118,
+     "D39_E": -10935357065,
+     "D41_E": 144433563924,
+     "D41_R": 148359630519,
+     "D42_E": 94294204731,
+     "D42_R": 87668093889,
+     "D43_E": 1522046399,
+     "D43_R": 1608947879,
+     "D44_E": 33795782502,
+     "D44_R": 14555997990,
+     "D45_E": 1619874089,
+     "D45_R": 0,
+     "D51_E": 23199392030,
+     "D611Z_R": 7248142492,
+     "D612_R": 5539334139,
+     "D613_R": 7755830089,
+     "D614_R": 1613013446,
+     "D61SC_R": -2790503097,
+     "D622Z_E": 17605426843,
+     "D71_E": 10613160933,
+     "D71_R": 27760449269,
+     "D72_E": 27753080430,
+     "D72_R": 10692439476,
+     "D75_E": 9673506912,
+     "D75_R": 2080807673,
+     "D8_E": 1665865808,
+     "D91_E": 0,
+     "D92_R": 8014501747,
+     "D99_E": -911703252,
+     "D99_R": 2907642227,
+     "K2_E": 342778062,
+     "P1EI_R": 1094983302250,
+     "P2_E": 668226139505,
+     "P51B_E": 7037495336,
+     "P51_E": 89814712917
+    }
+   },
+   "administrations": {
+    "secteurs_sec2010": [
+     "S13"
+    ],
+    "operations": {
+     "AUTREDEP_E": 146706215508,
+     "AUTREREV_R": 43326740495,
+     "B1_SO": 128082110198,
+     "B2N_E": -21090125,
+     "B2_SO": 29492126432,
+     "B6_SO": 185356284221,
+     "B7_SO": 64494365746,
+     "B8G_SO": -683015145,
+     "B9NF_SO": -39644861977,
+     "D11_E": 63307474473,
+     "D121_E": 18467072810,
+     "D122_E": 13405442715,
+     "D1_E": 95179989998,
+     "D211_R": 54254982819,
+     "D212_R": 181171800,
+     "D214_R": 33114800140,
+     "D291_E": 3062896042,
+     "D291_R": 15627020623,
+     "D292_E": 545294085,
+     "D292_R": 18732605111,
+     "D29_E": 3607936030,
+     "D29_R": 34359371636,
+     "D319_R": -3242543255,
+     "D39_E": -198196359,
+     "D39_R": -10823045795,
+     "D3_E": 14065589050,
+     "D41_E": 18947571932,
+     "D41_R": 925170440,
+     "D42_R": 2352946520,
+     "D44_R": 811842779,
+     "D45_E": 22360615,
+     "D45_R": 1601324943,
+     "D51_E": 37860587,
+     "D51_R": 97576387258,
+     "D59_R": 1714652604,
+     "D611Z_R": 79436846636,
+     "D612_R": 13405442715,
+     "D613_R": 37509423257,
+     "D61_R": 130351458510,
+     "D621_E": 119625986307,
+     "D622Z_E": 15542151925,
+     "D623Z_E": 14674661707,
+     "D62_E": 149843054038,
+     "D631Z_E": 71462492357,
+     "D632Z_E": 49399172020,
+     "D71_E": 396900914,
+     "D72_R": 424089389,
+     "D73_E": 0,
+     "D73_R": 0,
+     "D74_E": 2559782207,
+     "D74_R": 926695028,
+     "D75_E": 15239267233,
+     "D75_R": 4336434698,
+     "D76_E": 6038128310,
+     "D91_R": 5918702299,
+     "D92_E": -9055794926,
+     "D92_R": 1669677277,
+     "D99_E": -2060225743,
+     "D99_R": -489646646,
+     "IMPOT_R": 227119560360,
+     "K2_E": 712236403,
+     "OTE_E": 443831016789,
+     "P1EI_R": 170512139217,
+     "P2_E": 42430029019,
+     "P51G_E": 33902503619,
+     "P53_E": 0,
+     "P5K2_E": 34944813189,
+     "TOTR_R": 404186154812
+    }
+   },
+   "reste_du_monde": {
+    "secteurs_sec2010": [
+     "S2"
+    ],
+    "operations": {
+     "B9NF_SO": 3099994335,
+     "D11_E": 7701961335,
+     "D11_R": 521408883,
+     "D121_E": 2383438267,
+     "D121_R": 42688447,
+     "D211_R": 0,
+     "D212_R": 739933074,
+     "D214_R": 0,
+     "D292_R": 0,
+     "D319_R": -302884692,
+     "D39_R": -1830267147,
+     "D41_E": 44534721894,
+     "D41_R": 56730150427,
+     "D42_E": 32156342875,
+     "D42_R": 20040955179,
+     "D43_E": 1688480521,
+     "D43_R": 1522046399,
+     "D44_E": 2301618745,
+     "D44_R": 1888709663,
+     "D51_E": 1517218539,
+     "D611Z_E": 42688447,
+     "D611Z_R": 2383438267,
+     "D613_E": 61745789,
+     "D613_R": 920850776,
+     "D621_E": 1725832912,
+     "D621_R": 2433495553,
+     "D622Z_R": 23377006,
+     "D623Z_R": 6098350,
+     "D71_E": 5685186332,
+     "D71_R": 2587987074,
+     "D72_E": 2593069032,
+     "D72_R": 5781997630,
+     "D74_E": 926695028,
+     "D74_R": 2559782207,
+     "D75_E": 2614667353,
+     "D75_R": 6066587274,
+     "D76_R": 6038128310,
+     "D92_E": -1700169024,
+     "D92_R": 81311327,
+     "D99_E": -44467132,
+     "D99_R": 67590040,
+     "K2_E": 0
+    }
+   }
+  }
+ },
+ "raccords": {
+  "dette": {
+   "trimestre_publie": {
+    "annee": 2026,
+    "trimestre": 2
+   },
+   "montant_publie": 3595500000000,
+   "part_pib_publiee": 1.19,
+   "capacites_apu": [
+    {
+     "trimestre": {
+      "annee": 2026,
+      "trimestre": 3
+     },
+     "nature": "observe",
+     "montant": -43159000000
+    },
+    {
+     "trimestre": {
+      "annee": 2026,
+      "trimestre": 4
+     },
+     "nature": "scenario",
+     "montant": -39479131754
+    },
+    {
+     "trimestre": {
+      "annee": 2027,
+      "trimestre": 1
+     },
+     "nature": "scenario",
+     "montant": -39644861977
+    }
+   ]
+  },
+  "patrimoine": {
+   "fin_annee_publiee": 2025,
+   "montants_publies": {
+    "menages": 5344190000000,
+    "entreprises": -3305620000000,
+    "administrations": -2134326000000,
+    "reste_du_monde": 95756000000
+   },
+   "capacites": [
+    {
+     "trimestre": {
+      "annee": 2026,
+      "trimestre": 1
+     },
+     "nature": "observe",
+     "capacites": {
+      "menages": 43023000000,
+      "entreprises": -8692000000,
+      "administrations": -39770000000,
+      "reste_du_monde": 5439000000
+     }
+    },
+    {
+     "trimestre": {
+      "annee": 2026,
+      "trimestre": 2
+     },
+     "nature": "observe",
+     "capacites": {
+      "menages": 41161000000,
+      "entreprises": -4974000000,
+      "administrations": -40463000000,
+      "reste_du_monde": 4276000000
+     }
+    },
+    {
+     "trimestre": {
+      "annee": 2026,
+      "trimestre": 3
+     },
+     "nature": "observe",
+     "capacites": {
+      "menages": 41244000000,
+      "entreprises": -3970000000,
+      "administrations": -43159000000,
+      "reste_du_monde": 5885000000
+     }
+    },
+    {
+     "trimestre": {
+      "annee": 2026,
+      "trimestre": 4
+     },
+     "nature": "scenario",
+     "capacites": {
+      "menages": 42055287939,
+      "entreprises": -5663191395,
+      "administrations": -39479131754,
+      "reste_du_monde": 3087035210
+     }
+    },
+    {
+     "trimestre": {
+      "annee": 2027,
+      "trimestre": 1
+     },
+     "nature": "scenario",
+     "capacites": {
+      "menages": 42231832659,
+      "entreprises": -5686965017,
+      "administrations": -39644861977,
+      "reste_du_monde": 3099994335
+     }
+    }
+   ]
+  }
+ },
+ "historique_initial": [
+  {
+   "trimestre": {
+    "annee": 2025,
+    "trimestre": 2
+   },
+   "nature": "observe",
+   "valeurs": [
+    {
+     "id": "pib.croissance_trimestrielle",
+     "valeur": 0.00220001,
+     "nature": "observe"
+    },
+    {
+     "id": "chomage.taux",
+     "valeur": 0.075,
+     "nature": "observe"
+    },
+    {
+     "id": "prix.inflation",
+     "valeur": 0.00818929,
+     "nature": "observe"
+    },
+    {
+     "id": "apu.solde_part_pib",
+     "valeur": -0.05664684,
+     "nature": "observe"
+    },
+    {
+     "id": "apu.dette_part_pib",
+     "valeur": 1.15140124,
+     "nature": "observe"
+    },
+    {
+     "id": "taux.prime_de_risque",
+     "valeur": 0.00722333,
+     "nature": "observe"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2025,
+    "trimestre": 3
+   },
+   "nature": "observe",
+   "valeurs": [
+    {
+     "id": "pib.croissance_trimestrielle",
+     "valeur": 0.00488508,
+     "nature": "observe"
+    },
+    {
+     "id": "chomage.taux",
+     "valeur": 0.077,
+     "nature": "observe"
+    },
+    {
+     "id": "prix.inflation",
+     "valeur": 0.01008375,
+     "nature": "observe"
+    },
+    {
+     "id": "apu.solde_part_pib",
+     "valeur": -0.05520726,
+     "nature": "observe"
+    },
+    {
+     "id": "apu.dette_part_pib",
+     "valeur": 1.16938593,
+     "nature": "observe"
+    },
+    {
+     "id": "taux.prime_de_risque",
+     "valeur": 0.00764,
+     "nature": "observe"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2025,
+    "trimestre": 4
+   },
+   "nature": "observe",
+   "valeurs": [
+    {
+     "id": "pib.croissance_trimestrielle",
+     "valeur": 0.00224624,
+     "nature": "observe"
+    },
+    {
+     "id": "chomage.taux",
+     "valeur": 0.079,
+     "nature": "observe"
+    },
+    {
+     "id": "prix.inflation",
+     "valeur": 0.0087796,
+     "nature": "observe"
+    },
+    {
+     "id": "apu.solde_part_pib",
+     "valeur": -0.05060925,
+     "nature": "observe"
+    },
+    {
+     "id": "apu.dette_part_pib",
+     "valeur": 1.15520614,
+     "nature": "observe"
+    },
+    {
+     "id": "taux.prime_de_risque",
+     "valeur": 0.00784333,
+     "nature": "observe"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2026,
+    "trimestre": 1
+   },
+   "nature": "observe",
+   "valeurs": [
+    {
+     "id": "pib.croissance_trimestrielle",
+     "valeur": -0.00202039,
+     "nature": "observe"
+    },
+    {
+     "id": "chomage.taux",
+     "valeur": 0.081,
+     "nature": "observe"
+    },
+    {
+     "id": "prix.inflation",
+     "valeur": 0.00959056,
+     "nature": "observe"
+    },
+    {
+     "id": "apu.solde_part_pib",
+     "valeur": -0.05099979,
+     "nature": "observe"
+    },
+    {
+     "id": "apu.dette_part_pib",
+     "valeur": 1.17581569,
+     "nature": "observe"
+    },
+    {
+     "id": "taux.prime_de_risque",
+     "valeur": 0.00703,
+     "nature": "observe"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2026,
+    "trimestre": 2
+   },
+   "nature": "observe",
+   "valeurs": [
+    {
+     "id": "pib.croissance_trimestrielle",
+     "valeur": -0.00021976,
+     "nature": "observe"
+    },
+    {
+     "id": "chomage.taux",
+     "valeur": 0.083,
+     "nature": "observe"
+    },
+    {
+     "id": "prix.inflation",
+     "valeur": 0.02113919,
+     "nature": "observe"
+    },
+    {
+     "id": "apu.solde_part_pib",
+     "valeur": -0.05063713,
+     "nature": "observe"
+    },
+    {
+     "id": "apu.dette_part_pib",
+     "valeur": 1.1899569,
+     "nature": "observe"
+    },
+    {
+     "id": "taux.prime_de_risque",
+     "valeur": 0.00713667,
+     "nature": "observe"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2026,
+    "trimestre": 3
+   },
+   "nature": "scenario",
+   "valeurs": [
+    {
+     "id": "pib.croissance_trimestrielle",
+     "valeur": -0.00240883,
+     "nature": "observe"
+    },
+    {
+     "id": "chomage.taux",
+     "valeur": 0.082,
+     "nature": "observe"
+    },
+    {
+     "id": "prix.inflation",
+     "valeur": 0.02517329,
+     "nature": "observe"
+    },
+    {
+     "id": "apu.solde_part_pib",
+     "valeur": -0.05140455,
+     "nature": "observe"
+    },
+    {
+     "id": "apu.dette_part_pib",
+     "valeur": 1.19882847,
+     "nature": "scenario"
+    },
+    {
+     "id": "taux.prime_de_risque",
+     "valeur": 0.00854,
+     "nature": "observe"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2026,
+    "trimestre": 4
+   },
+   "nature": "scenario",
+   "valeurs": [
+    {
+     "id": "pib.croissance_trimestrielle",
+     "valeur": 0.00072392,
+     "nature": "scenario"
+    },
+    {
+     "id": "chomage.taux",
+     "valeur": 0.082,
+     "nature": "scenario"
+    },
+    {
+     "id": "prix.inflation",
+     "valeur": 0.0352169,
+     "nature": "scenario"
+    },
+    {
+     "id": "apu.solde_part_pib",
+     "valeur": -0.05343495,
+     "nature": "scenario"
+    },
+    {
+     "id": "apu.dette_part_pib",
+     "valeur": 1.20672772,
+     "nature": "scenario"
+    },
+    {
+     "id": "taux.prime_de_risque",
+     "valeur": 0.00854,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2027,
+    "trimestre": 1
+   },
+   "nature": "scenario",
+   "valeurs": [
+    {
+     "id": "pib.croissance_trimestrielle",
+     "valeur": 0.00072392,
+     "nature": "scenario"
+    },
+    {
+     "id": "chomage.taux",
+     "valeur": 0.082,
+     "nature": "scenario"
+    },
+    {
+     "id": "prix.inflation",
+     "valeur": 0.03566712,
+     "nature": "scenario"
+    },
+    {
+     "id": "apu.solde_part_pib",
+     "valeur": -0.05312172,
+     "nature": "scenario"
+    },
+    {
+     "id": "apu.dette_part_pib",
+     "valeur": 1.21351698,
+     "nature": "scenario"
+    },
+    {
+     "id": "taux.prime_de_risque",
+     "valeur": 0.00854,
+     "nature": "scenario"
+    }
+   ]
+  }
+ ],
+ "scenario_exogene": [
+  {
+   "trimestre": {
+    "annee": 2027,
+    "trimestre": 2
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33386391,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2027,
+    "trimestre": 3
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33392270,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2027,
+    "trimestre": 4
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33398246,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2028,
+    "trimestre": 1
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33404224,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2028,
+    "trimestre": 2
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33410202,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2028,
+    "trimestre": 3
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33415861,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2028,
+    "trimestre": 4
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33421200,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2029,
+    "trimestre": 1
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33426540,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2029,
+    "trimestre": 2
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33431881,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2029,
+    "trimestre": 3
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33438589,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2029,
+    "trimestre": 4
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33446666,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2030,
+    "trimestre": 1
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33454744,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2030,
+    "trimestre": 2
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33462824,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2030,
+    "trimestre": 3
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33473009,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2030,
+    "trimestre": 4
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33485300,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2031,
+    "trimestre": 1
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33497595,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2031,
+    "trimestre": 2
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33509894,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2031,
+    "trimestre": 3
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33521025,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2031,
+    "trimestre": 4
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33530985,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2032,
+    "trimestre": 1
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33540948,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2032,
+    "trimestre": 2
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33550914,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2032,
+    "trimestre": 3
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33559892,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2032,
+    "trimestre": 4
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33567881,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2033,
+    "trimestre": 1
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33575871,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2033,
+    "trimestre": 2
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33583864,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2033,
+    "trimestre": 3
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33593191,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2033,
+    "trimestre": 4
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33603856,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2034,
+    "trimestre": 1
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33614523,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2034,
+    "trimestre": 2
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33625195,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2034,
+    "trimestre": 3
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33637406,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2034,
+    "trimestre": 4
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33651160,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2035,
+    "trimestre": 1
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33664919,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2035,
+    "trimestre": 2
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33678684,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2035,
+    "trimestre": 3
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33690477,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2035,
+    "trimestre": 4
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33700295,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2036,
+    "trimestre": 1
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33710116,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2036,
+    "trimestre": 2
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33719940,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2036,
+    "trimestre": 3
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33727905,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2036,
+    "trimestre": 4
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33734009,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2037,
+    "trimestre": 1
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33740114,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2037,
+    "trimestre": 2
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33746221,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2037,
+    "trimestre": 3
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33752330,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2037,
+    "trimestre": 4
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33758443,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2038,
+    "trimestre": 1
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33764556,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2038,
+    "trimestre": 2
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33770671,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2038,
+    "trimestre": 3
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33774935,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2038,
+    "trimestre": 4
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33777349,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2039,
+    "trimestre": 1
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33779763,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2039,
+    "trimestre": 2
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33782176,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2039,
+    "trimestre": 3
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33780814,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2039,
+    "trimestre": 4
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33775676,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  },
+  {
+   "trimestre": {
+    "annee": 2040,
+    "trimestre": 1
+   },
+   "valeurs": [
+    {
+     "id": "demande_mondiale.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "prix_etrangers.croissance",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "population_active",
+     "valeur": 33770538,
+     "nature": "projection"
+    },
+    {
+     "id": "taux_allemand_10_ans",
+     "valeur": 0.03242667,
+     "nature": "scenario"
+    }
+   ]
+  }
+ ],
+ "branches": [
+  {
+   "id": "AZ",
+   "libelle": "Agriculture, sylviculture et pêche",
+   "branches_a17": [
+    "AZ"
+   ],
+   "valeur_ajoutee_euros": 10208128886,
+   "emploi": 684300,
+   "remunerations_euros": 2891634060,
+   "part_emploi_territoire": [
+    0.01790873,
+    0.04706949,
+    0.06409976,
+    0.06079202,
+    0.07177131,
+    0.10957722,
+    0.08685118,
+    0.08757425,
+    0.15662135,
+    0.09769727,
+    0.08721588,
+    0.07292251,
+    0.00858807,
+    0.03131095
+   ]
+  },
+  {
+   "id": "BE",
+   "libelle": "Industrie manufacturière, industries extractives et autres",
+   "branches_a17": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "DE"
+   ],
+   "valeur_ajoutee_euros": 92489347374,
+   "emploi": 3093300,
+   "remunerations_euros": 50011547951,
+   "part_emploi_territoire": [
+    0.14510808,
+    0.04552836,
+    0.04823054,
+    0.06226077,
+    0.0864679,
+    0.09054716,
+    0.07859548,
+    0.05428545,
+    0.08654249,
+    0.07461476,
+    0.1539961,
+    0.05571806,
+    0.00269809,
+    0.01540677
+   ]
+  },
+  {
+   "id": "FZ",
+   "libelle": "Construction",
+   "branches_a17": [
+    "FZ"
+   ],
+   "valeur_ajoutee_euros": 37455554503,
+   "emploi": 1990100,
+   "remunerations_euros": 23087588956,
+   "part_emploi_territoire": [
+    0.22411347,
+    0.03642248,
+    0.03488746,
+    0.05087459,
+    0.0773854,
+    0.07510912,
+    0.06434981,
+    0.05478284,
+    0.08848402,
+    0.08301988,
+    0.12811524,
+    0.07512124,
+    0.00733445,
+    0.0
+   ]
+  },
+  {
+   "id": "GI",
+   "libelle": "Commerce, transports, hébergement et restauration",
+   "branches_a17": [
+    "GZ",
+    "HZ",
+    "IZ"
+   ],
+   "valeur_ajoutee_euros": 113821373964,
+   "emploi": 6733800,
+   "remunerations_euros": 75450304741,
+   "part_emploi_territoire": [
+    0.2408656,
+    0.03290596,
+    0.03436975,
+    0.04365003,
+    0.07809632,
+    0.07332093,
+    0.05375389,
+    0.04659178,
+    0.08252759,
+    0.07998062,
+    0.12051057,
+    0.08492783,
+    0.00645253,
+    0.02204659
+   ]
+  },
+  {
+   "id": "JZ",
+   "libelle": "Information et communication",
+   "branches_a17": [
+    "JZ"
+   ],
+   "valeur_ajoutee_euros": 38513618143,
+   "emploi": 1131000,
+   "remunerations_euros": 25073364016,
+   "part_emploi_territoire": [
+    0.51327027,
+    0.01413479,
+    0.00963038,
+    0.01389907,
+    0.04207748,
+    0.03020545,
+    0.05038801,
+    0.03906638,
+    0.04874458,
+    0.06944974,
+    0.0996463,
+    0.05813368,
+    0.00173683,
+    0.00961704
+   ]
+  },
+  {
+   "id": "KZ",
+   "libelle": "Activités financières et d'assurance",
+   "branches_a17": [
+    "KZ"
+   ],
+   "valeur_ajoutee_euros": 25998280358,
+   "emploi": 844600,
+   "remunerations_euros": 18054417826,
+   "part_emploi_territoire": [
+    0.38737901,
+    0.03214268,
+    0.02299196,
+    0.0322363,
+    0.06141554,
+    0.05661421,
+    0.05611169,
+    0.04245124,
+    0.08409437,
+    0.05775805,
+    0.09192694,
+    0.05635703,
+    0.00311732,
+    0.01540365
+   ]
+  },
+  {
+   "id": "LZ",
+   "libelle": "Activités immobilières",
+   "branches_a17": [
+    "LZ"
+   ],
+   "valeur_ajoutee_euros": 95816759326,
+   "emploi": 403300,
+   "remunerations_euros": 5603366809,
+   "part_emploi_territoire": [
+    0.30317501,
+    0.02850156,
+    0.02786537,
+    0.04095111,
+    0.07165152,
+    0.05656176,
+    0.04476431,
+    0.03954751,
+    0.0731267,
+    0.07642697,
+    0.12042387,
+    0.0943478,
+    0.00432215,
+    0.01833436
+   ]
+  },
+  {
+   "id": "MN",
+   "libelle": "Activités spécialisées, scientifiques et techniques, services administratifs et de soutien",
+   "branches_a17": [
+    "MN"
+   ],
+   "valeur_ajoutee_euros": 101239462531,
+   "emploi": 4870600,
+   "remunerations_euros": 67362876898,
+   "part_emploi_territoire": [
+    0.31886479,
+    0.02944349,
+    0.02789472,
+    0.03713671,
+    0.07202357,
+    0.05799948,
+    0.05559248,
+    0.04188928,
+    0.06747165,
+    0.07567138,
+    0.12230109,
+    0.07391906,
+    0.0025449,
+    0.01724739
+   ]
+  },
+  {
+   "id": "OQ",
+   "libelle": "Administration publique, enseignement, santé humaine et action sociale",
+   "branches_a17": [
+    "OQ"
+   ],
+   "valeur_ajoutee_euros": 149574218464,
+   "emploi": 8991900,
+   "remunerations_euros": 111780459661,
+   "part_emploi_territoire": [
+    0.18622775,
+    0.03611452,
+    0.04095529,
+    0.04803693,
+    0.08749429,
+    0.08053136,
+    0.05349181,
+    0.05176029,
+    0.09137015,
+    0.09107791,
+    0.11562964,
+    0.07976346,
+    0.00558091,
+    0.03196569
+   ]
+  },
+  {
+   "id": "RU",
+   "libelle": "Autres activités de services",
+   "branches_a17": [
+    "RU"
+   ],
+   "valeur_ajoutee_euros": 21370649471,
+   "emploi": 1900500,
+   "remunerations_euros": 16280306314,
+   "part_emploi_territoire": [
+    0.28741307,
+    0.03228502,
+    0.03115473,
+    0.0433401,
+    0.06331433,
+    0.06147383,
+    0.05338728,
+    0.04380098,
+    0.08634322,
+    0.08240232,
+    0.10258811,
+    0.0803004,
+    0.00411165,
+    0.02808497
+   ]
+  }
+ ],
+ "segments": [
+  {
+   "segment": "outremer_salaries",
+   "parts_dixiemes": [
+    0.1578448,
+    0.10041366,
+    0.12592494,
+    0.09197771,
+    0.08054689,
+    0.07152714,
+    0.09566772,
+    0.08061375,
+    0.09616237,
+    0.09932103
+   ],
+   "parts_cinquiemes": [
+    0.25825846,
+    0.21790265,
+    0.15207403,
+    0.17628147,
+    0.19548339
+   ],
+   "part_energie_logement": 0.05254035,
+   "part_utilisation_vehicules": 0.06153595,
+   "part_energie_fossile": 0.1140763,
+   "part_energie_fossile_statut": "estime"
+  },
+  {
+   "segment": "outremer_retraites_autres",
+   "parts_dixiemes": [
+    0.39409143,
+    0.21857767,
+    0.07290464,
+    0.03011493,
+    0.04177117,
+    0.05039654,
+    0.10465641,
+    0.02024986,
+    0.02245818,
+    0.04477916
+   ],
+   "parts_cinquiemes": [
+    0.6126691,
+    0.10301958,
+    0.0921677,
+    0.12490627,
+    0.06723735
+   ],
+   "part_energie_logement": 0.05662269,
+   "part_utilisation_vehicules": 0.06030897,
+   "part_energie_fossile": 0.11693166,
+   "part_energie_fossile_statut": "estime"
+  },
+  {
+   "segment": "retraites_seuls_d1_3",
+   "parts_dixiemes": [
+    0.08928251,
+    0.3261778,
+    0.58453969,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parts_cinquiemes": [
+    0.41546031,
+    0.58453969,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "part_energie_logement": 0.05974164,
+   "part_utilisation_vehicules": 0.06237502,
+   "part_energie_fossile": 0.12211666,
+   "part_energie_fossile_statut": "estime"
+  },
+  {
+   "segment": "retraites_seuls_d4_6",
+   "parts_dixiemes": [
+    0.0,
+    0.0,
+    0.0,
+    0.35190729,
+    0.3036812,
+    0.34441152,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parts_cinquiemes": [
+    0.0,
+    0.35190729,
+    0.64809271,
+    0.0,
+    0.0
+   ],
+   "part_energie_logement": 0.05332617,
+   "part_utilisation_vehicules": 0.06782209,
+   "part_energie_fossile": 0.12114826,
+   "part_energie_fossile_statut": "estime"
+  },
+  {
+   "segment": "retraites_seuls_d7_9",
+   "parts_dixiemes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.31748375,
+    0.32088698,
+    0.36162927,
+    0.0
+   ],
+   "parts_cinquiemes": [
+    0.0,
+    0.0,
+    0.0,
+    0.63837073,
+    0.36162927
+   ],
+   "part_energie_logement": 0.04554327,
+   "part_utilisation_vehicules": 0.06295245,
+   "part_energie_fossile": 0.10849572,
+   "part_energie_fossile_statut": "estime"
+  },
+  {
+   "segment": "retraites_couples_d1_3",
+   "parts_dixiemes": [
+    0.01804259,
+    0.47977038,
+    0.50218703,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parts_cinquiemes": [
+    0.49781297,
+    0.50218703,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "part_energie_logement": 0.05997758,
+   "part_utilisation_vehicules": 0.0628737,
+   "part_energie_fossile": 0.12285128,
+   "part_energie_fossile_statut": "estime"
+  },
+  {
+   "segment": "retraites_couples_d4_6",
+   "parts_dixiemes": [
+    0.0,
+    0.0,
+    0.0,
+    0.26861459,
+    0.39844272,
+    0.33294269,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parts_cinquiemes": [
+    0.0,
+    0.26861459,
+    0.73138541,
+    0.0,
+    0.0
+   ],
+   "part_energie_logement": 0.05320546,
+   "part_utilisation_vehicules": 0.06839066,
+   "part_energie_fossile": 0.12159612,
+   "part_energie_fossile_statut": "estime"
+  },
+  {
+   "segment": "retraites_couples_d7_9",
+   "parts_dixiemes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.40755015,
+    0.30522858,
+    0.28722127,
+    0.0
+   ],
+   "parts_cinquiemes": [
+    0.0,
+    0.0,
+    0.0,
+    0.71277873,
+    0.28722127
+   ],
+   "part_energie_logement": 0.04615808,
+   "part_utilisation_vehicules": 0.06322265,
+   "part_energie_fossile": 0.10938073,
+   "part_energie_fossile_statut": "estime"
+  },
+  {
+   "segment": "retraites_d10",
+   "parts_dixiemes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "parts_cinquiemes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "part_energie_logement": 0.04,
+   "part_utilisation_vehicules": 0.047,
+   "part_energie_fossile": 0.087,
+   "part_energie_fossile_statut": "estime"
+  },
+  {
+   "segment": "salaries_regions_seuls_d1_3",
+   "parts_dixiemes": [
+    0.42763937,
+    0.17143098,
+    0.40092965,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parts_cinquiemes": [
+    0.59907035,
+    0.40092965,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "part_energie_logement": 0.0597705,
+   "part_utilisation_vehicules": 0.06000652,
+   "part_energie_fossile": 0.11977702,
+   "part_energie_fossile_statut": "estime"
+  },
+  {
+   "segment": "salaries_regions_seuls_d4_6",
+   "parts_dixiemes": [
+    0.0,
+    0.0,
+    0.0,
+    0.29951289,
+    0.31471679,
+    0.38577032,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parts_cinquiemes": [
+    0.0,
+    0.29951289,
+    0.70048711,
+    0.0,
+    0.0
+   ],
+   "part_energie_logement": 0.05305594,
+   "part_utilisation_vehicules": 0.0678883,
+   "part_energie_fossile": 0.12094424,
+   "part_energie_fossile_statut": "estime"
+  },
+  {
+   "segment": "salaries_regions_seuls_d7_9",
+   "parts_dixiemes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.33573026,
+    0.35606973,
+    0.30820001,
+    0.0
+   ],
+   "parts_cinquiemes": [
+    0.0,
+    0.0,
+    0.0,
+    0.69179999,
+    0.30820001
+   ],
+   "part_energie_logement": 0.04570618,
+   "part_utilisation_vehicules": 0.06300719,
+   "part_energie_fossile": 0.10871337,
+   "part_energie_fossile_statut": "estime"
+  },
+  {
+   "segment": "parents_seuls_regions_d1_3",
+   "parts_dixiemes": [
+    0.24718551,
+    0.27265242,
+    0.48016207,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parts_cinquiemes": [
+    0.51983793,
+    0.48016207,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "part_energie_logement": 0.05979249,
+   "part_utilisation_vehicules": 0.0612697,
+   "part_energie_fossile": 0.12106219,
+   "part_energie_fossile_statut": "estime"
+  },
+  {
+   "segment": "parents_seuls_regions_d4_9",
+   "parts_dixiemes": [
+    0.0,
+    0.0,
+    0.0,
+    0.32158188,
+    0.23380376,
+    0.15341976,
+    0.08236229,
+    0.09727085,
+    0.11156145,
+    0.0
+   ],
+   "parts_cinquiemes": [
+    0.0,
+    0.32158188,
+    0.38722352,
+    0.17963314,
+    0.11156145
+   ],
+   "part_energie_logement": 0.05150015,
+   "part_utilisation_vehicules": 0.06648513,
+   "part_energie_fossile": 0.11798528,
+   "part_energie_fossile_statut": "estime"
+  },
+  {
+   "segment": "couples_regions_sans_enfant_d1_6",
+   "parts_dixiemes": [
+    0.07818422,
+    0.07272633,
+    0.32520336,
+    0.11172372,
+    0.225008,
+    0.18715438,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parts_cinquiemes": [
+    0.15091055,
+    0.43692707,
+    0.41216238,
+    0.0,
+    0.0
+   ],
+   "part_energie_logement": 0.05607904,
+   "part_utilisation_vehicules": 0.06537442,
+   "part_energie_fossile": 0.12145346,
+   "part_energie_fossile_statut": "estime"
+  },
+  {
+   "segment": "couples_regions_sans_enfant_d7_9",
+   "parts_dixiemes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.39823852,
+    0.29882597,
+    0.30293551,
+    0.0
+   ],
+   "parts_cinquiemes": [
+    0.0,
+    0.0,
+    0.0,
+    0.69706449,
+    0.30293551
+   ],
+   "part_energie_logement": 0.0460865,
+   "part_utilisation_vehicules": 0.06319472,
+   "part_energie_fossile": 0.10928122,
+   "part_energie_fossile_statut": "estime"
+  },
+  {
+   "segment": "familles_regions_d1_3",
+   "parts_dixiemes": [
+    0.10132798,
+    0.41730051,
+    0.48137151,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parts_cinquiemes": [
+    0.51862849,
+    0.48137151,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "part_energie_logement": 0.05993593,
+   "part_utilisation_vehicules": 0.0622907,
+   "part_energie_fossile": 0.12222663,
+   "part_energie_fossile_statut": "estime"
+  },
+  {
+   "segment": "familles_regions_d4_6",
+   "parts_dixiemes": [
+    0.0,
+    0.0,
+    0.0,
+    0.3404339,
+    0.32524581,
+    0.33432029,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parts_cinquiemes": [
+    0.0,
+    0.3404339,
+    0.6595661,
+    0.0,
+    0.0
+   ],
+   "part_energie_logement": 0.05334359,
+   "part_utilisation_vehicules": 0.06795147,
+   "part_energie_fossile": 0.12129506,
+   "part_energie_fossile_statut": "estime"
+  },
+  {
+   "segment": "familles_regions_d7_9",
+   "parts_dixiemes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.29205802,
+    0.39527812,
+    0.31266386,
+    0.0
+   ],
+   "parts_cinquiemes": [
+    0.0,
+    0.0,
+    0.0,
+    0.68733614,
+    0.31266386
+   ],
+   "part_energie_logement": 0.04543968,
+   "part_utilisation_vehicules": 0.06287617,
+   "part_energie_fossile": 0.10831585,
+   "part_energie_fossile_statut": "estime"
+  },
+  {
+   "segment": "familles_nombreuses_regions",
+   "parts_dixiemes": [
+    0.08826411,
+    0.22132576,
+    0.12348255,
+    0.05711492,
+    0.12195537,
+    0.06244642,
+    0.08845173,
+    0.08264142,
+    0.15431772,
+    0.0
+   ],
+   "parts_cinquiemes": [
+    0.30958987,
+    0.18059747,
+    0.1844018,
+    0.17109314,
+    0.15431772
+   ],
+   "part_energie_logement": 0.05368301,
+   "part_utilisation_vehicules": 0.06377838,
+   "part_energie_fossile": 0.11746139,
+   "part_energie_fossile_statut": "estime"
+  },
+  {
+   "segment": "salaries_regions_seuls_d10",
+   "parts_dixiemes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "parts_cinquiemes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "part_energie_logement": 0.04,
+   "part_utilisation_vehicules": 0.047,
+   "part_energie_fossile": 0.087,
+   "part_energie_fossile_statut": "estime"
+  },
+  {
+   "segment": "couples_regions_d10",
+   "parts_dixiemes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "parts_cinquiemes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "part_energie_logement": 0.04,
+   "part_utilisation_vehicules": 0.047,
+   "part_energie_fossile": 0.087,
+   "part_energie_fossile_statut": "estime"
+  },
+  {
+   "segment": "salaries_idf_seuls_d1_6",
+   "parts_dixiemes": [
+    0.17552432,
+    0.16391722,
+    0.166794,
+    0.17985035,
+    0.13250557,
+    0.18140854,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parts_cinquiemes": [
+    0.33944155,
+    0.34664434,
+    0.31391411,
+    0.0,
+    0.0
+   ],
+   "part_energie_logement": 0.0566686,
+   "part_utilisation_vehicules": 0.06404766,
+   "part_energie_fossile": 0.12071626,
+   "part_energie_fossile_statut": "estime"
+  },
+  {
+   "segment": "salaries_idf_seuls_d7_9",
+   "parts_dixiemes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.34002178,
+    0.36341011,
+    0.29656811,
+    0.0
+   ],
+   "parts_cinquiemes": [
+    0.0,
+    0.0,
+    0.0,
+    0.70343189,
+    0.29656811
+   ],
+   "part_energie_logement": 0.04574356,
+   "part_utilisation_vehicules": 0.06302007,
+   "part_energie_fossile": 0.10876363,
+   "part_energie_fossile_statut": "estime"
+  },
+  {
+   "segment": "couples_idf_d1_9",
+   "parts_dixiemes": [
+    0.0434701,
+    0.04835107,
+    0.17601194,
+    0.1212871,
+    0.09500664,
+    0.17188807,
+    0.11024496,
+    0.11231976,
+    0.12142037,
+    0.0
+   ],
+   "parts_cinquiemes": [
+    0.09182116,
+    0.29729904,
+    0.26689472,
+    0.22256471,
+    0.12142037
+   ],
+   "part_energie_logement": 0.05213456,
+   "part_utilisation_vehicules": 0.06441704,
+   "part_energie_fossile": 0.1165516,
+   "part_energie_fossile_statut": "estime"
+  },
+  {
+   "segment": "salaries_idf_d10",
+   "parts_dixiemes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "parts_cinquiemes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "part_energie_logement": 0.04,
+   "part_utilisation_vehicules": 0.047,
+   "part_energie_fossile": 0.087,
+   "part_energie_fossile_statut": "estime"
+  },
+  {
+   "segment": "autres_revenus_d1",
+   "parts_dixiemes": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parts_cinquiemes": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "part_energie_logement": 0.06,
+   "part_utilisation_vehicules": 0.056,
+   "part_energie_fossile": 0.116,
+   "part_energie_fossile_statut": "estime"
+  },
+  {
+   "segment": "autres_revenus_d2_3",
+   "parts_dixiemes": [
+    0.0,
+    0.56952405,
+    0.43047595,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parts_cinquiemes": [
+    0.56952405,
+    0.43047595,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "part_energie_logement": 0.06013905,
+   "part_utilisation_vehicules": 0.063,
+   "part_energie_fossile": 0.12313905,
+   "part_energie_fossile_statut": "estime"
+  },
+  {
+   "segment": "autres_revenus_d4_9",
+   "parts_dixiemes": [
+    0.0,
+    0.0,
+    0.0,
+    0.21082149,
+    0.15970062,
+    0.11655112,
+    0.18047655,
+    0.18057157,
+    0.15187866,
+    0.0
+   ],
+   "parts_cinquiemes": [
+    0.0,
+    0.21082149,
+    0.27625174,
+    0.36104812,
+    0.15187866
+   ],
+   "part_energie_logement": 0.04975715,
+   "part_utilisation_vehicules": 0.06544793,
+   "part_energie_fossile": 0.11520508,
+   "part_energie_fossile_statut": "estime"
+  },
+  {
+   "segment": "autres_revenus_d10",
+   "parts_dixiemes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "parts_cinquiemes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "part_energie_logement": 0.04,
+   "part_utilisation_vehicules": 0.047,
+   "part_energie_fossile": 0.087,
+   "part_energie_fossile_statut": "estime"
+  }
+ ],
+ "sources": [
+  {
+   "champ": "etat_depart.demande",
+   "id": "insee-bdm-cnt-2020",
+   "tableau": "cnt_pib.xml : P3 S14+S15, P3 APU, P51M, P51S+P51B+P51P, P51G, P6, P7, P52+P53, valeur CVS-CJO (011794863, 011794883, 011794861, 011794890, 011794898, 011794871, 011794891, 011794889, 011794876, 011794878)",
+   "nature": "scenario",
+   "methode": "moyenne de 2025-Q4 à 2026-Q3 ramenée au PIB en valeur de 2027-Q1, lui-même prolongé de 2026-Q3 au rythme moyen de huit trimestres (volume et déflateur)"
+  },
+  {
+   "champ": "etat_depart.pib",
+   "id": "insee-bdm-cnt-2020",
+   "tableau": "cnt_pib.xml : PIB valeur (011794859) et volume chaîné (011794860), CVS-CJO",
+   "nature": "scenario",
+   "methode": "moyenne de 2025-Q4 à 2026-Q3 ramenée au PIB en valeur de 2027-Q1, lui-même prolongé de 2026-Q3 au rythme moyen de huit trimestres (volume et déflateur)"
+  },
+  {
+   "champ": "etat_depart.prix",
+   "id": "insee-bdm-cnt-2020",
+   "tableau": "cnt_pib.xml : déflateurs de P3 S14 et P7 ; cnt_branches.xml : déflateur de la valeur ajoutée marchande non agricole (SMNA-CNT) ; indices égaux à 1 au départ",
+   "nature": "scenario",
+   "methode": "moyenne de 2025-Q4 à 2026-Q3 ramenée au PIB en valeur de 2027-Q1, lui-même prolongé de 2026-Q3 au rythme moyen de huit trimestres (volume et déflateur)"
+  },
+  {
+   "champ": "etat_depart.emploi",
+   "id": "insee-bdm-cnt-2020",
+   "tableau": "cnt_secteurs.xml : emploi salarié (S1 011794811, APU 011794817) et non salarié (011794807), personnes physiques, CVS",
+   "nature": "scenario",
+   "methode": "dernier trimestre publié (2026-Q3) maintenu"
+  },
+  {
+   "champ": "etat_depart.chomage_taux",
+   "id": "insee-bdm-emploi-chomage-ipc",
+   "tableau": "chomage_ipc.xml : 001688527 (BIT, France hors Mayotte, CVS)",
+   "nature": "scenario",
+   "methode": "2026-Q3 maintenu"
+  },
+  {
+   "champ": "etat_depart.population_active",
+   "id": "insee-bdm-cnt-2020",
+   "tableau": "emploi total / (1 − taux de chômage) : déduite, pour que chômeurs = population active − emploi (I7) avec le taux publié",
+   "nature": "derive",
+   "methode": "déduite"
+  },
+  {
+   "champ": "etat_depart.salaires",
+   "id": "insee-bdm-cnt-2020",
+   "tableau": "salaires bruts D11 (total 011794845, APU 011794510) par salarié, trimestriels",
+   "nature": "scenario",
+   "methode": "moyenne de 2025-Q4 à 2026-Q3 ramenée au PIB en valeur de 2027-Q1, lui-même prolongé de 2026-Q3 au rythme moyen de huit trimestres (volume et déflateur)"
+  },
+  {
+   "champ": "comptes_depart.secteurs",
+   "id": "insee-bdm-cnt-2020",
+   "tableau": "cnt_secteurs.xml : toutes les opérations en euros des secteurs S11, S12, S13, S14, S15, S2 (clé opération_compte : R reçu, E versé, SO solde), sommées par secteur du cœur",
+   "nature": "scenario",
+   "methode": "moyenne de 2025-Q4 à 2026-Q3 ramenée au PIB en valeur de 2027-Q1, lui-même prolongé de 2026-Q3 au rythme moyen de huit trimestres (volume et déflateur)"
+  },
+  {
+   "champ": "comptes_depart.administrations",
+   "id": "insee-bdm-cnt-2020",
+   "tableau": "cnt_secteurs.xml, S13 : TOTR, OTE, IMPOT, D211, D212, D214, D29, D51, D59, D91, D61 (recettes) ; D1, P2, D62, D632Z, D41, D3, P51G (dépenses)",
+   "nature": "scenario",
+   "methode": "moyenne de 2025-Q4 à 2026-Q3 ramenée au PIB en valeur de 2027-Q1, lui-même prolongé de 2026-Q3 au rythme moyen de huit trimestres (volume et déflateur)"
+  },
+  {
+   "champ": "etat_depart.dette_apu",
+   "id": "insee-bdm-dette-trim-apu-2020",
+   "tableau": "dette_apu.xml : 010777616 et sous-secteurs, fin de 2026-Q2",
+   "nature": "scenario",
+   "methode": "dette publiée moins les capacités de financement des APU des trimestres suivants (I6, sans ajustement stock-flux) ; sous-secteurs publiés, écart dans ecart_consolidation"
+  },
+  {
+   "champ": "etat_depart.patrimoine_financier_net",
+   "id": "insee-cna-2020-patrimoine-t8200",
+   "tableau": "tableau 8.200, fin 2025 : actifs financiers (F) moins passifs financiers (F)",
+   "nature": "scenario",
+   "methode": "encours de fin d'année plus les capacités de financement des trimestres suivants (I3, sans réévaluation)"
+  },
+  {
+   "champ": "etat_depart.taux",
+   "id": "bce-irs-taux-longs-fr-de-2009",
+   "tableau": "irs_FR.csv, irs_DE.csv : moyenne trimestrielle des moyennes mensuelles",
+   "nature": "scenario",
+   "methode": "dernier trimestre complet (2026-Q3) maintenu"
+  },
+  {
+   "champ": "historique_initial",
+   "id": "insee-bdm-cnt-2020",
+   "tableau": "PIB en volume (CNT), chômage BIT et IPC (chomage_ipc.xml : 001688527, 011814630, moyenne trimestrielle, glissement annuel), solde et dette des APU sur le PIB des quatre derniers trimestres, écart OAT-Bund (BCE)",
+   "nature": "observe",
+   "methode": "nature de chaque valeur dans le fichier ; scénario : rythme moyen de huit trimestres ou dernier publié"
+  },
+  {
+   "champ": "scenario_exogene",
+   "id": "insee-projection-population-active-2022",
+   "tableau": "population active : observée (emploi / (1 − chômage)) puis projection Insee 2022-2070 (scénario central), interpolée entre milieux d'années et raccordée au départ ; prix étrangers : déflateur des importations (CNT) quand il est publié ; taux allemand : BCE, sinon dernier trimestre complet maintenu ; demande mondiale : aucune donnée, sentier de référence de MAC-001",
+   "nature": "scenario",
+   "methode": "nature de chaque valeur dans le fichier"
+  },
+  {
+   "champ": "branches",
+   "id": "insee-bdm-cnt-2020",
+   "tableau": "cnt_branches.xml : B1 (valeur CVS-CJO), D1 et EMP (personnes physiques) des A17 regroupées en A10 ; part de chaque territoire dans l'emploi salarié régional de fin de trimestre (emploi_regional.xml, 2026-Q2, A17, Mayotte absente) : simplification_de_jeu, affichage seul",
+   "nature": "scenario",
+   "methode": "moyenne de 2025-Q4 à 2026-Q3 ramenée au PIB en valeur de 2027-Q1, lui-même prolongé de 2026-Q3 au rythme moyen de huit trimestres (volume et déflateur)"
+  },
+  {
+   "champ": "segments",
+   "id": "insee-budget-famille-2017-tf206",
+   "tableau": "TF206 (Budget de famille 2017) : postes 045 (électricité, gaz et autres combustibles) et 072 (dépenses d'utilisation des véhicules) par décile de niveau de vie, pondérés par la répartition des foyers du segment entre dixièmes de RFR par part (menages.json)",
+   "nature": "estime",
+   "methode": "dixièmes de RFR par part assimilés aux déciles de niveau de vie ; part_energie_fossile = 045 + 072, majorant (électricité et entretien des véhicules compris), en attente de FIN-001"
+  }
+ ]
+}
