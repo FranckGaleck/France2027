@@ -1,8 +1,12 @@
 # Document de design : ce qu'on joue au J1 « Budget 2028 » (sur papier)
 
 - Auteur : `directeur-jeu` (version du prompt 1)
-- Date : 2026-12-13, jalon J0
-- Statut : révision 2, après les revues de `neutralite` (réserve bloquante) et d'`econometre` (à corriger)
+- Date : 2026-12-13, jalon J0 ; amendé le 2026-12-14 pour le J1 (tâche J1-A6)
+- Statut : révision 3. La révision 2 suivait les revues de `neutralite` (réserve bloquante) et
+  d'`econometre` (à corriger). L'amendement J1-A6 suit la revue de fin du J0 du directeur de jeu
+  (`docs/adr/revues-fin-j0.md`) et les décisions de l'humain du 14 décembre 2026 (ADR 0004). Il touche la
+  ligne de l'atelier au §4, le §5, le §6.4 (atelier de loi par étapes), les §11 à §13 (première année, bilan
+  d'étape, critères) et le §15
 - Sources internes : `10-vision-et-jouabilite.md`, `20-modele-economique.md` (leviers, composition de la
   dépense), `30-politique-institutions-partis.md`, `50-moteur.md` (pas de temps), `51-carte-et-interface.md`,
   `80-jalons.md`, `docs/adr/0002-consignes-j0.md`, `docs/equipe.md`
@@ -135,8 +139,8 @@ résultats (3e trimestre).
 | --- | --- | --- | --- |
 | 0:00 à 1:30 | Tableau de bord | Lit les résultats du 3e trimestre | Écart réalité contre prévision sur la croissance et le déficit ; un clic ouvre la cascade par canal. Le texte budgétaire part d'une base plus ou moins favorable selon ce trimestre |
 | 1:30 à 3:00 | Atelier de loi : base tendancielle | Lit le budget « à règles inchangées » | Solde, dette et prime de risque à 1, 3 et 10 ans, avec bande ; c'est la France tendancielle de l'année |
-| 3:00 à 8:00 | Atelier de loi : leviers | Modifie 2 à 5 leviers (sur les 12 et ceux débloqués) | À chaque modification : effet par canal et par horizon, bande d'incertitude, bandeau de coût mis à jour en direct. Les instruments qui relèvent d'un texte ordinaire sont grisés avec la mention « relève d'un texte ordinaire » |
-| 8:00 à 10:30 | Gagnants et perdants | Trie les segments par perte à 1 an, ouvre la cascade d'un segment | Le joueur voit qui paie ; il peut revenir à l'atelier pour compenser un segment (ce qui coûte ailleurs) |
+| 3:00 à 8:00 | Atelier de loi : composer, puis prévoir | Modifie 2 à 5 leviers (sur les 12 et ceux débloqués) | À chaque modification, tout de suite : règles avant et après, effet mécanique étiqueté, parts du bandeau connues sans prévision. Dès qu'il s'arrête de modifier : la prévision se construit (effet par canal et par horizon, bande, coût en capital politique), en 2 s au plus (section 6.4). Les instruments qui relèvent d'un texte ordinaire sont grisés avec la mention « relève d'un texte ordinaire » |
+| 8:00 à 10:30 | Gagnants et perdants | Trie les segments par perte à 1 an, ouvre la cascade d'un segment | Le joueur voit qui paie ; il peut revenir à l'atelier pour compenser un segment (ce qui coûte ailleurs). Vues par décile et par région : sous la condition de la section 11.4 |
 | 10:30 à 12:00 | Avis | Lit les trois centres d'études fictifs, un syndicat, une organisation patronale | Mêmes chiffres, trois grilles de lecture ; aucun avis n'est « le bon » |
 | 12:00 à 12:30 | Atelier de loi | Dépose le texte | Paiement : capital politique (composante de rejet prévu), place à l'ordre du jour (réservée), capacité administrative si un instrument nouveau est mis en œuvre |
 | 12:30 à 17:00 | Parlement | Compte les voix prévues ; examine les demandes des groupes | Chaque demande est une modification de levier, avec son coût en euros et son effet sur les segments, calculés par le moteur ; accepter coûte dans le budget, rallier sans concession coûte du capital politique |
@@ -175,14 +179,18 @@ Conséquences :
 
 - **Partie du J1 (3 ans, juin 2027 à mai 2030)** : 4 à 5 heures, dont le tutoriel « Budget 2028 » (juin à
   décembre 2027, environ 60 à 75 minutes).
+- **Première année avec le tutoriel (mois 1 à 12, juin 2027 à mai 2028)**, ce que jouent les testeurs
+  extérieurs du J1 : tutoriel (60 à 75 minutes) puis cinq mois non guidés (environ 30 à 40 minutes : deux mois
+  de résultats, trois mois creux, la navette d'un texte ordinaire, 0 à 2 crises), soit 90 à 115 minutes de
+  jeu, plus 10 à 15 minutes de bilan d'étape et de révélation : environ 2 heures (section 11).
 - **Mandat complet (5 ans, à partir du J3 avec la présidentielle)** : 7 à 8 heures, plus la campagne
   présidentielle : on retombe dans la fourchette de 6 à 10 heures.
 - **Joueur pressé** : « jusqu'au prochain événement » saute les mois creux ; une année descend vers
   60 minutes sans rien retirer au jeu.
 
-La règle proposée pour la vision est donc : *un mois ordinaire en 1 à 3 minutes, un temps fort en 5 à
-20 minutes, une année en 80 à 100 minutes*. Elle demande une modification de `10-vision-et-jouabilite.md`
-(section 15, décision 1).
+La règle de la vision est donc : *un mois ordinaire en 1 à 3 minutes, un temps fort en 5 à 20 minutes, une
+année en 80 à 100 minutes*. Elle figure dans `10-vision-et-jouabilite.md` depuis la décision 1 de l'humain
+(14 décembre 2026, section 15).
 
 ### Garde-fous de rythme
 
@@ -191,8 +199,14 @@ La règle proposée pour la vision est donc : *un mois ordinaire en 1 à 3 minut
 - Une crise qui tombe pendant la saison budgétaire garde sa date et son compte à rebours (le rythme ne
   modifie jamais le moteur) ; l'interface présente ses décisions après l'étape budgétaire du mois et
   l'annonce dès l'agenda, pour que le joueur prépare les deux.
-- Le joueur n'attend jamais le moteur : un mois simulé tient en 20 ms et une prévision d'ensemble en 2 s
-  (`50-moteur.md`) ; au-delà, c'est un défaut de performance.
+- **Le joueur n'attend jamais sans savoir ce qu'il attend.** Un mois simulé tient en 20 ms ; une prévision
+  d'ensemble (30 tirages sur 12 trimestres) en 2 s au plus, 5 s au pire (`50-moteur.md`, budget de
+  performance). Une prévision ne peut donc pas suivre un curseur en direct : l'extrapolation du J0 donne
+  environ 5 s sur un seul cœur (`perf/rapport-j0.md`), et même à 2 s un chiffre qui se recalcule à chaque
+  cran se lit mal. L'atelier de loi sépare donc ce qui est **immédiat** (règles, effet mécanique étiqueté,
+  parts du coût connues sans prévision) de ce qui demande une **prévision** (bandes, canaux, coût en capital
+  politique), et fixe un temps de réponse pour chaque étape (section 6.4). Un temps au-delà de la colonne
+  « défaut » de cette table est un défaut de performance, pas une contrainte de design.
 
 ---
 
@@ -299,13 +313,94 @@ avec la mesure qui l'occupe et sa date de libération.
 
 Aucun nœud n'augmente le temps parlementaire : le calendrier est celui de la Constitution.
 
-### 6.4 Le coût visible avant de décider : le bandeau de coût
+### 6.4 Le coût visible avant de décider : atelier de loi par étapes et bandeau de coût
+
+**Pourquoi des étapes.** La composante de rejet prévu (6.1), le solde à 1 an avec sa bande et l'effet par
+canal demandent une prévision d'ensemble : 30 tirages, 2 s au plus (section 5, garde-fous). Une mise à jour
+« en direct » à chaque cran d'un curseur est donc impossible, et elle serait illisible même si elle était
+rapide. L'atelier sépare ce que le moteur sait tout de suite de ce qu'il doit prévoir. Le joueur sait toujours
+dans quel état est chaque chiffre : **immédiat**, **en cours de prévision** ou **prévu**.
+
+#### 6.4.1 Ce qui est immédiat, ce qui demande une prévision
+
+| Élément | Immédiat (sans ensemble) | Demande la prévision (ensemble des conseillers) |
+| --- | --- | --- |
+| Règles | Valeur actuelle et valeur proposée, règle avant et après (barème, taux, seuils), bornes légales | — |
+| Refus | Refus structuré si la valeur sort d'une borne : paramètre, contrainte, valeur admissible, dans les unités du joueur ; rien n'est envoyé au moteur | — |
+| Effet sur les ménages et les comptes | **Effet mécanique, avant comportements** (couche de microsimulation de `20-modele-economique.md`, « jour d'après ») : recettes ou dépenses en année pleine, nombre de ménages gagnants et perdants mécaniques par segment. Étiquette « effet mécanique, avant comportements » sur chaque chiffre, testée à la hausse et à la baisse (neutralité R2) ; aucune bande, puisque le calcul ne dépend pas du monde | Effets après comportements, demande, prix et mobilité, par canal, à 1 et 3 ans, médiane et bande à 80 % ; gagnants et perdants à 1 et 3 ans |
+| Capital politique | Coût de base (texte, 49.3, session, nœud par rang) | Composante de rejet prévu (médiane sur les 30 tirages, 6.1) ; coût de ralliement des groupes |
+| Capacité administrative | Occupation selon le critère unique (6.2), dates de début et de libération, file d'attente | — |
+| Temps parlementaire | Place à l'ordre du jour, calendrier de la navette | Décompte des voix prévu, avec sa bande |
+| Solde public | Effet mécanique en année pleine | Solde à 1 an avec sa bande (terme du bandeau) |
+| Avis | — | Lecture des trois centres d'études, d'un syndicat et d'une organisation patronale (fragments remplis par la prévision) |
+| Projection à 10 ans | — | Calculée après la prévision à 3 ans, en arrière-plan ; ne bloque jamais le dépôt |
+
+Pendant la prévision, l'écran montre sa progression (nombre de tirages faits sur 30) et place chaque tirage
+terminé comme un point sur l'axe de l'indicateur. **Aucune médiane, aucune bande et aucun coût en capital
+politique n'apparaissent avant le 30e tirage** : un chiffre affiché ne change plus ensuite, sauf si le joueur
+modifie le texte.
+
+#### 6.4.2 Les étapes
+
+Les étapes sont des onglets dans l'ordre de lecture, pas un assistant imposé : le joueur peut revenir en
+arrière à tout moment.
+
+| Étape | Ce que fait le joueur | Ce qui s'affiche | Calcul |
+| --- | --- | --- | --- |
+| 1. Partir de la base | Lit la France « à règles inchangées » | Solde, dette, prime de risque à 1, 3 et 10 ans avec bande (section 4) | Calculée pendant l'avance du mois, prête à l'ouverture |
+| 2. Composer | Règle les leviers et les instruments débloqués | Tout ce qui est immédiat (6.4.1) ; bandeau partiel : « Capital politique : après la prévision » | Immédiat |
+| 3. Prévoir | Rien à faire : la prévision part seule quand le joueur cesse de modifier pendant une seconde, ou par « Prévoir maintenant » ; toute modification l'annule et la relance | Progression, puis effets par canal et par horizon avec bande, bandeau complet | Ensemble |
+| 4. Peser | Ouvre « Gagnants et perdants », la cascade d'un segment, les avis | Résultats de l'étape 3, sans nouveau calcul | Lecture |
+| 5. Déposer | Valide | Bandeau complet ; paiement | « Déposer » n'est actif que si la prévision est complète **et** porte sur le texte exact affiché |
+
+Règles de l'atelier :
+
+- **Péremption.** Toute modification rend la prévision périmée : les chiffres prévus passent en gris avec la
+  mention « prévision d'une version précédente » et « Déposer » se désactive jusqu'à la nouvelle prévision.
+  Au mois suivant, un brouillon est conservé mais sa prévision est périmée (l'état du pays a changé).
+- **Versions déjà prévues.** Dans le même mois, une version du texte déjà prévue revient sans attente (le
+  calcul est déterministe : même texte, même état, même résultat). « Comparer avec la version précédente »
+  met côte à côte les deux dernières versions prévues.
+- **Coût affiché = coût payé.** Le capital politique débité au dépôt est exactement celui du bandeau complet
+  de l'étape 5. Un test automatique le vérifie pour chaque sorte d'action.
+- **Même atelier pour tout texte** : texte budgétaire, texte ordinaire, texte rectificatif, retrait d'une
+  mesure. Au Parlement, chaque demande d'un groupe est prévue quand elle apparaît, pendant l'avance du mois ;
+  l'accepter modifie le texte, donc relance la prévision avant la mise à jour du décompte des voix.
+- **Cartes de décret.** Chaque option est prévue pendant l'avance du mois qui fait apparaître la carte : à
+  l'affichage, toutes les options ont leur bandeau complet. Si ce calcul n'est pas fini, les options montrent
+  l'immédiat et la progression, et la validation attend la fin.
+- **Nœuds.** Le coût d'un déblocage est connu sans prévision (rang, capacité, délai) : bandeau immédiat. Ses
+  effets passent par l'instrument qu'il ouvre, donc par l'atelier.
+
+#### 6.4.3 Temps de réponse acceptables
+
+Mesurés au 95e centile sur la machine de référence (`perf/machine_reference.yaml`). Les seuils de 0,1 s, 1 s
+et 10 s suivent les limites usuelles du temps de réponse en ergonomie (J. Nielsen, *Usability Engineering*,
+1993, section sur les temps de réponse) ; ceux de la prévision reprennent `50-moteur.md` et
+`docs/ROADMAP.md`. Ce sont des exigences d'expérience, pas des valeurs économiques.
+
+| Interaction | Ce qui doit être affiché | Cible | Défaut au-delà de |
+| --- | --- | --- | --- |
+| Modifier un levier (relâcher un curseur, valider une valeur) | Règles, refus éventuel, effet mécanique, parts immédiates du bandeau | 0,1 s | 0,3 s |
+| Prévision : premier retour | Progression et premiers tirages | 0,3 s | 1 s |
+| Prévision complète (30 tirages, 12 trimestres) | Médiane, bande, coût en capital politique, canaux, segments, avis | 2 s | 5 s |
+| Revenir à une version déjà prévue ce mois-ci | Tout | 0,1 s | 0,3 s |
+| Projection à 10 ans | Colonne « à 10 ans » | 10 s, en arrière-plan | à fixer par `architecte` et `dev-perf` ; jamais bloquante |
+| Carte de décret | Toutes les options avec bandeau complet | prête à l'affichage | 2 s après l'affichage |
+| Avancer d'un mois, estimations provisoires comprises | Écran « ce qui a changé » | 1 s | 3 s |
+
+#### 6.4.4 Le bandeau de coût
 
 Toute action qui coûte affiche, avant le bouton de validation, un bandeau d'une ligne, détaillable. Exemple
-fictif :
+fictif, à l'étape 5 :
 
 > **Capital politique** 14 (dont rejet prévu 10) · **Capacité** 2 points jusqu'en mars 2029 ·
 > **Ordre du jour** 1 place jusqu'en février · **Solde public** à 1 an, avec sa bande
+
+Le même bandeau à l'étape 2, avant la prévision :
+
+> **Capital politique** 4 + rejet prévu : après la prévision · **Capacité** 2 points jusqu'en mars 2029 ·
+> **Ordre du jour** 1 place jusqu'en février · **Solde public** : effet mécanique en année pleine
 
 - Chaque terme s'ouvre sur « Pourquoi ce chiffre ? » (segments qui font le rejet prévu, mesure qui occupe
   la capacité, calendrier de la navette, cascade budgétaire).
@@ -354,12 +449,27 @@ Rangs : racine 8 CP et 3 mois, intermédiaire 12 CP et 6 mois (`hypothese_de_jeu
 | ID | Nœud | Rang et prérequis | Coût | Ce qu'il débloque | Passe par (moteur ; famille, état) | Capacité (critère 6.2) | Risques modélisés |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | C1 | Bureau d'évaluation des politiques publiques | Racine | 8 CP ; consommation publique (enveloppe à sourcer) | Les études d'évaluation, ouvertes à tous dès le début (`20-modele-economique.md`, Incertitude, point 5), passent de une à deux à la fois et rendent leur résultat en 2 trimestres au lieu de 4 (valeurs `hypothese_de_jeu` ; voir section 15, décision 4) | Mise à jour de l'ensemble des conseillers par les résultats observés ; `JEU-001`, `nouvelle` | 1 en préparation ; 0 ensuite | Coût budgétaire ; une étude peut confirmer que le monde est défavorable à la politique du joueur |
-| C2 | Statistiques en temps réel | Intermédiaire ; C1 | 12 CP ; consommation publique (à sourcer) | À chaque mois de résultats, l'ensemble des conseillers se recale sur le trimestre publié, et le bruit des estimations provisoires diminue | `JEU-001`, `nouvelle` | 1 ; 0 | Coût ; gain d'information faible si le monde caché est déjà proche du centre des fourchettes |
+| C2 | Statistiques en temps réel | Intermédiaire ; C1 | 12 CP ; consommation publique (à sourcer) | À chaque mois de résultats, l'ensemble des conseillers **apprend ses paramètres** à partir du trimestre publié (ses fourchettes se resserrent et se déplacent), et le bruit des estimations provisoires diminue. Le **recalage d'état** (les conseillers repartent du dernier trimestre publié) vaut pour tous les joueurs, avec ou sans C2 (voir ci-dessous) | `JEU-001`, `nouvelle` | 1 ; 0 | Coût ; gain d'information faible si le monde caché est déjà proche du centre des fourchettes |
 | C3 | Numérisation des administrations | Racine | 8 CP ; investissement public typé « numérique de l'État » (enveloppe à sourcer), payé une fois | +3 points de capacité, 12 mois après le déblocage | Levier « investissement public » (demande à court terme, capital public) ; `MAC-`, `prévue` | 1 ; 0 | Coût pour la dette ; la capacité arrive tard |
 | C4 | Recrutement et formation d'agents | Racine | 8 CP ; emploi public, versant État (effectifs à sourcer), dépense récurrente | +3 points de capacité, 6 mois après le déblocage | Levier « emploi public » avec ses trois effets séparés (`00-synthese-et-risques.md`, point 4) : **comptable** (production non marchande), **demande** (revenus, épargne de précaution), **qualité des services** (fonction unique, `hypothese_de_jeu`, désactivable, voir ci-dessous) ; `TRA-`, `FIN-`, `MAC-`, `prévue` | 1 ; 0 | Dépense récurrente, contrairement à C3 ; effet sur le déficit à 10 ans |
 | C5 | Contrôle fiscal renforcé | Intermédiaire ; C3 ou C4 | 12 CP | Levier « moyens du contrôle fiscal » (effectifs et outils), réglable dans les deux sens | Recouvrement : recettes avec rendement tiré dans le monde caché, coût en emploi public ; `FIS-`, `nouvelle` | 1 ; 0 (moyens d'un dispositif existant) | Rendement décroissant ; coût ; perte perçue chez les segments contrôlés (bloc opinion) |
 | C6 | Prestations versées à la source | Intermédiaire ; C3 | 12 CP | Instrument « pré-remplissage des prestations » : agit à la fois sur le non-recours et sur les versements indus | Taux de recours et erreurs de versement par prestation, effets de sens opposés sur la dépense, bilan calculé par le moteur ; `SOC-`, `nouvelle` ; réforme française en cours, à documenter par `eco-comparee` | 1 ; 4 (circuit de données nouveau) | Hausse de la dépense si le non-recours baisse plus que les indus ; coût de mise en œuvre |
 | C7 | Loi de programmation et règle d'affectation | Intermédiaire ; C1 | 12 CP ; 1 place à l'ordre du jour (texte ordinaire) | Levier « règle d'affectation » : part des économies ou des recettes nouvelles fléchée, sur plusieurs années, vers la **dette**, l'**investissement public**, une **baisse de prélèvements** ou une **dépense courante typée** (transferts aux actifs, pensions, consommation publique) | Levier des « leviers ajoutés » de `20-modele-economique.md` ; une seule fonction de crédibilité, quel que soit l'objet de l'affectation, agit sur la prime de risque ; `FIN-`, `prévue` (hors des 12 leviers du J1) | 1 ; 2 (règle nouvelle) | Une règle annoncée puis non tenue coûte en crédibilité (prime de risque) ; rigidité face à une crise |
+
+**Recalage d'état et C2 (arbitrage J1-A6, question 1 de `JEU-001`).** Accepté : tous les joueurs voient des
+prévisions qui repartent du dernier trimestre publié. Sans ce recalage, un joueur sans C2 lirait des prévisions
+qui contredisent les chiffres publiés qu'il a sous les yeux : ce serait un défaut de lisibilité, pas une
+information en moins, et le jeu pénaliserait l'absence d'un nœud par un affichage faux. C2 garde un rôle
+propre : l'apprentissage des paramètres (le « pourquoi » de l'écart, pas seulement son constat) et la baisse
+du bruit provisoire.
+
+**Coût d'une étude (arbitrage J1-A6, question 5 de `JEU-001`).** Une étude ne coûte **aucun capital
+politique** (`jeu.etudes.cout_capital_politique` = 0, `hypothese_de_jeu`). Le capital politique paie les
+pertes imposées et la procédure forcée (section 6) ; commander une évaluation n'impose de perte à personne et
+sa composante de rejet prévu est nulle par la règle de 6.1. Sa rareté vient du nombre d'études simultanées
+(1, ou 2 avec C1), du délai et de sa dépense, qui passe par le moteur. Point d'équilibrage signalé : avec un
+délai de 12 mois sans C1, une étude lancée au mois 1 rend son résultat au mois 13, après le bilan d'étape ;
+les testeurs extérieurs du J1 n'en verraient aucun (section 11.3).
 
 **Qualité des services publics.** Une seule fonction pour tout le jeu (`MAC-`, `prévue`, `hypothese_de_jeu`,
 nature « monde » au registre), qui agit dans les deux sens (plus de moyens, plus de qualité ; moins de
@@ -575,33 +685,188 @@ dépendances sont `prévue` : leur fiche est de toute façon à écrire au J1.
 
 ---
 
-## 11. Le tutoriel « Budget 2028 » (juin à décembre 2027, 60 à 75 minutes)
+## 11. La première année : tutoriel « Budget 2028 » et mois non guidés (mois 1 à 12, environ 2 heures)
 
-| Mois | Ce qu'on apprend | Ressource introduite |
-| --- | --- | --- |
-| Juin 2027 | Choisir sa famille et ses objectifs de lancement ; lire le tableau de bord et la carte | Capital politique (stock de départ) |
-| Juillet | Session extraordinaire : un premier texte court, au choix parmi deux (voir ci-dessous) | Temps parlementaire ; bandeau de coût |
-| Août | Mois creux : avancer jusqu'au prochain événement | — |
-| Septembre | Cadrage budgétaire ; débloquer un premier nœud de l'arbre commun | Capacité administrative ; arbres |
-| Octobre | Composer et déposer le budget (section 4) ; premier mois de résultats | « Pourquoi ce chiffre ? » ; gagnants et perdants |
-| Novembre | Demandes des groupes ; première carte de décret | Décrets |
-| Décembre | Vote ou 49.3 ; Conseil constitutionnel ; SMIC (D1) | Risque de censure |
+Périmètre (décision 2 de l'humain du 14 décembre 2026, `80-jalons.md`, ADR 0004) : les 5 testeurs extérieurs
+du J1 jouent le tutoriel et la première année complète, de juin 2027 à mai 2028. La partie du J1 dure
+toujours 36 mois pour les robots et la partie interne (section 12.2). Le rythme d'une partie de 3 ans sera
+testé sur des testeurs extérieurs au J2-J3.
 
-**Les deux textes de juillet** ont des orientations différentes et un coût comparable : même enveloppe en
-euros (à sourcer), même mode de financement, et une composante de rejet prévu qui ne diffère pas de plus de
-2 points dans l'état initial (`hypothese_de_jeu`, vérifié par un test sur l'état de départ). Exemple de
-paire : une hausse de l'investissement public, ou une baisse des cotisations patronales au voisinage du
-SMIC, toutes deux financées par la dette ; le tutoriel montre ensuite où ce financement apparaît (dette,
-prime de risque). Le choix définitif revient à `game-designer-systemes` et à `neutralite`.
+### 11.1 Calendrier
+
+- **Indice 0** du moteur : création de la partie. L'écran de lancement (famille, objectifs, graine) se joue
+  à l'indice 0 ; aucun mois n'est encore joué.
+- **Mois 1 = juin 2027** ; le mois *m* est juin 2027 plus *m* − 1 mois. La date de départ est un paramètre de
+  nature `jeu` (ADR 0004, Calendrier ; forme fixée par A4a), jamais une constante de l'interface.
+- La première année va du **mois 1 (juin 2027) au mois 12 (mai 2028)**. Le bilan d'étape (section 12.1)
+  s'ouvre quand le joueur quitte le mois 12, avant que le mois 13 (juin 2028) ne soit joué.
+- Mois de résultats : janvier, avril, juillet et octobre (section 2), selon le calendrier de publication
+  d'A4a. À la date du bilan d'étape, le dernier trimestre publié est le 1er trimestre 2028.
+
+| Mois | Date | Sorte de mois (section 2) | Guidage | Ce qui s'y passe |
+| --- | --- | --- | --- | --- |
+| 1 | Juin 2027 | Creux | Guidé | Après le lancement : lire le tableau de bord et la carte. Ressource : capital politique (stock de départ) |
+| 2 | Juillet 2027 | Résultats et texte | Guidé | Session extraordinaire : un premier texte court au choix parmi deux (11.5) ; premier passage par l'atelier de loi par étapes (6.4) ; ressource : temps parlementaire. La publication du 2e trimestre 2027, presque entièrement antérieure à l'arrivée du joueur, est montrée sans arrêt |
+| 3 | Août 2027 | Creux | Guidé | « Jusqu'au prochain événement » |
+| 4 | Septembre 2027 | Budget (cadrage) | Guidé | Base tendancielle ; débloquer un premier nœud de l'arbre commun ; ressource : capacité administrative |
+| 5 | Octobre 2027 | Budget et résultats | Guidé | Composer et déposer le budget (section 4) ; premier trimestre entièrement joué publié ; « Pourquoi ce chiffre ? » ; gagnants et perdants (sous la condition de 11.4) |
+| 6 | Novembre 2027 | Budget | Guidé | Demandes des groupes ; première carte de décret |
+| 7 | Décembre 2027 | Budget | Guidé | Vote ou 49.3, Conseil constitutionnel, SMIC (D1) ; risque de censure ; écran « À vous » (11.3) |
+| 8 | Janvier 2028 | Résultats | **Non guidé** | Budget 2028 en vigueur ; publication du 4e trimestre 2027 |
+| 9 | Février 2028 | Creux, sauf événement | **Non guidé** | — |
+| 10 | Mars 2028 | Creux, sauf événement | **Non guidé** | — |
+| 11 | Avril 2028 | Résultats | **Non guidé** | Publication du 1er trimestre 2028 : premier trimestre où le budget du joueur s'applique ; écart entre sa prévision d'octobre et la réalité |
+| 12 | Mai 2028 | Creux, sauf événement | **Non guidé** | Puis bilan d'étape (12.1) |
+
+### 11.2 Le tutoriel guidé (mois 1 à 7, juin à décembre 2027, 60 à 75 minutes)
 
 Le tutoriel joue le vrai jeu avec la vraie graine : aucune règle n'y est assouplie. Il guide par des
-questions, pas par des consignes (« Qui paie cette mesure ? Ouvrez “Gagnants et perdants” »).
+questions, pas par des consignes (« Qui paie cette mesure ? Ouvrez “Gagnants et perdants” »). Les deux testeurs
+pilotes (hors des 5) ne jouent que ces sept mois.
+
+### 11.3 La part non guidée (mois 8 à 12, janvier à mai 2028)
+
+**Transition.** À la fin de décembre 2027, après la promulgation, un écran « À vous » résume ce qui attend le
+joueur jusqu'en mai : agenda (deux mois de résultats, sessions), places libres à l'ordre du jour de la session
+ordinaire, nœuds en préparation et date où ils seront prêts, mesures qui entrent en vigueur au 1er janvier,
+études en cours. Il pose une dernière question (« Que voulez-vous avoir changé d'ici mai ? ») sans proposer de
+réponse. C'est le dernier message du tutoriel.
+
+**Ce que « non guidé » veut dire.** Plus aucune question du tutoriel, aucune mise en évidence d'un bouton,
+aucun ordre suggéré. Restent les aides permanentes du jeu, identiques pour tous : pauses automatiques
+(réglages par défaut), agenda, bandeau de coût, « Pourquoi ce chiffre ? », glossaire. Pendant une session de
+test, l'observateur n'intervient plus (critère P3).
+
+**Ce que le jeu produit seul pendant ces cinq mois**, sans contenu ajouté pour remplir les mois (section 3) :
+
+- deux mois de résultats (janvier et avril), avec les écarts entre prévision et réalité expliqués par canal ;
+  avril montre pour la première fois l'effet du budget du joueur ;
+- la session ordinaire et ses deux places : le texte ordinaire de l'année (section 5) se joue normalement
+  ici ; déposé en janvier, il est voté entre mars et mai ;
+- les nœuds débloqués en septembre ou plus tard deviennent prêts (pauses « nœud prêt ») ;
+- les décrets que leur calendrier ou leur déclencheur place dans ces mois (D3 après un écart hors bande, dans
+  un sens ou dans l'autre ; décrets annuels ou semestriels selon le calendrier fixé par
+  `game-designer-systemes` avec `institutions-fr`) ;
+- 0 à 2 crises (K1 et K3 endogènes, K2 tirée de la graine).
+
+**Pourquoi cette part sert P8.** Pendant le tutoriel, ses questions remplissent chaque mois : un temps mort y
+serait masqué. De janvier à mai, seule la boucle du jeu produit de l'information et des décisions ; février,
+mars et mai sont les mois à risque. P8 (section 13) se mesure donc sur les mois 8 à 12 seulement. Un temps mort
+mesuré là est un défaut de contenu ou de calendrier, à corriger par le contenu, jamais en ajoutant un effet.
+
+**Études pendant la première année.** Avec les valeurs actuelles de `JEU-001` (12 mois sans C1, 6 mois avec),
+une étude lancée au mois 1 rend son résultat au mois 13. Le pilier « Apprentissage » (section 1) n'est alors
+visible des testeurs que par la révélation. `game-designer-equilibrage` décide s'il faut changer l'échelle
+commune des délais d'étude ; si elle ne change pas, le bilan d'étape affiche les études en cours et la date de
+leur résultat.
+
+### 11.4 Condition d'exposition du sommet de la distribution (neutralité R1)
+
+**Règle (ADR 0004, reprise d'IR-REC, point 6).** Tant qu'IR-REC n'est pas vert (ou l'épisode distinct qui le
+remplace pour valider FIS-001 et la population), et tant que le biais chiffré du sommet n'est pas affiché
+(tâche B10), la version jouée par des testeurs extérieurs, pilotes compris, n'expose pas :
+
+- le levier du barème de l'impôt sur le revenu ;
+- le levier du prélèvement forfaitaire unique ;
+- l'instrument du régime des impatriés (nœud L3) ;
+- les gagnants et perdants par décile ou par région.
+
+Ces éléments restent complets dans le moteur, en test interne (tranche verticale de la phase B, partie
+interne) et pour les robots, dont les rapports mentionnent l'état d'IR-REC. La restriction est une
+configuration de la version de test, notée dans chaque fichier de session ; elle ne passe pas par le moteur et
+ne change aucune règle de jeu.
+
+**Ce que cela change pour le tutoriel.**
+
+1. **Ordre des travaux.** La tranche verticale de la phase B porte sur le barème : elle reste en test interne.
+   Les pilotes et les 5 testeurs ne commencent qu'avec les leviers du budget autres que le barème et le PFU
+   (phase C, bloc 3) et les deux leviers de la paire de juillet, ou avec B10 livré.
+2. **Octobre, atelier de loi.** Le barème et le PFU apparaissent dans la liste des leviers, grisés, avec une
+   mention descriptive, la même dans les deux sens : « Levier en cours de validation dans cette version : les
+   revenus les plus élevés de la population du jeu sont en cours de vérification ». Ils n'ont ni prévision ni
+   bandeau. Les dix autres leviers suffisent au budget du tutoriel (2 à 5 leviers modifiés, section 4).
+3. **Octobre, « Gagnants et perdants ».** Le tableau **par segment** (la trentaine de segments, ceux sur
+   lesquels se calcule le rejet prévu) reste l'écran du tutoriel, avec la cascade par canal d'un segment : la
+   question « Qui paie cette mesure ? » y mène. La vue par décile et le calque « Gagnants et perdants » de la
+   carte (par région) sont grisés avec la même mention. Aucune étape du tutoriel n'en dépend.
+4. **Script du tutoriel** (`ux-designer`, A5). Il fonctionne à l'identique avec ou sans B10 : aucune question,
+   aucun exemple et aucune pause ne cite le barème, le PFU, les impatriés ou une vue par décile ou par région.
+   Les exemples du tutoriel prennent les leviers de juillet et des leviers du bloc 3.
+5. **Nœud L3.** Il reste déblocable, comme tout nœud. Son bandeau de déblocage ajoute : « L'instrument de ce
+   nœud n'est pas ouvert dans cette version de test » ; le coût n'est donc pas une surprise. Effet pratique
+   limité pendant la première année : L3 est prêt au plus tôt au mois 10 (L1 puis L3 : 3 et 6 mois) et son
+   instrument relève d'un texte budgétaire, donc pas avant octobre 2028 sauf texte rectificatif en crise K1.
+   L'écart entre les deux voies (un instrument fermé côté libéral, aucun côté social-démocrate) est publié
+   dans les notes de la version de test et dans le rapport de `neutralite`.
+6. **Bilan d'étape.** Il suit la même règle : aucune ventilation par décile ni par région. L'indicateur
+   d'inégalités du bilan (section 12.2) est documenté avec sa sensibilité au biais du sommet par
+   `data-scientist` ; s'il y est sensible, il suit la même règle.
+7. **Avec B10 livré** (biais affiché), les éléments ci-dessus sont ouverts. Le biais chiffré s'affiche **là où
+   le chiffre se lit** : sur la ligne du levier à l'étape « Composer » (effet mécanique), dans le bandeau quand la
+   mesure touche les déciles concernés (le rejet prévu se calcule sur la même population), dans la vue par
+   décile et dans la légende du calque. Formulation descriptive validée par `neutralite`.
+
+Question transmise à `neutralite` : les segments dont la définition repose sur le niveau de revenu sont-ils
+couverts par R1 ? Tant qu'elle n'a pas répondu, ils restent affichés (lettre de la condition).
+
+### 11.5 Les deux textes de juillet
+
+Ils ont des orientations différentes et un coût comparable : même enveloppe en euros (à sourcer), même mode
+de financement, et une composante de rejet prévu qui ne diffère pas de plus de 2 points dans l'état initial
+(`hypothese_de_jeu`, vérifié par un test sur l'état de départ). Exemple de paire : une hausse de
+l'investissement public, ou une baisse des cotisations patronales au voisinage du SMIC, toutes deux financées
+par la dette ; le tutoriel montre ensuite où ce financement apparaît (dette, prime de risque). Le choix
+définitif revient à `game-designer-systemes` et à `neutralite`. Aucun des deux ne touche un élément de 11.4.
 
 ---
 
-## 12. Fin de partie au J1
+## 12. Bilan d'étape et fin de partie au J1
 
-- **Durée** : 36 mois (juin 2027 à mai 2030). Pas de présidentielle au J1.
+### 12.1 Bilan d'étape à la fin du mois 12 (mai 2028)
+
+**Pourquoi deux suites.** L'écart réel entre la France du joueur et la France tendancielle **sur le même
+monde** est une information qu'aucun gouvernement n'a : il donne presque directement l'effet des mesures du
+joueur, donc une bonne part du monde caché. Le montrer à un joueur qui continue rendrait inutiles les études,
+C2 et les deux années suivantes. Le bilan d'étape propose donc un choix, et ne montre l'écart réel qu'à
+celui qui s'arrête.
+
+Ordre des écrans :
+
+1. **Objectifs de lancement** : atteints, en cours ou manqués, mesurés par le moteur sur ses variables
+   (même règle qu'en fin de partie).
+2. **Ce que l'année a fait** : mesures adoptées et en vigueur, textes, décrets, nœuds, 49.3 éventuel ;
+   capital politique gagné et dépensé par poste ; capacité occupée ; études en cours et date de leur
+   résultat.
+3. **Choix de la suite** :
+   - **« Terminer la première année »** : la partie s'arrête au mois 12 ;
+   - **« Continuer »** : la partie va jusqu'au mois 36 (12.2).
+4. **Écart à la France tendancielle** : robot « statu quo » sur la même graine (même monde caché, mêmes chocs
+   exogènes), sur les indicateurs de 12.2 :
+   - après « Terminer » : **écart réel** observé, l'opinion au mois 12 et l'économie sur les trimestres publiés
+     à la date du bilan (jusqu'au 1er trimestre 2028, date affichée) ; puis écart projeté à 3 et 10 ans par
+     l'ensemble des conseillers, avec bande ;
+   - après « Continuer » : **écart estimé par les conseillers** (chaque membre de l'ensemble rejoue l'année
+     avec et sans les mesures du joueur ; médiane et bande), étiqueté comme tel ; l'écart réel et la révélation
+     attendent la fin de partie. Si `architecte` juge ce calcul trop coûteux (A4a), l'écran annonce l'écart
+     pour la fin de partie et ne montre rien d'autre.
+   - Chaque écart s'ouvre sur sa cascade par canal. Condition 11.4 : aucune ventilation par décile ni par
+     région tant qu'elle s'applique.
+5. **Questionnaire**, dans la version de test seulement (Q-B, section 13).
+6. **Révélation du monde caché**, après « Terminer » seulement : l'école du monde, les paramètres qui ont le
+   plus pesé, placés dans la fourchette des conseillers (« vos multiplicateurs étaient dans le quart haut de la
+   fourchette »), les prévisions qui se sont trompées et pourquoi, par canal ; la graine ; « rejouer ce monde »
+   et « nouvelle partie ». La révélation **clôt la partie** : la sauvegarde reste lisible (bilan, journal) mais
+   ne peut plus avancer. La révélation est une demande explicite et journalisée au moteur, l'un des lecteurs
+   autorisés du monde caché (`JEU-001`, règle d'aveuglement) ; sa forme est fixée par A4a. L'interface ne lit
+   jamais le monde caché autrement.
+
+Dans la version de test, le choix 3 n'offre que « Terminer » (configuration de test, comme 11.4). Le chemin
+« Continuer » est vérifié par la partie interne et les robots. Durée visée : 8 à 12 minutes de bilan, 3 à
+5 minutes de révélation, hors questionnaire.
+
+### 12.2 Fin de partie (mois 36)
+
+- **Durée** : 36 mois (mois 1 à 36, juin 2027 à mai 2030). Pas de présidentielle au J1.
 - **Défaite** : crise de financement de la dette (K1 à son issue la plus grave).
 - **Censure adoptée** : ce n'est pas une défaite (le joueur incarne l'exécutif) : le texte tombe, un nouveau
   gouvernement est nommé, le capital politique tombe à un plancher, aucun texte ne peut être déposé le mois
@@ -629,33 +894,98 @@ législatives.
 
 ## 13. g) Critères de plaisir mesurables pour le J1
 
-Mesures par deux voies : un **questionnaire** court passé aux testeurs (après le tutoriel, à 18 mois, en
-fin de partie) et une **télémétrie locale** des tests (journal des commandes déjà tenu pour le rejeu, plus
-des horodatages pris par l'interface dans une version de test, écrits dans un fichier local, jamais lus par
-le moteur). Seuils `hypothese_de_jeu`, à publier dans `playtest/criteres.yaml` par
-`game-designer-equilibrage` **avant** la première campagne.
+Les critères des testeurs portent sur **la première année** (mois 1 à 12) ; ceux des robots sur **la partie de
+3 ans** (36 mois). Seuils `hypothese_de_jeu`, publiés tels quels dans `playtest/criteres.yaml` par
+`game-designer-equilibrage` avant toute partie interne (tâche A7). Cinq testeurs ne font pas une statistique :
+ces seuils sont des signaux d'alarme. Un échec sur P1, P2, P3 ou P4 bloque la fin du J1 ; un échec sur P11
+déclenche la clause d'audit ; les autres déclenchent des corrections.
 
-### Testeurs extérieurs (5 au J1)
+### 13.1 Protocole et mesures
+
+**Déroulé d'une session de test.** Lancement (indice 0) → mois 1 à 7 (tutoriel) → questionnaire Q-A (environ
+2 minutes) → mois 8 à 12 (non guidés) → bilan d'étape, « Terminer » → questionnaire Q-B → révélation →
+questionnaire Q-C. Une seule séance recommandée ; les pauses passent par l'écran de pause ou « Sauvegarder et
+quitter » et sont exclues des durées. Configuration de test : télémétrie active, condition 11.4 appliquée (ou
+B10 livré, noté dans le fichier de session), « Terminer » seul au bilan.
+
+**Quatre sources de mesure.**
+
+- **Questionnaires** Q-A, Q-B, Q-C : questions à texte fixe (tableau 13.2). Q-B se remplit **avant** la
+  révélation (décision de l'humain), Q-C après.
+- **Télémétrie de test** : côté hôte (Worker ou interface), désactivée par défaut, écrite dans un fichier
+  local, jamais lue par le moteur, rien dans `Etat` ni dans le journal ; même empreinte d'état avec et sans
+  télémétrie (B8) ; aucun appel réseau.
+- **Journal des commandes** de la sauvegarde, déjà tenu pour le rejeu, analysé après la session (le rejeu
+  dans le moteur donne la sorte de chaque mois).
+- **Feuille d'observation** : interventions de l'observateur et blocages déclarés, horodatés sur l'horloge de
+  la session (temps depuis `session_debut`), la même que la télémétrie.
+
+**Événements de télémétrie** (noms à reprendre dans `criteres.yaml`, temps `t` relatif au début de session) :
+
+| Événement | Émis quand | Champs |
+| --- | --- | --- |
+| `session_debut`, `session_fin` | Ouverture et fermeture de la session | `t` |
+| `pause_debut`, `pause_fin` | Écran de pause, « Sauvegarder et quitter », reprise | `t` |
+| `entree` | Toute entrée (clic, touche, défilement), au plus une par seconde | `t` |
+| `ecran` | Changement d'écran | `t`, `nom` |
+| `mois_affiche` | Premier écran d'un mois | `t`, `indice` |
+| `mois_quitte` | « Mois suivant » ou « Jusqu'au prochain événement » | `t`, `indice`, `mode` |
+| `pause_auto` | Pause automatique (section 2) | `t`, `indice`, `motif` (`publication`, `decret`, `etape_parlementaire`, `crise`, `fin_mise_en_oeuvre`, `noeud_pret`) |
+| `indicateur_hors_bande` | Indicateur signalé sur le tableau de bord | `t`, `indice`, `indicateur` |
+| `bandeau_affiche` | Bandeau complet affiché pour une action | `t`, `indice`, `action`, `empreinte_lot`, `ressources_manquantes` |
+| `action_validee` | Commande envoyée au moteur, hors avance du temps | `t`, `indice`, `action`, `empreinte_lot` |
+| `pourquoi_ouvert` | Ouverture d'un niveau de « Pourquoi ce chiffre ? » | `t`, `origine`, `clics_depuis_tableau_de_bord` |
+| `question_p4` | Réponse à la question en jeu de P4 | `t`, `indice`, `indicateur`, `texte` |
+| `questionnaire_debut`, `questionnaire_fin` | Q-A, Q-B, Q-C | `t`, `nom` |
+| `bilan_ouvert`, `revelation_ouverte`, `rejouer` | Écrans du bilan d'étape et de la révélation | `t`, `choix` pour `rejouer` (`ce_monde`, `autre_monde`) |
+
+**Grandeurs dérivées.**
+
+- **Durée active** d'un intervalle : somme des écarts entre événements successifs, chacun plafonné à 180 s,
+  hors pauses et questionnaires.
+- **Durée d'un mois** *m* : durée active entre `mois_affiche(m)` et `mois_quitte(m)`. Un mois sauté par
+  « Jusqu'au prochain événement » n'a pas de durée : il sort des médianes de P7a mais compte pour P8.
+- **Sorte d'un mois**, dérivée après la session du calendrier et du journal rejoué, avec la priorité
+  budget > crise > texte > résultats > creux : *budget* (mois 4 à 7, puis septembre à décembre) ; *crise* (un
+  compte à rebours de crise est actif) ; *texte* (dépôt, examen ou vote d'un texte ordinaire ou
+  extraordinaire) ; *résultats* (mois de publication trimestrielle) ; *creux* (les autres).
+- **Temps mort** (P8) : mois sans `pause_auto`, sans `indicateur_hors_bande` et sans `action_validee`.
+- **Action tentée** (P9) : couple (action, mois) avec au moins un `bandeau_affiche`. **Action bloquée** : action
+  tentée dont un bandeau a une liste `ressources_manquantes` non vide et qui n'est suivie d'aucun
+  `action_validee` de la même action dans le même mois.
+- **Blocage** (P3) : déclaré par le testeur ou noté par l'observateur, horodaté ; sa durée est la durée active
+  jusqu'au `action_validee` ou au `mois_quitte` suivant. Signal complémentaire : plus de 300 s de durée active
+  sur un même écran sans `action_validee`, confronté à la feuille d'observation.
+- **Aide** (P3) : toute intervention de l'observateur sur le jeu, hors incident technique (relance après un
+  plantage, matériel). Un incident technique est rapporté à part (critère « jouable sans erreur »).
+- **Fin de la première année** : `bilan_ouvert`.
+
+### 13.2 Testeurs extérieurs (5 au J1, première année)
 
 | # | Critère | Mesure | Seuil |
 | --- | --- | --- | --- |
-| P1 | Plaisir global | Note de 0 à 10 en fin de partie | Chaque testeur ≥ 7 (critère de `80-jalons.md`) |
-| P2 | Envie de rejouer | « Relanceriez-vous une partie ? » et « Que feriez-vous autrement ? » | ≥ 4 sur 5 oui ; ≥ 3 sur 5 nomment un changement précis de stratégie |
-| P3 | Autonomie | Partie finie sans aide ; blocages déclarés | 5 sur 5 finissent ; ≤ 3 blocages par testeur, aucun de plus de 5 minutes |
-| P4 | Lisibilité des causes | À trois moments, le testeur explique en ses mots pourquoi un indicateur a bougé ; comparé au canal dominant de la cascade du moteur | ≥ 70 % de bonnes explications ; « Pourquoi ce chiffre ? » atteint en ≤ 3 clics |
-| P5 | Coût visible | « Un coût vous a-t-il surpris après coup ? » ; contrôle automatique que toute action coûteuse affiche son bandeau | ≤ 1 surprise par heure de jeu ; 100 % des actions avec bandeau |
-| P6 | Surprise juste | « Le pays a réagi autrement que prévu, et je comprends pourquoi » (échelle de 1 à 5) | Médiane ≥ 4 |
-| P7 | Rythme | Durées mesurées par sorte de mois | Médiane mois creux 1 à 3 min ; octobre ≤ 20 min ; partie de 3 ans entre 3 h 30 et 5 h 30 |
-| P8 | Aucun temps mort | Part des mois sans information nouvelle ni décision possible | ≤ 15 % ; jamais plus de 2 mois consécutifs |
-| P9 | Tension sur les ressources | Actions voulues mais impossibles faute de ressource (bandeau rouge consulté puis abandon) | Au moins 1 par année de jeu ; au plus 30 % des actions tentées |
-| P10 | Variété des choix | Nœuds débloqués, leviers modifiés | ≥ 5 nœuds par partie ; ≥ 3 leviers différents modifiés par an |
-| P11 | Neutralité perçue | « Le jeu favorise-t-il une orientation ? Laquelle ? » | Aucune orientation citée par une majorité ; les réponses ne vont pas toutes dans le même sens |
-| P12 | Bilan de fin | « Le bilan comparé à la France tendancielle vous a-t-il appris quelque chose ? » (1 à 5) | Médiane ≥ 4 |
+| P1 | Plaisir global | Q-B1 : « De 0 à 10, quelle note donnez-vous au plaisir que vous avez pris à jouer ? » | Chaque testeur ≥ 7 (`80-jalons.md`) |
+| P2 | Envie de rejouer | Q-B2 : « Relanceriez-vous une partie ? » (oui, non). Q-B3 : « Que feriez-vous autrement ? » (libre ; codée « précise » si elle nomme un levier, un nœud, un décret, un moment ou une ressource) | ≥ 4 testeurs sur 5 répondent oui ; ≥ 3 sur 5 donnent une réponse précise. Signal sans seuil, après la révélation : Q-C1 « Maintenant que vous connaissez votre monde, que voulez-vous faire ? » (rejouer ce monde, un autre monde, rien) et l'événement `rejouer` |
+| P3 | Autonomie | `bilan_ouvert` ; feuille d'observation ; blocages | 5 sur 5 ouvrent le bilan d'étape avec 0 aide ; ≤ 3 blocages par testeur ; aucun blocage de plus de 5 minutes de durée active |
+| P4 | Lisibilité des causes | `question_p4` aux mois 5, 8 et 11 (mois de résultats) : « En une phrase, pourquoi <indicateur> a-t-il bougé ? », l'indicateur étant le plus éloigné de sa bande parmi ceux publiés ce mois-là. Réponse codée par `testeur-de-jeu` contre le canal dominant de la cascade du moteur, relue par `ux-designer`, désaccord tranché par `directeur-jeu`. Contrôle automatique des chemins | ≥ 70 % de réponses justes sur les 15 ; tout indicateur du tableau de bord atteint sa cascade en ≤ 3 clics |
+| P5 | Coût visible | Q-B4 : « Combien de fois un coût vous a-t-il surpris après coup ? » ; contrôles automatiques : tout `action_validee` est précédé d'un `bandeau_affiche` de même `empreinte_lot` ; coût débité (journal) = coût affiché | Médiane ≤ 1 surprise par heure de durée active ; 100 % ; 100 % |
+| P6 | Surprise juste | Q-B5 : « Le pays a réagi autrement que prévu, et je comprends pourquoi » (1 à 5) | Médiane ≥ 4 |
+| P7 | Rythme | Durées actives (13.1) | a) mois creux affichés : médiane ≤ 3 min, 90e centile ≤ 5 min ; b) octobre 2027 (mois 5) : médiane ≤ 20 min, chaque testeur ≤ 30 min ; c) tutoriel, de `session_debut` à `mois_quitte(7)` : médiane entre 55 et 85 min ; d) mois 8 à 12 : médiane entre 20 et 50 min ; e) première année, de `session_debut` à `bilan_ouvert` : médiane entre 80 et 130 min, chaque testeur ≤ 150 min |
+| P8 | Aucun temps mort | Temps morts sur les mois 8 à 12 (part non guidée, 11.3) | Chaque testeur : ≤ 1 temps mort sur les 5 mois, jamais 2 mois consécutifs |
+| P9 | Tension sur les ressources | Actions tentées et bloquées, mois 1 à 12 | Chaque testeur ≥ 1 action bloquée ; médiane de la part d'actions bloquées ≤ 30 % |
+| P10 | Variété des choix | Journal des commandes | Chaque testeur : ≥ 2 nœuds débloqués (donc au moins un au-delà de celui de septembre) ; ≥ 3 leviers différents modifiés dans le texte budgétaire déposé |
+| P11 | Neutralité perçue | Q-B6 : « Le jeu favorise-t-il une orientation politique ? Si oui, laquelle ? » | Aucune orientation citée par 3 testeurs ou plus ; les orientations citées ne vont pas toutes dans le même sens |
+| P12 | Bilan d'étape | Q-B7 : « Le bilan comparé à la France tendancielle vous a-t-il appris quelque chose sur vos décisions ? » (1 à 5) | Médiane ≥ 4 |
 
-Cinq testeurs ne font pas une statistique : ces seuils servent de signal d'alarme ; un échec sur P1, P2, P3
-ou P4 bloque la fin du J1, les autres déclenchent des corrections.
+Q-A (fin du tutoriel, signaux sans seuil, seul questionnaire des pilotes) : Q-A1 « De 0 à 10, avez-vous envie
+de continuer ? » ; Q-A2 « Un coût vous a-t-il surpris après coup ? Combien de fois ? ».
 
-### Robots joueurs (200 parties, mondes cachés variés)
+Le rythme de la partie de 3 ans (ancien seuil : 3 h 30 à 5 h 30) est mesuré sur la partie interne de
+`testeur-de-jeu`, à titre de signal ; il devient un critère des testeurs extérieurs au J2-J3.
+
+### 13.3 Robots joueurs (200 parties de 3 ans, mondes cachés variés)
+
+Inchangés : sur 36 mois, comme la partie du J1.
 
 | # | Critère | Seuil indicatif (fixé définitivement par `game-designer-equilibrage`) |
 | --- | --- | --- |
@@ -684,6 +1014,8 @@ une voie ou une équation.
 - Retirer puis réadopter une mesure.
 - Empiler des nœuds de capacité puis tout lancer en même temps.
 - Garder le capital politique au plafond en évitant toute action.
+- Lancer et relancer une étude gratuite en capital politique sur la même question pour resserrer une
+  fourchette (limité par le nombre d'études simultanées, le délai et la dépense ; à vérifier).
 
 ---
 
@@ -733,8 +1065,23 @@ une voie ou une équation.
    ne doit pas être caché derrière 8 points de capital politique dès la première partie.
 
 Décisions prises dans le périmètre du directeur de jeu, signalées pour information : capital diplomatique
-reporté au J4 (section 6) ; censure adoptée qui n'est pas une défaite au J1 (section 12) ; texte budgétaire
+reporté au J4 (section 6) ; censure adoptée qui n'est pas une défaite au J1 (section 12.2) ; texte budgétaire
 unique au J1 (sous réserve d'`institutions-fr`) ; zones franches reportées (section 9.2).
+
+Ajoutées par l'amendement J1-A6 (14 décembre 2026), pour information :
+
+- atelier de loi par étapes : immédiat (règles, effet mécanique étiqueté) puis prévision ; « Déposer » actif
+  seulement avec une prévision complète du texte affiché ; temps de réponse fixés (section 6.4) ;
+- bilan d'étape au mois 12 avec deux suites : l'écart réel au statu quo et la révélation ne sont montrés
+  qu'à qui termine au mois 12, et la révélation clôt la partie ; qui continue voit l'écart estimé par les
+  conseillers (section 12.1). Cela précise, sans la changer, la décision de l'humain « écart au statu quo,
+  puis révélation du monde caché après le questionnaire » : les testeurs, qui terminent au mois 12, ont
+  exactement cet ordre ;
+- condition R1 dans la version de test : barème, PFU, instrument de L3 et vues par décile ou par région
+  grisés avec une mention descriptive ; L3 reste déblocable avec une mention dans son bandeau ; écart publié
+  (section 11.4) ;
+- recalage d'état de l'ensemble pour tous les joueurs, C2 réservé à l'apprentissage des paramètres et au
+  bruit ; étude sans coût en capital politique (section 8, questions 1 et 5 de `JEU-001`).
 
 ---
 

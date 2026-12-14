@@ -19,7 +19,7 @@ Chaque calque a une légende avec sa source ou la mention « sortie du modèle �
 
 1. **Tableau de bord** : indicateurs nationaux avec tendance, alerte et bande de prévision ; agenda politique ; popularité.
 2. **Carte** : calques ci-dessus ; un clic sur un territoire ouvre sa fiche (segments, emploi, logement, vote).
-3. **Atelier de loi** : leviers avec valeurs actuelles et proposées ; prévisions instantanées par canal ; décrets disponibles.
+3. **Atelier de loi** : leviers avec valeurs actuelles et proposées ; effet mécanique immédiat, puis prévision par canal à la demande (atelier par étapes, `design.md` §6.4) ; décrets disponibles.
 4. **Gagnants et perdants** : tableau des segments trié par gain ou perte, à 1, 3 et 10 ans ; graphique en cascade par canal pour un segment choisi.
 5. **Parlement** : hémicycle, décompte des voix, groupes à convaincre et leurs demandes, étape de la procédure, bouton 49.3 avec risque de censure estimé.
 6. **Avis** : centres d'études, syndicats, patronat, presse.
