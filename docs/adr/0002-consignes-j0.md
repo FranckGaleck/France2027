@@ -70,3 +70,21 @@ plus réversible, consignée ici.
   pour le J0 ; la spec sera alignée en fin de jalon.
 - Hors périmètre, reporté dans `docs/ROADMAP.md` : leviers jouables, interface hors carte, autres impôts,
   départements, prestations, monde caché complet, robots joueurs, OpenFisca.
+
+## Décisions du manager du 14 décembre 2026 (premier verdict IR-REC)
+
+Premier verdict de `make valider` : échec (médiane 104,849 Md€, +7,1 %). Le diagnostic
+d'econometre (`validation/diagnostics/IR-REC-2026-12-14.md`), écrit avant tout recalcul et fondé
+sur des grandeurs hors impôt, relève des défauts de construction de la population.
+
+13. **Corriger avant de décider.** Le critère « IR-REC dans ± 3 % » est un critère de fin du J0 :
+    les corrections C1 à C5 du diagnostic sont faites dans le jalon. Elles se jugent sur leurs
+    grandeurs de contrôle (complément de RFR, RFR par part, parts au sommet), jamais sur l'impôt
+    obtenu ni sur les témoins. Une seule passe de correction ; si l'épisode reste rouge, le
+    verdict est consigné tel quel et la décision de clore remonte à l'humain.
+14. **Pas de dégel d'IR-REC.** Les contrôles des corrections C3 et C4 (effectifs et RFR par part
+    des dixièmes, parts du dernier centième et du dernier millième) restent de la structure a
+    priori contrôlée, pas des marges de calage.
+15. **Texte gelé sur les revenus au quotient.** Le sens du biais écrit dans IR-REC.yaml est faux
+    (le modèle les impose au barème plein, donc il est plus haut). La phrase est corrigée par
+    econometre avec une trace dans le fichier ; cible, marges et témoins sont inchangés.
