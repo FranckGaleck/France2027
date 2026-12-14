@@ -245,7 +245,7 @@
 - id: these-harvard-norvege
   titre: Wealth tax avoidance in Norway (thèse, données administratives 2015-2022)
   url: https://dash.harvard.edu/server/api/core/bitstreams/09b918d3-ec45-41e7-9ff5-4bfc92b4c80f/content
-  type: these
+  type: autre
   statut: a_verifier
   verifie_par: null
   verifie_le: null
@@ -1269,7 +1269,9 @@
     1a0c3f3af1312f04ca258f45e9db28c9dd18c64a9469143bfa73f6c95875d2b2, page dynamique). Total (membres + apparentés) : RN 117 + 3 = 120 ; EPR 72 + 17 = 89 ; LFI-NFP 68 + 2 = 70 ; Socialistes 59 +
     8 = 67 ; Droite Républicaine 40 + 7 = 47 ; Écologiste et Social 39 ; Les Démocrates 35 + 2 = 37 ; Horizons & Indépendants 28 + 7 = 35 ; LIOT 24 ; GDR 17 ; UDR 17 ; total des groupes 516 + 46
     = 562 ; non-inscrits 12 ; sièges pourvus 574 ; vacants 3 ; total 577. Identique à l''annexe de POL-003. Écart hors source : params/registre/politique.yaml porte la variante V1 (droite 47,
-    droite_nationale 137) alors que la répartition retenue de POL-003 met l''UDR en droite (64 et 120). Page vivante : à archiver avec date et empreinte par data-engineer. Licence non relevée.'
+    droite_nationale 137) alors que la répartition retenue de POL-003 met l''UDR en droite (64 et 120). Page vivante : à archiver avec date et empreinte par data-engineer. Licence non relevée.
+    Suite (politologue, 2026-12-14, tâche J1-B1d) : le fichier versé (commit c71b258) porte déjà la répartition retenue, pas V1 ; la règle 1 appliquée au code ParlGov du Mouvement
+    démocrate (Conservative) donne désormais centre_liberal 124, droite 101 (UDR comprise), droite_nationale 120 ; variante V1 : droite 84, droite_nationale 137.'
   auteurs: Assemblée nationale
   annee: 2026
 - id: sainte-marie-2020-rpp
@@ -1283,7 +1285,8 @@
     verificateur-sources, 2026-12-14 (tâche J1-V1) : 67 % de satisfaits contre 12 % après l''élection du 21 décembre 1958 ; d''après l''Ifop, tout président nouvellement élu dépasse 50 % de
     satisfaits, sauf en 1974 ; chute de 64 % (janvier 1963) à 42 % (mars 1963), soit − 22 points, pendant la grève des mineurs (1er mars au 5 avril) ; présidents impopulaires « parfois quelques
     mois seulement après leur élection ». Réserves : source secondaire (article qui cite les séries de l''Ifop, sans tableau) ; elle juxtapose la baisse de 1963 et la grève sans établir le lien
-    de cause, alors que POL-004 écrit que la source « donne le coût en popularité » de l''épisode. Cité par POL-002 et POL-004.'
+    de cause, alors que POL-004 écrit que la source « donne le coût en popularité » de l''épisode. Cité par POL-002 et POL-004. Suite (politologue, 2026-12-14, tâche J1-B1d) :
+    POL-004 ne cite plus 1963 que comme une concomitance, pas comme un coût mesuré.'
   auteurs: Sainte-Marie
   annee: 2020
 - id: ifop-indices-popularite-2025-10
@@ -1319,7 +1322,8 @@
   note: 'Note de synthèse du rapport n° 543 (2013-2014), datée du 28 mai 2014, 4 pages, ouverte par verificateur-sources, 2026-12-14 (tâche J1-V1) : p. 3 : la décision « prise en octobre 2013 » de
     suspendre l''écotaxe, pour des raisons d''ordre public ; p. 4 : suspension qualifiée de décision politique sans fondement juridique. La note ne donne pas le jour (9 ou 29 octobre) ; elle ne
     parle ni de l''abandon de 2014 (postérieur à sa date) ni des groupes mobilisés : la colonne « abandon en 2014 » et la colonne des bases de POL-004 demandent une autre source. Épisode de K3,
-    section A (POL-004).'
+    section A (POL-004). Suite (politologue, 2026-12-14, tâche J1-B1d) : jour de la suspension (29 octobre 2013) et groupes mobilisés dans le tome I (senat-r13-543-ecotaxe-rapport,
+    p. 92-93) ; abandon de 2014 dans senat-a14-113-6-transports-routiers, p. 12.'
   auteurs: Sénat
   annee: 2014
 - id: info-gouv-mesures-agricoles-2024
@@ -1599,7 +1603,8 @@
     probabilité de réélection dans les pays développés ou démocraties anciennes, + 7 à 9 points en année électorale ; conclusion identique. Ce que POL-001 lui fait dire (sanction des déficits,
     borne haute de α) est conforme au résumé et à la version de travail, mais la version publiée n''est pas ouverte : statut a_verifier. Les grandeurs de 2006 ne valent pas pour l''AER sans
     relecture ; une entrée distincte pour la version de travail permettrait de la citer. Ordre de grandeur en probabilité de réélection, non en perte perçue par foyer : sa conversion en α serait
-    une hypothèse de jeu.'
+    une hypothèse de jeu. Suite (politologue, 2026-12-14, tâche J1-B1d) : la version de travail est inscrite à part (brender-drazen-2006-wp) ;
+    POL-001 cite celle-ci pour les coefficients et ne cite plus l''article publié que pour la conclusion du résumé.'
   auteurs: Brender, Drazen
   annee: 2008
 - id: alesina-perotti-tavares-1998
@@ -1613,9 +1618,10 @@
     fd02379c8780d431399e26436410a18529ceaf960f7a7244542a27fbd4648069, 70 pages). Ordre des auteurs sur l''article : Alesina, Perotti, Tavares. Pagination : article p. 197-248 (pagination du
     NBER), commentaires d''Obstfeld et d''Eichengreen et discussion générale p. 249-266 (d''où 197-266 chez Harvard) : citer 197-248. Contenu, p. 198-199 : sur 19 pays de l''OCDE, les
     gouvernements qui réduisent le déficit ne sont pas plus souvent remplacés et leur popularité ne baisse pas juste après l''ajustement (« a loud no ») ; aucune preuve qu''une politique
-    budgétaire plus lâche allonge la durée au pouvoir ; les auteurs penchent pour des électeurs eux-mêmes prudents en matière budgétaire. Écart avec la note de politologue (« coût électoral des
-    consolidations ») : la source conclut à l''absence de coût, pas à un coût. Pour POL-001 : appui de α ≥ 0 (la réduction du déficit n''est pas perçue comme une perte nette), sans valeur
-    chiffrée de α.'
+    budgétaire plus lâche allonge la durée au pouvoir ; les auteurs penchent pour des électeurs eux-mêmes prudents en matière budgétaire. Les consolidations ne sont donc pas sanctionnées : la source ne
+    mesure aucun coût électoral de la réduction du déficit (note de politologue corrigée en ce sens le 2026-12-14, tâche J1-B1d ; la mention antérieure d''un « coût électoral des
+    consolidations » était fausse). Pour POL-001 : appui de α ≥ 0 (la réduction du déficit n''est pas perçue comme une perte nette), contrôle de signe, sans valeur chiffrée de α.
+    Article cité p. 197-248.'
   auteurs: Alesina, Perotti, Tavares
   annee: 1998
 - id: bansak-bechtel-margalit-2021
@@ -1644,7 +1650,9 @@
     (party_id 270) Right-wing ; Renaissance (2643) Liberal ; LFI (2644) Communist/Socialist ; PS (1539) Social democracy ; LR (658, UMP|LR) Conservative ; Écologistes (2813 « Parti écologiste »,
     et 873 Les Verts) Green/Ecologist ; Horizons (2857) Liberal ; PCF (686) Communist/Socialist ; Mouvement démocrate (509, entrée commune UDF|MD) Conservative. Union des droites pour la
     République (2024) : absente de la table. Écart avec l''annexe de POL-003 : le MoDem y est noté « libéraux » d''après ParlGov, alors que ParlGov le classe Conservative ; la règle 1 le
-    placerait hors de centre_liberal (décision de politologue et de neutralite). Licence à relever par conformite.'
+    placerait hors de centre_liberal (décision de politologue et de neutralite). Licence à relever par conformite. Suite (politologue, 2026-12-14, tâche J1-B1d) : règle appliquée
+    sans exception (S1-a), famille conservateurs → droite ; POL-003 et params/registre/politique.yaml recalculés (centre_liberal 124, droite 101). CHES classe ce parti Liberal :
+    écart mesuré par la variante V3 de POL-003 (CHES avant ParlGov pour tous les partis), sans changer la règle.'
   auteurs: Döring, Manow et al.
 - id: ches-chapel-hill-expert-survey
   titre: Chapel Hill Expert Survey (familles idéologiques des partis)
@@ -1658,3 +1666,112 @@
     famille 1 à 11). Dix partis français : PCF (601) et FI (627) Radical Left ; PS (602) Socialist ; LE/EELV (605) Green ; LR (609) Conservatives ; RN (610) et REC (630) Radical Right ; MoDem
     (613), RE (626) et Horizons (631) Liberal. UDR absente : ni ParlGov ni CHES ne couvrent ce parti, la règle 2 de POL-003 (orientation déclarée) s''applique. Licence à relever par conformite.'
   auteurs: Chapel Hill Expert Survey
+- id: brender-drazen-2006-wp
+  titre: 'How Do Budget Deficits and Economic Growth Affect Reelection Prospects? Evidence from a Large Cross-Section of Countries (version de travail)'
+  url: https://ageconsearch.umn.edu/record/275705/files/13-2006.pdf
+  type: article
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    Foerder Institute for Economic Research et Sackler Institute of Economic Studies (Tel Aviv), Working Paper n° 13-2006,
+    août 2006, 56 pages ; copie AgEcon Search, SHA-256 e2d5c76d11aaae74f9c71251c33af4287435372195b388c735c9c47dff214bb9.
+    Texte lu par verificateur-sources le 2026-12-14 (tâche J1-V1 : p. 15 et tableau 5, relevés dans la note de
+    brender-drazen-2008), retéléchargé et relu par politologue le 2026-12-14 (tâche J1-B1d), même empreinte. Les
+    coefficients des tableaux 2, 6 et 7 ci-dessous n'ont été relevés que par politologue : statut a_verifier jusqu'à
+    leur contrôle. Version de travail de brender-drazen-2008 (AER 98(5), texte publié
+    non ouvert) : ses grandeurs ne valent pas pour l'article publié sans relecture. Échantillon de 74 pays,
+    1960-2003, modèles probit de la réélection. Relevés utilisés par POL-001 (valeur de α, règle P1-c) : tableau 2
+    (p. 41 du PDF), colonnes 2 et 5 (pays développés, échantillons étroit et élargi) : BALCH_term 11,339 (p = 0,026)
+    et 7,172 (p = 0,108) ; GDPPC_gr − 3,077 (p = 0,615) et − 0,092 (p = 0,988). Tableau 6 (p. 45 du PDF), colonnes 1
+    et 4 (démocraties anciennes) : BALCH_term*old 10,709 (p = 0,018) et 7,392 (p = 0,042) ; GDPPC_gr*old 6,330
+    (p = 0,170) et 10,204 (p = 0,011). Tableau 7 (p. 46 du PDF), colonnes 1 et 3 (démocraties anciennes et
+    développées) : GDPPC_gr − 1,128 (p = 0,850) et 0,818 (p = 0,887). Tableau 5 (p. 44 du PDF) et texte p. 15
+    imprimée : + 1 point de solde de l'administration centrale rapporté au PIB sur le mandat = + 2,92 à 4,72 points
+    de probabilité de réélection selon le groupe et l'échantillon (« 3-4.5 » dans le texte) ; effet de la
+    croissance non significatif à 10 % dans les pays développés. Seules les valeurs p sont publiées, ni les écarts
+    types ni les covariances. Ce sont des effets sur la probabilité de réélection, pas une perte perçue par foyer.
+  auteurs: Brender, Drazen
+  annee: 2006
+- id: buchanan-wagner-1977
+  titre: 'Democracy in Deficit: The Political Legacy of Lord Keynes'
+  url: https://oll.libertyfund.org/titles/1097
+  type: autre
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    Livre, Academic Press, New York, 1977 ; repris au volume 8 des œuvres complètes (Liberty Fund, 2000). Inscrit par
+    politologue le 2026-12-14 (tâche J1-B1d), non ouvert : page de titre de la réédition sur l'Online Library of Liberty (repérée par recherche ; le site
+    refuse les clients automatiques, code 403). Cité par
+    POL-001 pour la thèse de l'illusion fiscale (le déficit n'est pas perçu comme un impôt futur), qui appuie la
+    borne basse α = 0 ; aucune valeur chiffrée n'en est tirée. Page à relever par verificateur-sources.
+  auteurs: Buchanan, Wagner
+  annee: 1977
+- id: barro-1974
+  titre: Are Government Bonds Net Wealth?
+  url: https://doi.org/10.1086/260266
+  type: article
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    Journal of Political Economy 82(6), 1974, p. 1095-1117. Inscrit par politologue le 2026-12-14 (tâche J1-B1d), non
+    ouvert. Cité par POL-001 pour l'équivalence ricardienne : un euro de déficit équivaut à un euro d'impôt futur de
+    même valeur actuelle. Il sert de borne théorique haute (α_haut = 1, repli de la règle P1-c), pas d'estimation.
+    Page à relever par verificateur-sources.
+  auteurs: Barro
+  annee: 1974
+- id: an-rattachement-financier-deputes
+  titre: Assemblée nationale, déclarations de rattachement des députés à un parti ou groupement politique (financement de la vie politique), liste annuelle
+  url: https://www.assemblee-nationale.fr/dyn/contenu/telechargement/625546/file/Fiche%204%20-%20Financement%20de%20la%20vie%20politique.pdf
+  type: donnees
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    Inscrit par politologue le 2026-12-14 (tâche J1-B1d), non ouvert. Chaque année, en novembre, les députés déclarent
+    le parti auquel ils se rattachent pour la seconde fraction de l'aide publique (article 9 de la loi n° 88-227 du
+    11 mars 1988) ; le Bureau de l'Assemblée publie la liste au Journal officiel en décembre. L'URL est la fiche de
+    l'Assemblée sur le financement de la vie politique, point d'entrée provisoire : la référence au Journal officiel
+    de la liste la plus récente (déclarations de novembre 2025) est à relever par verificateur-sources. Une
+    reproduction sur un site tiers existe ; elle n'est pas retenue. Sert à la règle 3 de POL-003 (parti principal :
+    plus de la moitié des membres et apparentés du groupe).
+  auteurs: Assemblée nationale
+  annee: 2025
+- id: senat-a14-113-6-transports-routiers
+  titre: Avis n° 113 (2014-2015) sur le projet de loi de finances pour 2015, tome VI, transports routiers
+  url: https://www.senat.fr/rap/a14-113-6/a14-113-61.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    Avis de la commission du développement durable du Sénat, enregistré le 20 novembre 2014, 55 pages, ouvert par
+    politologue le 2026-12-14 (tâche J1-B1d), SHA-256 419d1be64f0d646a6585bb77dcff7d3e37a3cc366fcc2982004169bf368a6ae0.
+    p. 9 : suspension de l'écotaxe annoncée par le Premier ministre le 29 octobre 2013, « en raison des manifestations
+    d'opposition à sa mise en œuvre ». p. 12 : « suspension sine die » du péage de transit poids lourds (la version
+    réduite de l'écotaxe) annoncée le 9 octobre 2014 ; abandon confirmé le 29 octobre 2014 et résiliation du contrat
+    avec le prestataire annoncée le 30 octobre 2014 ; indemnité maximale de 839 millions d'euros. Source de la colonne
+    « abandon en 2014 » de POL-004 (épisode Écotaxe, section A). À contrôler par verificateur-sources.
+  auteurs: Sénat
+  annee: 2014
+- id: senat-r13-543-ecotaxe-rapport
+  titre: Commission d'enquête sur le contrat de l'écotaxe poids lourds, rapport n° 543 (2013-2014), tome I
+  url: https://www.senat.fr/rap/r13-543-1/r13-543-11.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    Tome I du rapport dont senat-r13-543-ecotaxe-synthese est la note de synthèse ; remis le 21 mai 2014, 238 pages,
+    ouvert par politologue le 2026-12-14 (tâche J1-B1d), SHA-256
+    5bb0b848e79a2fed23d515d63780a3a4c5c9e3c3941e8baeae9ab669e1f726a9. p. 92 : le 2 août 2013, un premier portique
+    est détruit lors d'une manifestation d'un collectif réunissant « des élus, des syndicats agricoles et de
+    l'agroalimentaire, ou encore des éleveurs » ; les ministères chargés de l'agriculture signalent l'hostilité « des
+    éleveurs et des coopératives en Bretagne ». p. 93 : d'autres portiques visés en octobre 2013, « manifestations pour
+    l'emploi et contre l'écotaxe » ; collectif permanent en novembre 2013 ; suspension annoncée le 29 octobre 2013.
+    p. 78 : rapports de force « entre les professions concernées (transporteurs et chargeurs) » dans les négociations
+    de 2009. Source de la colonne des bases de POL-004 (épisode Écotaxe). À contrôler par verificateur-sources.
+  auteurs: Sénat
+  annee: 2014
