@@ -14,13 +14,22 @@ from validation.verdict import juger
 RACINE = Path(__file__).resolve().parents[2]
 
 
-def _racine(tmp_path: Path, episodes: list[dict], jalon: int = 0, decisions: list[dict] | None = None) -> Path:
+def _racine(
+    tmp_path: Path,
+    episodes: list[dict],
+    jalon: int = 0,
+    decisions: list[dict] | None = None,
+    livraisons: list[str] | None = None,
+) -> Path:
     (tmp_path / "validation" / "episodes").mkdir(parents=True)
     for ep in episodes:
         (tmp_path / "validation" / "episodes" / f"{ep['id']}.yaml").write_text(
             yaml.safe_dump(ep, allow_unicode=True), encoding="utf-8"
         )
-    (tmp_path / "validation" / "jalon_courant.yaml").write_text(f"jalon_courant: {jalon}\n", encoding="utf-8")
+    (tmp_path / "validation" / "jalon_courant.yaml").write_text(
+        yaml.safe_dump({"jalon_courant": jalon, **({"livraisons": livraisons} if livraisons is not None else {})}),
+        encoding="utf-8",
+    )
     if decisions is not None:
         (tmp_path / "validation" / "decisions.yaml").write_text(
             yaml.safe_dump({"decisions": decisions}, allow_unicode=True), encoding="utf-8"
@@ -115,3 +124,46 @@ def test_nombres_a_la_francaise():
     assert runner.pct(-0.0551) == "-5,5 %"
     assert runner.pct(0.071) == "+7,1 %"
     assert runner.nb(None) == "—"
+
+
+# --------------------------------------------------- règle « un épisode est bloquant à partir de sa PR » (T0.5)
+
+J1 = [
+    {"id": "E", "usage": "validation", "jalon": 1, "bloquant_des": "J1-C5"},
+    {"id": "F", "usage": "validation", "jalon": 1, "bloquant_des": "J1-C3"},
+    {"id": "G", "usage": "calibrage", "jalon": 0},
+]
+
+
+def test_episode_non_livre_n_est_pas_bloquant(tmp_path):
+    racine = _racine(tmp_path, J1, jalon=1, livraisons=["J1-0", "J1-C3"])
+    rapport, code = runner.executer(racine, graines=[1], evaluateurs={"F": _evaluateur([1.5]), "G": _evaluateur([1.5])})
+    r = {x["id"]: x for x in rapport["episodes"]}
+    # E : pas livré, pas d'évaluateur -> rapporté, non bloquant.
+    assert r["E"]["verdict"] == "non évalué" and r["E"]["bloquant"] is False
+    assert "J1-C5" in r["E"]["motif"]
+    # F : livré -> bloquant ; G : sans champ -> bloquant dès son jalon.
+    assert r["F"]["bloquant"] is True and r["G"]["bloquant"] is True
+    assert code == 0
+    assert "non bloquant avant J1-C5" in runner.markdown(rapport)
+
+
+def test_episode_livre_rouge_bloque(tmp_path):
+    racine = _racine(tmp_path, J1[:2], jalon=1, livraisons=["J1-C5"])
+    rapport, code = runner.executer(racine, graines=[1], evaluateurs={"E": _evaluateur([5.0]), "F": _evaluateur([5.0])})
+    r = {x["id"]: x for x in rapport["episodes"]}
+    assert r["E"]["bloquant"] is True and r["F"]["bloquant"] is False  # F évalué, rouge, mais pas encore livré
+    assert code == 1 and "E sans décision" in rapport["conclusion"] and "F" not in rapport["conclusion"]
+
+
+def test_cloture_rend_tout_bloquant(tmp_path):
+    racine = _racine(tmp_path, J1[:1], jalon=1, livraisons=[])
+    _, code = runner.executer(racine, graines=[1], evaluateurs={})
+    assert code == 0
+    rapport, code = runner.executer(racine, graines=[1], evaluateurs={}, cloture=True)
+    assert code == 1 and rapport["episodes"][0]["bloquant"] is True
+
+
+def test_episodes_du_depot_sans_champ_restent_bloquants():
+    episodes = runner.charger_episodes(RACINE)
+    assert all(runner.est_bloquant(e, []) for e in episodes if "bloquant_des" not in e)

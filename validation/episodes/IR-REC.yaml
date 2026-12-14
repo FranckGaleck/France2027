@@ -218,3 +218,14 @@ note: >-
   tâches 14 et 14b), sans changement de la cible, des marges ni des témoins : marge 3, « 17 tranches » corrigé
   en « 18 tranches » (rangs 8 à 25) ; définition, phrase sur les revenus au quotient corrigée (décision 15 du
   manager : le texte gelé donnait un seul sens, « plus bas », sur une base de 2,66 Md€).
+  Revalidation du J1 (econometre, tâche J1-T0.4, 2026-12-14 ; ADR 0004, points 3 et 4) : la passe de correction
+  unique (J1-T0.3, commit a5d017b) a laissé menages.json identique au J0, le contrôle du sommet pré-enregistré
+  étant déjà tenu (S médiane 60,93 %, intervalle à 80 % de 59,34 à 61,87 %, fourchette de 49,96 à 73 % ; mesure de
+  référence de validation/ir_rec.py égale à celle de la construction). Verdict sans aucun ajustement : médiane
+  94,070 Md€, intervalle à 80 % de 93,651 à 94,511 Md€, échec, valeurs identiques au J0 pour les 30 graines. IR-REC
+  reste donc un épisode de calibrage, rouge, documenté (point 4 de l'ADR 0004) : il ne valide ni FIS-001 ni la
+  population ; cette validation passe par l'épisode distinct IR-2020 (gelé le 2026-12-14 avant tout calcul).
+  L'usage était déjà « calibrage » : rien d'autre ne change, ni la cible, ni les marges, ni les témoins. Raison
+  écrite de l'écart : validation/diagnostics/IR-REC-2026-12-14.md (concentration du complément de RFR au sommet,
+  non mesurée par une source hors impôt), et validation/preenregistrement/IR-REC-sommet.md (la part du capital au
+  sommet n'est pas grossièrement fausse, ce qui ne suffit pas à expliquer ni à corriger l'écart).

@@ -13,7 +13,11 @@ Comparaisons rapportées à côté du verdict, jamais bloquantes au J0 (ADR 0002
 - contrôles hors impôt des corrections C2 à C4 du diagnostic (`validation/diagnostics/IR-REC-2026-12-14.md`) :
   complément de RFR (annexe `docs/mecanismes/annexes/FIS-001-rfr.md`), salaires d'IRCOM, effectifs et RFR
   moyen par part des dixièmes, parts du sommet. Mesurés ici sur les sorties du moteur, indépendamment du code
-  de `pipeline/population/controles.py` ; tolérances fixées par le diagnostic avant la correction.
+  de `pipeline/population/controles.py` ; tolérances fixées par le diagnostic avant la correction ;
+- contrôle du sommet pré-enregistré (`validation/preenregistrement/IR-REC-sommet.md`, § 5, et ses errata) :
+  mesure de référence de S, recalculée ici depuis les sorties du moteur (poids, parts, RFR) et les montants par
+  poste du complément de RFR, comparée à la mesure de la construction (`controles.part_sommet`) ; indicateurs
+  des neuf fractiles de 99 à 99,9 sans verdict (§ 6). Il ne change pas le verdict de l'épisode.
 
 Toutes les entrées sont des fichiers versionnés (`validation/donnees/`, `data/jeu/`, structure a priori de la
 population) : aucun cache, aucun réseau.
@@ -29,7 +33,7 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-from .verdict import juger, quantiles
+from .verdict import REUSSI, juger, quantiles
 
 ID = "IR-REC"
 GRAINE_VERSIONNEE = 1
@@ -74,6 +78,11 @@ class References:
     rfr_par_part_dixiemes: dict[int, float]  # PAR_003 national, euros de RFR par part, dixièmes 1 à 10
     sommet: dict[str, tuple[float, float]]  # dernier_centieme, dernier_millieme -> (borne inférieure €, parts)
     imposes_residents: float  # IRCOM : foyers à impôt net positif, résidents (informatif)
+    # Contrôle du sommet pré-enregistré (IR-REC-sommet.md) : α_p par poste, bloc `preenregistrement` et série
+    # publiée de 2020 par bande de parts (validation/donnees/ir_rec_sommet.json).
+    alphas_sommet: dict[str, float]
+    sommet_preenregistre: dict
+    sommet_publie_2020: dict[str, float]  # groupe (« > 99,9 », « 99-99,1 »…) -> pourcent du RFR
 
     @classmethod
     def charger(cls, racine: Path) -> References:
@@ -143,6 +152,9 @@ class References:
             ligne = rfr_dix[str(d.dixieme)]
             if ligne["parts_moyen"] != d.parts_publie:
                 raise ValueError(f"PAR_003 : parts du dixième {d.dixieme} différentes entre les copies hors ligne")
+        sommet_doc = lire("ir_rec_sommet.json")
+        if sommet_doc["preenregistrement"].get("statut") != "recopie":
+            raise ValueError("ir_rec_sommet.json : bloc preenregistrement non recopié")
         imposes = [
             ligne
             for ligne in lire("ircom_imposes.json")["lignes"]
@@ -168,6 +180,13 @@ class References:
                 for cle in ("dernier_centieme", "dernier_millieme")
             },
             imposes_residents=float(sum(ligne["nb_foyers_imposes"] for ligne in imposes)),
+            alphas_sommet=alphas_postes(lire("decl2042_cases.json")["lignes"], structure),
+            sommet_preenregistre=sommet_doc["preenregistrement"],
+            sommet_publie_2020={
+                ligne["groupe"]: float(ligne["valeur"])
+                for ligne in sommet_doc["lignes"]
+                if ligne["bloc"] == "serie_publiee" and ligne["annee"] == 2020
+            },
         )
 
     @property
@@ -239,12 +258,14 @@ def statistiques_tirage(
     refs: References,
     territoire_foyers: np.ndarray | None = None,
     salaires_exoneres: np.ndarray | None = None,
+    postes_complement: dict[str, list[int]] | None = None,
 ) -> dict:
     """Grandeurs d'un tirage, en euros et en foyers, à partir des sorties du moteur et des colonnes du fichier.
 
     `salaires_exoneres` (S1, S2, S4, S5 de l'annexe, par foyer) n'est pas une colonne de FIS-001 : fourni par la
     construction, il permet de comparer les salaires aux salaires d'IRCOM (marge 4) ; sans lui, ces contrôles
-    valent NaN.
+    valent NaN. `postes_complement` (montants par poste du complément de RFR, par foyer) : fourni par la
+    construction pour le contrôle du sommet ; sans lui, le contrôle n'est pas mesuré (None).
     """
     w = np.asarray(sorties["poids"], dtype=float)
     ds = np.asarray(sorties["ir_droits_simples_euros"], dtype=float)
@@ -301,7 +322,22 @@ def statistiques_tirage(
                 "impot_total_euros": float((w * ds)[m].sum()),
             }
         )
+    if postes_complement is not None:
+        somme_postes = sum(np.asarray(v, dtype=float) for v in postes_complement.values())
+        if np.max(np.abs(somme_postes - comp)) > 0.5:
+            raise ValueError("postes du complément : leur somme diffère de complement_rfr_euros")
+        sommet_mesure = mesure_sommet(
+            w,
+            n,
+            rfr,
+            np.asarray(foyers["id"]),
+            {k: np.asarray(v, dtype=float) for k, v in postes_complement.items()},
+            refs.alphas_sommet,
+        )
+    else:
+        sommet_mesure = None
     return {
+        "sommet_preenregistre": sommet_mesure,
         "impot_total_euros": float(national["ir_droits_simples_total_euros"]),
         "impot_somme_foyers_euros": float((w * ds).sum()),
         "temoins": {int(k): float(w[tm == k].sum()) for k in sorted(refs.temoins_publies)},
@@ -328,11 +364,115 @@ def statistiques_tirage(
     }
 
 
+# -------------------------------------------------------------- contrôle du sommet pré-enregistré (S)
+
+CASES_SOMMET = ("2DC", "2TR", "3VG", "3UA")
+SEUIL_G1 = 0.001  # G1 : dernier millième des parts classées par RFR par part (§ 1)
+
+
+def _libelle_centile(x: float) -> str:
+    texte = f"{x:.1f}".replace(".", ",")
+    return texte[:-2] if texte.endswith(",0") else texte
+
+
+# Bandes de parts du § 6, comptées depuis le haut : « 99-99,1 » va de 1 % à 0,9 % des parts les plus aisées.
+FRACTILES = [
+    (f"{_libelle_centile(99 + k / 10)}-{_libelle_centile(99 + (k + 1) / 10)}", 0.01 - (k + 1) * 0.001, 0.01 - k * 0.001)
+    for k in range(9)
+]
+
+
+def _coefficient(coefs: dict, groupe: str, case: str) -> float:
+    c = coefs.get(groupe, 1.0)
+    return float(c[case]) if isinstance(c, dict) else float(c)
+
+
+def alphas_postes(cases: list[dict], structure: dict) -> dict[str, float]:
+    """α_p de chaque poste du complément (§ 5, point 6) : montant déclaré des cases 2DC, 2TR, 3VG, 3UA parmi les
+    groupes du poste, rapporté au montant retenu (coefficients de l'annexe) de tous les groupes du poste."""
+    hc = structure["hypotheses"]["complement_rfr"]
+    coefs = hc["coefficients"]
+    par_groupe: dict[str, list[dict]] = {}
+    for x in cases:
+        par_groupe.setdefault(x["groupe"], []).append(x)
+    alphas = {}
+    for nom, poste in hc["postes"].items():
+        lignes = [x for g in poste["groupes"] for x in par_groupe.get(g, [])]
+        retenu = sum(x["montant"] * _coefficient(coefs, x["groupe"], x["case"]) for x in lignes)
+        quatre = sum(x["montant"] for x in lignes if x["case"] in CASES_SOMMET)
+        alphas[nom] = float(quatre) / float(retenu) if retenu > 0 else 0.0
+    return alphas
+
+
+def fractions_bande(
+    w: np.ndarray, n: np.ndarray, q: np.ndarray, ids: np.ndarray, haut: float, bas: float
+) -> np.ndarray:
+    """Fraction f_i des parts de chaque foyer comprise dans la bande [haut ; bas] de la part cumulée des parts,
+    comptée depuis le haut (foyers classés par RFR par part décroissant, puis identifiant croissant) ; un foyer
+    à cheval n'entre que pour la fraction de ses parts dans la bande (§ 5, points 4 et 5)."""
+    ordre = np.lexsort((np.asarray(ids), -np.asarray(q, dtype=float)))
+    wn = (np.asarray(w, dtype=float) * np.asarray(n, dtype=float))[ordre]
+    if np.any(wn <= 0):
+        raise ValueError("poids × parts nul ou négatif")
+    total = float(wn.sum())
+    avant = np.cumsum(wn) - wn
+    f_ord = np.clip((bas * total - avant) / wn, 0.0, 1.0) - np.clip((haut * total - avant) / wn, 0.0, 1.0)
+    f = np.zeros(len(wn))
+    f[ordre] = f_ord
+    return f
+
+
+def mesure_sommet(
+    w: np.ndarray,
+    n: np.ndarray,
+    rfr: np.ndarray,
+    ids: np.ndarray,
+    montants: dict[str, np.ndarray],
+    alphas: dict[str, float],
+    seuil: float = SEUIL_G1,
+) -> dict:
+    """Règle de mesure du § 5 de IR-REC-sommet.md : S sur G1, ᾱ, et la même part sur les bandes du § 6.
+
+    Entrées : poids, parts fiscales et RFR (sorties de FIS-001), identifiants de foyer, montants par poste du
+    complément de RFR (euros, par foyer), α_p par poste. Aucune grandeur d'impôt n'est lue.
+    """
+    w = np.asarray(w, dtype=float)
+    n = np.asarray(n, dtype=float)
+    rfr = np.asarray(rfr, dtype=float)
+    q = rfr / n
+    a = np.zeros(len(w))
+    m_pos = np.zeros(len(w))
+    for nom, m in montants.items():
+        alpha = float(alphas.get(nom, 0.0))
+        if alpha > 0:
+            m = np.asarray(m, dtype=float)
+            a += alpha * m
+            m_pos += m
+
+    def part(f: np.ndarray) -> tuple[float, float, float]:
+        fw = f * w
+        num = float(fw @ a)
+        den = float(fw @ rfr)
+        return num, (num / den if den > 0 else float("nan")), float(fw @ m_pos)
+
+    f1 = fractions_bande(w, n, q, ids, 0.0, seuil)
+    num, s, base = part(f1)
+    return {
+        "s": s,
+        "alpha_moyen": num / base if base > 0 else float("nan"),
+        "foyers_g1": int(np.count_nonzero(f1 > 0)),
+        "foyers_representes_g1": float((f1 * w).sum()),
+        "fractiles": {lib: part(fractions_bande(w, n, q, ids, haut, bas))[1] for lib, haut, bas in FRACTILES},
+    }
+
+
 # ------------------------------------------------------------------------------------------ l'ensemble
 
 
-# Une graine -> octets de menages.json, ou (octets, salaires exonérés S1, S2, S4, S5 par foyer).
-Fournisseur = Callable[[int], "bytes | tuple[bytes, list[int] | None]"]
+# Une graine -> octets de menages.json, ou (octets, salaires exonérés S1, S2, S4, S5 par foyer), ou
+# (octets, salaires exonérés, extras) ; extras : {"postes": montants par poste du complément par foyer,
+# "sommet_construction": S mesuré par la construction, "alphas_construction": α_p de la construction}.
+Fournisseur = Callable[[int], "bytes | tuple"]
 
 
 def fournisseur_pipeline() -> Fournisseur:
@@ -341,9 +481,14 @@ def fournisseur_pipeline() -> Fournisseur:
 
     entrees = population.Entrees.charger()
 
-    def fournir(graine: int) -> tuple[bytes, list[int] | None]:
+    def fournir(graine: int) -> tuple:
         r = population.construire(graine, entrees)
-        return r.octets(), r.salaires_exoneres
+        extras = {
+            "postes": r.postes_complement,
+            "sommet_construction": float(r.rapport["sommet"].s),
+            "alphas_construction": {p.nom: p.alpha for p in entrees.postes},
+        }
+        return r.octets(), r.salaires_exoneres, extras
 
     return fournir
 
@@ -358,7 +503,17 @@ def _resume_ou_rien(valeurs: list[float], **extra) -> dict | None:
     return _resume(valeurs, **extra) if np.all(np.isfinite(valeurs)) else None
 
 
-def _jouer(moteur, octets: bytes, exoneres, graine: int, params: bytes, territoires_json: bytes, refs) -> dict:
+def _deballer(fourni) -> tuple[bytes, list[int] | None, dict]:
+    if isinstance(fourni, bytes):
+        return fourni, None, {}
+    if len(fourni) == 2:
+        return fourni[0], fourni[1], {}
+    return fourni[0], fourni[1], dict(fourni[2] or {})
+
+
+def _jouer(
+    moteur, octets: bytes, exoneres, graine: int, params: bytes, territoires_json: bytes, refs, postes=None
+) -> dict:
     doc = json.loads(octets)
     partie = moteur.Partie(octets, params, territoires_json, graine)
     territoire_foyers = np.asarray(doc["menages"]["territoire"])[np.asarray(doc["foyers"]["menage"], dtype=int)]
@@ -370,6 +525,7 @@ def _jouer(moteur, octets: bytes, exoneres, graine: int, params: bytes, territoi
         refs,
         territoire_foyers=territoire_foyers,
         salaires_exoneres=None if exoneres is None else np.asarray(exoneres, dtype=float),
+        postes_complement=postes,
     )
 
 
@@ -451,6 +607,64 @@ def controles_corrections(tirages: list[dict], refs: References) -> list[dict]:
     return lignes
 
 
+def controle_sommet(tirages: list[dict], extras: list[dict], graines: list[int], refs: References) -> dict | None:
+    """Contrôle du sommet pré-enregistré (IR-REC-sommet.md, § 4, § 5 et errata du § 12) : S par graine, verdict
+    de validation/verdict.py sur la fourchette 0,55 à 0,73 dont la borne basse vaut 0,55 × min(1, ᾱ / 0,96)
+    (ᾱ : médiane des graines), comparaison à la mesure de la construction, et indicateurs du § 6 sans verdict.
+    None si les montants par poste du complément n'ont pas été fournis."""
+    mesures = [t["sommet_preenregistre"] for t in tirages]
+    if not mesures or any(m is None for m in mesures):
+        return None
+    pre = refs.sommet_preenregistre
+    bb = pre["borne_basse_mesure"]
+    haute = float(pre["fourchette_s"]["haute"])
+    s = [m["s"] for m in mesures]
+    ab = [m["alpha_moyen"] for m in mesures]
+    alpha_med = quantiles(ab)[0]
+    basse = float(bb["facteur"]) * min(1.0, alpha_med / float(bb["alpha_reference"]))
+    res = juger(s, basse, haute)
+    construction = [e.get("sommet_construction") for e in extras]
+    ecart_construction = None
+    if all(c is not None for c in construction):
+        ecart_construction = max(abs(a - b) for a, b in zip(s, construction, strict=True))
+    alphas_c = extras[0].get("alphas_construction") if extras else None
+    ecart_alphas = (
+        max(abs(refs.alphas_sommet.get(k, 0.0) - alphas_c.get(k, 0.0)) for k in set(refs.alphas_sommet) | set(alphas_c))
+        if alphas_c
+        else None
+    )
+    fractiles = []
+    for lib, _, _ in FRACTILES:
+        vals = [m["fractiles"][lib] for m in mesures]
+        fractiles.append({"groupe": lib, "publie_2020": refs.sommet_publie_2020.get(lib), **_resume(vals)})
+    return {
+        "grandeur": (
+            "S, part des cases 2DC, 2TR, 3VG, 3UA dans le RFR de G1 (dernier millième des parts classées par RFR "
+            "par part)"
+        ),
+        "valeurs": s,
+        "alpha": ab,
+        "alpha_median": alpha_med,
+        "alphas_postes": refs.alphas_sommet,
+        "basse": basse,
+        "basse_arrondie": float(bb["structure_actuelle"]["borne_basse"]),
+        "haute": haute,
+        "fourchette_part_vraie": [float(pre["fourchette_s"]["basse"]), haute],
+        "enveloppe_transportee": pre.get("enveloppe_transportee"),
+        "resume": res.vers_dict(),
+        "verdict": "tenu" if res.verdict == REUSSI else "non tenu",
+        "resume_arrondie": juger(s, float(bb["structure_actuelle"]["borne_basse"]), haute).vers_dict(),
+        "resume_part_vraie": juger(s, float(pre["fourchette_s"]["basse"]), haute).vers_dict(),
+        "graine_versionnee": s[graines.index(GRAINE_VERSIONNEE)] if GRAINE_VERSIONNEE in graines else None,
+        "foyers_g1": _resume([float(m["foyers_g1"]) for m in mesures]),
+        "construction": construction,
+        "ecart_max_construction": ecart_construction,
+        "ecart_max_alphas": ecart_alphas,
+        "publie_2020_g1": refs.sommet_publie_2020.get("> 99,9"),
+        "fractiles": fractiles,
+    }
+
+
 def evaluer(
     episode: dict,
     graines: list[int],
@@ -472,13 +686,14 @@ def evaluer(
     menages_versionne = (racine / "data" / "jeu" / "menages.json").read_bytes()
 
     tirages = []
+    extras_tirages = []
     reproduite = None
     for g in graines:
-        fourni = fournisseur(g)
-        octets, exoneres = fourni if isinstance(fourni, tuple) else (fourni, None)
+        octets, exoneres, extras = _deballer(fournisseur(g))
         if g == GRAINE_VERSIONNEE:
             reproduite = octets == menages_versionne
-        tirages.append(_jouer(moteur, octets, exoneres, g, params, territoires_json, refs))
+        tirages.append(_jouer(moteur, octets, exoneres, g, params, territoires_json, refs, extras.get("postes")))
+        extras_tirages.append(extras)
     # Population versionnée (ADR 0002-D2) : rapportée à côté, qu'elle fasse partie de l'ensemble ou non.
     if GRAINE_VERSIONNEE in graines:
         versionnee = tirages[graines.index(GRAINE_VERSIONNEE)]
@@ -601,6 +816,7 @@ def evaluer(
         "foyers_droits_simples_positifs": _resume([x["foyers_droits_simples_positifs"] for x in tirages]),
         "foyers_imposes_ircom_residents": refs.imposes_residents,
         "controles_corrections": controles_corrections(tirages, refs),
+        "controle_sommet": controle_sommet(tirages, extras_tirages, graines, refs),
         # Série par tirage (diagnostic : covariation de l'impôt et des grandeurs hors impôt d'une graine à l'autre).
         "tirages": [
             {

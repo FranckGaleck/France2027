@@ -6,6 +6,12 @@ ensemble de populations à graines fixes (1 à 30 par défaut) et la règle de `
 le verdict (`validation/verdict.py`). Rapport : `validation/rapports/<commit>.md` et `.json` (suffixe
 `-modifie` si l'arbre de travail diffère du commit).
 
+Règle « un épisode est bloquant à partir de la PR qui le livre » (ADR 0004, T0.5) : un épisode qui porte le champ
+`bloquant_des` (référence de la phase ou du bloc qui le livre, par exemple `J1-0` ou `J1-C5`) n'est bloquant que si
+cette référence figure dans la liste `livraisons` de `validation/jalon_courant.yaml`, que la PR de livraison complète ;
+sinon il est évalué s'il a un évaluateur, rapporté, et non bloquant. Un épisode sans ce champ est bloquant dès que son
+jalon est atteint. Avec `--cloture` (clôture du jalon, tag), tout épisode sélectionné est bloquant.
+
 Code de sortie : 0 si chaque épisode bloquant réussit ou si son échec est couvert par une décision écrite
 de `validation/decisions.yaml` pour le jalon courant ; 1 sinon ; 2 si la suite ne peut pas tourner (module du
 moteur absent, épisode inconnu). Sans réseau ; le rapport ne dépend ni de l'heure ni de la machine.
@@ -43,6 +49,20 @@ def jalon_courant(racine: Path) -> int:
     if not chemin.exists():
         return 0
     return int((yaml.safe_load(chemin.read_text(encoding="utf-8")) or {}).get("jalon_courant", 0))
+
+
+def livraisons(racine: Path) -> list[str]:
+    """Références des phases ou blocs livrés au jalon courant (`livraisons` de jalon_courant.yaml)."""
+    chemin = racine / "validation" / "jalon_courant.yaml"
+    if not chemin.exists():
+        return []
+    return [str(x) for x in (yaml.safe_load(chemin.read_text(encoding="utf-8")) or {}).get("livraisons") or []]
+
+
+def est_bloquant(episode: dict, livrees: list[str], cloture: bool = False) -> bool:
+    """Bloquant si la clôture est demandée, si l'épisode ne porte pas `bloquant_des`, ou si sa livraison est faite."""
+    ref = episode.get("bloquant_des")
+    return cloture or ref is None or str(ref) in livrees
 
 
 def charger_episodes(racine: Path) -> list[dict]:
@@ -247,6 +267,7 @@ def markdown_ir_rec(r: dict) -> list[str]:
         + "à impôt net positif, après réductions et crédits : autre définition, informative.",
         "",
     ]
+    lignes += markdown_sommet(r.get("controle_sommet"))
     controles = r.get("controles_corrections") or []
     if controles:
         lignes += [
@@ -280,6 +301,72 @@ def markdown_ir_rec(r: dict) -> list[str]:
     return lignes
 
 
+def markdown_sommet(cs: dict | None) -> list[str]:
+    """Contrôle du sommet pré-enregistré (validation/preenregistrement/IR-REC-sommet.md, § 5, § 6 et § 12)."""
+    if cs is None:
+        return [
+            "### Contrôle du sommet pré-enregistré",
+            "",
+            "Non mesuré : montants par poste du complément de RFR non fournis par la construction.",
+            "",
+        ]
+    s = cs["resume"]
+    sa = cs["resume_arrondie"]
+    sv = cs["resume_part_vraie"]
+    lignes = [
+        "### Contrôle du sommet pré-enregistré (hors impôt, ne change pas le verdict de l'épisode)",
+        "",
+        f"Grandeur : {cs['grandeur']}. Règle de mesure : `validation/preenregistrement/IR-REC-sommet.md`, § 5, "
+        "recalculée ici depuis les sorties du moteur (poids, parts, RFR) et les montants par poste du complément "
+        "de RFR fournis par la construction ; fourchette du § 4 et de l'erratum du § 12, recopiée dans "
+        "`validation/donnees/ir_rec_sommet.json`. Valeur publiée de 2020 (même grandeur, sans transport) : "
+        f"{nb(cs['publie_2020_g1'], 1)} %.",
+        "",
+        "| Fourchette (borne basse 0,55 × min(1, ᾱ / 0,96)) | Médiane | Intervalle à 80 % | Min. – max. | Graine 1 "
+        "| ᾱ (médiane) | Foyers synthétiques de G1 (médiane) | Verdict |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- |",
+        f"| {nb(100 * cs['basse'], 2)} à {nb(100 * cs['haute'], 2)} % | {nb(100 * s['mediane'], 2)} % "
+        f"| {nb(100 * s['q10'], 2)} à {nb(100 * s['q90'], 2)} % "
+        f"| {nb(100 * s['minimum'], 2)} – {nb(100 * s['maximum'], 2)} % "
+        f"| {'—' if cs['graine_versionnee'] is None else nb(100 * cs['graine_versionnee'], 2) + ' %'} "
+        f"| {nb(cs['alpha_median'], 6)} | {nb(cs['foyers_g1']['mediane'])} | **{cs['verdict']}** |",
+        "",
+        f"Même verdict avec la borne basse arrondie du § 4 ({nb(100 * cs['basse_arrondie'])} %) : {sa['verdict']} ; "
+        f"avec la fourchette de la part vraie ({nb(100 * cs['fourchette_part_vraie'][0])} à "
+        f"{nb(100 * cs['fourchette_part_vraie'][1])} %) : {sv['verdict']}. ",
+    ]
+    if cs["ecart_max_construction"] is not None:
+        lignes[-1] += (
+            "Écart maximal, sur les graines, avec la mesure de la construction (`controles.part_sommet`) : "
+            f"{nb(100 * cs['ecart_max_construction'], 6)} point"
+            + ("" if cs["ecart_max_alphas"] is None else f" ; écart maximal des α_p : {nb(cs['ecart_max_alphas'], 9)}")
+            + "."
+        )
+    lignes += [
+        "",
+        "Indicateurs du § 6, sans verdict ni fourchette : même part sur les neuf bandes de 0,1 % des parts entre "
+        "les centiles 99 et 99,9, à côté des valeurs publiées de 2020 (lecture du graphique, ± 0,5 point), qui ne "
+        "sont pas transportées en 2024.",
+        "",
+        "| Bande de parts (centiles) | Publié 2020 | Médiane | Intervalle à 80 % |",
+        "| --- | --- | --- | --- |",
+    ]
+    for f in cs["fractiles"]:
+        pub = "—" if f["publie_2020"] is None else f"{nb(f['publie_2020'], 1)} %"
+        lignes.append(
+            f"| {f['groupe']} | {pub} | {nb(100 * f['mediane'], 1)} % "
+            f"| {nb(100 * f['q10'], 1)} à {nb(100 * f['q90'], 1)} % |"
+        )
+    lignes.append("")
+    return lignes
+
+
+def _non_bloquant(r: dict) -> str:
+    if r.get("bloquant"):
+        return ""
+    return f" (non bloquant avant {r['bloquant_des']})" if r.get("bloquant_des") else " (non bloquant)"
+
+
 def markdown(rapport: dict) -> str:
     lignes = [
         f"# Rapport de validation économique — {rapport['nom']}",
@@ -289,7 +376,9 @@ def markdown(rapport: dict) -> str:
         "recoupe ; quantiles empiriques, interpolation linéaire).",
         "",
         f"- Commit : `{rapport['commit']}`{' (arbre de travail modifié)' if rapport['arbre_modifie'] else ''}",
-        f"- Jalon courant : {rapport['jalon_courant']}",
+        f"- Jalon courant : {rapport['jalon_courant']}"
+        + (" (clôture : tout épisode sélectionné est bloquant)" if rapport.get("cloture") else ""),
+        f"- Livraisons faites (règle « bloquant à sa PR ») : {', '.join(rapport.get('livraisons') or []) or 'aucune'}",
         f"- Moteur : {rapport['version_moteur']}",
         f"- Graines : {rapport['graines'][0]} à {rapport['graines'][-1]} ({len(rapport['graines'])} populations)",
         "",
@@ -304,12 +393,12 @@ def markdown(rapport: dict) -> str:
             lignes.append(
                 f"| {r['id']} | {r['usage']} | {nb(s['basse'], 3)} à {nb(s['haute'], 3)} {r['unite']} "
                 f"| {nb(s['mediane'], 3)} | {nb(s['q10'], 3)} à {nb(s['q90'], 3)} "
-                f"| {nb(r['graine_versionnee']['valeur'], 3)} | **{r['verdict']}** "
+                f"| {nb(r['graine_versionnee']['valeur'], 3)} | **{r['verdict']}**{_non_bloquant(r)} "
                 f"| {r['decision']['reference'] if r.get('decision') else '—'} |"
             )
         else:
             lignes.append(
-                f"| {r['id']} | {r.get('usage')} | — | — | — | — | **{r['verdict']}** | "
+                f"| {r['id']} | {r.get('usage')} | — | — | — | — | **{r['verdict']}**{_non_bloquant(r)} | "
                 f"{r['decision']['reference'] if r.get('decision') else '—'} |"
             )
     lignes += ["", f"Conclusion : **{rapport['conclusion']}**", ""]
@@ -342,6 +431,7 @@ def executer(
     sortie: Path | None = None,
     evaluateurs: dict[str, Callable[..., dict]] | None = None,
     version_moteur: str | None = None,
+    cloture: bool = False,
 ) -> tuple[dict, int]:
     """Lance la suite ; écrit le rapport si `sortie` est donné ; renvoie (rapport, code de sortie)."""
     evaluateurs = EVALUATEURS if evaluateurs is None else evaluateurs
@@ -349,19 +439,26 @@ def executer(
     courant = jalon_courant(racine)
     episodes = selectionner(charger_episodes(racine), courant, episode_id)
     decisions = charger_decisions(racine)
+    livrees = livraisons(racine)
     resultats = []
     for ep in episodes:
         evaluateur = evaluateurs.get(ep["id"])
+        bloquant = est_bloquant(ep, livrees, cloture)
         if evaluateur is None:
+            motif = f"Aucun évaluateur pour {ep['id']} (jalon {ep.get('jalon')}) : à écrire dans validation/."
+            if not bloquant:
+                motif += f" Non bloquant avant la livraison {ep['bloquant_des']} (règle « bloquant à sa PR »)."
             r = {
                 "id": ep["id"],
                 "usage": ep.get("usage"),
-                "bloquant": True,
+                "bloquant": bloquant,
                 "verdict": "non évalué",
-                "motif": f"Aucun évaluateur pour {ep['id']} (jalon {ep.get('jalon')}) : à écrire dans validation/.",
+                "motif": motif,
             }
         else:
             r = evaluateur(ep, graines, racine)
+            r["bloquant"] = bool(r.get("bloquant")) and bloquant
+        r["bloquant_des"] = ep.get("bloquant_des")
         r["decision"] = decision_pour(decisions, ep["id"], courant) if r["verdict"] != REUSSI else None
         resultats.append(r)
     bloquants = [r for r in resultats if r.get("bloquant") and r["verdict"] != REUSSI]
@@ -382,6 +479,8 @@ def executer(
         "commit": commit,
         "arbre_modifie": modifie,
         "jalon_courant": courant,
+        "livraisons": livrees,
+        "cloture": cloture,
         "version_moteur": version_moteur,
         "graines": graines,
         "conclusion": conclusion,
@@ -400,6 +499,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Suite de validation économique (docs/spec/60-validation.md)")
     parser.add_argument("--episode", help="identifiant d'un seul épisode (par défaut : ceux du jalon courant)")
     parser.add_argument("--graines", type=int, default=GRAINES_DEFAUT, help="taille de l'ensemble (graines 1 à n)")
+    parser.add_argument(
+        "--cloture", action="store_true", help="clôture du jalon : tout épisode sélectionné est bloquant"
+    )
     parser.add_argument("--sortie", type=Path, default=RACINE / "validation" / "rapports", help="dossier du rapport")
     args = parser.parse_args(argv)
     if args.graines < 1:
@@ -416,6 +518,7 @@ def main(argv: list[str] | None = None) -> int:
             graines=list(range(1, args.graines + 1)),
             sortie=args.sortie,
             version_moteur=france2027_moteur.version_moteur(),
+            cloture=args.cloture,
         )
     except KeyError as exc:
         print(exc, file=sys.stderr)

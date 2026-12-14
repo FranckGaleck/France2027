@@ -52,3 +52,4 @@
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-T0.3", "agent": "data-scientist", "version": "1", "modele": "opus", "domaine": "population", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-A7c", "agent": "game-designer-equilibrage", "version": "1", "modele": "opus", "domaine": "equilibrage", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-A5", "agent": "ux-designer", "version": "1", "modele": "opus", "domaine": "ux", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-T0.4", "agent": "econometre", "version": "1", "modele": "opus", "domaine": "validation", "essais": 1, "verdict": "approuve"}
