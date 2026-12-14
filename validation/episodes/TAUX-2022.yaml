@@ -31,7 +31,7 @@ cible:
     connues, ni la règle ni la fenêtre ne changent. Règle de verdict de 60-validation.md sans changement.
 usage: validation
 jalon: 1
-bloquant_des: J1-C4
+bloquant_des: J1-J1b-C4
 sources:
 - id: insee-ipla-indicateur
   tableau: série BDM « ensemble, France », trimestrielle, à identifier (spécification validation/specifications/TAUX-2022-donnees.md, clé prix_anciens_france)

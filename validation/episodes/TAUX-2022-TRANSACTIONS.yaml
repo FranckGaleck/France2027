@@ -19,7 +19,7 @@ cible:
     décision écrite.
 usage: validation
 jalon: 1
-bloquant_des: J1-C4
+bloquant_des: J1-J1b-C4
 sources:
 - id: insee-ipla-indicateur
   tableau: à préciser ; série nationale des transactions à identifier et à inscrire au registre par data-engineer (clé transactions_anciens_france)

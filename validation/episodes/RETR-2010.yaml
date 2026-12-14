@@ -33,7 +33,7 @@ cible:
     60-validation.md sans changement.
 usage: validation
 jalon: 1
-bloquant_des: J1-C4
+bloquant_des: J1-J1b-C4
 sources:
 - id: dubois-koubi-2016
   page: p. 2 imprimée (p. 3 du PDF G2016-08.pdf), résumé ; p. 28-29 imprimées, tableau 5 (estimation globale)

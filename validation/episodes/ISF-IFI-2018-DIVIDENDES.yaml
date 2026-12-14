@@ -36,7 +36,7 @@ cible:
     verdict. Règle de verdict de 60-validation.md sans changement.
 usage: validation
 jalon: 1
-bloquant_des: J1-C2
+bloquant_des: J1-J1b-C2
 sources:
 - id: france-strategie-isf-2023
   page: p. 216, 2e et 3e paragraphes (hausse observée implicite et jugement du comité) ; p. 13-15 (avis du comité et encadré sur l'identification)

@@ -22,7 +22,7 @@ cible:
     n° 61, p. 1). Fourchette publiée reprise telle quelle ; règle de verdict de 60-validation.md sans changement.
 usage: validation
 jalon: 1
-bloquant_des: J1-C4
+bloquant_des: J1-J1b-C4
 sources:
 - id: ipp-rapport-61-2025
   page: synthèse, p. 1 (2e encadré à puces)
