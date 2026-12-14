@@ -29,11 +29,16 @@ describe("carte.json et territoires.json (données du dépôt)", () => {
   it("le rectangle englobant couvre la terre, dans le monde", () => {
     const g = makeGrid({ radius: carte.grille.rayon, cols: carte.grille.colonnes, rows: carte.grille.lignes });
     const e = englobantTerre(carte, g);
-    expect(e.x1 - e.x0).toBeGreaterThan(1000);
-    expect(e.y1 - e.y0).toBeGreaterThan(1000);
+    // Au plus la grille entière, et au moins la moitié de chaque dimension (l'Europe de l'Ouest y tient).
+    expect(e.x1 - e.x0).toBeLessThanOrEqual(carte.grille.largeur + 2 * carte.grille.rayon);
+    expect(e.y1 - e.y0).toBeLessThanOrEqual(carte.grille.hauteur + 2 * carte.grille.rayon);
+    expect(e.x1 - e.x0).toBeGreaterThan(carte.grille.largeur / 2);
+    expect(e.y1 - e.y0).toBeGreaterThan(carte.grille.hauteur / 2);
+    expect(e.x0).toBeGreaterThanOrEqual(-carte.grille.rayon);
+    expect(e.y0).toBeGreaterThanOrEqual(-carte.grille.rayon);
   });
 
   it("refuse des territoires dans un autre ordre", () => {
-    expect(() => parserCarte(lire("carte.json"), [...territoires].reverse())).toThrow();
+    expect(() => parserCarte(lire("carte.json"), [...territoires].reverse())).toThrow(/pas les mêmes territoires, dans le même ordre/);
   });
 });

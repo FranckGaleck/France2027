@@ -11,28 +11,33 @@ async function carteDessinee(page: Page): Promise<void> {
 }
 
 /** Cherche, par échantillonnage, un point (en pixels CSS) dont la couleur est celle indiquée. */
-async function trouverPoint(page: Page, rgb: [number, number, number]): Promise<{ x: number; y: number } | null> {
+type Aplat = "sans-donnee" | "echelle";
+
+async function trouverPoint(page: Page, aplat: Aplat): Promise<{ x: number; y: number } | null> {
   return page.evaluate(
-    ([sel, [r, g, b]]) => {
+    ([sel, mode]) => {
       const c = document.querySelector<HTMLCanvasElement>(sel);
       const ctx = c?.getContext("2d");
       if (!c || !ctx) return null;
       const k = c.width / c.getBoundingClientRect().width;
+      const img = ctx.getImageData(0, 0, c.width, c.height).data;
+      // « sans-donnee » : #e3e5e8 ; « echelle » : bleu de la rampe (le bleu domine nettement le rouge).
+      const est = (x: number, y: number): boolean => {
+        const i = (y * c.width + x) * 4;
+        const r = img[i] ?? 0;
+        const g = img[i + 1] ?? 0;
+        const b = img[i + 2] ?? 0;
+        return mode === "sans-donnee" ? r === 227 && g === 229 && b === 232 : b - r > 40;
+      };
       for (let y = 10; y < c.height - 10; y += 6) {
         for (let x = 10; x < c.width - 10; x += 6) {
-          const p = ctx.getImageData(x, y, 1, 1).data;
-          if (p[0] !== r || p[1] !== g || p[2] !== b) continue;
           // Point bien à l'intérieur de l'aplat (pas sur un bord dilaté de case).
-          const dedans = [[-8, 0], [8, 0], [0, -8], [0, 8]].every(([dx = 0, dy = 0]) => {
-            const q = ctx.getImageData(x + dx, y + dy, 1, 1).data;
-            return q[0] === r && q[1] === g && q[2] === b;
-          });
-          if (dedans) return { x: x / k, y: y / k };
+          if (est(x, y) && est(x - 8, y) && est(x + 8, y) && est(x, y - 8) && est(x, y + 8)) return { x: x / k, y: y / k };
         }
       }
       return null;
     },
-    [SELECTEUR, rgb] as const,
+    [SELECTEUR, aplat] as const,
   );
 }
 
@@ -54,31 +59,65 @@ test("la carte se charge et se dessine : canvas non vide, plusieurs aplats", asy
   expect(couleurs).toBeGreaterThanOrEqual(3);
 });
 
-test("sans données du modèle, l'état est explicite et le lien vers FIS-001 est présent", async ({ page }) => {
-  await carteDessinee(page);
-  await expect(page.getByTestId("legende-indisponible")).toContainText("Données du modèle indisponibles");
-  await expect(page.getByRole("heading", { name: /Revenu après impôt sur le revenu, par foyer fiscal \(sortie du modèle, J0\)/ })).toBeVisible();
-  await expect(page.getByText(/Pas le revenu disponible au sens de l'Insee/)).toBeVisible();
-  await expect(page.getByRole("link", { name: "FIS-001" })).toHaveAttribute("href", /docs\/mecanismes\/FIS-001\.md$/);
-});
-
-test("le survol d'une région affiche une infobulle avec son nom", async ({ page }) => {
-  await carteDessinee(page);
-  // Aplat « sans donnée » d'un territoire français (#e3e5e8). La vue peut encore se recadrer juste après
-  // le premier dessin (mise en page) : on retrouve le point et on survole jusqu'à ce que l'infobulle apparaisse.
+async function survolerUneRegion(page: Page, aplat: Aplat) {
+  // La vue peut encore se recadrer juste après le premier dessin (mise en page) : on retrouve le point et on
+  // survole jusqu'à ce que l'infobulle apparaisse.
   const bulle = page.getByRole("tooltip");
   await expect(async () => {
     const boite = await page.locator(SELECTEUR).boundingBox();
     if (!boite) throw new Error("canvas sans boîte");
-    const point = await trouverPoint(page, [227, 229, 232]);
+    const point = await trouverPoint(page, aplat);
     if (!point) throw new Error("aplat introuvable");
     await page.mouse.move(boite.x + point.x, boite.y + point.y);
     await expect(bulle).toBeVisible({ timeout: 500 });
-  }).toPass({ timeout: 10_000 });
-  await expect(bulle).toContainText("Données du modèle indisponibles");
-  await expect(bulle.locator("strong")).not.toBeEmpty();
+  }).toPass({ timeout: 20_000 });
+  return bulle;
+}
+
+const TITRE_CALQUE = /Revenu après impôt sur le revenu, par foyer fiscal \(sortie du modèle, J0\)/;
+
+test.describe("avec les données du modèle (data/jeu/menages.json)", () => {
+  test("titre, légende avec millésime, lien FIS-001", async ({ page }) => {
+    await carteDessinee(page);
+    await expect(page.getByRole("heading", { name: TITRE_CALQUE })).toBeVisible();
+    await expect(page.getByText(/Pas le revenu disponible au sens de l'Insee/)).toBeVisible();
+    await expect(page.getByTestId("legende-echelle")).toBeVisible();
+    await expect(page.getByText(/arrondi à 100 €, millésime 2024/)).toBeVisible();
+    await expect(page.getByTestId("legende-indisponible")).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "FIS-001" })).toHaveAttribute("href", /docs\/mecanismes\/FIS-001\.md$/);
+  });
+
+  test("le survol d'une région donne son nom, sa médiane en €/an et ses foyers synthétiques", async ({ page }) => {
+    await carteDessinee(page);
+    const bulle = await survolerUneRegion(page, "echelle");
+    await expect(bulle.locator("strong")).not.toBeEmpty();
+    await expect(bulle).toContainText(/Médiane par foyer fiscal : [\d\s\u00a0\u202f]*\d00\s€\/an/);
+    await expect(bulle).toContainText(/\d[\d\s\u00a0\u202f]* foyers synthétiques/);
+    await expect(bulle).toContainText("Source : sortie du modèle, fiche FIS-001");
+  });
 });
 
+test.describe("sans données du modèle (menages.json en 404)", () => {
+  test.beforeEach(async ({ context }) => {
+    await context.route("**/menages.json", (route) => route.fulfill({ status: 404, body: "" }));
+  });
+
+  test("l'état est explicite, sans valeur inventée, et le lien FIS-001 reste présent", async ({ page }) => {
+    await carteDessinee(page);
+    await expect(page.getByTestId("legende-indisponible")).toContainText("Données du modèle indisponibles");
+    await expect(page.getByTestId("legende-echelle")).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: TITRE_CALQUE })).toBeVisible();
+    await expect(page.getByRole("link", { name: "FIS-001" })).toHaveAttribute("href", /docs\/mecanismes\/FIS-001\.md$/);
+  });
+
+  test("le survol d'une région indique que les données sont indisponibles", async ({ page }) => {
+    await carteDessinee(page);
+    const bulle = await survolerUneRegion(page, "sans-donnee");
+    await expect(bulle.locator("strong")).not.toBeEmpty();
+    await expect(bulle).toContainText("Données du modèle indisponibles");
+    await expect(bulle).not.toContainText("€/an");
+  });
+});
 test("glisser déplace la carte (le dessin change)", async ({ page }) => {
   await carteDessinee(page);
   const toile = page.locator(SELECTEUR);
