@@ -1043,7 +1043,7 @@
   titre: L'impôt sur le revenu par collectivité territoriale (IRCOM 2021, revenus 2020)
   url: https://static.data.gouv.fr/resources/limpot-sur-le-revenu-par-collectivite-territoriale-ircom/20220621-110528/ircom-2021-revenus-2020.zip
   type: donnees
-  licence: Licence Ouverte (Etalab), identifiant fr-lo du jeu sur data.gouv.fr (relevé par l'API le 2026-12-14 ; à confirmer par conformite)
+  licence: 'Licence Ouverte (Etalab), identifiant fr-lo du jeu sur data.gouv.fr (relevé par l''API le 2026-12-14), confirmée par conformite le 2026-12-14 ; fr-lo = Licence Ouverte 1.0 ; mention de la source et de la date'
   statut: verifiee
   verifie_par: econometre
   verifie_le: '2026-12-14'
@@ -1060,7 +1060,7 @@
   titre: 'DGFiP Statistiques n° 7, L''impôt 2021 sur les revenus de 2020 s''élève à 74,0 milliards d''euros (mai 2022), classeur et PDF'
   url: https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/0_publications/dgfip_statistiques/2022/num07_05/dgfip_statistiques_07_mai2022.xlsx
   type: donnees
-  licence: À confirmer par conformite (publications DGFiP Statistiques n° 41 et n° 53 sous Licence Ouverte Etalab 2.0)
+  licence: Licence Ouverte Etalab 2.0, confirmée par conformite le 2026-12-14 via les mentions légales d'impots.gouv.fr (https://www.impots.gouv.fr/mentions-legales) ; mention de la source et de la date ; aucun logo DGFiP
   statut: verifiee
   verifie_par: econometre
   verifie_le: '2026-12-14'
@@ -1108,9 +1108,9 @@
   titre: Évaluation de l'impact du CICE par une méthode hybride et utilisation de l'information macro-sectorielle (document de travail de l'OFCE n° 2018-30)
   url: https://www.ofce.sciences-po.fr/pdf/dtravail/OFCEWP2018-30.pdf
   type: article
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-14'
   note: 'Ouvert le 2026-12-14 par verificateur-sources (tâche J1-A3d) : Sciences Po OFCE Working Paper n° 30 du 4 octobre 2018 (rapport du 26 septembre 2018), 45 pages, 606 845 octets, sha256
     00eb6658bd45c7e7d50154a3ca5d0bdeaf72b70633968d0a0e3d3bf065e39e5e ; page du PDF = page imprimée + 4 (résumé p. 3 du PDF, sans numéro). Document authentique. Relevés : résumé et conclusion (p. 27) :
     111 000 (scénario bas) à 281 000 (scénario haut) emplois créés ou sauvegardés de 2013 à 2015, effets sur le PIB quasi nuls. Champ : emploi salarié marchand (tableau 12, p. 26, décomposition, total
@@ -1119,15 +1119,16 @@
     d''année). Financement partiel, variante « PO et DP » : hausse de TVA de 6 Md€ dès 2014 et de la fiscalité écologique, soit 8,5 Md€ en 2014 et 10 Md€ en 2015 ; économies de dépenses de 2,7 Md€ en
     2015 seulement (tableau 5, p. 14), un tiers des 8 Md€ prévus ; CICE simulé de 11,4, 17,6 et 18 Md€ de 2013 à 2015 (note 15, p. 15), comme une baisse de cotisations patronales des branches
     marchandes, calé sur les estimations basse et haute du TEPP (85 000 ou 255 000 emplois en 2014, tableau 13, annexe). Taux de marge des SNF en 2015 : + 0,4 point (bas, tableau 6), − 0,2 point
-    (haut, tableau 9) ; p. 23 : la dégradation rapide du taux de marge dans le scénario haut peut signaler un effet sur l''emploi surestimé. Statut laissé à a_verifier : l''épisode CICE cite 110 000
-    (arrondi de la Banque de France) au lieu de 111 000, définit la grandeur comme l''emploi total alors que la fourchette porte sur l''emploi salarié marchand, et ne relève pas les tableaux (« à
-    relever ») ; passage à verifiee dès que l''épisode reprend la valeur, le champ et les tableaux du document.'
+    (haut, tableau 9) ; p. 23 : la dégradation rapide du taux de marge dans le scénario haut peut signaler un effet sur l''emploi surestimé ; p. 8, l''amélioration des marges est un canal attendu
+    du CICE ; p. 12, le choc d''emploi est calé en moyenne annuelle. Passée à verifiee le 2026-12-14 (tâche J1-A3f), après relecture de CICE.yaml corrigé (J1-A3e, ADR 0004, partie 3, point 10) :
+    cible 111 000 à 281 000 en emploi salarié marchand, niveau 2015, tableaux 12, 6 et 9, et témoin taux_de_marge_snf_2015 (tableaux 6 et 9, p. 23) conformes au document.'
   auteurs: Ducoudré, Yol (OFCE)
   annee: 2018
 - id: insee-ipla-indicateur
   titre: Indice des prix des logements anciens (Notaires-Insee), indicateur et séries de la BDM
   url: https://www.insee.fr/fr/metadonnees/source/indicateur/p1643/revision-donnees
   type: donnees
+  licence: 'Licence Ouverte 2.0 (Etalab) sauf mention contraire (https://www.insee.fr/fr/information/2008466, lue le 2026-12-14) ; mention « Source : Insee » (et Notaires pour cet indice) + date de mise à jour ; pas de logo Insee. Licence propre des séries BDM non relevée.'
   statut: a_verifier
   verifie_par: null
   verifie_le: null
@@ -1141,6 +1142,7 @@
   titre: Logements autorisés et commencés, nombre et surfaces, séries mensuelles (données estimées), Sit@del2
   url: https://www.data.gouv.fr/datasets/689c42f628fdf2cb0222b772/
   type: donnees
+  licence: 'Licence Ouverte (Etalab), identifiant fr-lo (API data.gouv.fr, relevé le 2026-12-14 par conformite) ; mention de la source et de la date'
   statut: a_verifier
   verifie_par: null
   verifie_le: null
@@ -1154,6 +1156,7 @@
   titre: Demandes de valeurs foncières (DVF)
   url: https://www.data.gouv.fr/fr/datasets/demandes-de-valeurs-foncieres/
   type: donnees
+  licence: 'Licence Ouverte 2.0 (lov2) + conditions d''utilisation DVF : pas de réidentification des personnes (LPF R112 A-3), pas d''indexation par les moteurs de recherche externes (jeu data.gouv.fr/datasets/demandes-de-valeurs-foncieres, lu le 2026-12-14)'
   statut: a_verifier
   verifie_par: null
   verifie_le: null
@@ -1167,6 +1170,7 @@
   titre: Key ECB interest rates
   url: https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html
   type: donnees
+  licence: 'Copyright BCE ; réutilisation libre sous 4 conditions (https://www.ecb.europa.eu/services/disclaimer/html/index.en.html, lue le 2026-12-14) : citer la BCE comme source, reproduire fidèlement, indiquer toute modification (calcul, désaisonnalisation), pas de cadrage (frame) pour les liens. Pas la Licence Ouverte.'
   statut: verifiee
   verifie_par: verificateur-sources
   verifie_le: '2026-12-14'

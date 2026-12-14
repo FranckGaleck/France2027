@@ -1,7 +1,7 @@
 # Jalon en cours, tenu par le manager (incrémenté à la clôture de chaque jalon).
 # Les épisodes de calibrage à cible extraite dont le jalon est inférieur ou égal doivent être gelés
 # et non circulaires (tools/registres.py, docs/adr/0003-architecture-moteur-j0.md).
-jalon_courant: 0
+jalon_courant: 1
 # Références des phases ou blocs livrés (ex. J1-0, J1-C5) : la PR qui livre un bloc ajoute sa référence ici ;
 # les épisodes dont `bloquant_des` la porte deviennent alors bloquants (docs/validation-ci.md).
 livraisons: []
