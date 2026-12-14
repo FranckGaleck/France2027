@@ -14,7 +14,8 @@
   - `docs/ux/j1-parcours.md` §4.14 et `j1-chiffres.md` (états, bandes) ;
   - `docs/ux/palette.md` §4 ; ADR 0007 §6 et §7 (télémétrie, réseau).
 - Maquettes : `maquettes/23-fin-partager.html`, `24-carte-de-fin-carre.html`, `25-carte-de-fin-verticale.html`,
-  `26-carte-de-fin-comparee.html`, `27-carte-de-fin-etats.html`, avec leurs captures dans `maquettes/captures/`.
+  `26-carte-de-fin-comparee.html`, `27-carte-de-fin-etats.html`, `30-carte-de-fin-limites.html` (contenus les plus
+  longs), avec leurs captures dans `maquettes/captures/` ; contrôle des boîtes : `maquettes/verifier-boites.mjs`.
 
 Ce document ne contient aucune valeur économique. Les chiffres des maquettes sont des exemples d'affichage
 fictifs. Les phrases citées sont des **formes à écrire** par `narrative-designer` dans `content/textes/` : elles
@@ -45,6 +46,7 @@ d'une seconde. Elle doit donc :
 | R-C6 | **Aucune personne réelle** | Seulement les personnages et les partis fictifs de `content/` |
 | R-C7 | **Mention obligatoire dans l'image** | « Jeu de simulation · monde tiré au hasard · ni chiffrage de programme ni sondage » (clé `fin.carte.mention`, texte exact à fixer avec `neutralite`) |
 | R-C8 | **Aucun jugement** | Ni « bravo », ni « échec », ni « réussi », ni adjectif de valeur (« courageux », « laxiste », « rigueur »…), ni point d'exclamation. Le vocabulaire de `j1-chiffres.md` §7 s'applique. Le ton parodique est permis s'il vise la situation (la procédure, le hasard, le gouvernement fictif), jamais un camp ni le sens d'une mesure |
+| R-C9 | **Aucun bloc ne recouvre un autre** | Dans les deux formats et avec les contenus les plus longs permis (accroche de 60 caractères, libellés d'événement de 45, ou leur libellé court de 30 quand le long ne tient pas sur une ligne, code de partie à version sur deux chiffres, valeurs à 5 signes, titre d'en-tête de 40), les blocs de la carte (en-tête, accroche, bilan, événements, rejouer, mention, signature) ont des boîtes englobantes **deux à deux disjointes**, toutes dans la carte, à l'intérieur des marges (72 px sur les côtés, 34 px en bas) et, en vertical, hors des zones masquées du §7.1. Aucun texte ne déborde de son bloc ; chaque événement tient sur une ligne. La mise en page est **en flux** : le pied suit le contenu, il n'est jamais posé en position absolue. **Test de `qa`** au rendu (J1-DIF-3) : boîtes englobantes disjointes sur le modèle de la carte, pour chaque état du §8 et pour une carte aux contenus maximaux, sur Chromium, Firefox et WebKit. Contrôle des maquettes : `maquettes/verifier-boites.mjs` et `maquettes/30-carte-de-fin-limites.html` |
 
 ## 3. Hiérarchie de l'information
 
@@ -53,8 +55,8 @@ qui veut rejouer.
 
 | Niveau | Élément | Temps de lecture | Taille (sur 1 080 px) | Contenu |
 | --- | --- | --- | --- | --- |
-| N1 | **Phrase d'accroche** | 1 s | 64 px en carré, 76 px en vertical | 60 caractères au plus, tirée des fragments (§6) |
-| N2 | **Contexte**, dans le bandeau d'en-tête | 1 s | 30 à 34 px | « ⟨Nom du jeu⟩ » à gauche ; « Budget 2028 · juin 2027 → mai 2028 » à droite ; sur une défaite : « Fin de partie : ⟨mois⟩ » |
+| N1 | **Phrase d'accroche** | 1 s | 64 px en carré, 76 px en vertical ; second palier 48 px et 62 px | 60 caractères au plus, tirée des fragments (§6) |
+| N2 | **Contexte**, dans le bandeau d'en-tête | 1 s | 30 à 34 px, sur une ligne | « ⟨Nom du jeu⟩ » à gauche ; « Budget 2028 · juin 2027 → mai 2028 » à droite ; sur une défaite : « Fin de partie : ⟨mois⟩ » ; 40 caractères au plus (« Modèle modifié · fin en septembre 2027 » est le plus long) |
 | N3 | **Bilan chiffré** | 5 s | valeurs 52 px, libellés 30 px | 4 indicateurs publiés et leur variation en un an (§4) |
 | N4 | **Événements marquants** | 5 s | 31 px | 2 ou 3 lignes « ⟨mois⟩ ⟨événement⟩ », une ligne chacune, dans l'ordre chronologique (§5) |
 | N5 | **Rejouer** | 30 s | 30 px, code en chasse fixe | « Rejouez ce monde : ⟨domaine⟩ · code ⟨code de partie⟩ » |
@@ -71,7 +73,10 @@ Règles de mise en page communes aux deux formats :
   360 px. Réservée à la mention ; tout le reste fait au moins 28 px.
 - Marges de 72 px ; en vertical, zones sûres du §7.1.
 - **Polices embarquées** (ADR 0010, point 2.3) : boîtes de texte fixes, longueur maximale de chaque fragment
-  contrôlée par le schéma du contenu dans `make check`. L'accroche tient sur 2 lignes en carré, 3 en vertical. Un
+  contrôlée par le schéma du contenu dans `make check`. L'accroche tient sur 2 lignes en carré et 3 en vertical au
+  premier palier (64 et 76 px) ; si elle ne tient pas, l'interface prend le **second palier** (48 et 62 px), qui
+  permet une ligne de plus, puis, en dernier recours, la variante courte (§6.4). Le palier se choisit par mesure avec
+  la police embarquée, jamais d'après le navigateur. Un
   événement tient sur une ligne, sinon l'interface prend son **libellé court** (« Démission de la ministre » au lieu
   de « Démission de la ministre des Comptes publics »). La coupure par points de suspension n'est qu'un dernier
   recours, que les longueurs contrôlées doivent rendre inutile.
@@ -95,8 +100,8 @@ question Q1) :
 - **Valeur publiée au dernier trimestre publié** (1er trimestre 2028 pour une partie complète), et **variation
   depuis le dernier trimestre publié au lancement** (1er trimestre 2027), lue dans `publications.historique_initial`.
   Les deux sont publiques : rien du monde caché.
-- **Ligne d'en-tête du bloc**, toujours présente : « ● publié au ⟨1er trimestre 2028⟩ · variation depuis le
-  ⟨1er trimestre 2027⟩ ». Elle porte l'état « publié » et les dates pour toutes les valeurs du bloc, comme l'en-tête
+- **Ligne d'en-tête du bloc**, toujours présente : « ● publié au ⟨1er trim. 2028⟩ · variation depuis le
+  ⟨1er trim. 2027⟩ » (abrégé dans l'image pour tenir en une ligne ; en toutes lettres dans le texte alternatif). Elle porte l'état « publié » et les dates pour toutes les valeurs du bloc, comme l'en-tête
   d'un tableau (`j1-chiffres.md` §2).
 - **Ce que la variation ne dit pas** : elle mêle l'effet des mesures et celui du monde. La carte ne l'attribue pas
   au joueur ; aucune accroche ne dit « grâce à » ou « à cause de ». Seul l'écran de bilan, qui ne circule pas,
@@ -417,13 +422,13 @@ Dépendances : faits publics dans `VueJoueur` (§13), `BILAN_V1` (directeur de j
 | --- | --- |
 | `directeur-jeu` | Valider les 4 indicateurs de la carte et `BILAN_V1` (§4), la table des priorités (§5.1), l'ordre de l'écran de fin (§7.2) |
 | `narrative-designer` | Écrire `content/textes/fin_carte.yaml` selon §5.1, §6 et §10.4 (environ 80 fragments, paires de même registre) |
-| `neutralite` | Relire R-C1 à R-C8, les 4 indicateurs, la table des priorités et chaque paire de fragments, **ensemble** ; confirmer que la famille reste hors de la carte (Q2) |
+| `neutralite` | Relire R-C1 à R-C9, les 4 indicateurs, la table des priorités et chaque paire de fragments, **ensemble** ; confirmer que la famille reste hors de la carte (Q2) |
 | `architecte` | Liste de **faits publics datés** dans `VueJoueur` (censure, démission, grève, crise, sort du budget, événements à choix), sans quoi le §5.1 n'a pas d'entrée permise ; schéma de `fin_carte.yaml` avec ses longueurs maximales ; ajouts à `moyen` (§11) ; dire si les prévisions peuvent entrer dans la liste fermée pour `publication_hors_bande` (recommandation : plus tard) |
 | `dev-interface` | Réalisation (§12) ; tests : même modèle de carte pour un même journal sur Chromium, Firefox et WebKit, paires miroirs, aucune clé de famille ou de levier lue par `partage/` |
 | `game-designer-equilibrage` | Seuils de `variation_extreme` et des accroches de variation, mêmes dans les deux sens |
 | `designer-evenements` | Champs `priorite_carte` et `famille_carte` dans chaque événement à choix de la démo |
 | `directeur-artistique` | Habillage dans les jetons, polices embarquées (ADR 0010, point 2.3) |
-| `qa` | Une partie rejouée produit le même modèle de carte ; le lien de défi ouvre la bonne version ; aucun contenu d'URL à l'écran |
+| `qa` | Test R-C9 (boîtes englobantes disjointes, dans les marges et les zones sûres, pour chaque état et pour les contenus maximaux) ; une partie rejouée produit le même modèle de carte ; le lien de défi ouvre la bonne version ; aucun contenu d'URL à l'écran |
 
 ## 14. Questions
 
