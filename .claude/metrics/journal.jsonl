@@ -95,3 +95,6 @@
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-ADR-REPORT", "agent": "architecte", "version": "1", "modele": "opus", "domaine": "architecture", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-N4", "agent": "neutralite", "version": "1", "modele": "opus", "domaine": "conseil", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-Q2", "agent": "qa", "version": "1", "modele": "opus", "domaine": "qualite", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-VS3", "agent": "verificateur-sources", "version": "1", "modele": "opus", "domaine": "sources", "essais": 1, "verdict": "approuve"}
+{"type": "defaut", "date": "2026-12-14", "jalon": 1, "tache": "J1-B1d", "agent": "politologue", "trouve_par": "verificateur-sources", "description": "POL-001 : BALCH_term décrit comme variation sur le mandat (fenêtre fixe −1/−2 contre −3/−4) et unités dites identiques alors que GDPPC_gr est une croissance annuelle moyenne"}
+{"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-B6b", "agent": "narrative-designer", "version": "1", "modele": "opus", "domaine": "narration", "essais": 1, "verdict": "approuve"}
