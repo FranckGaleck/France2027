@@ -1194,3 +1194,150 @@
     ans) et p. 3 (AOD de 61 ans et 7 mois pour la génération 1954) ; dubois-koubi-2016, p. 28 (génération 1951, second semestre, traitée jusqu''à 60 ans et 4 mois).'
   auteurs: République française
   annee: 2010
+- id: brown-imai-vieider-camerer-2024
+  titre: Meta-analysis of Empirical Estimates of Loss Aversion
+  url: https://www.aeaweb.org/doi/10.1257/jel.20221698
+  type: article
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Journal of Economic Literature 62(2), juin 2024, p. 485-516. Résumé lu par politologue le 2026-12-14 (tâche J1-B1) sur la page de l''AEA : 607 estimations tirées de 150 articles (1992-2017), coefficient
+    moyen d''aversion à la perte 1,955, intervalle à 95 % [1,820 ; 2,102]. Texte intégral non ouvert ; page et tableau à confirmer par verificateur-sources. Cité par POL-001 (politique.opinion.aversion_perte).'
+  auteurs: Brown, Imai, Vieider, Camerer
+  annee: 2024
+- id: tversky-kahneman-1992
+  titre: 'Advances in Prospect Theory: Cumulative Representation of Uncertainty'
+  url: https://doi.org/10.1007/BF00122574
+  type: article
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Journal of Risk and Uncertainty 5(4). Non ouvert par politologue (tâche J1-B1) ; valeur de 2,25 pour le coefficient d''aversion à la perte, à relever avec sa page. Cité par POL-001.'
+  auteurs: Tversky, Kahneman
+  annee: 1992
+- id: healy-lenz-2014
+  titre: 'Substituting the End for the Whole: Why Voters Respond Primarily to the Election-Year Economy'
+  url: https://doi.org/10.1111/ajps.12053
+  type: article
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'American Journal of Political Science 58(1), p. 31-47. Non ouvert par politologue (tâche J1-B1) ; repéré par ses notices bibliographiques. Appui qualitatif de l''horizon h (POL-001) : les électeurs jugent
+    sur la fin de période.'
+  auteurs: Healy, Lenz
+  annee: 2014
+- id: soroka-2006-jop
+  titre: 'Good News and Bad News: Asymmetric Responses to Economic Information'
+  url: https://doi.org/10.1111/j.1468-2508.2006.00413.x
+  type: article
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'The Journal of Politics 68(2). Non ouvert par politologue (tâche J1-B1). Appui qualitatif du transfert de l''aversion à la perte à l''opinion politique (POL-001, Limites).'
+  auteurs: Soroka
+  annee: 2006
+- id: an-effectifs-groupes-17e-legislature
+  titre: Assemblée nationale, XVIIe législature, effectif des groupes politiques
+  url: https://www2.assemblee-nationale.fr/instances/liste/groupes_politiques/effectif
+  type: donnees
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Page lue par politologue le 2026-12-14 (tâche J1-B1), sans date de mise à jour affichée : 11 groupes, 516 membres et 46 apparentés (562), 12 non-inscrits, 574 sièges pourvus sur 577. Page vivante : à
+    archiver avec sa date et son empreinte par data-engineer. Les noms des groupes n''entrent pas dans le contenu du jeu (POL-003) ; le regroupement par famille est dans la table de correspondance de pipeline/.'
+  auteurs: Assemblée nationale
+  annee: 2026
+- id: sainte-marie-2020-rpp
+  titre: Charles de Gaulle et l'opinion publique
+  url: https://www.revuepolitique.fr/?p=13817
+  type: article
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Revue politique et parlementaire, 6 juillet 2020. Lu par politologue le 2026-12-14 (tâche J1-B1) : d''après l''Ifop, tout président nouvellement élu dépasse 50 % de satisfaits sauf en 1974 ; 67 % de satisfaits
+    en décembre 1958 ; de 64 % (janvier 1963) à 42 % (mars 1963) pendant la grève des mineurs ; des présidents impopulaires « parfois quelques mois seulement après leur élection ». Cité par POL-002 et POL-004.'
+  auteurs: Sainte-Marie
+  annee: 2020
+- id: ifop-indices-popularite-2025-10
+  titre: Ifop, indices de popularité, octobre 2025
+  url: https://www.ifop.com/wp-content/uploads/2025/10/121309-indices-de-popularite-octobre-2025.pdf
+  type: donnees
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Non ouvert par politologue (tâche J1-B1 ; certificat du site refusé par l''outil de lecture). Baromètre mensuel de popularité de l''exécutif : à relever par verificateur-sources la taille de l''échantillon
+    et les niveaux de milieu de mandat de la série (POL-002). Aucune donnée d''institut ni nom de personne réelle n''entre dans le contenu du jeu.'
+  auteurs: Ifop
+  annee: 2025
+- id: info-gouv-moratoire-carburants-2018
+  titre: Le Premier ministre annonce un moratoire sur plusieurs mesures fiscales
+  url: https://www.info.gouv.fr/actualite/le-premier-ministre-annonce-un-moratoire-sur-plusieurs-mesures-fiscales
+  type: presse
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Non ouvert par politologue (tâche J1-B1) ; repéré par recherche. Moratoire du 4 décembre 2018 sur la hausse de la taxe carbone et la convergence diesel-essence. Épisode de K3, section A (POL-004).'
+  auteurs: Gouvernement
+  annee: 2018
+- id: senat-r13-543-ecotaxe-synthese
+  titre: Commission d'enquête sur le contrat de l'écotaxe poids lourds, note de synthèse (rapport n° 543, 2013-2014)
+  url: https://www.senat.fr/rap/r13-543-1/r13-543-1-syn.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Non ouvert par politologue (tâche J1-B1) ; repéré par recherche. Date de la suspension de l''écotaxe à confirmer (annonce du 9 octobre ou décision du 29 octobre 2013 selon les documents du Sénat). Épisode de
+    K3, section A (POL-004).'
+  auteurs: Sénat
+  annee: 2014
+- id: info-gouv-mesures-agricoles-2024
+  titre: Des mesures d'urgence en faveur du monde agricole
+  url: https://www.info.gouv.fr/actualite/des-mesures-en-faveur-du-monde-agricole
+  type: presse
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Non ouvert par politologue (tâche J1-B1) ; repéré par recherche. Annonces du 26 janvier 2024, dont la suppression de la hausse de la fiscalité du gazole non routier agricole. Épisode de K3, section A
+    (POL-004).'
+  auteurs: Gouvernement
+  annee: 2024
+- id: eurofound-cpe-2006
+  titre: Repeal of new employment contract for young people
+  url: https://www.eurofound.europa.eu/en/publications/all/repeal-new-employment-contract-young-people
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Non ouvert par politologue (tâche J1-B1) ; repéré par recherche. Abrogation de l''article créant le contrat première embauche (avril 2006). Épisode de K3, section B (POL-004).'
+  auteurs: Eurofound
+  annee: 2006
+- id: dares-conflits-1995
+  titre: Les conflits du travail en 1995, un niveau élevé
+  url: https://www.dares.travail-emploi.gouv.fr/sites/default/files/68c21611e9db58dd2fb258a318ad59fb/Dares_Les%20conflits%20du%20travail%20en%201995%20-%20un%20niveau%20%C3%A9lev%C3%A9.pdf
+  type: rapport
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Non ouvert par politologue (tâche J1-B1) ; repéré par recherche. Journées individuelles non travaillées de 1995 et comparaison à la moyenne 1982-1994. Épisode de K3, section B (POL-004).'
+  auteurs: Dares
+  annee: 1996
+- id: vie-publique-greves-2023
+  titre: 'Grèves 2023 : la réforme des retraites premier motif de contestation'
+  url: https://www.vie-publique.fr/en-bref/297208-greves-2023-la-reforme-des-retraites-premier-motif-de-contestation
+  type: presse
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Page tentée par politologue le 2026-12-14 (tâche J1-B1), contenu non rendu par l''outil ; non lue. Journées individuelles non travaillées pour 1 000 salariés en 2023 (d''après la Dares), à relever.
+    Épisode de K3, section B (POL-004).'
+  auteurs: Vie publique (DILA)
+  annee: 2025
+- id: dares-jint-depuis-2005
+  titre: Les journées individuelles non travaillées (JINT) depuis 2005 (annuelles)
+  url: https://www.data.gouv.fr/datasets/les-journees-individuelles-non-travaillees-jint-depuis-2005-annuelles
+  type: donnees
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  note: 'Non ouvert par politologue (tâche J1-B1) ; repéré par recherche. Série annuelle des journées de grève, ordre de grandeur des effets de K3 sur la production (fiches MAC- de la phase C, POL-004).'
+  auteurs: Dares
