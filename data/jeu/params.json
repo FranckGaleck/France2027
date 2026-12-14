@@ -1,0 +1,1337 @@
+{
+ "format": "france2027.params",
+ "version_format": 1,
+ "parametres": [
+  {
+   "id": "comportement.eri.ensemble",
+   "libelle": "Élasticité du revenu imposable au taux de rétention, ensemble des ménages",
+   "unite": "sans_dimension",
+   "centrale": 0.02,
+   "basse": 0.0,
+   "haute": 0.1,
+   "distribution": "triangulaire",
+   "domaine_validite": "variations de taux marginal de quelques points",
+   "statut": "a_verifier",
+   "sources": [
+    {
+     "id": "cabannes-houdre-landais-2014"
+    }
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.",
+   "nature": "monde",
+   "fichier": "registre/elasticites_initiales.yaml"
+  },
+  {
+   "id": "comportement.eri.top1",
+   "libelle": "Élasticité du revenu imposable au taux de rétention, 1 % le plus aisé",
+   "unite": "sans_dimension",
+   "centrale": 0.25,
+   "basse": 0.1,
+   "haute": 0.5,
+   "distribution": "triangulaire",
+   "domaine_validite": "variations de taux marginal de quelques points",
+   "statut": "a_verifier",
+   "sources": [
+    {
+     "id": "cabannes-houdre-landais-2014"
+    },
+    {
+     "id": "sicsic-2023-ofce"
+    }
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.",
+   "nature": "monde",
+   "fichier": "registre/elasticites_initiales.yaml"
+  },
+  {
+   "id": "fiscal.ir.abattement_age.montant_1",
+   "libelle": "Abattement des personnes âgées, montant plein par personne éligible",
+   "unite": "euros",
+   "centrale": 2796,
+   "basse": 2796,
+   "haute": 2796,
+   "distribution": "fixe",
+   "domaine_validite": "Par déclarant âgé de plus de 65 ans (doublé si les deux le sont) ; pas : euros entiers (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dgfip-brochure-ir-2026-aide-memoire",
+     "page": "p. 61, rubrique « Abattement sur le revenu global des personnes âgées ou invalides », colonne 2024"
+    },
+    {
+     "id": "dgfip-brochure-ir-2025-calcul",
+     "page": "p. 360, abattements"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : cgi-art-157-bis (1er et 2e alinéas).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.abattement_age.montant_2",
+   "libelle": "Abattement des personnes âgées, demi-montant par personne éligible",
+   "unite": "euros",
+   "centrale": 1398,
+   "basse": 1398,
+   "haute": 1398,
+   "distribution": "fixe",
+   "domaine_validite": "Par déclarant âgé de plus de 65 ans (doublé si les deux le sont) ; pas : euros entiers (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dgfip-brochure-ir-2026-aide-memoire",
+     "page": "p. 61, rubrique « Abattement sur le revenu global des personnes âgées ou invalides », colonne 2024"
+    },
+    {
+     "id": "dgfip-brochure-ir-2025-calcul",
+     "page": "p. 360, abattements"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : cgi-art-157-bis (1er et 2e alinéas).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.abattement_age.seuil_1",
+   "libelle": "Abattement des personnes âgées, revenu net global maximal ouvrant droit au montant plein",
+   "unite": "euros",
+   "centrale": 17510,
+   "basse": 17510,
+   "haute": 17510,
+   "distribution": "fixe",
+   "domaine_validite": "Revenu net global du foyer ; pas : euros entiers (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dgfip-brochure-ir-2026-aide-memoire",
+     "page": "p. 61, rubrique « Abattement sur le revenu global des personnes âgées ou invalides », colonne 2024"
+    },
+    {
+     "id": "dgfip-brochure-ir-2025-calcul",
+     "page": "p. 360, abattements"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : cgi-art-157-bis (1er et 2e alinéas).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.abattement_age.seuil_2",
+   "libelle": "Abattement des personnes âgées, revenu net global maximal ouvrant droit au demi-montant",
+   "unite": "euros",
+   "centrale": 28170,
+   "basse": 28170,
+   "haute": 28170,
+   "distribution": "fixe",
+   "domaine_validite": "Revenu net global du foyer ; pas : euros entiers (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dgfip-brochure-ir-2026-aide-memoire",
+     "page": "p. 61, rubrique « Abattement sur le revenu global des personnes âgées ou invalides », colonne 2024"
+    },
+    {
+     "id": "dgfip-brochure-ir-2025-calcul",
+     "page": "p. 360, abattements"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : cgi-art-157-bis (1er et 2e alinéas).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.abattement_pensions.minimum",
+   "libelle": "Abattement de 10 % sur les pensions, minimum par pensionné",
+   "unite": "euros",
+   "centrale": 450,
+   "basse": 450,
+   "haute": 450,
+   "distribution": "fixe",
+   "domaine_validite": "Par pensionné ; l'abattement ne dépasse pas la pension ; pas : euros entiers (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dgfip-brochure-ir-2026-aide-memoire",
+     "page": "p. 52, rubrique « Traitements, salaires … pensions », abattement de 10 % sur les pensions, colonne 2024"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : cgi-art-158 (5-a, 2e et 3e alinéas).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.abattement_pensions.plafond",
+   "libelle": "Abattement de 10 % sur les pensions, plafond par foyer",
+   "unite": "euros",
+   "centrale": 4399,
+   "basse": 4399,
+   "haute": 4399,
+   "distribution": "fixe",
+   "domaine_validite": "Total des abattements sur pensions du foyer ; pas : euros entiers (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dgfip-brochure-ir-2026-aide-memoire",
+     "page": "p. 52, rubrique « Traitements, salaires … pensions », abattement de 10 % sur les pensions, colonne 2024"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : cgi-art-158 (5-a, 2e et 3e alinéas).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.abattement_pensions.taux",
+   "libelle": "Abattement sur les pensions et retraites, taux",
+   "unite": "part",
+   "centrale": 0.1,
+   "basse": 0.1,
+   "haute": 0.1,
+   "distribution": "fixe",
+   "domaine_validite": "Pensions et retraites de chaque pensionné ; pas : multiple de 0,0001 (un centième de point) (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dgfip-brochure-ir-2026-aide-memoire",
+     "page": "p. 52, rubrique « Traitements, salaires … pensions », abattement de 10 % sur les pensions, colonne 2024"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : cgi-art-158 (5-a, 2e et 3e alinéas).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.abattement_salaires.minimum",
+   "libelle": "Déduction forfaitaire de 10 % sur les salaires, minimum par personne",
+   "unite": "euros",
+   "centrale": 504,
+   "basse": 504,
+   "haute": 504,
+   "distribution": "fixe",
+   "domaine_validite": "Par personne ; la déduction ne dépasse pas le salaire ; pas : euros entiers (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "bofip-boi-bareme-000035",
+     "page": "§ 70, tableau, colonne 2024"
+    },
+    {
+     "id": "dgfip-brochure-ir-2026-aide-memoire",
+     "page": "p. 52, rubrique « Traitements, salaires … », déduction forfaitaire de 10 %, colonne 2024"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : cgi-art-83 (3°).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.abattement_salaires.plafond",
+   "libelle": "Déduction forfaitaire de 10 % sur les salaires, plafond par personne",
+   "unite": "euros",
+   "centrale": 14426,
+   "basse": 14426,
+   "haute": 14426,
+   "distribution": "fixe",
+   "domaine_validite": "Par personne ; pas : euros entiers (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "bofip-boi-bareme-000035",
+     "page": "§ 70, tableau, colonne 2024"
+    },
+    {
+     "id": "dgfip-brochure-ir-2026-aide-memoire",
+     "page": "p. 52, rubrique « Traitements, salaires … », déduction forfaitaire de 10 %, colonne 2024"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : cgi-art-83 (3°).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.abattement_salaires.taux",
+   "libelle": "Déduction forfaitaire pour frais professionnels sur les traitements et salaires, taux",
+   "unite": "part",
+   "centrale": 0.1,
+   "basse": 0.1,
+   "haute": 0.1,
+   "distribution": "fixe",
+   "domaine_validite": "Traitements et salaires de chaque déclarant n'ayant pas opté pour les frais réels ; pas : multiple de 0,0001 (un centième de point) (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "bofip-boi-bareme-000035",
+     "page": "§ 70, tableau, colonne 2024"
+    },
+    {
+     "id": "dgfip-brochure-ir-2026-aide-memoire",
+     "page": "p. 52, rubrique « Traitements, salaires … », déduction forfaitaire de 10 %, colonne 2024"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : cgi-art-83 (3°).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.bareme.tranche_1.seuil",
+   "libelle": "Barème de l'IR, borne inférieure de la tranche 1 (revenu imposable par part)",
+   "unite": "euros",
+   "centrale": 0,
+   "basse": 0,
+   "haute": 0,
+   "distribution": "fixe",
+   "domaine_validite": "Revenu imposable par part ≥ 0 ; bornes strictement croissantes, tranche_1.seuil = 0 ; pas : euros entiers (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dgfip-brochure-ir-2025-calcul",
+     "page": "p. 361, tableau 5 (tranche à 0 % de 0 à 11 497 €)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Borne structurelle : la première tranche commence à 0 €. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : cgi-art-197 (I-1).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.bareme.tranche_1.taux",
+   "libelle": "Barème de l'IR, taux marginal de la tranche 1",
+   "unite": "part",
+   "centrale": 0.0,
+   "basse": 0.0,
+   "haute": 0.0,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; appliqué à la fraction du revenu par part comprise entre la borne de la tranche et celle de la suivante ; pas : multiple de 0,0001 (un centième de point) (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "bofip-boi-ir-liq-20-10-2025",
+     "page": "§ 40, barème applicable aux revenus de 2024"
+    },
+    {
+     "id": "dgfip-brochure-ir-2025-calcul",
+     "page": "p. 361, tableau 5 (calcul de l'impôt)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : lfi-2025-art-2 (art. 2, I-A et I-B (indexation de 1,8 %)) ; cgi-art-197 (I-1).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.bareme.tranche_2.seuil",
+   "libelle": "Barème de l'IR, borne inférieure de la tranche 2 (revenu imposable par part)",
+   "unite": "euros",
+   "centrale": 11497,
+   "basse": 11497,
+   "haute": 11497,
+   "distribution": "fixe",
+   "domaine_validite": "Revenu imposable par part ≥ 0 ; bornes strictement croissantes, tranche_1.seuil = 0 ; pas : euros entiers (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "bofip-boi-ir-liq-20-10-2025",
+     "page": "§ 40, barème applicable aux revenus de 2024"
+    },
+    {
+     "id": "dgfip-brochure-ir-2025-calcul",
+     "page": "p. 361, tableau 5 (calcul de l'impôt)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : lfi-2025-art-2 (art. 2, I-A et I-B (indexation de 1,8 %)) ; cgi-art-197 (I-1).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.bareme.tranche_2.taux",
+   "libelle": "Barème de l'IR, taux marginal de la tranche 2",
+   "unite": "part",
+   "centrale": 0.11,
+   "basse": 0.11,
+   "haute": 0.11,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; appliqué à la fraction du revenu par part comprise entre la borne de la tranche et celle de la suivante ; pas : multiple de 0,0001 (un centième de point) (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "bofip-boi-ir-liq-20-10-2025",
+     "page": "§ 40, barème applicable aux revenus de 2024"
+    },
+    {
+     "id": "dgfip-brochure-ir-2025-calcul",
+     "page": "p. 361, tableau 5 (calcul de l'impôt)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : lfi-2025-art-2 (art. 2, I-A et I-B (indexation de 1,8 %)) ; cgi-art-197 (I-1).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.bareme.tranche_3.seuil",
+   "libelle": "Barème de l'IR, borne inférieure de la tranche 3 (revenu imposable par part)",
+   "unite": "euros",
+   "centrale": 29315,
+   "basse": 29315,
+   "haute": 29315,
+   "distribution": "fixe",
+   "domaine_validite": "Revenu imposable par part ≥ 0 ; bornes strictement croissantes, tranche_1.seuil = 0 ; pas : euros entiers (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "bofip-boi-ir-liq-20-10-2025",
+     "page": "§ 40, barème applicable aux revenus de 2024"
+    },
+    {
+     "id": "dgfip-brochure-ir-2025-calcul",
+     "page": "p. 361, tableau 5 (calcul de l'impôt)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : lfi-2025-art-2 (art. 2, I-A et I-B (indexation de 1,8 %)) ; cgi-art-197 (I-1).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.bareme.tranche_3.taux",
+   "libelle": "Barème de l'IR, taux marginal de la tranche 3",
+   "unite": "part",
+   "centrale": 0.3,
+   "basse": 0.3,
+   "haute": 0.3,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; appliqué à la fraction du revenu par part comprise entre la borne de la tranche et celle de la suivante ; pas : multiple de 0,0001 (un centième de point) (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "bofip-boi-ir-liq-20-10-2025",
+     "page": "§ 40, barème applicable aux revenus de 2024"
+    },
+    {
+     "id": "dgfip-brochure-ir-2025-calcul",
+     "page": "p. 361, tableau 5 (calcul de l'impôt)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : lfi-2025-art-2 (art. 2, I-A et I-B (indexation de 1,8 %)) ; cgi-art-197 (I-1).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.bareme.tranche_4.seuil",
+   "libelle": "Barème de l'IR, borne inférieure de la tranche 4 (revenu imposable par part)",
+   "unite": "euros",
+   "centrale": 83823,
+   "basse": 83823,
+   "haute": 83823,
+   "distribution": "fixe",
+   "domaine_validite": "Revenu imposable par part ≥ 0 ; bornes strictement croissantes, tranche_1.seuil = 0 ; pas : euros entiers (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "bofip-boi-ir-liq-20-10-2025",
+     "page": "§ 40, barème applicable aux revenus de 2024"
+    },
+    {
+     "id": "dgfip-brochure-ir-2025-calcul",
+     "page": "p. 361, tableau 5 (calcul de l'impôt)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : lfi-2025-art-2 (art. 2, I-A et I-B (indexation de 1,8 %)) ; cgi-art-197 (I-1).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.bareme.tranche_4.taux",
+   "libelle": "Barème de l'IR, taux marginal de la tranche 4",
+   "unite": "part",
+   "centrale": 0.41,
+   "basse": 0.41,
+   "haute": 0.41,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; appliqué à la fraction du revenu par part comprise entre la borne de la tranche et celle de la suivante ; pas : multiple de 0,0001 (un centième de point) (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "bofip-boi-ir-liq-20-10-2025",
+     "page": "§ 40, barème applicable aux revenus de 2024"
+    },
+    {
+     "id": "dgfip-brochure-ir-2025-calcul",
+     "page": "p. 361, tableau 5 (calcul de l'impôt)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : lfi-2025-art-2 (art. 2, I-A et I-B (indexation de 1,8 %)) ; cgi-art-197 (I-1).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.bareme.tranche_5.seuil",
+   "libelle": "Barème de l'IR, borne inférieure de la tranche 5 (revenu imposable par part)",
+   "unite": "euros",
+   "centrale": 180294,
+   "basse": 180294,
+   "haute": 180294,
+   "distribution": "fixe",
+   "domaine_validite": "Revenu imposable par part ≥ 0 ; bornes strictement croissantes, tranche_1.seuil = 0 ; pas : euros entiers (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "bofip-boi-ir-liq-20-10-2025",
+     "page": "§ 40, barème applicable aux revenus de 2024"
+    },
+    {
+     "id": "dgfip-brochure-ir-2025-calcul",
+     "page": "p. 361, tableau 5 (calcul de l'impôt)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : lfi-2025-art-2 (art. 2, I-A et I-B (indexation de 1,8 %)) ; cgi-art-197 (I-1).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.bareme.tranche_5.taux",
+   "libelle": "Barème de l'IR, taux marginal de la tranche 5",
+   "unite": "part",
+   "centrale": 0.45,
+   "basse": 0.45,
+   "haute": 0.45,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; appliqué à la fraction du revenu par part comprise entre la borne de la tranche et celle de la suivante ; pas : multiple de 0,0001 (un centième de point) (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "bofip-boi-ir-liq-20-10-2025",
+     "page": "§ 40, barème applicable aux revenus de 2024"
+    },
+    {
+     "id": "dgfip-brochure-ir-2025-calcul",
+     "page": "p. 361, tableau 5 (calcul de l'impôt)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : lfi-2025-art-2 (art. 2, I-A et I-B (indexation de 1,8 %)) ; cgi-art-197 (I-1).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.decote.plafond_couple",
+   "libelle": "Décote, montant forfaitaire des couples soumis à imposition commune",
+   "unite": "euros",
+   "centrale": 1470,
+   "basse": 1470,
+   "haute": 1470,
+   "distribution": "fixe",
+   "domaine_validite": "Impôt après plafonnement et réfaction outre-mer inférieur à plafond / taux ; pas : euros entiers (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dgfip-brochure-ir-2026-aide-memoire",
+     "page": "p. 61, rubrique « Cotisation d'impôt », note 68 (revenus 2024)"
+    },
+    {
+     "id": "dgfip-brochure-ir-2025-calcul",
+     "page": "p. 361, décote"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : cgi-art-197 (I-4).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.decote.plafond_personne_seule",
+   "libelle": "Décote, montant forfaitaire des personnes seules (célibataires, divorcées, veuves)",
+   "unite": "euros",
+   "centrale": 889,
+   "basse": 889,
+   "haute": 889,
+   "distribution": "fixe",
+   "domaine_validite": "Impôt après plafonnement et réfaction outre-mer inférieur à plafond / taux ; pas : euros entiers (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dgfip-brochure-ir-2026-aide-memoire",
+     "page": "p. 61, rubrique « Cotisation d'impôt », note 68 (revenus 2024)"
+    },
+    {
+     "id": "dgfip-brochure-ir-2025-calcul",
+     "page": "p. 361, décote"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : cgi-art-197 (I-4).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.decote.taux",
+   "libelle": "Décote, fraction de l'impôt retranchée du montant forfaitaire",
+   "unite": "part",
+   "centrale": 0.4525,
+   "basse": 0.4525,
+   "haute": 0.4525,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point) (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dgfip-brochure-ir-2026-aide-memoire",
+     "page": "p. 61, rubrique « Cotisation d'impôt », note 68 (revenus 2024)"
+    },
+    {
+     "id": "dgfip-brochure-ir-2025-calcul",
+     "page": "p. 361, décote"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : cgi-art-197 (I-4).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.outre_mer.gmr.plafond",
+   "libelle": "Réfaction outre-mer, plafond pour la Guadeloupe, la Martinique et La Réunion",
+   "unite": "euros",
+   "centrale": 2450,
+   "basse": 2450,
+   "haute": 2450,
+   "distribution": "fixe",
+   "domaine_validite": "Foyers domiciliés en Guadeloupe, Martinique ou à La Réunion ; pas : euros entiers (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dgfip-brochure-ir-2026-aide-memoire",
+     "page": "p. 61, rubrique « Départements d'outre-mer : plafond de la réduction d'impôt », ligne 30 %, colonne 2024"
+    },
+    {
+     "id": "dgfip-brochure-ir-2025-calcul",
+     "page": "p. 362, contribuables domiciliés dans les DOM"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : cgi-art-197 (I-3).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.outre_mer.gmr.taux",
+   "libelle": "Réfaction outre-mer, taux pour la Guadeloupe, la Martinique et La Réunion",
+   "unite": "part",
+   "centrale": 0.3,
+   "basse": 0.3,
+   "haute": 0.3,
+   "distribution": "fixe",
+   "domaine_validite": "Foyers domiciliés en Guadeloupe, Martinique ou à La Réunion ; pas : multiple de 0,0001 (un centième de point) (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dgfip-brochure-ir-2026-aide-memoire",
+     "page": "p. 61, rubrique « Départements d'outre-mer : plafond de la réduction d'impôt », ligne 30 %, colonne 2024"
+    },
+    {
+     "id": "dgfip-brochure-ir-2025-calcul",
+     "page": "p. 362, contribuables domiciliés dans les DOM"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : cgi-art-197 (I-3).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.outre_mer.guyane_mayotte.plafond",
+   "libelle": "Réfaction outre-mer, plafond pour la Guyane et Mayotte",
+   "unite": "euros",
+   "centrale": 4050,
+   "basse": 4050,
+   "haute": 4050,
+   "distribution": "fixe",
+   "domaine_validite": "Foyers domiciliés en Guyane ou à Mayotte ; pas : euros entiers (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dgfip-brochure-ir-2026-aide-memoire",
+     "page": "p. 61, rubrique « Départements d'outre-mer : plafond de la réduction d'impôt », ligne 40 %, colonne 2024"
+    },
+    {
+     "id": "dgfip-brochure-ir-2025-calcul",
+     "page": "p. 362, contribuables domiciliés dans les DOM"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : cgi-art-197 (I-3).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.outre_mer.guyane_mayotte.taux",
+   "libelle": "Réfaction outre-mer, taux pour la Guyane et Mayotte",
+   "unite": "part",
+   "centrale": 0.4,
+   "basse": 0.4,
+   "haute": 0.4,
+   "distribution": "fixe",
+   "domaine_validite": "Foyers domiciliés en Guyane ou à Mayotte ; pas : multiple de 0,0001 (un centième de point) (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dgfip-brochure-ir-2026-aide-memoire",
+     "page": "p. 61, rubrique « Départements d'outre-mer : plafond de la réduction d'impôt », ligne 40 %, colonne 2024"
+    },
+    {
+     "id": "dgfip-brochure-ir-2025-calcul",
+     "page": "p. 362, contribuables domiciliés dans les DOM"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : cgi-art-197 (I-3).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.qf.majoration_ancien_parent_isole",
+   "libelle": "Quotient familial, demi-part des personnes seules ayant élevé seules un enfant pendant au moins cinq ans (case L)",
+   "unite": "parts_fiscales",
+   "centrale": 0.5,
+   "basse": 0.5,
+   "haute": 0.5,
+   "distribution": "fixe",
+   "domaine_validite": "Personnes seules sans personne à charge remplissant les conditions de la case L ; pas : multiple de 0,25 (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dgfip-brochure-ir-2025-calcul",
+     "page": "p. 359, tableau 1, renvoi 2 (cas particuliers)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : cgi-art-195 (1, a, b et e).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.qf.majoration_enfant_rang_1_2",
+   "libelle": "Quotient familial, majoration par enfant à charge pour chacun des deux premiers enfants",
+   "unite": "parts_fiscales",
+   "centrale": 0.5,
+   "basse": 0.5,
+   "haute": 0.5,
+   "distribution": "fixe",
+   "domaine_validite": "Enfants à charge exclusive ou principale (hors résidence alternée) ; pas : multiple de 0,25 (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dgfip-brochure-ir-2025-calcul",
+     "page": "p. 359, tableau 1 (nombre de parts selon la situation de famille)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : cgi-art-194 (I et II) ; cgi-art-195 (1).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.qf.majoration_enfant_rang_3_plus",
+   "libelle": "Quotient familial, majoration par enfant à charge à partir du troisième",
+   "unite": "parts_fiscales",
+   "centrale": 1,
+   "basse": 1,
+   "haute": 1,
+   "distribution": "fixe",
+   "domaine_validite": "Enfants à charge exclusive ou principale (hors résidence alternée) ; pas : multiple de 0,25 (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dgfip-brochure-ir-2025-calcul",
+     "page": "p. 359, tableau 1 (nombre de parts selon la situation de famille)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : cgi-art-194 (I et II) ; cgi-art-195 (1).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.qf.majoration_parent_isole",
+   "libelle": "Quotient familial, demi-part des personnes vivant seules qui assument seules la charge d'au moins un enfant (case T)",
+   "unite": "parts_fiscales",
+   "centrale": 0.5,
+   "basse": 0.5,
+   "haute": 0.5,
+   "distribution": "fixe",
+   "domaine_validite": "Célibataires, divorcés ou séparés vivant seuls avec au moins un enfant à charge ; pas : multiple de 0,25 (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dgfip-brochure-ir-2025-calcul",
+     "page": "p. 359, tableau 1, renvoi 6"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : cgi-art-194 (II).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.qf.parts_base_couple",
+   "libelle": "Quotient familial, parts de base d'un couple marié ou pacsé (et d'un veuf avec enfant à charge)",
+   "unite": "parts_fiscales",
+   "centrale": 2,
+   "basse": 2,
+   "haute": 2,
+   "distribution": "fixe",
+   "domaine_validite": "Couples soumis à imposition commune ; veufs ayant au moins un enfant à charge ; pas : multiple de 0,25 (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dgfip-brochure-ir-2025-calcul",
+     "page": "p. 359, tableau 1 (nombre de parts selon la situation de famille)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : cgi-art-194 (I et II) ; cgi-art-195 (1).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.qf.parts_base_personne_seule",
+   "libelle": "Quotient familial, parts de base d'une personne seule (célibataire, divorcée, séparée, veuve sans enfant à charge)",
+   "unite": "parts_fiscales",
+   "centrale": 1,
+   "basse": 1,
+   "haute": 1,
+   "distribution": "fixe",
+   "domaine_validite": "Foyers non soumis à imposition commune ; pas : multiple de 0,25 (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dgfip-brochure-ir-2025-calcul",
+     "page": "p. 359, tableau 1 (nombre de parts selon la situation de famille)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : cgi-art-194 (I et II) ; cgi-art-195 (1).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.qf.plafond_ancien_parent_isole",
+   "libelle": "Plafond de l'avantage procuré par la demi-part des personnes seules ayant élevé un enfant (case L)",
+   "unite": "euros",
+   "centrale": 1069,
+   "basse": 1069,
+   "haute": 1069,
+   "distribution": "fixe",
+   "domaine_validite": "Personnes seules relevant de la case L ; pas : euros entiers (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dgfip-brochure-ir-2026-aide-memoire",
+     "page": "p. 52, rubrique « Situation et charges de famille », ligne « demi-part supplémentaire … au moins 5 années », colonne 2024"
+    },
+    {
+     "id": "dgfip-brochure-ir-2025-calcul",
+     "page": "p. 360-361, plafonnement des effets du quotient familial"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : cgi-art-197 (I-2).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.qf.plafond_demi_part",
+   "libelle": "Plafond de l'avantage en impôt procuré par chaque demi-part excédant les parts de base",
+   "unite": "euros",
+   "centrale": 1791,
+   "basse": 1791,
+   "haute": 1791,
+   "distribution": "fixe",
+   "domaine_validite": "Avantage par demi-part ≥ 0 ; pas : euros entiers (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dgfip-brochure-ir-2026-aide-memoire",
+     "page": "p. 52, rubrique « Situation et charges de famille », ligne « par demi-part supplémentaire », colonne 2024"
+    },
+    {
+     "id": "dgfip-brochure-ir-2025-calcul",
+     "page": "p. 360-361, plafonnement des effets du quotient familial"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : cgi-art-197 (I-2).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.qf.plafond_parent_isole",
+   "libelle": "Plafond de l'avantage procuré par les deux premières demi-parts d'un parent isolé (case T)",
+   "unite": "euros",
+   "centrale": 4224,
+   "basse": 4224,
+   "haute": 4224,
+   "distribution": "fixe",
+   "domaine_validite": "Parents isolés (case T) ; pas : euros entiers (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dgfip-brochure-ir-2026-aide-memoire",
+     "page": "p. 52, rubrique « Situation et charges de famille », ligne « deux premières demi-parts … vivant seules », colonne 2024"
+    },
+    {
+     "id": "dgfip-brochure-ir-2025-calcul",
+     "page": "p. 360-361, plafonnement des effets du quotient familial"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : cgi-art-197 (I-2).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "fiscal.ir.qf.reduction_complementaire_veuf",
+   "libelle": "Réduction d'impôt complémentaire maximale des veufs ayant au moins un enfant à charge en cas de plafonnement",
+   "unite": "euros",
+   "centrale": 1993,
+   "basse": 1993,
+   "haute": 1993,
+   "distribution": "fixe",
+   "domaine_validite": "Veufs ayant au moins un enfant à charge dont l'impôt est plafonné ; pas : euros entiers (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dgfip-brochure-ir-2026-aide-memoire",
+     "page": "p. 52, rubrique « Situation et charges de famille », ligne « réduction d'impôt complémentaire … veufs », colonne 2024"
+    },
+    {
+     "id": "dgfip-brochure-ir-2025-calcul",
+     "page": "p. 360-361, plafonnement des effets du quotient familial"
+    }
+   ],
+   "mecanismes": [
+    "FIS-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-13",
+   "note": "Valeur légale du millésime 2024 (revenus 2024, barème de la loi de finances pour 2025), proposée par eco-fiscalite (fiche FIS-001) ; valeur vérifiée par verificateur-sources le 2026-12-13 (docs/sources/verification-j0.md, section 2 : 37 valeurs sur 37 confirmées) et passée au statut source par econometre le 2026-12-13. Références légales retirées de sources tant qu'elles sont au statut a_verifier dans sources/registre.yaml (texte non ouvert sur Légifrance), à remettre dès leur vérification : cgi-art-197 (I-2).",
+   "fichier": "registre/fiscalite_ir.yaml"
+  },
+  {
+   "id": "ia.ptf.gain_10ans",
+   "libelle": "Gain de productivité globale des facteurs dû à l'IA sur 10 ans",
+   "unite": "part",
+   "centrale": 0.0066,
+   "basse": 0.0,
+   "haute": 0.07,
+   "distribution": "triangulaire",
+   "domaine_validite": "scénario bas à scénario haut, à affiner",
+   "statut": "a_verifier",
+   "sources": [
+    {
+     "id": "acemoglu-2025"
+    }
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.",
+   "nature": "monde",
+   "fichier": "registre/elasticites_initiales.yaml"
+  },
+  {
+   "id": "logement.aides.capture_loyers",
+   "libelle": "Part des aides au logement capturée par les loyers",
+   "unite": "part",
+   "centrale": 0.6,
+   "basse": 0.5,
+   "haute": 0.8,
+   "distribution": "triangulaire",
+   "domaine_validite": "parc locatif privé",
+   "statut": "a_verifier",
+   "sources": [
+    {
+     "id": "bdf-aides-logement"
+    }
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.",
+   "nature": "monde",
+   "fichier": "registre/elasticites_initiales.yaml"
+  },
+  {
+   "id": "logement.offre.elasticite_prix",
+   "libelle": "Élasticité-prix de l'offre de logements, moyenne France",
+   "unite": "sans_dimension",
+   "centrale": 0.5,
+   "basse": 0.3,
+   "haute": 1.5,
+   "distribution": "triangulaire",
+   "domaine_validite": "par zone d'emploi",
+   "statut": "a_verifier",
+   "sources": [
+    {
+     "id": "tresor-logement-elasticite"
+    }
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.",
+   "nature": "monde",
+   "fichier": "registre/elasticites_initiales.yaml"
+  },
+  {
+   "id": "logement.prix.elasticite_nombre",
+   "libelle": "Élasticité du prix des logements à leur nombre",
+   "unite": "sans_dimension",
+   "centrale": -1.5,
+   "basse": -2.0,
+   "haute": -0.4,
+   "distribution": "triangulaire",
+   "domaine_validite": "comparaisons entre zones françaises",
+   "statut": "a_verifier",
+   "sources": [
+    {
+     "id": "friggit-2021"
+    }
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.",
+   "nature": "monde",
+   "fichier": "registre/elasticites_initiales.yaml"
+  },
+  {
+   "id": "macro.multiplicateur.depense.an1",
+   "libelle": "Multiplicateur de dépense publique, première année, France",
+   "unite": "sans_dimension",
+   "centrale": 1.0,
+   "basse": 0.5,
+   "haute": 1.5,
+   "distribution": "triangulaire",
+   "domaine_validite": "pas de taux plancher, écart de production modéré",
+   "statut": "a_verifier",
+   "sources": [
+    {
+     "id": "mesange-2017"
+    }
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.",
+   "nature": "monde",
+   "fichier": "registre/elasticites_initiales.yaml"
+  },
+  {
+   "id": "mobilite.benefices.semi_elasticite",
+   "libelle": "Semi-élasticité des bénéfices déclarés au taux d'IS",
+   "unite": "par_point",
+   "centrale": 0.8,
+   "basse": 0.8,
+   "haute": 1.4,
+   "distribution": "triangulaire",
+   "domaine_validite": "filiales de multinationales",
+   "statut": "a_verifier",
+   "sources": [
+    {
+     "id": "heckemeyer-overesch-2017"
+    },
+    {
+     "id": "beer-demooij-liu-2018"
+    }
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.",
+   "nature": "monde",
+   "fichier": "registre/elasticites_initiales.yaml"
+  },
+  {
+   "id": "mobilite.hauts_revenus.etrangers",
+   "libelle": "Élasticité de migration des hauts revenus étrangers au taux net",
+   "unite": "sans_dimension",
+   "centrale": 1.7,
+   "basse": 1.5,
+   "haute": 2.0,
+   "distribution": "triangulaire",
+   "domaine_validite": "étrangers à hauts revenus, écart d'imposition moyen",
+   "statut": "a_verifier",
+   "sources": [
+    {
+     "id": "klss-2014"
+    }
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.",
+   "nature": "monde",
+   "fichier": "registre/elasticites_initiales.yaml"
+  },
+  {
+   "id": "mobilite.hauts_revenus.nationaux",
+   "libelle": "Élasticité de migration des hauts revenus nationaux au taux net",
+   "unite": "sans_dimension",
+   "centrale": 0.15,
+   "basse": 0.05,
+   "haute": 0.4,
+   "distribution": "triangulaire",
+   "domaine_validite": "résidents nationaux à hauts revenus",
+   "statut": "a_verifier",
+   "sources": [
+    {
+     "id": "klms-2020-jep"
+    }
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.",
+   "nature": "monde",
+   "fichier": "registre/elasticites_initiales.yaml"
+  },
+  {
+   "id": "mobilite.ide.semi_elasticite",
+   "libelle": "Semi-élasticité de l'investissement direct étranger au taux effectif",
+   "unite": "par_point",
+   "centrale": -2.5,
+   "basse": -4.0,
+   "haute": -1.0,
+   "distribution": "triangulaire",
+   "domaine_validite": "investissements réels",
+   "statut": "a_verifier",
+   "sources": [
+    {
+     "id": "demooij-ederveen-ce"
+    }
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.",
+   "nature": "monde",
+   "fichier": "registre/elasticites_initiales.yaml"
+  },
+  {
+   "id": "retraites.age_legal.effet_activite",
+   "libelle": "Effet d'un recul de 2 ans de l'âge légal sur l'activité des personnes concernées",
+   "unite": "points",
+   "centrale": 20.5,
+   "basse": 19.0,
+   "haute": 22.0,
+   "distribution": "triangulaire",
+   "domaine_validite": "réforme de 2010, générations concernées",
+   "statut": "a_verifier",
+   "sources": [
+    {
+     "id": "dubois-koubi-2016"
+    },
+    {
+     "id": "rabate-rochut-cor"
+    }
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.",
+   "nature": "monde",
+   "fichier": "registre/elasticites_initiales.yaml"
+  }
+ ]
+}

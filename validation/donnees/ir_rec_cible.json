@@ -1,0 +1,146 @@
+{
+ "format": "france2027.validation.ir_rec_cible",
+ "version_format": 1,
+ "titre": "Impôt au barème des 14 territoires, revenus 2024 (tableaux PAR_003 régionaux, onglet 2024)",
+ "episode": "IR-REC",
+ "usage": "cible",
+ "provenance": [
+  {
+   "registre": "dgfip-ir-deciles-rfr-part-ile-de-france",
+   "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25529_ir_deciles_rfr_par_part_ile_de_france.xlsx",
+   "sha256": "d38227fa41f20ac4ddab31a4fdf7f91e38db1d891f54d0affc2718a0ac70f2bc",
+   "octets": 133090,
+   "fichier": "nid_25529_ir_deciles_rfr_par_part_ile_de_france.xlsx",
+   "onglet": "2024"
+  },
+  {
+   "registre": "dgfip-ir-deciles-rfr-part-centre-val-de-loire",
+   "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25524_ir_deciles_rfr_par_part_centre_val_de_loire.xlsx",
+   "sha256": "dcd44ff792b41ac8707ee9444f4b866fe101a5e976c6e4b9cfdcd82242f25d6e",
+   "octets": 133020,
+   "fichier": "nid_25524_ir_deciles_rfr_par_part_centre_val_de_loire.xlsx",
+   "onglet": "2024"
+  },
+  {
+   "registre": "dgfip-ir-deciles-rfr-part-bourgogne-franche-comte",
+   "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25522_ir_deciles_rfr_par_part_bourgogne_franche_comte.xlsx",
+   "sha256": "f2264b691ccf6834d776480e3cede7bc3e46b2f7c1b1fbaac5a95ca4785e926a",
+   "octets": 128834,
+   "fichier": "nid_25522_ir_deciles_rfr_par_part_bourgogne_franche_comte.xlsx",
+   "onglet": "2024"
+  },
+  {
+   "registre": "dgfip-ir-deciles-rfr-part-normandie",
+   "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25530_ir_deciles_rfr_par_part_normandie.xlsx",
+   "sha256": "b85025b6591e241ff802c29e84ab78da3f7e38eca2a3479c6ee853bd269fc5ef",
+   "octets": 133092,
+   "fichier": "nid_25530_ir_deciles_rfr_par_part_normandie.xlsx",
+   "onglet": "2024"
+  },
+  {
+   "registre": "dgfip-ir-deciles-rfr-part-hauts-de-france",
+   "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25528_ir_deciles_rfr_par_part_hauts_de_france.xlsx",
+   "sha256": "1ff7395dee09c3fc78e37bc5fc8cb2cc0ccfaa39360dc0770096f8e4eee98a0d",
+   "octets": 135314,
+   "fichier": "nid_25528_ir_deciles_rfr_par_part_hauts_de_france.xlsx",
+   "onglet": "2024"
+  },
+  {
+   "registre": "dgfip-ir-deciles-rfr-part-grand-est",
+   "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25527_ir_deciles_rfr_par_part_grand_est.xlsx",
+   "sha256": "e3111a60f32ddf2a33e3ead5daaf9e4ae70f7b35cbd4bb98161f0b19f775051f",
+   "octets": 132929,
+   "fichier": "nid_25527_ir_deciles_rfr_par_part_grand_est.xlsx",
+   "onglet": "2024"
+  },
+  {
+   "registre": "dgfip-ir-deciles-rfr-part-pays-de-la-loire",
+   "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25533_ir_deciles_rfr_par_part_pays_de_la_loire.xlsx",
+   "sha256": "6f24f1f8c36b662c511783968b6c4a77362c6a31b4190bed5c0720f7cd4000e4",
+   "octets": 133193,
+   "fichier": "nid_25533_ir_deciles_rfr_par_part_pays_de_la_loire.xlsx",
+   "onglet": "2024"
+  },
+  {
+   "registre": "dgfip-ir-deciles-rfr-part-bretagne",
+   "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25523_ir_deciles_rfr_par_part_bretagne.xlsx",
+   "sha256": "3b3364c62277b63a5d720aa67f7e12a3f1981818ecd376339e4ac04174fe8a4b",
+   "octets": 133230,
+   "fichier": "nid_25523_ir_deciles_rfr_par_part_bretagne.xlsx",
+   "onglet": "2024"
+  },
+  {
+   "registre": "dgfip-ir-deciles-rfr-part-nouvelle-aquitaine",
+   "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25531_ir_deciles_rfr_par_part_nouvelle_aquitaine.xlsx",
+   "sha256": "2304300f4321b476acf64410facfc3d7473a912b7aba4735fad4029ced4e2361",
+   "octets": 133068,
+   "fichier": "nid_25531_ir_deciles_rfr_par_part_nouvelle_aquitaine.xlsx",
+   "onglet": "2024"
+  },
+  {
+   "registre": "dgfip-ir-deciles-rfr-part-occitanie",
+   "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25532_ir_deciles_rfr_par_part_occitanie.xlsx",
+   "sha256": "86a2233c7295ae5761d3081301e582eabfeaa50787d3c5e57266060f4c5b3e96",
+   "octets": 133045,
+   "fichier": "nid_25532_ir_deciles_rfr_par_part_occitanie.xlsx",
+   "onglet": "2024"
+  },
+  {
+   "registre": "dgfip-ir-deciles-rfr-part-auvergne-rhone-alpes",
+   "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25521_ir_deciles_rfr_par_part_auvergne_rhone_alpes.xlsx",
+   "sha256": "dcae62e4656c96007999f1eefd42164d2ded38ed0d12bf3a4e00f16ad56f4fd9",
+   "octets": 133091,
+   "fichier": "nid_25521_ir_deciles_rfr_par_part_auvergne_rhone_alpes.xlsx",
+   "onglet": "2024"
+  },
+  {
+   "registre": "dgfip-ir-deciles-rfr-part-provence-alpes-cote-d-azur",
+   "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25534_ir_deciles_rfr_par_part_provence_alpes_cote_d_azur.xlsx",
+   "sha256": "dc83db64f455b4d089efc45316d45e9c88ed165b030a6a19becb124bc387a388",
+   "octets": 133315,
+   "fichier": "nid_25534_ir_deciles_rfr_par_part_provence_alpes_cote_d_azur.xlsx",
+   "onglet": "2024"
+  },
+  {
+   "registre": "dgfip-ir-deciles-rfr-part-corse",
+   "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25525_ir_deciles_rfr_par_part_corse.xlsx",
+   "sha256": "5307e34d20c6b97a4fa0b698addab32563b826b51958970a202cc25eb9c79086",
+   "octets": 132949,
+   "fichier": "nid_25525_ir_deciles_rfr_par_part_corse.xlsx",
+   "onglet": "2024"
+  },
+  {
+   "registre": "dgfip-ir-deciles-rfr-part-outre-mer",
+   "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25526_ir_deciles_rfr_par_part_regions_outre_mer.xlsx",
+   "sha256": "f618e9281f3bf335423e071331cb402ecbdb44c5e7affe723fe7bd9134cbd115",
+   "octets": 132682,
+   "fichier": "nid_25526_ir_deciles_rfr_par_part_regions_outre_mer.xlsx",
+   "onglet": "2024"
+  }
+ ],
+ "extraction": "data/interim/dgfip_ir_stats/par003.parquet (ligne = ensemble) et par003_effectifs.parquet, zones des 14 territoires ; valeurs à la précision du fichier, unités publiées. Impôt au barème du territoire = redevables_milliers × 1 000 × parts_moyen × impot_bareme_moyen_par_part_keuros × 1 000 €.",
+ "colonnes": {
+  "territoire": "territoire du jeu (NUTS 2024)",
+  "registre": "entrée de sources/registre.yaml",
+  "noeud": "numéro de la page impots.gouv.fr (node/<n>)",
+  "redevables_milliers": "milliers de foyers (ligne « Nombre de redevables », imposés ou non)",
+  "parts_moyen": "parts par foyer (ligne « Moyenne pour l'ensemble »)",
+  "impot_bareme_moyen_par_part_keuros": "milliers d'euros par part (ligne « Moyenne pour l'ensemble »)"
+ },
+ "lignes": [
+  {"territoire": "FR1", "registre": "dgfip-ir-deciles-rfr-part-ile-de-france", "noeud": 25529, "redevables_milliers": 7534.7210000000005, "parts_moyen": 1.646339260604341, "impot_bareme_moyen_par_part_keuros": 2.6505671840536014},
+  {"territoire": "FRB", "registre": "dgfip-ir-deciles-rfr-part-centre-val-de-loire", "noeud": 25524, "redevables_milliers": 1552.045, "parts_moyen": 1.6368043452348353, "impot_bareme_moyen_par_part_keuros": 1.0506883660566038},
+  {"territoire": "FRC", "registre": "dgfip-ir-deciles-rfr-part-bourgogne-franche-comte", "noeud": 25522, "redevables_milliers": 1674.2630000000001, "parts_moyen": 1.622381310463171, "impot_bareme_moyen_par_part_keuros": 1.1431437276390628},
+  {"territoire": "FRD", "registre": "dgfip-ir-deciles-rfr-part-normandie", "noeud": 25530, "redevables_milliers": 1997.665, "parts_moyen": 1.6335138774519251, "impot_bareme_moyen_par_part_keuros": 1.044911987830401},
+  {"territoire": "FRE", "registre": "dgfip-ir-deciles-rfr-part-hauts-de-france", "noeud": 25528, "redevables_milliers": 3468.582, "parts_moyen": 1.6524243912930414, "impot_bareme_moyen_par_part_keuros": 0.9982805132171912},
+  {"territoire": "FRF", "registre": "dgfip-ir-deciles-rfr-part-grand-est", "noeud": 25527, "redevables_milliers": 3256.341, "parts_moyen": 1.6379959899777081, "impot_bareme_moyen_par_part_keuros": 1.3367969257238665},
+  {"territoire": "FRG", "registre": "dgfip-ir-deciles-rfr-part-pays-de-la-loire", "noeud": 25533, "redevables_milliers": 2292.722, "parts_moyen": 1.67410037065113, "impot_bareme_moyen_par_part_keuros": 1.044749555770483},
+  {"territoire": "FRH", "registre": "dgfip-ir-deciles-rfr-part-bretagne", "noeud": 25523, "redevables_milliers": 2087.283, "parts_moyen": 1.643497312055912, "impot_bareme_moyen_par_part_keuros": 1.1053166470579319},
+  {"territoire": "FRI", "registre": "dgfip-ir-deciles-rfr-part-nouvelle-aquitaine", "noeud": 25531, "redevables_milliers": 3838.983, "parts_moyen": 1.5993279339866835, "impot_bareme_moyen_par_part_keuros": 1.120509745056134},
+  {"territoire": "FRJ", "registre": "dgfip-ir-deciles-rfr-part-occitanie", "noeud": 25532, "redevables_milliers": 3822.309, "parts_moyen": 1.599348456652772, "impot_bareme_moyen_par_part_keuros": 1.0764660832519248},
+  {"territoire": "FRK", "registre": "dgfip-ir-deciles-rfr-part-auvergne-rhone-alpes", "noeud": 25521, "redevables_milliers": 4895.204, "parts_moyen": 1.6510638269620632, "impot_bareme_moyen_par_part_keuros": 1.505553996874093},
+  {"territoire": "FRL", "registre": "dgfip-ir-deciles-rfr-part-provence-alpes-cote-d-azur", "noeud": 25534, "redevables_milliers": 3383.522, "parts_moyen": 1.6057378967832927, "impot_bareme_moyen_par_part_keuros": 1.4172322790359262},
+  {"territoire": "FRM", "registre": "dgfip-ir-deciles-rfr-part-corse", "noeud": 25525, "redevables_milliers": 218.066, "parts_moyen": 1.5366322581236873, "impot_bareme_moyen_par_part_keuros": 1.2786545474350337},
+  {"territoire": "FRY", "registre": "dgfip-ir-deciles-rfr-part-outre-mer", "noeud": 25526, "redevables_milliers": 1315.45, "parts_moyen": 1.6084801778858946, "impot_bareme_moyen_par_part_keuros": 0.6817136161501015}
+ ]
+}

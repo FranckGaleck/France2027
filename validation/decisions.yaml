@@ -1,0 +1,27 @@
+# Décisions écrites sur les épisodes rouges (docs/spec/60-validation.md : « Aucun jalon n'est clos avec un
+# test rouge sans décision écrite »). Lu par validation/runner.py : un échec bloquant n'est couvert que par
+# une entrée du même épisode et du jalon courant, avec un texte de décision et une référence (ADR, journal).
+# Tenu par le manager (ou l'humain) ; econometre n'y écrit pas. Une décision ne change ni la cible ni le
+# verdict, qui reste « échec » dans le rapport : elle autorise seulement la clôture du jalon.
+#
+# Forme d'une entrée :
+#   - episode: IR-REC
+#     jalon: 0
+#     decision: texte de la décision
+#     par: manager
+#     le: 'AAAA-MM-JJ'
+#     reference: docs/adr/000N-....md
+decisions:
+  - episode: IR-REC
+    jalon: 0
+    decision: >-
+      Clore le J0 avec IR-REC en échec, sans nouvelle passe. Après une passe de correction unique
+      (C1 à C5, jugée sur des contrôles hors impôt fixés avant recalcul), la médiane est de 94,070 Md€
+      pour une fourchette de 94,979 à 100,854 Md€ (intervalle à 80 % : 93,651 à 94,511). L'écart restant
+      tient à la concentration du complément de RFR au sommet, qu'aucune donnée publiée hors impôt ne
+      mesure ; une seconde passe après avoir vu le sens de l'écart s'apparenterait à un réglage sur la
+      cible. IR-REC reste un épisode de calibrage, rouge, repris au J1 avec un contrôle du sommet fixé
+      par écrit avant tout calcul.
+    par: humain (sur recommandation du manager)
+    le: '2026-12-14'
+    reference: docs/adr/0002-consignes-j0.md (décision 16) ; validation/diagnostics/IR-REC-2026-12-14.md

@@ -1,7 +1,14 @@
-.PHONY: help install check test lint valider data data-check perf robots agents-stats wasm
+.PHONY: help install check test lint valider data data-check perf robots agents-stats wasm py dev e2e licences licences-rust licences-npm licences-python
 
 UV ?= uv
+# Machine à mémoire limitée (WSL2 ~6 Go) : limiter la compilation Rust en parallèle.
+export CARGO_BUILD_JOBS ?= 4
 PY := $(UV) run python
+# Dossiers Python présents (ruff n'échoue pas sur un dossier absent, mais on garde des commandes lisibles).
+DOSSIERS_PY := $(wildcard tools tests pipeline validation calibrage playtest perf)
+# wasm-bindgen-cli est épinglé à la version de la dépendance wasm-bindgen (ADR 0003, D13).
+WASM_ENTREE := engine/target/wasm32-unknown-unknown/release/f27_wasm.wasm
+WASM_SORTIE := web/src/moteur/pkg
 
 help: ## Liste des commandes
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -15,18 +22,25 @@ check: ## Vérifications rapides : registres, traçabilité, tests des outils
 	$(PY) tools/check_tracabilite.py
 	$(UV) run pytest tests/tools
 
-test: check ## Tous les tests disponibles
-	@if [ -f engine/Cargo.toml ]; then cd engine && cargo test --workspace; fi
-	@if [ -d tests ]; then $(UV) run pytest; fi
-	@if [ -f web/package.json ]; then cd web && npm test --silent; fi
+test: check ## Tous les tests disponibles (sans réseau)
+	@if [ -f engine/Cargo.toml ]; then cd engine && cargo test; fi
+	@$(MAKE) --no-print-directory py
+	F2027_EXIGER_MOTEUR=1 $(UV) run --no-sync pytest
+	@if [ -f web/package.json ]; then $(MAKE) --no-print-directory wasm && cd web && npm test --silent; fi
 
 lint: ## Linters disponibles
-	$(UV) run ruff check tools tests
-	@if [ -f engine/Cargo.toml ]; then cd engine && cargo clippy --workspace -- -D warnings; fi
+	$(UV) run ruff check $(DOSSIERS_PY)
+	$(UV) run ruff format --check $(DOSSIERS_PY)
+	@if [ -f engine/Cargo.toml ]; then \
+		cd engine && cargo fmt --check \
+		&& cargo clippy --workspace --all-targets -- -D warnings \
+		&& cargo clippy -p f27-wasm --target wasm32-unknown-unknown -- -D warnings; \
+	fi
 	@if [ -f web/package.json ]; then cd web && npm run lint --silent; fi
 
-valider: ## Suite de validation économique
-	@if [ -f validation/runner.py ]; then $(PY) -m validation.runner; else echo "Pas encore de moteur : make valider sera actif au J0."; fi
+valider: ## Suite de validation économique (rapport dans validation/rapports/)
+	@$(MAKE) --no-print-directory py
+	OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 $(UV) run --no-sync python -m validation.runner
 
 data: ## Pipeline de données
 	@if [ -d pipeline ]; then $(PY) -m pipeline all; else echo "Pipeline à créer au J0."; fi
@@ -40,8 +54,38 @@ perf: ## Mesures du budget de performance
 robots: ## Campagne de robots joueurs
 	@if [ -f playtest/campagne.py ]; then $(PY) -m playtest.campagne; else echo "Robots à créer au J1."; fi
 
-wasm: ## Compile le moteur en WebAssembly
-	@if [ -f engine/Cargo.toml ]; then cd engine && wasm-pack build crates/wasm --target web; else echo "Moteur à créer au J0."; fi
+wasm: ## Compile le moteur en WebAssembly (cargo puis wasm-bindgen, jamais --workspace avec wasm32)
+	@if [ -f engine/Cargo.toml ]; then \
+		cd engine && cargo build -p f27-wasm --target wasm32-unknown-unknown --release \
+		&& cd .. && wasm-bindgen --target web --out-dir $(WASM_SORTIE) --out-name moteur $(WASM_ENTREE); \
+	else echo "Moteur à créer au J0."; fi
+
+py: ## Compile et installe le module Python du moteur (maturin develop)
+	@if [ -f engine/Cargo.toml ]; then $(UV) run maturin develop --release -m engine/crates/py/Cargo.toml; fi
+
+dev: wasm ## Serveur de développement de l'interface (wasm puis vite)
+	cd web && npm run dev
+
+e2e: wasm ## Tests navigateurs Playwright (chromium, firefox, webkit)
+	cd web && npm run e2e
+
+licences: licences-rust licences-npm licences-python ## Contrôle des licences des dépendances
+
+licences-rust:
+	cd engine && cargo deny check licenses
+
+# Licences autorisées : docs/licenses.md (liste de conformite). Exceptions par paquet :
+# caniuse-lite (CC-BY-4.0) et lightningcss (MPL-2.0), outils de build non livrés.
+licences-npm:
+	cd web && npx --yes license-checker-rseidelsohn --excludePrivatePackages \
+		--excludePackages "caniuse-lite" --excludePackagesStartingWith "lightningcss" \
+		--onlyAllow "MIT;Apache-2.0;BSD-2-Clause;BSD-3-Clause;ISC;Zlib;0BSD;CC0-1.0;BlueOak-1.0.0;Python-2.0" --summary
+
+# xlrd déclare « BSD » sans variante : BSD-3-Clause lu par conformite (docs/licenses.md), d'où l'exclusion.
+# Les paquets du projet lui-même (france2027-moteur, MIT) sont contrôlés comme les autres.
+licences-python:
+	$(UV) run --no-sync uvx pip-licenses --python .venv/bin/python --ignore-packages xlrd --partial-match \
+		--allow-only="MIT;Apache-2.0;BSD-2-Clause;BSD-3-Clause;ISC;Zlib;PSF-2.0;Python-2.0;MIT License" --summary
 
 agents-stats: ## Tableau de performance des agents Claude Code
 	$(PY) tools/agent_stats.py

@@ -1,0 +1,284 @@
+{
+ "format": "france2027.sources",
+ "version_format": 1,
+ "sources": [
+  {
+   "id": "ign_admin_express",
+   "titre": "ADMIN EXPRESS COG CARTO PE 2025 (régions ; départements sans géométrie)",
+   "editeur": "IGN (Institut national de l'information géographique et forestière)",
+   "page": "https://www.data.gouv.fr/datasets/admin-express-admin-express-cog-admin-express-cog-carto-admin-express-cog-carto-pe-admin-express-cog-carto-plus-pe",
+   "licence": "Licence Ouverte 2.0 (Etalab)",
+   "mention": "Source : IGN, ADMIN EXPRESS COG CARTO PE, édition 2025-01-01",
+   "registre": "ign-admin-express-cog-carto-pe-2025",
+   "millesime": "ADMIN EXPRESS COG CARTO PE, édition 2025-01-01 (COG 2025)",
+   "description": "Contours généralisés des 18 régions au code officiel géographique 2025, en WGS 84, couche millésimée ADMINEXPRESS-COG-CARTO-PE.2025 du service WFS de la Géoplateforme ; table des départements et de leur région.",
+   "utilise_pour": [
+    "Contours des régions sur la carte",
+    "Région propriétaire de chaque case française",
+    "Codes COG de territoires.json",
+    "Rattachement des départements aux régions (IRCOM)"
+   ],
+   "fichiers": [
+    {
+     "chemin": "ADMINEXPRESS-COG-CARTO-PE.2025/departement_attributs.json",
+     "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&OUTPUTFORMAT=application/json&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:departement&PROPERTYNAME=code_insee,nom_officiel,code_insee_de_la_region",
+     "sha256": "fa23882ca4928eb388c94b548726104a7302e8d32d5e183c75d86aa4e3a6f88d",
+     "octets": 15125,
+     "recupere_le": "2026-12-13T22:26:16+00:00",
+     "empreinte_contenu": "0f920858613823286bab6f511f60f2c6e59eb974207c1cb5afadfcfd6b4c958f"
+    },
+    {
+     "chemin": "ADMINEXPRESS-COG-CARTO-PE.2025/region.geojson",
+     "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&OUTPUTFORMAT=application/json&TYPENAMES=ADMINEXPRESS-COG-CARTO-PE.2025:region&SRSNAME=EPSG:4326",
+     "sha256": "27b5c26c31b1a2f6612946b99fd1200a607bfe52918cc48682cdfffca37e6b9a",
+     "octets": 772459,
+     "recupere_le": "2026-12-13T22:26:15+00:00",
+     "empreinte_contenu": "5e0153de6fb675ca788d372de5e76330357742c60a8e3b261e0a071061ef8434"
+    }
+   ]
+  },
+  {
+   "id": "natural_earth",
+   "titre": "Natural Earth 1:10m, Admin 0 – Countries",
+   "editeur": "Natural Earth",
+   "page": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+   "licence": "Domaine public",
+   "mention": "Made with Natural Earth (mention facultative)",
+   "registre": "natural-earth-admin0-10m-v5-1-2",
+   "millesime": "Natural Earth v5.1.2 (1:10m)",
+   "description": "Polygones des pays à l'échelle 1:10m, fichier figé à l'étiquette v5.1.2 du dépôt natural-earth-vector ; seule la couche de base des pays est utilisée.",
+   "utilise_pour": [
+    "Terre et mer hors de France sur la carte",
+    "Pays de chaque case voisine",
+    "Pays voisins de la Guyane dans son encart"
+   ],
+   "fichiers": [
+    {
+     "chemin": "v5.1.2/ne_10m_admin_0_countries.geojson",
+     "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson",
+     "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+     "octets": 13287234,
+     "recupere_le": "2026-12-13T22:26:17+00:00"
+    }
+   ]
+  },
+  {
+   "id": "insee_filosofi",
+   "titre": "Niveau de vie : comparaisons régionales (Filosofi), tableau TCRD_022",
+   "editeur": "Insee",
+   "page": "https://www.insee.fr/fr/statistiques/2012717",
+   "licence": "Licence Ouverte 2.0 (conditions générales de l'Insee, sauf mention contraire)",
+   "mention": "Source : Insee-DGFiP-Cnaf-Cnav-CCMSA, Fichier localisé social et fiscal (Filosofi)",
+   "registre": "insee-filosofi-tcrd022-regions",
+   "millesime": "Filosofi 2023 (tableau TCRD_022, onglet REG)",
+   "description": "Niveau de vie médian, 1er et 9e déciles par région, France métropolitaine et La Réunion, en euros par an et par unité de consommation.",
+   "utilise_pour": [
+    "Contrôle d'ordre de grandeur du calque de revenu (pas une marge de calage)"
+   ],
+   "fichiers": [
+    {
+     "chemin": "TCRD_022.xlsx",
+     "url": "https://www.insee.fr/fr/statistiques/fichier/2012717/TCRD_022.xlsx",
+     "sha256": "1331aa5469a0a54c519d21d80ea4168a211a1387cadbadb6b0c6daf9eb4e65a5",
+     "octets": 13138,
+     "recupere_le": "2026-12-13T22:26:18+00:00"
+    }
+   ]
+  },
+  {
+   "id": "dgfip_ircom",
+   "titre": "L'impôt sur le revenu par collectivité territoriale (IRCOM 2025, revenus 2024)",
+   "editeur": "DGFiP, Département des études et statistiques fiscales (DESF)",
+   "page": "https://www.data.gouv.fr/datasets/limpot-sur-le-revenu-par-collectivite-territoriale-ircom",
+   "licence": "Licence Ouverte (Etalab), identifiant fr-lo sur data.gouv.fr",
+   "mention": "Source : DGFiP, IRCOM 2025 (revenus 2024), mise à jour du 2026-05-26",
+   "registre": "dgfip-ircom-2025-revenus-2024",
+   "millesime": "IRCOM 2025, revenus 2024",
+   "description": "Nombre de foyers fiscaux, revenu fiscal de référence, impôt net, foyers imposés, salaires et pensions, par tranche de revenu fiscal de référence : France entière, régions, départements, communes.",
+   "utilise_pour": [
+    "Marges de calage et témoins de la population synthétique (par région et par tranche)",
+    "Totaux nationaux par tranche de revenu fiscal de référence"
+   ],
+   "fichiers": [
+    {
+     "chemin": "ircom-2025-revenus-2024.zip",
+     "url": "https://static.data.gouv.fr/resources/limpot-sur-le-revenu-par-collectivite-territoriale-ircom/20260526-131537/ircom-2025-revenus-2024.zip",
+     "sha256": "3df14c80f69afb76a8c6d1f13cd2fb9e861ba9e162bc1e516c6fb2ed77338b00",
+     "octets": 18181698,
+     "recupere_le": "2026-12-13T22:26:22+00:00"
+    }
+   ]
+  },
+  {
+   "id": "dgfip_ir_stats",
+   "titre": "Impôt sur le revenu : tableaux statistiques de la DGFiP (PAR_003 et taux marginal, revenus 2024)",
+   "editeur": "DGFiP, impots.gouv.fr (rubrique Statistiques)",
+   "page": "https://www.impots.gouv.fr/node/25518",
+   "licence": "Licence Ouverte Etalab 2.0 (mentions légales d'impots.gouv.fr)",
+   "mention": "Source : DGFiP, tableaux statistiques de l'impôt sur le revenu (revenus 2024)",
+   "registre": "dgfip-ir-deciles-rfr-part",
+   "millesime": "DGFiP, tableaux statistiques de l'IR, revenus 2024 (PAR_003 : 6e émission)",
+   "description": "Répartition de l'impôt moyen par dixième de RFR par part, France entière et par région (tableaux PAR_003), et nombre de foyers par taux marginal du barème. Chaque classeur a sa propre entrée du registre des sources (champ registre de chaque fichier).",
+   "utilise_pour": [
+    "Cible d'IR-REC : impôt au barème des 14 territoires (validation/donnees/)",
+    "Marge de calage des parts fiscales par dixième de RFR par part",
+    "Témoins par taux marginal du barème"
+   ],
+   "fichiers": [
+    {
+     "chemin": "nid_25518_ir_deciles_rfr_par_part.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25518_ir_deciles_rfr_par_part.xlsx",
+     "sha256": "59eebbdbfb0af568f6ab0ddd28cc30c76deaee95d62f5bf795c1cca130e1f307",
+     "octets": 108644,
+     "recupere_le": "2026-12-14T00:41:44+00:00",
+     "registre": "dgfip-ir-deciles-rfr-part"
+    },
+    {
+     "chemin": "nid_25519_ir_taux_marginal.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25519_ir_taux_marginal.xlsx",
+     "sha256": "2fb279cf8d89e6737a0d1afe9b2dffd7719477944e09e69b442f50f653261f17",
+     "octets": 36224,
+     "recupere_le": "2026-12-14T00:41:44+00:00",
+     "registre": "dgfip-ir-taux-marginal"
+    },
+    {
+     "chemin": "nid_25521_ir_deciles_rfr_par_part_auvergne_rhone_alpes.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25521_ir_deciles_rfr_par_part_auvergne_rhone_alpes.xlsx",
+     "sha256": "dcae62e4656c96007999f1eefd42164d2ded38ed0d12bf3a4e00f16ad56f4fd9",
+     "octets": 133091,
+     "recupere_le": "2026-12-14T00:41:46+00:00",
+     "registre": "dgfip-ir-deciles-rfr-part-auvergne-rhone-alpes"
+    },
+    {
+     "chemin": "nid_25522_ir_deciles_rfr_par_part_bourgogne_franche_comte.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25522_ir_deciles_rfr_par_part_bourgogne_franche_comte.xlsx",
+     "sha256": "f2264b691ccf6834d776480e3cede7bc3e46b2f7c1b1fbaac5a95ca4785e926a",
+     "octets": 128834,
+     "recupere_le": "2026-12-14T00:41:45+00:00",
+     "registre": "dgfip-ir-deciles-rfr-part-bourgogne-franche-comte"
+    },
+    {
+     "chemin": "nid_25523_ir_deciles_rfr_par_part_bretagne.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25523_ir_deciles_rfr_par_part_bretagne.xlsx",
+     "sha256": "3b3364c62277b63a5d720aa67f7e12a3f1981818ecd376339e4ac04174fe8a4b",
+     "octets": 133230,
+     "recupere_le": "2026-12-14T00:41:46+00:00",
+     "registre": "dgfip-ir-deciles-rfr-part-bretagne"
+    },
+    {
+     "chemin": "nid_25524_ir_deciles_rfr_par_part_centre_val_de_loire.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25524_ir_deciles_rfr_par_part_centre_val_de_loire.xlsx",
+     "sha256": "dcd44ff792b41ac8707ee9444f4b866fe101a5e976c6e4b9cfdcd82242f25d6e",
+     "octets": 133020,
+     "recupere_le": "2026-12-14T00:41:45+00:00",
+     "registre": "dgfip-ir-deciles-rfr-part-centre-val-de-loire"
+    },
+    {
+     "chemin": "nid_25525_ir_deciles_rfr_par_part_corse.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25525_ir_deciles_rfr_par_part_corse.xlsx",
+     "sha256": "5307e34d20c6b97a4fa0b698addab32563b826b51958970a202cc25eb9c79086",
+     "octets": 132949,
+     "recupere_le": "2026-12-14T00:41:47+00:00",
+     "registre": "dgfip-ir-deciles-rfr-part-corse"
+    },
+    {
+     "chemin": "nid_25526_ir_deciles_rfr_par_part_regions_outre_mer.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25526_ir_deciles_rfr_par_part_regions_outre_mer.xlsx",
+     "sha256": "f618e9281f3bf335423e071331cb402ecbdb44c5e7affe723fe7bd9134cbd115",
+     "octets": 132682,
+     "recupere_le": "2026-12-14T00:41:47+00:00",
+     "registre": "dgfip-ir-deciles-rfr-part-outre-mer"
+    },
+    {
+     "chemin": "nid_25527_ir_deciles_rfr_par_part_grand_est.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25527_ir_deciles_rfr_par_part_grand_est.xlsx",
+     "sha256": "e3111a60f32ddf2a33e3ead5daaf9e4ae70f7b35cbd4bb98161f0b19f775051f",
+     "octets": 132929,
+     "recupere_le": "2026-12-14T00:41:45+00:00",
+     "registre": "dgfip-ir-deciles-rfr-part-grand-est"
+    },
+    {
+     "chemin": "nid_25528_ir_deciles_rfr_par_part_hauts_de_france.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25528_ir_deciles_rfr_par_part_hauts_de_france.xlsx",
+     "sha256": "1ff7395dee09c3fc78e37bc5fc8cb2cc0ccfaa39360dc0770096f8e4eee98a0d",
+     "octets": 135314,
+     "recupere_le": "2026-12-14T00:41:45+00:00",
+     "registre": "dgfip-ir-deciles-rfr-part-hauts-de-france"
+    },
+    {
+     "chemin": "nid_25529_ir_deciles_rfr_par_part_ile_de_france.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25529_ir_deciles_rfr_par_part_ile_de_france.xlsx",
+     "sha256": "d38227fa41f20ac4ddab31a4fdf7f91e38db1d891f54d0affc2718a0ac70f2bc",
+     "octets": 133090,
+     "recupere_le": "2026-12-14T00:41:44+00:00",
+     "registre": "dgfip-ir-deciles-rfr-part-ile-de-france"
+    },
+    {
+     "chemin": "nid_25530_ir_deciles_rfr_par_part_normandie.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25530_ir_deciles_rfr_par_part_normandie.xlsx",
+     "sha256": "b85025b6591e241ff802c29e84ab78da3f7e38eca2a3479c6ee853bd269fc5ef",
+     "octets": 133092,
+     "recupere_le": "2026-12-14T00:41:45+00:00",
+     "registre": "dgfip-ir-deciles-rfr-part-normandie"
+    },
+    {
+     "chemin": "nid_25531_ir_deciles_rfr_par_part_nouvelle_aquitaine.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25531_ir_deciles_rfr_par_part_nouvelle_aquitaine.xlsx",
+     "sha256": "2304300f4321b476acf64410facfc3d7473a912b7aba4735fad4029ced4e2361",
+     "octets": 133068,
+     "recupere_le": "2026-12-14T00:41:46+00:00",
+     "registre": "dgfip-ir-deciles-rfr-part-nouvelle-aquitaine"
+    },
+    {
+     "chemin": "nid_25532_ir_deciles_rfr_par_part_occitanie.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25532_ir_deciles_rfr_par_part_occitanie.xlsx",
+     "sha256": "86a2233c7295ae5761d3081301e582eabfeaa50787d3c5e57266060f4c5b3e96",
+     "octets": 133045,
+     "recupere_le": "2026-12-14T00:41:46+00:00",
+     "registre": "dgfip-ir-deciles-rfr-part-occitanie"
+    },
+    {
+     "chemin": "nid_25533_ir_deciles_rfr_par_part_pays_de_la_loire.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25533_ir_deciles_rfr_par_part_pays_de_la_loire.xlsx",
+     "sha256": "6f24f1f8c36b662c511783968b6c4a77362c6a31b4190bed5c0720f7cd4000e4",
+     "octets": 133193,
+     "recupere_le": "2026-12-14T00:41:46+00:00",
+     "registre": "dgfip-ir-deciles-rfr-part-pays-de-la-loire"
+    },
+    {
+     "chemin": "nid_25534_ir_deciles_rfr_par_part_provence_alpes_cote_d_azur.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25534_ir_deciles_rfr_par_part_provence_alpes_cote_d_azur.xlsx",
+     "sha256": "dc83db64f455b4d089efc45316d45e9c88ed165b030a6a19becb124bc387a388",
+     "octets": 133315,
+     "recupere_le": "2026-12-14T00:41:46+00:00",
+     "registre": "dgfip-ir-deciles-rfr-part-provence-alpes-cote-d-azur"
+    }
+   ]
+  },
+  {
+   "id": "dgfip_ir_2042",
+   "titre": "Impôt sur le revenu : les déclarations nationales (cases de la déclaration n° 2042, revenus 2024)",
+   "editeur": "DGFiP, Département des études et statistiques fiscales (data.economie.gouv.fr)",
+   "page": "https://data.economie.gouv.fr/explore/dataset/ir-declarations-2042-nat/information/",
+   "licence": "Licence Ouverte Etalab 2.0 (clause générale du portail data.economie.gouv.fr)",
+   "mention": "DGFiP, Impôt sur le revenu : les déclarations nationales, data.economie.gouv.fr, mise à jour du 07/04/2026",
+   "registre": "dgfip-ir-declarations-2042-nat",
+   "millesime": "DGFiP, déclarations n° 2042 nationales, revenus 2024 (mise à jour du 07/04/2026)",
+   "description": "Nombre de déclarations où chaque case est renseignée et montant déclaré, France entière (non-résidents compris), année de revenus 2024. Agrégats nationaux seulement.",
+   "utilise_pour": [
+    "Structure a priori de la population synthétique (situations, enfants, complément de RFR)",
+    "Contrôle hors ligne du complément de RFR (validation/donnees/decl2042_cases.json)"
+   ],
+   "fichiers": [
+    {
+     "chemin": "ir-declarations-2042-nat-2024.json",
+     "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/ir-declarations-2042-nat/exports/json?where=annee=date'2024'",
+     "sha256": "f61726323b78350fc69036a140f7895f5a87c392844229b291ce09ce5502d157",
+     "octets": 185819,
+     "recupere_le": "2026-12-14T01:44:46+00:00",
+     "registre": "dgfip-ir-declarations-2042-nat"
+    }
+   ]
+  }
+ ]
+}

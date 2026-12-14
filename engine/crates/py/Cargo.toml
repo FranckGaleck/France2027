@@ -1,0 +1,21 @@
+[package]
+name = "f27-py"
+description = "Liaison Python (PyO3) du moteur de France2027 : module france2027_moteur"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "france2027_moteur"
+crate-type = ["cdylib"]
+# Aucun test Rust ici : la liaison est testée par pytest après maturin (D13). Sans cible de test, un
+# `cargo test --workspace` ne tente pas de lier libpython.
+test = false
+doctest = false
+
+[dependencies]
+f27-api.workspace = true
+# La fonction `extension-module` est activée par maturin (pyproject.toml), jamais ici (D13).
+pyo3.workspace = true

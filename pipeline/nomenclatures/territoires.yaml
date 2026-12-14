@@ -1,0 +1,31 @@
+# Territoires du jeu au J0 (ADR 0002, décision 6 ; ADR 0003, D15) : 13 régions métropolitaines et
+# l'outre-mer agrégé. Table de passage entre le code officiel géographique (COG) des régions et la
+# nomenclature NUTS 2024 (niveau 1). Lue par le constructeur de territoires.json, qui vérifie les
+# codes COG et les noms sur la couche régions d'IGN Admin Express COG-CARTO PE 2025.
+#
+# Vérifications faites le 2026-12-13 par data-engineer :
+# - NUTS 2024 : liste des codes publiée par Eurostat (GISCO),
+#   https://gisco-services.ec.europa.eu/distribution/v2/nuts/csv/NUTS_AT_2024.csv : FR1, FRB à FRM
+#   et FRY (« RUP FR — Régions Ultrapériphériques Françaises », avec FRY1 Guadeloupe, FRY2 Martinique,
+#   FRY3 Guyane, FRY4 La Réunion, FRY5 Mayotte) présents au niveau 1 ; libellés NUTS relevés ci-dessous.
+# - COG 2025 : codes et noms officiels des 18 régions de la couche « region » d'ADMINEXPRESS-COG-CARTO-PE.2025
+#   (contrôlés à chaque construction).
+# L'ordre de la liste est l'ordre du jeu : régions métropolitaines par code COG croissant, puis l'outre-mer.
+millesime_cog: 2025
+nomenclature_nuts: NUTS 2024
+source_nuts: https://gisco-services.ec.europa.eu/distribution/v2/nuts/csv/NUTS_AT_2024.csv
+territoires:
+  - {id: FR1, nom: Île-de-France, libelle_nuts: Ile-de-France, cog_regions: ["11"], outre_mer: false}
+  - {id: FRB, nom: Centre-Val de Loire, libelle_nuts: Centre — Val de Loire, cog_regions: ["24"], outre_mer: false}
+  - {id: FRC, nom: Bourgogne-Franche-Comté, libelle_nuts: Bourgogne-Franche-Comté, cog_regions: ["27"], outre_mer: false}
+  - {id: FRD, nom: Normandie, libelle_nuts: Normandie, cog_regions: ["28"], outre_mer: false}
+  - {id: FRE, nom: Hauts-de-France, libelle_nuts: Hauts-de-France, cog_regions: ["32"], outre_mer: false}
+  - {id: FRF, nom: Grand Est, libelle_nuts: Grand Est, cog_regions: ["44"], outre_mer: false}
+  - {id: FRG, nom: Pays de la Loire, libelle_nuts: Pays de la Loire, cog_regions: ["52"], outre_mer: false}
+  - {id: FRH, nom: Bretagne, libelle_nuts: Bretagne, cog_regions: ["53"], outre_mer: false}
+  - {id: FRI, nom: Nouvelle-Aquitaine, libelle_nuts: Nouvelle-Aquitaine, cog_regions: ["75"], outre_mer: false}
+  - {id: FRJ, nom: Occitanie, libelle_nuts: Occitanie, cog_regions: ["76"], outre_mer: false}
+  - {id: FRK, nom: Auvergne-Rhône-Alpes, libelle_nuts: Auvergne-Rhône-Alpes, cog_regions: ["84"], outre_mer: false}
+  - {id: FRL, nom: Provence-Alpes-Côte d'Azur, libelle_nuts: Provence-Alpes-Côte d’Azur, cog_regions: ["93"], outre_mer: false}
+  - {id: FRM, nom: Corse, libelle_nuts: Corse, cog_regions: ["94"], outre_mer: false}
+  - {id: FRY, nom: Outre-mer, libelle_nuts: RUP FR — Régions Ultrapériphériques Françaises, cog_regions: ["01", "02", "03", "04", "06"], outre_mer: true}

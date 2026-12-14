@@ -5,6 +5,19 @@ on:
   push:
     branches: [main]
 
+# Une exécution par branche : une nouvelle poussée annule la précédente.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  # wasm-bindgen-cli doit être égal à la dépendance wasm-bindgen de engine/Cargo.toml (ADR 0003, D13).
+  WASM_BINDGEN_VERSION: "0.2.130"
+
 jobs:
   detecter:
     name: Détection des parties présentes
@@ -12,24 +25,33 @@ jobs:
     outputs:
       moteur: ${{ steps.d.outputs.moteur }}
       web: ${{ steps.d.outputs.web }}
+      validation: ${{ steps.d.outputs.validation }}
     steps:
       - uses: actions/checkout@v4
       - id: d
         run: |
           echo "moteur=$([ -f engine/Cargo.toml ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
           echo "web=$([ -f web/package.json ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "validation=$([ -f validation/runner.py ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
   python:
-    name: Registres, outils et Python
+    name: Registres, outils et Python (sans moteur)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
       - run: uv sync
       - run: make check
-      - run: uv run ruff check tools tests
-      - run: uv run ruff format --check tools tests
-      - name: Tests Python complets
+      - name: Lint Python
+        run: |
+          dossiers=$(for d in tools tests pipeline validation calibrage playtest perf; do [ -d "$d" ] && echo "$d"; done)
+          uv run ruff check $dossiers
+          uv run ruff format --check $dossiers
+      # Le module du moteur n'est pas construit ici : les tests qui en dépendent sont ignorés,
+      # ils sont exécutés pour de bon dans le job « moteur-python ».
+      - name: Tests Python (hors module du moteur)
         run: uv run pytest
 
   moteur:
@@ -39,30 +61,130 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # La chaîne (version, composants, cible wasm32) vient de engine/rust-toolchain.toml.
       - uses: dtolnay/rust-toolchain@stable
         with:
+          toolchain: "1.100.1"
           components: clippy, rustfmt
           targets: wasm32-unknown-unknown
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: engine
-      - run: cd engine && cargo fmt --all -- --check
-      - run: cd engine && cargo clippy --workspace -- -D warnings
-      - run: cd engine && cargo test --workspace
-      - run: cd engine && cargo build --workspace --target wasm32-unknown-unknown --release
+      - run: cd engine && cargo fmt --check
+      - run: cd engine && cargo clippy --workspace --all-targets -- -D warnings
+      - run: cd engine && cargo clippy -p f27-wasm --target wasm32-unknown-unknown -- -D warnings
+      - run: cd engine && cargo test
+      - run: cd engine && cargo build -p f27-wasm --target wasm32-unknown-unknown --release
+      - name: wasm-bindgen-cli (version épinglée)
+        uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen-cli@${{ env.WASM_BINDGEN_VERSION }}
+      - name: Liaisons JavaScript
+        run: >
+          wasm-bindgen --target web --out-dir web/src/moteur/pkg --out-name moteur
+          engine/target/wasm32-unknown-unknown/release/f27_wasm.wasm
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moteur-wasm
+          path: web/src/moteur/pkg
+          retention-days: 3
+
+  moteur-python:
+    name: Module Python du moteur (maturin et pytest)
+    needs: detecter
+    if: needs.detecter.outputs.moteur == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.100.1"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: engine
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync
+      # Un `uv sync` exact désinstalle le module : maturin passe après la synchronisation.
+      - run: uv run maturin develop --release -m engine/crates/py/Cargo.toml
+      - name: pytest avec le moteur exigé
+        run: F2027_EXIGER_MOTEUR=1 uv run --no-sync pytest
 
   web:
-    name: Interface et déterminisme navigateurs
-    needs: detecter
+    name: Interface (lint, tests, Playwright ${{ matrix.navigateur }})
+    needs: [detecter, moteur]
     if: needs.detecter.outputs.web == 'true'
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        navigateur: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: moteur-wasm
+          path: web/src/moteur/pkg
       - run: cd web && npm ci
       - run: cd web && npm run lint
       - run: cd web && npm test
-      - run: cd web && npx playwright install --with-deps chromium firefox webkit
-      - run: cd web && npm run e2e
+      - name: Navigateur Playwright
+        run: cd web && npx playwright install --with-deps ${{ matrix.navigateur }}
+      - name: Tests de bout en bout
+        run: cd web && npx playwright test --project=${{ matrix.navigateur }}
+
+  valider:
+    name: Validation économique rapide
+    needs: [detecter, moteur-python]
+    if: needs.detecter.outputs.validation == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.100.1"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: engine
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync
+      - run: uv run maturin develop --release -m engine/crates/py/Cargo.toml
+      # Échoue si un épisode bloquant du jalon courant est rouge sans décision écrite (validation/decisions.yaml).
+      - run: make valider
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rapport-validation
+          path: validation/rapports/
+          retention-days: 14
+
+  licences:
+    name: Licences des dépendances
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.100.1"
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-deny
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: uv sync
+      - run: cd web && npm ci
+      - run: make licences

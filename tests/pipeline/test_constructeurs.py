@@ -1,0 +1,196 @@
+"""Constructeurs et leurs check() : params, territoires, carte, almanach (sans réseau)."""
+
+import json
+import shutil
+from types import SimpleNamespace
+
+import pytest
+import yaml
+
+from pipeline.build import almanach, carte, params, territoires
+from pipeline.core import emprise, nomenclatures, paths
+from pipeline.core.source import SourceInfo
+from pipeline.core.store import dumps_jeu
+
+PARAM = {
+    "id": "fiscal.exemple.taux",
+    "libelle": "Taux d'exemple",
+    "unite": "part",
+    "centrale": 0.2,
+    "basse": 0.1,
+    "haute": 0.3,
+    "distribution": "triangulaire",
+    "domaine_validite": "petites variations",
+    "statut": "a_verifier",
+    "sources": [{"id": "etude-a"}],
+}
+
+
+@pytest.fixture
+def params_tmp(tmp_path, monkeypatch):
+    for d in ("registre", "jeu"):
+        (tmp_path / "params" / d).mkdir(parents=True)
+    monkeypatch.setattr(paths, "PARAMS", tmp_path / "params")
+    return tmp_path / "params"
+
+
+def ecrire(chemin, donnees):
+    chemin.write_text(yaml.safe_dump(donnees, allow_unicode=True), encoding="utf-8")
+
+
+def test_params_construit_trie_nature_fichier(params_tmp, dossiers):
+    ecrire(
+        params_tmp / "registre" / "b.yaml",
+        [
+            PARAM,
+            {
+                **PARAM,
+                "id": "a.legal.seuil",
+                "nature": "legal",
+                "distribution": "fixe",
+                "basse": 0.2,
+                "haute": 0.2,
+                "millesime": 2024,
+                "verifie_le": "2026-12-13",
+            },
+        ],
+    )
+    ecrire(params_tmp / "jeu" / "c.yaml", [{**PARAM, "id": "jeu.rythme", "nature": "jeu"}])
+    d = params.construire()
+    ids = [e["id"] for e in d["parametres"]]
+    assert ids == sorted(ids) == ["a.legal.seuil", "fiscal.exemple.taux", "jeu.rythme"]
+    par_id = {e["id"]: e for e in d["parametres"]}
+    assert par_id["fiscal.exemple.taux"]["nature"] == "monde"  # explicite même absente du YAML
+    assert par_id["fiscal.exemple.taux"]["fichier"] == "registre/b.yaml"
+    assert par_id["jeu.rythme"]["fichier"] == "jeu/c.yaml"
+    assert par_id["a.legal.seuil"]["verifie_le"] == "2026-12-13"
+    params.build()
+    assert [n for n, _ in params.check(dossiers["jeu"])] == ["OK"]
+    # Un YAML modifié rend params.json périmé : le check échoue.
+    ecrire(params_tmp / "jeu" / "c.yaml", [{**PARAM, "id": "jeu.rythme", "nature": "jeu", "centrale": 0.25}])
+    assert any(n == "ECHEC" and "pas à jour" in m for n, m in params.check(dossiers["jeu"]))
+
+
+def test_params_doublon_et_schema(params_tmp):
+    ecrire(params_tmp / "registre" / "a.yaml", [PARAM])
+    ecrire(params_tmp / "jeu" / "b.yaml", [PARAM])
+    with pytest.raises(ValueError, match="double"):
+        params.construire()
+    ecrire(params_tmp / "jeu" / "b.yaml", [{**PARAM, "id": "x.y", "unite": "kg"}])
+    with pytest.raises(ValueError, match="invalide"):
+        params.construire()
+
+
+def regions_synthetiques():
+    """Un petit carré par région COG : métropole autour du centre de la carte, outre-mer dans les encarts."""
+    out = []
+    metro = [c for t in nomenclatures.territoires()["territoires"] if not t["outre_mer"] for c in t["cog_regions"]]
+    for k, code in enumerate(metro):
+        lon, lat = -1.0 + (k % 5) * 1.2, 44.0 + (k // 5) * 1.2
+        out.append(
+            {
+                "code_insee": code,
+                "nom": f"R{code}",
+                "geometrie_geojson": json.dumps(
+                    {
+                        "type": "MultiPolygon",
+                        "coordinates": [
+                            [[[lon, lat], [lon + 1.1, lat], [lon + 1.1, lat + 1.1], [lon, lat + 1.1], [lon, lat]]]
+                        ],
+                    }
+                ),
+            }
+        )
+    for e in emprise.ENCARTS:
+        (l0, l1), (b0, b1) = e["lon"], e["lat"]
+        out.append(
+            {
+                "code_insee": e["cog_region"],
+                "nom": e["nom"],
+                "geometrie_geojson": json.dumps(
+                    {"type": "MultiPolygon", "coordinates": [[[[l0, b0], [l1, b0], [l1, b1], [l0, b1], [l0, b0]]]]}
+                ),
+            }
+        )
+    return out
+
+
+PAYS = [
+    {
+        "code": "DE",
+        "code_a3": "DEU",
+        "nom": "Allemagne",
+        "fenetre": "europe",
+        "anneaux_json": json.dumps([[[8, 47], [12, 47], [12, 52], [8, 52], [8, 47]]]),
+    }
+]
+
+
+def test_territoires_construction_et_controles():
+    nom = nomenclatures.territoires()
+    ign = [{"code_insee": r["code_insee"], "nom": r["nom"]} for r in regions_synthetiques()]
+    ign = [
+        {**r, "nom": next((t["nom"] for t in nom["territoires"] if t["cog_regions"] == [r["code_insee"]]), r["nom"])}
+        for r in ign
+    ]
+    d = territoires.construire(nom, ign)
+    assert [t["id"] for t in d["territoires"]][-1] == "FRY"
+    assert len(d["territoires"]) == 14
+    with pytest.raises(ValueError, match="nom"):
+        territoires.construire(nom, [{**r, "nom": "Autre"} if r["code_insee"] == "53" else r for r in ign])
+    with pytest.raises(ValueError, match="COG"):
+        territoires.construire(nom, ign[1:])
+
+
+def test_carte_synthetique_passe_ses_controles():
+    terr = nomenclatures.territoires()["territoires"]
+    d = carte.construire(regions_synthetiques(), PAYS, terr)
+    assert d["pays"][0]["code"] == "FR" and [p["code"] for p in d["pays"]] == ["FR", "DE"]
+    tj = territoires.construire(nomenclatures.territoires(), None)
+    echecs = [m for n, m in carte.verifier(d, tj) if n == "ECHEC"]
+    assert not echecs, echecs
+    assert len(dumps_jeu(d, compact=True).encode()) < carte.TAILLE_MAX
+    # Deux constructions identiques donnent le même fichier (déterminisme).
+    assert dumps_jeu(carte.construire(regions_synthetiques(), PAYS, terr), compact=True) == dumps_jeu(d, compact=True)
+
+
+def test_carte_controle_detecte_une_incoherence():
+    terr = nomenclatures.territoires()["territoires"]
+    d = carte.construire(regions_synthetiques(), PAYS, terr)
+    i = d["cases"]["pays"].index(0)
+    d["cases"]["territoire"][i] = -1
+    assert any(n == "ECHEC" for n, _ in carte.verifier(d, None))
+
+
+def test_almanach_construction(dossiers):
+    info = SourceInfo(
+        id="essai",
+        titre="T",
+        editeur="E",
+        page="https://e/",
+        licence="LO 2.0",
+        mention="Source : E",
+        registre="dgfip-ircom-2025-revenus-2024",
+        description="D",
+    )
+    src = SimpleNamespace(info=info, id="essai")
+    man = {
+        "a.zip": {"url": "https://e/a.zip", "sha256": "0" * 64, "bytes": 3, "retrieved": "2026-12-13T00:00:00+00:00"},
+        "inutile.zip": {"url": "u", "sha256": "1" * 64, "bytes": 1, "retrieved": "x"},
+    }
+    d = almanach.construire([src], {"essai": man}, {"essai": {"millesime": "2024", "fichiers": ["a.zip"]}})
+    (s,) = d["sources"]
+    assert [f["chemin"] for f in s["fichiers"]] == ["a.zip"]  # seuls les fichiers utilisés sont cités
+    with pytest.raises(ValueError, match="manifeste"):
+        almanach.construire([src], {"essai": {}}, {"essai": {"millesime": "2024", "fichiers": ["a.zip"]}})
+
+
+def test_fichiers_versionnes_passent_leurs_controles(dossiers):
+    """data/jeu/ versionné, contrôlé sans cache ni intermédiaires (comme en CI). La fraîcheur de params.json
+    par rapport aux YAML est contrôlée par `make data-check`, pas ici."""
+    for nom in ("territoires.json", "carte.json", "sources.json"):
+        shutil.copy(paths.ROOT / "data" / "jeu" / nom, dossiers["jeu"] / nom)
+    for mod in (territoires, carte, almanach):
+        resultats = mod.check(dossiers["jeu"])
+        assert not [m for n, m in resultats if n == "ECHEC"], resultats
+        assert any(n == "OK" for n, _ in resultats)

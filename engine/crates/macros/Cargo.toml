@@ -1,0 +1,14 @@
+[package]
+name = "f27-macros"
+description = "Attribut #[mecanisme(\"ID\")] du moteur de France2027"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+proc-macro = true
+
+[dev-dependencies]
+trybuild.workspace = true

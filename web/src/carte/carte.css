@@ -1,0 +1,25 @@
+.carte { display: flex; gap: 1rem; height: calc(100vh - 7rem); min-height: 420px; font-family: system-ui, sans-serif; }
+.carte__zone { flex: 1 1 auto; position: relative; min-width: 0; }
+.carte__conteneur { position: absolute; inset: 0; border: 1px solid #aab2bb; background: #f1f3f5; overflow: hidden; }
+.carte__canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.carte__canvas:active { cursor: grabbing; }
+.carte__canvas:focus-visible { outline: 3px solid #1d5694; outline-offset: -3px; }
+.carte__message { padding: 1rem; }
+.carte__commandes { position: absolute; top: 8px; right: 8px; display: flex; flex-direction: column; gap: 4px; }
+.carte__commandes button { width: 2rem; height: 2rem; font-size: 1.1rem; cursor: pointer; }
+.carte__bandeau { position: absolute; left: 8px; top: 8px; margin: 0; padding: 0.4rem 0.7rem; background: #fff; border: 1px solid #5b6673; font-size: 0.9rem; }
+.carte__infobulle { position: absolute; pointer-events: none; z-index: 5; max-width: 22rem; padding: 0.4rem 0.6rem; background: #fff; color: #111; border: 1px solid #5b6673; box-shadow: 0 2px 8px rgba(0,0,0,.2); font-size: 0.85rem; line-height: 1.35; }
+.carte__legende { flex: 0 0 22rem; max-width: 30%; overflow-y: auto; font-size: 0.9rem; }
+.carte__legende h2 { font-size: 1.05rem; margin: 0 0 0.4rem; }
+.carte__soustitre { margin: 0 0 0.8rem; color: #3c4650; }
+.carte__echelle { height: 14px; border: 1px solid #5b6673; }
+.carte__bornes { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+.carte__indispo { padding: 0.6rem; border: 1px dashed #5b6673; background: #f6f7f8; }
+.carte__raison, .carte__aide { color: #5b6673; font-size: 0.8rem; }
+.carte__legende table { border-collapse: collapse; width: 100%; }
+.carte__legende th, .carte__legende td { text-align: left; padding: 2px 4px; border-bottom: 1px solid #dde1e5; font-weight: normal; }
+.carte__legende td { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 800px) { .carte { flex-direction: column; height: auto; } .carte__zone { height: 60vh; flex: none; } .carte__legende { flex: none; max-width: none; } }
+.carte__biais { margin: 0 0 0.8rem; font-size: 0.85rem; }
+.carte__biais ul { margin: 0.3rem 0 0; padding-left: 1.2rem; }
+.carte__precision { margin: 0.4rem 0; font-size: 0.85rem; color: #3c4650; }

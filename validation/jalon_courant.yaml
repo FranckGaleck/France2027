@@ -1,0 +1,4 @@
+# Jalon en cours, tenu par le manager (incrémenté à la clôture de chaque jalon).
+# Les épisodes de calibrage à cible extraite dont le jalon est inférieur ou égal doivent être gelés
+# et non circulaires (tools/registres.py, docs/adr/0003-architecture-moteur-j0.md).
+jalon_courant: 0

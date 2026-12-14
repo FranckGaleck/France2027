@@ -1,0 +1,300 @@
+{
+  "format": "france2027.menages",
+  "version_format": 1,
+  "millesime": 2024,
+  "graine_population": 1,
+  "methode": "Fixture de test du moteur : 7 foyers repris des cas types C1, C3, C8, C4, C9, C10 et C7 de la fiche FIS-001 ; colonnes génériques fictives.",
+  "menages": {
+    "id": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "territoire": [
+      "FR1",
+      "FR1",
+      "FRK",
+      "FRK",
+      "FRY",
+      "FR1"
+    ],
+    "poids": [
+      812.5,
+      1204.0,
+      95.25,
+      300.0,
+      50.0,
+      10.0
+    ]
+  },
+  "colonnes_foyers": [
+    {
+      "nom": "situation_familiale",
+      "type": "code",
+      "valeurs": [
+        "celibataire",
+        "marie_pacse",
+        "divorce_separe",
+        "veuf"
+      ]
+    },
+    {
+      "nom": "personnes_a_charge",
+      "type": "entier"
+    },
+    {
+      "nom": "revenu_activite_euros",
+      "type": "euros_entiers"
+    },
+    {
+      "nom": "revenu_patrimoine_euros",
+      "type": "euros_entiers"
+    },
+    {
+      "nom": "invalidite",
+      "type": "booleen"
+    },
+    {
+      "nom": "quotite_travail",
+      "type": "reel"
+    },
+    {
+      "nom": "nb_enfants_charge",
+      "type": "entier"
+    },
+    {
+      "nom": "parent_isole",
+      "type": "booleen"
+    },
+    {
+      "nom": "ancien_parent_isole",
+      "type": "booleen"
+    },
+    {
+      "nom": "nb_declarants_65_ans_ou_plus",
+      "type": "entier"
+    },
+    {
+      "nom": "salaires_declarant1_euros",
+      "type": "euros_entiers"
+    },
+    {
+      "nom": "salaires_declarant2_euros",
+      "type": "euros_entiers"
+    },
+    {
+      "nom": "pensions_declarant1_euros",
+      "type": "euros_entiers"
+    },
+    {
+      "nom": "pensions_declarant2_euros",
+      "type": "euros_entiers"
+    },
+    {
+      "nom": "autres_revenus_nets_euros",
+      "type": "euros_entiers"
+    },
+    {
+      "nom": "charges_deductibles_euros",
+      "type": "euros_entiers"
+    },
+    {
+      "nom": "complement_rfr_euros",
+      "type": "euros_entiers"
+    },
+    {
+      "nom": "zone_outre_mer",
+      "type": "code",
+      "valeurs": [
+        "metropole",
+        "guadeloupe_martinique_reunion",
+        "guyane_mayotte"
+      ]
+    }
+  ],
+  "foyers": {
+    "id": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "menage": [
+      0,
+      1,
+      2,
+      2,
+      3,
+      4,
+      5
+    ],
+    "situation_familiale": [
+      "celibataire",
+      "marie_pacse",
+      "veuf",
+      "celibataire",
+      "divorce_separe",
+      "celibataire",
+      "celibataire"
+    ],
+    "personnes_a_charge": [
+      0,
+      2,
+      0,
+      1,
+      0,
+      3,
+      0
+    ],
+    "revenu_activite_euros": [
+      21000,
+      54000,
+      0,
+      15500,
+      32000,
+      18000,
+      412000
+    ],
+    "revenu_patrimoine_euros": [
+      0,
+      1200,
+      8000,
+      null,
+      0,
+      0,
+      95000
+    ],
+    "invalidite": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "quotite_travail": [
+      1.0,
+      0.8,
+      0.0,
+      0.5,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "nb_enfants_charge": [
+      0,
+      2,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "parent_isole": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "ancien_parent_isole": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false
+    ],
+    "nb_declarants_65_ans_ou_plus": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "salaires_declarant1_euros": [
+      30000,
+      40000,
+      66667,
+      50000,
+      36667,
+      50000,
+      0
+    ],
+    "salaires_declarant2_euros": [
+      0,
+      30000,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "pensions_declarant1_euros": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      25000
+    ],
+    "pensions_declarant2_euros": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "autres_revenus_nets_euros": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "charges_deductibles_euros": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "complement_rfr_euros": [
+      0,
+      1200,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "zone_outre_mer": [
+      "metropole",
+      "metropole",
+      "metropole",
+      "metropole",
+      "metropole",
+      "guadeloupe_martinique_reunion",
+      "metropole"
+    ]
+  }
+}

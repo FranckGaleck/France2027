@@ -1,0 +1,7 @@
+error: attendu : #[mecanisme("ABC-123")], un littéral de chaîne
+ --> tests/ui/vide.rs:2:1
+  |
+2 | #[f27_macros::mecanisme()]
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: this error originates in the attribute macro `f27_macros::mecanisme` (in Nightly builds, run with -Z macro-backtrace for more info)

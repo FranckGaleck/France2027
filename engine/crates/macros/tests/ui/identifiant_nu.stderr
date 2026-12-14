@@ -1,0 +1,5 @@
+error: attendu : #[mecanisme("ABC-123")], un littéral de chaîne
+ --> tests/ui/identifiant_nu.rs:2:25
+  |
+2 | #[f27_macros::mecanisme(FIS_001)]
+  |                         ^^^^^^^

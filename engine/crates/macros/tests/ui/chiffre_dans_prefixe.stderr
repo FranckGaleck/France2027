@@ -1,0 +1,5 @@
+error: identifiant de mécanisme « F1S-001 » invalide : forme attendue ^[A-Z]+-\d{3}$
+ --> tests/ui/chiffre_dans_prefixe.rs:2:25
+  |
+2 | #[f27_macros::mecanisme("F1S-001")]
+  |                         ^^^^^^^^^
