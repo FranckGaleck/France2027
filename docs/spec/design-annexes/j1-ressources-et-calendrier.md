@@ -769,3 +769,20 @@ Décisions acceptées sans changement :
 - D2 en novembre, avec repli sur D4 ;
 - les 2 places ;
 - les valeurs de `arbres.yaml` et de `calendrier.yaml`.
+
+---
+
+## 10. Démo publique (tâche J1-B2b, 2026-12-14)
+
+La démo « Budget 2028 » (ADR 0006) s'arrête à l'indice 12 (`jeu.calendrier.demo_indice_fin`). Son périmètre
+(leviers, décrets, crises, nœuds jouables, familles) et son écran de fin sont dans l'annexe
+`j1-perimetre-demo.md` et dans `params/jeu/perimetre/demo.yaml`. Conséquences pour cette annexe :
+
+- **Ressources** : aucune valeur ne change ; la démo applique les règles des §1 à §6 telles quelles, pour toutes
+  les familles.
+- **Décret de novembre (§8)** : le repli sur D4 n'existe pas dans la démo (D4 en est sorti). Si D2 manque au
+  gel, la première carte de décret de la démo est D1, en décembre (annexe démo, §3).
+- **Capacité (§2.6)** : la capacité de C3 arrive au plus tôt à l'indice 12, donc à la fin de la démo. Le bandeau
+  le dit avant le déblocage (annexe démo, §5.1).
+- **Objectifs (§5)** : « manqué » n'apparaît jamais au mois 12 ; dans la démo, les objectifs restent donc « atteint
+  à ce jour » ou « en cours », avec la projection des conseillers au mois 36.

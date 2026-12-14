@@ -119,3 +119,22 @@
   nature: jeu
   sources: []
   note: design.md §10.2 (D1 en décembre).
+
+- id: jeu.calendrier.demo_indice_fin
+  libelle: Indice du moteur où s'arrête la démo publique (ouverture du bilan d'étape, après le mois de jeu 12)
+  unite: entier
+  centrale: 12
+  basse: 12
+  haute: 12
+  distribution: fixe
+  domaine_validite: >-
+    Entier ; égal à l'indice d'ouverture du bilan d'étape (design §11.1 et §12.1) ; strictement inférieur à la
+    durée de la partie interne et des robots (36), qui ne lisent pas ce paramètre
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    ADR 0006, point 1 (la démo couvre le tutoriel et la première année, et s'arrête au mois 12). Lu par
+    l'interface de la démo pour ne proposer que « Terminer » au bilan et ouvrir l'écran de fin ; le moteur
+    continue de simuler 36 mois pour les robots et la partie interne. Un nœud n'est jouable dans la démo que s'il
+    peut être prêt avant cet indice (params/jeu/perimetre/demo.yaml ; annexe j1-perimetre-demo §5.2).

@@ -1,0 +1,232 @@
+# Périmètre de jeu de la démo « Budget 2028 », mois 1 à 12 (ADR 0006, points 1, 4 à 8 ; ROADMAP, J1, règle 3).
+# Auteur : game-designer-systemes (version du prompt 1), tâche J1-B2b. Statut : proposition, à valider par
+# directeur-jeu ; textes et ordre d'affichage à relire par neutralite. Conception et raisons :
+# docs/spec/design-annexes/j1-perimetre-demo.md.
+#
+# EMPLACEMENT. Ce fichier n'est pas un paramètre au sens de schemas/parametre.schema.json : il vit dans un
+# sous-dossier de params/jeu/ que tools/registres.py et pipeline/build/params.py ne parcourent pas (lecture non
+# récursive de params/jeu/*.yaml). Avant qu'il ne soit lu par l'interface, il faut (besoins relayés au manager) :
+#   - un schéma schemas/perimetre_demo.schema.json (architecte, devops) ;
+#   - un contrôle en CI (devops, qa) : un levier « ouvert » a toutes ses conditions remplies dans le dernier
+#     rapport de validation (validation/rapports/) et ses fiches au statut validee ; un nœud « jouable » a tous ses
+#     leviers requis ouverts et un indice de disponibilité au plus tôt < jeu.calendrier.demo_indice_fin ;
+#   - un constructeur dans pipeline/build/ qui le copie dans data/jeu/ (data-engineer).
+#
+# RÈGLE D'EXPOSITION (ADR 0006, point 6). Un levier est exposé au public si et seulement si : ses fiches sont
+# validee ; ses épisodes sont verts, ou son biais est affiché ; les invariants sont verts ; son rendement d'un point
+# est dans la fourchette des chiffrages publiés (critère de passage du J1) ; ses deux sens sont réglables.
+# Par défaut, tout est fermé. Un levier fermé l'est pour tous les joueurs, toutes les familles et les deux sens,
+# avec le même texte. Aucun état ne dépend de la famille, de la voie, du sens ou d'une graine.
+#
+# CHANGEMENT D'ÉTAT. Seul un commit relu change un « etat » : econometre propose (rapport de validation à
+# l'appui), neutralite relit tout passage depuis ferme_biais, le manager approuve. Le gel du périmètre
+# (15 février 2027) fige la liste des leviers « dans_demo » ; seuls les états peuvent encore passer à « ouvert ».
+format: france2027.perimetre_demo
+version_format: 1
+scenario: budget_2028
+statut: proposition
+valide_par: null
+
+fin:
+  indice_fin: jeu.calendrier.demo_indice_fin     # paramètre de params/jeu/calendrier.yaml (12 : bilan d'étape)
+  choix_suite: [terminer]                         # « Continuer » n'est pas proposé dans la démo (design §12.1, version de test)
+  ecran_fin: content/demo/textes.yaml             # clés demo.fin.*
+
+etats:
+  ouvert: exposé, réglable dans les deux sens, avec l'étiquette de son mode ; biais_affiche renseigné s'il y a lieu
+  ferme: grisé dans l'atelier, sans prévision ni bandeau ; texte demo.levier.ferme, le même dans les deux sens
+  ferme_biais: >-
+    fermé tant qu'un biais connu n'est pas mesuré et affiché là où le chiffre se lit (neutralité R1, tâche B10,
+    design §11.4) ; texte demo.levier.ferme_biais ; passe à « ouvert » avec biais_affiche renseigné, jamais sans
+  hors_demo: >-
+    hors du périmètre de la démo quel que soit l'état de sa validation ; grisé, texte demo.levier.version_complete
+
+# ----------------------------------------------------------------------------------------------------- Leviers
+# fiches : famille et identifiant (null tant que la fiche n'existe pas). episodes : identifiants de
+# validation/episodes/ ; « invariants » désigne la suite d'invariants de make valider.
+# mode : effet_mecanique (étiquette « effet mécanique », ROADMAP J1) ; le passage à un autre mode est une décision
+# d'econometre et du manager.
+leviers:
+  # Leviers du budget visés pour la démo (ROADMAP J1, « leviers sûrs, en effet mécanique étiqueté »).
+  - {id: allegements_cotisations_patronales, libelle: Allègements de cotisations patronales, dans_demo: true, etat: ferme, mode: effet_mecanique, fiches: [{famille: TRA, id: null}, {famille: FIS, id: null}], episodes: [CICE, invariants]}
+  - {id: csg, libelle: CSG, dans_demo: true, etat: ferme, mode: effet_mecanique, fiches: [{famille: FIS, id: null}], episodes: [CICE, invariants]}
+  - {id: emploi_public, libelle: Emploi public, dans_demo: true, etat: ferme, mode: effet_mecanique, fiches: [{famille: TRA, id: null}, {famille: FIN, id: null}, {famille: MAC, id: null}], episodes: [CICE, invariants]}
+  - {id: impot_societes, libelle: Impôt sur les sociétés, dans_demo: true, etat: ferme, mode: effet_mecanique, fiches: [{famille: FIS, id: null}], episodes: [CICE, invariants], borne_legale: "plancher du Pilier 2 (rules/ue/, institutions-ue)"}
+  - id: indexation_baremes_prestations
+    libelle: Indexation des barèmes et des prestations
+    dans_demo: true
+    etat: ferme
+    mode: effet_mecanique
+    fiches: [{famille: FIS, id: null}, {famille: SOC, id: null}]
+    episodes: [CICE, invariants]
+    perimetre_du_levier: >-
+      écart à l'indexation usuelle de la base de référence (annexe j1-ressources-et-calendrier §6.1), sur les
+      barèmes, seuils et prestations de cette base, sauf le barème de l'impôt sur le revenu et le PFU (qui suivent
+      la règle de leur propre levier, R1) et sauf les pensions (levier retraites). Liste exacte : eco-fiscalite.
+  - {id: investissement_public, libelle: Investissement public, dans_demo: true, etat: ferme, mode: effet_mecanique, fiches: [{famille: MAC, id: null}], episodes: [CICE, invariants]}
+  - {id: minima_sociaux, libelle: Minima sociaux (RSA et prime d'activité), dans_demo: true, etat: ferme, mode: effet_mecanique, fiches: [{famille: SOC, id: null}, {famille: TRA, id: null}], episodes: [CICE, invariants]}
+  - {id: tva_taux_normal, libelle: TVA (taux normal), dans_demo: true, etat: ferme, mode: effet_mecanique, fiches: [{famille: FIS, id: null}], episodes: [CICE, invariants], borne_legale: "taux normal minimum de la directive TVA (rules/ue/, institutions-ue)"}
+
+  # Levier carbone/énergie (décision de l'humain, ADR 0006, point 7).
+  - id: accises_energie_carbone
+    libelle: Fiscalité de l'énergie (composante carbone)
+    dans_demo: true
+    etat: ferme
+    mode: effet_mecanique
+    fiches: [{famille: FIS, id: null}, {famille: MAC, id: null}]
+    episodes: [invariants]
+    episode_de_reference: CARBONE-2018   # qualitatif, critère du J2 ; sa place dans la condition d'ouverture est à fixer par econometre
+    borne_legale: niveaux minimaux de taxation de la directive 2003/96/CE (rules/ue/, institutions-ue)
+    note: >-
+      L'effet mécanique demande la consommation d'énergie des ménages par segment : c'est la donnée de la fiche
+      MAC- « énergie exogène » (design §10.3, même fiche que D6 et K2).
+
+  # Barème de l'impôt sur le revenu : fermé par défaut, ouverture prioritaire avant le gel (ADR 0006, point 5).
+  - id: bareme_ir
+    libelle: Barème de l'impôt sur le revenu
+    dans_demo: true
+    etat: ferme_biais
+    mode: effet_mecanique
+    fiches: [{famille: FIS, id: FIS-001}]
+    episodes: [IR-2020, invariants]
+    conditions_supplementaires:
+      - contrôle du sommet de la distribution (B10, puis correction si possible), testé dans les deux sens (R1)
+      - rendement d'un point dans la fourchette des chiffrages publiés (econometre)
+    biais_affiche: null
+    lies_a_r1: [pfu, regime_impatries, vue_par_decile, vue_par_region]
+
+  # Paire indivisible (ROADMAP J1) : les deux si leurs épisodes sont verts au gel, sinon aucun.
+  - {id: retraites, libelle: Retraites (âge légal et indexation des pensions), dans_demo: true, etat: ferme, paire: retraites_patrimoine, mode: effet_mecanique, fiches: [{famille: RET, id: null}], episodes: [RETR-2010, RETR-2010-EMPLOI, RETR-2010-CHOMAGE, invariants]}
+  - {id: impot_fortune, libelle: Impôt sur la fortune (ISF et IFI en un levier), dans_demo: true, etat: ferme, paire: retraites_patrimoine, mode: effet_mecanique, fiches: [{famille: FIS, id: null}], episodes: [ISF-IFI-2018, ISF-IFI-2018-DIVIDENDES, invariants]}
+
+  # Leviers de base hors de la démo (ADR 0006, conséquences ; design §11.4 pour le PFU).
+  - {id: pfu, libelle: Prélèvement forfaitaire unique, dans_demo: false, etat: hors_demo, fiches: [{famille: FIS, id: null}], episodes: [], note: aussi couvert par R1}
+  - {id: droits_succession, libelle: Droits de succession, dans_demo: false, etat: hors_demo, fiches: [{famille: FIS, id: null}], episodes: []}
+  - {id: taxe_detention_immobiliere, libelle: Taxe sur la détention immobilière, dans_demo: false, etat: hors_demo, fiches: [{famille: LOG, id: null}, {famille: FIS, id: null}], episodes: []}
+
+  # Instruments ouverts par des nœuds (content/arbres/). Ils suivent la même règle d'exposition ; un nœud dont
+  # un levier requis n'est pas ouvert n'est pas jouable (voir « arbres »).
+  - {id: enveloppe_formation, libelle: Enveloppe pluriannuelle éducation et formation, dans_demo: true, etat: ferme, noeud: SD3, fiches: [{famille: TRA, id: null}, {famille: MAC, id: null}], episodes: [invariants]}
+  - {id: reglementation_services, libelle: Réglementation des marchés de services, dans_demo: true, etat: ferme, noeud: L2, fiches: [{famille: MAC, id: null}], episodes: [invariants]}
+  - {id: regime_impatries, libelle: Régime des impatriés, dans_demo: true, etat: ferme_biais, noeud: L3, fiches: [{famille: OUV, id: null}], episodes: [invariants], note: couvert par R1 (design §11.4)}
+  - {id: moyens_controle_fiscal, libelle: Moyens du contrôle fiscal, dans_demo: true, etat: ferme, noeud: C5, fiches: [{famille: FIS, id: null}], episodes: [invariants]}
+  - {id: pre_remplissage_prestations, libelle: Pré-remplissage des prestations, dans_demo: true, etat: ferme, noeud: C6, fiches: [{famille: SOC, id: null}], episodes: [invariants]}
+  - {id: regle_affectation, libelle: Règle d'affectation, dans_demo: true, etat: ferme, noeud: C7, fiches: [{famille: FIN, id: null}], episodes: [invariants]}
+  - {id: norme_consommation_publique, libelle: Norme d'évolution de la consommation publique, dans_demo: false, etat: hors_demo, noeud: L5, fiches: [{famille: FIN, id: null}, {famille: MAC, id: null}], episodes: []}
+  - {id: licenciement_indemnisation, libelle: Règles de licenciement et indemnisation du chômage, dans_demo: false, etat: hors_demo, noeuds: [SD5, L6], fiches: [{famille: TRA, id: null}], episodes: []}
+  - {id: capitalisation_obligatoire, libelle: Capitalisation obligatoire, dans_demo: false, etat: hors_demo, noeud: SD6, fiches: [{famille: RET, id: null}, {famille: MAC, id: null}], episodes: []}
+  - {id: impots_production, libelle: Impôts sur la production, dans_demo: false, etat: hors_demo, noeud: L4, fiches: [{famille: FIS, id: null}], episodes: []}
+
+# Formes pluriannuelles (« trajectoire ») d'un levier de base : même état que le levier dont elles sont la forme,
+# plus la gestion des lois en vigueur par date dans le moteur. Utilisées par L1 et par les réserves.
+formes_pluriannuelles:
+  - {id: trajectoire_impot_societes, forme_de: impot_societes}
+  - {id: trajectoire_allegements_cotisations, forme_de: allegements_cotisations_patronales}
+  - {id: trajectoire_emploi_public, forme_de: emploi_public}
+  - {id: trajectoire_csg, forme_de: csg}
+  - {id: trajectoire_investissement_public, forme_de: investissement_public}
+  - {id: trajectoire_pfu, forme_de: pfu}
+  - {id: trajectoire_droits_succession, forme_de: droits_succession}
+  - {id: trajectoire_indexation_pensions, forme_de: retraites}
+
+# ----------------------------------------------------------------------------------------------------- Décrets
+# Même règle d'exposition que les leviers (fiches validee, deux sens là où le droit le permet). Les mois sont des
+# mois de jeu de la démo (1 = juin 2027).
+decrets:
+  - {id: D1, nom: Revalorisation du SMIC au 1er janvier, dans_demo: true, etat: ferme, declenchement: {calendrier: jeu.calendrier.decret_smic_mois}, mois_demo: [7], fiches: [{famille: TRA, id: null}]}
+  - id: D2
+    nom: Point d'indice de la fonction publique
+    dans_demo: true
+    etat: ferme
+    declenchement: {calendrier: jeu.calendrier.decret_point_indice_mois}
+    mois_demo: [6]
+    fiches: [{famille: TRA, id: null}, {famille: FIN, id: null}]
+    repli_design: D4
+    repli_demo: null
+    note: >-
+      Le repli du design (D4) est hors de la démo (ADR 0006). Si la fiche de D2 n'est pas validée au gel, la
+      première carte de décret du tutoriel devient D1 en décembre (annexe j1-perimetre-demo §3).
+  - id: D3
+    nom: Gestion des crédits en cours d'année
+    dans_demo: true
+    etat: ferme
+    declenchement: {regle: "après un mois de résultats où l'écart entre la dépense publiée et la prévision sort de la bande des conseillers, dans un sens ou dans l'autre"}
+    mois_demo_possibles: [2, 5, 8, 11]
+    fiches: [{famille: FIN, id: null}]
+  - id: D8
+    nom: Aide exceptionnelle aux ménages
+    dans_demo: true
+    etat: ferme
+    declenchement: {regle: "après un mois de résultats où la hausse des prix à la consommation publiée dépasse le haut de la bande des conseillers, quelle qu'en soit l'origine (mesure du joueur ou choc tiré de la graine)"}
+    mois_demo_possibles: [2, 5, 8, 11]
+    fiches: [{famille: SOC, id: null}, {famille: MAC, id: null}]
+    note: >-
+      Pas d'option de baisse : une aide est un transfert positif ou nul ; l'asymétrie est celle de l'instrument,
+      écrite sur la carte comme celle de D1. Sans K2, le déclencheur ne dépend d'aucun seuil chiffré nouveau.
+  - {id: D6, nom: Bouclier tarifaire sur l'énergie, dans_demo: false, etat: hors_demo, condition_entree: K2 entre dans la démo, fiches: [{famille: MAC, id: null}, {famille: FIN, id: null}]}
+  - {id: D4, nom: Règles de crédit immobilier, dans_demo: false, etat: hors_demo}
+  - {id: D5, nom: Aides au logement, dans_demo: false, etat: hors_demo}
+  - {id: D7, nom: Encadrement des loyers, dans_demo: false, etat: hors_demo}
+  - {id: D9, nom: Réquisition pendant une grève bloquante, dans_demo: false, etat: hors_demo}
+  - {id: D10, nom: Maturité des émissions de dette, dans_demo: false, etat: hors_demo}
+
+# ----------------------------------------------------------------------------------------------------- Crises
+crises:
+  - {id: K1, nom: Tension sur la dette, dans_demo: true, etat: ferme, fiches: [{famille: FIN, id: null}], reponses_demo: [texte de loi court (leviers ouverts), règle d'affectation si C7 est prêt, attendre]}
+  - id: K3
+    nom: Mobilisation sociale
+    dans_demo: conditionnel
+    etat: ferme
+    condition_entree: >-
+      les sept bases ont leur assiette et le calibrage A, B, C de POL-004 est fait (POL-004, encadré de tête) ;
+      sinon K3 est absente de la démo et le coût d'une mobilisation est nul pour tous, dans les deux sens
+    fiches: [{famille: POL, id: POL-004}]
+    reponses_demo: [retirer ou suspendre la mesure, accepter une demande (levier ouvert), tenir]
+    note: D9 (réquisition) est hors de la démo ; la réponse « réquisition » n'est pas proposée.
+  - {id: K2, nom: Choc énergétique, dans_demo: false, etat: hors_demo}
+
+# ----------------------------------------------------------------------------------------------------- Arbres
+# jouable : déblocable dans la démo si tous ses leviers requis sont ouverts (sinon, sa réserve de démo si elle est
+# ouverte ; sinon fermé). version_complete : visible, fermé, mention demo.noeud.version_complete.
+# indice_pret_au_plus_tot : calculé (annexe §5.2), déblocage à l'indice 0, prérequis prêts au plus tôt, places de
+# session respectées ; à recalculer par un test, jamais à corriger à la main.
+arbres:
+  ordre_affichage: [commun, liberale, sociale_democrate]   # arbre commun d'abord, puis ordre alphabétique (revue phase A, 5b)
+  noeuds:
+    - {id: C1, demo: jouable, indice_pret_au_plus_tot: 3}
+    - {id: C2, demo: jouable, indice_pret_au_plus_tot: 9}
+    - {id: C3, demo: jouable, indice_pret_au_plus_tot: 3, note: "sa capacité arrive au plus tôt à l'indice 12, à l'ouverture du bilan"}
+    - {id: C4, demo: jouable, indice_pret_au_plus_tot: 3}
+    - {id: C5, demo: conditionnel, condition: "fiche FIS- du recouvrement validee au gel, sinon version_complete", indice_pret_au_plus_tot: 9}
+    - {id: C6, demo: conditionnel, condition: "fiche SOC- du recours et des indus validee au gel, sinon version_complete", indice_pret_au_plus_tot: 9}
+    - {id: C7, demo: jouable, indice_pret_au_plus_tot: 10, note: "déblocage seulement en session (une place), donc au plus tôt à l'indice 4"}
+    - {id: SD1, demo: jouable, indice_pret_au_plus_tot: 3}
+    - {id: SD2, demo: jouable, indice_pret_au_plus_tot: 3}
+    - {id: SD3, demo: jouable, indice_pret_au_plus_tot: 9, reserve_demo: trajectoire_emploi_public}
+    - {id: SD4, demo: version_complete, indice_pret_au_plus_tot: 16}
+    - {id: SD5, demo: version_complete, indice_pret_au_plus_tot: 18}
+    - {id: SD6, demo: version_complete, indice_pret_au_plus_tot: 25}
+    - {id: L1, demo: jouable, indice_pret_au_plus_tot: 3}
+    - {id: L2, demo: jouable, indice_pret_au_plus_tot: 3, reserve: trajectoire_allegements_cotisations}
+    - {id: L3, demo: jouable, indice_pret_au_plus_tot: 9, reserve_demo: trajectoire_csg, note: instrument et réserve du design couverts par R1}
+    - {id: L5, demo: version_complete, indice_pret_au_plus_tot: 16}
+    - {id: L4, demo: version_complete, indice_pret_au_plus_tot: 18}
+    - {id: L6, demo: version_complete, indice_pret_au_plus_tot: 25}
+  ecart_publie_si: >-
+    à la livraison, les deux voies n'ont pas le même nombre de nœuds jouables par rang, ou pas le même nombre de
+    réserves (de design ou de démo) par rang : l'écart est publié dans les notes de version et dans le rapport de
+    neutralite, jamais compensé (ROADMAP §2, règle 3)
+
+# ----------------------------------------------------------------------------------------------------- Familles
+# Toutes les familles de content/partis.yaml sont au choix, avec les mêmes règles (ADR 0006, point 8). Ordre :
+# alphabétique du nom de famille affiché (U2, revue phase A, 5b), aucune présélection. Clés ASCII fixes, pour ne
+# pas dépendre d'une collation locale ; l'ordre est à recalculer pour chaque langue d'affichage.
+familles:
+  source: content/partis.yaml
+  toutes_au_choix: true
+  preselection: aucune
+  ordre_fr: [centre_liberal, droite, droite_nationale, ecologistes, gauche_radicale, sociale_democratie, souverainistes]
+  difficulte_affichee: >-
+    pour chaque famille : sièges, voix manquantes pour la majorité absolue, nombre minimal de groupes à rallier,
+    calculés par le moteur (POL-003) ; puis l'écart de coût de ralliement en phase C. Aucun mot de jugement.
+  voie_propre: aucune famille   # les arbres ne dépendent pas de la famille (design §6.1 et §7, règle 4)

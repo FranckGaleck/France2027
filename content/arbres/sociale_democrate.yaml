@@ -1,0 +1,102 @@
+# Voie partielle sociale-démocrate à la danoise du J1 (design.md §9.1, §9.2 bis, §9.3).
+# Auteur : game-designer-systemes (J1-B2b). Statut : proposition, à valider par directeur-jeu.
+# Aucun schéma n'existe encore pour content/arbres/ : à créer (architecte, avec qa).
+#
+# Forme commune aux trois arbres (commun, sociale_democrate, liberale) :
+# - rang : racine | intermediaire | profond. Coût et délai de préparation par rang, communs à tous les arbres
+#   (design §7, règle 3), dans params/jeu/. Aucun chiffre dans ce fichier.
+# - prerequis : {tous: [...]} ou {un_parmi: [...]}. Étapes de préparation politique et administrative, pas des
+#   liens de causalité économique (design §7, règle 9).
+# - debloque : instrument (levier ou forme de levier), action ou capacité. Jamais un coefficient ni une remise
+#   (design §7, règle 1).
+# - leviers_requis : leviers de params/jeu/perimetre/demo.yaml dont dépend l'instrument. Un nœud n'est jouable
+#   que si tous sont « ouvert » (règle d'exposition, ADR 0006, point 6).
+# - critere_capacite_mise_en_oeuvre : reglage | regle_nouvelle | circuit_nouveau (design §6.2, critère unique).
+# - texte : budgetaire | ordinaire | a_trancher (institutions-fr) | aucun.
+# - reserve : nœud de repli de design §9.3 (même rang, mêmes prérequis, mêmes dépendants). reserve_demo : repli
+#   propre à la démo, voir docs/spec/design-annexes/j1-perimetre-demo.md §5.3.
+# - Tout instrument se règle dans les deux sens ; le nom du nœud décrit l'usage typique de la doctrine, pas une
+#   borne (design §7, règle 8).
+arbre: sociale_democrate
+nom_affiche: Sociale-démocrate à la danoise
+statut: proposition
+noeuds:
+  - id: SD1
+    nom: Bascule entre TVA et cotisations
+    rang: racine
+    prerequis: {tous: []}
+    debloque: {type: instrument, id: bascule_tva_cotisations}
+    leviers_requis: [tva_taux_normal, allegements_cotisations_patronales]
+    fiches: [{famille: FIS, etat_design: prevue}, {famille: TRA, etat_design: prevue}, {famille: FIN, etat_design: prevue}]
+    texte: budgetaire
+    places_ordre_du_jour: 0
+    critere_capacite_mise_en_oeuvre: reglage
+    reserve: null
+    risques: [prix et pouvoir d'achat des retraités et des inactifs (TVA en hausse), recettes de la Sécurité sociale (dans l'autre sens), effet emploi selon le monde caché]
+
+  - id: SD2
+    nom: Gain à l'emploi renforcé
+    rang: racine
+    prerequis: {tous: []}
+    debloque: {type: instrument, id: bareme_prime_activite}
+    leviers_requis: [minima_sociaux]
+    fiches: [{famille: TRA, etat_design: prevue}, {famille: SOC, etat_design: prevue}]
+    texte: budgetaire
+    places_ordre_du_jour: 0
+    critere_capacite_mise_en_oeuvre: reglage
+    reserve: null
+    risques: [coût budgétaire, effet sur la participation faible ou fort selon le monde caché, effets de seuil]
+
+  - id: SD3
+    nom: Formation tout au long de la vie
+    rang: intermediaire
+    prerequis: {tous: [SD2]}
+    debloque: {type: instrument, id: enveloppe_formation}
+    leviers_requis: [enveloppe_formation]
+    fiches: [{famille: TRA, etat_design: prevue}, {famille: MAC, etat_design: prevue}]
+    texte: budgetaire
+    places_ordre_du_jour: 0
+    critere_capacite_mise_en_oeuvre: reglage
+    reserve: null
+    reserve_demo: {instrument: trajectoire_emploi_public, leviers_requis: [emploi_public]}
+    risques: [effet tardif, souvent après la partie, rendement incertain, coût pour la dette]
+
+  - id: SD4
+    nom: Indexation différenciée des pensions
+    rang: intermediaire
+    prerequis: {tous: [C7]}
+    debloque: {type: instrument, id: indexation_differenciee_pensions}
+    leviers_requis: [retraites]
+    fiches: [{famille: RET, etat_design: prevue}]
+    condition_donnees: pensions individuelles dans la population synthétique (data-scientist)
+    texte: a_trancher
+    places_ordre_du_jour: 0
+    critere_capacite_mise_en_oeuvre: regle_nouvelle
+    reserve: {instrument: trajectoire_indexation_pensions, leviers_requis: [retraites]}
+    risques: [perte de revenu concentrée sur les retraités concernés, effet de demande à court terme]
+
+  - id: SD5
+    nom: Flexicurité
+    rang: profond
+    prerequis: {tous: [SD3, SD1]}
+    debloque: {type: instrument, id: licenciement_indemnisation}
+    leviers_requis: [licenciement_indemnisation]
+    fiches: [{famille: TRA, etat_design: nouvelle}]
+    texte: ordinaire
+    places_ordre_du_jour: 0
+    critere_capacite_mise_en_oeuvre: regle_nouvelle
+    reserve: {instrument: trajectoire_investissement_public, leviers_requis: [investissement_public]}
+    risques: ["voir design §9.2 bis : identiques pour SD5 et L6"]
+
+  - id: SD6
+    nom: Capitalisation obligatoire
+    rang: profond
+    prerequis: {tous: [SD4, SD1]}
+    debloque: {type: instrument, id: capitalisation_obligatoire}
+    leviers_requis: [capitalisation_obligatoire]
+    fiches: [{famille: RET, etat_design: prevue}, {famille: MAC, etat_design: prevue}]
+    texte: a_trancher
+    places_ordre_du_jour: 0
+    critere_capacite_mise_en_oeuvre: circuit_nouveau
+    reserve: null
+    risques: [double paiement d'une génération pendant la transition, demande plus faible à court terme, rendement des fonds tiré dans le monde caché]
