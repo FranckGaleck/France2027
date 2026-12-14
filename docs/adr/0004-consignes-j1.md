@@ -220,3 +220,7 @@ Colonne « Actif dès J1 » de `docs/equipe.md`, par phase ; `veille` et `eco-ia
      - La validation des épisodes historiques. Un mécanisme économique peut être simplifié pour le jeu, mais il doit rester validé.
    - **Arbitre.** Le directeur de jeu arbitre réalisme contre plaisir, et le manager tranche en cas de désaccord avec un spécialiste.
    - **Mise en pratique.** Les revues des spécialistes (institutions-fr, économistes) distinguent « faux et trompeur » (à corriger) de « simplification acceptable » (à signaler). Seul le premier bloque.
+12. **Le joueur est le Président de la République** (précision de forme, cohérente avec `10-vision-et-jouabilite.md` :
+   « la défaite est commune : perdre la présidentielle »). Une censure renverse le Gouvernement, pas le joueur : le texte
+   tombe, un nouveau Premier ministre est nommé (délai de formation d'un mois), la partie continue (design.md §15, J1).
+   La dissolution (art. 12) n'est pas modélisée au J1 et va à la roadmap.
