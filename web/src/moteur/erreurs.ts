@@ -4,6 +4,9 @@
 // (ADR 0003, D12). Le pont les convertit en `ErreurMoteur` typée ; il ajoute ses propres codes pour ce qui ne
 // vient pas du moteur (fichier absent, Worker en panne, partie non créée).
 
+import type { Refus } from "./types";
+import { MOTIFS_REFUS } from "./types";
+
 /** Codes stables du moteur (`ErreurMoteur::code()` dans `engine/crates/core/src/erreur.rs`). */
 export const CODES_MOTEUR = [
   "DONNEES_INVALIDES",
@@ -39,6 +42,11 @@ export const CODES_PONT = [
   "REQUETE_INVALIDE",
   /** Erreur sans code reconnu. */
   "ERREUR_INTERNE",
+  /**
+   * Prévision abandonnée par l'hôte : brouillon modifié, mois avancé, partie remplacée ou groupe fermé (ADR 0003-A4a,
+   * point 9). Ce n'est pas une erreur du moteur : l'écran l'ignore.
+   */
+  "PREVISION_ANNULEE",
 ] as const;
 
 export type CodeErreurMoteur = (typeof CODES_MOTEUR)[number];
@@ -70,12 +78,15 @@ export class ErreurMoteur extends Error {
     this.detail = detail;
   }
 
-  /** Refus structuré (objet JSON du moteur) si `code === "REFUS"`, sinon `null`. */
-  get refus(): Record<string, unknown> | null {
+  /**
+   * Refus structuré (`docs/DATA_CONTRACTS.md`, forme `Refus`) si `code === "REFUS"` et que le détail est le JSON
+   * d'un refus, sinon `null`. Simple lecture du JSON du moteur : aucune règle n'est évaluée ici.
+   */
+  get refus(): Refus | null {
     if (this.code !== "REFUS") return null;
     try {
       const v: unknown = JSON.parse(this.detail);
-      return typeof v === "object" && v !== null ? (v as Record<string, unknown>) : null;
+      return estRefus(v) ? v : null;
     } catch {
       return null;
     }
@@ -108,4 +119,13 @@ export function convertirErreur(e: unknown): ErreurMoteur {
   }
   const nom = e instanceof Error ? `${e.name} : ` : "";
   return new ErreurMoteur("ERREUR_INTERNE", `${nom}${texte}`);
+}
+
+const MOTIFS: ReadonlySet<string> = new Set<string>(MOTIFS_REFUS);
+
+/** Vérifie la forme d'un refus (motif connu, `detail` textuel, `parametres` en liste). */
+export function estRefus(v: unknown): v is Refus {
+  if (typeof v !== "object" || v === null) return false;
+  const r = v as { motif?: unknown; detail?: unknown; parametres?: unknown };
+  return typeof r.motif === "string" && MOTIFS.has(r.motif) && typeof r.detail === "string" && Array.isArray(r.parametres);
 }
