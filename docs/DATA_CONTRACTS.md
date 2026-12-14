@@ -207,8 +207,19 @@ for g in range(1, 31):
     r = population.construire(g, e)       # déterministe pour (g, entrées) ; environ 0,5 s
     octets = r.octets()                   # contenu de menages.json pour la graine g, à passer au moteur
     exo = r.salaires_exoneres             # S1 + S2 + S4 + S5 déclarés par foyer, ordre du fichier (marge 4)
-    # r.document : dict ; r.rapport : écarts aux marges, poids, effectif de Kish, contrôles hors impôt
+    postes = r.postes_complement          # {poste: [euros par foyer]}, ordre du fichier (contrôle du sommet)
+    # r.document : dict ; r.rapport : écarts aux marges, poids, effectif de Kish, contrôles hors impôt,
+    # r.rapport["sommet"] : S mesuré selon IR-REC-sommet.md § 5 (controles.Sommet)
 ```
+
+`r.postes_complement` (passe J1-T0.3, IR-REC-sommet.md § 10) : montant en euros de chacun des neuf postes du
+complément de RFR (`structure_a_priori.yaml`, `complement_rfr.postes`, dans cet ordre), par foyer et dans
+l'ordre des foyers de `menages.json`. Ce ne sont pas des colonnes de FIS-001 ni du fichier : comme
+`salaires_exoneres`, ils sortent de `construire`. Pour chaque foyer, la somme des postes égale
+`complement_rfr_euros`. La part α_p des cases 2DC, 2TR, 3VG et 3UA dans chaque poste est
+`Poste.alpha` (`e.postes`) : 0,872083 pour `capitaux_et_plus_values`, 0 pour les autres. La mesure de S
+(`controles.part_sommet`) et l'ensemble des 30 graines avec verdict (`population.ensemble`) sont décrits
+dans `pipeline/population/README.md`.
 
 `population.verifier_document(doc, territoires)` renvoie la liste des erreurs de contrat (vide si conforme) ;
 `population.ecarts_document(doc, e, salaires_exoneres=None)` l'écart relatif maximal par marge, recalculé

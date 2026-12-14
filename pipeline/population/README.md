@@ -4,7 +4,8 @@ Produit `data/jeu/menages.json` (contrat : ADR 0003-D15, colonnes de foyers de F
 fiscaux résidents, un foyer par ménage (ADR 0002-D5), hauts revenus sur-représentés avec des poids
 (ADR 0002-D4), calés sur les six marges gelées d'IR-REC (`validation/episodes/IR-REC.yaml`). Auteur :
 data-scientist (J0-T9 ; corrections C2 à C4 du diagnostic `validation/diagnostics/IR-REC-2026-12-14.md`,
-2026-12-14). Ce document décrit la méthode ; le contrat de `menages.json` est dans `docs/DATA_CONTRACTS.md`.
+2026-12-14 ; passe J1-T0.3 de la reprise d'IR-REC, 2026-12-14, voir « Passe J1-T0.3 »). Ce document décrit
+la méthode ; le contrat de `menages.json` est dans `docs/DATA_CONTRACTS.md`.
 
 ## Commandes et API
 
@@ -13,6 +14,7 @@ data-scientist (J0-T9 ; corrections C2 à C4 du diagnostic `validation/diagnosti
 | Population versionnée (graine 1) et rapport de calage | `uv run python -m pipeline population` |
 | Contrôles (taille, contrat, cohérence, reproduction, marges, chargement par le moteur) | `make data-check` (`population.check`) |
 | Population pour une graine (ensemble de validation d'IR-REC) | `population.construire(graine, entrees=None)` |
+| Contrôles hors impôt, marges et contrôle du sommet sur les graines 1 à 30, avec verdict | `population.ensemble(graines, entrees)` |
 
 ```python
 from pipeline import population
@@ -21,7 +23,9 @@ entrees = population.Entrees.charger()  # à charger une fois pour tout l'ensemb
 for graine in range(1, 31):
     r = population.construire(graine, entrees)  # r.document (dict), r.octets() (menages.json), r.rapport
     # r.salaires_exoneres : S1, S2, S4, S5 déclarés par foyer (ordre du fichier), pour la marge 4
+    # r.postes_complement : {poste: euros par foyer} (ordre du fichier), somme = complement_rfr_euros
     # r.rapport["controles"] : contrôles hors impôt C2 à C4 (controles.Controle)
+    # r.rapport["sommet"] : S, ᾱ et G1 du contrôle du sommet (controles.Sommet), mesure seulement
 ```
 
 `construire` ne lit que des fichiers versionnés : `validation/donnees/ircom_regions.json`,
@@ -32,7 +36,10 @@ for graine in range(1, 31):
 la graine 1 est versionnée (ADR 0002-D9) ; les autres tirages ne sont pas écrits sur disque.
 
 Durée : 0,5 à 0,9 s par population sur la machine de développement (un fil BLAS), 18 s pour les
-graines 1 à 30, toutes calées avec les premières bornes [0,2 ; 5] (mesure du 2026-12-14).
+graines 1 à 30, toutes calées avec les premières bornes [0,2 ; 5] (mesure du 2026-12-14). Depuis la passe
+J1-T0.3, `uv run python -m pipeline population` construit aussi les graines 1 à 30 pour le rapport
+(`population.ensemble`) : environ 35 s en tout ; `make data-check` n'est pas ralenti (il ne reconstruit que
+la graine 1).
 
 ## Déterminisme
 
@@ -152,6 +159,60 @@ les formes essayées (masse nulle exacte, loi uniforme ou exponentielle du RFR f
 1 000 à 40 000 €, gradient des enfants selon le revenu) : quand le premier dixième est juste, la première
 tranche, dont la moyenne est publiée, place le reste de ses foyers trop près de 10 000 €.
 
+## Passe J1-T0.3 : reprise d'IR-REC (ADR 0004, point 2)
+
+Une seule passe, à l'aveugle sur l'impôt : pendant cette passe, ni l'impôt, ni les témoins d'IR-REC, ni
+aucune sortie d'impôt de FIS-001 n'ont été lus ou calculés ; ni `make valider` ni le moteur n'ont été lancés.
+RFR et parts sont ceux de la construction (`fiscal.py`, équations 1 à 7 de FIS-001, déjà utilisés par le
+calage). La passe est jugée sur le contrôle du sommet pré-enregistré
+(`validation/preenregistrement/IR-REC-sommet.md`, § 4, 5, 11 à 13) et sur les contrôles hors impôt
+existants, en médiane et intervalle à 80 % sur les graines 1 à 30 (`validation/verdict.py`). Les tableaux
+complets sont dans `rapport_calage.md`, section « Ensemble des graines 1 à 30 ».
+
+**Résultat : la population est inchangée.** `data/jeu/menages.json` garde ses octets (478 348 octets, sha256
+`20f1a9d7…c8e22c`).
+
+1. **Contrôle du sommet tenu avec la structure du J0.** S (part des cases 2DC, 2TR, 3VG et 3UA dans le RFR
+   des 0,1 % de parts au plus haut RFR par part, § 5) : médiane 60,93 %, intervalle à 80 % [59,34 ; 61,87] %,
+   graine 1 62,44 %, pour une fourchette de 50 à 73 % (borne basse 0,55 × ᾱ / 0,96 = 49,96 %, ᾱ = α =
+   0,872083). Il tiendrait aussi dans la fourchette sans facteur de mesure (55 à 73 %). Le sommet n'est donc
+   pas modifié (§ 11.1). **S n'a servi à régler aucun paramètre** : il reste une vérification indépendante,
+   à la différence de C3 et C4. Sa faiblesse est écrite au § 4 et au § 12.2 : il ne détecte qu'un écart de
+   plus de 8 points vers le haut ou de 15 points vers le bas autour du centre de 64,6 %.
+2. **Montants par poste accessibles (§ 10).** `construire` rend `postes_complement` (euros par poste et par
+   foyer, dans l'ordre de `menages.json`), comme `salaires_exoneres` ; `Poste.alpha` donne α_p. Cela ne
+   touche pas la population.
+3. **Pas de poste propre aux quatre cases (α = 1).** C'est le choix laissé par le § 10. Un tel poste demande
+   une forme, par foyer, du partage entre les quatre cases et le reste du poste (assurance-vie K4 à K7,
+   plus-values immobilières V3…). Aucune source hors impôt ne publie ce partage par niveau de RFR ; la seule
+   grandeur qui le contraint au sommet est S lui-même. Le régler sur S ferait de S une contrainte de
+   construction (§ 11.3) ; le fixer sans source modifierait le sommet alors qu'il tient (§ 11.1). La
+   fourchette reste donc celle du poste mélangé (borne basse 50 %).
+4. **Contrôles hors impôt existants** (C2 à C4, marges) : tous réussis sur l'ensemble des 30 graines, sauf le
+   RFR moyen par part du dixième 2 (médiane 5,27 k€ pour 5,03 publiés, + 4,7 %, intervalle [5,19 ; 5,39],
+   tolérance 3 %, 2 graines sur 30 dans la tolérance). C'est l'échec connu de la passe du J0 (« Contrôles hors
+   impôt », ci-dessus) : toutes les formes essayées alors (masse nulle, loi du RFR faible, plancher du
+   couple, gradient des enfants) le laissaient trop haut, et je n'ai pas de mécanisme sourcé nouveau. Refaire
+   la grille sur C3 en ferait encore plus une contrainte de construction pour un gain incertain ; l'écart
+   reste documenté et passe à la reconstruction groupée de la phase C.
+5. **Réserve 5 (part des couples) non corrigée, cause identifiée.** Sur les 30 graines, la population a
+   priori (poids de sondage) reproduit les relevés de la déclaration n° 2042 : 31,4 % de couples, 0,412
+   enfant à charge par foyer ; elle n'a alors que **1,587 part par foyer** (intervalle [1,583 ; 1,601]). La
+   marge 6 gelée (parts moyennes par dixième, PAR_003) en demande environ 1,63 : le calage comble l'écart
+   surtout en relevant le poids des couples (35,8 % après calage, intervalle [35,4 ; 36,2] %), le nombre
+   d'enfants restant juste (0,410). L'écart de 0,04 part par foyer correspond à des demi-parts que FIS-001
+   ne modélise pas (invalidité, anciens combattants, résidence alternée : fiche FIS-001, dispositifs
+   écartés). Il n'existe pas de correction hors impôt dans le périmètre de la passe : il faudrait une colonne
+   de FIS-001 (contrat de `menages.json`) ou une autre marge 6, gelée dans IR-REC. Laissée à la
+   reconstruction groupée de la phase C ; besoin relayé au manager : relevés des cases de demi-parts
+   (0AP, 0AF, 0AW, 0AS, 0AG, 0CG, 0CR, 0CH…) par data-engineer, décision de FIS-001 par eco-fiscalite.
+6. **Code** : modifications sans effet sur la population (sha256 inchangé), chacune avec sa raison :
+   `controles.Poste.alpha` et `CASES_SOMMET` (α_p du § 5, point 6) ; `controles.part_sommet` (mesure de S,
+   § 5, points 4 à 8, testée sur une population jouet calculée à la main) ; `Controle.basse` et
+   `Controle.haute` (fourchette numérique de chaque contrôle, pour la règle de verdict sur l'ensemble) ;
+   `Resultat.postes_complement` (§ 10) ; `population.ensemble` et la section « Ensemble des graines 1 à 30 »
+   du rapport (livrable de la passe). Graine de construction 1 et plan de sondage inchangés.
+
 ## Biais connus et limites
 
 - **Structure familiale et âge** : aucune marge publiée au millésime 2024 (décision du manager, IR-REC non
@@ -162,18 +223,27 @@ tranche, dont la moyenne est publiée, place le reste de ses foyers trop près d
 - **Complément de RFR trop concentré au sommet** (sens connu) : il fait 55 % du RFR au dernier centième et
   80 % au dernier millième, contre environ 40 % et 65 % pour l'assiette au prélèvement forfaitaire tirée de
   PAR_003 (indicateur indicatif, `validation/diagnostics/IR-REC-2026-12-14.md`, section 5.3). Le poste des
-  capitaux garde la forme du J0 (pente 1,5, estimée), qu'aucun contrôle hors impôt ne permet de vérifier.
+  capitaux garde la forme du J0 (pente 1,5, estimée). Depuis la passe J1-T0.3, un contrôle hors impôt
+  pré-enregistré la vérifie au dernier millième des parts : S, part des cases 2DC, 2TR, 3VG et 3UA dans le RFR
+  de G1, médiane 60,9 % sur 30 graines pour une fourchette de 50 à 73 % (centre transporté 64,6 %) : **tenu**,
+  sans réglage. Ce contrôle ne voit qu'un écart grossier (§ 4 du pré-enregistrement) et ne dit rien des
+  fractiles de 99 à 99,9 (§ 6, rapportés par econometre sans verdict).
   Effets relevés par la validation : le décile 10 est sous-imposé (−8,6 %), les tranches à 41 % et 45 %
   comptent trop peu de foyers, l'Île-de-France est sous-imposée de 16,8 %. Une hausse ou une baisse des
   tranches hautes aurait donc un effet mécanique **sous-estimé**.
 - **Trop de couples** (sens connu) : 36,0 % des foyers de la population corrigée (graine 1, après calage),
   contre 31,4 % relevés dans la déclaration n° 2042, soit environ 15 % de trop en effectif. Les leviers liés
   au couple (demi-part, parts de base d'un couple) seraient donc **surévalués** d'environ 15 % en effectif
-  de foyers touchés.
+  de foyers touchés. Cause (passe J1-T0.3, point 5) : la marge 6 demande environ 0,04 part par foyer de plus
+  que n'en donnent les relevés de couples et d'enfants, faute des demi-parts d'invalidité, d'ancien
+  combattant et de résidence alternée dans FIS-001 ; le calage les remplace par des couples.
+- **RFR moyen par part du dixième 2 trop haut** (+ 4,7 % en médiane sur 30 graines, tolérance 3 %) : seul
+  contrôle hors impôt en échec ; voir « Contrôles hors impôt » et la passe J1-T0.3, point 4.
 - **Contrôles C3 et C4 non indépendants** : la forme du couple et la loi de la première tranche ont été
   choisies sur une grille d'après ces contrôles (médiane des graines 1 à 8). Leur respect n'est donc pas une
   vérification indépendante de la population ; seuls l'impôt et les témoins, jamais regardés pendant ce
-  choix, le sont.
+  choix, le sont. **Le contrôle du sommet (S) reste indépendant** : la passe J1-T0.3 l'a mesuré sans rien
+  régler dessus (le sommet tenait).
 - **Complément de RFR** : tous les foyers sont traités sans option pour le barème (case 2OP, annexe § 5) ;
   les revenus au quotient restent dans le résidu au barème (annexe § 4) ; cotisations d'épargne retraite
   prises pour leur montant versé (borne haute du montant déduit, annexe note h) ; part des non-résidents

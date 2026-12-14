@@ -17,7 +17,7 @@ import numpy as np
 import pytest
 
 from pipeline import population
-from pipeline.population import calage, construction
+from pipeline.population import calage, construction, controles
 from pipeline.population.fiscal import (
     CELIBATAIRE,
     DIVORCE,
@@ -265,6 +265,68 @@ def test_controles_hors_impot(pop1):
             assert abs(x.modele - 10) <= 2.5, x.libelle
         elif x.unite == "k€":
             assert abs(x.modele / x.releve - 1) <= 0.10, x.libelle
+
+
+# ------------------------------------------- contrôle du sommet (validation/preenregistrement/IR-REC-sommet.md)
+
+
+def test_alpha_des_postes_du_complement(entrees):
+    # § 5, point 6 : α = (2DC + 2TR + 3VG + 3UA) / montant retenu du poste des capitaux ; 0 ailleurs.
+    alphas = {p.nom: p.alpha for p in entrees.postes}
+    assert alphas["capitaux_et_plus_values"] == pytest.approx(84_075_172_235 / 96_407_317_400, rel=1e-12)
+    assert round(alphas["capitaux_et_plus_values"], 6) == 0.872083
+    assert all(v == 0.0 for k, v in alphas.items() if k != "capitaux_et_plus_values")
+
+
+def test_postes_du_complement_accessibles_dans_l_ordre_du_fichier(pop1, entrees):
+    # § 10 : montants par poste et par foyer, dans l'ordre de menages.json ; leur somme est complement_rfr_euros.
+    postes = pop1.postes_complement
+    assert list(postes) == [p.nom for p in entrees.postes]
+    comp = np.array(pop1.document["foyers"]["complement_rfr_euros"])
+    m = np.array([postes[k] for k in postes], dtype=np.int64)
+    assert m.shape == (len(postes), 5000) and np.all(m >= 0)
+    assert np.array_equal(m.sum(axis=0), comp)
+    w = np.array(pop1.document["menages"]["poids"])
+    for nom, _, _, modele in pop1.rapport["postes"]:
+        assert float(w @ np.array(postes[nom])) / 1e9 == pytest.approx(modele, rel=1e-12)
+
+
+def test_part_sommet_population_jouet():
+    # Calcul à la main. Parts en quarts [4, 8, 4, 4] ; Σ w N = 1 + 2 + 2 + 4 = 9 ; seuil 4/9 → 4 parts pondérées.
+    # Ordre : foyer 2 (150 000 € par part), puis 1 et 3 à égalité (100 000 €), départagés par l'identifiant :
+    # 1 entre entier (cumul 3), 3 pour la moitié (f = (4 − 3) / 2), 4 n'entre pas.
+    ids = np.array([3, 1, 2, 4])  # ordre quelconque : le classement ne dépend que de q puis de l'identifiant
+    rfr = np.array([100_000, 100_000, 300_000, 20_000])
+    quarts = np.array([4, 4, 8, 4])
+    w = np.array([2.0, 1.0, 1.0, 4.0])
+    montants = {"cap": np.array([10_000, 50_000, 200_000, 1_000]), "autre": np.array([20_000, 10_000, 0, 0])}
+    s = controles.part_sommet(w, rfr, quarts, ids, montants, {"cap": 0.8, "autre": 0.0}, seuil=4 / 9)
+    # Numérateur 0,8 × (200 000 + 50 000 + 0,5 × 2 × 10 000) = 208 000 ; dénominateur 300 000 + 100 000 + 100 000.
+    assert s.s == pytest.approx(208_000 / 500_000, rel=1e-12)
+    assert s.alpha_moyen == pytest.approx(0.8, rel=1e-12)
+    assert s.foyers == 3 and s.foyers_representes == pytest.approx(3.0)
+    # Égalité départagée dans l'autre sens (identifiants échangés) : 3 entre entier, 1 n'entre pas.
+    s2 = controles.part_sommet(w, rfr, quarts, np.array([1, 3, 2, 4]), montants, {"cap": 0.8}, seuil=4 / 9)
+    assert s2.s == pytest.approx(0.8 * (200_000 + 2 * 10_000) / 500_000, rel=1e-12)
+
+
+def test_sommet_mesure_sur_la_graine_1(pop1, entrees):
+    # Mesure seulement (aucun réglage n'en dépend) : un seul poste à α > 0, donc ᾱ = α ; G1 ≈ 230 à 260 foyers.
+    s = pop1.rapport["sommet"]
+    alpha = next(p.alpha for p in entrees.postes if p.nom == "capitaux_et_plus_values")
+    assert s.alpha_moyen == pytest.approx(alpha, rel=1e-9)
+    assert 0.0 < s.s < 1.0 and 150 <= s.foyers <= 400
+
+
+def test_ensemble_applique_la_regle_de_verdict(entrees):
+    ens = population.ensemble((1, 2), entrees)
+    assert ens["graines"] == [1, 2] and len(ens["controles"]) == 24 and set(ens["marges"]) == {1, 2, 3, 4, 5, 6}
+    so = ens["sommet"]
+    assert len(so["valeurs"]) == 2 and so["haute"] == 0.73
+    assert so["basse"] == pytest.approx(0.55 * so["alpha_median"] / 0.96, rel=1e-12)
+    assert so["resume"].n == 2 and so["resume"].verdict in ("réussi", "échec")
+    for c in ens["controles"]:
+        assert c["resume"].basse <= c["resume"].haute
 
 
 def test_rfr_premiere_tranche_melange_conserve_la_moyenne():

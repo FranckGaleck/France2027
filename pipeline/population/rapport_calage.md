@@ -1,7 +1,7 @@
 # Rapport de calage de la population synthétique (graine 1, millésime 2024)
 
-Produit par `uv run python -m pipeline population` (data-scientist, J0-T9, corrections C2 à C4) ; ne pas
-éditer à la main.
+Produit par `uv run python -m pipeline population` (data-scientist, J0-T9, corrections C2 à C4, passe
+J1-T0.3 de la reprise d'IR-REC) ; ne pas éditer à la main.
 Fichier : `data/jeu/menages.json`, sha256 `20f1a9d7455c39b11a00ad7200212fbbc4f2db3c48b3ff47eead4668b7c8e22c`.
 Méthode : `pipeline/population/README.md`. Marges : `validation/episodes/IR-REC.yaml` (gelé), appliquées
 telles quelles ; l'impôt n'entre dans aucune marge (ADR 0002-D3). Les témoins par taux marginal ne
@@ -21,7 +21,79 @@ moyennes du dixième à la valeur publiée.
 | 5. `pensions_territoire` | 28 | 0,000038 % | 2 % | FRM pensions |
 | 6. `parts_par_dixieme_rfr_par_part` | 9 | 0,000002 % | 2 % | dixième 2 |
 
-## Contrôles hors impôt (corrections C2 à C4 du diagnostic d'IR-REC)
+## Ensemble des graines 1 à 30 : contrôle du sommet, contrôles hors impôt et marges
+
+Chaque grandeur est mesurée sur les 30 populations des graines 1 à 30 (même plan de sondage,
+même construction). Verdict : règle de `docs/spec/60-validation.md` appliquée par `validation/verdict.py`
+(médiane dans la fourchette et intervalle à 80 %, [q10 ; q90], qui la recoupe ; bornes incluses).
+**Aucune grandeur d'impôt, aucun témoin et aucune sortie d'impôt de FIS-001 n'est lu ni calculé** : RFR
+et parts sont ceux de la construction (`fiscal.py`, équations 1 à 7 de FIS-001, sans liquidation).
+
+### Contrôle du sommet pré-enregistré (S)
+
+S = part des cases 2DC, 2TR, 3VG et 3UA dans le RFR du groupe G1 (0,1 % des parts classées par RFR par
+part), mesurée selon le § 5 de `validation/preenregistrement/IR-REC-sommet.md` : numérateur
+Σ f w Σ_p α_p m_p, montants par poste du complément (`Resultat.postes_complement`), α_p calculé depuis
+`decl2042_cases.json`. Fourchette du § 4 (bloc `preenregistrement` de
+`validation/donnees/ir_rec_sommet.json`) : borne basse 0,55 × min(1, ᾱ / 0,96), borne haute 0,73. La mesure
+officielle est celle d'econometre (T0.4, `validation/ir_rec.py`) ; celle-ci sert au rapport de la passe.
+**S n'a servi à régler aucun paramètre de la population** (§ 11.1 : le sommet tient avec la structure du
+J0, il n'a pas été modifié).
+
+| Grandeur | Graine 1 | Médiane | Intervalle à 80 % | Minimum ; maximum | Fourchette | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| S (%) | 62,44 | 60,93 | 59,34 ; 61,87 | 58,97 ; 62,44 | 49,96 à 73 | **tenu** |
+| S, fourchette sans facteur de mesure (%) | 62,44 | 60,93 | 59,34 ; 61,87 | 58,97 ; 62,44 | 55 à 73 | tenu (informatif) |
+| ᾱ | 0,872083 | 0,872083 | — | — | — | — |
+| Foyers synthétiques dans G1 | 235 | 241,0 | — | 229 ; 258 | — | — |
+
+Borne basse : 0,55 × 0,872083 / 0,96 = 49,96 %, arrondie à 50 % dans le pré-enregistrement ; le verdict est le même avec l'une ou
+l'autre. Le poste `capitaux_et_plus_values` porte les quatre cases et d'autres éléments (α < 1) : la mesure
+lui attribue la proportion nationale α, ce qui sous-estime S d'un facteur compris entre 0,91 et 1 (§ 4).
+
+### Contrôles hors impôt (C2 à C4)
+
+| Code | Contrôle | Relevé | Tolérance | Médiane | Intervalle à 80 % | Graines dans la tolérance | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| C2 | complément de RFR, résidents (Σ poids × complément) | 144,998 Md€ | ± 2 % | 145,604 Md€ | 145,449 ; 145,775 | 30/30 | réussi |
+| C2 | salaires imposables + S1 + S2 + S4 + S5 : écart maximal à IRCOM par territoire (marge 4) | 0 (écart) | ± 2 % | -0,0000 % | -0,0000 ; 0,0001 | 30/30 | réussi |
+| C3 | effectif du dixième 1 aux bornes publiées | 10,00 % | 10 % ± 1 point | 10,55 % | 10,35 ; 10,61 | 30/30 | réussi |
+| C3 | effectif du dixième 2 aux bornes publiées | 10,00 % | 10 % ± 1 point | 9,11 % | 8,65 ; 9,46 | 20/30 | réussi |
+| C3 | effectif du dixième 3 aux bornes publiées | 10,00 % | 10 % ± 1 point | 10,86 % | 10,53 ; 11,37 | 17/30 | réussi |
+| C3 | effectif du dixième 4 aux bornes publiées | 10,00 % | 10 % ± 1 point | 9,77 % | 9,39 ; 9,96 | 30/30 | réussi |
+| C3 | effectif du dixième 5 aux bornes publiées | 10,00 % | 10 % ± 1 point | 9,24 % | 8,86 ; 9,55 | 22/30 | réussi |
+| C3 | effectif du dixième 6 aux bornes publiées | 10,00 % | 10 % ± 1 point | 9,51 % | 9,00 ; 9,89 | 26/30 | réussi |
+| C3 | effectif du dixième 7 aux bornes publiées | 10,00 % | 10 % ± 1 point | 10,45 % | 9,97 ; 10,85 | 30/30 | réussi |
+| C3 | effectif du dixième 8 aux bornes publiées | 10,00 % | 10 % ± 1 point | 9,92 % | 9,49 ; 10,21 | 30/30 | réussi |
+| C3 | effectif du dixième 9 aux bornes publiées | 10,00 % | 10 % ± 1 point | 10,18 % | 9,68 ; 10,49 | 30/30 | réussi |
+| C3 | effectif du dixième 10 aux bornes publiées | 10,00 % | 10 % ± 1 point | 10,65 % | 10,30 ; 10,90 | 30/30 | réussi |
+| C3 | RFR moyen par part du dixième 1 (effectif égal) | 0,310 k€ | ± 3 % | 0,313 k€ | 0,287 ; 0,331 | 13/30 | réussi |
+| C3 | RFR moyen par part du dixième 2 (effectif égal) | 5,030 k€ | ± 3 % | 5,267 k€ | 5,193 ; 5,390 | 2/30 | **échec** |
+| C3 | RFR moyen par part du dixième 3 (effectif égal) | 9,510 k€ | ± 3 % | 9,511 k€ | 9,461 ; 9,584 | 30/30 | réussi |
+| C3 | RFR moyen par part du dixième 4 (effectif égal) | 12,680 k€ | ± 3 % | 12,565 k€ | 12,478 ; 12,655 | 30/30 | réussi |
+| C3 | RFR moyen par part du dixième 5 (effectif égal) | 15,510 k€ | ± 3 % | 15,548 k€ | 15,440 ; 15,612 | 30/30 | réussi |
+| C3 | RFR moyen par part du dixième 6 (effectif égal) | 18,210 k€ | ± 3 % | 18,435 k€ | 18,344 ; 18,539 | 30/30 | réussi |
+| C3 | RFR moyen par part du dixième 7 (effectif égal) | 21,110 k€ | ± 3 % | 21,357 k€ | 21,204 ; 21,415 | 30/30 | réussi |
+| C3 | RFR moyen par part du dixième 8 (effectif égal) | 24,860 k€ | ± 3 % | 25,170 k€ | 24,925 ; 25,338 | 30/30 | réussi |
+| C3 | RFR moyen par part du dixième 9 (effectif égal) | 31,020 k€ | ± 3 % | 31,634 k€ | 31,438 ; 31,881 | 29/30 | réussi |
+| C3 | RFR moyen par part du dixième 10 (effectif égal) | 67,310 k€ | ± 3 % | 66,551 k€ | 66,174 ; 66,951 | 30/30 | réussi |
+| C4 | parts moyennes du dernier centième (RFR par part > 89,68 k€) | 1,73 parts | ± 5 % | 1,70 parts | 1,63 ; 1,77 | 24/30 | réussi |
+| C4 | parts moyennes du dernier millième (RFR par part > 301,76 k€) | 1,82 parts | ± 5 % | 1,81 parts | 1,69 ; 1,92 | 21/30 | réussi |
+
+### Marges de calage (IR-REC.yaml, gelé)
+
+Écart relatif maximal de chaque marge, en valeur absolue, graine par graine.
+
+| Marge | Médiane | Intervalle à 80 % | Maximum | Tolérance | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| 1. `foyers_territoire_tranche_rfr` | 0,0002 % | 0,0001 % ; 0,0003 % | 0,0003 % | 1 % | réussi |
+| 2. `rfr_territoire_tranche_rfr` | 0,0009 % | 0,0006 % ; 0,0017 % | 0,0030 % | 1 % | réussi |
+| 3. `hauts_revenus_national` | 0,0093 % | 0,0045 % ; 0,0100 % | 0,0158 % | 5 % | réussi |
+| 4. `salaires_territoire` | 0,0000 % | 0,0000 % ; 0,0001 % | 0,0001 % | 2 % | réussi |
+| 5. `pensions_territoire` | 0,0000 % | 0,0000 % ; 0,0001 % | 0,0001 % | 2 % | réussi |
+| 6. `parts_par_dixieme_rfr_par_part` | 0,0000 % | 0,0000 % ; 0,0000 % | 0,0000 % | 2 % | réussi |
+
+## Contrôles hors impôt de la graine 1 (corrections C2 à C4 du diagnostic d'IR-REC)
 
 Structure a priori contrôlée, **pas des marges de calage** (ADR 0002, décisions 13 et 14). Relevés :
 `validation/donnees/decl2042_cases.json` (complément de RFR, coefficients de l'annexe
