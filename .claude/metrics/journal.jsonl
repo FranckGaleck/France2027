@@ -24,3 +24,4 @@
 {"type": "tache", "date": "2026-12-14", "jalon": 0, "tache": "J0-T14", "agent": "econometre", "version": "1", "modele": "opus", "domaine": "validation", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 0, "tache": "J0-T17", "agent": "dev-perf", "version": "1", "modele": "opus", "domaine": "performance", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 0, "tache": "J0-C5", "agent": "data-engineer", "version": "1", "modele": "opus", "domaine": "donnees", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-14", "jalon": 0, "tache": "J0-T19", "agent": "architecte", "version": "1", "modele": "opus", "domaine": "architecture", "essais": 1, "verdict": "approuve"}
