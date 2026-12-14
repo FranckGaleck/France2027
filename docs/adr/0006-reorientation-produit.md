@@ -176,6 +176,8 @@ a demandé à la voir.
     nocturne proposée par l'ADR 0010.
 37. **Push forcé** permis sur la seule branche `j1-budget-2028`, avec `--force-with-lease`, après la réécriture des
     auteurs. Jamais sur `main`.
+38. **Repli mobile par plateforme** : une plateforme qui ne tient pas les seuils au 1er février 2027
+    (ADR 0010, point 1.8) sort en mai avec le seul accueil mobile M0.
 
 ## Correction de dates
 

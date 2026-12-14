@@ -151,6 +151,8 @@ Ajouts par famille :
   `marketing`) : `make check` seulement, jamais `make test` ni de build. S'ils modifient un fichier de
   `params/` déjà lu par le moteur ou le pipeline, ils l'écrivent dans le rapport (« params consommés
   modifiés ») et le manager lance `make test` à l'intégration.
+- **Au plus 2 agents développeurs en parallèle** (ceux qui compilent ou lancent Playwright), avec
+  `CARGO_BUILD_JOBS=4` ; les agents de spécification et de conseil ne comptent pas.
 - **Le manager ou `qa`** lance `make test` complet sur l'arbre intégré avant chaque commit approuvé.
 - **Worktrees** : `make worktree-init` (idempotent, sans réseau) relie `node_modules` (liens durs, `package-lock.json`
   identique), copie le `target/` cargo du principal sans `incremental`, réutilise WASM et module Python si le
