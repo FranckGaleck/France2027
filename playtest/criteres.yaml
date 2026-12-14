@@ -23,8 +23,8 @@ publie_le: '2026-12-14'
 publie_par: game-designer-equilibrage
 reference_design: docs/spec/design.md, révision 3, §11 à §13 (amendement J1-A6 du 2026-12-14)
 validation:
-  directeur_jeu: en_attente
-  date: null
+  directeur_jeu: a_corriger
+  date: '2026-12-14'
 
 historique:
 - version: 1

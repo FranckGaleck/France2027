@@ -6,7 +6,9 @@
   d'`econometre` (à corriger). L'amendement J1-A6 suit la revue de fin du J0 du directeur de jeu
   (`docs/adr/revues-fin-j0.md`) et les décisions de l'humain du 14 décembre 2026 (ADR 0004). Il touche la
   ligne de l'atelier au §4, le §5, le §6.4 (atelier de loi par étapes), les §11 à §13 (première année, bilan
-  d'étape, critères) et le §15
+  d'étape, critères) et le §15. L'amendement J1-A6b (même jour) reporte les délais d'étude validés, la
+  règle de calendrier des études, le motif de pause « étude rendue » et deux événements de télémétrie (§2,
+  §8, §11.2, §11.3, §12.1, §13.1, §15)
 - Sources internes : `10-vision-et-jouabilite.md`, `20-modele-economique.md` (leviers, composition de la
   dépense), `30-politique-institutions-partis.md`, `50-moteur.md` (pas de temps), `51-carte-et-interface.md`,
   `80-jalons.md`, `docs/adr/0002-consignes-j0.md`, `docs/equipe.md`
@@ -87,7 +89,8 @@ Un mois se joue toujours dans le même ordre, ce qui rend les mois rapides à li
 4. **Avancer** : « mois suivant », ou « jusqu'au prochain événement » avec pause automatique.
 
 Pauses automatiques (réglables) : publication trimestrielle, carte de décret, étape parlementaire, crise ou
-compte à rebours, fin de mise en œuvre d'une réforme, nœud prêt.
+compte à rebours, fin de mise en œuvre d'une réforme, nœud prêt, étude rendue (ajout J1-A6b : le résultat
+d'une étude est une information nouvelle que le joueur a commandée, et il appelle souvent une décision).
 
 ### Trois sortes de mois
 
@@ -448,7 +451,7 @@ Rangs : racine 8 CP et 3 mois, intermédiaire 12 CP et 6 mois (`hypothese_de_jeu
 
 | ID | Nœud | Rang et prérequis | Coût | Ce qu'il débloque | Passe par (moteur ; famille, état) | Capacité (critère 6.2) | Risques modélisés |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| C1 | Bureau d'évaluation des politiques publiques | Racine | 8 CP ; consommation publique (enveloppe à sourcer) | Les études d'évaluation, ouvertes à tous dès le début (`20-modele-economique.md`, Incertitude, point 5), passent de une à deux à la fois et rendent leur résultat en 2 trimestres au lieu de 4 (valeurs `hypothese_de_jeu` ; voir section 15, décision 4) | Mise à jour de l'ensemble des conseillers par les résultats observés ; `JEU-001`, `nouvelle` | 1 en préparation ; 0 ensuite | Coût budgétaire ; une étude peut confirmer que le monde est défavorable à la politique du joueur |
+| C1 | Bureau d'évaluation des politiques publiques | Racine | 8 CP ; consommation publique (enveloppe à sourcer) | Les études d'évaluation, ouvertes à tous dès le début (`20-modele-economique.md`, Incertitude, point 5), passent de une à deux à la fois et rendent leur résultat en 1 trimestre au lieu de 2 (3 mois au lieu de 6, `params/jeu/equilibrage.yaml`, valeurs `hypothese_de_jeu` validées en J1-A6b ; voir section 15, décision 4) | Mise à jour de l'ensemble des conseillers par les résultats observés ; `JEU-001`, `nouvelle` | 1 en préparation ; 0 ensuite | Coût budgétaire ; une étude peut confirmer que le monde est défavorable à la politique du joueur |
 | C2 | Statistiques en temps réel | Intermédiaire ; C1 | 12 CP ; consommation publique (à sourcer) | À chaque mois de résultats, l'ensemble des conseillers **apprend ses paramètres** à partir du trimestre publié (ses fourchettes se resserrent et se déplacent), et le bruit des estimations provisoires diminue. Le **recalage d'état** (les conseillers repartent du dernier trimestre publié) vaut pour tous les joueurs, avec ou sans C2 (voir ci-dessous) | `JEU-001`, `nouvelle` | 1 ; 0 | Coût ; gain d'information faible si le monde caché est déjà proche du centre des fourchettes |
 | C3 | Numérisation des administrations | Racine | 8 CP ; investissement public typé « numérique de l'État » (enveloppe à sourcer), payé une fois | +3 points de capacité, 12 mois après le déblocage | Levier « investissement public » (demande à court terme, capital public) ; `MAC-`, `prévue` | 1 ; 0 | Coût pour la dette ; la capacité arrive tard |
 | C4 | Recrutement et formation d'agents | Racine | 8 CP ; emploi public, versant État (effectifs à sourcer), dépense récurrente | +3 points de capacité, 6 mois après le déblocage | Levier « emploi public » avec ses trois effets séparés (`00-synthese-et-risques.md`, point 4) : **comptable** (production non marchande), **demande** (revenus, épargne de précaution), **qualité des services** (fonction unique, `hypothese_de_jeu`, désactivable, voir ci-dessous) ; `TRA-`, `FIN-`, `MAC-`, `prévue` | 1 ; 0 | Dépense récurrente, contrairement à C3 ; effet sur le déficit à 10 ans |
@@ -467,9 +470,8 @@ du bruit provisoire.
 politique** (`jeu.etudes.cout_capital_politique` = 0, `hypothese_de_jeu`). Le capital politique paie les
 pertes imposées et la procédure forcée (section 6) ; commander une évaluation n'impose de perte à personne et
 sa composante de rejet prévu est nulle par la règle de 6.1. Sa rareté vient du nombre d'études simultanées
-(1, ou 2 avec C1), du délai et de sa dépense, qui passe par le moteur. Point d'équilibrage signalé : avec un
-délai de 12 mois sans C1, une étude lancée au mois 1 rend son résultat au mois 13, après le bilan d'étape ;
-les testeurs extérieurs du J1 n'en verraient aucun (section 11.3).
+(1, ou 2 avec C1), du délai et de sa dépense, qui passe par le moteur. Délais : 6 mois sans C1, 3 mois avec
+(J1-A7, validé en J1-A6b) ; l'ancien délai de 12 mois rendait toute étude après le bilan d'étape (section 11.3).
 
 **Qualité des services publics.** Une seule fonction pour tout le jeu (`MAC-`, `prévue`, `hypothese_de_jeu`,
 nature « monde » au registre), qui agit dans les deux sens (plus de moyens, plus de qualité ; moins de
@@ -707,7 +709,7 @@ testé sur des testeurs extérieurs au J2-J3.
 | --- | --- | --- | --- | --- |
 | 1 | Juin 2027 | Creux | Guidé | Après le lancement : lire le tableau de bord et la carte. Ressource : capital politique (stock de départ) |
 | 2 | Juillet 2027 | Résultats et texte | Guidé | Session extraordinaire : un premier texte court au choix parmi deux (11.5) ; premier passage par l'atelier de loi par étapes (6.4) ; ressource : temps parlementaire. La publication du 2e trimestre 2027, presque entièrement antérieure à l'arrivée du joueur, est montrée sans arrêt |
-| 3 | Août 2027 | Creux | Guidé | « Jusqu'au prochain événement » |
+| 3 | Août 2027 | Creux | Guidé | « Jusqu'au prochain événement » ; première étude d'évaluation (11.2) |
 | 4 | Septembre 2027 | Budget (cadrage) | Guidé | Base tendancielle ; débloquer un premier nœud de l'arbre commun ; ressource : capacité administrative |
 | 5 | Octobre 2027 | Budget et résultats | Guidé | Composer et déposer le budget (section 4) ; premier trimestre entièrement joué publié ; « Pourquoi ce chiffre ? » ; gagnants et perdants (sous la condition de 11.4) |
 | 6 | Novembre 2027 | Budget | Guidé | Demandes des groupes ; première carte de décret |
@@ -723,6 +725,13 @@ testé sur des testeurs extérieurs au J2-J3.
 Le tutoriel joue le vrai jeu avec la vraie graine : aucune règle n'y est assouplie. Il guide par des
 questions, pas par des consignes (« Qui paie cette mesure ? Ouvrez “Gagnants et perdants” »). Les deux testeurs
 pilotes (hors des 5) ne jouent que ces sept mois.
+
+**Études dans le tutoriel (J1-A6b).** Le tutoriel introduit les études en **août 2027 (mois 3)**, le mois creux
+où il n'enseigne sinon qu'à avancer, par une question : « Quel chiffre de vos conseillers vous semble le plus
+incertain ? Une étude peut resserrer sa fourchette. » Lancée en août, une étude rend son résultat en février
+2028 (mois 9), un mois creux de la part non guidée. Si le joueur ne la lance pas en août, le tutoriel la
+rappelle une fois au plus, au plus tard au mois 6 (novembre), dernier mois de lancement dont le résultat tombe
+dans les mois 8 à 12 sans C1. Il ne la lance jamais à sa place et ne choisit pas la question.
 
 ### 11.3 La part non guidée (mois 8 à 12, janvier à mai 2028)
 
@@ -754,11 +763,25 @@ serait masqué. De janvier à mai, seule la boucle du jeu produit de l'informati
 mars et mai sont les mois à risque. P8 (section 13) se mesure donc sur les mois 8 à 12 seulement. Un temps mort
 mesuré là est un défaut de contenu ou de calendrier, à corriger par le contenu, jamais en ajoutant un effet.
 
-**Études pendant la première année.** Avec les valeurs actuelles de `JEU-001` (12 mois sans C1, 6 mois avec),
-une étude lancée au mois 1 rend son résultat au mois 13. Le pilier « Apprentissage » (section 1) n'est alors
-visible des testeurs que par la révélation. `game-designer-equilibrage` décide s'il faut changer l'échelle
-commune des délais d'étude ; si elle ne change pas, le bilan d'étape affiche les études en cours et la date de
-leur résultat.
+**Études pendant la première année.** Délai de rendu `D` : 6 mois sans C1, 3 mois avec C1
+(`params/jeu/equilibrage.yaml`, J1-A7, validé en J1-A6b). L'ancien délai de 12 mois rendait toute étude
+après le bilan d'étape : le pilier « Apprentissage » (section 1) n'aurait été visible des testeurs que par la
+révélation. Avec 6 mois, une étude lancée pendant le tutoriel rend son résultat dans la part non guidée, où elle
+apporte une information et une décision dans des mois à risque de temps mort.
+
+**Règle de calendrier des études.** Une étude lancée à l'indice *k* (pendant le mois de jeu *k* + 1) rend son
+signal à l'indice *k* + *D*, c'est-à-dire au premier écran du mois de jeu *k* + *D* + 1, avec une pause
+automatique « étude rendue ». Sans C1 : lancée au mois 3 (août 2027), elle rend au mois 9 (février 2028) ;
+lancée au mois 6 (novembre), au mois 12 (mai) ; lancée au mois 7 (décembre, indice 6), à l'indice 12, qui est
+l'ouverture du bilan d'étape.
+
+**Une étude rendue à l'indice 12 est visible dans le bilan d'étape**, pas après. Son résultat appartient à
+l'état de l'indice 12 : le cacher jusqu'au mois 13 serait une règle d'interface sans raison dans le moteur, et
+le joueur qui l'a payée la verrait disparaître s'il choisit « Terminer ». Le bilan la montre à l'écran 2 (« Ce
+que l'année a fait ») sous la mention « rendue à l'ouverture du bilan », avec le déplacement de la fourchette
+des conseillers qu'elle produit ; elle n'ouvre pas de pause séparée (le bilan en tient lieu) et ne compte pas
+dans les mois 8 à 12 de P8. Après « Terminer », la révélation suit et montre où était la vraie valeur ; après
+« Continuer », le résultat sert dès le mois 13.
 
 ### 11.4 Condition d'exposition du sommet de la distribution (neutralité R1)
 
@@ -835,11 +858,16 @@ Ordre des écrans :
 1. **Objectifs de lancement** : atteints, en cours ou manqués, mesurés par le moteur sur ses variables
    (même règle qu'en fin de partie).
 2. **Ce que l'année a fait** : mesures adoptées et en vigueur, textes, décrets, nœuds, 49.3 éventuel ;
-   capital politique gagné et dépensé par poste ; capacité occupée ; études en cours et date de leur
-   résultat.
+   capital politique gagné et dépensé par poste ; capacité occupée ; études rendues (dont celles rendues à
+   l'ouverture du bilan, 11.3), études en cours et date de leur résultat.
 3. **Choix de la suite** :
    - **« Terminer la première année »** : la partie s'arrête au mois 12 ;
    - **« Continuer »** : la partie va jusqu'au mois 36 (12.2).
+
+   Sous les deux boutons, une ligne descriptive indique la limite connue (ADR 0004, partie 3, décision 2) :
+   « La graine est affichée et la partie peut être sauvegardée : rien n'empêche de revenir à ce choix après la
+   révélation, ou de rejouer ce monde. Le jeu ne le contrôle pas ; la révélation est inscrite au journal de la
+   partie. » La même ligne figure dans l'écran de la révélation.
 4. **Écart à la France tendancielle** : robot « statu quo » sur la même graine (même monde caché, mêmes chocs
    exogènes), sur les indicateurs de 12.2 :
    - après « Terminer » : **écart réel** observé, l'opinion au mois 12 et l'économie sur les trimestres publiés
@@ -930,7 +958,9 @@ B10 livré, noté dans le fichier de session), « Terminer » seul au bilan.
 | `ecran` | Changement d'écran | `t`, `nom` |
 | `mois_affiche` | Premier écran d'un mois | `t`, `indice` |
 | `mois_quitte` | « Mois suivant » ou « Jusqu'au prochain événement » | `t`, `indice`, `mode` |
-| `pause_auto` | Pause automatique (section 2) | `t`, `indice`, `motif` (`publication`, `decret`, `etape_parlementaire`, `crise`, `fin_mise_en_oeuvre`, `noeud_pret`) |
+| `pause_auto` | Pause automatique (section 2) | `t`, `indice`, `motif` (`publication`, `decret`, `etape_parlementaire`, `crise`, `fin_mise_en_oeuvre`, `noeud_pret`, `etude_rendue`) |
+| `cout_affiche` | Émis avec chaque `bandeau_affiche` complet (P5c) | `t`, `empreinte_lot`, `capital_politique`, `capacite`, `places` |
+| `aide_observateur` | Touche de l'observateur, dans la version de test seulement, au moment d'une intervention (P3) | `t`, `type` (`aide`, `incident_technique`) |
 | `indicateur_hors_bande` | Indicateur signalé sur le tableau de bord | `t`, `indice`, `indicateur` |
 | `bandeau_affiche` | Bandeau complet affiché pour une action | `t`, `indice`, `action`, `empreinte_lot`, `ressources_manquantes` |
 | `action_validee` | Commande envoyée au moteur, hors avance du temps | `t`, `indice`, `action`, `empreinte_lot` |
@@ -957,7 +987,11 @@ B10 livré, noté dans le fichier de session), « Terminer » seul au bilan.
   jusqu'au `action_validee` ou au `mois_quitte` suivant. Signal complémentaire : plus de 300 s de durée active
   sur un même écran sans `action_validee`, confronté à la feuille d'observation.
 - **Aide** (P3) : toute intervention de l'observateur sur le jeu, hors incident technique (relance après un
-  plantage, matériel). Un incident technique est rapporté à part (critère « jouable sans erreur »).
+  plantage, matériel), relevée par l'événement `aide_observateur` de type `aide` ; la feuille d'observation en
+  donne le contenu. Un incident technique (`aide_observateur` de type `incident_technique`) est rapporté à part
+  (critère « jouable sans erreur »).
+- **Coût affiché = coût payé** (P5c) : pour chaque `action_validee`, le `cout_affiche` de même `empreinte_lot`
+  égale la variation des ressources lue dans le journal rejoué.
 - **Fin de la première année** : `bilan_ouvert`.
 
 ### 13.2 Testeurs extérieurs (5 au J1, première année)
@@ -1082,6 +1116,12 @@ Ajoutées par l'amendement J1-A6 (14 décembre 2026), pour information :
   (section 11.4) ;
 - recalage d'état de l'ensemble pour tous les joueurs, C2 réservé à l'apprentissage des paramètres et au
   bruit ; étude sans coût en capital politique (section 8, questions 1 et 5 de `JEU-001`).
+
+Ajoutées par l'amendement J1-A6b (14 décembre 2026), pour information : délais d'étude de 6 mois et de 3 mois
+avec C1 ; étude rendue à l'indice 12 visible dans le bilan d'étape ; pause automatique « étude rendue » ; études
+introduites par le tutoriel en août 2027 ; événements `cout_affiche` et `aide_observateur` ; mention de la
+limite « sauvegarder puis recharger avant Terminer » dans le choix de la suite du bilan (sections 2, 8, 11.2,
+11.3, 12.1, 13.1).
 
 ---
 
