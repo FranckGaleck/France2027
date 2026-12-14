@@ -9,7 +9,11 @@ Dossier de `ux-designer` (et `palette.md`, de `directeur-artistique`).
 | `j1-tutoriel.md` | Script du tutoriel « Budget 2028 », mois 1 à 7, par questions (J1-A5) |
 | `j1-chiffres.md` | États d'un chiffre, étiquette « effet mécanique, avant comportements » (R2), bandes et précision (R3), vocabulaire (J1-A5) |
 | `j1-accessibilite.md` | Règles communes et listes de contrôle par écran (J1-A5) |
+| `j1-carte-de-fin.md` | Carte de fin partageable (A1) et lien « fais mieux que moi » (A2) : hiérarchie, règles de choix des événements et de l'accroche, états, accessibilité (J1-DIF1) |
+| `j1-mobile.md` | La démo sur téléphone (A3) : repli M0 et parcours jouable M1, simplifications, ce qui tient avant le gel (J1-DIF1) |
+| `j1-diffusion-perimetre.md` | Périmètre « diffusion » de la démo, A1 à A8 : priorité, coût, ce qui tient avant le gel (J1-DIF1, à valider par `directeur-jeu`) |
 | `maquettes/` | Maquettes basse fidélité en HTML statique (`NN-nom.html`, feuille `maquettes.css` aux couleurs du thème) et leurs captures PNG (`captures/`) |
+| `maquettes/diffusion.css` | Feuille des maquettes 23 à 29 (carte de fin à taille réelle, cadres de téléphone), mêmes jetons |
 
 Régénérer les captures (Playwright de `web/node_modules`, sans réseau) :
 
@@ -48,3 +52,13 @@ de `params/`.
 | Bilan | Choix de la suite | `captures/18-bilan-choix-suite.png` |
 | Bilan | Écart à la France tendancielle | `captures/19-bilan-ecart-tendanciel.png` |
 | Bilan | Révélation | `captures/20-revelation.png` |
+| Fin | Écran de fin, bloc « Votre carte de fin » | `captures/23-fin-partager.png` |
+| Fin | Carte de fin, format carré | `captures/24-carte-de-fin-carre.png` |
+| Fin | Carte de fin, format vertical et zones sûres | `captures/25-carte-de-fin-verticale.png` |
+| Fin | Carte de fin comparée (A2) | `captures/26-carte-de-fin-comparee.png` |
+| Fin | Carte de fin : états | `captures/27-carte-de-fin-etats.png` |
+| Téléphone | Accueil mobile de repli (M0), défi reçu, partage natif | `captures/28-mobile-accueil.png` |
+| Téléphone | Parcours jouable minimal (M1) | `captures/29-mobile-parcours.png` |
+
+Capture « avant » de `j1-mobile.md` : `captures/avant-mobile-02-tableau-de-bord.png`, la maquette 02 dans une
+fenêtre de 390 × 844 px (hors du script : `page.setViewportSize({width: 390, height: 844})`, sans `fullPage`).
