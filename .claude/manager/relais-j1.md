@@ -17,6 +17,11 @@ Besoins entre agents à créer en tâches. Cocher en supprimant la ligne une foi
 - narrative-designer : textes des biais `benefices_fixes` et `emissions_fixes` (deux faces ; dire que l'effet sur les émissions n'est pas calculé) ; bandeau de D2 (R-P3) ; fragments de K1 symétriques (R-P4 : déclenchement par la seule prime, aucune mesure désignée, décrue rapportée comme la montée).
 - game-designer-equilibrage : robots, vérifier que « déficit » ne domine pas sur 12 mois ; si oui, corriger par l'information, les objectifs ou le seuil de K1, jamais par les β.
 
+### Suites de J1-C1-M2 (eco-macro, intégré e1434b4)
+- eco-fiscalite (après FIS6) : écrire « `AUT` avant IS » dans FIN-001 et FIS-004 (SEC 2010 § 8.26-8.30) ; ajouter « la distribution des bénéfices » au texte du biais IS (R-F4).
+- verificateur-sources : vérifier `keynes-1936-theorie-generale`, `lucas-sargent-1978-after-keynesian`, `insee-es348-crepon-desplatz-2001`, `eurostat-sec-2010` ; ouvrir Friedman 1957 (NBER, 403 aux agents → relevé humain si besoin) pour le miroir `λ_C` bas de l'école de l'offre.
+- dev-moteur (C1-4) : classement « école du monde » de MAC-001 (R-M2) avec ses trois tests.
+
 ### Suites de J1-VS4 (verificateur-sources)
 - Fusions de sources, **après** la fin de data-engineer J1-C1-3b (elles touchent le pipeline) et selon l'avis d'econometre (J1-C1-R3) : `mesange-2017` → `insee-g2017-04-mesange` ; `bce-irs-taux-long-terme-fr-de` → `bce-irs-taux-longs-fr-de-2009` ; `repss-financement-placss-2024` → `dss-repss-financement-placss-2024` (garder l'id cité par les fichiers gelés) ; `insee-impots-categorie-2025` dans `insee-comptes-apu-2025` ; `insee-bdf-2017-depenses` + `insee-budget-famille-2017-tf206` en une entrée de page. Ne pas fusionner les deux séries de dette (annuelle et trimestrielle).
 - eco-fiscalite : millésime des seuils d'exonération de la CSG des pensions (seuils de 2026 sous `millesime: 2024`) ; calcul écrit de `part_menages` = 0,66 ; périmètres 41 % (SDES, GES) et 58 % (CGDD, CO2) de l'assiette carbone.
