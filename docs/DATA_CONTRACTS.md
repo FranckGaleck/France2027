@@ -653,7 +653,10 @@ Sélection des séries par leurs attributs (`pipeline/build/macro.py`, `Bdm.une`
 exactement une série non arrêtée lève une erreur. Les idbanks utilisés sont cités dans les `sources` de
 `macro.json`.
 
-#### `insee_bdm/series` (2 494 lignes)
+#### `insee_bdm/series` (2 298 lignes)
+
+Les séries arrêtées de `emploi_regional.xml` (196 séries départementales le 2026-12-15) sont écartées dès
+l'intermédiaire, avec leurs observations (J1-C1-3c) ; ailleurs, `arretee` reste une colonne et le constructeur filtre.
 
 | Colonne | Type | Unité | Libellé source | Description |
 | --- | --- | --- | --- | --- |
@@ -678,7 +681,7 @@ exactement une série non arrêtée lève une erreur. Les idbanks utilisés sont
 | `arretee` | booleen |  | SERIE_ARRETEE | Série arrêtée (plus mise à jour). |
 | `derniere_maj` | texte |  | LAST_UPDATE | Date de dernière mise à jour de la série par l'Insee. |
 
-#### `insee_bdm/observations` (158 034 lignes)
+#### `insee_bdm/observations` (152 026 lignes)
 
 | Colonne | Type | Unité | Libellé source | Description |
 | --- | --- | --- | --- | --- |

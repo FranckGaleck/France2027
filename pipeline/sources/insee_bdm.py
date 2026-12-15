@@ -101,6 +101,12 @@ def valeur(texte: str | None) -> float | None:
     return float(texte)
 
 
+# Flux dont les séries arrêtées (SERIE_ARRETEE = TRUE, plus mises à jour) sont écartées dès l'intermédiaire : dans
+# l'emploi salarié régional, ce sont des séries départementales (196 sur 1 473 le 2026-12-15, signalées par
+# verificateur-sources, J1-VS4). Le constructeur macro ne les lisait déjà pas (filtre sur `arretee`).
+FICHIERS_SANS_SERIES_ARRETEES = {"emploi_regional.xml"}
+
+
 def tables_depuis(fichier: str, contenu: bytes) -> tuple[list[dict], list[dict]]:
     series, observations = [], []
     flux = REQUETES[fichier][0].split("?")[0].split("/")[0]
@@ -109,6 +115,8 @@ def tables_depuis(fichier: str, contenu: bytes) -> tuple[list[dict], list[dict]]
         idbank = a.get("IDBANK")
         if not idbank:
             raise ValueError(f"{fichier} : série sans IDBANK")
+        if fichier in FICHIERS_SANS_SERIES_ARRETEES and a.get("SERIE_ARRETEE") == "TRUE":
+            continue
         ligne = {"idbank": idbank, "fichier": fichier, "flux": flux, "titre": a.get("TITLE_FR")}
         for nom_sdmx, col in ATTRIBUTS.items():
             v = a.get(nom_sdmx)

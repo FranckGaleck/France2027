@@ -47,6 +47,20 @@ def test_sdmx_lu_avec_null_pour_nan():
     assert {o["periode"]: o["valeur"] for o in obs} == {"2026-Q2": -40463.0, "2026-Q3": None}
 
 
+def test_emploi_regional_sans_series_arretees():
+    """Les séries départementales « arrêtées » de l'emploi salarié sont écartées dès l'intermédiaire (J1-C1-3c)."""
+    serie = SDMX.split("<message:DataSet>")[1].split("</message:DataSet>")[0]
+    arretee = serie.replace('IDBANK="011794759"', 'IDBANK="001111111" REF_AREA="D23"')
+    arretee = arretee.replace('SERIE_ARRETEE="FALSE"', 'SERIE_ARRETEE="TRUE"')
+    contenu = SDMX.replace(serie, serie + arretee).format(prepared="t").encode()
+    series, obs = insee_bdm.tables_depuis("emploi_regional.xml", contenu)
+    assert [s["idbank"] for s in series] == ["011794759"]
+    assert {o["idbank"] for o in obs} == {"011794759"}
+    # Ailleurs, une série arrêtée reste dans l'intermédiaire (le constructeur la filtre).
+    series, _ = insee_bdm.tables_depuis("cnt_secteurs.xml", contenu)
+    assert sorted(s["idbank"] for s in series) == ["001111111", "011794759"]
+
+
 def test_sdmx_empreinte_independante_de_l_en_tete():
     a = insee_bdm.empreinte_contenu(SDMX.format(prepared="2026-12-14T10:00:00").encode())
     b = insee_bdm.empreinte_contenu(SDMX.format(prepared="2026-12-15T11:00:00").encode())
