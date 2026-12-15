@@ -65,7 +65,6 @@ parametres:
         vieillesse_plafonnee: null
       plafond_securite_sociale:
         en_smic: null
-        mensuel: null
     csg:
       pensions:
         exoneration:
@@ -321,7 +320,3 @@ parametres:
       elasticite_emploi_hauts_salaires: null
       seuil_bas_salaires: null
       seuil_hauts_salaires: null
-    duree_legale:
-      heures_mensuelles: null
-    smic:
-      horaire_brut: null

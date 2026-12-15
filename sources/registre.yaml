@@ -3227,3 +3227,22 @@
     30/12/2017 (LF 2018), art. 86 ; assiette des rémunérations « n'excédant pas deux fois et demie le salaire minimum »
     calculé sur la durée légale augmentée des heures supplémentaires ; imputation sur l'impôt de l'année des
     rémunérations (art. 199 ter C), restitution du reliquat.
+- id: insee-fiche-methodo-b2020-credits-impot
+  titre: 'Insee, comptes nationaux base 2020, fiche méthodologique n° 8 « Crédits d''impôt »'
+  url: https://www.insee.fr/fr/metadonnees/source/fichier/fichemethodo8_B2020_credit_impots.pdf
+  type: rapport
+  licence: Licence Ouverte Etalab 2.0 (conditions de réutilisation de l'Insee)
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  auteurs: Insee
+  annee: 2024
+  note: >-
+    Proposée par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15). PDF téléchargé et lu (5 pages, sha256
+    719bb70dca4ede3f2cdbc9033cff0d9f8320bde885284b9a15a11fe05e2d972e ; page du PDF = page imprimée). Relevés : p. 2, § 1 :
+    les crédits d'impôt sont enregistrés en dépenses et les recettes d'IR et d'IS sont augmentées des mêmes montants
+    (impôt dû avant crédits) ; le CICE est une subvention (D.39) ; p. 2, § 2 : en base 2020, dépense enregistrée au fait
+    générateur, pour le CICE l'année des rémunérations (T) et non l'année de la déclaration (T+1) ; p. 3 : la recette est
+    constatée quand l'entreprise impute le CICE sur son impôt ou se le fait restituer, à partir de T+1 ; § 4 : CICE de
+    2013 enregistré à 11,4 Md€ en base 2020 ; passage de 4 % à 6 % en 2014, de 6 % à 7 % en 2017, de 7 % à 6 % en 2018.
+    Cité par FIS-006 et FIN-001.
