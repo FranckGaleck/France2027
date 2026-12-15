@@ -239,3 +239,152 @@ Risques suivis :
   celui du jeu ou en reçoit une version propre.
 - Le temps de `make valider` double à peu près, avec 30 populations de plus. dev-perf le mesure si la CI dépasse
   son budget.
+
+## Amendements
+
+### A1 (2026-12-15) — Paquet 2012 du CICE, séries de longueur variable, paquet complet par millésime (amende les points 1, 2 et 3 et l'étape 3a ; amende ADR 0003-A4b, point 15)
+
+- Auteur : architecte (tâche J1-C1-A1), consulté : manager.
+- Source : revue économétrique J1-C1-R1 (`validation/diagnostics/C1-revue-econometre-2026-12-15.md`, § 6).
+
+**Contexte.** Le point 15 d'A4b met dans le paquet 2012 « la population et la législation de l'IR du paquet
+2020 ». La règle 1 du point 2 (millésime égal au nom du dossier) et D8 (un millésime par paquet, contrôlé par le
+moteur et par `tests/tools/test_millesime_paquet.py`) le refusent. De plus, le barème de 2012 a 6 tranches
+(taux de 5,5 %) et celui de 2024 en a 5 : la règle 3 du point 2 (même ensemble d'identifiants) le refuse aussi.
+Enfin, depuis A4b, `macro.json` est exigé à la création d'une `Partie` et dépend du millésime : le point 1 ne
+suffit plus (risque déjà noté dans les « Conséquences »).
+
+**1. Où vit la législation de chaque épisode.** Un paquet de validation est **complet et d'un seul millésime**.
+D8 reste en vigueur sans exception.
+
+| Épisode | Paquet | Législation (tous les paramètres `legal`) | Population (`menages.json`) | `macro.json` |
+| --- | --- | --- | --- | --- |
+| IR-REC | `data/jeu/` (2024) | `params/registre/` | `data/jeu/menages.json` | `data/jeu/macro.json` |
+| IR-2020 | `validation/paquets/2020/` | `params/millesimes/2020/` ; barème de l'IR à 5 tranches | construite en mémoire pour chaque graine (point 3), millésime 2020 | `validation/paquets/2020/macro.json`, **nouveau** (point 5 ci-dessous) |
+| CICE | `validation/paquets/2012/` | `params/millesimes/2012/`, **y compris la législation de l'IR de 2012** (barème à 6 tranches) ; carbone à 0 ; barèmes de TRA-001 de 2012 | population de 2020 construite en mémoire pour chaque graine, ramenée aux revenus de 2012 (point 4 ci-dessous), **millésime 2012** | `validation/paquets/2012/macro.json` (existant) |
+
+- Le troisième tiret du paquet 2012 d'A4b, point 15, se lit désormais : « pour FIS-001, la législation de l'IR de
+  2012 (`params/millesimes/2012/`) et la population de 2020 ramenée aux revenus de 2012 par l'indice de revenu
+  nominal (choix d'`econometre` : indice agrégé, `C1-recalage-et-tirages.md`, § 4) ». Le biais déclaré est
+  inchangé : structure des revenus et nombre de foyers de 2020.
+- Pourquoi la législation de 2012 et non celle de 2020 : appliquer le barème de 2020 à des revenus de 2012 ajoute
+  un troisième biais (taux de 14 % contre 11 %, seuils, décote, plafond du quotient familial) sans rien simplifier,
+  et violerait D8. La législation de 2012 sur des revenus de 2012 est le bon système pour la période ; seule la
+  structure de la population reste empruntée.
+
+**2. Règle 3 du point 2 : séries de longueur variable.**
+
+*Forme.* Un paramètre légal peut porter le champ facultatif **`serie`**, un modèle d'identifiant qui contient une
+fois `<k>` : par exemple `serie: "fiscal.ir.bareme.tranche_<k>.taux"`. Son `id` doit être ce modèle où `<k>` est
+remplacé par un entier `k ≥ 1` écrit sans zéro en tête. Le schéma `parametre.schema.json` accepte ce champ
+(motif `^[a-z0-9_.]*<k>[a-z0-9_.]*$`) ; l'identifiant lui-même ne change pas de forme (le motif actuel accepte
+déjà `tranche_6`). La **famille** d'une série est la partie du modèle avant `<k>` (`fiscal.ir.bareme.tranche_`).
+
+*Contrôles* (`tools/registres.py`, dans `make check`), pour `params/registre/` et pour chaque
+`params/millesimes/<a>/` :
+1. une série est contiguë à partir de 1 (`k = 1 … n`, sans trou ni doublon) ;
+2. toutes les séries d'une même famille ont la même longueur `n` (autant de seuils que de taux) ;
+3. un même modèle n'est porté que par des identifiants qui lui correspondent, et un identifiant qui correspond au
+   modèle d'une série déclarée porte `serie`.
+
+La règle 3 du point 2 devient : l'ensemble des identifiants **hors séries** de `params/millesimes/<a>/` est
+exactement celui des paramètres `legal` hors séries de `params/registre/` ; l'ensemble des **modèles** de séries
+est le même ; la longueur `n` d'une famille est libre (`n ≥ 1`) et peut différer de celle du registre.
+
+*Séries déclarées au J1* : `fiscal.ir.bareme.tranche_<k>.seuil` et `fiscal.ir.bareme.tranche_<k>.taux`
+(`econometre` ajoute le champ aux 10 entrées du registre). Les autres listes en scalaires indexés
+(`fiscal.ir.abattement_age.seuil_<k>`, `jeu.estimation.profil_mois_du_trimestre.mois_<k>`…) ne sont **pas**
+déclarées : leur longueur est structurelle et la règle 3 stricte s'y applique. Déclarer une nouvelle série
+demande que les équations de la fiche soient écrites pour toute longueur `n ≥ 1`.
+
+*Moteur* : rien ne change. FIS-001 lit déjà le barème par `TableParametres::serie_indexee(prefixe, suffixe)`,
+qui accepte toute longueur contiguë et refuse un trou (`DonneesInvalides`). Contrat pour tout mécanisme futur :
+une série se lit par `serie_indexee`, jamais avec un nombre d'éléments écrit dans le code. Le champ `serie` n'est
+pas lu par le moteur et n'entre pas dans la forme canonique hachée.
+
+*Instrument absent une année.* Un dispositif qui n'existait pas au millésime porte sa **valeur neutre** (0, ou la
+valeur qui l'annule), avec la source de son absence : composante carbone à 0 en 2012 (créée en 2014), crédit du
+CICE à 0 en 2020 et en 2024 (supprimé en 2019). Jamais un identifiant absent. Une différence de structure
+qu'aucune valeur ne neutralise (une autre formule) demande un amendement de la fiche, comme le dit déjà le point
+« Risques suivis ».
+
+**3. Statut `source` exigé : les paramètres lus par l'épisode (amende le point 2, 4e alinéa, et l'étape 3a).**
+- L'évaluateur rend « non évalué » tant qu'un paramètre légal **lu par un mécanisme de l'épisode** (champ
+  `mecanismes:` de l'épisode, puis `parametres:` de chaque fiche) n'a pas le statut `source`.
+- Les autres paramètres légaux du paquet portent la valeur de leur millésime (règles 1 et 3), proposée par
+  `eco-fiscalite`, au statut `a_verifier` permis. Pour IR-2020 (FIS-001 seul, à l'état initial), cela concerne
+  les paramètres légaux de C1 (TVA, CSG, IS, facteurs de volume, carbone, barèmes de TRA-001) : ils doivent exister
+  avec leur valeur de 2020, mais ne bloquent pas l'épisode.
+- Garde-fou (test de l'évaluateur d'IR-2020, `econometre`) : les sorties de FIS-001 au mois 0 sont identiques au
+  bit près quand on change ces paramètres non lus (par exemple tous les taux de TVA de +0,01) ou le contenu de
+  `macro.json`. Si ce test échoue, la règle de ce point ne vaut plus pour IR-2020.
+- Pour le CICE, tous les paramètres légaux de C1 sont lus (MAC-001, TRA-001, FIN-001, FIS-001) : ils passent
+  tous au statut `source` avant le calcul, comme le demande le § 6 de la revue J1-C1-R1.
+
+**4. Population ramenée à un autre millésime.**
+- Fonction générique du pipeline (`data-scientist`, `pipeline/population/`), indicative :
+  `ramener(menages, indices, millesime_cible) -> menages`. Elle multiplie chaque colonne de revenu de FIS-001 par
+  l'indice de sa source (salaires, pensions, autres, lus dans `validation/paquets/<a>/population_ir.json`), arrondit
+  à l'euro le plus proche (A1), et écrit `millesime = millesime_cible`. Elle ne change ni les poids, ni les foyers,
+  ni aucune autre colonne. Aucun code propre à 2012, ni dans le pipeline ni dans le moteur.
+- L'évaluateur du CICE (`econometre`, C1-5) construit la population de 2020 de chaque graine (point 3), l'indice
+  avec l'indice **agrégé**, puis charge le paquet 2012 par `Partie.pour_evaluation`. La sensibilité à l'indice par
+  salarié (`C1-recalage-et-tirages.md`, § 4) passe par la même fonction.
+- Le moteur voit un paquet cohérent (législation, population et `macro.json` de 2012) : le refus de D8 reste
+  entier pour tout mélange non ramené.
+
+**5. `macro.json` et calendrier propres à chaque paquet de validation (complète le point 1).**
+- `macro.json` dépend du millésime : chaque paquet de validation a le sien. `data-engineer` construit
+  `validation/paquets/2020/macro.json` avec le constructeur du paquet 2012 (départ en janvier 2021, comptes de
+  2020). Échéance : avant la première exécution d'IR-2020 sur un moteur qui exige `macro.json` (PR de C1-4).
+- Le moteur refuse un `trimestre_depart` qui ne précède pas le départ du calendrier (`DATA_CONTRACTS.md`). Dans un
+  paquet de validation, `jeu.calendrier.depart_annee` et `jeu.calendrier.depart_mois` sont donc **dérivés** de
+  `macro.json.trimestre_depart` du paquet par le constructeur (`2012T4` donne janvier 2013). Ce sont les seules
+  entrées non légales qui diffèrent de `data/jeu/params.json` ; `make data-check` vérifie les deux règles (égalité
+  pour les autres, dérivation pour ces deux-là).
+- `evenements.json` (A5) et `territoires.json` ne dépendent pas du millésime : pris dans `data/jeu/`.
+
+**6. Tests et contrôles.**
+
+| # | Test | Qui | Critère |
+| --- | --- | --- | --- |
+| 10 | Séries | `data-engineer` (`tests/tools/test_registres.py`) | Fixtures : série à trou refusée ; seuils et taux de longueurs différentes refusés ; dossier de millésime à 6 tranches contre un registre à 5 accepté ; identifiant hors série en plus ou en moins refusé ; modèle sans `<k>` refusé |
+| 11 | Un millésime par paquet de validation | `data-engineer` (`tests/tools/test_millesime_paquet.py`, étendu) | Pour chaque `validation/paquets/<a>/` : chaque entrée légale de `params.json`, `macro.json` et `population_ir.json` portent le millésime `<a>` ; calendrier dérivé de `trimestre_depart` |
+| 12 | Barème de longueur variable | `dev-moteur` (`engine/crates/api/tests/fis001.rs`) | Un paquet de fixture à 6 tranches se charge et se liquide ; même impôt que le calcul à la main sur trois foyers ; `tranche_marginale` dans 1 à 6 |
+| 13 | Population ramenée | `data-scientist` (`tests/pipeline/test_population.py`) | Revenus multipliés par l'indice et arrondis à l'euro ; poids et autres colonnes identiques ; `millesime` égal à la cible ; indice 1 : identité |
+| 14 | Paramètres non lus d'IR-2020 | `econometre` | Point 3, garde-fou |
+
+**7. Empreintes et références.** Aucun effet sur le paquet de jeu : `params/millesimes/`, `validation/paquets/` et
+le champ `serie` (non lu, non haché) ne touchent ni `empreinte_donnees` de `data/jeu/`, ni `partie_j0.json`, ni
+`banc_j0.json`, ni les sauvegardes de référence. Une régénération rendue nécessaire par ce travail serait un
+défaut (A3-2). Les empreintes des paquets de validation ne sont comparées à aucune référence.
+
+**Alternatives écartées.**
+- *Exception écrite pour le paquet 2012* (législation de l'IR de 2020, millésime mêlé) : il faudrait un champ
+  d'exception dans `params.json`, une branche dans le contrôle de D8 du moteur et dans le test du millésime ; la
+  garantie de D8 ne tiendrait plus qu'à une liste d'exceptions. Écartée.
+- *Barème en un seul paramètre tableau* : change D15, `TableParametres` (valeurs scalaires), la grille d'A1, les
+  leviers et la dichotomie de `bornes` (A4b, point 7). Écartée : les scalaires indexés existent déjà (A4a,
+  point 14) et le moteur les lit en longueur variable.
+- *Détection des séries par motif d'identifiant* (`…_<k>…`) sans déclaration : ambiguë
+  (`fiscal.ir.abattement_age.seuil_1` est une liste de longueur fixe). Écartée au profit du champ `serie`.
+- *Tranches dormantes* (6 tranches au registre de 2024, dont une à seuil infini) : une valeur fictive au registre du
+  jeu, visible dans `legislation` et dans les leviers. Écartée.
+
+**Réversibilité.** Retirer `serie` et revenir à la règle 3 stricte se fait en un commit tant qu'aucun dossier de
+millésime n'a de série d'une autre longueur. Abandonner le paquet 2012 ne touche pas le jeu.
+
+**Conséquences.**
+- `data-engineer` : champ `serie` au schéma, contrôles 1 à 3 du point 2 et nouvelle règle 3 dans
+  `tools/registres.py` (au moment où il écrit les règles de `params/millesimes/`, étape 2 de l'ADR) ; constructeur
+  des paquets de validation avec calendrier dérivé ; `validation/paquets/2020/macro.json` ; tests 10 et 11 ;
+  champ `regle` de `validation/paquets/2012/population_ir.json` (« législation de l'IR de 2012 », au lieu de celle
+  de 2020) ; `DATA_CONTRACTS.md` (paquet 2012, `serie`, calendrier des paquets de validation).
+- `econometre` : `serie` sur les 10 entrées du barème au registre ; `params/millesimes/2012/` (avec
+  `eco-fiscalite`, qui propose, et `verificateur-sources`, qui vérifie) : tous les identifiants légaux, barème de
+  l'IR de 2012 à 6 tranches, valeurs neutres des instruments absents ; valeurs de 2020 des paramètres légaux de
+  C1 dans `params/millesimes/2020/` (statut `a_verifier` permis, point 3) ; test 14.
+- `eco-fiscalite` : dans FIS-001, une phrase sur `K` (« nombre de tranches du millésime, `K ≥ 1` », 6 en 2012) ;
+  les équations sont déjà écrites pour `K` tranches.
+- `data-scientist` : la fonction du point 4 et le test 13.
+- `dev-moteur` : le test 12.

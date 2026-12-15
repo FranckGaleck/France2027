@@ -1512,6 +1512,8 @@ pub fn trimestre(p: &ParametresCoeur, etat: &EtatMacro, e: &EntreesTrimestre, ch
     l'indice de revenu nominal (point 18).
 
   Ce dernier choix est un biais déclaré de l'épisode : la structure des revenus est celle de 2020.
+  (Amendé par l'ADR 0005-A1 : législation de l'IR de 2012, population de 2020 ramenée aux revenus de 2012 et
+  marquée 2012.)
   `econometre` fixe, **avant tout calcul**, l'écart de verdict qui exigerait une population de 2012
   (`data-scientist`, procédure d'ADR 0005).
 
@@ -1630,7 +1632,7 @@ Un paramètre légal ne figure que dans un levier au plus.
   (`macro.json.segments`).
 - Mêmes équations à la hausse et à la baisse.
 - L'unité `tonnes_co2` s'ajoute aussi, en fin. Le produit `tonnes_co2 × euros_par_tonne_co2` donne des `Euros`.
-  Ce sont les seules opérations croisées permises.
+  Ce sont les seules opérations croisées permises. (Précisé par A6, point 3.)
 - Exposition : le levier n'a pas d'épisode dans la démo, car CARBONE-2018 est au J2. Il n'est donc exposable
   qu'avec un `biais` affiché (« les émissions ne réagissent pas au prix »). **Décision du manager, avec la
   neutralité.**
@@ -1690,6 +1692,7 @@ Un paramètre légal ne figure que dans un levier au plus.
   - ce sont des intervalles, donc le point 7 tient ;
   - les valeurs viennent de J1-C2, avec `eco-europe` et `institutions-ue`.
 - **Cache des foyers et empreinte incrémentale** : non requis au J1-C1 (point 18) ; on mesure d'abord.
+- (Précisé par A6, points 1 et 2 : contraintes de tirage, forme des champs d'étude et contrôle.)
 
 **24. `Prevision` en niveaux et chemin de la validation (amende A4a, point 9).**
 - Chaque point de `Prevision` porte en plus `reference: {mediane, bas, haut}`, qui sont les **niveaux** de la
@@ -2139,3 +2142,379 @@ Estimations en jours-agent. « Avant janvier » signifie : peut commencer, et fi
 - `narrative-designer` : le corps des cartes reçoit tout le contexte (point 8).
 - Tâche §17.6 : état de la ministre et de l'hypothèse en fin de section 15 (point 2) ; types de faits 4 et 5.
 - `manager` : intégration commune d'EV-D et d'EV-M1 ; mise à jour de `systeme.md`, §15 et §16, par son auteur.
+
+### A6 (2026-12-15) — Décisions avant C1-4 : contraintes entre paramètres tirés, champs d'étude, unités du CO2, sortie du multiplicateur de `P` (amende A4a, points 5, 6 et 14 ; A4b, points 20 et 23 ; complète D15)
+
+**Contexte.** La revue économétrique J1-C1-R1 (`validation/diagnostics/C1-revue-econometre-2026-12-15.md`,
+`validation/preenregistrement/C1-recalage-et-tirages.md`) demande quatre décisions avant le codage du cœur macro
+(C1-4). La cinquième, la législation du paquet 2012 et le nombre de tranches du barème, est tranchée par
+l'ADR 0005-A1, qui amende A4b, point 15. Auteur : architecte (tâche J1-C1-A1), consulté : manager.
+
+#### 1. Contraintes entre paramètres tirés : champ générique (amende A4a, point 6 ; complète A4b, points 7 et 23)
+
+*Le besoin.* TRA-001 (R1) impose `ε_bas ≥ ε_haut` (`travail.cout.elasticite_emploi_bas_salaires` et
+`…_hauts_salaires`), par tirage conditionné avec rejet ; 1,7 % des paires sont rejetées sous les lois du registre.
+
+*Décision : un champ générique, pas de code propre à la paire.*
+- **Données.** `params/ecoles/contraintes.yaml` (schéma `schemas/contraintes.schema.json`), à côté de
+  `correlations.yaml`, car les deux décrivent la loi jointe de `P`. Une entrée :
+  `{id, a, relation, b, fiche, statut, sources, note}`, avec `relation: superieur_ou_egal` (`θ_a ≥ θ_b`), seule
+  relation au J1. C'est un ordre entre paramètres, donc une contrainte convexe par coordonnée (A4b, point 7).
+  Une autre relation demande un amendement. La note cite l'effet mesuré de la condition sur la moyenne des deux
+  lois (comme le § 3 du protocole), pour la relecture de `neutralite`.
+- **Contrôles de `make check`** (`devops`) : `id` uniques ; `a ≠ b` ; `a` et `b` dans `P` (nature `monde`,
+  distribution non `fixe`) et de même unité ; les **centrales** respectent la contrainte (le repli ci-dessous en
+  dépend) ; la probabilité d'acceptation de **toutes** les contraintes, sous les lois marginales du registre et
+  `C = I`, est d'au moins 0,5, calculée par quadrature déterministe dans `tools/` ; la fiche existe et liste les
+  deux paramètres.
+- **Paquet** (`data-engineer`) : le constructeur `params` recopie le fichier dans `params.json`, sous la clé racine
+  `contraintes_tirage`, liste de `{id, a, relation, b}` triée par `id`. `DATA_CONTRACTS.md` le décrit avec
+  `correlations`.
+- **Moteur** (`dev-moteur`, C1-4) : `Donnees` lit `contraintes_tirage` et refuse (`DonneesInvalides`, fichier
+  `params.json`) une relation inconnue, un identifiant hors de `P` ou des centrales qui violent une contrainte. Les
+  contraintes entrent dans la forme canonique hachée. `contexte_prevision` les copie : ce sont des données
+  publiques du paquet, comme les lois marginales (A4b, point 3).
+
+*Tirage.* Une seule fonction pure dans `f27-econ`, appelée par `api::reel` pour `θ*` et par `f27-conseil` pour les
+membres ; elle reçoit le tirage de l'essai `k` en argument, pour que chaque côté garde sa clé.
+- `respecte(θ, contraintes) -> bool` : toutes les contraintes tiennent.
+- **Monde caché.** Essai 0 : le tirage actuel, `ε_j = N(Epsilon{id_j})`. S'il viole une contrainte, essais
+  `k = 1 … 63` : `ε_j = N(EpsilonEssai{essai: k, parametre: id_j})` pour **tous** les `j` de `P`, puis
+  `z* = L ε` et `θ*_j = F_j⁻¹(Φ(z*_j))`. Le premier essai qui respecte les contraintes est retenu. Flux `monde`,
+  `tirage_indexe(graine, …)`.
+- **Membres** (révision `r`, membre `m`). Essai 0 : le tirage actuel de l'hypercube latin (`Membres{r, id_j}`). S'il
+  viole une contrainte, essais `k = 1 … 63` : `n_{m,j} = N(MembreEssai{revision: r, m, essai: k, parametre: id_j})`
+  pour tous les `j`, puis `z_m = μ + L_Σ n_m`. Flux `ensemble`, `tirage_conseillers(cle, …)` (A4b, point 8). Un
+  membre retiré n'est plus stratifié ; c'est sans effet notable (1,7 % des membres sous la loi a priori).
+- **Clés nouvelles**, en fin de `Cle`, après `Evenement`, dans cet ordre : `EpsilonEssai { essai: u8, parametre:
+  String }` (côté réel) ; `MembreEssai { revision: u32, m: u16, essai: u8, parametre: String }` (conseillers :
+  `est_des_conseillers` vrai, flux `ensemble`). La disposition postcard des variantes existantes ne change pas.
+- **Plafond et repli.** `ESSAIS_MAX_CONTRAINTES = 64` (essais 0 à 63), constante numérique de `f27-core`. Après
+  64 échecs, le vecteur prend les **centrales** de tous les paramètres de `P` (le `z` correspondant vaut
+  `Φ⁻¹(F_j(centrale_j))` si l'état range `z`). C'est valide, puisque `make check` impose des centrales qui
+  respectent les contraintes. Probabilité : au plus `0,5⁶⁴ ≈ 5·10⁻²⁰` à la création et à la révision 0 (contrôle
+  d'acceptation ≥ 0,5), et `0,017⁶⁴ < 10⁻¹¹⁰` pour TRA-001. Rien n'est consigné dans l'état : un champ pour un
+  événement de cette probabilité ne se justifie pas. Le repli est couvert par un test.
+- **Déterminisme.** Il n'y a pas de flux séquentiel à « consommer » : chaque essai a ses propres clés indexées. Le
+  résultat ne dépend donc ni de l'hôte, ni de l'ordre des calculs, ni des membres voisins. Le nombre de rejets
+  d'une graine ne décale aucune autre clé (chocs, autres membres, études). Pour une graine dont l'essai 0 passe
+  (≈ 98,3 % avec TRA-001), `θ*` est identique au bit près au tirage sans contrainte.
+- **Pourquoi le vecteur entier, et non la paire seule** (écart au texte du § 3 du protocole, « sous-flux propre à
+  la paire ») :
+  - le conditionnement est exact pour toute matrice `C` et pour une loi `Σ` dense. Après une étude ou
+    l'apprentissage C2, `Σ` corrèle les deux élasticités aux paramètres qui partagent `chomage.taux`. Avec `L`
+    triangulaire inférieure, retirer les deux seules composantes de la paire déplacerait de toute façon les
+    identifiants suivants, et sans le bon poids (le rejet doit pondérer tout le vecteur) ;
+  - avec `C = I`, la loi des autres paramètres est inchangée : la mesure d'`econometre` (1,7 % de rejets,
+    moyennes 0,665 et 0,325) vaut telle quelle ;
+  - l'intention du protocole (un rejet ne décale aucun autre tirage, et tout se reproduit) est tenue par les clés
+    indexées. `econometre` inscrit dans `validation/decisions.yaml` que la règle de ce point remplace la phrase
+    du § 3 sur le sous-flux, sans effet sur la loi.
+- **Approximation déclarée** (à écrire dans JEU-001, « Domaine de validité », par son auteur) : la mise à jour
+  gaussienne des conseillers, dans l'espace latent, ignore les contraintes ; seuls les tirages, du réel comme des
+  membres, sont tronqués, par la même règle.
+
+*Alternatives écartées.*
+- **Code propre à la paire dans le moteur** : des identifiants de fiche dans le code ; aucun contrôle des centrales
+  ni de l'acceptation ; aucune trace dans `params/` pour `neutralite` ; refonte dès la deuxième contrainte. Le gain
+  serait d'environ une demi-journée.
+- **Inversion conditionnelle** (tirer `ε_haut`, puis `ε_bas` tronquée au-dessus) : une seule uniforme par
+  paramètre et pas de boucle, mais une autre loi jointe que celle du rejet (la loi d'`ε_haut` n'est pas
+  repondérée), contraire au protocole gelé.
+
+#### 2. Champs d'étude : forme confirmée (précise A4b, point 23)
+
+| Champ | Forme | Où | Lu par le moteur |
+| --- | --- | --- | --- |
+| `question_etude` | Chaîne, motif `^[a-z][a-z0-9_]{2,63}$`. Une question est l'ensemble des paramètres qui portent le même identifiant, même s'ils viennent de plusieurs fiches ; la liste des questions est triée (ordre des octets) | Paramètres de `P` seulement | Oui (C1-4), forme canonique hachée |
+| `exclusion_etude` (**nouveau**) | Chaîne d'au moins 20 caractères : la raison de l'exclusion, reprise dans le tableau de JEU-001. Exclut `question_etude` | Paramètres de `P` seulement | Non : sans question, un paramètre n'est pas étudiable |
+| `localisation_c2` | Liste non vide, sans doublon, d'identifiants parmi les **six** variables d'A4b, point 13 : `pib.croissance_trimestrielle`, `chomage.taux`, `prix.inflation`, `apu.solde_part_pib`, `apu.dette_part_pib`, `taux.prime_de_risque`. L'ordre est libre : le moteur trie | Paramètres de `P` seulement | Oui (C1-4), forme canonique hachée |
+| `indexation` (point 22, inchangé) | `prix`, `smic` ou `aucune` | Paramètres légaux seulement | Oui (C1-4) |
+
+- `exclusion_etude` est la forme lisible par l'outil des « exclusions de JEU-001 » : sans elle, le contrôle devrait
+  lire un tableau Markdown.
+- `pib.croissance_annuelle` (ADR 0010-A1, point 4) est publiée mais **exclue** de `localisation_c2`. C'est une
+  dérivée de la série trimestrielle : la citer avec elle compterait deux fois la même information dans la mise à
+  jour C2. L'énumération du schéma ne s'étend que par amendement, dans le commit qui ajoute une variable à
+  `VariablesPubliees`.
+- Le schéma (`data-engineer`, J1-C1-3b) refuse les trois champs d'étude sur un paramètre `legal`, `jeu` ou de
+  distribution `fixe`, et `indexation` hors des paramètres légaux (`if`/`then` de JSON Schema, ou contrôle de
+  `tools/registres.py` avec un message clair).
+
+*Contrôle d'A4b, point 23, et filtre du constructeur* (`data-engineer`). Un paramètre est « lu par un mécanisme
+implémenté » s'il figure dans `parametres:` d'une fiche au statut `implementee` ou `validee-donnees`.
+1. `make check` : tout paramètre de `P` lu par un mécanisme implémenté porte **exactement un** champ parmi
+   `question_etude` et `exclusion_etude`. Les autres paramètres de `P` peuvent les porter à l'avance.
+2. Le constructeur `params` ne recopie `question_etude` et `localisation_c2` dans `params.json` que pour les
+   paramètres lus par un mécanisme implémenté. Il ne recopie jamais `exclusion_etude`. Une question sur un paramètre
+   qu'aucun mécanisme implémenté ne lit serait une étude payée pour rien : le filtre l'empêche, même si le registre
+   est rempli d'avance. `make data-check` vérifie ce filtre.
+
+*Pour que C1-4 ne casse pas* : `econometre` inscrit les champs des 18 paramètres (tableaux de MAC-001, TRA-001 et
+FIN-001) dès que le schéma les accepte, **avant** le passage des fiches à `implementee`. Tant qu'aucune n'est
+implémentée, `params.json` ne change pas.
+
+#### 3. Unités du CO2 (précise A4b, point 20 ; complète le tableau d'A4a, point 14)
+
+| Unité du registre | Type (`f27_core::unites`) | Dimension | Pas légal (A1) | Opérations permises |
+| --- | --- | --- | --- | --- |
+| `tonnes_co2` | `TonnesCo2` (`f64` fini) | Masse de dioxyde de carbone (pas d'équivalent CO2) émise par la combustion d'énergies fossiles. C'est un flux, sur la période du champ qui la porte : le trimestre dans `trimestre` et dans `macro.json` | Aucun (pas de valeur légale) | `±` entre eux ; `× Ratio → TonnesCo2` ; `× EurosParTonneCo2 → Euros` |
+| `euros_par_tonne_co2` | `EurosParTonneCo2` (`f64` fini) | Euros courants par tonne de CO2 | 0,01 €/t (`quantum` 100) ; valeur légale ≥ 0, même contrôle à la hausse et à la baisse | `±` entre eux ; `× Ratio → EurosParTonneCo2` (moyenne des trois mois, indexation) ; comparaison |
+
+- Une seule opération croisée : `impl Mul<EurosParTonneCo2> for TonnesCo2 { type Output = Euros; }`. Ni l'ordre
+  inverse, ni aucune division.
+- Ordre d'ajout, en fin, dans l'énumération du schéma, dans `Unite` et dans `Valeur` : `tonnes_co2`, puis
+  `euros_par_tonne_co2`. Les indices postcard des variantes existantes de `Valeur`, rangées dans `legislation`, ne
+  changent pas.
+- `fiscal.energie.carbone.taux` : unité `euros_par_tonne_co2`, `nature: legal`, `indexation: aucune`
+  (`eco-fiscalite`). Les émissions de `macro.json` sont en `tonnes_co2` par trimestre, déclarées dans `unites`
+  (`data-engineer`).
+- **Calendrier.** L'énumération du schéma peut arriver avant C1-4, sans effet. En revanche, le paramètre décommenté,
+  les variantes de `Unite` et `Valeur`, et la reconstruction de `params.json` arrivent **ensemble dans la PR de
+  C1-4**. Le moteur actuel refuse une unité inconnue au chargement : le décommenter plus tôt ferait échouer
+  `make test`. Et un paramètre légal de plus change `legislation`, donc les références.
+
+#### 4. `macro.multiplicateur.depense.an1` sort de `P` à la PR de C1-4 (amende A4a, point 6)
+
+Avis favorable à la proposition d'`econometre`.
+- Le multiplicateur est une **sortie** du cœur stock-flux, pas une entrée : aucune équation ne le lira jamais. La
+  règle d'A4a, point 6 (« même ceux qu'aucun mécanisme n'utilise encore ») vise les entrées des fiches futures
+  (logement, mobilité, opinion…), qui restent dans `P`. Garder une sortie dans `P` offrirait une étude et un
+  apprentissage C2 sans effet, et laisserait croire à une double définition.
+- Les tirages sont indexés par identifiant (A4a, point 5) : retirer le paramètre ne décale aucun autre tirage. Il
+  change en revanche la dimension de `P`, donc `Σ`, les membres rangés dans l'état et les empreintes. D'où le
+  retrait dans la PR de C1-4, qui régénère déjà les références.
+- Exécution : `econometre` retire l'entrée du registre ; `make i18n` régénère le catalogue `fr` et
+  `web/src/i18n/cles.gen.ts` ; la clé `en` est retirée dans le même commit. La fourchette et sa source restent dans
+  le témoin `multiplicateur_depense_an1` de MULT-VARIANTES. `P` passe de 37 à 36 paramètres.
+
+#### 5. Références de déterminisme
+
+| Changement | Quand | Effet |
+| --- | --- | --- |
+| Schémas (champs d'étude, `serie` de l'ADR 0005-A1, unités, `contraintes.schema.json`), `contraintes.yaml` et sa copie dans `params.json`, champs d'étude au registre | Avant C1-4 | **Aucun.** `params.json` ne change pas (filtre du point 2), ou ne gagne qu'une clé racine que le moteur actuel ignore et ne hache pas. `empreinte_donnees`, `partie_j0.json`, `banc_j0.json` et les sauvegardes de référence passent sans régénération ; sinon, c'est un défaut (A3-2) |
+| Lecture de `contraintes_tirage`, de `question_etude`, de `localisation_c2` et d'`indexation` ; multiplicateur retiré ; carbone décommenté ; nouvelles variantes de `Unite`, `Valeur` et `Cle` | PR de C1-4 | Comprises dans **l'unique** régénération déjà prévue par C1-4 (`version_format` « `main` + 1 ») |
+| Vecteurs de test d'`alea` | PR de C1-4 | Ceux des variantes existantes sont inchangés. On ajoute ceux d'`EpsilonEssai` et de `MembreEssai` |
+| `θ*` d'une graine | PR de C1-4 | Inchangé si l'essai 0 passe (≈ 98,3 %) ; changé sinon |
+
+Coordination (manager) : `qa` régénère J1-Q2 une fois, après EV-D et EV-M1 (A5, point 12). Si C1-4 fusionne après,
+il faut une seconde régénération. Mieux vaut une seule régénération, après la dernière des deux fusions.
+
+#### 6. Tests imposés (C1-4, `dev-moteur`, sauf mention)
+
+| Test | Critère |
+| --- | --- |
+| Vecteurs des clés | Postcard et premiers tirages figés pour `EpsilonEssai` et `MembreEssai` ; vecteurs existants inchangés |
+| Contraintes tenues | Sur 1 000 graines, 30 membres et 3 révisions : aucun `θ*` ni aucun membre ne viole une contrainte |
+| Essai 0 neutre | Pour une graine dont l'essai 0 passe, `θ*` est identique au bit près à celui d'un paquet sans contraintes (accès de test) |
+| Taux de rejet | Sur la fonction pure, 100 000 tirages du monde caché avec TRA-001 : rejets dans [1,5 % ; 1,9 %] |
+| Repli | Fonction interne paramétrée par le plafond (sous `cfg(test)`) : plafond 1 et contrainte violée à l'essai 0 donnent les centrales |
+| Chargement | Relation inconnue, identifiant hors de `P`, centrales qui violent : `DONNEES_INVALIDES` sur `params.json` |
+| Aveuglement | Tests d'A4b, point 25, inchangés : les membres ne dépendent ni de `θ*` ni du nombre de rejets du réel |
+| Unités | `TonnesCo2 × EurosParTonneCo2 → Euros` ; `EurosParTonneCo2 × TonnesCo2`, `Euros + TonnesCo2`, `TonnesCo2 / …` ne compilent pas (test `compile_fail`) ; pas de 0,01 €/t ; valeur négative refusée dans les deux sens |
+| Champs d'étude (`data-engineer`) | Schéma : champs refusés hors de `P` ; contrôle 1 du point 2 sur fixtures ; filtre du constructeur (un paramètre non lu par un mécanisme implémenté n'a pas de `question_etude` dans `params.json`) |
+| Contraintes (`devops`) | Fixtures : centrales qui violent, acceptation < 0,5, paramètre hors de `P`, unités différentes : refusés |
+
+#### 7. Conséquences
+
+- `devops` : `schemas/contraintes.schema.json` et contrôles du point 1 ; unités du point 3 dans
+  `parametre.schema.json`. Pour éviter un conflit sur ce fichier avec J1-C1-3b, le manager peut confier ces deux
+  lignes à `data-engineer` dans la même tâche.
+- `data-engineer` (J1-C1-3b) : champs du point 2 au schéma (`question_etude`, `exclusion_etude`,
+  `localisation_c2`, `indexation`), contrôle 1 et filtre 2 du point 2 ; copie de `contraintes_tirage` dans
+  `params.json` ; `DATA_CONTRACTS.md` (`contraintes_tirage`, champs d'étude, unités et émissions de `macro.json`).
+- `econometre` : l'entrée de TRA-001 dans `params/ecoles/contraintes.yaml` (R1) ; la ligne de
+  `validation/decisions.yaml` (point 1) ; les champs d'étude des 18 paramètres (point 2) ; le retrait du
+  multiplicateur dans la PR de C1-4 (point 4).
+- `eco-fiscalite` : `fiscal.energie.carbone.taux` prêt à décommenter (unité, `indexation`), décommenté dans la PR
+  de C1-4.
+- `dev-moteur` (C1-4) : points 1, 2 et 3 dans le moteur, tests du point 6.
+- Auteur de JEU-001 : l'approximation du point 1 dans « Domaine de validité », et la colonne « Exclusion
+  éventuelle » alignée sur `exclusion_etude`.
+- `neutralite` : relit chaque entrée de `contraintes.yaml`, comme les corrélations.
+
+### A7 (2026-12-15) — Données publiées pour la clarté de l'objectif, les retours par décision et la révélation ; prévisions préparées pendant le lancement (amende A4a, points 4, 9, 10 et 13 ; amende l'ADR 0010-A1, point 5)
+
+**Contexte.** `game-designer-experience` (J1-GX1, `docs/experience/clarte-objectif.md` §4,
+`retours-par-decision.md` §3, `cinq-premieres-minutes.md`, `frictions.md` n° 7, commits 4bc3852 à 710c2ff) demande
+des données que l'interface ne doit pas calculer. Règle de D6 et de la règle G1 de J1-GX1 : **l'interface ne
+calcule rien**. Elle ne fait ni soustraction, ni écart, ni rang, ni date. Elle choisit seulement quoi afficher parmi
+ce que le moteur rend. Auteur : architecte (tâche J1-C1-A1, point relayé par le manager).
+
+Les six besoins entrent tous au J1 : chacun sert un retour classé P1 par J1-GX1. Aucun ne lit le monde caché avant
+`Terminer`. Le point 2 est le seul qui ajoute des champs à l'état.
+
+#### 1. Variation « depuis le lancement » : une seule définition, dans les publications
+
+- `VueJoueur.publications` reçoit en fin `"depuis_lancement"` : un élément par variable publiée (tableau d'A4b,
+  point 13, plus `pib.croissance_annuelle`), dans l'ordre de `VariablesPubliees` :
+  `{"id", "unite", "reference": {"valeur", "trimestre"}, "derniere": {"valeur", "trimestre", "mois_publication"} | null, "variation": … | null}`.
+- `reference` : la dernière valeur publiée à l'indice 0, prise dans `historique_initial`, qui n'est jamais révisée.
+  C'est la définition de l'annexe des ressources, §5.2, et celle d'ADR 0010-A1, point 4 (`trimestre_depart`).
+- `derniere` : la dernière valeur publiée, dans sa version en vigueur (`y⁽²⁾` si elle existe, sinon `y⁽¹⁾`), qui est
+  la règle d'ADR 0010-A1, point 4. `null` tant qu'aucun trimestre n'a été publié après le départ.
+- `variation` = `derniere.valeur − reference.valeur`, dans l'unité de la variable (une `part` donne une différence
+  de parts ; l'écran l'affiche en points). Ce sont les mêmes équations à la hausse et à la baisse.
+- La bande « 4 chiffres » du tableau de bord **et** la carte de fin du joueur lisent les éléments de `BILAN_V1` dans
+  ce bloc. L'hôte choisit les identifiants ; il ne recalcule rien. Le format du bilan annoncé (ADR 0010-A1,
+  `<bilan>`) ne change pas : il porte des valeurs, pas de variations. Un bilan reçu par lien s'affiche sans
+  variation.
+- Tâche : **C1-4** (`dev-moteur`), avec `VariablesPubliees` et `pib.croissance_annuelle`.
+
+#### 2. Bande prévue de chaque publication et position du publié (amende A4a, point 3 : champ en fin de la section 11)
+
+- À la publication d'une variable pour le trimestre `t` (étape 6 du pas), le moteur range, en fin de la section 11,
+  la bande que les conseillers prévoyaient pour `t`. Elle est calculée sur les projections par membre de la section
+  12, qui servent déjà à C2 (A4b, point 14), avec les quantiles `q_b` et `q_h` de JEU-001 :
+  `ecarts: Vec<(IdVariable, TrimestreCivil, BandePrevue { mediane, bas, haut })>`. Un trimestre révisé garde la
+  bande de sa première publication.
+- `VueJoueur.publications.publiees` : chaque élément reçoit en fin `"prevu": {"mediane", "bas", "haut"} | null`
+  (`null` pour un trimestre sans projection, par exemple au départ) et `"position"`, qui vaut `"dans"`,
+  `"au_dessus"` ou `"au_dessous"` (bornes incluses dans `"dans"`). C'est ce que lit le retour A6 de J1-GX1
+  (« dans la bande prévue », « hors de la bande prévue, au-dessus »).
+- Lecture publique : projections des conseillers et valeurs publiées. Le test d'aveuglement d'A4a la couvre.
+- C'est un changement de disposition de la section 11 : il entre dans la version « `main` + 1 » de la branche
+  (point 15 d'A4a). Tâche : **C1-4** (`dev-moteur`).
+
+#### 3. Objectifs : seuil, référence, dernière valeur, variation, état « repassé », projection (amende ADR 0010-A1, point 5)
+
+- Chaque objectif se définit en données (tâche de la section 21) par `indicateur` (un identifiant de
+  `VariablesPubliees`), `sens` (`hausse` ou `baisse`), `mesure` (`difference` ou `pourcentage`, ce dernier pour le
+  revenu médian réel) et `seuil` (`jeu.objectifs.<id>.seuil`). Le moteur refuse au chargement
+  (`DonneesInvalides`) un objectif dont l'indicateur n'est pas publié. Un objectif sur un indicateur que le moteur
+  ne publie pas encore (pauvreté, inégalités…) n'existe donc pas dans la démo tant que l'indicateur n'est pas
+  ajouté à `VariablesPubliees`, par amendement.
+- `VueJoueur.objectifs` : chaque élément garde `id`, `atteint` et `mois_atteint`, et reçoit **en fin** :
+  `"indicateur"`, `"sens"`, `"seuil"`, `"reference"` et `"derniere"` (repris du bloc du point 1 de l'indicateur),
+  `"variation"` (selon `mesure` : la différence du point 1, ou `derniere / reference − 1` en volume ; `null` sans
+  publication), `"atteint_a_ce_jour"` (booléen : la variation franchit le seuil dans le sens de l'objectif, bornes
+  incluses) et `"mois_repasse"` (le mois de la dernière publication où l'objectif, déjà atteint, a cessé de
+  l'être ; `null` sinon). L'annexe des ressources, §5.4, demande l'état « atteint en ⟨mois⟩, repassé sous le seuil
+  en ⟨mois⟩ ». Ces champs se calculent sur les publications : **aucun champ d'état nouveau**, la section 21 est
+  inchangée.
+- **Projection au mois de mesure** (indice `indice_fin`) : elle vit dans la prévision, pas dans `VueJoueur`, qui
+  reste une fonction de l'état seul. `Prevision` reçoit en fin `"objectifs": [{"id", "indice": 36,
+  "variation": {"mediane", "bas", "haut"}}] | null`. C'est la variation de l'objectif calculée **membre par membre**
+  sur les niveaux de la référence (A4b, point 24), puis ses quantiles. Elle n'est remplie que pour un lot de nature
+  `Base`, sinon `null` : le jeu ne montre jamais l'effet d'un brouillon sur le cap (règle de J1-GX1 : aucun levier
+  désigné). L'écran lit `previsionEnCache(base, Ans3).objectifs`.
+- Tâche : la **tâche de la section 21** (`dev-moteur`, phase D, nommée par le manager), après C1-4.
+
+#### 4. Mouvement des ressources du mois, par poste (amende A4a, point 3 : champ en fin de la section 14)
+
+- Le pas range, en fin de la section 14, le mouvement du dernier mois simulé : `mouvements: Vec<Mouvement>` avec
+  `Mouvement { ressource, poste, montant: i64, reference: Option<u32> }`. Il est remplacé à chaque pas.
+- `poste` est une liste fermée, ajouts en fin : `gain_mensuel`, `objectif_atteint`, `commande` (`reference` = rang
+  de la commande au journal), `carte` (`reference` = rang au journal), `ralliement`, `occupation_capacite`,
+  `liberation_capacite`, `places`, `ajustement_plafond`.
+- Ordre fixe : ressources dans l'ordre de `VueJoueur.ressources`, puis postes dans l'ordre de la liste, puis
+  `reference` croissante.
+- **Invariant**, vérifié à chaque pas : pour chaque ressource, la somme des montants égale `ressources(k) −
+  ressources(k−1)`. Une violation donne `InvariantComptable`, comme pour I1 à I7.
+- `VueJoueur.mouvements` : `{"mois": k, "postes": [{"ressource", "poste", "montant", "reference"}]}`. La ligne de
+  fin de mois et l'étiquette « −⟨prix⟩ » d'A4 se lisent ici, ou dans le `Prix` rendu par `appliquer`.
+- Tâche : `dev-moteur`, avec la tâche de la section 21 (qui verse le gain d'objectif). Si les prix des cartes
+  (EV-M3) arrivent avant, le poste `carte` est rempli par EV-M3.
+
+#### 5. Date à laquelle une ressource manquante redevient suffisante (amende A4a, point 10)
+
+- `Prix` reçoit en fin `"insuffisance": null | {"ressource", "requis", "disponible", "date_possible"}`, avec la
+  forme et la règle des champs du `Refus` `RESSOURCE_INSUFFISANTE`. Le bandeau « il manque ⟨n⟩ ; possible à partir
+  de ⟨mois⟩ » se lit sans commande refusée.
+- `date_possible` : le premier indice de mois où la ressource atteindrait `requis` si le joueur ne fait plus rien,
+  en ne comptant que les **entrées certaines**, c'est-à-dire déjà fixées par l'état et les paramètres : gain
+  mensuel de base, libérations de capacité datées, places des sessions du calendrier. Les entrées qui dépendent du
+  futur (popularité, objectifs) ne sont pas comptées. `null` si cette date dépasse `indice_fin`. Pure fonction de
+  l'état public, même règle dans tous les sens. Les options de carte gardent `date_possible: null` (A5, point 4).
+- Tâche : `dev-moteur`, tâche des prix (EV-M3, ou la suivante si EV-M3 est livrée).
+
+#### 6. Révélation : prévision la plus éloignée et paramètre qui a le plus pesé (amende A4a, point 13)
+
+- `revelation.erreurs_de_prevision` (vide en B3a) : tous les enregistrements `ecarts` du point 2 de la partie,
+  avec `{"variable", "trimestre", "publie", "mediane", "bas", "haut", "ecart_normalise"}`, où
+  `ecart_normalise = (publie − mediane) / (haut − bas)`. Ils sont triés par `|ecart_normalise|` décroissant ; en cas
+  d'égalité, dans l'ordre de `VariablesPubliees`, puis par trimestre. Le premier est « la prévision la plus
+  éloignée ». `"canal"` vaut `null` au J1 : la décomposition n'a que deux couches (A4b, point 11).
+- `revelation.parametres_determinants` (nouveau, en fin) : les trois premiers paramètres pour l'écart le plus
+  éloigné, `[{"id", "score", "theta", "mediane_conseillers", "quart"}]`.
+  - Candidats : les paramètres de `P` lus par un mécanisme implémenté (même ensemble qu'en A6, point 2).
+  - Pour chaque candidat `j`, le moteur **rejoue l'économie réelle seule** (`trimestre`, de `etat_depart` au
+    trimestre de l'écart). Il garde la législation de `historique`, les chocs réels et les entrées d'instabilité
+    réellement reçues, et remplace `θ*_j` par la médiane des conseillers `F_j⁻¹(Φ(μ_j))`. Pour cela,
+    `economie.trimestres` range en fin les trois valeurs d'instabilité reçues par trimestre (section 10, privée).
+  - `score_j = |y*(θ*) − y*(θ* avec j remplacé)| / (haut − bas)`, sur la variable et le trimestre de l'écart.
+  - Tri par score décroissant, puis par identifiant. `quart` vaut `"bas"`, `"milieu_bas"`, `"milieu_haut"` ou
+    `"haut"`, d'après `quantile_dans_loi_des_conseillers`. C'est le « quart haut de la fourchette » et le crochet
+    de rejeu ; la valeur de `quart` est la même pour les deux sens.
+  - Coût : 18 candidats × au plus 4 trimestres réels, soit moins de 0,5 s en WASM, une seule fois après `Terminer`.
+- Lecture réservée, après `Terminer` seulement (`PARTIE_EN_COURS` sinon), servie par `api::reel` : la porte d'A4a,
+  point 13, est inchangée. Le choix ne dépend d'aucun sens : valeurs absolues, ex aequo départagés par identifiant.
+  `neutralite` relit le fragment du crochet.
+- Tâche : `dev-moteur`, après C1-4 (lot de la révélation, phase D).
+
+#### 7. Prévisions préparées pendant le lancement et paire de juillet (amende A4a, point 9 ; avis demandé avec `dev-perf`)
+
+*Clé du cache.* La clé devient `(empreinte_contexte, empreinte_lot, horizon)` au lieu de
+`(empreinte d'état, …)`. Les résultats par membre portent déjà `empreinte_contexte`, et une commande qui ne
+touche aucune section copiée dans le contexte ne doit pas périmer les prévisions. C'est le cas des choix du
+lancement : la section 21 n'est pas copiée (A4a, point 4). L'empreinte du contexte est calculée une fois par état
+et gardée avec le cache. Le cache reste vidé à chaque `avancer_mois` et à chaque `charger`. Test : la commande de
+lancement laisse `empreinte_contexte` inchangée, et une prévision faite avant elle reste servie après.
+
+*Les quatre lots.* L'interface ne construit pas de lot. Le contenu de `content/textes_prepares/juillet_2027.yaml`
+entre dans le paquet sous la clé racine `textes_prepares` de `params.json` (constructeur : `data-engineer` ;
+schéma : à écrire quand l'enveloppe `E` et les paramètres sont fixés par TRA-001 et MAC-001). Chaque texte porte
+son `parametre` et un écart `delta` dans l'unité du paramètre, sourcé pour que l'effet mécanique au départ égale
+`E`. Le moteur forme les lots `en vigueur ± delta`, ramenés au pas (A1), et les expose dans
+`VueJoueur.textes_prepares` dans l'ordre d'affichage (règle de parité). `previsions_a_preparer` les liste aux
+indices 0 et 1, juste après la base `Ans3` et avant la base `Ans10`.
+
+*Avis sur le budget de temps* (estimation de l'architecte, à mesurer par `dev-perf` dans J1-DIF-PERF) :
+- coût : base `Ans3` (30 simulations de membre) plus quatre variantes (30 chacune, la référence étant reprise),
+  soit 150 simulations d'environ 47 ms (1,4 s pour 30, A4b, point 18), donc environ 7 s sur un Worker ;
+- avec `K = 2`, environ 4 s ; sur le téléphone bas de gamme simulé, compté trois à quatre fois plus lent, 12 à
+  16 s ; plus 1 à 2 s pour démarrer les Workers et diffuser le contexte ;
+- c'est **tenable** dans les quelque 90 s des écrans de lancement, avec une marge de plus de 4 fois. La base
+  `Ans10` (environ 3,3 fois le coût d'`Ans3`) vient après, sans bloquer.
+
+Conditions :
+1. la `Partie` est créée dès le premier écran de lancement (la graine est connue), et l'hôte lance aussitôt
+   `previsions_a_preparer` ;
+2. la clé de cache ci-dessus ;
+3. au passage en juillet, le contexte change, donc les cinq prévisions sont refaites pendant l'avance et la pause
+   « Session extraordinaire ». C'est le même coût, déjà prévu par le design (la prévision de juin reste visible en
+   gris) ;
+4. `dev-perf` mesure sur la machine et les téléphones de référence le temps jusqu'à la cinquième prévision. Si le
+   95e centile du bas de gamme dépasse 60 s, on prépare seulement la base et les deux sens du texte affiché en
+   premier, puis les deux autres. Jamais de réduction de `M`.
+
+#### 8. Récapitulatif
+
+| Besoin | Forme | Tâche | Champ d'état |
+| --- | --- | --- | --- |
+| Variation des chiffres de `BILAN_V1` | `publications.depuis_lancement` (point 1) | C1-4 | Non |
+| Bande prévue et position du publié | `publications.publiees[].prevu`, `position` ; section 11 `ecarts` (point 2) | C1-4 | Oui, section 11 |
+| Objectifs enrichis | `VueJoueur.objectifs` (point 3) | Section 21 | Non |
+| Projection des objectifs à l'indice 36 | `Prevision.objectifs`, lot `Base` (point 3) | Section 21 | Non |
+| Mouvement des ressources | `VueJoueur.mouvements` ; section 14 `mouvements` (point 4) | Section 21 (ou EV-M3) | Oui, section 14 |
+| Date de ressource suffisante | `Prix.insuffisance` (point 5) | Tâche des prix | Non |
+| Révélation | `erreurs_de_prevision`, `parametres_determinants` ; section 10, instabilité reçue (point 6) | Révélation (phase D) | Oui, section 10 |
+| Lots de juillet préparés | clé de cache, `textes_prepares`, `previsions_a_preparer` (point 7) | C1-4 (cache, lots) ; `data-engineer` (paquet) | Non |
+
+*Références de déterminisme* : les champs des sections 10, 11 et 14 entrent dans la version « `main` + 1 » et dans
+l'unique régénération de C1-4 (A6, point 5) s'ils sont livrés avec C1-4. Livrés plus tard (section 21,
+révélation), ils exigent une régénération de plus, groupée par le manager avec celle de J1-Q2 si possible. Les
+autres champs sont des sorties : ils ne sont pas hachés et ne touchent aucune référence.
+
+*Conséquences.*
+- `dev-moteur` : les points 1, 2 et 7 dans C1-4 ; les points 3 et 4 dans la tâche de la section 21 ; le point 5
+  dans la tâche des prix ; le point 6 dans le lot de la révélation. Il met à jour les formes de
+  `DATA_CONTRACTS.md` à chaque livraison.
+- `data-engineer` : `textes_prepares` dans `params.json` ; schéma avec `game-designer-systemes` dès que `delta`
+  et les paramètres sont fixés.
+- `dev-interface` et `dev-ux` : lisent ces champs, n'en recalculent aucun ; ils lancent `previsions_a_preparer` dès
+  le premier écran de lancement.
+- `dev-perf` : la mesure du point 7 dans J1-DIF-PERF.
+- `game-designer-systemes` avec `eco-macro` et `eco-travail` : `delta` de chaque texte de la paire, sourcé.
+- `narrative-designer` : les libellés de `position`, de `quart` et de `mois_repasse`, sans adjectif de jugement.
+- `neutralite` : relit les points 3, 5 et 6 (même règle dans tous les sens, aucun levier désigné).
