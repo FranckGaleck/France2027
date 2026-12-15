@@ -4298,7 +4298,7 @@
    ],
    "verifie_par": null,
    "verifie_le": null,
-   "note": "Bornes −0,3 et −1 reprises de docs/spec/02-elasticites-et-sources.md (évaluations des allègements et du CICE ; sources non ouvertes par eco-macro). Transposition de catégorie : élasticité par qualification appliquée par tranche de salaire (TRA-001).",
+   "note": "−0,68 calibré pour reproduire l'agrégat (estimé librement −0,58, Mésange p. 47) ; e-mod.fr retient −0,30 en agrégé (ofce-wp-2018-30-ducoudre-yol, p. 9) ; tirage conditionné ε_bas ≥ ε_haut ; borne haute 1,0 hypothese_de_jeu. Transposition de catégorie : élasticité par qualification appliquée par tranche de salaire (TRA-001).",
    "fichier": "registre/macro.yaml"
   },
   {
@@ -4327,7 +4327,7 @@
    ],
    "verifie_par": null,
    "verifie_le": null,
-   "note": "Bornes ± 50 % environ (hypothese_de_jeu).",
+   "note": "Bornes ± 50 % environ (hypothese_de_jeu). Tirage conditionné ε_bas ≥ ε_haut avec travail.cout.elasticite_emploi_bas_salaires (rejet des tirages contraires, règle de validation/preenregistrement/C1-recalage-et-tirages.md, § 3) : rejet de 1,7 % des paires, lois marginales presque inchangées (moyennes 0,665 et 0,325 contre 0,660 et 0,327 sans condition).",
    "fichier": "registre/macro.yaml"
   },
   {
