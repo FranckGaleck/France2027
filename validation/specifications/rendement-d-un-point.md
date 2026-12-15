@@ -61,6 +61,8 @@ Pour chaque contrôle `c` du fichier gelé :
 | RDT-IR-T2 (11 %) | 1 point | Fipeco, réformes du quinquennat (2022), p. 7 et 9 : 5,4 Md€ pour la réforme de 2020 (composite) | 1,8 Md€ (2020) | 1,17 à 2,43 Md€ (2020) | ordre_de_grandeur |
 | RDT-IR-T3 (30 %) | 1 point | aucune | — | — | non_evaluable |
 | RDT-IR-T4 (41 %) | 1 point | aucune | — | — | non_evaluable |
+| RDT-IR-G1 (indexation des seuils) | 1 point | règle d'A5.3 (addendum A5) | — | — | non_evaluable (avant A5.7) |
+| RDT-IR-G2 (tous les taux) | 1 % | règle d'A5.3 (addendum A5) | — | — | non_evaluable (avant A5.7) |
 | RDT-CSG | 1 point, tous les taux | DSS, REPSS Financement (PLACSS 2024), p. 31 : 17,6 Md€ ; Fipeco, IR et CSG (2026), p. 5 : 18 Md€ (2025) | 17,6 Md€ (2024) | 16,72 (2024) à 18,9 (2025) Md€ | evaluable |
 | RDT-TVA-NORMAL | 1 point du taux de 20 % | Fipeco, TVA (2026), p. 3, d'après la DG Trésor : 8,9 Md€ brut, 11,5 / 14 net des APU ; Trésor-Éco n° 371 (non ouvert) | 8,9 brut ; 7,31 net (2025) | brut 8,28 à 9,52 ; net 6,80 à 8,03 Md€ (2025) | evaluable |
 | RDT-IS | 1 point | Fipeco (2022), p. 1 et 9, d'après le RESF du PLF 2022 : 11,1 Md€ pour 8,33 points | 1,332 Md€ (2022) | 1,0 à 1,665 Md€ (2022) | evaluable |
@@ -220,3 +222,123 @@ constatés. Je ne peux pas le confirmer sans ouvrir le rapport de la CCSS de 202
 `verificateur-sources`. Effet sur les contrôles : nul sur la règle. Si la colonne était une prévision, l'écart
 attendu avec l'exécution est de quelques pour cent, sous la marge de 10 % des deux contrôles. La référence reste
 « colonne 2024 du tableau 1, p. 46 », sans changement.
+
+### A5. Levier IR global : contrôles RDT-IR-G1 et RDT-IR-G2 (2026-12-15, econometre, J1-C1-V1)
+
+Décision servie : `validation/decisions.yaml`, épisode IR-REC, jalon 1, verdict de C-B10-b (décision de l'humain du
+2026-12-15) : les taux par tranche restent fermés ; on étudie un levier portant sur **l'ensemble du barème**, soit
+l'indexation des seuils, soit une variation proportionnelle de tous les taux ; son contrôle de rendement est écrit
+avant tout calcul ; le levier n'est ouvert que s'il passe.
+
+**Écrit en deux temps.** Ce paragraphe (A5.1 à A5.6 : grandeurs, règle de choix de la référence, transport, marge,
+asymétrie, rôle de l'écart d'IR-REC) est commité **avant toute recherche** d'une référence. Les références trouvées
+s'ajoutent ensuite (A5.7) par la règle de choix, quelle que soit leur valeur. Le moteur n'a calculé ni une indexation
+des seuils, ni une variation proportionnelle des taux.
+
+**Ce que je savais en écrivant** (déclaré pour la relecture) :
+- B10 (`validation/diagnostics/B10-biais-sommet-ir.json`, population actuelle) a publié le rendement d'un point de
+  chaque taux : 4 506 M€ (11 %), 1 848 M€ (30 %), 210 M€ (41 %), 59 M€ (45 %). L'effet de RDT-IR-G2 en est presque
+  une combinaison linéaire : 0,11 × 4 506 + 0,30 × 1 848 + 0,41 × 210 + 0,45 × 59 ≈ **1,16 Md€**. RDT-IR-G2 n'est
+  donc pas « aveugle » : sa fourchette ne peut venir que d'une référence extérieure, choisie par la règle d'A5.3, avec
+  la marge d'A5.4, sans aucun choix après lecture.
+- Des montants de presse sur le coût de l'indexation du barème (de l'ordre de 6 Md€ pour une indexation d'environ
+  5 %), non vérifiés, sans page. Ils ne servent pas : seule la règle d'A5.3 désigne la référence.
+- Rien sur l'effet d'une indexation des seuils dans le moteur (jamais calculé).
+
+#### A5.1 RDT-IR-G1 : indexation des seuils, 1 point
+
+- **Variation.** Tous les paramètres de FIS-001 exprimés en euros (seuils des tranches 2 à 5, plafonds des effets du
+  quotient familial, réduction complémentaire des veufs, plafonds de la décote, plafonds des réfactions outre-mer,
+  minimums et plafonds des abattements de 10 % sur les salaires et les pensions, seuils et montants de l'abattement
+  des personnes âgées) multipliés par `1,01`, puis par `0,99`, et arrondis à l'euro le plus proche, comme le fait la
+  loi de finances. C'est le champ de l'article d'indexation d'une loi de finances : il revalorise le barème, les
+  plafonds du quotient familial et la décote ; le CGI indexe les autres limites « dans la même proportion que la
+  limite supérieure de la première tranche » (art. 83, 158 et 157 bis). Les taux, les parts et le taux de la décote
+  ne changent pas.
+- **Grandeur.** Variation des droits simples de l'IR (`ir_droits_simples_euros` de FIS-001 : après plafonnement du
+  quotient familial et décote, avant réductions et crédits), somme pondérée des foyers résidents, état initial, sans
+  comportement. L'effet de `+1 %` est une baisse de l'impôt ; le contrôle porte sur sa valeur absolue, et sur celle
+  de `−1 %`.
+- **Ce qu'il teste.** Les foyers et les parts près des seuils des tranches à 11 % et 30 % pèsent le plus : B10 les
+  classe « négligeable » (11 %, rapport 1,004) et « affiché » (30 %, 0,930). Le contrôle est peu dépendant du biais du
+  sommet. Il ne teste pas le niveau de l'impôt au-delà de ce qu'il en dérive.
+
+#### A5.2 RDT-IR-G2 : variation proportionnelle de tous les taux, 1 %
+
+- **Variation.** Les taux des tranches 2 à 5 multipliés par `1,01`, puis par `0,99` (11 % → 11,11 % ; 30 % → 30,3 % ;
+  41 % → 41,41 % ; 45 % → 45,45 %). Le taux de la décote (45,25 %), les taux des réfactions outre-mer, les seuils et
+  les abattements ne changent pas.
+- **Grandeur.** La même que RDT-IR-G1 (droits simples après décote).
+- **Ce qu'il teste.** Avant décote et plafonnement, l'effet vaut exactement 1 % de l'impôt issu du barème. La décote
+  l'amplifie pour les foyers décotés (facteur 1,4525) ; le plafonnement du quotient familial le modifie à la marge.
+  **Ce contrôle est donc presque une mesure du niveau de l'impôt : il n'est pas indépendant d'IR-REC** (A5.6).
+
+#### A5.3 Règle de choix de la référence (écrite avant toute recherche)
+
+Même principe que la règle de RDT-IR-T2 et RDT-IR-T3 (`validation/decisions.yaml`, épisode RDT-IR-T2) : on retient
+le premier chiffrage officiel admissible dans l'ordre ci-dessous, **quelle que soit sa valeur**.
+
+1. **Sources admissibles.** Évaluation préalable de l'article d'un projet de loi de finances (texte initial) ; rapport
+   économique, social et financier (RESF) ; rapport général ou rapport d'information de la commission des finances
+   de l'Assemblée nationale ou du Sénat ; Cour des comptes ; Conseil des prélèvements obligatoires. Une source
+   secondaire vérifiée (Fipeco, IPP) n'est admise que si elle cite un chiffrage officiel désigné et que le document
+   officiel est fermé aux agents (règle SOURCES-FERMEES) ; le relevé humain reste alors à faire.
+2. **Objet.** RDT-IR-G1 : le coût budgétaire de l'indexation du barème de l'IR d'une année (ou le rendement de son
+   gel), avec le taux d'indexation. RDT-IR-G2 : le chiffrage d'une variation proportionnelle de tous les taux du
+   barème, ou d'une majoration proportionnelle de l'impôt issu du barème.
+3. **Ordre des millésimes.** Le barème qui s'applique aux revenus de 2024 (loi de finances pour 2025) d'abord ; puis
+   les millésimes de revenus les plus proches de 2024, le plus ancien d'abord à distance égale (revenus 2023, 2025,
+   2022, 2026…).
+4. **Ordre des documents** pour un millésime : évaluation préalable du PLF (texte initial), puis RESF, puis rapport
+   général de l'Assemblée, puis du Sénat, puis Cour des comptes, puis CPO.
+5. **Valeur par unité.** Chiffrage divisé par le taux d'indexation en points (G1), ou par le pourcentage de la
+   variation (G2). Si la source donne plusieurs chiffrages pour plusieurs taux, on prend celui du taux du texte
+   initial qu'elle chiffre.
+6. **Absence.** Si aucune source admissible n'est trouvée ou ouverte, le contrôle est `non_evaluable`, avec la liste
+   de ce qui a été cherché. Une source admissible fermée aux agents va aux relevés humains
+   (`docs/sources/releves-humains.md`), sans bloquer.
+
+#### A5.4 Transport, marge, asymétrie, verdict
+
+| Champ | RDT-IR-G1 | RDT-IR-G2 |
+| --- | --- | --- |
+| Transport | `n = 2024 − m` ; `g` dans [0 ; 0,06] par an (revenus imposables nominaux, comme RDT-IR-T2) | idem |
+| Marge de méthode | 0,15 | 0,15 |
+| Asymétrie maximale | 0,03 | 0,02 |
+| Verdict | règle du fichier (`regle_verdict`) | idem |
+
+- **Marge de 15 %.** Hypothèse de contrôle, écrite avant toute recherche. Elle couvre : l'impôt net du chiffrage
+  officiel (après réductions et crédits) contre les droits simples du moteur ; des revenus projetés ex ante par la
+  DGFiP ; le passage linéaire d'une indexation de plusieurs points à un point. C'est plus que RDT-IR-T5 (10 %, un
+  supplément constaté sur une seule tranche) et moins que RDT-IR-T2 (35 %, chiffrage composite).
+- **Asymétrie de 3 % pour G1.** Des foyers entrent ou sortent des tranches et de la décote quand les seuils bougent :
+  l'effet est du second ordre en `±1 %`, mais il n'est pas nul. G2 est linéaire en dehors de la décote : 2 %.
+- Pas de seuil propre à un sens : les mêmes règles valent pour `+1 %` et `−1 %` (neutralité).
+
+#### A5.5 Statut avant recherche
+
+`statut: non_evaluable` dans le fichier gelé tant qu'aucune référence n'y est inscrite par A5.7 ; il devient `evaluable`
+quand une référence admissible y entre.
+
+#### A5.6 Rôle de l'écart d'IR-REC (fixé avant tout calcul)
+
+- **Valeur.** Population actuelle (C-B10-b non adoptée, interrupteur `plan.marges_tranches_quotient` à false) :
+  médiane d'IR-REC 94,070 Md€, centre de la fourchette 97,917 Md€ (94,979 à 100,854), soit **−3,9 %** (−1,0 % sous la
+  borne basse). Pour mémoire, avec C-B10-b (non adoptée) : 95,337 Md€, −2,6 %. **La valeur qui s'applique est −3,9 %.**
+- **Aucune correction.** L'écart ne corrige pas la mesure du moteur, ne déplace pas la fourchette et ne l'élargit pas.
+  Corriger l'effet par le rapport d'IR-REC ferait un effet hors du moteur (C-B10-d, écartée) et un réglage sur le
+  contrôle.
+- **Lecture du verdict, écrite d'avance.** Pour RDT-IR-G2, un échec par le bas dont l'écart au bord de la fourchette
+  est au plus l'écart d'IR-REC (3,9 %) est rapporté comme « biais de niveau connu (IR-REC) » dans le rapport ; le
+  verdict reste « échec ». Pour RDT-IR-G1, l'écart d'IR-REC n'est pas une explication admise : l'indexation dépend
+  des foyers près des seuils bas, que B10 ne trouve pas biaisés au-delà de 7 %.
+- **Exposition.** Si un contrôle passe, le levier porte quand même :
+  1. l'écart de niveau d'IR-REC (−3,9 %) dans « Pourquoi ce chiffre ? », même texte dans les deux sens ;
+  2. la condition de la décision d'IR-REC du J1 : un levier du barème n'est montré aux testeurs extérieurs qu'avec
+     IR-REC vert ou le biais chiffré du sommet affiché (B10).
+- **Si le contrôle est `non_evaluable`.** La règle de RDT-IR-T2 s'applique : contrôle « non évaluable ». Lecture selon
+  l'ADR 0006, point 40, comme pour RDT-IS : le levier n'est pas faux d'un facteur important (−3,9 % sur le niveau, loin
+  du seuil de 1,5 de l'amendement A1) et ne contredit aucun chiffrage officiel publié ; il pourrait donc s'ouvrir avec
+  un biais affiché « non chiffré ». **Mais la décision de l'humain du 2026-12-15 dit que ce levier n'est ouvert « que
+  s'il passe »** : un contrôle non évaluable ne passe pas. L'ouverture dans ce cas relève donc de l'humain, pas de
+  cette lecture.

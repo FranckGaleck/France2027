@@ -126,6 +126,47 @@ controles:
     statut: non_evaluable
     pouvoir: Comme RDT-IR-T3 (aucun chiffrage publié d'un point de la tranche à 41 % trouvé).
 
+  # ------------------------------------------------------------------ levier IR global (addendum A5)
+  # Ajoutés le 2026-12-15 par econometre (J1-C1-V1), sur décision de l'humain (decisions.yaml, IR-REC, verdict de
+  # C-B10-b). Grandeur, règle de choix de la référence, transport, marge et asymétrie écrits AVANT toute recherche de
+  # référence et avant tout calcul du moteur sur ces variations (rendement-d-un-point.md, A5.1 à A5.6). Les
+  # références s'ajoutent par la règle d'A5.3, quelle que soit leur valeur (A5.7).
+  - id: RDT-IR-G1
+    levier: Barème de l'IR, indexation de l'ensemble des seuils et limites en euros (levier IR global, forme 1)
+    unite: >-
+      1 point : tous les paramètres de FIS-001 exprimés en euros multipliés par 1,01 (puis 0,99), arrondis à l'euro ;
+      taux, parts et taux de la décote inchangés (rendement-d-un-point.md, A5.1)
+    grandeur: >-
+      Variation des droits simples de l'IR (ir_droits_simples_euros de FIS-001, après plafonnement du quotient
+      familial et décote, avant réductions et crédits), somme pondérée des foyers résidents, état initial, sans
+      comportement ; valeur absolue de l'effet de +1 % (baisse de l'impôt) et de −1 %.
+    regle_reference: rendement-d-un-point.md, A5.3 (premier chiffrage officiel admissible, ordre des millésimes puis des documents, quelle que soit sa valeur)
+    references: []
+    transport: {g_bas: 0.0, g_haut: 0.06, justification: 'revenus imposables nominaux, 0 à 6 % par an (comme RDT-IR-T2) ; n = 2024 − millésime des revenus de la référence.'}
+    marge_methode: 0.15
+    asymetrie_max: 0.03
+    statut: non_evaluable
+    pouvoir: >-
+      Teste le nombre de foyers et de parts près des seuils, surtout ceux des tranches à 11 % et 30 % (classés
+      négligeable et affiché par B10) ; peu dépendant du biais du sommet. Non évaluable tant qu'aucune référence n'est
+      inscrite par la règle d'A5.3.
+  - id: RDT-IR-G2
+    levier: Barème de l'IR, variation proportionnelle de tous les taux (levier IR global, forme 2)
+    unite: >-
+      1 % : taux des tranches 2 à 5 multipliés par 1,01 (puis 0,99) ; taux de la décote, taux des réfactions
+      outre-mer, seuils et abattements inchangés (rendement-d-un-point.md, A5.2)
+    grandeur: Même grandeur que RDT-IR-G1 (droits simples après décote, sans comportement).
+    regle_reference: rendement-d-un-point.md, A5.3
+    references: []
+    transport: {g_bas: 0.0, g_haut: 0.06, justification: 'revenus imposables nominaux, 0 à 6 % par an.'}
+    marge_methode: 0.15
+    asymetrie_max: 0.02
+    statut: non_evaluable
+    pouvoir: >-
+      Presque une mesure du niveau de l'impôt (1 % de l'impôt issu du barème, amplifié par la décote) : non
+      indépendant d'IR-REC (écart de −3,9 %, A5.6). Effet du moteur prévisible par l'arithmétique des rendements
+      d'un point publiés par B10 (environ 1,16 Md€, déclaré dans A5) : la fourchette ne vient que de la règle d'A5.3.
+
   # ------------------------------------------------------------------ CSG
   - id: RDT-CSG
     levier: CSG, ensemble des taux (activité, remplacement, patrimoine et placement, jeux)
