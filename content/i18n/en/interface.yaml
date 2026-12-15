@@ -30,3 +30,16 @@ defi_recu:
   envoyer_aide: null
   essayer: null
   illisible: null
+levier:
+  biais:
+    benefices_fixes: null
+    emissions_fixes: null
+    sommet_ir: null
+  biais_pourquoi:
+    benefices_fixes: null
+    emissions_fixes: null
+    sommet_ir: null
+atelier:
+  bandeau:
+    seuil_mobilisation: null
+    recul_mesure: null

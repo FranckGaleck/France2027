@@ -28,6 +28,8 @@ export interface ArgsCles {
   readonly "accueil_mobile.partage_texte": Record<string, never>;
   readonly "accueil_mobile.prerequis": Record<string, never>;
   readonly "accueil_mobile.promesse": Record<string, never>;
+  readonly "atelier.bandeau.recul_mesure": { readonly rejet_prevu_apres: number; readonly seuil: number };
+  readonly "atelier.bandeau.seuil_mobilisation": { readonly cout_tenir: number; readonly rejet_prevu: number; readonly seuil: number };
   readonly "defi_recu.attente": Record<string, never>;
   readonly "defi_recu.code": Record<string, never>;
   readonly "defi_recu.envoyer": Record<string, never>;
@@ -38,6 +40,12 @@ export interface ArgsCles {
   readonly "defi_recu.titre": Record<string, never>;
   readonly "jeu.nom": Record<string, never>;
   readonly "langue.nom": Record<string, never>;
+  readonly "levier.biais.benefices_fixes": Record<string, never>;
+  readonly "levier.biais.emissions_fixes": Record<string, never>;
+  readonly "levier.biais.sommet_ir": Record<string, never>;
+  readonly "levier.biais_pourquoi.benefices_fixes": { readonly ecart_bord: Valeur; readonly seuil_biais: Valeur };
+  readonly "levier.biais_pourquoi.emissions_fixes": { readonly ecart_bord: Valeur; readonly seuil_biais: Valeur };
+  readonly "levier.biais_pourquoi.sommet_ir": { readonly ecart_sommet: Valeur };
   readonly "parametres.comportement.eri.ensemble": Record<string, never>;
   readonly "parametres.comportement.eri.top1": Record<string, never>;
   readonly "parametres.fin.affectation.tva.part_apuc": Record<string, never>;

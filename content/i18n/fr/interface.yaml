@@ -6,7 +6,7 @@ jeu:
   nom: "France2027"
 # Accueil mobile M0 (ADR 0010, point 1.9 ; docs/ux/j1-mobile.md §6 ; maquette 28). Aucune adresse demandée.
 accueil_mobile:
-  promesse: "Gouvernez la France pendant un an. Le monde est caché, chaque chiffre a sa source."
+  promesse: "Gouvernez la France pendant un an. Le monde est caché ; chaque chiffre dit d'où il vient : source publique ou hypothèse du jeu."
   exemples:
     legende: "Exemples de cartes de fin, tirés de deux parties de démonstration sur le même monde, avec des mesures de sens opposés."
     marque: "Exemple"
@@ -34,3 +34,23 @@ defi_recu:
   envoyer_aide: "Le lien envoyé est le même, défi compris."
   essayer: "Essayer quand même sur ce téléphone"
   illisible: "Ce lien de défi n'est pas lisible. Vous pouvez tout de même découvrir le jeu."
+
+# Biais affichés (J1-N10 ; réserves R1 et R-F4 de neutralite ; ADR 0004 point 6). Le texte court tient sur une ligne d'écran ;
+# `levier.biais_pourquoi.<id>` est l'explication de « Pourquoi ce chiffre ? ». Chaque texte dit les deux faces : la même phrase
+# vaut pour une hausse et pour une baisse. Emplacements : ecart_bord et seuil_biais (taux, fournis par eco-fiscalite depuis
+# la fiche du levier et le seuil commun des biais), ecart_sommet (taux, tiré de data/jeu/B10-biais-sommet-ir.json quand il existe).
+# `sommet_ir` n'est affiché qu'avec le barème de l'IR, exposé seulement avec IR-REC vert ou biais affiché (R1).
+levier:
+  biais:
+    benefices_fixes: "Les bénéfices déclarés et l'investissement ne réagissent pas au taux dans cette version : une baisse surestime la perte de recette, une hausse surestime le gain de recette."
+    emissions_fixes: "Les émissions ne réagissent pas au prix dans cette version : une hausse surestime le gain de recette, une baisse surestime la perte de recette, et l'effet sur les émissions n'est pas calculé."
+    sommet_ir: "Les foyers aux revenus les plus élevés sont moins nombreux dans la population du jeu que dans la réalité : la part d'une hausse ou d'une baisse du barème qui leur revient est sous-estimée, celle des autres revenus surestimée."
+  biais_pourquoi:
+    benefices_fixes: "Dans le jeu, le taux de l'impôt sur les sociétés ne fait bouger ni les bénéfices déclarés, ni l'investissement des entreprises, dans un sens comme dans l'autre. Les paramètres du jeu citent pourtant des études où les bénéfices déclarés réagissent au taux, et où l'investissement réagit au coût du capital. Au bord de la plage de réglage, l'écart entre l'effet calculé et l'effet avec ce comportement est de {ecart_bord} de l'effet calculé, au-dessus du seuil de {seuil_biais} que le jeu applique à tous les leviers. Le chiffre de recette affiché est donc trop grand en valeur absolue, pour une baisse comme pour une hausse. Il se lit avec cette réserve."
+    emissions_fixes: "Dans le jeu, les quantités d'énergie fossile consommées ne dépendent pas du prix du carbone : la recette est calculée à quantités données, et l'épisode de comparaison ne valide que ce rendement. Une hausse paraît donc rapporter plus qu'elle ne rapporterait si les quantités baissaient, et une baisse paraît coûter plus. L'effet d'une hausse comme d'une baisse sur les émissions n'est pas calculé : le jeu ne dit rien de cet effet, dans aucun sens. Au bord de la plage de réglage, l'écart sur la recette est de {ecart_bord} de l'effet calculé, au-dessus du seuil de {seuil_biais} que le jeu applique à tous les leviers."
+    sommet_ir: "La population du jeu compte moins de foyers que dans la réalité dans les tranches les plus hautes du barème : l'écart est de {ecart_sommet} pour les plus hautes. Le jeu attribue donc aux plus hauts revenus une part trop faible de l'effet d'un changement de barème, et aux autres revenus une part trop forte. Les deux sens sont touchés de la même façon : une hausse paraît peser sur les revenus moyens plus qu'elle ne le fait, une baisse paraît leur profiter davantage. Le chiffre se lit avec cette réserve."
+# Bandeaux de l'atelier (J1-N10 ; JEU-002, condition 5 et critère A3). Forme scénarisée de la mobilisation : aucun mot « grève ».
+atelier:
+  bandeau:
+    seuil_mobilisation: "Au-delà de {seuil, plural, one {# point} other {# points}} de rejet prévu, une mobilisation suivra l'entrée en vigueur ; tenir coûtera alors {cout_tenir, plural, one {# point} other {# points}} de capital politique. Rejet prévu de cette mesure : {rejet_prevu, plural, one {# point} other {# points}}."
+    recul_mesure: "Rejet prévu de la mesure après ce texte : {rejet_prevu_apres, plural, one {# point} other {# points}}, pour un seuil de {seuil, plural, one {# point} other {# points}}."
