@@ -323,7 +323,10 @@ controles:
     grandeur: Dépense d'allocations supplémentaire, statique (effectifs inchangés), au sens du tableau 1 de la DREES.
     references:
       - source: drees-minima-sociaux-2025-fiche-07
-        page: p. 78 (fiche 07, tableau 1, ligne « Ensemble », 31 625 M€ en 2023 ; ligne « RSA », 12 218 M€)
+        # Page corrigée le 2026-12-15 (econometre, J1-C1-R3, sur relevé de verificateur-sources J1-VS4) : le
+        # tableau 1 est en p. 79, pas en p. 78 (p. 78 : texte, 31,6 Md€). Correction de référence seulement ;
+        # valeur, transport, marge et fourchette inchangés. Voir l'addendum A1 de rendement-d-un-point.md.
+        page: p. 79 (fiche 07, tableau 1, ligne « Ensemble », 31 625 M€ en 2023 ; ligne « RSA », 12 218 M€) ; p. 78 (texte, 31,6 Md€)
         millesime: 2023
         valeur: 31.625
         unite: Md€ (dépense totale)
