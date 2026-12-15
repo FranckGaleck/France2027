@@ -44,6 +44,26 @@ export default tseslint.config(
     },
   },
   {
+    // Carte de fin (ADR 0010, point 2.2) : entrées en liste fermée, rien du monde caché. Même règle que pour
+    // src/partage/** : aucun import de la révélation ni de l'écart à la France tendancielle.
+    files: ["src/fin/carte/**/*.ts", "src/fin/carte/**/*.tsx", "src/partage/**/*.ts", "src/partage/**/*.tsx"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            { group: ["**/revelation/**", "**/revelation"], message: "La carte de fin ne lit pas la révélation (ADR 0010, point 2.2)." },
+            {
+              group: ["**/types-attendus", "**/moteur/types"],
+              importNames: ["RevelationA7", "ParametreDeterminant", "ErreurDePrevision", "Revelation", "EcartStatuQuo"],
+              message: "La carte de fin ne lit rien du monde caché (ADR 0010, point 2.2).",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     // Date (ADR 0010, point 4.2) : `Hote.horloge` est le seul accès à la date pour un usage de jeu ; son
     // implémentation web est le seul fichier de src/ qui lit `Date`. Dans src/moteur, la règle de déterminisme
     // ci-dessous (qui interdit aussi Date) remplace celle-ci.

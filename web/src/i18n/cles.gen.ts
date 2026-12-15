@@ -190,8 +190,8 @@ export interface ArgsCles {
   readonly "fin_demo.alt.libelle_dette": Record<string, never>;
   readonly "fin_demo.alt.libelle_inflation": Record<string, never>;
   readonly "fin_demo.alt.mention": Record<string, never>;
-  readonly "fin_demo.alt.moins": Record<string, never>;
-  readonly "fin_demo.alt.plus": Record<string, never>;
+  readonly "fin_demo.alt.moins": { readonly n: Valeur };
+  readonly "fin_demo.alt.plus": { readonly n: Valeur };
   readonly "fin_demo.alt.sans_variation": Record<string, never>;
   readonly "fin_demo.alt.unite_dette": Record<string, never>;
   readonly "fin_demo.autre_monde": Record<string, never>;

@@ -166,3 +166,51 @@ export const FIXTURE_FAITS: readonly FaitPublic[] = [
 ];
 
 export const FIXTURE_GRAINE = "7F3A-21C9";
+
+// ------------------------------------------------------------------------------------------------------------
+// FIXTURE des fragments de la carte de fin : `content/textes/fin_carte.yaml` n'existe pas encore (narrative-designer,
+// j1-carte-de-fin.md §6.5). Formes indicatives du §5.1 et du §6, reprises telles quelles pour les tests et la vitrine.
+
+import type { FaitCarte } from "./carte/faits";
+import type { FragmentsFinCarte } from "./carte/modele";
+
+const LIBELLES_FIXTURE: Readonly<Record<string, readonly [string, string, string]>> = {
+  defaite_k1: ["Crise de financement : fin de la partie", "Crise de financement", "crise de financement"],
+  censure_adoptee: ["Gouvernement renversé par une motion de censure", "Gouvernement renversé", "gouvernement renversé"],
+  loi_speciale: ["Pas de budget : loi spéciale", "Loi spéciale", "loi spéciale"],
+  ministre_demission: ["Démission de la ministre des Comptes publics", "Démission de la ministre", "ministre démissionnaire"],
+  crise_k1: ["Tension sur la dette", "Tension sur la dette", "tension sur la dette"],
+  mobilisation: ["Mobilisation contre la mesure", "Mobilisation contre la mesure", "mobilisation contre la mesure"],
+  budget_non_depose: ["Aucun budget déposé", "Aucun budget déposé", "aucun budget déposé"],
+  mise_en_cause: ["Ministre mise en cause", "Ministre mise en cause", "ministre mise en cause"],
+  budget_49_3: ["Budget adopté par le 49.3", "Budget au 49.3", "budget au 49.3"],
+  cc_censure: ["Articles censurés par le Conseil constitutionnel", "Censure du Conseil constitutionnel", "censure constitutionnelle"],
+  censure_rejetee: ["Motion de censure rejetée", "Motion rejetée", "motion rejetée"],
+  budget_vote: ["Budget adopté par un vote", "Budget adopté", "budget adopté"],
+  texte_juillet: ["Texte de la session extraordinaire voté", "Texte de juillet voté", "texte de juillet voté"],
+};
+
+export const FIXTURE_FRAGMENTS_CARTE: FragmentsFinCarte = {
+  evenement(f: FaitCarte) {
+    const l = LIBELLES_FIXTURE[f.type];
+    return l === undefined ? null : { long: l[0], court: l[1] };
+  },
+  assemblage(f: FaitCarte) {
+    return LIBELLES_FIXTURE[f.type]?.[2] ?? null;
+  },
+  combinaison: () => [],
+  defaite: () => ["Fin de partie avant le mois 12"],
+  calme: () => ["Douze mois sans motion de censure"],
+  court: () => null,
+};
+
+/** Fragments aux longueurs maximales permises (R-C9 : accroche de 60, variante courte de 40, libellés de 45 et 30). */
+const ACCROCHE_60 = "Gouvernement renversé, deux ministres démissionnaires en mai";
+export const FIXTURE_FRAGMENTS_LIMITES: FragmentsFinCarte = {
+  evenement: () => ({ long: "Démission de la ministre des Comptes publics.", court: "Démission de la ministre (2x)." }),
+  assemblage: () => null,
+  combinaison: () => [ACCROCHE_60],
+  defaite: () => [ACCROCHE_60],
+  calme: () => [ACCROCHE_60],
+  court: () => "Gouvernement renversé, ministres partis",
+};

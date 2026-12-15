@@ -1,0 +1,78 @@
+/* Révélation en temps successifs (maquettes 20 et 40). Aucune couleur selon le sens : seules les formes distinguent
+   les avis (cercles creux) de la valeur du monde (triangle plein). */
+@import "../../ux/ux.css";
+
+.rv { font-family: var(--famille); color: var(--texte); background: var(--fond); padding-bottom: 24px; }
+.rv-rejeu {
+  position: sticky; top: 0; z-index: 2; background: var(--surface); border-bottom: 2px solid var(--bordure);
+  padding: 8px 16px; padding-top: max(8px, env(safe-area-inset-top));
+}
+.rv-rejeu-ligne { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.rv-espace { flex: 1; }
+.rv-aide { margin: 6px 0 0; font-size: 0.82rem; color: var(--texte-2); }
+.rv-aide-bascule, .rv-etroit { display: none; }
+.rv-temps { border: 2px solid var(--bordure); border-radius: 6px; margin: 12px 16px; background: var(--surface); padding: 10px 14px; }
+.rv-temps h2 { font-size: 1.2rem; margin: 0 0 6px; }
+.rv-temps h2:focus, .rv-crochet:focus, .rv-replique:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
+.rv-nom { font-size: 1.05rem; margin: 8px 0 2px; }
+.rv-petit { font-size: 0.88rem; }
+.rv-secondaire { color: var(--texte-2); }
+
+/* Axe : positions en % (modèle), formes de taille fixe. */
+.rv-axe { position: relative; height: 64px; margin: 8px 14px 4px; }
+.rv-axe > span { position: absolute; }
+.rv-axe-ligne { left: 0; right: 0; top: 50px; border-top: 1px solid var(--bordure); }
+.rv-bande { top: 46px; height: 8px; background: var(--bordure-legere); border-top: 1px solid var(--bordure); border-bottom: 1px solid var(--bordure); box-sizing: border-box; }
+.rv-butee { top: 38px; height: 24px; border-left: 2px solid var(--texte); margin-left: -1px; }
+.rv-limite { top: 2px; bottom: 2px; border-left: 1px dotted var(--bordure); }
+.rv-mediane { top: 34px; height: 32px; border-left: 4px solid var(--texte); margin-left: -2px; }
+.rv-avis { width: 9px; height: 9px; margin-left: -5px; border-radius: 50%; border: 2px solid var(--texte-2); background: var(--surface); box-sizing: border-box; }
+.rv-avis.r0 { top: 6px; } .rv-avis.r1 { top: 16px; } .rv-avis.r2 { top: 26px; }
+.rv-valeur { top: 0; height: 52px; width: 0; }
+.rv-trace { position: absolute; left: 0; top: 0; height: 30px; border-left: 1px dashed var(--texte); }
+.rv-triangle { width: 22px; height: 20px; display: inline-block; }
+.rv-triangle polygon { fill: var(--texte); stroke: var(--surface); stroke-width: 1.5; }
+.rv-valeur .rv-triangle { position: absolute; left: -11px; top: 30px; }
+.rv-chute { animation: rv-chute 500ms cubic-bezier(0.3, 0, 0.3, 1) both; }
+@keyframes rv-chute { from { transform: translateY(-44px); opacity: 0; } 30% { opacity: 1; } to { transform: none; opacity: 1; } }
+.rv-legende { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 0; margin: 4px 0; font-size: 0.82rem; color: var(--texte-2); }
+.rv-legende li { display: inline-flex; align-items: center; gap: 6px; }
+.rv-legende .legende { position: static; display: inline-block; margin: 0; }
+.rv-legende .rv-mediane.legende { height: 14px; }
+.rv-legende .rv-bande.legende { width: 18px; }
+.rv-legende .rv-triangle.legende { width: 14px; height: 13px; }
+.rv-quart { font-size: 1.1rem; border-left: 4px solid var(--accent); padding-left: 8px; }
+.rv-attente { color: var(--texte-2); }
+.rv-avis-liste ol { columns: 6 6em; font-family: var(--famille-chiffres); font-size: 0.82rem; }
+
+.rv-table { overflow-x: auto; }
+.rv-table table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+.rv-table th, .rv-table td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--bordure-legere); vertical-align: top; }
+.rv-table .n { text-align: right; font-family: var(--famille-chiffres); white-space: nowrap; }
+
+.rv-crochet { font-size: 1.1rem; border-left: 4px solid var(--accent); padding: 6px 12px; background: var(--survol); margin: 0; }
+.rv-apparait { animation: rv-apparait 300ms ease-out both; }
+@keyframes rv-apparait { from { opacity: 0; } to { opacity: 1; } }
+.rv-replique { font-style: italic; margin: 0; }
+.rv-suite { margin: 12px 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rv-chute, .rv-apparait { animation: none; }
+}
+.rv[data-reduit="oui"] .rv-chute, .rv[data-reduit="oui"] .rv-apparait { animation: none; }
+
+/* Téléphone (maquette 40) : boutons de rejeu sous la barre, aide repliée en une ligne. */
+@media (max-width: 599px) {
+  .rv-rejeu { padding: 6px 10px; }
+  .rv-rejeu-titre { flex-basis: 100%; }
+  .rv-espace { display: none; }
+  .rv-rejeu-ligne .ux-bouton { flex: 1; }
+  .rv-large { display: none; }
+  .rv-etroit { display: inline; }
+  .rv-aide-suite:not(.ouverte) { display: none; }
+  .rv-aide-bascule { display: inline; }
+  .rv-temps { margin: 10px 8px; padding: 8px 10px; }
+  .rv-axe { margin: 8px 6px 4px; }
+  .rv-quart { font-size: 1.2rem; }
+  .rv-suite .ux-bouton { flex: 1; }
+}
