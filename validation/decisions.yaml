@@ -77,3 +77,18 @@ decisions:
     par: manager
     le: '2026-12-15'
     reference: docs/neutralite/revue-c1-fis-j1.md (R-F4) ; params/jeu/perimetre/leviers.yaml
+  - episode: IR-REC
+    jalon: 1
+    decision: >-
+      Verdict de la passe unique C-B10-b (validation/diagnostics/B10b-correction-c-b10-b-2026-12-15.md) :
+      les foyers à 41 % et 45 % sont calés, mais cinq contrôles hors impôt de la population ne tiennent plus
+      (parts du dernier centième, dixièmes 8 et 9) et les rendements d'un point restent hors des fourchettes
+      gelées (RDT-IR-T5 : 69 M€ contre 99 à 189 M€ ; RDT-IR-T2 : 4,45 Md€ contre 1,8 Md€). Décision de
+      l'humain : C-B10-b n'est pas adoptée (interrupteur `plan.marges_tranches_quotient` laissé à false, code
+      conservé) ; les taux par tranche du barème restent fermés dans la démo ; econometre et eco-fiscalite
+      étudient un levier portant sur l'ensemble du barème (indexation des seuils ou variation proportionnelle
+      de tous les taux), dont le contrôle de rendement est écrit avant tout calcul ; il n'est ouvert que s'il
+      passe. Aucune autre passe de C-B10-b.
+    par: humain (sur recommandation du manager et de data-scientist)
+    le: '2026-12-15'
+    reference: validation/diagnostics/B10b-correction-c-b10-b-2026-12-15.md
