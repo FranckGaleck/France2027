@@ -64,6 +64,8 @@ de `params/`.
 | Fin | Carte de fin : contenus les plus longs permis (contrôle R-C9) | `captures/30-carte-de-fin-limites.png` |
 | Téléphone | Accueil mobile de repli (M0), défi reçu, partage natif | `captures/28-mobile-accueil.png` |
 | Téléphone | Parcours jouable minimal (M1) | `captures/29-mobile-parcours.png` |
+| Tous | Pastille « Cap », panneau du cap, 4 chiffres, prochain rendez-vous, « Ce qui est en jeu », avril (J1-UX4) | `captures/35-cap-et-enjeux.png` (à produire) |
+| Téléphone | Cap, 4 chiffres, « Ce qui est en jeu », avril (J1-UX4) | `captures/36-mobile-cap-et-enjeux.png` (à produire) |
 | 2, 6, 7 | Moment : hémicycle animé (vote d'un texte, motion de censure) | `captures/31-hemicycle-*.svg` |
 | Trimestre | Moment : carte qui s'allume (J1b) | `captures/32-carte-*.svg` |
 | Fait marquant | Moment : « une » de journal | `captures/33-une-*.svg` |

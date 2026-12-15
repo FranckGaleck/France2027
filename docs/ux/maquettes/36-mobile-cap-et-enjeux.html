@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>36 Téléphone : cap, 4 chiffres, prochain rendez-vous, ce qui est en jeu — maquette J1</title><link rel="stylesheet" href="maquettes.css"><link rel="stylesheet" href="diffusion.css">
+<style>
+.tel .capm { height: 34px; background: var(--surface); border-bottom: 1px solid var(--bordure-legere); display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 13px; }
+.tel .capm b { font-size: 13px; }
+.tel .quatre-m { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tel .quatre-m div { background: var(--surface); border: 1px solid var(--bordure-legere); border-radius: 6px; padding: 6px 8px; font-size: 13px; }
+.tel .quatre-m .v { font-family: var(--chiffres); font-size: 17px; }
+.tel .enjeu-m { border-bottom: 1px solid var(--bordure-legere); padding: 6px 0; font-size: 14px; min-height: 44px; }
+.tel .enjeu-m b { display: block; font-size: 12px; color: var(--texte-2); }
+.tel .feuille { position: absolute; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 2px solid var(--bordure); border-radius: 14px 14px 0 0; padding: 12px 14px 20px; box-shadow: 0 -4px 12px rgba(20,24,29,.2); }
+.tel .voile { position: absolute; inset: 48px 0 0 0; background: rgba(20,24,29,.25); }
+.seuil { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px dashed var(--texte); }
+</style></head>
+<body>
+<div class="maquette"><span>Maquette basse fidélité · J1-UX4 · 36 Téléphone : pastille « Cap » en barre compacte, panneau du cap en feuille du bas, 4 chiffres en tête de l'onglet « Mois », « Ce qui est en jeu », avril</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
+<div class="telephones">
+
+<div class="col-tel"><div class="titre-tel">a. Onglet « Mois » : cap, rendez-vous, 4 chiffres, en jeu</div><div class="tel"><div class="haut"><b>Nov. 2027</b><span class="res"><span>CP 34</span><span>Cap. 7/10</span><span>OdJ 1</span></span></div>
+<div class="capm"><span>Cap : <b>Dette contenue</b> · en cours</span><span class="secondaire">▸</span></div>
+<div class="contenu" style="height:762px">
+<p class="petit"><b>Mois 6 sur 12</b> · prochain : vote du budget, en décembre <span class="repere">1</span></p>
+<div class="carte-m"><div class="ligne"><b>L'année en 4 chiffres</b><span class="bouton">Replier</span></div>
+<p class="petit secondaire">publié au 3e trim. 2027 · variation depuis le 1er trim. 2027</p>
+<div class="quatre-m"><div>Croissance<br><span class="v">0,9 %</span> <span class="petit">sur un an</span><br><span class="petit">▲ +0,1 pt</span></div><div>Chômage<br><span class="v">7,4 %</span><br><span class="petit">▼ −0,1 pt</span></div><div>Inflation<br><span class="v">1,6 %</span><br><span class="petit">▲ +0,2 pt</span></div><div>Dette<br><span class="v">115,9 %</span> <span class="petit">du PIB</span><br><span class="petit">▲ +0,8 pt</span></div></div>
+<p class="petit secondaire" style="margin-top:4px">Ce que montrera votre carte de fin.</p></div>
+<div class="carte-m"><h2>Ce qui est en jeu <span class="repere">2</span></h2>
+<div class="enjeu-m"><b>Décembre 2027</b>Vote du budget · 281 voix prévues (268 à 294), majorité 289</div>
+<div class="enjeu-m"><b>Jusqu'en mars 2028</b>Affaire ouverte · suite possible, 8 % par mois</div>
+<div class="enjeu-m"><b>Février 2028</b>Étude : multiplicateur de l'investissement public</div>
+<div class="enjeu-m"><b>Avril 2028</b>Hypothèse haute · seuil provisoire +0,5 % · 1 chance sur 4 · tenue +3, non tenue −1</div>
+<p class="petit"><span class="bouton">Voir tout (5)</span></p></div>
+</div>
+<div class="bas"><div class="suivant">Mois suivant</div><nav><span class="actif">Mois</span><span>À décider<span class="pastille">1</span></span><span>Pays</span><span>Journal</span></nav></div></div></div>
+
+<div class="col-tel"><div class="titre-tel">b. Toucher sur la ligne « Cap » : feuille du bas</div><div class="tel"><div class="haut"><b>Nov. 2027</b><span class="res"><span>CP 34</span><span>Cap. 7/10</span><span>OdJ 1</span></span></div>
+<div class="voile"></div>
+<div class="feuille" role="dialog" aria-labelledby="t-capm">
+<div class="ligne"><h2 id="t-capm" style="font-size:18px">Votre cap <span class="repere">3</span></h2><span class="bouton">Fermer</span></div>
+<p><b>Dette publique contenue</b></p>
+<p class="petit">Hausse limitée à +3,0 points de PIB entre le 1er trimestre 2027 et mai 2030.</p>
+<div class="ligne petit" style="min-height:36px"><span>Au départ (1er trim. 2027)</span><span class="chiffre">115,1 %</span></div>
+<div class="ligne petit" style="min-height:36px"><span>Publié (3e trim. 2027)</span><span class="chiffre">115,9 %</span></div>
+<div class="ligne petit" style="min-height:36px"><span>Variation publiée</span><span class="chiffre">+0,8 pt</span></div>
+<p class="petit" style="margin-top:6px"><b>Mai 2030, selon vos conseillers</b>, à législation en vigueur : <span class="chiffre">+3,4 pts</span> (bande +1,2 à +5,8) <span class="etat prevu">prévu</span></p>
+<div class="axe" style="height:34px" aria-hidden="true"><span class="bd" style="left:20%;width:50%"></span><span class="md" style="left:47%"></span><span class="seuil" style="left:40%"></span></div>
+<p class="petit secondaire">Bande et médiane des conseillers ; seuil en tirets.</p>
+<p class="petit">Mesuré en mai 2030 ; la démo s'arrête en mai 2028. Atteint : +10 de capital politique.</p>
+</div></div></div>
+
+<div class="col-tel"><div class="titre-tel">c. Avril 2028 : le pari jugé</div><div class="tel"><div class="haut"><b>Avril 2028</b><span class="res"><span>CP 41</span><span>Cap. 8/10</span><span>OdJ 1</span></span></div>
+<div class="capm"><span>Cap : <b>Dette contenue</b> · en cours</span><span class="secondaire">▸</span></div>
+<div class="contenu" style="height:762px">
+<div class="pause" style="padding:8px"><span class="icone">⏸</span><div><b>Votre hypothèse est jugée</b><br><span class="petit">publication du 1er trimestre 2028</span></div></div>
+<div class="carte-m"><h2>Hypothèse haute (octobre) <span class="repere">4</span></h2>
+<div class="ligne" style="min-height:40px"><span>Seuil provisoire (octobre)</span><span class="chiffre">+0,5 %</span></div>
+<div class="ligne" style="min-height:40px"><span>Seuil final (avril)</span><span class="chiffre">+0,4 %</span></div>
+<div class="ligne" style="min-height:40px"><span>Croissance publiée <span class="etat publie">publié</span></span><span class="chiffre">+0,2 %</span></div>
+<p class="marque-hb">sous le seuil final : non tenue (−1)</p>
+<p class="petit">Le seuil a été recalculé avec la législation en vigueur : vos mesures ne l'ont ni aidé ni gêné.</p>
+<p class="petit">Canal dominant : demande intérieure <span class="bouton">Pourquoi ?</span></p></div>
+</div>
+<div class="bas"><div class="suivant">Continuer</div><nav><span class="actif">Mois</span><span>À décider</span><span>Pays</span><span>Journal</span></nav></div></div></div>
+
+</div>
+<div class="notes"><b>Repères</b><ol>
+<li>Barre compacte : ressources en valeurs seules ; seconde ligne de 34 px pour le cap (toucher : feuille du bas). Le rang du mois et le prochain rendez-vous sont en tête de l'onglet « Mois ». Cibles de 44 px au moins.</li>
+<li>« Ce qui est en jeu » : mêmes données et même ordre que l'ordinateur (agenda du moteur) ; 4 lignes visibles, « Voir tout » au-delà. Chaque prévision garde sa bande écrite en texte.</li>
+<li>Feuille du bas non modale pour le reste du jeu (voile léger, « Fermer » et geste vers le bas) ; même contenu que le panneau de la maquette 35. Aucune barre de progression.</li>
+<li>Avril : seuil provisoire, seuil final et valeur publiée en trois lignes, même règle que l'ordinateur ; « Pourquoi ? » ouvre la cascade.</li>
+</ol></div>
+</body>
+</html>

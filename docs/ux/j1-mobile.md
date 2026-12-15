@@ -58,6 +58,9 @@ D'où les deux niveaux de ce document :
 - **En haut** : une barre compacte de 48 px, avec la date (« Octobre 2027 » ; le rang « 5 sur 12 » est en tête de
   l'onglet « Mois ») et les trois ressources en valeurs seules (capital politique, capacité, ordre du jour). Un
   toucher ouvre leur détail en panneau du bas.
+- **Sous la barre** (révision J1-UX4, maquette 36) : une ligne de 34 px pour la pastille « Cap » (nom et état) ; un
+  toucher ouvre le panneau du cap en feuille du bas. En tête de l'onglet « Mois » : rang du mois et prochain
+  rendez-vous, puis « L'année en 4 chiffres » et « Ce qui est en jeu » (`j1-parcours.md` §4.15).
 - **En bas, fixe** : la navigation en 4 onglets, et au-dessus le bouton « Mois suivant », pleine largeur, 48 px de
   haut. Il est désactivé, avec sa raison écrite, tant qu'une décision du mois attend (`j1-parcours.md` §3.3).
 - **Détails en panneaux du bas** : « Pourquoi ce chiffre ? », fiche d'une région, détail d'une ressource, bandeau

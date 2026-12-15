@@ -566,6 +566,78 @@ Ordre de design.md §12.1, avec retour arrière possible entre les écrans 1 à 
 et `questionnaire_fin` (Q-B, Q-C), `revelation_ouverte`, `rejouer` (`ce_monde` ou `autre_monde`),
 `session_fin`.
 
+### 4.15 Clarté de l'objectif : pastille « Cap », 4 chiffres, prochain rendez-vous, « Ce qui est en jeu » (maquettes 35 et 36, J1-UX4)
+
+Règle (`clarte-objectif.md` §1) : à tout moment, sans clic, l'écran répond à « Que cherché-je ? », « Où en
+suis-je ? », « Qu'est-ce qui vient ? ». **Aucun chiffre n'est calculé par l'interface** : ni écart, ni
+pourcentage d'avancement, ni note, ni tri. Le jeu ne dit jamais quel levier ou quel sens rapproche du cap.
+
+**Pastille « Cap »** (barre, à gauche de la date ; téléphone : barre compacte, deuxième ligne).
+
+| État | Lu dans `VueJoueur.objectifs` (ADR 0003-A7, point 3) | Libellé (proposition, à écrire par `narrative-designer`) |
+| --- | --- | --- |
+| En cours | `atteint_a_ce_jour` faux, `mois_repasse` nul | « ⟨objectif⟩ · en cours · mesuré en mai 2030 » |
+| Atteint à ce jour | `atteint_a_ce_jour` vrai | « ⟨objectif⟩ · atteint à ce jour » |
+| Atteint puis repassé | `atteint` vrai, `atteint_a_ce_jour` faux, `mois_repasse` non nul | « ⟨objectif⟩ · atteint en ⟨mois_atteint⟩, plus atteint depuis ⟨mois_repasse⟩ » (même phrase pour un seuil à la hausse ou à la baisse) |
+| Deux objectifs | deux éléments | Deux lignes dans la pastille, dans l'ordre de déclaration |
+
+- Un **point discret** (accent, 9 px, avec le texte « nouvelle publication » pour le lecteur d'écran) quand
+  l'indicateur du cap vient d'être publié ce mois ; il disparaît à l'ouverture du panneau.
+- Jamais « manqué » pendant la démo (annexe des ressources §5.4). Aucune couleur selon l'état ni selon le sens.
+
+**Panneau du cap** (clic ou Entrée sur la pastille ; téléphone : panneau du bas ; `ecran` = `cap`). Pour chaque
+objectif :
+1. seuil, sens et échéance (« baisse d'au moins ⟨S⟩ point d'ici mai 2030 ») ;
+2. valeur de référence et sa date (`reference`, indice 0), dernière valeur publiée et sa date (`derniere`),
+   variation publiée depuis la référence (`variation`) : trois chiffres publiés, sans bande, avec leur date ;
+3. **projection des conseillers à mai 2030**, médiane et bande (`previsionEnCache(base, Ans3).objectifs`), avec
+   la phrase « à législation en vigueur, sans nouvelle mesure, selon vos conseillers » : la projection ne
+   montre jamais l'effet d'un brouillon (A7, point 3) ;
+4. un axe qui porte la bande de la projection et le seuil (deux valeurs du moteur), **sans barre de
+   progression** ni zone colorée « réussite » ;
+5. la phrase « Mesuré en mai 2030 ; la démo s'arrête en mai 2028. » et la règle du gain en une ligne.
+Projection absente (pas encore calculée) : « projection en cours », jamais une valeur sans bande.
+
+**L'année en 4 chiffres** (bande repliable du tableau de bord ; téléphone : tête de l'onglet « Mois »). Les quatre
+identifiants de `BILAN_V1`, dans l'ordre (croissance sur un an, chômage, inflation, dette), lus dans
+`publications.depuis_lancement` : valeur publiée, trimestre, variation depuis le trimestre de référence, et la
+ligne « Ce que montrera votre carte de fin ». Aucune couleur, aucun classement. Elle se déplie **une fois** au
+mois de résultats, puis reste repliée en une ligne (« L'année en 4 chiffres · publié au ⟨trimestre⟩ »).
+`derniere` nulle : « pas encore de publication depuis votre arrivée ; prochaine : ⟨mois⟩ ».
+
+**Prochain rendez-vous** (barre, après la date) : « ⟨Mois année⟩ · mois ⟨n⟩ sur 12 · prochain : ⟨rendez-vous⟩ ».
+Le rendez-vous est la première ligne de l'agenda ordonné par le moteur (§8.1, D5) : session, publication, dépôt du
+budget, vote, jugement de l'hypothèse, résultat d'étude, bilan. Un mois sans décision attendue met en avant
+« Jusqu'au prochain événement » et dit où il atterrit (« jusqu'en avril : publication »). Mois 12 : « Dernier
+mois : le bilan suit » dès l'ouverture (`rythme-annee.md` §4, point 5).
+
+**Ce qui est en jeu** (bloc du tableau de bord, sous « Ce qui a changé » ; 5 lignes au plus, dans l'ordre
+d'échéance rendu par le moteur ; « Voir tout » au-delà). Une ligne = un libellé, son échéance en mois, et ce qui
+peut arriver, chiffré par le moteur :
+
+| Ligne | Source | Forme (proposition) |
+| --- | --- | --- |
+| Hypothèse de croissance (GX-F9) | Hypothèse (§8.1, D6) | « Hypothèse ⟨haute⟩ défendue en octobre · jugée en avril sur la croissance du 1er trimestre · seuil provisoire ⟨s⟩ · ⟨1 chance sur 4⟩ selon vos conseillers au dépôt · tenue : +3, non tenue : −1 ». Épinglée du dépôt jusqu'au jugement d'avril |
+| Affaire ouverte (E2) | `cartes.marqueurs` (`probabilite_mensuelle`, `fin`) | Libellé et échéance de `evenements.marqueurs.affaire_ouverte` |
+| Enquête, départ annoncé | `cartes.marqueurs` | Libellés des marqueurs |
+| Engagement d'amender (E4) | `cartes.marqueurs` (`cout_a_echeance`) | Libellé et échéance, coût à l'échéance |
+| Engagement avant décret (E9) | `cartes.engagements` | Libellé, décret, coût de rupture |
+| Étude en cours | `etudes.en_cours` | « Étude ⟨question⟩ · résultat en ⟨mois⟩ » |
+| Nœud en préparation | arbres (état du nœud) | « ⟨nœud⟩ · prêt en ⟨mois⟩ » |
+| Réforme en mise en œuvre | Parlement (étape, date d'effet) | « ⟨texte⟩ · ⟨étape⟩ · premiers effets publiés en ⟨mois⟩ » |
+| Compte à rebours de K1 | crise | « Tension sur la dette · décision avant ⟨mois⟩ », repère de forme, sans rouge |
+
+**Avril : le pari jugé (GX-F9).** En mars, l'agenda porte « Avril : votre hypothèse de croissance est jugée ». En
+avril, la pause de publication montre côte à côte le **seuil provisoire** du dépôt et le **seuil final**
+recalculé par le moteur, la valeur publiée, tenue ou non, et la phrase « Le seuil a été recalculé avec la
+législation en vigueur : vos mesures ne l'ont ni aidé ni gêné » ; « Pourquoi ? » ouvre la cascade de l'écart (canal
+dominant). La lettre de la ministre, s'il y a départ, suit (E3, carte d'événement).
+
+**Quand on le montre** : tableau de `clarte-objectif.md` §3 ; « À vous » (fin décembre) reprend cap, 4 chiffres et
+« Ce qui est en jeu » jusqu'en mai sur une seule page.
+
+**Télémétrie** : `ecran` (`cap`) à l'ouverture du panneau ; rien d'autre (aucune action).
+
 ## 5. Le guide : bulles de première rencontre (révision J1-UX4, remplace le carnet en panneau)
 
 Le script est dans `j1-tutoriel.md` (§2 et §3). Forme commune :
