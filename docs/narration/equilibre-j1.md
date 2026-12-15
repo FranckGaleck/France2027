@@ -187,3 +187,78 @@ Les rangs facultatifs sont volontairement vides pour certaines combinaisons (le 
 Pas de fragment pour `decret: d2` dans E9 (revue J1-N8, EV6). Aucun fragment ne contient « grève » en dehors de `e4_k3.appel.greve`
 (forme K3, base des salariés ou de la fonction publique) ; aucune clé d'E4 non plus (critère A4 de JEU-002).
 
+
+## 6. Lot J1-N11 : répartie G6, ministre, rejeu, objectif, journaux (2026-12-15)
+
+Auteur : narrative-designer (version du prompt 2). Statut : **proposition**, à relire par `neutralite` par lot.
+Définitions : `content/textes/repartie.yaml`, `voix_ministre.yaml`, `presse_une.yaml`, `rejeu.yaml`, `content/presse/journaux.yaml` ; textes :
+`content/i18n/fr/textes/` ; libellés de l'objectif, de la position et des moments : `content/i18n/fr/interface.yaml` (sections `objectif`,
+`publication`, `moment`). Les tableaux se recomptent à partir des champs `camp`, `registre` et `bloc` des définitions.
+
+### 6.1 Nombre de fragments par lot
+
+| Lot | Fragments | Détail |
+| --- | --- | --- |
+| Répartie G6 | 68 | 4 types de fait (texte adopté, décret, publication, crise) × 8 familles × 2 tons (contente, grince) = 64 ; décret salarial : 2 organisations × 2 tons = 4 |
+| Voix de la ministre | 39 | accueil (juin), base et scène de la fourchette (septembre), dépôt et recommandation (octobre), bandeau de coût, vote (décembre), publications d'octobre et d'avril, phrase de la lettre, clôture ; 2 traits chacun, sauf la recommandation (un seul texte) |
+| Crochet de rejeu | 4 | 2 pour une partie menée à terme, 2 pour une partie arrêtée par la crise ; plus 2 aides de boutons et 4 libellés de quart (hors fragments) |
+| Journaux | 72 fragments de « une » (216 champs : titre, titre court, chapo) | 9 types de fait × 6 journaux, une variante ; deuxième variante pour `mise_en_cause`, `mobilisation` et `budget_49_3` ; 6 devises |
+| Libellés | environ 70 messages | objectif (états, formes de seuil, panneau, rendez-vous, « Ce qui est en jeu », lancement), position du publié, `mois_repasse`, scrutins, issues, écarts, mentions M7 |
+
+### 6.2 Règle de répartie : ce que le texte lit et ne lit pas
+
+- Le **moteur choisit le groupe** (POL-003 : le plus proche pour la voix contente, le plus éloigné pour la voix qui grince ; un décret salarial
+  appelle l'organisation syndicale et l'organisation patronale). Le fragment est indexé par `voix` (famille) et `ton`. **Aucun fragment ne
+  lit le sens de la mesure, la famille du joueur ni la voie** : le ton vient du rôle (proche ou éloigné).
+- Le **registre** de chaque ligne (outrance ou bonne foi) est fixé pour que **chaque famille ait quatre outrances et quatre répliques de
+  bonne foi** sur ses huit lignes : pour une famille de rang pair, la voix contente est en outrance sur le texte adopté et la publication, en
+  bonne foi sur le décret et la crise ; l'inverse pour une famille de rang impair. Quelle que soit la mesure, la voix tirée n'est donc pas plus
+  souvent l'outrance d'un camp que celle de l'autre.
+- Aucune ligne ne présente une mesure comme le programme d'un parti ; aucune n'annonce un effet que le moteur ne calcule pas ; chaque
+  ligne tient en 110 caractères au plus, emplacements remplis, pour la bulle de 4 secondes.
+
+### 6.3 Tableau d'équilibre mis à jour (J1-N10 et J1-N11 ensemble)
+
+| Camp | N10 outrance | N10 bonne foi | N11 outrance | N11 bonne foi | Total outrance | Total bonne foi |
+| --- | --- | --- | --- | --- | --- | --- |
+| Gauche (France Indignée, Parti Sociétaire) | 3 | 2 | 8 | 8 | 11 | 10 |
+| Centre (Le Renouvellement) | 2 | 2 | 4 | 4 | 6 | 6 |
+| Droite (Constitutionnels, Rassemblement Hexagonal, Debout le Pays) | 3 | 3 | 12 | 12 | 15 | 15 |
+| Écologistes (Les Écologiques) | 2 | 2 | 4 | 4 | 6 | 6 |
+| Syndicats | 2 | 2 | 1 | 1 | 3 | 3 |
+| Patronat | 2 | 2 | 1 | 1 | 3 | 3 |
+| Think tanks | 2 | 2 | 0 | 0 | 2 | 2 |
+| Journaux, tous bords | 3 | 3 | 36 | 36 | 39 | 39 |
+| Listes Variées (hors équilibre des camps) | 0 | 1 | 4 | 4 | 4 | 5 |
+| **Ensemble** | **19** | **19** | **70** | **70** | **89** | **89** |
+
+Les 39 fragments de la ministre n'entrent pas au tableau : voix du jeu à ton factuel, sans camp, dont le trait ne se lit qu'à l'ordre des
+fourchettes (paires de même longueur à 10 % près, vérifiée sur les emplacements au plus long).
+
+### 6.4 Journaux : bords et équilibre
+
+| Journal (ordre de rotation) | Bord | Bloc | Outrance | Bonne foi |
+| --- | --- | --- | --- | --- |
+| Écho du Peuple | gauche | gauche et écologie | 7 | 5 |
+| Courrier Économique | droite libérale | droite | 5 | 7 |
+| Quotidien du Soir | centre | centre et territoires | 5 | 7 |
+| Sillon Vert | écologie | gauche et écologie | 5 | 7 |
+| Rempart | droite conservatrice | droite | 7 | 5 |
+| Gazette des Régions | territoires | centre et territoires | 7 | 5 |
+
+Par bloc : gauche et écologie 12 / 12, droite 12 / 12, centre et territoires 12 / 12. Chaque journal a au moins cinq outrances et cinq
+répliques de bonne foi. L'ordre de rotation alterne les blocs (gauche, droite, centre, gauche, droite, centre) : deux « unes » consécutives
+ne viennent jamais du même bloc, et la dernière enchaîne sur la première. Chaque journal a ses obsessions (le peuple, les comptes, la
+nuance, le long terme, l'autorité, les communes) et réagit au **fait**, pas au camp du gouvernement. Aucun titre ne prête au gouvernement une
+mesure, un sens ni un chiffre ; les titres n'emploient « grève » dans aucun cas (seul le chapô le dit, quand la forme du fait est la grève).
+
+### 6.5 Couverture des cas
+
+| Occasion | Variables | Combinaisons | Couvertes |
+| --- | --- | --- | --- |
+| Répartie, quatre types | voix (8) × ton (2) | 16 par type | oui (64) |
+| Répartie, décret salarial | voix (2) × ton (2) | 4 | oui |
+| Journaux | type (9) × journal (6) | 54 | oui, au moins une variante |
+| Ministre, par moment | trait (2) ; issue du vote (4 + autre) ; position (3 + autre) ; tenue (oui, non) ; fin (terme, crise) | selon le moment | oui, un texte par trait à chaque rendez-vous |
+| Rejeu | fin (2) × quart (4) | 8 | oui, le quart est un `select` à `other` |
+| Objectif, seuil | sens (2) × signe du seuil (2) | 4 | oui, une forme chacune, sans adjectif |

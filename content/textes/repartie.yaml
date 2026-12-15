@@ -1,0 +1,847 @@
+# Définitions des fragments « repartie » de la démo « Budget 2028 » (ADR 0008, point 3.1 : sans texte).
+# Auteur : narrative-designer (version du prompt 2), tâche J1-N11, 2026-12-15. Textes : content/i18n/fr/textes/repartie.yaml.
+# Mêmes champs que content/textes/evenements.yaml (rang, constantes, registre, camp, nuance : métadonnées de la revue d'équilibre,
+# sans effet moteur ; docs/narration/equilibre-j1.md).
+# Table de répartie G6 (docs/experience/retours-par-decision.md, règle G6). Le moteur choisit le GROUPE (POL-003 : le plus proche et le
+# plus éloigné de la mesure ; pour un décret salarial, l'organisation syndicale et l'organisation patronale) ; ce fichier ne lit ni le
+# sens de la mesure, ni la famille du joueur. Une voix « contente » et une voix « grince » par fait signé : le ton vient du rôle
+# (proche ou éloigné), jamais d'un sens. Une ligne au plus par action ; l'interface affiche le nom du parti (constante `parti` ou
+# `acteur`) en légende de la bulle. Variables à fournir par le moteur : voix (identifiant de famille), ton (contente ou grince).
+format: france2027.fragments
+version_format: 1
+domaine: repartie
+statut: proposition
+valide_par: null
+occasions:
+  repartie.texte_adopte.ligne:
+    variables: {voix: [gauche_radicale, sociale_democratie, ecologistes, centre_liberal, droite, droite_nationale, souverainistes, divers], ton: [contente, grince]}
+    emplacements: {ecart_voix: entier, mois: mois}
+  repartie.decret.ligne:
+    variables: {voix: [gauche_radicale, sociale_democratie, ecologistes, centre_liberal, droite, droite_nationale, souverainistes, divers], ton: [contente, grince]}
+    emplacements: {levier: libelle, mois: mois}
+  repartie.publication.ligne:
+    variables: {voix: [gauche_radicale, sociale_democratie, ecologistes, centre_liberal, droite, droite_nationale, souverainistes, divers], ton: [contente, grince]}
+    emplacements: {indicateur: libelle, mois: mois}
+  repartie.crise.ligne:
+    variables: {voix: [gauche_radicale, sociale_democratie, ecologistes, centre_liberal, droite, droite_nationale, souverainistes, divers], ton: [contente, grince]}
+    emplacements: {mois: mois}
+  repartie.decret_salarial.ligne:
+    variables: {voix: [syndicat, patronat], ton: [contente, grince]}
+    emplacements: {levier: libelle, mois: mois}
+fragments:
+  - id: texte_adopte.gauche_radicale.contente
+    occasion: repartie.texte_adopte.ligne
+    rang: 1
+    conditions: {voix: [gauche_radicale], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: gauche_radicale}}
+    emplacements: {}
+    poids: 1
+    registre: outrance
+    camp: gauche
+    nuance: "France Indignée"
+    statut: proposition
+    valide_par: null
+  - id: texte_adopte.gauche_radicale.grince
+    occasion: repartie.texte_adopte.ligne
+    rang: 1
+    conditions: {voix: [gauche_radicale], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: gauche_radicale}}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: gauche
+    nuance: "France Indignée"
+    statut: proposition
+    valide_par: null
+  - id: texte_adopte.sociale_democratie.contente
+    occasion: repartie.texte_adopte.ligne
+    rang: 1
+    conditions: {voix: [sociale_democratie], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: sociale_democratie}}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: gauche
+    nuance: "Sociétaires"
+    statut: proposition
+    valide_par: null
+  - id: texte_adopte.sociale_democratie.grince
+    occasion: repartie.texte_adopte.ligne
+    rang: 1
+    conditions: {voix: [sociale_democratie], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: sociale_democratie}}
+    emplacements: {}
+    poids: 1
+    registre: outrance
+    camp: gauche
+    nuance: "Sociétaires"
+    statut: proposition
+    valide_par: null
+  - id: texte_adopte.ecologistes.contente
+    occasion: repartie.texte_adopte.ligne
+    rang: 1
+    conditions: {voix: [ecologistes], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: ecologistes}}
+    emplacements: {}
+    poids: 1
+    registre: outrance
+    camp: ecologistes
+    nuance: "Écologiques"
+    statut: proposition
+    valide_par: null
+  - id: texte_adopte.ecologistes.grince
+    occasion: repartie.texte_adopte.ligne
+    rang: 1
+    conditions: {voix: [ecologistes], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: ecologistes}}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: ecologistes
+    nuance: "Écologiques"
+    statut: proposition
+    valide_par: null
+  - id: texte_adopte.centre_liberal.contente
+    occasion: repartie.texte_adopte.ligne
+    rang: 1
+    conditions: {voix: [centre_liberal], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: centre_liberal}}
+    emplacements: {ecart_voix: entier}
+    poids: 1
+    registre: bonne_foi
+    camp: centre
+    nuance: Renouvellement
+    statut: proposition
+    valide_par: null
+  - id: texte_adopte.centre_liberal.grince
+    occasion: repartie.texte_adopte.ligne
+    rang: 1
+    conditions: {voix: [centre_liberal], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: centre_liberal}}
+    emplacements: {}
+    poids: 1
+    registre: outrance
+    camp: centre
+    nuance: Renouvellement
+    statut: proposition
+    valide_par: null
+  - id: texte_adopte.droite.contente
+    occasion: repartie.texte_adopte.ligne
+    rang: 1
+    conditions: {voix: [droite], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: droite}}
+    emplacements: {ecart_voix: entier}
+    poids: 1
+    registre: outrance
+    camp: droite
+    nuance: Constitutionnels
+    statut: proposition
+    valide_par: null
+  - id: texte_adopte.droite.grince
+    occasion: repartie.texte_adopte.ligne
+    rang: 1
+    conditions: {voix: [droite], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: droite}}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: droite
+    nuance: Constitutionnels
+    statut: proposition
+    valide_par: null
+  - id: texte_adopte.droite_nationale.contente
+    occasion: repartie.texte_adopte.ligne
+    rang: 1
+    conditions: {voix: [droite_nationale], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: droite_nationale}}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: droite
+    nuance: "Rassemblement Hexagonal"
+    statut: proposition
+    valide_par: null
+  - id: texte_adopte.droite_nationale.grince
+    occasion: repartie.texte_adopte.ligne
+    rang: 1
+    conditions: {voix: [droite_nationale], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: droite_nationale}}
+    emplacements: {}
+    poids: 1
+    registre: outrance
+    camp: droite
+    nuance: "Rassemblement Hexagonal"
+    statut: proposition
+    valide_par: null
+  - id: texte_adopte.souverainistes.contente
+    occasion: repartie.texte_adopte.ligne
+    rang: 1
+    conditions: {voix: [souverainistes], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: souverainistes}}
+    emplacements: {}
+    poids: 1
+    registre: outrance
+    camp: droite
+    nuance: "Debout le Pays"
+    statut: proposition
+    valide_par: null
+  - id: texte_adopte.souverainistes.grince
+    occasion: repartie.texte_adopte.ligne
+    rang: 1
+    conditions: {voix: [souverainistes], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: souverainistes}}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: droite
+    nuance: "Debout le Pays"
+    statut: proposition
+    valide_par: null
+  - id: texte_adopte.divers.contente
+    occasion: repartie.texte_adopte.ligne
+    rang: 1
+    conditions: {voix: [divers], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: divers}}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: listes_variees
+    nuance: "Listes Variées"
+    statut: proposition
+    valide_par: null
+  - id: texte_adopte.divers.grince
+    occasion: repartie.texte_adopte.ligne
+    rang: 1
+    conditions: {voix: [divers], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: divers}}
+    emplacements: {}
+    poids: 1
+    registre: outrance
+    camp: listes_variees
+    nuance: "Listes Variées"
+    statut: proposition
+    valide_par: null
+  - id: decret.gauche_radicale.contente
+    occasion: repartie.decret.ligne
+    rang: 1
+    conditions: {voix: [gauche_radicale], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: gauche_radicale}}
+    emplacements: {levier: libelle}
+    poids: 1
+    registre: bonne_foi
+    camp: gauche
+    nuance: "France Indignée"
+    statut: proposition
+    valide_par: null
+  - id: decret.gauche_radicale.grince
+    occasion: repartie.decret.ligne
+    rang: 1
+    conditions: {voix: [gauche_radicale], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: gauche_radicale}}
+    emplacements: {levier: libelle}
+    poids: 1
+    registre: outrance
+    camp: gauche
+    nuance: "France Indignée"
+    statut: proposition
+    valide_par: null
+  - id: decret.sociale_democratie.contente
+    occasion: repartie.decret.ligne
+    rang: 1
+    conditions: {voix: [sociale_democratie], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: sociale_democratie}}
+    emplacements: {levier: libelle}
+    poids: 1
+    registre: outrance
+    camp: gauche
+    nuance: "Sociétaires"
+    statut: proposition
+    valide_par: null
+  - id: decret.sociale_democratie.grince
+    occasion: repartie.decret.ligne
+    rang: 1
+    conditions: {voix: [sociale_democratie], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: sociale_democratie}}
+    emplacements: {levier: libelle}
+    poids: 1
+    registre: bonne_foi
+    camp: gauche
+    nuance: "Sociétaires"
+    statut: proposition
+    valide_par: null
+  - id: decret.ecologistes.contente
+    occasion: repartie.decret.ligne
+    rang: 1
+    conditions: {voix: [ecologistes], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: ecologistes}}
+    emplacements: {levier: libelle}
+    poids: 1
+    registre: bonne_foi
+    camp: ecologistes
+    nuance: "Écologiques"
+    statut: proposition
+    valide_par: null
+  - id: decret.ecologistes.grince
+    occasion: repartie.decret.ligne
+    rang: 1
+    conditions: {voix: [ecologistes], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: ecologistes}}
+    emplacements: {levier: libelle}
+    poids: 1
+    registre: outrance
+    camp: ecologistes
+    nuance: "Écologiques"
+    statut: proposition
+    valide_par: null
+  - id: decret.centre_liberal.contente
+    occasion: repartie.decret.ligne
+    rang: 1
+    conditions: {voix: [centre_liberal], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: centre_liberal}}
+    emplacements: {levier: libelle}
+    poids: 1
+    registre: outrance
+    camp: centre
+    nuance: Renouvellement
+    statut: proposition
+    valide_par: null
+  - id: decret.centre_liberal.grince
+    occasion: repartie.decret.ligne
+    rang: 1
+    conditions: {voix: [centre_liberal], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: centre_liberal}}
+    emplacements: {levier: libelle}
+    poids: 1
+    registre: bonne_foi
+    camp: centre
+    nuance: Renouvellement
+    statut: proposition
+    valide_par: null
+  - id: decret.droite.contente
+    occasion: repartie.decret.ligne
+    rang: 1
+    conditions: {voix: [droite], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: droite}}
+    emplacements: {levier: libelle}
+    poids: 1
+    registre: bonne_foi
+    camp: droite
+    nuance: Constitutionnels
+    statut: proposition
+    valide_par: null
+  - id: decret.droite.grince
+    occasion: repartie.decret.ligne
+    rang: 1
+    conditions: {voix: [droite], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: droite}}
+    emplacements: {levier: libelle}
+    poids: 1
+    registre: outrance
+    camp: droite
+    nuance: Constitutionnels
+    statut: proposition
+    valide_par: null
+  - id: decret.droite_nationale.contente
+    occasion: repartie.decret.ligne
+    rang: 1
+    conditions: {voix: [droite_nationale], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: droite_nationale}}
+    emplacements: {levier: libelle}
+    poids: 1
+    registre: outrance
+    camp: droite
+    nuance: "Rassemblement Hexagonal"
+    statut: proposition
+    valide_par: null
+  - id: decret.droite_nationale.grince
+    occasion: repartie.decret.ligne
+    rang: 1
+    conditions: {voix: [droite_nationale], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: droite_nationale}}
+    emplacements: {levier: libelle}
+    poids: 1
+    registre: bonne_foi
+    camp: droite
+    nuance: "Rassemblement Hexagonal"
+    statut: proposition
+    valide_par: null
+  - id: decret.souverainistes.contente
+    occasion: repartie.decret.ligne
+    rang: 1
+    conditions: {voix: [souverainistes], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: souverainistes}}
+    emplacements: {levier: libelle}
+    poids: 1
+    registre: bonne_foi
+    camp: droite
+    nuance: "Debout le Pays"
+    statut: proposition
+    valide_par: null
+  - id: decret.souverainistes.grince
+    occasion: repartie.decret.ligne
+    rang: 1
+    conditions: {voix: [souverainistes], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: souverainistes}}
+    emplacements: {levier: libelle}
+    poids: 1
+    registre: outrance
+    camp: droite
+    nuance: "Debout le Pays"
+    statut: proposition
+    valide_par: null
+  - id: decret.divers.contente
+    occasion: repartie.decret.ligne
+    rang: 1
+    conditions: {voix: [divers], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: divers}}
+    emplacements: {levier: libelle}
+    poids: 1
+    registre: outrance
+    camp: listes_variees
+    nuance: "Listes Variées"
+    statut: proposition
+    valide_par: null
+  - id: decret.divers.grince
+    occasion: repartie.decret.ligne
+    rang: 1
+    conditions: {voix: [divers], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: divers}}
+    emplacements: {levier: libelle}
+    poids: 1
+    registre: bonne_foi
+    camp: listes_variees
+    nuance: "Listes Variées"
+    statut: proposition
+    valide_par: null
+  - id: publication.gauche_radicale.contente
+    occasion: repartie.publication.ligne
+    rang: 1
+    conditions: {voix: [gauche_radicale], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: gauche_radicale}}
+    emplacements: {indicateur: libelle}
+    poids: 1
+    registre: outrance
+    camp: gauche
+    nuance: "France Indignée"
+    statut: proposition
+    valide_par: null
+  - id: publication.gauche_radicale.grince
+    occasion: repartie.publication.ligne
+    rang: 1
+    conditions: {voix: [gauche_radicale], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: gauche_radicale}}
+    emplacements: {indicateur: libelle}
+    poids: 1
+    registre: bonne_foi
+    camp: gauche
+    nuance: "France Indignée"
+    statut: proposition
+    valide_par: null
+  - id: publication.sociale_democratie.contente
+    occasion: repartie.publication.ligne
+    rang: 1
+    conditions: {voix: [sociale_democratie], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: sociale_democratie}}
+    emplacements: {indicateur: libelle}
+    poids: 1
+    registre: bonne_foi
+    camp: gauche
+    nuance: "Sociétaires"
+    statut: proposition
+    valide_par: null
+  - id: publication.sociale_democratie.grince
+    occasion: repartie.publication.ligne
+    rang: 1
+    conditions: {voix: [sociale_democratie], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: sociale_democratie}}
+    emplacements: {indicateur: libelle}
+    poids: 1
+    registre: outrance
+    camp: gauche
+    nuance: "Sociétaires"
+    statut: proposition
+    valide_par: null
+  - id: publication.ecologistes.contente
+    occasion: repartie.publication.ligne
+    rang: 1
+    conditions: {voix: [ecologistes], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: ecologistes}}
+    emplacements: {indicateur: libelle}
+    poids: 1
+    registre: outrance
+    camp: ecologistes
+    nuance: "Écologiques"
+    statut: proposition
+    valide_par: null
+  - id: publication.ecologistes.grince
+    occasion: repartie.publication.ligne
+    rang: 1
+    conditions: {voix: [ecologistes], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: ecologistes}}
+    emplacements: {indicateur: libelle}
+    poids: 1
+    registre: bonne_foi
+    camp: ecologistes
+    nuance: "Écologiques"
+    statut: proposition
+    valide_par: null
+  - id: publication.centre_liberal.contente
+    occasion: repartie.publication.ligne
+    rang: 1
+    conditions: {voix: [centre_liberal], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: centre_liberal}}
+    emplacements: {indicateur: libelle}
+    poids: 1
+    registre: bonne_foi
+    camp: centre
+    nuance: Renouvellement
+    statut: proposition
+    valide_par: null
+  - id: publication.centre_liberal.grince
+    occasion: repartie.publication.ligne
+    rang: 1
+    conditions: {voix: [centre_liberal], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: centre_liberal}}
+    emplacements: {indicateur: libelle}
+    poids: 1
+    registre: outrance
+    camp: centre
+    nuance: Renouvellement
+    statut: proposition
+    valide_par: null
+  - id: publication.droite.contente
+    occasion: repartie.publication.ligne
+    rang: 1
+    conditions: {voix: [droite], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: droite}}
+    emplacements: {indicateur: libelle}
+    poids: 1
+    registre: outrance
+    camp: droite
+    nuance: Constitutionnels
+    statut: proposition
+    valide_par: null
+  - id: publication.droite.grince
+    occasion: repartie.publication.ligne
+    rang: 1
+    conditions: {voix: [droite], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: droite}}
+    emplacements: {indicateur: libelle}
+    poids: 1
+    registre: bonne_foi
+    camp: droite
+    nuance: Constitutionnels
+    statut: proposition
+    valide_par: null
+  - id: publication.droite_nationale.contente
+    occasion: repartie.publication.ligne
+    rang: 1
+    conditions: {voix: [droite_nationale], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: droite_nationale}}
+    emplacements: {indicateur: libelle}
+    poids: 1
+    registre: bonne_foi
+    camp: droite
+    nuance: "Rassemblement Hexagonal"
+    statut: proposition
+    valide_par: null
+  - id: publication.droite_nationale.grince
+    occasion: repartie.publication.ligne
+    rang: 1
+    conditions: {voix: [droite_nationale], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: droite_nationale}}
+    emplacements: {indicateur: libelle}
+    poids: 1
+    registre: outrance
+    camp: droite
+    nuance: "Rassemblement Hexagonal"
+    statut: proposition
+    valide_par: null
+  - id: publication.souverainistes.contente
+    occasion: repartie.publication.ligne
+    rang: 1
+    conditions: {voix: [souverainistes], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: souverainistes}}
+    emplacements: {indicateur: libelle}
+    poids: 1
+    registre: outrance
+    camp: droite
+    nuance: "Debout le Pays"
+    statut: proposition
+    valide_par: null
+  - id: publication.souverainistes.grince
+    occasion: repartie.publication.ligne
+    rang: 1
+    conditions: {voix: [souverainistes], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: souverainistes}}
+    emplacements: {indicateur: libelle}
+    poids: 1
+    registre: bonne_foi
+    camp: droite
+    nuance: "Debout le Pays"
+    statut: proposition
+    valide_par: null
+  - id: publication.divers.contente
+    occasion: repartie.publication.ligne
+    rang: 1
+    conditions: {voix: [divers], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: divers}}
+    emplacements: {indicateur: libelle}
+    poids: 1
+    registre: bonne_foi
+    camp: listes_variees
+    nuance: "Listes Variées"
+    statut: proposition
+    valide_par: null
+  - id: publication.divers.grince
+    occasion: repartie.publication.ligne
+    rang: 1
+    conditions: {voix: [divers], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: divers}}
+    emplacements: {indicateur: libelle}
+    poids: 1
+    registre: outrance
+    camp: listes_variees
+    nuance: "Listes Variées"
+    statut: proposition
+    valide_par: null
+  - id: crise.gauche_radicale.contente
+    occasion: repartie.crise.ligne
+    rang: 1
+    conditions: {voix: [gauche_radicale], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: gauche_radicale}}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: gauche
+    nuance: "France Indignée"
+    statut: proposition
+    valide_par: null
+  - id: crise.gauche_radicale.grince
+    occasion: repartie.crise.ligne
+    rang: 1
+    conditions: {voix: [gauche_radicale], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: gauche_radicale}}
+    emplacements: {}
+    poids: 1
+    registre: outrance
+    camp: gauche
+    nuance: "France Indignée"
+    statut: proposition
+    valide_par: null
+  - id: crise.sociale_democratie.contente
+    occasion: repartie.crise.ligne
+    rang: 1
+    conditions: {voix: [sociale_democratie], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: sociale_democratie}}
+    emplacements: {}
+    poids: 1
+    registre: outrance
+    camp: gauche
+    nuance: "Sociétaires"
+    statut: proposition
+    valide_par: null
+  - id: crise.sociale_democratie.grince
+    occasion: repartie.crise.ligne
+    rang: 1
+    conditions: {voix: [sociale_democratie], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: sociale_democratie}}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: gauche
+    nuance: "Sociétaires"
+    statut: proposition
+    valide_par: null
+  - id: crise.ecologistes.contente
+    occasion: repartie.crise.ligne
+    rang: 1
+    conditions: {voix: [ecologistes], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: ecologistes}}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: ecologistes
+    nuance: "Écologiques"
+    statut: proposition
+    valide_par: null
+  - id: crise.ecologistes.grince
+    occasion: repartie.crise.ligne
+    rang: 1
+    conditions: {voix: [ecologistes], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: ecologistes}}
+    emplacements: {}
+    poids: 1
+    registre: outrance
+    camp: ecologistes
+    nuance: "Écologiques"
+    statut: proposition
+    valide_par: null
+  - id: crise.centre_liberal.contente
+    occasion: repartie.crise.ligne
+    rang: 1
+    conditions: {voix: [centre_liberal], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: centre_liberal}}
+    emplacements: {}
+    poids: 1
+    registre: outrance
+    camp: centre
+    nuance: Renouvellement
+    statut: proposition
+    valide_par: null
+  - id: crise.centre_liberal.grince
+    occasion: repartie.crise.ligne
+    rang: 1
+    conditions: {voix: [centre_liberal], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: centre_liberal}}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: centre
+    nuance: Renouvellement
+    statut: proposition
+    valide_par: null
+  - id: crise.droite.contente
+    occasion: repartie.crise.ligne
+    rang: 1
+    conditions: {voix: [droite], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: droite}}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: droite
+    nuance: Constitutionnels
+    statut: proposition
+    valide_par: null
+  - id: crise.droite.grince
+    occasion: repartie.crise.ligne
+    rang: 1
+    conditions: {voix: [droite], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: droite}}
+    emplacements: {}
+    poids: 1
+    registre: outrance
+    camp: droite
+    nuance: Constitutionnels
+    statut: proposition
+    valide_par: null
+  - id: crise.droite_nationale.contente
+    occasion: repartie.crise.ligne
+    rang: 1
+    conditions: {voix: [droite_nationale], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: droite_nationale}}
+    emplacements: {}
+    poids: 1
+    registre: outrance
+    camp: droite
+    nuance: "Rassemblement Hexagonal"
+    statut: proposition
+    valide_par: null
+  - id: crise.droite_nationale.grince
+    occasion: repartie.crise.ligne
+    rang: 1
+    conditions: {voix: [droite_nationale], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: droite_nationale}}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: droite
+    nuance: "Rassemblement Hexagonal"
+    statut: proposition
+    valide_par: null
+  - id: crise.souverainistes.contente
+    occasion: repartie.crise.ligne
+    rang: 1
+    conditions: {voix: [souverainistes], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: souverainistes}}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: droite
+    nuance: "Debout le Pays"
+    statut: proposition
+    valide_par: null
+  - id: crise.souverainistes.grince
+    occasion: repartie.crise.ligne
+    rang: 1
+    conditions: {voix: [souverainistes], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: souverainistes}}
+    emplacements: {}
+    poids: 1
+    registre: outrance
+    camp: droite
+    nuance: "Debout le Pays"
+    statut: proposition
+    valide_par: null
+  - id: crise.divers.contente
+    occasion: repartie.crise.ligne
+    rang: 1
+    conditions: {voix: [divers], ton: [contente]}
+    constantes: {parti: {genre_entite: parti, id: divers}}
+    emplacements: {}
+    poids: 1
+    registre: outrance
+    camp: listes_variees
+    nuance: "Listes Variées"
+    statut: proposition
+    valide_par: null
+  - id: crise.divers.grince
+    occasion: repartie.crise.ligne
+    rang: 1
+    conditions: {voix: [divers], ton: [grince]}
+    constantes: {parti: {genre_entite: parti, id: divers}}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: listes_variees
+    nuance: "Listes Variées"
+    statut: proposition
+    valide_par: null
+  - id: decret_salarial.syndicat.contente
+    occasion: repartie.decret_salarial.ligne
+    rang: 1
+    conditions: {voix: [syndicat], ton: [contente]}
+    constantes: {acteur: {genre_entite: institution, id: confederation_dialogue}}
+    emplacements: {levier: libelle}
+    poids: 1
+    registre: bonne_foi
+    camp: syndicats
+    nuance: "syndicat réformiste"
+    statut: proposition
+    valide_par: null
+  - id: decret_salarial.syndicat.grince
+    occasion: repartie.decret_salarial.ligne
+    rang: 1
+    conditions: {voix: [syndicat], ton: [grince]}
+    constantes: {acteur: {genre_entite: institution, id: union_travailleurs}}
+    emplacements: {levier: libelle}
+    poids: 1
+    registre: outrance
+    camp: syndicats
+    nuance: "syndicat combatif"
+    statut: proposition
+    valide_par: null
+  - id: decret_salarial.patronat.contente
+    occasion: repartie.decret_salarial.ligne
+    rang: 1
+    conditions: {voix: [patronat], ton: [contente]}
+    constantes: {acteur: {genre_entite: institution, id: union_patronale}}
+    emplacements: {levier: libelle}
+    poids: 1
+    registre: outrance
+    camp: patronat
+    nuance: "grandes entreprises"
+    statut: proposition
+    valide_par: null
+  - id: decret_salarial.patronat.grince
+    occasion: repartie.decret_salarial.ligne
+    rang: 1
+    conditions: {voix: [patronat], ton: [grince]}
+    constantes: {acteur: {genre_entite: institution, id: chambre_independants}}
+    emplacements: {levier: libelle}
+    poids: 1
+    registre: bonne_foi
+    camp: patronat
+    nuance: "petites entreprises"
+    statut: proposition
+    valide_par: null

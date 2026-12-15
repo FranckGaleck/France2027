@@ -43,3 +43,84 @@ atelier:
   bandeau:
     seuil_mobilisation: null
     recul_mesure: null
+objectif:
+  cap: null
+  titre_lancement: null
+  etat:
+    en_cours: null
+    atteint_a_ce_jour: null
+    atteint_repasse: null
+    gain_acquis: null
+    changement: null
+  seuil:
+    hausse_positif: null
+    hausse_negatif: null
+    baisse_positif: null
+    baisse_negatif: null
+  panneau:
+    seuil: null
+    reference: null
+    derniere: null
+    aucune_publication: null
+    variation: null
+    projection: null
+    mesure: null
+    demo_fin: null
+  annee:
+    titre: null
+    legende: null
+    ligne: null
+  rendez_vous:
+    ligne: null
+    depot_budget: null
+    vote_budget: null
+    publication: null
+    jugement_hypothese: null
+    bilan: null
+  en_jeu:
+    titre: null
+    vide: null
+    hypothese: null
+    engagement: null
+    affaire: null
+    amendement: null
+    etude: null
+    noeud: null
+    reforme: null
+    k1: null
+  lancement:
+    gain: null
+    statu_quo: null
+    demo: null
+publication:
+  position:
+    dans: null
+    au_dessus: null
+    au_dessous: null
+  position_courte:
+    dans: null
+    au_dessus: null
+    au_dessous: null
+moment:
+  hemicycle:
+    titre:
+      texte_ordinaire: null
+      texte_budgetaire: null
+      censure: null
+    issue:
+      adopte: null
+      rejete: null
+      censure_adoptee: null
+      censure_rejetee: null
+    ecart:
+      texte: null
+      censure_adoptee: null
+      censure_rejetee: null
+  mention:
+    hemicycle: null
+    carte: null
+    une: null
+  une:
+    edition: null
+    breves: null
+    fait: null

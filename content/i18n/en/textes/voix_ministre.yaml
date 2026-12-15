@@ -1,0 +1,66 @@
+accueil:
+  a:
+    prudente: null
+    volontariste: null
+  b:
+    prudente: null
+    volontariste: null
+base:
+  a:
+    prudente: null
+    volontariste: null
+  b:
+    prudente: null
+    volontariste: null
+depot:
+  a:
+    prudente: null
+    volontariste: null
+  b:
+    prudente: null
+    volontariste: null
+reco: null
+bandeau:
+  a:
+    prudente: null
+    volontariste: null
+  b:
+    prudente: null
+    volontariste: null
+vote:
+  a:
+    prudente: null
+    volontariste: null
+  b:
+    prudente: null
+    volontariste: null
+publication_octobre:
+  a:
+    prudente: null
+    volontariste: null
+  b:
+    prudente: null
+    volontariste: null
+publication_avril:
+  a:
+    prudente: null
+    volontariste: null
+  b:
+    prudente: null
+    volontariste: null
+lettre:
+  prudente: null
+  volontariste: null
+cloture:
+  terme:
+    prudente: null
+    volontariste: null
+  terme_b:
+    prudente: null
+    volontariste: null
+  crise:
+    prudente: null
+    volontariste: null
+  crise_b:
+    prudente: null
+    volontariste: null

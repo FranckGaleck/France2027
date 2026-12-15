@@ -1,0 +1,474 @@
+# Définitions des fragments « voix_ministre » de la démo « Budget 2028 » (ADR 0008, point 3.1 : sans texte).
+# Auteur : narrative-designer (version du prompt 2), tâche J1-N11, 2026-12-15. Textes : content/i18n/fr/textes/voix_ministre.yaml.
+# Mêmes champs que content/textes/evenements.yaml (rang, constantes, registre, camp, nuance : métadonnées de la revue d'équilibre,
+# sans effet moteur ; docs/narration/equilibre-j1.md).
+# Voix de la ministre des Comptes publics (docs/narration/j1-voix-ministre.md ; design §17.6) : une réplique par rendez-vous (juin,
+# septembre, octobre, décembre, avril), la scène de la fourchette présentée en premier (septembre et octobre), la réaction au bandeau de coût,
+# une phrase de sa lettre de démission et la clôture de la révélation. Le trait (variable `trait`) ne s'écrit jamais : il se lit à
+# l'ordre des fourchettes ; les deux textes d'une paire ont la même longueur à 10 % près. Le sens du solde n'est qu'un `select`
+# (augmente, diminue). Aucun « j'avais raison », aucune « imprudence ». Pas de camp : hors tableau d'équilibre des camps.
+# Variables à fournir : trait (prudente, volontariste), fin (terme, crise) pour la clôture, issue (adopte, rejete, engage_49_3, loi_speciale)
+# pour le vote, position (dans, au_dessus, au_dessous), tenue (oui, non).
+format: france2027.fragments
+version_format: 1
+domaine: voix_ministre
+statut: proposition
+valide_par: null
+occasions:
+  ministre.juin.corps:
+    variables: {trait: [prudente, volontariste]}
+    emplacements: {mois_depot: mois, mois_base: mois}
+  ministre.septembre.corps:
+    variables: {trait: [prudente, volontariste]}
+    emplacements: {solde: eur_md_signe, borne_basse: eur_md_signe, borne_haute: eur_md_signe, mois_depot: mois}
+  ministre.octobre.corps:
+    variables: {trait: [prudente, volontariste]}
+    emplacements: {hypothese: enum, probabilite: chance_sur_n, mois: mois, seuil: pct_1d}
+  ministre.bandeau.corps:
+    variables: {trait: [prudente, volontariste]}
+    emplacements: {delta_signe: eur_md_signe, borne_basse: eur_md_signe, borne_haute: eur_md_signe, sens: sens}
+  ministre.decembre.corps:
+    variables: {trait: [prudente, volontariste]}
+    emplacements: {delta_signe: eur_md_signe}
+  ministre.publication_octobre.corps:
+    variables: {trait: [prudente, volontariste]}
+    emplacements: {indicateur: libelle, position: position}
+  ministre.publication_avril.corps:
+    variables: {trait: [prudente, volontariste]}
+    emplacements: {hypothese: enum, croissance_pub: pct_1d, seuil: pct_1d, tenue: variable}
+  ministre.lettre.corps:
+    variables: {trait: [prudente, volontariste]}
+    emplacements: {hypothese: enum, seuil: pct_1d, croissance_pub: pct_1d}
+  ministre.cloture.corps:
+    variables: {trait: [prudente, volontariste]}
+    emplacements: {mois_fin: mois}
+fragments:
+  - id: accueil.a.prudente
+    occasion: ministre.juin.corps
+    rang: 1
+    conditions: {trait: [prudente]}
+    emplacements: {mois_depot: mois}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: juin
+    statut: proposition
+    valide_par: null
+  - id: accueil.a.volontariste
+    occasion: ministre.juin.corps
+    rang: 1
+    conditions: {trait: [volontariste]}
+    emplacements: {mois_depot: mois}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: juin
+    statut: proposition
+    valide_par: null
+  - id: accueil.b.prudente
+    occasion: ministre.juin.corps
+    rang: 1
+    conditions: {trait: [prudente]}
+    emplacements: {mois_base: mois, mois_depot: mois}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: juin
+    statut: proposition
+    valide_par: null
+  - id: accueil.b.volontariste
+    occasion: ministre.juin.corps
+    rang: 1
+    conditions: {trait: [volontariste]}
+    emplacements: {mois_base: mois, mois_depot: mois}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: juin
+    statut: proposition
+    valide_par: null
+  - id: base.a.prudente
+    occasion: ministre.septembre.corps
+    rang: 1
+    conditions: {trait: [prudente]}
+    emplacements: {solde: eur_md_signe, borne_basse: eur_md_signe, borne_haute: eur_md_signe, mois_depot: mois}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: septembre
+    statut: proposition
+    valide_par: null
+  - id: base.a.volontariste
+    occasion: ministre.septembre.corps
+    rang: 1
+    conditions: {trait: [volontariste]}
+    emplacements: {solde: eur_md_signe, borne_basse: eur_md_signe, borne_haute: eur_md_signe, mois_depot: mois}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: septembre
+    statut: proposition
+    valide_par: null
+  - id: base.b.prudente
+    occasion: ministre.septembre.corps
+    rang: 1
+    conditions: {trait: [prudente]}
+    emplacements: {solde: eur_md_signe, borne_basse: eur_md_signe, borne_haute: eur_md_signe}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: septembre
+    statut: proposition
+    valide_par: null
+  - id: base.b.volontariste
+    occasion: ministre.septembre.corps
+    rang: 1
+    conditions: {trait: [volontariste]}
+    emplacements: {solde: eur_md_signe, borne_basse: eur_md_signe, borne_haute: eur_md_signe}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: septembre
+    statut: proposition
+    valide_par: null
+  - id: depot.a.prudente
+    occasion: ministre.octobre.corps
+    rang: 1
+    conditions: {trait: [prudente]}
+    emplacements: {hypothese: enum, probabilite: chance_sur_n, mois: mois}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: octobre
+    statut: proposition
+    valide_par: null
+  - id: depot.a.volontariste
+    occasion: ministre.octobre.corps
+    rang: 1
+    conditions: {trait: [volontariste]}
+    emplacements: {hypothese: enum, probabilite: chance_sur_n, mois: mois}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: octobre
+    statut: proposition
+    valide_par: null
+  - id: depot.b.prudente
+    occasion: ministre.octobre.corps
+    rang: 1
+    conditions: {trait: [prudente]}
+    emplacements: {hypothese: enum, probabilite: chance_sur_n, mois: mois}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: octobre
+    statut: proposition
+    valide_par: null
+  - id: depot.b.volontariste
+    occasion: ministre.octobre.corps
+    rang: 1
+    conditions: {trait: [volontariste]}
+    emplacements: {hypothese: enum, probabilite: chance_sur_n, mois: mois}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: octobre
+    statut: proposition
+    valide_par: null
+  - id: reco
+    occasion: ministre.octobre.corps
+    rang: 1
+    conditions: {}
+    emplacements: {hypothese: enum, seuil: pct_1d}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: octobre
+    statut: proposition
+    valide_par: null
+  - id: bandeau.a.prudente
+    occasion: ministre.bandeau.corps
+    rang: 1
+    conditions: {trait: [prudente]}
+    emplacements: {delta_signe: eur_md_signe, borne_basse: eur_md_signe, borne_haute: eur_md_signe, sens: sens}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: bandeau
+    statut: proposition
+    valide_par: null
+  - id: bandeau.a.volontariste
+    occasion: ministre.bandeau.corps
+    rang: 1
+    conditions: {trait: [volontariste]}
+    emplacements: {delta_signe: eur_md_signe, borne_basse: eur_md_signe, borne_haute: eur_md_signe, sens: sens}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: bandeau
+    statut: proposition
+    valide_par: null
+  - id: bandeau.b.prudente
+    occasion: ministre.bandeau.corps
+    rang: 1
+    conditions: {trait: [prudente]}
+    emplacements: {delta_signe: eur_md_signe, borne_basse: eur_md_signe, borne_haute: eur_md_signe}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: bandeau
+    statut: proposition
+    valide_par: null
+  - id: bandeau.b.volontariste
+    occasion: ministre.bandeau.corps
+    rang: 1
+    conditions: {trait: [volontariste]}
+    emplacements: {delta_signe: eur_md_signe, borne_basse: eur_md_signe, borne_haute: eur_md_signe}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: bandeau
+    statut: proposition
+    valide_par: null
+  - id: vote.a.prudente
+    occasion: ministre.decembre.corps
+    rang: 1
+    conditions: {trait: [prudente]}
+    emplacements: {}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: decembre
+    statut: proposition
+    valide_par: null
+  - id: vote.a.volontariste
+    occasion: ministre.decembre.corps
+    rang: 1
+    conditions: {trait: [volontariste]}
+    emplacements: {}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: decembre
+    statut: proposition
+    valide_par: null
+  - id: vote.b.prudente
+    occasion: ministre.decembre.corps
+    rang: 1
+    conditions: {trait: [prudente]}
+    emplacements: {delta_signe: eur_md_signe}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: decembre
+    statut: proposition
+    valide_par: null
+  - id: vote.b.volontariste
+    occasion: ministre.decembre.corps
+    rang: 1
+    conditions: {trait: [volontariste]}
+    emplacements: {delta_signe: eur_md_signe}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: decembre
+    statut: proposition
+    valide_par: null
+  - id: publication_octobre.a.prudente
+    occasion: ministre.publication_octobre.corps
+    rang: 1
+    conditions: {trait: [prudente]}
+    emplacements: {indicateur: libelle, position: position}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: publication_octobre
+    statut: proposition
+    valide_par: null
+  - id: publication_octobre.a.volontariste
+    occasion: ministre.publication_octobre.corps
+    rang: 1
+    conditions: {trait: [volontariste]}
+    emplacements: {indicateur: libelle, position: position}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: publication_octobre
+    statut: proposition
+    valide_par: null
+  - id: publication_octobre.b.prudente
+    occasion: ministre.publication_octobre.corps
+    rang: 1
+    conditions: {trait: [prudente]}
+    emplacements: {indicateur: libelle, position: position}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: publication_octobre
+    statut: proposition
+    valide_par: null
+  - id: publication_octobre.b.volontariste
+    occasion: ministre.publication_octobre.corps
+    rang: 1
+    conditions: {trait: [volontariste]}
+    emplacements: {indicateur: libelle, position: position}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: publication_octobre
+    statut: proposition
+    valide_par: null
+  - id: publication_avril.a.prudente
+    occasion: ministre.publication_avril.corps
+    rang: 1
+    conditions: {trait: [prudente]}
+    emplacements: {hypothese: enum, croissance_pub: pct_1d, seuil: pct_1d, tenue: variable}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: publication_avril
+    statut: proposition
+    valide_par: null
+  - id: publication_avril.a.volontariste
+    occasion: ministre.publication_avril.corps
+    rang: 1
+    conditions: {trait: [volontariste]}
+    emplacements: {hypothese: enum, croissance_pub: pct_1d, seuil: pct_1d, tenue: variable}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: publication_avril
+    statut: proposition
+    valide_par: null
+  - id: publication_avril.b.prudente
+    occasion: ministre.publication_avril.corps
+    rang: 1
+    conditions: {trait: [prudente]}
+    emplacements: {hypothese: enum, croissance_pub: pct_1d, seuil: pct_1d, tenue: variable}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: publication_avril
+    statut: proposition
+    valide_par: null
+  - id: publication_avril.b.volontariste
+    occasion: ministre.publication_avril.corps
+    rang: 1
+    conditions: {trait: [volontariste]}
+    emplacements: {hypothese: enum, croissance_pub: pct_1d, seuil: pct_1d, tenue: variable}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: publication_avril
+    statut: proposition
+    valide_par: null
+  - id: lettre.prudente
+    occasion: ministre.lettre.corps
+    rang: 1
+    conditions: {trait: [prudente]}
+    emplacements: {hypothese: enum, seuil: pct_1d, croissance_pub: pct_1d}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: lettre
+    statut: proposition
+    valide_par: null
+  - id: lettre.volontariste
+    occasion: ministre.lettre.corps
+    rang: 1
+    conditions: {trait: [volontariste]}
+    emplacements: {hypothese: enum, seuil: pct_1d, croissance_pub: pct_1d}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: lettre
+    statut: proposition
+    valide_par: null
+  - id: cloture.terme.prudente
+    occasion: ministre.cloture.corps
+    rang: 1
+    conditions: {trait: [prudente], fin: [terme]}
+    emplacements: {}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: cloture
+    statut: proposition
+    valide_par: null
+  - id: cloture.terme.volontariste
+    occasion: ministre.cloture.corps
+    rang: 1
+    conditions: {trait: [volontariste], fin: [terme]}
+    emplacements: {}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: cloture
+    statut: proposition
+    valide_par: null
+  - id: cloture.terme_b.prudente
+    occasion: ministre.cloture.corps
+    rang: 1
+    conditions: {trait: [prudente], fin: [terme]}
+    emplacements: {}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: cloture
+    statut: proposition
+    valide_par: null
+  - id: cloture.terme_b.volontariste
+    occasion: ministre.cloture.corps
+    rang: 1
+    conditions: {trait: [volontariste], fin: [terme]}
+    emplacements: {}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: cloture
+    statut: proposition
+    valide_par: null
+  - id: cloture.crise.prudente
+    occasion: ministre.cloture.corps
+    rang: 1
+    conditions: {trait: [prudente], fin: [crise]}
+    emplacements: {mois_fin: mois}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: cloture
+    statut: proposition
+    valide_par: null
+  - id: cloture.crise.volontariste
+    occasion: ministre.cloture.corps
+    rang: 1
+    conditions: {trait: [volontariste], fin: [crise]}
+    emplacements: {mois_fin: mois}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: cloture
+    statut: proposition
+    valide_par: null
+  - id: cloture.crise_b.prudente
+    occasion: ministre.cloture.corps
+    rang: 1
+    conditions: {trait: [prudente], fin: [crise]}
+    emplacements: {mois_fin: mois}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: cloture
+    statut: proposition
+    valide_par: null
+  - id: cloture.crise_b.volontariste
+    occasion: ministre.cloture.corps
+    rang: 1
+    conditions: {trait: [volontariste], fin: [crise]}
+    emplacements: {mois_fin: mois}
+    poids: 1
+    registre: voix_ministre
+    camp: ministre
+    moment: cloture
+    statut: proposition
+    valide_par: null

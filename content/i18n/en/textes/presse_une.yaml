@@ -1,0 +1,364 @@
+journal:
+  echo:
+    devise: null
+  courrier:
+    devise: null
+  soir:
+    devise: null
+  sillon:
+    devise: null
+  rempart:
+    devise: null
+  gazette:
+    devise: null
+defaite_k1:
+  echo:
+    a:
+      titre: null
+      court: null
+      chapo: null
+  courrier:
+    a:
+      titre: null
+      court: null
+      chapo: null
+  soir:
+    a:
+      titre: null
+      court: null
+      chapo: null
+  sillon:
+    a:
+      titre: null
+      court: null
+      chapo: null
+  rempart:
+    a:
+      titre: null
+      court: null
+      chapo: null
+  gazette:
+    a:
+      titre: null
+      court: null
+      chapo: null
+censure_adoptee:
+  echo:
+    a:
+      titre: null
+      court: null
+      chapo: null
+  courrier:
+    a:
+      titre: null
+      court: null
+      chapo: null
+  soir:
+    a:
+      titre: null
+      court: null
+      chapo: null
+  sillon:
+    a:
+      titre: null
+      court: null
+      chapo: null
+  rempart:
+    a:
+      titre: null
+      court: null
+      chapo: null
+  gazette:
+    a:
+      titre: null
+      court: null
+      chapo: null
+loi_speciale:
+  echo:
+    a:
+      titre: null
+      court: null
+      chapo: null
+  courrier:
+    a:
+      titre: null
+      court: null
+      chapo: null
+  soir:
+    a:
+      titre: null
+      court: null
+      chapo: null
+  sillon:
+    a:
+      titre: null
+      court: null
+      chapo: null
+  rempart:
+    a:
+      titre: null
+      court: null
+      chapo: null
+  gazette:
+    a:
+      titre: null
+      court: null
+      chapo: null
+ministre_demission:
+  echo:
+    a:
+      titre: null
+      court: null
+      chapo: null
+  courrier:
+    a:
+      titre: null
+      court: null
+      chapo: null
+  soir:
+    a:
+      titre: null
+      court: null
+      chapo: null
+  sillon:
+    a:
+      titre: null
+      court: null
+      chapo: null
+  rempart:
+    a:
+      titre: null
+      court: null
+      chapo: null
+  gazette:
+    a:
+      titre: null
+      court: null
+      chapo: null
+crise_k1:
+  echo:
+    a:
+      titre: null
+      court: null
+      chapo: null
+  courrier:
+    a:
+      titre: null
+      court: null
+      chapo: null
+  soir:
+    a:
+      titre: null
+      court: null
+      chapo: null
+  sillon:
+    a:
+      titre: null
+      court: null
+      chapo: null
+  rempart:
+    a:
+      titre: null
+      court: null
+      chapo: null
+  gazette:
+    a:
+      titre: null
+      court: null
+      chapo: null
+mobilisation:
+  echo:
+    a:
+      titre: null
+      court: null
+      chapo: null
+    b:
+      titre: null
+      court: null
+      chapo: null
+  courrier:
+    a:
+      titre: null
+      court: null
+      chapo: null
+    b:
+      titre: null
+      court: null
+      chapo: null
+  soir:
+    a:
+      titre: null
+      court: null
+      chapo: null
+    b:
+      titre: null
+      court: null
+      chapo: null
+  sillon:
+    a:
+      titre: null
+      court: null
+      chapo: null
+    b:
+      titre: null
+      court: null
+      chapo: null
+  rempart:
+    a:
+      titre: null
+      court: null
+      chapo: null
+    b:
+      titre: null
+      court: null
+      chapo: null
+  gazette:
+    a:
+      titre: null
+      court: null
+      chapo: null
+    b:
+      titre: null
+      court: null
+      chapo: null
+budget_non_depose:
+  echo:
+    a:
+      titre: null
+      court: null
+      chapo: null
+  courrier:
+    a:
+      titre: null
+      court: null
+      chapo: null
+  soir:
+    a:
+      titre: null
+      court: null
+      chapo: null
+  sillon:
+    a:
+      titre: null
+      court: null
+      chapo: null
+  rempart:
+    a:
+      titre: null
+      court: null
+      chapo: null
+  gazette:
+    a:
+      titre: null
+      court: null
+      chapo: null
+mise_en_cause:
+  echo:
+    a:
+      titre: null
+      court: null
+      chapo: null
+    b:
+      titre: null
+      court: null
+      chapo: null
+  courrier:
+    a:
+      titre: null
+      court: null
+      chapo: null
+    b:
+      titre: null
+      court: null
+      chapo: null
+  soir:
+    a:
+      titre: null
+      court: null
+      chapo: null
+    b:
+      titre: null
+      court: null
+      chapo: null
+  sillon:
+    a:
+      titre: null
+      court: null
+      chapo: null
+    b:
+      titre: null
+      court: null
+      chapo: null
+  rempart:
+    a:
+      titre: null
+      court: null
+      chapo: null
+    b:
+      titre: null
+      court: null
+      chapo: null
+  gazette:
+    a:
+      titre: null
+      court: null
+      chapo: null
+    b:
+      titre: null
+      court: null
+      chapo: null
+budget_49_3:
+  echo:
+    a:
+      titre: null
+      court: null
+      chapo: null
+    b:
+      titre: null
+      court: null
+      chapo: null
+  courrier:
+    a:
+      titre: null
+      court: null
+      chapo: null
+    b:
+      titre: null
+      court: null
+      chapo: null
+  soir:
+    a:
+      titre: null
+      court: null
+      chapo: null
+    b:
+      titre: null
+      court: null
+      chapo: null
+  sillon:
+    a:
+      titre: null
+      court: null
+      chapo: null
+    b:
+      titre: null
+      court: null
+      chapo: null
+  rempart:
+    a:
+      titre: null
+      court: null
+      chapo: null
+    b:
+      titre: null
+      court: null
+      chapo: null
+  gazette:
+    a:
+      titre: null
+      court: null
+      chapo: null
+    b:
+      titre: null
+      court: null
+      chapo: null

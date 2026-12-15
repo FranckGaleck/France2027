@@ -42,6 +42,10 @@ institutions:
     nom: null
   journal_gazette:
     nom: null
+  journal_sillon:
+    nom: null
+  journal_rempart:
+    nom: null
   cour_des_comptes:
     nom: null
   haut_conseil_finances_publiques:

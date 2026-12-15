@@ -54,3 +54,87 @@ atelier:
   bandeau:
     seuil_mobilisation: "Au-delà de {seuil, plural, one {# point} other {# points}} de rejet prévu, une mobilisation suivra l'entrée en vigueur ; tenir coûtera alors {cout_tenir, plural, one {# point} other {# points}} de capital politique. Rejet prévu de cette mesure : {rejet_prevu, plural, one {# point} other {# points}}."
     recul_mesure: "Rejet prévu de la mesure après ce texte : {rejet_prevu_apres, plural, one {# point} other {# points}}, pour un seuil de {seuil, plural, one {# point} other {# points}}."
+# Clarté de l'objectif, position du publié, moments spectaculaires (J1-N11 ; docs/experience/clarte-objectif.md, docs/ux/j1-moments.md).
+# Voix du jeu : descriptive, sans adjectif de jugement. Chaque état et chaque forme de seuil vaut pour les deux sens et pour les cinq
+# objectifs. Le trait de la ministre et la famille du joueur n'y paraissent jamais.
+objectif:
+  cap: "Cap"
+  titre_lancement: "Votre cap"
+  etat:
+    en_cours: "en cours"
+    atteint_a_ce_jour: "atteint à ce jour"
+    atteint_repasse: "atteint en {mois_atteint}, plus atteint depuis {mois_repasse}"
+    gain_acquis: "Le gain de capital politique reste acquis."
+    changement: "Cap : {etat}"
+  seuil:
+    hausse_positif: "obtenir une hausse d'au moins {seuil}"
+    hausse_negatif: "limiter la baisse à {seuil}"
+    baisse_positif: "obtenir une baisse d'au moins {seuil}"
+    baisse_negatif: "limiter la hausse à {seuil}"
+  panneau:
+    seuil: "Seuil : {formulation}"
+    reference: "Référence : {valeur}, publiée en {date}"
+    derniere: "Dernière valeur publiée : {valeur}, en {date}"
+    aucune_publication: "Aucune valeur publiée pour le moment."
+    variation: "Variation publiée depuis la référence : {variation}"
+    projection: "Projection de vos conseillers à {mois_mesure} : médiane {mediane}, bande de {bas} à {haut}"
+    mesure: "Mesuré en {mois_mesure} ; la démo s'arrête en {mois_fin_demo}."
+    demo_fin: "Le bilan de {mois_fin_demo} montre où vous en êtes, pas si le seuil sera franchi en {mois_mesure}."
+  annee:
+    titre: "L'année en 4 chiffres"
+    legende: "Ce que montrera votre carte de fin"
+    ligne: "{indicateur} : {valeur} ({date}), {variation} depuis le lancement"
+  rendez_vous:
+    ligne: "{mois} · mois {n} sur {total} · prochain : {rendez_vous}"
+    depot_budget: "dépôt du budget"
+    vote_budget: "vote du budget"
+    publication: "publication des chiffres"
+    jugement_hypothese: "jugement de l'hypothèse de croissance"
+    bilan: "bilan de l'année"
+  en_jeu:
+    titre: "Ce qui est en jeu"
+    vide: "Rien n'est à échéance pour le moment."
+    hypothese: "Hypothèse {hypothese} : seuil provisoire {seuil}, {probabilite} selon vos conseillers ; jugée en {mois}."
+    engagement: "Engagement avant décret : {option}, jusqu'au décret de {mois}."
+    affaire: "Affaire ouverte : suite possible chaque mois jusqu'en {mois}, avec une probabilité de {probabilite} par mois."
+    amendement: "Engagement d'amender : un texte à déposer avant {mois}."
+    etude: "Étude en cours : résultat en {mois}."
+    noeud: "{noeud} en préparation : prêt en {mois}."
+    reforme: "{reforme} : {etape}, en {mois}."
+    k1: "Tension sur la dette : compte à rebours, fin possible en {mois}."
+  lancement:
+    gain: "{n, plural, one {Un objectif : {gain, plural, one {# point} other {# points}} de capital politique s'il est atteint.} other {# objectifs : {gain, plural, one {# point} other {# points}} de capital politique chacun, s'ils sont atteints.}}"
+    statu_quo: "Sans rien changer, ce seuil est atteint dans environ {part}."
+    demo: "La démo s'arrête en {mois_fin_demo} ; l'objectif se mesure en {mois_mesure}."
+publication:
+  position:
+    dans: "dans la bande prévue"
+    au_dessus: "hors de la bande prévue, au-dessus"
+    au_dessous: "hors de la bande prévue, au-dessous"
+  position_courte:
+    dans: "dans la bande"
+    au_dessus: "au-dessus"
+    au_dessous: "au-dessous"
+moment:
+  hemicycle:
+    titre:
+      texte_ordinaire: "Scrutin sur le texte ordinaire"
+      texte_budgetaire: "Scrutin sur le budget de l'État"
+      censure: "Scrutin sur la motion de censure"
+    issue:
+      adopte: "Texte adopté"
+      rejete: "Texte rejeté"
+      censure_adoptee: "Motion adoptée : gouvernement renversé"
+      censure_rejetee: "Motion rejetée"
+    ecart:
+      texte: "{ecart_voix, plural, one {# voix d'écart} other {# voix d'écart}}"
+      censure_adoptee: "Majorité franchie de {ecart_voix, plural, one {# voix} other {# voix}}"
+      censure_rejetee: "Majorité manquée de {ecart_voix, plural, one {# voix} other {# voix}}"
+  mention:
+    hemicycle: "Jeu de simulation · partis fictifs · monde tiré au hasard"
+    carte: "Jeu de simulation · partis fictifs · monde tiré au hasard"
+    une: "Journal fictif · {jeu}, jeu de simulation"
+  une:
+    edition: "Édition fictive"
+    breves: "Plus tôt dans l'année"
+    fait: "Le fait"

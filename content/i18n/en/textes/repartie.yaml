@@ -1,0 +1,107 @@
+texte_adopte:
+  gauche_radicale:
+    contente: null
+    grince: null
+  sociale_democratie:
+    contente: null
+    grince: null
+  ecologistes:
+    contente: null
+    grince: null
+  centre_liberal:
+    contente: null
+    grince: null
+  droite:
+    contente: null
+    grince: null
+  droite_nationale:
+    contente: null
+    grince: null
+  souverainistes:
+    contente: null
+    grince: null
+  divers:
+    contente: null
+    grince: null
+decret:
+  gauche_radicale:
+    contente: null
+    grince: null
+  sociale_democratie:
+    contente: null
+    grince: null
+  ecologistes:
+    contente: null
+    grince: null
+  centre_liberal:
+    contente: null
+    grince: null
+  droite:
+    contente: null
+    grince: null
+  droite_nationale:
+    contente: null
+    grince: null
+  souverainistes:
+    contente: null
+    grince: null
+  divers:
+    contente: null
+    grince: null
+publication:
+  gauche_radicale:
+    contente: null
+    grince: null
+  sociale_democratie:
+    contente: null
+    grince: null
+  ecologistes:
+    contente: null
+    grince: null
+  centre_liberal:
+    contente: null
+    grince: null
+  droite:
+    contente: null
+    grince: null
+  droite_nationale:
+    contente: null
+    grince: null
+  souverainistes:
+    contente: null
+    grince: null
+  divers:
+    contente: null
+    grince: null
+crise:
+  gauche_radicale:
+    contente: null
+    grince: null
+  sociale_democratie:
+    contente: null
+    grince: null
+  ecologistes:
+    contente: null
+    grince: null
+  centre_liberal:
+    contente: null
+    grince: null
+  droite:
+    contente: null
+    grince: null
+  droite_nationale:
+    contente: null
+    grince: null
+  souverainistes:
+    contente: null
+    grince: null
+  divers:
+    contente: null
+    grince: null
+decret_salarial:
+  syndicat:
+    contente: null
+    grince: null
+  patronat:
+    contente: null
+    grince: null

@@ -82,6 +82,8 @@ institutions:
   journal_echo: {nom: "Écho du Peuple", genre: m, nombre: s, elision: true, formes: {}}
   journal_soir: {nom: "Quotidien du Soir", genre: m, nombre: s, elision: false, formes: {}}
   journal_gazette: {nom: "Gazette des Régions", genre: f, nombre: s, elision: false, formes: {}}
+  journal_sillon: {nom: "Sillon Vert", genre: m, nombre: s, elision: false, formes: {}}
+  journal_rempart: {nom: "Rempart", genre: m, nombre: s, elision: false, formes: {}}
   cour_des_comptes: {nom: "Cour des comptes", genre: f, nombre: s, elision: false, formes: {}}
   haut_conseil_finances_publiques: {nom: "Haut Conseil des finances publiques", genre: m, nombre: s, elision: false, formes: {}}
   agence_notation: {nom: "agence de notation", genre: f, nombre: s, elision: true, formes: {}}

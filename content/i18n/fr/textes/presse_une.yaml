@@ -1,0 +1,368 @@
+# Textes fr des fragments « presse_une » (ADR 0008, point 3 ; clé complète : textes.presse_une.<id>).
+# Auteur : narrative-designer (version du prompt 2), tâche J1-N11, 2026-12-15. Statut : proposition, à relire par neutralite (par lot).
+# Définitions (conditions, rangs, poids, emplacements typés) : content/textes/presse_une.yaml.
+# Aucun chiffre écrit à la main : tout nombre est un emplacement. Aucune personne réelle ; partis de content/i18n/fr/entites.yaml.
+journal:
+  echo:
+    devise: "La voix de ceux qu'on ne reçoit pas"
+  courrier:
+    devise: "Les chiffres d'abord, les sentiments ensuite"
+  soir:
+    devise: "Tout s'éclaire, le soir venu"
+  sillon:
+    devise: "On ne récolte que ce que l'on sème"
+  rempart:
+    devise: "Tenir bon, c'est déjà gouverner"
+  gazette:
+    devise: "Ce que Paris ne voit pas d'ici"
+defaite_k1:
+  echo:
+    a:
+      titre: "Crise de financement : les marchés ont le dernier mot"
+      court: "Les marchés ont le dernier mot"
+      chapo: "En {mois}, la crise de financement met fin à la partie. Les marchés n'ont élu personne, mais personne ne leur a demandé de partir."
+  courrier:
+    a:
+      titre: "Crise de financement : la prime de risque a parlé"
+      court: "La prime de risque a parlé"
+      chapo: "En {mois}, la crise de financement arrête la partie. Le Courrier l'écrit depuis longtemps en petits caractères, que seuls les marchés semblent lire."
+  soir:
+    a:
+      titre: "Crise de financement : fin de partie, explications demain"
+      court: "Fin de partie, explications demain"
+      chapo: "En {mois}, la crise de financement arrête la partie. D'un côté, le choc ; de l'autre, ses causes. Notre dossier tente de ne pas choisir."
+  sillon:
+    a:
+      titre: "Crise de financement : la dette que l'on compte, et l'autre"
+      court: "La dette que l'on compte, et l'autre"
+      chapo: "En {mois}, la crise de financement arrête la partie. Une saison se prépare avant l'orage, rappelle notre rubrique, et toutes les dettes ne sont pas comptées."
+  rempart:
+    a:
+      titre: "Crise de financement : l'État tient-il encore debout ?"
+      court: "L'État tient-il encore ?"
+      chapo: "En {mois}, la crise de financement arrête la partie. Notre éditorial demande qui tient la barre quand les créanciers montent à bord."
+  gazette:
+    a:
+      titre: "Crise de financement : vue de nos communes"
+      court: "Vue de nos communes"
+      chapo: "En {mois}, la crise de financement arrête la partie. Dans nos mairies, on a lu la nouvelle debout, entre deux permanences et un dossier de subvention."
+censure_adoptee:
+  echo:
+    a:
+      titre: "Gouvernement renversé : le Parlement a tranché"
+      court: "Le Parlement a tranché"
+      chapo: "En {mois}, une motion de censure est adoptée et le gouvernement tombe. Chacun explique déjà qu'il l'avait vu venir ; personne n'explique quoi."
+  courrier:
+    a:
+      titre: "Motion de censure adoptée : le gouvernement tombe"
+      court: "Le gouvernement tombe"
+      chapo: "En {mois}, la motion de censure est adoptée. Les marchés ouvrent, les agendas se vident, et l'on découvre ce que vaut une semaine de flottement."
+  soir:
+    a:
+      titre: "Censure : le gouvernement renversé, la suite incertaine"
+      court: "La suite est incertaine"
+      chapo: "En {mois}, une motion de censure est adoptée. Les uns y voient un accident, les autres une nécessité ; nous publions les deux lectures."
+  sillon:
+    a:
+      titre: "Censure : un gouvernement tombe, la saison continue"
+      court: "La saison continue"
+      chapo: "En {mois}, une motion de censure est adoptée. Le calendrier politique s'accélère ; nous demandons que le long terme figure aussi à l'ordre du jour de la suite."
+  rempart:
+    a:
+      titre: "Gouvernement renversé : les institutions tiennent-elles ?"
+      court: "Le gouvernement est renversé"
+      chapo: "En {mois}, la motion de censure est adoptée. Les institutions sont faites pour ces jours-là, rappelle notre éditorial, et pour les lendemains."
+  gazette:
+    a:
+      titre: "Gouvernement renversé : et la mairie, on la garde ?"
+      court: "Et la mairie, on la garde ?"
+      chapo: "En {mois}, la motion de censure est adoptée. Dans nos préfectures, on s'inquiète surtout de savoir qui signera les subventions de l'année."
+loi_speciale:
+  echo:
+    a:
+      titre: "Pas de budget : la loi spéciale, ou l'art de reconduire"
+      court: "La loi spéciale reconduit"
+      chapo: "En {mois}, faute de budget adopté, une loi spéciale reconduit ce qui existait. Le pays attendait un texte ; il reçoit un compte à rebours."
+  courrier:
+    a:
+      titre: "Pas de budget : loi spéciale et comptes en suspens"
+      court: "Loi spéciale, comptes en suspens"
+      chapo: "En {mois}, aucun budget n'est adopté et une loi spéciale prend le relais. Les entreprises, qui planifient à l'année, apprennent à planifier à la semaine."
+  soir:
+    a:
+      titre: "Faute de budget, une loi spéciale prend le relais"
+      court: "Une loi spéciale prend le relais"
+      chapo: "En {mois}, le budget n'est pas adopté. La loi spéciale permet à l'État de continuer ; elle ne dit pas dans quelle direction. Analyse en pages intérieures."
+  sillon:
+    a:
+      titre: "Pas de budget : une loi spéciale, et le temps qui passe"
+      court: "Une loi spéciale, le temps passe"
+      chapo: "En {mois}, aucun budget n'est adopté. La loi spéciale tient la barre à vue ; les arbres plantés cette saison, eux, n'attendent pas le vote."
+  rempart:
+    a:
+      titre: "Pas de budget : l'État continue, sans boussole"
+      court: "L'État continue, sans boussole"
+      chapo: "En {mois}, une loi spéciale tient lieu de budget. Un État sans budget n'est pas un État sans dépenses, rappelle notre éditorial, qui veut des explications."
+  gazette:
+    a:
+      titre: "Pas de budget : nos communes reconduisent en attendant"
+      court: "Nos communes attendent"
+      chapo: "En {mois}, une loi spéciale remplace le budget. Dans nos mairies, on fait l'inventaire des chantiers qui attendent et des courriers qui n'arrivent pas."
+ministre_demission:
+  echo:
+    a:
+      titre: "{personnage} démissionne : la porte tourne"
+      court: "{personnage} s'en va"
+      chapo: "En {mois}, {personnage} quitte le gouvernement. On évoque des raisons ; chacun a la sienne, et la nôtre est la plus longue."
+  courrier:
+    a:
+      titre: "{personnage} quitte les Comptes publics : l'agenda"
+      court: "Départ aux Comptes publics"
+      chapo: "En {mois}, {personnage} quitte le gouvernement. Les comptes n'ont pas de remplaçant le temps d'un décret : les marchés le notent, et le Courrier aussi."
+  soir:
+    a:
+      titre: "{personnage} démissionne : un départ, des questions"
+      court: "Un départ, des questions"
+      chapo: "En {mois}, {personnage} quitte le gouvernement. Départ choisi ou subi ? Notre dossier recense les deux lectures, et une troisième, qui est un mélange."
+  sillon:
+    a:
+      titre: "{personnage} part : une feuille tombe"
+      court: "Une feuille tombe, l'arbre reste"
+      chapo: "En {mois}, {personnage} démissionne. Dans un jardin, les départs sont naturels ; notre chronique demande seulement qui plantera la suite."
+  rempart:
+    a:
+      titre: "{personnage} démissionne : l'autorité se déplace"
+      court: "L'autorité se déplace"
+      chapo: "En {mois}, {personnage} quitte le gouvernement. Notre éditorial salue la fonction, réserve son avis sur la personne, et attend un successeur ferme."
+  gazette:
+    a:
+      titre: "{personnage} s'en va : vu des régions"
+      court: "Vu de nos régions"
+      chapo: "En {mois}, {personnage} démissionne. Dans les mairies, on espère que le successeur répondra au courrier, ce qui serait déjà un changement."
+crise_k1:
+  echo:
+    a:
+      titre: "Tension sur la dette : les marchés serrent la vis"
+      court: "Les marchés serrent la vis"
+      chapo: "En {mois}, la tension sur la dette dure depuis {duree, plural, one {# mois} other {# mois}}. Les marchés demandent de la confiance ; nous demandons qu'on dise ce qui est attendu, et de qui."
+  courrier:
+    a:
+      titre: "Tension sur la dette : la prime de risque, juge de paix"
+      court: "La prime de risque, juge de paix"
+      chapo: "En {mois}, la tension sur la dette dure depuis {duree, plural, one {# mois} other {# mois}}. La prime de risque est le seul sondage qui ne se commente pas : il se paie."
+  soir:
+    a:
+      titre: "Tension sur la dette : jusqu'où, et combien de temps ?"
+      court: "Jusqu'où, et combien de temps ?"
+      chapo: "En {mois}, la tension sur la dette dure depuis {duree, plural, one {# mois} other {# mois}}. Les experts divergent sur sa cause, convergent sur sa durée, et préviennent que cela peut changer."
+  sillon:
+    a:
+      titre: "Tension sur la dette : et la dette envers demain ?"
+      court: "Et la dette envers demain ?"
+      chapo: "En {mois}, la tension sur la dette dure depuis {duree, plural, one {# mois} other {# mois}}. Il existe d'autres dettes, que nul n'a notées, rappelle notre rubrique ; elles portent aussi intérêt."
+  rempart:
+    a:
+      titre: "Tension sur la dette : l'État doit rassurer"
+      court: "L'État doit rassurer"
+      chapo: "En {mois}, la tension sur la dette dure depuis {duree, plural, one {# mois} other {# mois}}. Notre éditorial demande de la tenue et de la clarté, qu'on réclame toujours quand elles manquent."
+  gazette:
+    a:
+      titre: "Tension sur la dette : on en parle au marché aussi"
+      court: "On en parle au marché aussi"
+      chapo: "En {mois}, la tension sur la dette dure depuis {duree, plural, one {# mois} other {# mois}}. Au café comme au conseil municipal, on dit « prime de risque » sans savoir l'expliquer."
+mobilisation:
+  echo:
+    a:
+      titre: "Mobilisation : la rue s'invite dans le débat"
+      court: "La rue s'invite"
+      chapo: "En {mois}, {forme, select, greve {un appel à la grève est lancé} other {une mobilisation est lancée}}. Les gens parlent ; reste à savoir qui écoute."
+    b:
+      titre: "Mobilisation : un cortège, des mots d'ordre"
+      court: "Un cortège, des mots d'ordre"
+      chapo: "En {mois}, {forme, select, greve {un appel à la grève est lancé} other {une mobilisation est lancée}}. Les mots d'ordre sont nombreux, les slogans rimés, et la rime est, au moins, une réforme à effet immédiat."
+  courrier:
+    a:
+      titre: "Mobilisation : les entreprises comptent les jours"
+      court: "Les entreprises comptent les jours"
+      chapo: "En {mois}, {forme, select, greve {un appel à la grève est lancé} other {une mobilisation est lancée}}. Les entreprises établissent leurs plans de continuité ; on peut défiler le matin et lire les comptes le soir."
+    b:
+      titre: "Mobilisation : le calendrier des entreprises en jeu"
+      court: "Le calendrier des entreprises"
+      chapo: "En {mois}, {forme, select, greve {un appel à la grève est lancé} other {une mobilisation est lancée}}. Les entreprises révisent leurs plannings ; le Courrier demande que chaque partie s'explique avant de défiler."
+  soir:
+    a:
+      titre: "Mobilisation : un mouvement, plusieurs lectures"
+      court: "Un mouvement, plusieurs lectures"
+      chapo: "En {mois}, {forme, select, greve {un appel à la grève est lancé} other {une mobilisation est lancée}}. Les organisateurs parlent d'un mouvement large, les autorités d'un mouvement à suivre ; tous deux cités."
+    b:
+      titre: "Mobilisation : ce que disent les organisateurs"
+      court: "Ce que disent les organisateurs"
+      chapo: "En {mois}, {forme, select, greve {un appel à la grève est lancé} other {une mobilisation est lancée}}. Les organisateurs annoncent un mouvement durable ; les autorités, qu'elles le suivent. L'avenir départagera."
+  sillon:
+    a:
+      titre: "Mobilisation : quand la rue prend la parole"
+      court: "La rue prend la parole"
+      chapo: "En {mois}, {forme, select, greve {un appel à la grève est lancé} other {une mobilisation est lancée}}. Notre rubrique rappelle qu'un cortège, comme une saison, se juge sur la durée plutôt que sur la première photo."
+    b:
+      titre: "Mobilisation : le vent se lève"
+      court: "Le vent se lève"
+      chapo: "En {mois}, {forme, select, greve {un appel à la grève est lancé} other {une mobilisation est lancée}}. Nous suivons ce mouvement comme la météo : sans promettre qu'il pleuve, ni qu'il passe."
+  rempart:
+    a:
+      titre: "Mobilisation : l'ordre public à l'épreuve"
+      court: "L'ordre public à l'épreuve"
+      chapo: "En {mois}, {forme, select, greve {un appel à la grève est lancé} other {une mobilisation est lancée}}. Notre éditorial défend le droit de manifester et celui de circuler, et demande qu'on cesse de les opposer."
+    b:
+      titre: "Mobilisation : le maintien de l'ordre en jeu"
+      court: "Le maintien de l'ordre"
+      chapo: "En {mois}, {forme, select, greve {un appel à la grève est lancé} other {une mobilisation est lancée}}. Nous saluons ceux qui défilent dans le calme, ceux qui les encadrent, et nous réclamons que chacun en fasse autant."
+  gazette:
+    a:
+      titre: "Mobilisation : et dans nos villes, qui défile ?"
+      court: "Dans nos villes, qui défile ?"
+      chapo: "En {mois}, {forme, select, greve {un appel à la grève est lancé} other {une mobilisation est lancée}}. Dans les sous-préfectures, on s'attend à des cortèges plus petits qu'à Paris et plus longs à décrire."
+    b:
+      titre: "Mobilisation : les cortèges, ville par ville"
+      court: "Les cortèges, ville par ville"
+      chapo: "En {mois}, {forme, select, greve {un appel à la grève est lancé} other {une mobilisation est lancée}}. Nos correspondants font le tour des préfectures et en rapportent les mêmes pancartes, avec des accents différents."
+budget_non_depose:
+  echo:
+    a:
+      titre: "Aucun budget déposé : le pays attend sa copie"
+      court: "Le pays attend sa copie"
+      chapo: "En {mois}, aucun texte budgétaire n'a été déposé. Le pays a rendez-vous avec un calendrier ; le calendrier, lui, n'a rendez-vous avec personne."
+  courrier:
+    a:
+      titre: "Aucun budget déposé : des comptes sans texte"
+      court: "Des comptes sans texte"
+      chapo: "En {mois}, aucun budget n'est déposé. Les entreprises ne planifient pas dans le vide : elles le font quand même, avec leurs propres hypothèses."
+  soir:
+    a:
+      titre: "Aucun budget déposé : un calendrier suspendu"
+      court: "Un calendrier suspendu"
+      chapo: "En {mois}, aucun texte budgétaire n'est déposé. Faut-il y voir un choix ou un retard ? Les observateurs sont partagés, et l'horloge ne l'est pas."
+  sillon:
+    a:
+      titre: "Aucun budget déposé : on sème après la pluie ?"
+      court: "On sème après la pluie ?"
+      chapo: "En {mois}, aucun budget n'est déposé. Une saison ne se rattrape pas, disent nos jardiniers ; ils le disent aussi de tous les calendriers."
+  rempart:
+    a:
+      titre: "Aucun budget déposé : qui tient le calendrier ?"
+      court: "Qui tient le calendrier ?"
+      chapo: "En {mois}, aucun texte budgétaire n'est déposé. Le budget est le premier devoir d'un gouvernement, rappelle notre éditorial, et un devoir se rend à l'heure."
+  gazette:
+    a:
+      titre: "Aucun budget déposé : la mairie attend la circulaire"
+      court: "La mairie attend la circulaire"
+      chapo: "En {mois}, aucun budget n'est déposé. Dans nos communes, on prépare les budgets locaux au crayon à papier, en attendant mieux."
+mise_en_cause:
+  echo:
+    a:
+      titre: "{personnage} {personnage_genre, select, f {mise} other {mis}} en cause : la transparence d'abord"
+      court: "La transparence d'abord"
+      chapo: "En {mois}, une mise en cause vise {personnage}. Faits non établis ; la transparence est un droit, pas une faveur, rappelle ce journal."
+    b:
+      titre: "Affaire en cours : {personnage} répond aux questions"
+      court: "{personnage} répond aux questions"
+      chapo: "En {mois}, une mise en cause publique vise {personnage}. L'enquête dira ce qu'elle dira ; en attendant, le peuple a le droit de lire les questions."
+  courrier:
+    a:
+      titre: "{personnage} {personnage_genre, select, f {mise} other {mis}} en cause : la rigueur d'abord"
+      court: "La rigueur commence chez soi"
+      chapo: "En {mois}, une mise en cause vise {personnage}. Faits non établis ; le Courrier rappelle que présomption d'innocence et lecture attentive vont de pair."
+    b:
+      titre: "Mise en cause de {personnage} : un dossier à suivre"
+      court: "Un dossier à suivre"
+      chapo: "En {mois}, une mise en cause publique vise {personnage}. Faits non établis. Le Courrier suit le dossier et cite ses sources, ce qui n'est pas la règle."
+  soir:
+    a:
+      titre: "{personnage} {personnage_genre, select, f {mise} other {mis}} en cause : la présomption d'abord"
+      court: "La présomption d'abord"
+      chapo: "En {mois}, une mise en cause publique vise {personnage}. Faits non établis. Lisez le dossier avant le titre, y compris celui-ci, invite notre éditorial."
+    b:
+      titre: "Mise en cause de {personnage} : ce que l'on sait"
+      court: "Ce que l'on sait"
+      chapo: "En {mois}, une mise en cause publique vise {personnage}. Ce que l'on sait tient en peu de lignes ; ce que l'on croit savoir en occupe beaucoup plus."
+  sillon:
+    a:
+      titre: "{personnage} {personnage_genre, select, f {mise} other {mis}} en cause : l'eau trouble se dépose"
+      court: "L'eau trouble se dépose"
+      chapo: "En {mois}, {personnage} fait l'objet d'une mise en cause. Faits non établis ; comme dans une mare, on attend que cela se dépose avant de juger."
+    b:
+      titre: "Mise en cause de {personnage} : la clarté avant tout"
+      court: "La clarté avant tout"
+      chapo: "En {mois}, une mise en cause publique vise {personnage}. Notre rubrique n'a pas d'avis sur les faits, seulement sur l'eau : qu'elle soit claire."
+  rempart:
+    a:
+      titre: "{personnage} {personnage_genre, select, f {mise} other {mis}} en cause : l'exemplarité en question"
+      court: "L'exemplarité en question"
+      chapo: "En {mois}, une mise en cause publique vise {personnage}. Les faits ne sont pas établis ; nous demandons une enquête rapide, et un verdict de même."
+    b:
+      titre: "Mise en cause de {personnage} : vite, l'enquête"
+      court: "L'enquête doit aller vite"
+      chapo: "En {mois}, une mise en cause publique vise {personnage}. Notre éditorial demande de la rigueur pour l'enquête et du calme pour les commentaires."
+  gazette:
+    a:
+      titre: "{personnage} {personnage_genre, select, f {mise} other {mis}} en cause : on en parle sur le marché"
+      court: "On en parle sur le marché"
+      chapo: "En {mois}, {personnage} fait l'objet d'une mise en cause. Au comptoir, chacun a un avis ; personne n'a lu le dossier, ce qui rend l'avis solide."
+    b:
+      titre: "Mise en cause de {personnage} : les départements"
+      court: "Réactions dans les départements"
+      chapo: "En {mois}, {personnage} fait l'objet d'une mise en cause publique. Dans les départements, on commente avec prudence : à voix basse et en détail."
+budget_49_3:
+  echo:
+    a:
+      titre: "49.3 : le budget passe sans vote"
+      court: "Le budget passe sans vote"
+      chapo: "En {mois}, le budget est adopté par le 49.3. Le débat a eu lieu ; le vote, non, et chacun le fait remarquer."
+    b:
+      titre: "49.3 : un budget adopté, un vote en moins"
+      court: "Un budget, un vote en moins"
+      chapo: "En {mois}, le budget est adopté par le 49.3. La procédure est constitutionnelle ; la démocratie, elle, aimerait qu'on lui demande son avis."
+  courrier:
+    a:
+      titre: "Budget adopté par le 49.3 : le texte est passé"
+      court: "Le texte est passé"
+      chapo: "En {mois}, le budget est adopté par le 49.3. Procédure prévue par la Constitution ; ce journal note que ses critiques reviennent à chaque usage."
+    b:
+      titre: "Budget adopté par le 49.3 : la procédure a fonctionné"
+      court: "La procédure a fonctionné"
+      chapo: "En {mois}, le budget est adopté par le 49.3. L'outil est constitutionnel et ses détracteurs reviennent à chaque usage, avec la même ponctualité."
+  soir:
+    a:
+      titre: "49.3 : budget adopté, débat à suivre"
+      court: "Budget adopté, débat à suivre"
+      chapo: "En {mois}, le budget est adopté par le 49.3. Procédure légale, procédure contestée : notre dossier entend ceux qui l'ont utilisée et ceux qui l'ont subie."
+    b:
+      titre: "49.3 : budget adopté, commentaires en attente"
+      court: "Commentaires en attente"
+      chapo: "En {mois}, le budget est adopté par le 49.3. Deux colonnes, la procédure et le fond : nous remplissons la première et réservons la seconde pour demain."
+  sillon:
+    a:
+      titre: "49.3 : un budget passe, la saison continue"
+      court: "Un budget passe, la saison continue"
+      chapo: "En {mois}, le budget est adopté par le 49.3. La procédure se règle en une séance, rappellent nos chroniqueurs ; le long terme en demande plusieurs."
+    b:
+      titre: "49.3 : adopté vite, et pour combien de temps ?"
+      court: "Adopté vite"
+      chapo: "En {mois}, le budget est adopté par le 49.3. On ne plante pas un arbre à la hâte, rappelle notre chronique ; on le plante parfois quand même."
+  rempart:
+    a:
+      titre: "49.3 : le budget passe, l'autorité aussi"
+      court: "Le budget passe"
+      chapo: "En {mois}, le budget est adopté par le 49.3. Gouverner, c'est trancher, rappelle notre éditorial ; la Constitution prévoit l'outil pour les jours difficiles."
+    b:
+      titre: "Budget adopté par le 49.3 : le gouvernement a tranché"
+      court: "Le gouvernement a tranché"
+      chapo: "En {mois}, le budget est adopté par le 49.3. Notre éditorial note que trancher est le travail, et qu'expliquer en est la moitié, qui reste à faire."
+  gazette:
+    a:
+      titre: "49.3 : le budget passe, qu'en disent nos élus ?"
+      court: "Qu'en disent nos élus ?"
+      chapo: "En {mois}, le budget est adopté par le 49.3. Dans nos préfectures, on a consulté la Constitution, puis le calendrier des subventions, dans cet ordre."
+    b:
+      titre: "49.3 : nos élus relisent la Constitution"
+      court: "Nos élus relisent la Constitution"
+      chapo: "En {mois}, le budget est adopté par le 49.3. Dans les communes, on vérifie surtout si le texte arrivera avant le prochain conseil, qui n'a pas de 49.3."

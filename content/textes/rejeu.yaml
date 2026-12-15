@@ -1,0 +1,54 @@
+# Définitions des fragments « rejeu » de la démo « Budget 2028 » (ADR 0008, point 3.1 : sans texte).
+# Auteur : narrative-designer (version du prompt 2), tâche J1-N11, 2026-12-15. Textes : content/i18n/fr/textes/rejeu.yaml.
+# Mêmes champs que content/textes/evenements.yaml (rang, constantes, registre, camp, nuance : métadonnées de la revue d'équilibre,
+# sans effet moteur ; docs/narration/equilibre-j1.md).
+# Crochet de rejeu de l'écran de fin (retours-par-decision.md, A7 temps 4 ; ADR 0003-A7, point 6). Le moteur fournit `parametre` (le
+# paramètre qui a le plus pesé) et `quart` (bas, milieu_bas, milieu_haut, haut : la même valeur pour les deux sens). Le texte ne suggère
+# ni levier ni sens. Variable : fin (terme : partie menée au mois 12 ; crise : partie arrêtée avant). `aide.*` et `quart.*` ne sont
+# pas des fragments : libellés fixes des deux boutons et des quatre quarts.
+format: france2027.fragments
+version_format: 1
+domaine: rejeu
+statut: proposition
+valide_par: null
+occasions:
+  rejeu.crochet:
+    variables: {fin: [terme, crise]}
+    emplacements: {parametre: libelle, quart: variable, mois_fin: mois}
+fragments:
+  - id: crochet.a
+    occasion: rejeu.crochet
+    rang: 1
+    conditions: {fin: [terme]}
+    emplacements: {parametre: libelle, quart: variable}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: crochet.b
+    occasion: rejeu.crochet
+    rang: 1
+    conditions: {fin: [terme]}
+    emplacements: {parametre: libelle, quart: variable}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: crochet.crise_a
+    occasion: rejeu.crochet
+    rang: 1
+    conditions: {fin: [crise]}
+    emplacements: {parametre: libelle, quart: variable, mois_fin: mois}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: crochet.crise_b
+    occasion: rejeu.crochet
+    rang: 1
+    conditions: {fin: [crise]}
+    emplacements: {parametre: libelle, quart: variable, mois_fin: mois}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
