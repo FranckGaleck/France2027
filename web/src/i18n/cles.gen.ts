@@ -200,6 +200,8 @@ export interface ArgsCles {
   readonly "parametres.jeu.places_ordre_du_jour.session_extraordinaire": Record<string, never>;
   readonly "parametres.jeu.places_ordre_du_jour.session_ordinaire": Record<string, never>;
   readonly "parametres.jeu.places_ordre_du_jour.texte_budgetaire": Record<string, never>;
+  readonly "parametres.jeu.revelation.ecole.covariance_u_eps_bas_eps_haut": Record<string, never>;
+  readonly "parametres.jeu.revelation.ecole.seuil": Record<string, never>;
   readonly "parametres.logement.aides.capture_loyers": Record<string, never>;
   readonly "parametres.logement.offre.elasticite_prix": Record<string, never>;
   readonly "parametres.logement.prix.elasticite_nombre": Record<string, never>;

@@ -219,6 +219,10 @@ parametres:
       session_extraordinaire: null
       session_ordinaire: null
       texte_budgetaire: null
+    revelation:
+      ecole:
+        covariance_u_eps_bas_eps_haut: null
+        seuil: null
   logement:
     aides:
       capture_loyers: null

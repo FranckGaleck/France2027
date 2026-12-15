@@ -1,0 +1,66 @@
+# Classement de « l'école du monde » à la révélation (MAC-001, « Lecture selon les écoles », règle R-M2 ; design.md
+# § 12.1, point 6). Format : schemas/parametre.schema.json, nature jeu. Inscrit par econometre le 2026-12-15 (tâche
+# J1-C1-R3, relais du manager après J1-C1-M2).
+#
+# Ces valeurs règlent seulement le libellé montré à la révélation ; elles n'entrent dans aucune équation économique
+# ni d'opinion. Elles sont les mêmes pour toutes les écoles : aucune école n'a de seuil ni de métrique propre.
+#
+# Ensemble S des paramètres déplacés par au moins une école (params/registre/macro.yaml, champs `ecoles:`) :
+# λ_C, χ_W, λ_W, λ_P, ε_bas, ε_haut. Position u_j = 2 F_j(θ*_j) − 1, F_j fonction de répartition marginale de la
+# loi de tirage effective. La matrice C de params/ecoles/ n'existe pas (C = I). La loi effective n'est pourtant pas
+# « sans condition » : la condition R1 de TRA-001 (tirage conditionné ε_bas ≥ ε_haut, rejet de 1,7 % des paires,
+# validation/preenregistrement/C1-recalage-et-tirages.md, § 3) lie ε_bas et ε_haut. Σ_u n'est donc pas
+# exactement I/3 : la covariance de ces deux positions est estimée ci-dessous ; toutes les autres covariances sont
+# nulles (tirages indépendants) et toutes les variances valent 1/3 (u uniforme sous sa loi marginale).
+# Si le moteur tire sans la condition R1, la covariance vaut 0 et Σ_u = I/3 : la valeur ci-dessous suppose R1
+# appliquée, et F_j doit alors être la marginale conditionnelle (pas la loi triangulaire du registre).
+- id: jeu.revelation.ecole.seuil
+  libelle: Seuil commun s du score z d'une école au-delà duquel la révélation nomme l'école la plus proche
+  unite: sans_dimension
+  centrale: 1.0
+  basse: 1.0
+  haute: 1.0
+  distribution: fixe
+  domaine_validite: >-
+    Score z_e de MAC-001 (R-M2, point 4), de moyenne nulle et de variance 1 sous la loi de tirage ; une seule
+    valeur pour toutes les écoles ; s > 0
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  mecanismes:
+  - MAC-001
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    Proposé à 1 par eco-macro (MAC-001, R-M2, point 5). Avec l'approximation normale, chaque libellé d'école
+    (keynésienne, offre) sort dans environ 15 % des mondes tirés, et le libellé central dans le reste. Les fréquences
+    mesurées sur 100 000 mondes à graine fixe sont publiées par le rapport de validation ; un écart de plus d'un
+    point entre les deux écoles va en diagnostic à neutralite et econometre, sans réglage des préréglages.
+    Explication pour « Pourquoi ce chiffre ? » : la révélation ne nomme une école que si le monde tiré s'écarte du
+    centre dans sa direction d'au moins un écart-type de son score.
+- id: jeu.revelation.ecole.covariance_u_eps_bas_eps_haut
+  libelle: Covariance des positions u de ε_bas et ε_haut sous le tirage conditionné ε_bas ≥ ε_haut (terme hors diagonale de Σ_u)
+  unite: sans_dimension
+  centrale: 0.0123
+  basse: 0.0123
+  haute: 0.0123
+  distribution: fixe
+  domaine_validite: >-
+    Fourchettes du registre de travail.cout.elasticite_emploi_bas_salaires (0,30 ; 0,68 ; 1,00) et
+    travail.cout.elasticite_emploi_hauts_salaires (0,15 ; 0,33 ; 0,50), lois triangulaires, condition R1 de
+    TRA-001, C = I. À réestimer si l'une de ces fourchettes, la condition ou C change.
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  mecanismes:
+  - MAC-001
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    Donnée dérivée du registre, pas une valeur publiée. Estimation une fois (MAC-001, R-M2, point 4) : 100 000
+    paires acceptées, générateur numpy default_rng(20261215), lois triangulaires du registre, rejet des paires
+    ε_bas < ε_haut (taux d'acceptation 0,983 sur 1 000 000 de paires) ; u_j = 2 F_j − 1 avec F_j la répartition
+    empirique de chaque marginale conditionnelle (rangs). Variances 0,33334 et 0,33334 (1/3 attendu) ;
+    covariance 0,01232, corrélation 0,037. Écart d'échantillonnage de l'ordre de 0,001 (trois autres graines :
+    0,0125 ; 0,0119 ; 0,0128). Avec cette valeur, Σ_u = I/3 sauf ce terme, et z_e garde une variance de 1.

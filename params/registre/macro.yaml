@@ -7,6 +7,15 @@
 # « Dérivé » : coefficient d'une équation réduite choisi pour reproduire un tableau d'élasticités publié du modèle
 # complet (calcul dans MAC-001, section « Calage des vitesses ») ; statut hypothese_de_jeu quand seul ce calage le
 # fixe. Aucun paramètre n'est propre à un sens de variation : les mêmes valeurs servent à la hausse et à la baisse.
+# Préréglages d'école (champs `ecoles:`), règle commune R-M1 (MAC-001, « Lecture selon les écoles » ; revue de
+# neutralité J1-N9) : une école ne déplace que les paramètres sur lesquels porte sa thèse publiée, avec une source
+# par paramètre (texte ouvert, inscrit à sources/registre.yaml, localisé) ; tous les autres restent à la centrale.
+# Le préréglage place le paramètre au bord (basse ou haute) de sa fourchette, qui garde ses propres sources ; la
+# valeur ne change pas. Les champs ci-dessous portent exactement la table de MAC-001 : keynésienne sur λ_C (haute),
+# χ_W et λ_W (basses), ε_bas et ε_haut (basses) ; offre sur χ_W, λ_W, λ_P et ε_bas (hautes). χ_C, λ_M, σ_M (lecture
+# keynésienne), σ_X et ε_haut (lecture de l'offre) n'ont pas de préréglage, faute de thèse ouverte. Les entrées
+# `nouvelle_synthese: centrale` ne déplacent rien. Aligné le 2026-12-15 (econometre, J1-C1-R3), sans changer de
+# valeur. Classement de « l'école du monde » (R-M2) : seuil et covariance dans params/jeu/revelation.yaml.
 # Champs question_etude et localisation_c2 (A4b, point 23) : absents du schéma à cette date, donnés dans les fiches
 # (sections « Questions d'étude ») et à reporter ici quand data-engineer les aura ajoutés au schéma.
 
@@ -64,7 +73,6 @@
   statut: a_verifier
   nature: monde
   ecoles:
-    keynesienne: haute
     nouvelle_synthese: centrale
   sources:
   - id: insee-g2017-04-mesange
@@ -306,7 +314,6 @@
   statut: a_verifier
   nature: monde
   ecoles:
-    offre: haute
     nouvelle_synthese: centrale
   sources:
   - id: insee-g2017-04-mesange
@@ -622,7 +629,6 @@
   statut: a_verifier
   nature: monde
   ecoles:
-    offre: haute
     keynesienne: basse
   sources:
   - id: insee-g2017-04-mesange

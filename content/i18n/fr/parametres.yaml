@@ -278,6 +278,11 @@ parametres:
       session_ordinaire: Places pour les textes ordinaires en navette en même temps pendant la session ordinaire
         (octobre à juin)
       texte_budgetaire: Place réservée au texte budgétaire, hors des places ordinaires, du dépôt à l'adoption
+    revelation:
+      ecole:
+        covariance_u_eps_bas_eps_haut: Covariance des positions u de ε_bas et ε_haut sous le tirage conditionné
+          ε_bas ≥ ε_haut (terme hors diagonale de Σ_u)
+        seuil: Seuil commun s du score z d'une école au-delà duquel la révélation nomme l'école la plus proche
   logement:
     aides:
       capture_loyers: Part des aides au logement capturée par les loyers
