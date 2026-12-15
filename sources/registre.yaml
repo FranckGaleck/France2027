@@ -1902,15 +1902,21 @@
   titre: Taux d'intérêt à long terme harmonisés (critère de convergence), France et Allemagne, moyennes mensuelles (série IRS de la BCE)
   url: https://data-api.ecb.europa.eu/service/data/IRS/M.FR.L.L40.CI.0000.EUR.N.Z?startPeriod=2023-01&format=csvdata
   type: donnees
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
   note: >-
-    Téléchargé par eco-macro le 2026-12-14 ; série allemande à la même adresse avec DE à la place de FR. SHA-256 du
-    fichier FR 90b4afe8d32b69f492923f6e123c90deeca327a423102b4faca85f324136f35f, du fichier DE
-    811c0389c6c1c77d59b908b2d822a35b272530f72868c1bf31327572cfc315a9 (les séries sont révisables). Écarts FR − DE
-    en points de base : mai 2024 51, juin 2024 67, novembre 2024 78, décembre 2024 83, janvier 2025 84, août 2025
-    75, septembre 2025 82, novembre 2025 78, janvier 2026 72, octobre 2026 147, novembre 2026 152. Licence : mêmes
+    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : séries IRS M.FR et M.DE (L40, CI, 10 ans,
+    critère de convergence) rechargées depuis 2009-01 ; elles contiennent la fenêtre de cette entrée. Écarts FR − DE
+    recalculés, tous identiques aux relevés, en points de base : mai 2024 51 ; juin 2024 67 ; novembre 2024 78 ;
+    décembre 2024 83 ; janvier 2025 84 ; août 2025 75 ; septembre 2025 82 ; novembre 2025 78 ; janvier 2026 72 ;
+    octobre 2026 147 ; novembre 2026 152. Doublon de bce-irs-taux-longs-fr-de-2009 (mêmes séries, fenêtre plus
+    courte) : fusion proposée. — Note d'origine : Téléchargé par eco-macro le 2026-12-14 ; série allemande à la même
+    adresse avec DE à la place de FR. SHA-256 du fichier FR
+    90b4afe8d32b69f492923f6e123c90deeca327a423102b4faca85f324136f35f, du fichier DE
+    811c0389c6c1c77d59b908b2d822a35b272530f72868c1bf31327572cfc315a9 (les séries sont révisables). Écarts FR − DE en
+    points de base : mai 2024 51, juin 2024 67, novembre 2024 78, décembre 2024 83, janvier 2025 84, août 2025 75,
+    septembre 2025 82, novembre 2025 78, janvier 2026 72, octobre 2026 147, novembre 2026 152. Licence : mêmes
     conditions que bce-taux-directeurs. Cité par MAC-001 (proposition de prime de risque pour FIN-001).
   auteurs: Banque centrale européenne
   annee: 2026
@@ -1919,12 +1925,20 @@
   url: https://www.insee.fr/fr/statistiques/2381408
   type: donnees
   licence: Licence Ouverte Etalab 2.0
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14), page lue par l''outil de lecture web : tableau « Impôts », en Md€, paru le 28/08/2026 ; 2024 en données semi-définitives.
-    Valeurs 2024 relevées : TVA 207,8 ; accises sur les produits énergétiques (TICPE) 30,2 ; CSG 153,1 (hors CSG sur les jeux) ; CRDS 9,1 ; IRPP avant crédits 96,0 ; IS avant crédits 68,0.
-    Sert aux recettes observées de l''année de base des fiches FIS-002 à FIS-005. À ouvrir par verificateur-sources (valeurs et date de parution).'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : page HTML rechargée et lue directement, parue
+    le 28/08/2026. Tableau « Impôts » en Md€, colonnes 2020 à 2025, 2024 semi-définitif. Valeurs 2024 : TVA 207,8 ;
+    TICPE 30,2 ; CSG 153,1 (note 1 : hors CSG sur les jeux) ; CRDS 9,1 ; IRPP avant crédits 96,0 ; IS avant crédits
+    68,0. Le tableau affiché couvre 2020-2025 ; la série longue est dans le classeur xlsx de la page, non ouvert.
+    Mêmes valeurs, arrondies, que insee-impots-categorie-2025 (t_3217). — Note d'origine : Proposée par
+    eco-fiscalite (tâche J1-C2a, 2026-12-14), page lue par l'outil de lecture web : tableau « Impôts », en Md€, paru
+    le 28/08/2026 ; 2024 en données semi-définitives. Valeurs 2024 relevées : TVA 207,8 ; accises sur les produits
+    énergétiques (TICPE) 30,2 ; CSG 153,1 (hors CSG sur les jeux) ; CRDS 9,1 ; IRPP avant crédits 96,0 ; IS avant
+    crédits 68,0. Sert aux recettes observées de l'année de base des fiches FIS-002 à FIS-005. À ouvrir par
+    verificateur-sources (valeurs et date de parution).
   auteurs: Insee
   annee: 2026
 - id: repss-financement-placss-2024
@@ -2007,13 +2021,26 @@
   titre: 'Inspection générale des finances, rapport n° 2025-E-067-03, « Dynamique des recettes de TVA et écarts de prévision », janvier 2026'
   url: https://www.vie-publique.fr/files/rapport/pdf/302096.pdf
   type: rapport
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14), PDF téléchargé et lu (SHA-256 a92dc400a02f140128ec722cf6d45af0d94234d006080037a6bcbbc18fe9c035). Pagination imprimée = page du PDF − 4.
-    p. 1 (PDF 5) : recettes nettes de TVA 207,8 Md€ en 2024 en comptabilité nationale. p. 7 (PDF 11), graphique 7 (repris du Trésor-Éco n° 371) : TVA nette théorique 2022 = 212,3 Md€, dont ménages
-    138,1 (65 % ; consommation finale 119,2, investissement 18,9), entreprises 41,1 (19 %), administrations publiques 30,0 (14 %), associations 3,1 (1 %). Encadré 1 (p. 7) : le modèle de la DG Trésor
-    sert à chiffrer le rendement du point de TVA (valeur non reprise dans le rapport).'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : PDF rechargé, SHA-256 identique à celui
+    d'eco-fiscalite, 37 pages, page imprimée = page du PDF − 4. P. 1 : recettes nettes de TVA de 207,8 Md€ en 2024
+    en comptabilité nationale ; affectation en 2024 : État 97 Md€ (sur 326 Md€ de recettes fiscales nettes, en
+    exécution), ASSO 58, collectivités 52, audiovisuel public 4, soit 211 Md€ au total. P. 7, graphique 7 (source :
+    Trésor-Éco n° 371), ventilation de la TVA nette théorique en 2022 : 212,3 Md€, dont ménages 138,1 (consommation
+    finale 119,2, investissement 18,9), entreprises 41,1, administrations publiques 30,0, associations 3,1. Encadré
+    1 : le modèle de la DG Trésor sert à chiffrer le rendement du point, sans valeur donnée. Contexte : les parts
+    d'affectation (97 + 4) / 211 = 0,479 et 58 / 211 = 0,275 se rapportent à un total budgétaire de 211 Md€, pas aux
+    207,8 Md€ de la comptabilité nationale ; c'est cohérent pour une part, à condition de le dire. La ventilation
+    par payeur est celle de 2022. — Note d'origine : Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14), PDF
+    téléchargé et lu (SHA-256 a92dc400a02f140128ec722cf6d45af0d94234d006080037a6bcbbc18fe9c035). Pagination imprimée
+    = page du PDF − 4. p. 1 (PDF 5) : recettes nettes de TVA 207,8 Md€ en 2024 en comptabilité nationale. p. 7 (PDF
+    11), graphique 7 (repris du Trésor-Éco n° 371) : TVA nette théorique 2022 = 212,3 Md€, dont ménages 138,1 (65 %
+    ; consommation finale 119,2, investissement 18,9), entreprises 41,1 (19 %), administrations publiques 30,0 (14
+    %), associations 3,1 (1 %). Encadré 1 (p. 7) : le modèle de la DG Trésor sert à chiffrer le rendement du point
+    de TVA (valeur non reprise dans le rapport).
   auteurs: Lefevre, Saleille, Bennaceur, Feuillade, Videira, Charlet (IGF)
   annee: 2026
 - id: tresor-eco-371-tva-2025
@@ -2207,18 +2234,34 @@
   url: https://www.insee.fr/fr/statistiques/8988845
   type: donnees
   licence: Licence Ouverte Etalab 2.0
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Proposée par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), classeurs téléchargés et lus (paru le 28/08/2026 ; 2024 semi-définitif, 2025 provisoire). En Md€.
-    t_3201_fr.xlsx (SHA-256 487d4299a5bac8d616000952fd012a0eb6d251a3586508165fc37d64a73a397a), APU consolidées, 2024 puis 2025 : total des dépenses 1 672,6 ; 1 714,1 ; rémunérations (D1)
-    363,0 ; 370,0 ; consommation intermédiaire (P2) 162,4 ; 163,5 ; transferts sociaux en nature marchands (D632) 183,7 ; 190,1 ; prestations sociales en espèces (D62) 563,7 ; 580,9 ;
-    subventions (D3) 57,5 ; 56,5 ; autres transferts courants (D7 hors D73) 93,5 ; 94,0 ; transferts en capital (D9p) 42,1 ; 41,5 ; FBCF (P51g) 127,5 ; 132,2 ; autres acquisitions
-    d''actifs non financiers 5,0 ; 5,5 ; intérêts (D41) 60,1 ; 65,7 ; autres impôts sur la production (D29) 13,7 ; 13,9 ; total des recettes 1 503,5 ; 1 562,5 ; besoin de financement
-    (B9NF) −169,1 ; −151,6. t_3203_fr.xlsx (SHA-256 3ecbd58498ac7ae6db91af4d357fc46579c5dec2ace46b26270442df0e951708), État : B9NF −151,1 ; −128,1 ; intérêts 45,8 ; 52,5.
-    t_3212_fr.xlsx (SHA-256 6d384593ca748741641802a9a0c4c39be8db49432d8726cc16a5f58f14fea9db), ASSO : B9NF +1,1 ; −5,8 ; intérêts 6,0 ; 5,7. t_3205_fr.xlsx (SHA-256
-    8a9f601ebfe07b23300b5b0eb4fa6d1a35e7a8690ca69dcb1b935384fd15e1df), APUL : B9NF −17,8 ; −15,6 ; intérêts 7,4 ; 6,7. t_3215_fr.xlsx (SHA-256
-    e797d519dd7a7e1a226f56bb79d8102d02f9aa3171eb7ceb53f573946396154a) : dépenses et recettes par sous-secteur, non consolidées entre sous-secteurs. Sert aux comptes de départ de FIN-001.'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : page parue le 28/08/2026. Classeurs t_3201,
+    t_3203, t_3205, t_3212 et t_3215 rechargés, SHA-256 identiques à ceux d'eco-fiscalite. Toutes les valeurs 2024
+    et 2025 de t_3201 retrouvées (Md€) : total des dépenses 1 672,6 et 1 714,1 ; D1 363,0 et 370,0 ; P2 162,4 et
+    163,5 ; D632 183,7 et 190,1 ; D62 563,7 et 580,9 ; D3 57,5 et 56,5 ; D7 hors D73 93,5 et 94,0 ; D9p 42,1 et 41,5
+    ; P51g 127,5 et 132,2 ; autres acquisitions 5,0 et 5,5 ; D41 60,1 et 65,7 ; D29 13,7 et 13,9 ; D4 hors D41 0,084
+    et 0,089 ; D5 0,172 et 0,159 ; total des recettes 1 503,5 et 1 562,5 ; B9NF −169,1 et −151,6. Sous-secteurs
+    (B9NF ; intérêts) : État −151,1 et −128,1 ; 45,8 et 52,5. APUL −17,8 et −15,6 ; 7,4 et 6,7. ASSO +1,1 et −5,8 ;
+    6,0 et 5,7. Contexte : 2024 semi-définitif, 2025 provisoire, base 2020. Les intérêts D41 incluent la correction
+    SIFIM : hors SIFIM (D41G), ils valent 58,1 et 64,7 Md€. — Note d'origine : Proposée par eco-fiscalite (tâche
+    J1-C1, C1-2, 2026-12-14), classeurs téléchargés et lus (paru le 28/08/2026 ; 2024 semi-définitif, 2025
+    provisoire). En Md€. t_3201_fr.xlsx (SHA-256 487d4299a5bac8d616000952fd012a0eb6d251a3586508165fc37d64a73a397a),
+    APU consolidées, 2024 puis 2025 : total des dépenses 1 672,6 ; 1 714,1 ; rémunérations (D1) 363,0 ; 370,0 ;
+    consommation intermédiaire (P2) 162,4 ; 163,5 ; transferts sociaux en nature marchands (D632) 183,7 ; 190,1 ;
+    prestations sociales en espèces (D62) 563,7 ; 580,9 ; subventions (D3) 57,5 ; 56,5 ; autres transferts courants
+    (D7 hors D73) 93,5 ; 94,0 ; transferts en capital (D9p) 42,1 ; 41,5 ; FBCF (P51g) 127,5 ; 132,2 ; autres
+    acquisitions d'actifs non financiers 5,0 ; 5,5 ; intérêts (D41) 60,1 ; 65,7 ; autres impôts sur la production
+    (D29) 13,7 ; 13,9 ; total des recettes 1 503,5 ; 1 562,5 ; besoin de financement (B9NF) −169,1 ; −151,6.
+    t_3203_fr.xlsx (SHA-256 3ecbd58498ac7ae6db91af4d357fc46579c5dec2ace46b26270442df0e951708), État : B9NF −151,1 ;
+    −128,1 ; intérêts 45,8 ; 52,5. t_3212_fr.xlsx (SHA-256
+    6d384593ca748741641802a9a0c4c39be8db49432d8726cc16a5f58f14fea9db), ASSO : B9NF +1,1 ; −5,8 ; intérêts 6,0 ; 5,7.
+    t_3205_fr.xlsx (SHA-256 8a9f601ebfe07b23300b5b0eb4fa6d1a35e7a8690ca69dcb1b935384fd15e1df), APUL : B9NF −17,8 ;
+    −15,6 ; intérêts 7,4 ; 6,7. t_3215_fr.xlsx (SHA-256
+    e797d519dd7a7e1a226f56bb79d8102d02f9aa3171eb7ceb53f573946396154a) : dépenses et recettes par sous-secteur, non
+    consolidées entre sous-secteurs. Sert aux comptes de départ de FIN-001.
   auteurs: Insee
   annee: 2026
 - id: insee-impots-categorie-2025
@@ -2226,12 +2269,22 @@
   url: https://www.insee.fr/fr/statistiques/fichier/8988845/t_3217_fr.xlsx
   type: donnees
   licence: Licence Ouverte Etalab 2.0
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Proposée par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), classeur téléchargé et lu (SHA-256 589b94cf953d0fdb6e07b123dcadfd11b831e866096ec0cfb0911d62ae432790). En Md€, 2024 puis 2025 :
-    TVA (D211) 207,75 ; 208,82 ; TICPE 30,19 ; 30,46 ; accise sur le gaz naturel 3,18 ; 3,40 ; CSG 153,15 ; 156,58 ; IRPP avant crédits 96,02 ; 103,63 ; IS avant crédits 67,95 ; 69,47 ;
-    cotisations sociales effectives 432,39 ; 446,33 ; prélèvements obligatoires 1 254,02 ; 1 305,07 (42,72 % et 43,63 % du PIB). Sert au contrôle des recettes de départ de FIN-001.'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : classeur t_3217 rechargé, SHA-256 identique à
+    celui d'eco-fiscalite. Valeurs 2024 et 2025 retrouvées (Md€) : TVA (D211) 207,753 et 208,821 ; TICPE 30,188 et
+    30,457 ; TICGN 3,179 et 3,395 ; CSG 153,148 et 156,583 ; IRPP avant crédits 96,018 et 103,626 ; IS avant crédits
+    67,955 et 69,473 ; cotisations sociales effectives 432,389 et 446,329 ; prélèvements obligatoires 1 254,024 et 1
+    305,067, soit 42,72 % et 43,63 % du PIB. Note (**) du tableau : la CSG et la CRDS sur les jeux sont classées
+    dans les impôts sur les produits, pas dans la ligne CSG. — Note d'origine : Proposée par eco-fiscalite (tâche
+    J1-C1, C1-2, 2026-12-14), classeur téléchargé et lu (SHA-256
+    589b94cf953d0fdb6e07b123dcadfd11b831e866096ec0cfb0911d62ae432790). En Md€, 2024 puis 2025 : TVA (D211) 207,75 ;
+    208,82 ; TICPE 30,19 ; 30,46 ; accise sur le gaz naturel 3,18 ; 3,40 ; CSG 153,15 ; 156,58 ; IRPP avant crédits
+    96,02 ; 103,63 ; IS avant crédits 67,95 ; 69,47 ; cotisations sociales effectives 432,39 ; 446,33 ; prélèvements
+    obligatoires 1 254,02 ; 1 305,07 (42,72 % et 43,63 % du PIB). Sert au contrôle des recettes de départ de
+    FIN-001.
   auteurs: Insee
   annee: 2026
 - id: insee-depenses-fonction-2025
@@ -2239,12 +2292,22 @@
   url: https://www.insee.fr/fr/statistiques/8988847
   type: donnees
   licence: Licence Ouverte Etalab 2.0
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Proposée par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), classeur t_3301_fr.xlsx téléchargé et lu (SHA-256 85d7904d60819cc582ec7bae8c78c84a7a2047ab640401e799b40734077a6fcd). En Md€,
-    lignes « Prestations sociales autres que transferts sociaux en nature (D62) », 2024 puis 2025 : total 563,7 ; 580,9 ; fonction 10.2 Vieillesse 362,4 ; 374,7 ; fonction 10.3 Survivants
-    40,3 ; 41,1 ; fonction 10.5 Chômage 40,9 ; 40,8. Sert à séparer les pensions (10.2 + 10.3) et les allocations chômage (10.5) des autres transferts aux actifs dans la dépense typée de FIN-001.'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : page parue le 03/12/2026 ; classeur t_3301
+    rechargé (créé le 2026-11-30), SHA-256 identique à celui d'eco-fiscalite. Lignes D62, 2024 et 2025 (Md€) : total
+    563,685 et 580,881 ; GF1002 Vieillesse 362,365 et 374,731 ; GF1003 Survivants 40,256 et 41,135 ; GF1005 Chômage
+    40,916 et 40,789. Les autres fonctions de D62 sont aussi lisibles (GF10 557,552 et 574,981 ; GF1001 maladie et
+    invalidité 51,363 et 55,970 ; GF1004 famille 34,388 et 34,533 ; GF1007 exclusion 27,406 et 26,897). Contexte :
+    base 2020, classification COFOG. — Note d'origine : Proposée par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14),
+    classeur t_3301_fr.xlsx téléchargé et lu (SHA-256
+    85d7904d60819cc582ec7bae8c78c84a7a2047ab640401e799b40734077a6fcd). En Md€, lignes « Prestations sociales autres
+    que transferts sociaux en nature (D62) », 2024 puis 2025 : total 563,7 ; 580,9 ; fonction 10.2 Vieillesse 362,4
+    ; 374,7 ; fonction 10.3 Survivants 40,3 ; 41,1 ; fonction 10.5 Chômage 40,9 ; 40,8. Sert à séparer les pensions
+    (10.2 + 10.3) et les allocations chômage (10.5) des autres transferts aux actifs dans la dépense typée de
+    FIN-001.
   auteurs: Insee
   annee: 2026
 - id: insee-dette-maastricht-sous-secteur
@@ -2252,12 +2315,20 @@
   url: https://www.insee.fr/fr/statistiques/2830192
   type: donnees
   licence: Licence Ouverte Etalab 2.0
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Proposée par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), page lue par l''outil de lecture web (paru le 28/08/2026). En Md€, fin 2023 ; 2024 (sd) ; 2025 (p) : État 2 516,2 ;
-    2 686,5 ; 2 822,7 ; ODAC 73,0 ; 69,6 ; 69,0 ; APUL 248,5 ; 262,6 ; 275,7 ; ASSO 265,5 ; 287,4 ; 292,6 ; ensemble 3 103,2 ; 3 306,1 ; 3 460,1, soit 109,5 ; 112,6 ; 115,7 % du PIB.
-    Sert à la dette de départ et au taux apparent de FIN-001.'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : page HTML rechargée et lue directement (texte
+    de la page, sans outil de résumé), parue le 28/08/2026. Valeurs fin 2023, 2024 (sd) et 2025 (p), en Md€ : État 2
+    516,2 ; 2 686,5 ; 2 822,7. ODAC 73,0 ; 69,6 ; 69,0. APUL 248,5 ; 262,6 ; 275,7. ASSO 265,5 ; 287,4 ; 292,6.
+    Ensemble 3 103,2 ; 3 306,1 ; 3 460,1, soit 109,5 ; 112,6 ; 115,7 % du PIB. Note de la page : dette au 31
+    décembre, au sens du règlement européen, en valeur nominale et consolidée. Même concept que
+    insee-bdm-dette-trim-apu-2020 (série trimestrielle) : sources complémentaires, pas un doublon (voir le rapport
+    J1-VS4). — Note d'origine : Proposée par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), page lue par l'outil de
+    lecture web (paru le 28/08/2026). En Md€, fin 2023 ; 2024 (sd) ; 2025 (p) : État 2 516,2 ; 2 686,5 ; 2 822,7 ;
+    ODAC 73,0 ; 69,6 ; 69,0 ; APUL 248,5 ; 262,6 ; 275,7 ; ASSO 265,5 ; 287,4 ; 292,6 ; ensemble 3 103,2 ; 3 306,1 ;
+    3 460,1, soit 109,5 ; 112,6 ; 115,7 % du PIB. Sert à la dette de départ et au taux apparent de FIN-001.
   auteurs: Insee
   annee: 2026
 - id: imf-wp-10-184-baldacci-kumar
@@ -2299,9 +2370,19 @@
   statut: a_verifier
   verifie_par: null
   verifie_le: null
-  note: 'Proposée par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14). Non ouverte : le site renvoie HTTP 403 aux agents (non contourné). Valeurs lues dans l''extrait du moteur de recherche
-    seulement, à relever par un humain avec la page : durée de vie moyenne de la dette négociable de l''État = 8 ans et 168 jours fin 2023, 8 ans et 172 jours fin 2024, 8 ans et 184 jours
-    fin 2025 ; encours de la dette négociable fin 2025 = 2 737 Md€. Sert à fin.dette.maturite_moyenne (FIN-001).'
+  note: >-
+    Non ouverte par verificateur-sources le 2026-12-15 (tâche J1-VS4) : le site de l'AFT refuse les agents, et rien
+    n'a été contourné. Statut maintenu à a_verifier. À RELEVER PAR UN HUMAIN dans le bulletin mensuel n° 434
+    (juillet 2026) : (1) que le numéro 434 correspond bien à juillet 2026 et que l'URL est la bonne ; (2) la durée
+    de vie moyenne de la dette négociable de l'État fin 2023, fin 2024 et fin 2025 (relevés de seconde main : 8 ans
+    et 168 jours, 8 ans et 172 jours, 8 ans et 184 jours), avec la page et le tableau ; (3) l'encours de la dette
+    négociable fin 2025 (2 737 Md€ de seconde main) ; (4) la date de référence du tableau (fin de mois ou fin
+    d'année). Sert à fin.dette.maturite_moyenne (8,0 à 9,0 ans, centrale 8,5). — Note d'origine : Proposée par
+    eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14). Non ouverte : le site renvoie HTTP 403 aux agents (non
+    contourné). Valeurs lues dans l'extrait du moteur de recherche seulement, à relever par un humain avec la page :
+    durée de vie moyenne de la dette négociable de l'État = 8 ans et 168 jours fin 2023, 8 ans et 172 jours fin
+    2024, 8 ans et 184 jours fin 2025 ; encours de la dette négociable fin 2025 = 2 737 Md€. Sert à
+    fin.dette.maturite_moyenne (FIN-001).
   auteurs: Agence France Trésor
   annee: 2026
 - id: an-rapport-information-2172-2014
@@ -2529,17 +2610,21 @@
   url: https://bdm.insee.fr/series/sdmx/data/DETTE-TRIM-APU-2020?startPeriod=2009
   type: donnees
   licence: Licence Ouverte 2.0 (conditions générales de l'Insee, https://www.insee.fr/fr/information/2008466), à confirmer par conformite pour le service SDMX de la BDM
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
   auteurs: Insee
   annee: 2026
   note: >-
-    Fichier du pipeline (source insee_bdm) dette_apu.xml, téléchargé le 2026-12-14 par data-engineer (tâche J1-C1-3),
-    144 309 octets, empreinte du contenu 9edb26f84a359f083350fdeb38c918460482668986df9e7c273b6051eb921362. Dernier
-    trimestre publié : 2026T2. Relevés : dette de Maastricht des APU 3 595,5 Md€ (idbank 010777616), 119,0 % du PIB
-    (010777608) ; État 2 942,1 ; ODAC 69,2 ; APUL 274,9 ; ASSO 309,4 Md€. 2012T4 : 1 915,8 Md€, 91,7 % du PIB. À vérifier
-    par verificateur-sources.
+    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : flux SDMX rechargé (144 309 octets, même
+    taille), dernier trimestre 2026-Q2. Valeurs 2026-Q2 : idbank 010777616, Ensemble, 3 595,5 Md€ ; idbank
+    010777608, en point de PIB, 119,0 ; État 2 942,1 ; ODAC 69,2 ; APUL 274,9 ; ASSO 309,4 Md€. 2012-Q4 : 1 915,8
+    Md€ et 91,7 % du PIB. Les séries sont révisables : seule l'empreinte du contenu notée par data-engineer
+    identifie la version. — Note d'origine : Fichier du pipeline (source insee_bdm) dette_apu.xml, téléchargé le
+    2026-12-14 par data-engineer (tâche J1-C1-3), 144 309 octets, empreinte du contenu
+    9edb26f84a359f083350fdeb38c918460482668986df9e7c273b6051eb921362. Dernier trimestre publié : 2026T2. Relevés :
+    dette de Maastricht des APU 3 595,5 Md€ (idbank 010777616), 119,0 % du PIB (010777608) ; État 2 942,1 ; ODAC
+    69,2 ; APUL 274,9 ; ASSO 309,4 Md€. 2012T4 : 1 915,8 Md€, 91,7 % du PIB. À vérifier par verificateur-sources.
 - id: insee-bdm-emploi-chomage-ipc
   titre: Emploi salarié trimestriel par région et branche (flux TCRED-EMPLOI-SALARIE-TRIM), taux de chômage au sens du BIT (idbank 001688527) et indice des prix à la consommation base 2025 (idbank 011814630), BDM de l'Insee
   url: https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/001688527+011814630
@@ -2618,16 +2703,21 @@
   url: https://data-api.ecb.europa.eu/service/data/IRS/M.FR.L.L40.CI.0000.EUR.N.Z?startPeriod=2009-01&format=csvdata
   type: donnees
   licence: 'Copyright BCE ; réutilisation libre sous 4 conditions (https://www.ecb.europa.eu/services/disclaimer/html/index.en.html) : citer la BCE comme source, reproduire fidèlement, indiquer toute modification, pas de cadrage. Pas la Licence Ouverte. À confirmer par conformite pour les données du portail.'
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
   auteurs: Banque centrale européenne
   annee: 2026
   note: >-
-    Fichiers du pipeline (source bce_irs), téléchargés le 2026-12-14 par data-engineer (tâche J1-C1-3) : irs_FR.csv
-    (adresse ci-dessus, 77 524 octets, sha256 aab853b4ed744c314e6d90902a16cd2b2809579959b803d86ba1b3c08895eee5) et
-    irs_DE.csv (même adresse avec DE, 77 835 octets, sha256
-    ed369331e198791b4a85ab266f538e172b70b0a9a90beaeb4b5197294c40e117). Mêmes séries que bce-irs-taux-long-terme-fr-de
-    (eco-macro, fenêtre depuis 2023) sur une fenêtre plus longue. Relevés : novembre 2026, France 4,81 %, Allemagne
-    3,293 % ; 2026T3 (moyenne des trois mois) : écart de 0,854 point. Transformation : moyenne trimestrielle et
-    conversion en part. À vérifier par verificateur-sources ; conditions de réutilisation à confirmer par conformite.
+    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : irs_FR.csv et irs_DE.csv rechargés, SHA-256
+    identiques à ceux de data-engineer (aab853b4… et ed369331…). Dernier mois 2026-11 : France 4,81 %, Allemagne
+    3,293 %. La moyenne de l'écart sur juillet, août et septembre 2026 vaut 0,854 point, conforme au relevé. Libellé
+    de la série : Long-term interest rate for convergence purposes. Licence : conditions de la BCE, comme
+    bce-taux-directeurs. Doublon de bce-irs-taux-long-terme-fr-de : fusion proposée. — Note d'origine : Fichiers du
+    pipeline (source bce_irs), téléchargés le 2026-12-14 par data-engineer (tâche J1-C1-3) : irs_FR.csv (adresse
+    ci-dessus, 77 524 octets, sha256 aab853b4ed744c314e6d90902a16cd2b2809579959b803d86ba1b3c08895eee5) et irs_DE.csv
+    (même adresse avec DE, 77 835 octets, sha256 ed369331e198791b4a85ab266f538e172b70b0a9a90beaeb4b5197294c40e117).
+    Mêmes séries que bce-irs-taux-long-terme-fr-de (eco-macro, fenêtre depuis 2023) sur une fenêtre plus longue.
+    Relevés : novembre 2026, France 4,81 %, Allemagne 3,293 % ; 2026T3 (moyenne des trois mois) : écart de 0,854
+    point. Transformation : moyenne trimestrielle et conversion en part. À vérifier par verificateur-sources ;
+    conditions de réutilisation à confirmer par conformite.
