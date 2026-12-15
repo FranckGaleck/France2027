@@ -184,3 +184,56 @@ bandeaux, crédit CICE à 0 en 2024) et les ajouter à `parametres:` de la fiche
   RDT-TVA-NORMAL échoueront : décisions à prendre avant C1-4 plutôt qu'après.
 - Champ de contrainte entre paramètres (tirage conditionné) : besoin envers devops et architecte.
 - Doublons de sources à résoudre : `insee-g2017-04-mesange` / `mesange-2017` ; `repss-…` / `dss-repss-…`.
+
+## 10. Suites de la vérification des sources J1-VS4 (2026-12-15, tâche J1-C1-R3)
+
+### 10.1 Règle des statuts appliquée au registre
+
+- `source` : centrale et bornes lues aux pages vérifiées (ou fourchette nulle, loi fixe). Une moyenne de deux valeurs
+  lues compte comme lue (`macro.salaires.indexation_prix_impact`). La normalisation à 1 des facteurs de volume compte
+  aussi comme lue, la source portant le montant de référence.
+- `hypothese_de_jeu` : centrale fixée par le seul calage (convention de l'en-tête de `macro.yaml`), ou bornes de jeu,
+  ou transposition non sourcée. C'est le cas de `λ_C`, `χ_C`, `λ_N`, `λ_X`, `λ_M`, du choc de productivité, des deux
+  `ε`, de `β_d` et de la part des ménages dans l'assiette carbone. La centrale reste citée à sa page dans la note.
+- `macro.prix.repercussion_taxes_produits` : `source`, étiqueté « convention comptable de Mésange » dans le libellé
+  et la note.
+
+### 10.2 Baldacci et Kumar, p. 17
+
+Les +14 et +6 points de base sont en p. 17. Ils portent sur le **niveau** des taux à 10 ans quand le déficit initial
+dépasse 2 % du PIB et la dette initiale 60 %. Ce ne sont pas des écarts avec l'Allemagne. Effets :
+- valeurs de `β_d` et `β_s` : aucun ;
+- lecture : toutes les grandeurs de la source sont des niveaux d'un panel avec émergents. Le facteur de
+  transposition de 1 vers l'écart OAT-Bund est donc une hypothèse pour `β_d` comme pour `β_s`. `β_d` passe en
+  `hypothese_de_jeu`, centrale 3 pb dans la fourchette publiée (3 à 5, p. 16) ;
+- règle conditionnelle du § 3 : la vérification n'établit pas que le coefficient du déficit (p. 13, tableau 2,
+  colonne 1) et l'élasticité à la dette (p. 16-17) viennent d'une même spécification. La colonne 1 contrôle la dette
+  **initiale**, pas la variation de dette d'où vient `β_d`. Le mode reste 0,05. La p. 17 (2 à 4 pb par point de dette
+  « par cohérence avec l'élasticité au déficit ») confirme le risque de double compte qui fonde ce mode bas ;
+- FIN-001 (eco-fiscalite) écrit « au-delà de 60 % de dette, l'effet du déficit croît de 6 pb (p. 17) ». D'après
+  verificateur-sources, c'est un effet sur le niveau du taux, pas sur la pente. La phrase est à reformuler dans
+  FIN-001. Valeurs inchangées.
+
+### 10.3 Fusions de sources proposées par verificateur-sources (non faites ; à faire par data-engineer)
+
+| Fusion | Avis | Entrée conservée et condition |
+| --- | --- | --- |
+| `mesange-2017` → `insee-g2017-04-mesange` | acceptée | `insee-g2017-04-mesange` (vérifiée, PDF p. 2 : même étude). Changer la référence de `macro.multiplicateur.depense.an1` (pages déjà portées) |
+| `repss-financement-placss-2024` ↔ `dss-repss-financement-placss-2024` | acceptée | `dss-repss-financement-placss-2024`, cité par les contrôles gelés RDT-CSG et RDT-ALLEG (pas de décision de gel à prendre). Changer la référence de `fiscal.csg.taux.activite` (p. 24) et `fiscal.csg.taux.patrimoine_placements` (p. 29), et la liste `sources:` de FIS-002 et FIN-001 |
+| `bce-irs-taux-long-terme-fr-de` ↔ `bce-irs-taux-longs-fr-de-2009` | acceptée | l'identifiant lu par le pipeline, avec la fenêtre la plus longue (depuis 2009) ; les écarts relevés en note se gardent |
+| `insee-bdf-2017-depenses` ↔ `insee-budget-famille-2017-tf206` | acceptée | les citations gardent le tableau (TF106 ou TF206) dans `page`, sans quoi le contrôle qui sépare cible et marges d'un épisode (même tableau) ne voit plus la différence |
+| `insee-dette-maastricht-sous-secteur` / `insee-bdm-dette-trim-apu-2020` | pas de fusion | d'accord avec verificateur-sources : séries complémentaires (annuelle par sous-secteur et trimestrielle) |
+
+### 10.4 Ce qui bloque encore `validee`, par fiche (paramètres et sources)
+
+| Fiche | Paramètres `a_verifier` | Sources `a_verifier` citées | Autres préalables de la revue |
+| --- | --- | --- | --- |
+| MAC-001 | aucun (18 `source`, 12 `hypothese_de_jeu`) | `eurostat-sec-2010`, `keynes-1936-theorie-generale`, `lucas-sargent-1978-after-keynesian`, `insee-es348-crepon-desplatz-2001` (lectures d'école et règle `AUT`) | `question_etude` et `localisation_c2` au schéma |
+| TRA-001 | aucun (4 `hypothese_de_jeu`) | `keynes-1936-theorie-generale`, `insee-es348-crepon-desplatz-2001` | barèmes légaux (taux de droit commun, réduction générale, bandeaux, crédit CICE à 0) à inscrire |
+| FIN-001 | `fin.dette.maturite_moyenne` (AFT) | `aft-bulletin-mensuel-2026-07` | `B_n` brut ou net avec FIS-003 ; phrase de la p. 17 (10.2) |
+| FIS-002 | les deux seuils d'exonération des pensions (millésime : seuils de 2026 lus pour un paramètre de 2024) | `css-art-l136-8`, `lfss-2026-art-12` (Légifrance) | ventilation de l'assiette par taux |
+| FIS-003 | aucun | `tresor-eco-371-tva-2025` (assiette `B_n` de `macro.json`), `cgi-art-278` (Légifrance), `directive-2006-112-ce` (EUR-Lex) | grandeur brute de RDT-TVA-NORMAL (addendum A2) |
+| FIS-004 | aucun | `cgi-art-219` (Légifrance), `directive-ue-2022-2523` (EUR-Lex) | décision sur RDT-IS (addendum A3) |
+| FIS-005 | `fiscal.energie.carbone.taux` (encore en commentaire, unité absente du schéma) | `labandeira-labeaga-lopez-otero-2017` (ScienceDirect ; comportement non codé) | millésime de l'assiette `E` |
+
+Hors fiche : `macro.multiplicateur.depense.an1` reste `a_verifier` jusqu'à la fusion Mésange.
