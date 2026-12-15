@@ -10,6 +10,9 @@
   (écart d'environ 17 % au bord du domaine, sans transposition).
 - Les mesures sont lancées après C1-4. Après le commit, rien n'y change sans décision écrite dans
   `validation/decisions.yaml`.
+- **Amendé le 2026-12-15, avant tout calcul** (§ 4, amendement A1) : alignement sur la décision de l'humain du
+  2026-12-15 (ADR 0006, point 40 ; `docs/equipe.md`, « Exposition des leviers »). Les passages remplacés sont
+  marqués « [amendé, § 4] » et gardent leur texte d'origine.
 
 ## 1. Règle 4 de D2 : part de l'effet mécanique sur le dernier décile
 
@@ -38,7 +41,7 @@ jusqu'à B10.
     publié / simulé du nombre de foyers de leur tranche (tableau `dgfip-ir-taux-marginal`, même calcul que B10),
     `κ` recalculés sur ces poids, puis même formule. La décision porte sur `max(S, S_c)` : le biais connu va dans
     un seul sens, vers le bas.
-- **Décision**, par réglage et pour le levier entier :
+- **Décision** [amendé, § 4, A1.2], par réglage et pour le levier entier :
   - médiane > 0,5 : sous R1, `ferme_biais` jusqu'à B10 ;
   - q10 ≤ 0,5 < q90 avec une médiane ≤ 0,5 : « incertain », proposé `ferme_biais` à la neutralité, qui relit ;
   - q90 ≤ 0,5 : la règle 4 ne s'applique pas.
@@ -47,7 +50,7 @@ jusqu'à B10.
 - **Rapport** : par réglage, `S` (et `S_c`), médiane et [q10 ; q90], la part de chaque dixième (pour la vue
   « Gagnants et perdants »), le sha du commit et l'empreinte des populations.
 
-### 1.2 Mesure pour `impot_fortune`
+### 1.2 Mesure pour `impot_fortune` [amendé, § 4, A1.3]
 
 - Aucune fiche n'en calcule l'effet par foyer, et la population n'a pas de colonne de patrimoine. La mesure n'est
   donc pas faisable sur la population du jeu à cette date : statut « non mesurable », et le levier reste
@@ -73,7 +76,7 @@ la hausse comme pour la baisse.
 - **Décision** : biais affiché si `|e|` dépasse 0,05 à l'un des deux bords, **avec l'élasticité et `T` à leur
   centrale**. Les valeurs aux bornes sont publiées dans le rapport, sans entrer dans la décision. La même règle vaut
   pour tous les leviers.
-- **Élasticité absente ou non vérifiée** à la date de la mesure : statut « non chiffré ». Le levier ne remplit pas la
+- **Élasticité absente ou non vérifiée** [amendé, § 4, A1.1] à la date de la mesure : statut « non chiffré ». Le levier ne remplit pas la
   condition d'ouverture tant que l'écart n'est pas chiffré ou que le manager n'a pas décidé par écrit d'un biais
   affiché par défaut. Aucun chiffre n'est inventé pour l'éviter.
 - Ce chiffrage ne change aucun résultat du moteur : il décide seulement de l'affichage.
@@ -151,6 +154,97 @@ Bord du domaine : `δ = ±0,02` par assiette (FIS-002). Chiffrage par assiette, 
    changement d'état faite au manager. `neutralite` relit tout passage depuis `ferme_biais` et la mesure de la
    règle 4 jointe à tout passage à `ouvert`.
 
+## 4. Amendement A1 (2026-12-15, econometre, J1-C1-R3), avant tout calcul
+
+Motif : décision de l'humain du 2026-12-15 (ADR 0006, point 40 ; `docs/equipe.md`, « Exposition des leviers ») :
+on préfère ouvrir un levier avec une valeur `hypothese_de_jeu` et sa fourchette, expliquées dans « Pourquoi ce
+chiffre ? ». On ne le ferme que si son chiffre serait faux d'un facteur important (cas du sommet de l'IR) ou
+contredirait en public un chiffrage officiel. Le point 40 remplace la règle « exposition si et seulement si épisode
+vert ou biais affiché ».
+
+État au moment de l'amendement : aucune mesure du § 1 et aucun chiffrage du § 2 n'ont été faits. Aucune variation de
+CSG, de TVA, d'IS, d'allègement ou de carbone n'a été calculée, ni dans le moteur ni par foyer. Les règles
+ci-dessous sont donc fixées sans connaître leur résultat. Comme le reste du fichier, elles ne changent plus sans
+décision écrite dans `validation/decisions.yaml`, à consigner par le manager.
+
+### A1.1 Élasticité non vérifiée (remplace la dernière phrase du premier paragraphe « Élasticité absente ou non vérifiée » du § 2.1)
+
+- Une élasticité absente, ou dont la source n'est pas `verifiee`, **ne ferme plus le levier**. L'écart est
+  « non chiffré », et le levier porte un **biais affiché « non chiffré »**, rédigé pour la hausse comme pour la
+  baisse, avec le même texte et la même place à l'écran. Exemple de forme, que `narrative-designer` écrit : « Dans
+  cette version, <comportement> ne réagit pas au taux, ni à la hausse ni à la baisse. L'écart n'est pas encore
+  chiffré. »
+- Le texte nomme le comportement omis (§ 2.2 à 2.6), jamais le sens supposé de l'écart. Si la littérature indique
+  un sens, il n'est écrit qu'avec une source vérifiée.
+- Le biais « non chiffré » devient chiffré, selon la règle de décision du § 2.1 (|e| > 0,05 à un bord), dès que
+  l'élasticité est vérifiée. Si |e| ≤ 0,05 aux deux bords avec l'élasticité et `T` à leur centrale, le biais
+  affiché est retiré. Les deux transitions suivent la même règle dans les deux sens.
+- Un levier ne reste fermé pour ce motif que dans un cas : le comportement omis rendrait son effet faux d'un facteur
+  important, et c'est établi par une source vérifiée. Le seuil est celui de l'A1.2 (facteur 1,5), soit |e| ≥ 0,5 à un
+  bord avec les centrales. Sans élasticité vérifiée, ce cas ne peut pas être établi, et le levier s'ouvre avec le
+  biais « non chiffré ».
+- Leviers concernés à cette date : `impot_societes` (β, `mobilite.benefices.semi_elasticite`, source
+  `a_verifier`) ; `csg` sur le patrimoine (`δ_p`, élasticité non inscrite) ; `tva_taux_normal` (`φ_sens`, source
+  `a_verifier`) ; `allegements_cotisations_patronales` (élasticité non inscrite) ; `accises_energie_carbone`
+  (`labandeira-labeaga-lopez-otero-2017`, `a_verifier`), qui porte déjà son biais. Pour `csg` sur l'activité,
+  `comportement.eri.ensemble` (source `a_verifier`) suit la même règle.
+
+### A1.2 Règle 4 de D2 relue avec le point 40 (remplace la « Décision » du § 1.1)
+
+La règle 4 protégeait contre le biais connu du sommet de la population (B10 : foyers des tranches à 41 % et 45 % à
+0,61 et 0,45 de la valeur publiée). Le point 40 garde la fermeture dans ce seul cas : un chiffre faux d'un facteur
+important. La part `S` n'est donc plus, à elle seule, un motif de fermeture. Mesures inchangées (§ 1.1 : `S`, `S_c`,
+médiane, [q10 ; q90], par réglage et pour le levier entier). En plus :
+
+- `F_tot = ΔR_c / ΔR` : effet mécanique total avec les poids du sommet corrigés (même correction que `S_c`), sur
+  l'effet total sans correction, en médiane sur les graines 1 à 30. Si la reconstruction C-B10-b est intégrée,
+  `F_tot = 1` et `S_c = S` par construction.
+- `F_D10 = S_c / S` : facteur sur la part du dernier décile.
+
+Décision, la même pour tout levier et dans les deux sens (FIS-002 est linéaire, les facteurs ne dépendent pas du
+signe) :
+1. `max(F_tot, 1 / F_tot) ≥ 1,5` : l'effet total est faux d'un facteur important. Le réglage reste `ferme_biais`
+   jusqu'à B10 (R1).
+2. Sinon, si `F_D10 ≥ 1,5` : le réglage s'ouvre, si ses autres conditions sont remplies. La vue « Gagnants et
+   perdants » de ce réglage par dixième reste sous R1 (`bareme_ir.lies_a_r1` : `vue_par_decile`). Le biais du
+   sommet est affiché avec `S` et `S_c`, dans les deux sens.
+3. Sinon : ouverture. Si `|F_D10 − 1| > 0,05`, le biais du sommet est affiché, chiffré, comme au point 2.
+4. Le seuil de 1,5 est une **hypothèse de contrôle** fixée ici, sans source. Il est sous les deux facteurs du cas
+   de référence du point 40 (1 / 0,61 = 1,64 et 1 / 0,45 = 2,2), qui serait donc fermé. `neutralite` le relit dans
+   sa revue par lot, et le manager le confirme ou le remplace par décision écrite avant la mesure.
+
+Le cas « incertain » du § 1.1 (q10 ≤ 0,5 < q90) disparaît : il ne portait que sur `S`.
+
+### A1.3 `impot_fortune` (remplace le § 1.2), revu selon la même règle
+
+Constat :
+- aucune fiche n'existe (famille FIS, `id: null`) ;
+- la population n'a pas de colonne de patrimoine ;
+- l'effet mécanique d'un impôt sur la fortune vient presque tout entier du sommet.
+
+Lecture avec le point 40 :
+1. **Aujourd'hui, le levier est fermé faute de fiche, pas par la règle 4.** Aucun mécanisme n'est codé sans fiche
+   validée (`AGENTS.md`). L'état proposé est `ferme`, avec le motif « pas de fiche », et non `ferme_biais`. Le texte
+   affiché dans les deux sens reste celui des leviers fermés.
+2. **Quand une fiche existera**, deux cas :
+   - (a) l'effet est calculé sur la population du jeu, à partir des revenus du sommet de l'IR. Le chiffre serait
+     faux d'un facteur important : c'est le cas du sommet nommé par le point 40, et on applique A1.2, point 1, avec
+     `F_tot` mesuré. Le levier reste `ferme_biais` jusqu'à B10 tant que `max(F_tot, 1 / F_tot) ≥ 1,5`.
+   - (b) l'effet est calculé par segment sur des données publiées de patrimoine taxable (par exemple les
+     statistiques de l'IFI de la DGFiP), indépendantes du sommet de la population. Le levier s'ouvre aux conditions
+     communes : rendement d'un point dans la fourchette d'un contrôle `RDT-` gelé avant calcul (référence publiée
+     de l'IFI, et de l'ISF pour la variante, à inscrire par décision écrite), valeurs `hypothese_de_jeu` expliquées,
+     et biais de comportement (A1.1, épisodes ISF-IFI-2018).
+3. **Conséquences proposées pour `params/jeu/perimetre/demo.yaml`**, que je ne modifie pas. Le changement d'état
+   revient au manager, après relecture de `neutralite` :
+   - `impot_fortune` : passer de `etat: ferme_biais` à `etat: ferme`, motif « pas de fiche » ;
+   - remplacer la condition « contrôle du sommet de la distribution (B10) » par le choix (a) ou (b) ci-dessus ;
+   - n'ôter `impot_fortune` de `bareme_ir.lies_a_r1` que si la fiche retient (b) ;
+   - la paire `retraites_patrimoine` ne dépend alors plus de B10 par principe, mais de la fiche et de son contrôle.
+     La règle de la paire indivisible (les deux leviers ou aucun) ne change pas.
+
 ## Historique
 
 - 2026-12-15 : création (econometre, J1-C1-R1), avant tout calcul.
+- 2026-12-15 : amendement A1 (econometre, J1-C1-R3), avant tout calcul : élasticité non vérifiée, règle 4 de D2
+  relue avec le point 40 de l'ADR 0006, `impot_fortune`.
