@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import sys
 
-from registres import controler_episodes, controler_parametres
+from registres import controler_contraintes, controler_episodes, controler_parametres
 
 
 def main() -> int:
     parametres = controler_parametres()
-    erreurs = parametres.erreurs + controler_episodes().erreurs
+    erreurs = parametres.erreurs + controler_contraintes().erreurs + controler_episodes().erreurs
     for a in parametres.avertissements:
         print(f"AVERTISSEMENT {a}")
     for e in erreurs:

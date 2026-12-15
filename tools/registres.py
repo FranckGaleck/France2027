@@ -490,3 +490,155 @@ def controler_tracabilite(racine: Path = RACINE) -> Rapport:
                 if param not in ids_parametres:
                     rapport.ajouter(f"fiche {ident} : paramètre {param} absent du registre")
     return rapport
+
+
+# --- Contraintes entre paramètres tirés : params/ecoles/contraintes.yaml (ADR 0003-A6, point 1) ---
+
+RELATIONS_CONTRAINTES = {"superieur_ou_egal"}
+ACCEPTATION_MIN = 0.5
+
+
+def dans_p(p: dict) -> bool:
+    """Paramètre de P : nature monde (défaut) et distribution non fixe."""
+    return p.get("nature", "monde") == "monde" and p.get("distribution") != "fixe"
+
+
+def charger_contraintes(racine: Path = RACINE) -> list[dict]:
+    chemin = racine / "params" / "ecoles" / "contraintes.yaml"
+    return lire_yaml_liste(chemin) if chemin.exists() else []
+
+
+def _points_de_rupture(*lois: dict) -> list[float]:
+    return sorted({float(x) for loi in lois for x in (loi["basse"], loi["centrale"], loi["haute"])})
+
+
+def densite(loi: dict, x: float) -> float:
+    """Densité de la loi marginale d'un paramètre de P (triangulaire ou uniforme sur [basse, haute])."""
+    a, c, b = float(loi["basse"]), float(loi["centrale"]), float(loi["haute"])
+    if not a <= x <= b or b <= a:
+        return 0.0
+    if loi["distribution"] == "uniforme":
+        return 1.0 / (b - a)
+    if loi["distribution"] == "triangulaire":
+        if x < c:
+            return 2.0 * (x - a) / ((b - a) * (c - a))
+        if x > c:
+            return 2.0 * (b - x) / ((b - a) * (b - c))
+        return 2.0 / (b - a)
+    raise ValueError(f"loi {loi['distribution']} non prise en charge par la quadrature (amendement requis)")
+
+
+def repartition(loi: dict, x: float) -> float:
+    """Fonction de répartition de la même loi."""
+    a, c, b = float(loi["basse"]), float(loi["centrale"]), float(loi["haute"])
+    if x <= a:
+        return 0.0
+    if x >= b:
+        return 1.0
+    if loi["distribution"] == "uniforme":
+        return (x - a) / (b - a)
+    if loi["distribution"] == "triangulaire":
+        if x <= c:
+            return (x - a) ** 2 / ((b - a) * (c - a))
+        return 1.0 - (b - x) ** 2 / ((b - a) * (b - c))
+    raise ValueError(f"loi {loi['distribution']} non prise en charge par la quadrature (amendement requis)")
+
+
+def probabilite_superieur(loi_a: dict, loi_b: dict) -> float:
+    """P(θ_a ≥ θ_b) pour deux lois indépendantes (C = I) : ∫ f_b(y) (1 − F_a(y)) dy.
+
+    Quadrature déterministe : Simpson composite sur chaque intervalle entre les points de rupture des deux lois.
+    L'intégrande y est un polynôme de degré ≤ 3 (lois triangulaires ou uniformes) : Simpson y est exact."""
+    total = 0.0
+    bornes = _points_de_rupture(loi_a, loi_b)
+    for g, d in zip(bornes, bornes[1:], strict=False):
+        if d <= g:
+            continue
+        n = 8
+        h = (d - g) / n
+        s = 0.0
+        for i in range(n + 1):
+            y = g + i * h
+            poids = 1 if i in (0, n) else (4 if i % 2 else 2)
+            # Valeur à l'intérieur de l'intervalle : évite l'ambiguïté de la densité aux points de rupture.
+            yy = min(max(y, g + 1e-12 * (d - g)), d - 1e-12 * (d - g))
+            s += poids * densite(loi_b, yy) * (1.0 - repartition(loi_a, yy))
+        total += s * h / 3.0
+    return total
+
+
+def probabilite_acceptation(contraintes: list[dict], lois: dict[str, dict]) -> float:
+    """Probabilité que toutes les contraintes tiennent sous les lois marginales indépendantes (C = I).
+
+    Contraintes sans paramètre commun : produit des probabilités. Un paramètre partagé entre deux contraintes
+    demande une intégration jointe, non écrite au J1 (une seule contrainte) : ValueError."""
+    vus: set[str] = set()
+    produit = 1.0
+    for c in contraintes:
+        if {c["a"], c["b"]} & vus:
+            raise ValueError("contraintes qui partagent un paramètre : quadrature jointe à écrire (amendement)")
+        vus |= {c["a"], c["b"]}
+        produit *= probabilite_superieur(lois[c["a"]], lois[c["b"]])
+    return produit
+
+
+def controler_contraintes(racine: Path = RACINE) -> Rapport:
+    """Contrôles de params/ecoles/contraintes.yaml (ADR 0003-A6, point 1)."""
+    rapport = Rapport()
+    contraintes = charger_contraintes(racine)
+    if not contraintes:
+        return rapport
+    validateur = charger_schema("contraintes", racine)
+    sources = charger_sources(racine)
+    params = {p.get("id"): p for _, p in charger_parametres(racine)}
+    fiches = charger_fiches(racine)
+    vus: set[str] = set()
+    valides = []
+    for c in contraintes:
+        ident = c.get("id", "?")
+        lieu = f"contrainte {ident}"
+        erreurs_schema = list(validateur.iter_errors(c))
+        for err in erreurs_schema:
+            rapport.ajouter(f"{lieu} : {err.message}")
+        if erreurs_schema:
+            continue
+        if ident in vus:
+            rapport.ajouter(f"{lieu} : identifiant en double")
+        vus.add(ident)
+        if c["a"] == c["b"]:
+            rapport.ajouter(f"{lieu} : a et b identiques")
+            continue
+        if c["relation"] not in RELATIONS_CONTRAINTES:
+            rapport.ajouter(f"{lieu} : relation {c['relation']} inconnue")
+            continue
+        manque = False
+        for cote in ("a", "b"):
+            p = params.get(c[cote])
+            if p is None or not dans_p(p):
+                rapport.ajouter(f"{lieu} : {c[cote]} n'est pas un paramètre de P (nature monde, distribution non fixe)")
+                manque = True
+        if manque:
+            continue
+        pa, pb = params[c["a"]], params[c["b"]]
+        if pa.get("unite") != pb.get("unite"):
+            rapport.ajouter(f"{lieu} : unités différentes ({pa.get('unite')} et {pb.get('unite')})")
+        if not pa["centrale"] >= pb["centrale"]:
+            rapport.ajouter(f"{lieu} : les centrales violent la contrainte ({pa['centrale']} < {pb['centrale']})")
+        fiche = fiches.get(c["fiche"])
+        if fiche is None:
+            rapport.ajouter(f"{lieu} : fiche {c['fiche']} absente")
+        elif not {c["a"], c["b"]} <= set(fiche.get("parametres") or []):
+            rapport.ajouter(f"{lieu} : la fiche {c['fiche']} ne liste pas {c['a']} et {c['b']}")
+        controler_references_sources(c, lieu, sources, rapport)
+        valides.append(c)
+    if valides and rapport.ok:
+        try:
+            p_acc = probabilite_acceptation(valides, params)
+        except ValueError as exc:
+            rapport.ajouter(f"contraintes : {exc}")
+        else:
+            if p_acc < ACCEPTATION_MIN:
+                rapport.ajouter(
+                    f"contraintes : probabilité d'acceptation {p_acc:.4f} < {ACCEPTATION_MIN} sous les lois marginales"
+                )
+    return rapport

@@ -111,6 +111,33 @@ def test_params_champs_a4b_acceptes_et_schema(params_tmp):
             params.construire()
 
 
+def test_params_contraintes_tirage(params_tmp):
+    """ADR 0003-A6, point 1 : {id, a, relation, b} recopiés sous contraintes_tirage, triés par id."""
+    haut = {**PARAM, "id": "travail.x.haut", "centrale": 0.15, "basse": 0.1, "haute": 0.2}
+    ecrire(params_tmp / "registre" / "a.yaml", [PARAM, haut])
+    assert params.construire()["contraintes_tirage"] == []
+    (params_tmp / "ecoles").mkdir()
+    contrainte = {
+        "id": "x.r1",
+        "a": "fiscal.exemple.taux",
+        "relation": "superieur_ou_egal",
+        "b": "travail.x.haut",
+        "fiche": "TRA-009",
+        "statut": "hypothese_de_jeu",
+        "sources": [],
+        "note": "Effet mesuré de la condition sur les moyennes des deux lois.",
+    }
+    ecrire(params_tmp / "ecoles" / "contraintes.yaml", [{**contrainte, "id": "x.r2"}, contrainte])
+    d = params.construire()
+    assert list(d) == ["format", "version_format", "parametres", "contraintes_tirage"]
+    assert [c["id"] for c in d["contraintes_tirage"]] == ["x.r1", "x.r2"]
+    assert d["contraintes_tirage"][0] == {k: contrainte[k] for k in ("id", "a", "relation", "b")}
+    for mauvais, motif in (({"relation": "egal"}, "invalide"), ({"b": "fiscal.absent"}, "pas un paramètre de P")):
+        ecrire(params_tmp / "ecoles" / "contraintes.yaml", [{**contrainte, **mauvais}])
+        with pytest.raises(ValueError, match=motif):
+            params.construire()
+
+
 def regions_synthetiques():
     """Un petit carré par région COG : métropole autour du centre de la carte, outre-mer dans les encarts."""
     out = []

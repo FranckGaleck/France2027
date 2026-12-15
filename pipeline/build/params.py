@@ -2,7 +2,8 @@
 
 Contrat : ADR 0003 D15 et docs/DATA_CONTRACTS.md. Une entrée par paramètre, avec tous les champs du
 YAML, `nature` toujours explicite (`monde` si absente), `fichier` (chemin du YAML relatif à params/),
-triée par `id`. `pipeline check` échoue si le fichier n'est pas à jour avec les YAML.
+triée par `id`. Clé racine `contraintes_tirage` : params/ecoles/contraintes.yaml réduit (ADR 0003-A6, point 1).
+`pipeline check` échoue si le fichier n'est pas à jour avec les YAML.
 """
 
 from __future__ import annotations
@@ -61,7 +62,39 @@ def construire() -> dict:
                 e["fichier"] = fichier
                 entrees.append(e)
     entrees.sort(key=lambda e: e["id"])
-    return {"format": FORMAT, "version_format": 1, "parametres": entrees}
+    return {
+        "format": FORMAT,
+        "version_format": 1,
+        "parametres": entrees,
+        "contraintes_tirage": contraintes_tirage({e["id"]: e for e in entrees}),
+    }
+
+
+def contraintes_tirage(parametres: dict[str, dict]) -> list[dict]:
+    """params/ecoles/contraintes.yaml réduit à {id, a, relation, b}, trié par id (ADR 0003-A6, point 1).
+
+    Schéma `contraintes.schema.json` ; a et b dans P (nature monde, distribution non fixe). Les autres contrôles
+    (centrales, acceptation, fiche) sont ceux de `make check` (tools/registres.py) ; le moteur refuse aussi des
+    centrales qui violent une contrainte."""
+    chemin = paths.PARAMS / "ecoles" / "contraintes.yaml"
+    if not chemin.exists():
+        return []
+    schema = json.loads((paths.ROOT / "schemas" / "contraintes.schema.json").read_text(encoding="utf-8"))
+    validateur = Draft202012Validator(schema)
+    sortie, vus = [], set()
+    for c in yaml.safe_load(chemin.read_text(encoding="utf-8")) or []:
+        erreurs = [err.message for err in validateur.iter_errors(c)]
+        if erreurs:
+            raise ValueError(f"ecoles/contraintes.yaml : contrainte {c.get('id')} invalide : {erreurs}")
+        if c["id"] in vus:
+            raise ValueError(f"ecoles/contraintes.yaml : contrainte {c['id']} en double")
+        vus.add(c["id"])
+        for cote in ("a", "b"):
+            p = parametres.get(c[cote])
+            if p is None or p["nature"] != "monde" or p["distribution"] == "fixe":
+                raise ValueError(f"ecoles/contraintes.yaml : {c['id']} : {c[cote]} n'est pas un paramètre de P")
+        sortie.append({k: c[k] for k in ("id", "a", "relation", "b")})
+    return sorted(sortie, key=lambda c: c["id"])
 
 
 def build() -> None:

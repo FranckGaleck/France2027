@@ -1,0 +1,29 @@
+# Contraintes entre paramètres tirés (ADR 0003-A6, point 1 ; schéma schemas/contraintes.schema.json).
+# Elles décrivent, avec les corrélations, la loi jointe de P : le tirage du monde caché et celui des membres du
+# conseil rejettent un vecteur qui viole une contrainte (au plus 64 essais, puis les centrales). Contrôles de
+# make check (tools/registres.py) : identifiants uniques, a ≠ b, a et b dans P et de même unité, centrales
+# conformes, probabilité d'acceptation de toutes les contraintes ≥ 0,5 sous les lois marginales et C = I, fiche
+# existante qui liste a et b. Le constructeur params recopie {id, a, relation, b} sous contraintes_tirage.
+# Chaque entrée est relue par neutralite, comme les corrélations.
+
+- id: tra001.r1.ordre_elasticites_emploi
+  a: travail.cout.elasticite_emploi_bas_salaires
+  relation: superieur_ou_egal
+  b: travail.cout.elasticite_emploi_hauts_salaires
+  fiche: TRA-001
+  statut: source
+  sources:
+    - id: insee-g2017-04-mesange
+      page: >-
+        p. 47 : élasticités de long terme de l'emploi à son coût, −0,68 pour l'emploi non qualifié et −0,33 pour
+        l'emploi qualifié ; règle R1 de la revue eco-travail de TRA-001 (docs/mecanismes/TRA-001.md, « Règles
+        ajoutées par la revue eco-travail » et « Revue eco-travail (2026-12-14) »)
+  note: >-
+    R1 d'eco-travail (TRA-001) : l'élasticité de l'emploi au coût près du SMIC n'est jamais inférieure à celle des
+    hauts salaires ; sans cette règle, les fourchettes se recouvrent (0,30 à 1,00 contre 0,15 à 0,50) et la
+    propriété « effet plus grand près du SMIC » serait fausse dans une partie des mondes. Règle
+    d'échantillonnage, pas une valeur nouvelle. Effet mesuré par econometre hors moteur
+    (validation/preenregistrement/C1-recalage-et-tirages.md, § 3 ; 400 000 tirages des lois triangulaires du
+    registre, C = I) : 1,7 % des paires rejetées ; moyennes 0,665 (bas salaires) et 0,325 (hauts salaires) contre
+    0,660 et 0,327 sans condition. La condition s'applique de la même façon au monde caché et aux membres du
+    conseil.

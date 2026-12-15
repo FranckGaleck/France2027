@@ -5297,5 +5297,13 @@
    "note": "Plafond d'assiette du CICE retenu comme borne des « hauts salaires » ; choix de jeu.",
    "fichier": "registre/macro.yaml"
   }
+ ],
+ "contraintes_tirage": [
+  {
+   "id": "tra001.r1.ordre_elasticites_emploi",
+   "a": "travail.cout.elasticite_emploi_bas_salaires",
+   "relation": "superieur_ou_egal",
+   "b": "travail.cout.elasticite_emploi_hauts_salaires"
+  }
  ]
 }

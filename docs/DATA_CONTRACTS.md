@@ -94,7 +94,7 @@ chaque paquet de validation).
 
 | Constructeur | Écrit | Contrôles principaux |
 | --- | --- | --- |
-| `params` | `params.json` | schéma `parametre.schema.json`, tri, `nature` et `fichier` présents, **à jour avec `params/`** |
+| `params` | `params.json` | schéma `parametre.schema.json`, tri, `nature` et `fichier` présents, champs réservés (`indexation`, champs d'étude, `serie`), `contraintes_tirage` (schéma `contraintes.schema.json`, `a` et `b` dans `P`), ni `usage` ni entrée venue de `millesimes/`, **à jour avec `params/`** |
 | `territoires` | `territoires.json` | 14 territoires, ordre, codes COG et noms contre la couche IGN, à jour avec la nomenclature |
 | `carte` | `carte.json` | longueurs, bornes, cohérence pays/territoire, chaque territoire et encart a des cases, cadres d'encart sans terre de la carte principale, contours de chaque région, taille ≤ 1,5 Mo |
 | `validation` | `validation/donnees/*.json` (hors `data/jeu/`), 9 fichiers | voir « Données de validation » : en-tête de provenance, entrées du registre, valeurs de la cible égales à celles relevées dans le registre, sommes des tranches = totaux, cible et témoins dans les fourchettes gelées d'IR-REC, contrôles hors impôt du diagnostic (RFR par part, cases 2042, foyers imposés), à jour avec les intermédiaires, ≤ 80 ko par fichier |
@@ -296,6 +296,17 @@ passer `r.salaires_exoneres` de la même graine. `construire(1, e).octets()` ég
   non haché ; une série se lit par `TableParametres::serie_indexee`, jamais avec un nombre d'éléments écrit dans le
   code.
 * Le paquet du jeu ne porte jamais `usage` ni d'entrée dont le `fichier` commence par `millesimes/` (check).
+* Clé racine **`contraintes_tirage`** (ADR 0003-A6, point 1), après `parametres` : `params/ecoles/contraintes.yaml`
+  (schéma `schemas/contraintes.schema.json`) réduit à `{id, a, relation, b}`, trié par `id` ; liste vide si le
+  fichier n'existe pas. `relation` vaut `superieur_ou_egal` (`θ_a ≥ θ_b`), seule relation au J1. Elle décrit, avec
+  les corrélations, la loi jointe de `P` : le tirage du monde caché et celui des membres rejettent un vecteur qui
+  viole une contrainte (au plus 64 essais, puis les centrales). Le YAML porte aussi `fiche`, `statut`, `sources` et
+  `note` (effet mesuré sur les moyennes, pour `neutralite`), non recopiés. Contrôles de `make check`
+  (`tools/registres.py`, `controler_contraintes`) : identifiants uniques, `a ≠ b`, `a` et `b` dans `P` (nature
+  `monde`, distribution non fixe) et de même unité, **centrales** conformes, probabilité d'acceptation de toutes
+  les contraintes ≥ 0,5 sous les lois marginales et `C = I` (quadrature de Simpson exacte sur les lois
+  triangulaires et uniformes ; TRA-001 R1 : 0,983), fiche existante qui liste `a` et `b`, sources au registre. Le
+  moteur lit la clé à partir de C1-4 ; avant, il l'ignore et ne la hache pas.
 
 ### Paquets de validation par millésime (`validation/paquets/<a>/`, ADR 0005 et amendement A1)
 
