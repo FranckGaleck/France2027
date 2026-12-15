@@ -1,7 +1,7 @@
 // Formes de données ATTENDUES du moteur, que `web/src/moteur/types.ts` ne porte pas encore (tâche J1-DX1).
 //
 // Elles reprennent l'ADR 0003-A7 (points 1 et 6), l'ADR 0003-A5 (point 8, `VueJoueur.faits`) et le besoin D9 de
-// `docs/ux/j1-parcours.md` §8.1. Le pont (`web/src/moteur/`) appartient à `dev-interface` : quand le moteur
+// `docs/ux/j1-parcours.md` §8.1. Le pont (`web/src/moteur/`) et `web/src/jeu/vue-a-venir.ts` appartiennent à `dev-interface` : quand le moteur
 // publiera ces champs (C1-4, lot de la révélation, EV-M), `dev-interface` les ajoutera à `VueJoueur` et à
 // `Revelation`, et ces types se réduiront à des alias. Rien ici n'est calculé : ce sont des formes, lues telles
 // quelles par les composants de `web/src/fin/` et `web/src/spectacle/`.
@@ -10,6 +10,10 @@
 // se replie (axe sans les 30 points, pas de limites des quarts, pas de position du publié).
 
 import type { TrimestreCivil } from "../moteur/types";
+import type { DepuisLancement, PositionPublie } from "../jeu/vue-a-venir";
+
+// Formes déjà rangées par dev-interface dans `jeu/vue-a-venir.ts` : reprises telles quelles, une seule définition.
+export type { DepuisLancement, PositionPublie };
 
 /** Quart de la fourchette des conseillers où tombe la vraie valeur (A7, point 6). */
 export type Quart = "bas" | "milieu_bas" | "milieu_haut" | "haut";
@@ -33,9 +37,6 @@ export interface ParametreDeterminant {
   /** D9 : unité du registre. */
   readonly unite?: string;
 }
-
-/** Position d'une valeur publiée par rapport à la bande prévue (A7, point 2). */
-export type PositionPublie = "dans" | "au_dessus" | "au_dessous";
 
 /** Une erreur de prévision (A7, point 6), triée par le moteur. */
 export interface ErreurDePrevision {
@@ -74,19 +75,6 @@ export interface FaitPublic {
   readonly type: string;
   readonly objet: string;
   readonly valeurs: readonly ValeurFait[];
-}
-
-/** Élément de `VueJoueur.publications.depuis_lancement` (A7, point 1). */
-export interface DepuisLancement {
-  readonly id: string;
-  readonly unite: string;
-  readonly reference: { readonly valeur: number; readonly trimestre: TrimestreCivil };
-  readonly derniere: {
-    readonly valeur: number;
-    readonly trimestre: TrimestreCivil;
-    readonly mois_publication: number;
-  } | null;
-  readonly variation: number | null;
 }
 
 /** Lecture d'une valeur nommée d'un fait. */
