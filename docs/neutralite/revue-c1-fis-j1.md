@@ -322,3 +322,238 @@ neutre si quatre conditions sont tenues. Elles sont à reporter dans la fiche `F
    l'objet d'un fragment de même rang que la montée, à seuil de variation égal. C'est la même règle que N14 de
    `revue-noms-ministre-j1.md` : une information donnée dans un seul sens n'est pas neutre.
 4. **Dette en excédent** : voir R-P1.
+
+---
+
+## 4. TRA-001 — RÉSERVE (forme)
+
+### 4.1 Mêmes équations : OK
+
+- Les élasticités `ε` sont positives, et le signe est porté par l'équation : `c^TRA = − Σ n_k ε_k z_k`.
+- Les propriétés « Symétrie » (à 1 % près pour δ ≤ 2 points) et « Neutralité de législation constante » en font
+  des tests.
+- Le domaine (10 points sur une tranche) vaut dans les deux sens.
+- Les seuils 1,6 et 2,5 SMIC sont des `hypothese_de_jeu` déclarées, sans effet de sens.
+
+### 4.2 Écoles : OK
+
+Trois lectures se partagent la fourchette d'`ε` :
+- l'offre au bord haut ;
+- la lecture keynésienne au bord bas ;
+- les évaluations micro-économétriques au centre.
+
+Aucune n'est retenue. La trappe à bas salaires est absente, et c'est écrit comme une limite. Elle concerne les
+allègements, que les deux voies utilisent (SD1 et la réserve de L2). Son absence n'avantage donc aucune voie.
+
+### R-T1 — RÉSERVE (forme) : un jugement sans source, et un contrôle de calage tourné d'un seul côté
+
+| Passage | Problème | Correction |
+| --- | --- | --- |
+| « Domaine de validité » : « les évaluations des exonérations sur les hauts salaires sont rares et jugées peu efficaces ; aucune n'est ouverte ici » | Jugement de valeur sans source. La fiche reconnaît n'en avoir ouvert aucune. | « les évaluations des exonérations sur les hauts salaires sont rares ; aucune n'est ouverte ici, et `ε_haut` au-delà de 3,5 SMIC n'a pas de donnée propre » |
+| « Calage sur l'épisode CICE » : « Un résultat au-dessus de 281 000 avec un taux de marge en baisse signale une surestimation » | Le diagnostic ne regarde que le côté haut. Rien n'est dit d'un résultat trop bas. | Ajouter : « un résultat au-dessous de 111 000 avec un taux de marge au-dessus du témoin signale une sous-estimation ; les deux cas vont à econometre par la même règle de `60-validation.md` » |
+| Même section : « doit donner au monde central un effet de l'ordre de la moitié basse de la fourchette publiée » | Une attente écrite avant le calcul peut orienter un recalage. La fiche dit que ce n'est pas une cible, et c'est bien. | Garder la phrase, en ajoutant : « attente de cohérence, sans effet sur le verdict de l'épisode » |
+
+---
+
+## 5. Leviers fiscaux
+
+### 5.1 FIS-002 (CSG) — RÉSERVE
+
+**Mêmes équations : OK.**
+- `ΔR = δ_a B_a + δ_r B_r + δ_p B_p`, linéaire et exacte dans les deux sens. L'aller-retour est neutre.
+- Les bornes sont contrôlées avec le même `detail` dans les deux sens. `δ_r ≥ −0,038` est une borne de définition
+  (taux réduit positif).
+- La déductibilité est une `hypothese_de_jeu` : la variation porte sur la part non déductible, et la règle est la
+  même dans les deux sens. Elle surestime un peu le gain net d'une hausse et le coût net d'une baisse, de façon
+  symétrique.
+- Les trois lectures d'école sont attribuées et reposent sur les mêmes sorties.
+
+**R-F2a — RÉSERVE (exposition) : la règle 4 de D2 et la réserve N1 n'apparaissent ni dans la fiche ni dans
+`leviers.yaml`.**
+- Passage en cause :
+  - FIS-002, « Limites » et « Domaine de validité » ;
+  - `leviers.yaml`, entrée `csg`, où `biais: null` est sans condition.
+- Problème : `demo.yaml` applique N1 :
+  - mesure de la part de l'effet mécanique sur le dernier décile de RFR par part ;
+  - réglage séparé de la CSG sur le patrimoine (`δ_p`) placé sous R1.
+
+  Mais la fiche, qui sera lue par `dev-moteur` et par econometre pour cette mesure, n'en dit rien. Il y a de
+  plus un défaut propre à la fiche. Les assiettes nationales sont réparties par des `κ` uniformes sur la
+  population du jeu, et cette population compte 39 % et 55 % de foyers en moins dans les tranches à 41 % et 45 %
+  (revue de la phase A, D1). La part de `δ_p` attribuée au sommet est donc **sous-estimée**, et celle des autres
+  segments surestimée, d'environ ces proportions. Une hausse de la CSG sur le patrimoine paraît alors plus lourde
+  pour les classes moyennes qu'elle ne l'est. Une baisse paraît leur profiter davantage. Le biais est symétrique
+  en signe, mais il fausse la vue « Gagnants et perdants ». C'est exactement le cas que R1 couvre.
+- Correction :
+  - eco-fiscalite (fiche) :
+    1. ajouter à « Limites » : « répartition de `δ_p` par segment faussée au sommet tant que B10 n'est pas fait
+       (population sous-représentée dans les tranches hautes) : vue par segment de `δ_p` sous R1 (revue de la
+       phase A, D2 ; revue du périmètre, N1) » ;
+    2. ajouter à « Propriétés » le calcul de la part de `ΔR` sur le dernier décile pour `δ_a`, `δ_r` et `δ_p`
+       pris séparément, que econometre publie.
+  - Manager (`leviers.yaml`) :
+    1. reporter dans l'entrée `csg` les deux `conditions_supplementaires` de `demo.yaml` ;
+    2. pour `biais`, mettre `levier.biais.sommet_ir` (clé commune avec le barème, voir R-L1) si la mesure place
+       `δ_p` sous R1.
+
+**R-F2b — RÉSERVE (forme) : vocabulaire.**
+- Passage : « c'est un levier lourd ».
+- Problème : « lourd » évoque une charge.
+- Correction : « c'est un levier à fort rendement et à assiette large ».
+
+### 5.2 FIS-003 (TVA) — RÉSERVE (forme)
+
+**Mêmes équations : OK.** `ΔR = δ_n B_n`, avec la même répartition par payeur dans les deux sens. Les bornes de
+15 % (directive, art. 97) et de 25 % (`hypothese_de_jeu`) ont le même `detail`.
+
+**φ = 1 : OK au J1.** Voir 1.2. L'asymétrie de la littérature n'entre pas au J1, et c'est conforme : elle n'est pas
+encore vérifiée. Mais la fiche doit en dire l'effet de sens. Si l'asymétrie se confirme, la répercussion
+intégrale **surestime la baisse des prix d'une baisse de TVA**, donc le gain de pouvoir d'achat qu'on en attend.
+Pour une hausse, l'écart est faible.
+
+**R-F3 — RÉSERVE (forme).**
+1. « Limites » : ajouter « Répercussion intégrale et immédiate dans les deux sens (Mésange, p. 113). Des études
+   trouvent une répercussion plus faible des baisses que des hausses (à vérifier, section Comportements) : si elle
+   se confirme, le jeu surestime l'effet sur les prix d'une baisse de TVA. » La même phrase va dans « Pourquoi ce
+   chiffre ? » pour les deux sens.
+2. « Comportements » : la ligne « 0,3 en baisse, 0,9 en hausse » mêle deux choses :
+   - une baisse ciblée d'un taux réduit sur un secteur (restauration, 2009) ;
+   - une asymétrie générale.
+
+   Écrire que la valeur de la baisse vient d'un cas sectoriel. Elle ne se transpose pas telle quelle au taux
+   normal : un facteur de transposition explicite est à fixer. Toute asymétrie future passera par un paramètre
+   sourcé, relu par la neutralité.
+3. « Lecture selon les écoles » : OK. « Impôt efficace » est attribué à une lecture, et l'autre lecture est donnée
+   en regard.
+
+### 5.3 FIS-004 (IS) — RÉSERVE
+
+**Mêmes équations : OK.** `ΔR = δ_n B_25`, linéaire, avec aller-retour neutre. Le domaine (3 points, hypothèse) vaut
+dans les deux sens. Les bornes : voir R-P5 pour l'identifiant du plancher.
+
+**R-F4 — RÉSERVE (exposition) : le levier n'a pas de biais affiché, alors que son comportement omis est du même
+ordre que celui du carbone, ou plus grand.**
+- Passage en cause :
+  - FIS-004, « Limites » : « Bénéfices fixes : aucune réponse des bénéfices déclarés ni de l'investissement
+    au J1 » ;
+  - `leviers.yaml`, `impot_societes`, `biais: null`.
+- Problème :
+  - Le carbone porte un biais affiché, « les émissions ne réagissent pas au prix », parce que son comportement
+    est omis.
+  - L'IS omet deux comportements :
+    - la réponse des bénéfices déclarés, que le registre chiffre par une semi-élasticité de 0,8 à 1,4
+      (`mobilite.benefices.semi_elasticite`, à transposer) ;
+    - l'effet du coût du capital sur l'investissement : −0,44 à long terme dans Mésange, p. 44, la source même
+      de MAC-001.
+  - Au bord du domaine, 3 points, une semi-élasticité de 0,8 sans transposition ferait varier la base d'environ
+    2,4 %, soit environ 1,3 Md€ sur un effet mécanique de 7,6 Md€ (environ 17 %). Le chiffre réel dépend du
+    facteur de transposition, mais il n'est pas du second ordre, contrairement à ce que dit la fiche en deçà de
+    3 points.
+  - Le levier est l'instrument racine de L1. Sans biais affiché, le coût d'une baisse est surestimé et le
+    rendement d'une hausse aussi, mais seul ce levier ne le dit pas.
+- Correction : une règle commune à tous les leviers, écrite une fois dans l'en-tête de `leviers.yaml` et dans le
+  gabarit des fiches. Elle ne demande pas de modifier un résultat. Elle demande d'appliquer à l'IS la règle déjà
+  appliquée au carbone.
+  > « Chaque fiche de levier chiffre, au bord de son domaine de validité, l'écart entre l'effet mécanique et
+  > l'effet avec le comportement omis, pris aux deux bornes de sa fourchette du registre, avec le facteur de
+  > transposition écrit. Si l'écart dépasse 5 % de l'effet mécanique (seuil de neutralité, `hypothese_de_jeu`),
+  > le levier porte un biais affiché, dans les deux sens, que son épisode de rendement soit vert ou non. »
+  1. eco-fiscalite :
+     - chiffrer l'écart pour FIS-002 (revenu déclaré, ERI 0,02 : au-dessous du seuil ; revenus du capital : à
+       sourcer), FIS-003 (répercussion), FIS-004 (bénéfices) et FIS-005 (émissions) ;
+     - écrire dans FIS-004 la phrase « au-delà de 3 points » en cohérence avec ce chiffre.
+  2. Manager : `impot_societes.biais: levier.biais.benefices_fixes` si l'écart dépasse le seuil. Texte proposé à
+     narrative-designer, même forme que le carbone : « Les bénéfices déclarés et l'investissement ne réagissent
+     pas au taux dans cette version : le coût d'une baisse et le rendement d'une hausse sont surestimés. »
+  3. eco-macro et eco-fiscalite : trancher `AUT` avant ou après IS (section 3.2) et l'écrire dans MAC-001,
+     FIN-001 et FIS-004.
+
+  Le seuil de 5 % est une proposition. Le manager peut en fixer un autre, à condition qu'il soit le même pour tous
+  les leviers.
+
+**Lecture selon les écoles : OK.** L'incidence et la mobilité sont renvoyées aux fiches de comportement, avec les
+mêmes équations dans les deux sens.
+
+### 5.4 FIS-005 (carbone) — OK
+
+- **Mêmes équations : OK.**
+  - `ΔR = (c − c_0) E`, avec `ΔR(c_0 + x) = −ΔR(c_0 − x)` exactement.
+  - La TVA induite n'est comptée qu'une fois (couche mécanique et couche totale séparées, invariant I5).
+  - La répercussion `φ` est la même que pour la TVA.
+- **Validité pour |Δc| ≤ 15 €/t : OK, l'asymétrie est justifiée.** Le domaine est symétrique autour de 44,6 €/t et
+  sourcé par la plus grande variation observée (+14,1 €/t en 2018). Les bornes du levier ne sont pas symétriques
+  (0 et 100). Elles sont de définition et de jeu, et la fiche les sourcent (`c ≥ 0` ; cible de 2030 de la loi
+  de 2015). Au-delà de 15 €/t dans un sens ou dans l'autre, la même mention s'affiche.
+- **Biais « émissions fixes » affiché même avec l'épisode vert : j'approuve la décision du manager.**
+  CARBONE-2018-RENDEMENT ne valide que le rendement à assiette donnée, pas l'absence de réaction des émissions.
+  Le biais est aussi le seul endroit où le joueur apprend que le **bénéfice** attendu de la mesure, la baisse des
+  émissions, n'est pas calculé. Sans lui, la vue ne montrerait que la charge par segment. Avec la règle de R-F4,
+  ce traitement devient le cas général et non une exception.
+- **Remarques de forme** (non bloquantes, pour narrative-designer et eco-fiscalite) :
+  1. « Limites » : « une baisse la sous-estime » est juste au sens de la recette, mais se lit mal. Écrire : « une
+     hausse surestime le gain de recette, une baisse surestime la perte de recette ».
+  2. Le texte du biais `levier.biais.emissions_fixes` dit les deux faces : « Les émissions ne réagissent pas au
+     prix dans cette version : l'effet sur la recette est surestimé dans les deux sens, et l'effet sur les
+     émissions n'est pas calculé. »
+  3. Ces règles valent pour toutes les familles. La famille écologiste n'a aucun traitement propre de ce levier.
+
+---
+
+## 6. Registres et `leviers.yaml`
+
+| Fichier | Verdict | Remarque |
+| --- | --- | --- |
+| `params/registre/macro.yaml` | RÉSERVE | R-M1, point 3 (`σ_M` sans `ecoles:`). L'en-tête « aucun paramètre n'est propre à un sens de variation » est conforme. La note de `macro.prix.repercussion_taxes_produits` est conforme. |
+| `params/registre/finances_publiques.yaml` | OK | Statuts cohérents avec la fiche (`β_s` et `κ_I` `hypothese_de_jeu`). Ajouter la convention de R-P3. |
+| `params/registre/fiscalite_csg.yaml`, `fiscalite_tva.yaml`, `fiscalite_is.yaml` | OK | Paramètres légaux, `fixe`, sans note orientée. |
+| `params/registre/fiscalite_energie.yaml` | OK | Entrée en commentaire tant que l'unité manque. Pas d'effet de neutralité. |
+| `params/registre/fiscalite_ir.yaml` | hors relecture | FIS-001 n'est pas dans ce lot. Voir R-L1 pour B10. |
+| `params/jeu/perimetre/leviers.yaml` | RÉSERVE | R-L1 ci-dessous. Tous les leviers sont à `expose: false` : aucun n'est exposé à tort aujourd'hui. |
+
+**R-L1 — RÉSERVE : `leviers.yaml` ne porte pas encore les conditions de neutralité qui gouvernent l'exposition.**
+1. **Barème de l'IR (B10).** L'entrée a `biais: null`, avec en commentaire « condition R1 : exposé seulement avec
+   IR-REC vert ou biais affiché ». C'est conforme à l'ADR 0004, point 6, et au §11.4 corrigé (D1). Mais le
+   champ doit nommer la clé dès maintenant : `biais: levier.biais.sommet_ir`, avec le texte chiffré tiré de
+   `data/jeu/B10-biais-sommet-ir.json` quand il existe. Ajouter la condition : « exposé seulement si IR-REC
+   (reconstruction C-B10-b, ADR 0006 point 32) est vert, ou si B10 est affiché et testé dans les deux sens ».
+   Le passage de `expose` à `true` est relu par la neutralité, comme tout passage depuis `ferme_biais`.
+2. **CSG** : R-F2a.
+3. **IS** : R-F4.
+4. **En-tête** : y écrire la règle commune de R-F4, et rappeler la règle 4 de D2 pour tout levier, présent ou à
+   venir. `impot_fortune`, à ajouter avec sa fiche, entre directement sous R1 (`demo.yaml`, N1, point 3).
+
+---
+
+## 7. Vocabulaire des fiches et des notes
+
+Le vocabulaire est descriptif dans l'ensemble :
+- « allègements de cotisations » est le terme légal ;
+- « effet comptable », « fuite par les importations » et « éviction par les prix » sont des termes techniques ;
+- les jugements (« impôt efficace », « moins distordant ») sont attribués à des lectures, avec la lecture opposée
+  en regard.
+
+J'ai cherché dans les sept fiches, les registres et `leviers.yaml` : fardeau, cadeau, assistanat, charges
+sociales, pression fiscale, dérapage, laxisme, rigueur, austérité, relance, gaspillage, vertueux, assainissement,
+soutenable, exil, confiscatoire. Les seuls passages à corriger sont ceux de R-M3, R-T1 et R-F2b.
+
+---
+
+## 8. Table complète des verdicts
+
+| Élément | Verdict | Réserves | Bloque `validee` ? | Bloque l'exposition ? |
+| --- | --- | --- | --- | --- |
+| MAC-001 | RÉSERVE | R-M1, R-M2, R-M3 | non | non (R-M1 et R-M2 bloquent le mode « monde choisi » et la révélation de l'école, hors démo publique sans eux) |
+| TRA-001 | RÉSERVE (forme) | R-T1 | non | non |
+| FIN-001 | RÉSERVE | R-P1, R-P2, R-P3, R-P5 | non | R-P3 avant l'exposition de D2 ; R-P2 avant le branchement de `POL-` |
+| Prime de risque et K1 | OK (forme) ; RÉSERVE (lecture de K1) | R-P4 | non | avant l'exposition de K1 |
+| FIS-002 (CSG) | RÉSERVE | R-F2a, R-F2b | non | oui, pour `csg` : mesure de la règle 4 de D2 (déjà dans `demo.yaml`) |
+| FIS-003 (TVA) | RÉSERVE (forme) | R-F3 | non | non |
+| FIS-004 (IS) | RÉSERVE | R-F4 (avec R-P5) | non | oui, pour `impot_societes` : écart chiffré et biais affiché si au-delà du seuil |
+| FIS-005 (carbone) | OK | remarques de forme | non | biais affiché (décision du manager, approuvée) |
+| `macro.yaml` | RÉSERVE | R-M1, point 3 | non | non |
+| `finances_publiques.yaml` | OK | (R-P3 à inscrire) | non | non |
+| `fiscalite_csg.yaml`, `_tva`, `_is`, `_energie` | OK | — | non | non |
+| `leviers.yaml` | RÉSERVE | R-L1 | non | oui, pour `bareme_ir` (B10), `csg` et `impot_societes` |
+
+**Aucune RÉSERVE BLOQUANTE.** Les fiches peuvent passer en `validee` du point de vue de la neutralité. Il faut
+mettre `neutralite: favorable_avec_reserves` dans leurs `revues`, avec un renvoi à ce fichier.
