@@ -3785,11 +3785,6 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "question_etude": "consommation_des_menages",
-   "localisation_c2": [
-    "pib.croissance_trimestrielle",
-    "chomage.taux"
-   ],
    "verifie_par": "verificateur-sources",
    "verifie_le": "2026-12-15",
    "note": "Centrale sourcée ; bornes ± 50 % (hypothese_de_jeu), faute d'intervalle publié. Statut hypothese_de_jeu le 2026-12-15 (econometre, J1-C1-R3) : centrale lue p. 33 de la source vérifiée ; bornes ± 50 % de jeu, faute d'intervalle publié (revue J1-C1-R1, § 8, MAC-001 point 3).",
@@ -3973,11 +3968,6 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "question_etude": "consommation_des_menages",
-   "localisation_c2": [
-    "pib.croissance_trimestrielle",
-    "chomage.taux"
-   ],
    "verifie_par": "verificateur-sources",
    "verifie_le": "2026-12-15",
    "note": "Centrale dérivée (avec une élasticité d'impact de 0,11, elle donne 0,46, 0,89 et 1,00 à 1, 2 et 5 ans). Les bornes sont des valeurs publiées de deux versions du modèle, pas un intervalle de confiance. Statut hypothese_de_jeu le 2026-12-15 (econometre, J1-C1-R3) : centrale dérivée par calage (convention de l'en-tête : un coefficient fixé par le seul calage est hypothese_de_jeu ; calage refait par econometre, revue J1-C1-R1, § 1) ; bornes lues p. 31 et p. 33 de la source vérifiée.",
@@ -4027,10 +4017,6 @@
    ],
    "mecanismes": [
     "MAC-001"
-   ],
-   "question_etude": "ajustement_de_l_emploi",
-   "localisation_c2": [
-    "chomage.taux"
    ],
    "verifie_par": "verificateur-sources",
    "verifie_le": "2026-12-15",
@@ -4085,10 +4071,6 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "question_etude": "exportations",
-   "localisation_c2": [
-    "pib.croissance_trimestrielle"
-   ],
    "verifie_par": "verificateur-sources",
    "verifie_le": "2026-12-15",
    "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Centrale (p. 78) et bornes (p. 77 : 0,6 dans Mésange 2010 ; 0,81 pour les services) lues ; les bornes sont des valeurs publiées, pas un intervalle de confiance.",
@@ -4113,10 +4095,6 @@
    ],
    "mecanismes": [
     "MAC-001"
-   ],
-   "question_etude": "exportations",
-   "localisation_c2": [
-    "pib.croissance_trimestrielle"
    ],
    "verifie_par": "verificateur-sources",
    "verifie_le": "2026-12-15",
@@ -4168,10 +4146,6 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "question_etude": "importations",
-   "localisation_c2": [
-    "pib.croissance_trimestrielle"
-   ],
    "verifie_par": "verificateur-sources",
    "verifie_le": "2026-12-15",
    "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Centrale (p. 84) et bornes (p. 83 : 0,29 services, 0,44 biens) lues.",
@@ -4196,10 +4170,6 @@
    ],
    "mecanismes": [
     "MAC-001"
-   ],
-   "question_etude": "importations",
-   "localisation_c2": [
-    "pib.croissance_trimestrielle"
    ],
    "verifie_par": "verificateur-sources",
    "verifie_le": "2026-12-15",
@@ -4275,10 +4245,6 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "question_etude": "investissement_des_entreprises",
-   "localisation_c2": [
-    "pib.croissance_trimestrielle"
-   ],
    "verifie_par": "verificateur-sources",
    "verifie_le": "2026-12-15",
    "note": "Centrale dérivée avec l'accélérateur ; bornes de jeu.",
@@ -4351,10 +4317,6 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "question_etude": "formation_des_prix",
-   "localisation_c2": [
-    "prix.inflation"
-   ],
    "verifie_par": "verificateur-sources",
    "verifie_le": "2026-12-15",
    "note": "Les bornes sont les valeurs du tableau à l'impact et à 2 ans, pas un intervalle de confiance. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
@@ -4384,10 +4346,6 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "question_etude": "formation_des_prix",
-   "localisation_c2": [
-    "prix.inflation"
-   ],
    "verifie_par": "verificateur-sources",
    "verifie_le": "2026-12-15",
    "note": "Calage approché hors modèle assemblé ; à refaire par econometre sur le moteur. Cette ligne de la variante sert au calage et sort donc de l'épisode des multiplicateurs proposé.",
@@ -4416,11 +4374,6 @@
    ],
    "mecanismes": [
     "MAC-001"
-   ],
-   "question_etude": "productivite_tendancielle",
-   "localisation_c2": [
-    "pib.croissance_trimestrielle",
-    "chomage.taux"
    ],
    "verifie_par": "verificateur-sources",
    "verifie_le": "2026-12-15",
@@ -4501,11 +4454,6 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "question_etude": "formation_des_salaires",
-   "localisation_c2": [
-    "prix.inflation",
-    "chomage.taux"
-   ],
    "verifie_par": "verificateur-sources",
    "verifie_le": "2026-12-15",
    "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
@@ -4534,11 +4482,6 @@
    ],
    "mecanismes": [
     "MAC-001"
-   ],
-   "question_etude": "formation_des_salaires",
-   "localisation_c2": [
-    "prix.inflation",
-    "chomage.taux"
    ],
    "verifie_par": "verificateur-sources",
    "verifie_le": "2026-12-15",
@@ -5211,10 +5154,6 @@
    "mecanismes": [
     "TRA-001"
    ],
-   "question_etude": "cout_du_travail_et_emploi",
-   "localisation_c2": [
-    "chomage.taux"
-   ],
    "verifie_par": "verificateur-sources",
    "verifie_le": "2026-12-15",
    "note": "−0,68 calibré pour reproduire l'agrégat (estimé librement −0,58, Mésange p. 47) ; e-mod.fr retient −0,30 en agrégé (ofce-wp-2018-30-ducoudre-yol, p. 9) ; tirage conditionné ε_bas ≥ ε_haut ; borne haute 1,0 hypothese_de_jeu. Transposition de catégorie : élasticité par qualification appliquée par tranche de salaire (TRA-001). Statut hypothese_de_jeu le 2026-12-15 (econometre, J1-C1-R3) : centrale lue p. 47 de la source vérifiée (calibrée dans Mésange ; −0,58 estimée librement) ; borne basse 0,30 d'e-mod.fr (ofce-wp-2018-30-ducoudre-yol, p. 9, cité en note) ; borne haute 1,0 de jeu.",
@@ -5242,10 +5181,6 @@
    ],
    "mecanismes": [
     "TRA-001"
-   ],
-   "question_etude": "cout_du_travail_et_emploi",
-   "localisation_c2": [
-    "chomage.taux"
    ],
    "verifie_par": "verificateur-sources",
    "verifie_le": "2026-12-15",
