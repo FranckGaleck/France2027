@@ -29,6 +29,19 @@ Besoins entre agents à créer en tâches. Cocher en supprimant la ligne une foi
 - narrative-designer : textes des biais `benefices_fixes` et `emissions_fixes` (deux faces ; dire que l'effet sur les émissions n'est pas calculé) ; bandeau de D2 (R-P3) ; fragments de K1 symétriques (R-P4 : déclenchement par la seule prime, aucune mesure désignée, décrue rapportée comme la montée).
 - game-designer-equilibrage : robots, vérifier que « déficit » ne domine pas sur 12 mois ; si oui, corriger par l'information, les objectifs ou le seuil de K1, jamais par les β.
 
+### Suites de J1-B4b (2026-12-16) — boucle jouable v0 intégrée
+- Décisions du manager :
+  1. Repli de l'atelier sur le barème de l'IR (tranche de test, biais `sommet_ir` affiché, `provisoire: true`) **admis pour la démo interne v0 seulement**. Interdit dans tout paquet public : il disparaît quand le moteur expose `leviers` (C1-4, levier IR global FIS-007). devops : contrôle qui refuse le repli dans une construction publique.
+  2. Masquage de « Déposer » hors du mois de dépôt admis comme règle d'affichage provisoire ; dev-moteur ajoute le refus `HORS_CALENDRIER` (ou fenêtre de dépôt dans `Prix`, D2) dans C1-4 ou EV-M1 — la règle du jeu doit vivre dans le moteur.
+- dev-moteur C1-4 : `textes_prepares` et lots de la paire (D4) ; `publications.depuis_lancement`, `prevu`, `position` (D8) ; leviers exposés ; **ensemble `jeu.conseillers.*` absent de `data/jeu/params.json`** (membres = 0, prévision « sans ensemble » sur vraies données ; F7 visible seulement avec l'ensemble de test) — à inscrire (econometre) ; agenda ordonné (D5) ; hypothèse de croissance (D6).
+- dev-moteur section 21 : commande de lancement (famille, objectifs ; D1, D7).
+- architecte : D3 (lieu des brouillons, perdus au rechargement).
+- A5 / EV-M : cartes d'événement (E1), choix des fragments de la ministre, popularité, mouvements, `Prix.insuffisance`.
+- dev-ux : points d'accroche `data-bulle`, `data-testid`, `.session`.
+- dev-interface (lot suivant) : `levier_affiche` en clé i18n ; bulles vues sauvegardées (réglages de l'hôte) ; ordre de la paire par parité de la graine quand le moteur le sert ; `format.signe.*` (ADR 0008-A2).
+- Outillage : Chromium headless tourne en local avec libnss3, libnspr4 et libasound extraites dans le scratchpad (méthode de dev-interface) ; Playwright local 14/14.
+- panel-joueurs : passage 1 possible sur la v0 dès maintenant (boucle juin → octobre, emplacements marqués).
+
 ### Suites de J1-C1-FIS7 et J1-C1-A2 (2026-12-15)
 - MAC-001 et TRA-001 : toutes les revues rendues (favorables ou avec réserves). eco-macro J1-C1-M3 lancée (P1 : alignement sur ADR 0003-A8, réserves M1, M2, T1 à T3, forme du champ `revues`). Puis passage en `validee` par le manager.
 - dev-moteur C1-4 : brief après M3 et prérequis P2 (FIS-006 `validee`, sinon C1-4 livre `c^TRA` nul et CICE non évaluable), P3 (data-engineer : t0−1, période des flux, écarts de calage, `δ`, taux apparent publié), P5 (econometre : seuils 0,9 et 1,8 SMIC en `fix(params)` avant l'unique régénération, retrait du multiplicateur). Version_format « main + 1 ». Annotation FIS-006 sur le code du barème.
