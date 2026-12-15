@@ -164,14 +164,21 @@ def construire(graine: int, entrees: Entrees | None = None) -> Resultat:
     # Marges 7 et 8 (C-B10-b) : la tranche de quotient dépend de R = RFR − complément, donc du partage du
     # complément, résolu avec les poids calés. Si ce partage fait changer un foyer de tranche, on recale (toujours
     # depuis les poids de sondage) sur les tranches recalculées, jusqu'à ce que le partage ne déplace plus aucun
-    # foyer : toutes les marges sont alors tenues par les poids finaux. Point fixe, sans aléa ; sans les marges 7
-    # et 8, une seule itération (aucune colonne de calage ne dépend du partage).
+    # foyer (point fixe : toutes les marges tenues exactement) ou qu'il redonne un classement déjà vu (cycle, en
+    # pratique un foyer au bord d'un seuil : les marges 7 et 8 sont alors tenues à son poids près). Sans aléa. Les
+    # écarts sont ensuite recalculés sur le classement final et doivent tenir les tolérances du pré-enregistrement.
+    # Sans les marges 7 et 8, une seule itération (aucune colonne de calage ne dépend du partage).
     if tq is not None:
+        vus = [k_cale]
         for _ in range(ITERATIONS_PARTAGE_MAX):
             k = construction.tranches_quotient(tir.r_imposable, tir.quarts, tq.seuils)
             essais[-1]["foyers_changes_de_tranche"] = int(np.count_nonzero(k != k_cale))
             if np.array_equal(k, k_cale):
                 break
+            if any(np.array_equal(k, v) for v in vus):
+                essais[-1]["cycle"] = True
+                break
+            vus.append(k)
             contr, fusions = construction.contraintes(e.marges, tir, e.marges.tolerances, int(plan["seuil_fusion"]))
             k_cale = k
             res = _caler(tir.d, contr, plan, graine, essais)
@@ -179,6 +186,10 @@ def construire(graine: int, entrees: Entrees | None = None) -> Resultat:
             taux = construction.repartir(tir, w, e.postes, e.structure, e.legislation)
         else:
             raise RuntimeError(f"graine {graine} : partage du complément et marges 7 et 8 sans point fixe : {essais}")
+        contr, fusions = construction.contraintes(e.marges, tir, e.marges.tolerances, int(plan["seuil_fusion"]))
+        hors = [(c.libelle, r_) for c, _v, r_ in construction.ecarts(contr, w) if abs(r_) > c.tolerance]
+        if hors:
+            raise RuntimeError(f"graine {graine} : marges hors tolérance après le partage du complément : {hors}")
     if not np.array_equal(tir.rfr, tir.rfr_cible):
         raise RuntimeError(f"graine {graine} : RFR recalculé différent de sa cible après le partage du complément")
     for k, v in taux.items():
