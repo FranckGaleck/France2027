@@ -9,8 +9,8 @@
     "id": {"type": "string", "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)+$"},
     "libelle": {"type": "string", "minLength": 5},
     "unite": {
-      "description": "Vocabulaire fermé : chaque unité correspond à un type du moteur (ADR 0003). Ajouter une unité demande un amendement de l'ADR.",
-      "enum": ["euros", "part", "points", "par_point", "sans_dimension", "parts_fiscales", "personnes", "annees", "mois", "entier", "booleen", "capital_politique", "capacite_administrative", "places_ordre_du_jour"]
+      "description": "Vocabulaire fermé : chaque unité correspond à un type du moteur (ADR 0003). Ajouter une unité demande un amendement de l'ADR. tonnes_co2 et euros_par_tonne_co2 (A6, point 3) : au schéma avant C1-4, lues par le moteur à partir de la PR de C1-4 seulement.",
+      "enum": ["euros", "part", "points", "par_point", "sans_dimension", "parts_fiscales", "personnes", "annees", "mois", "entier", "booleen", "capital_politique", "capacite_administrative", "places_ordre_du_jour", "tonnes_co2", "euros_par_tonne_co2"]
     },
     "centrale": {"type": "number"},
     "basse": {"type": "number"},

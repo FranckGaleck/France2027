@@ -296,6 +296,13 @@ passer `r.salaires_exoneres` de la même graine. `construire(1, e).octets()` ég
   `question_etude` et `exclusion_etude` ; les autres peuvent les porter à l'avance. Filtre 2 (constructeur
   `params`, vérifié par `make data-check`) : `question_etude` et `localisation_c2` ne sont recopiés que pour les
   paramètres lus par un mécanisme implémenté ; `exclusion_etude` n'est **jamais** recopié.
+* Unités du CO2 (ADR 0003-A6, point 3), en fin de l'énumération du schéma : `tonnes_co2` (masse de dioxyde de
+  carbone émise par la combustion d'énergies fossiles, flux sur la période du champ qui la porte ; aucune valeur
+  légale) et `euros_par_tonne_co2` (euros courants par tonne, pas légal 0,01 €/t, valeur légale ≥ 0). Le moteur
+  actuel refuse une unité inconnue au chargement : aucun paramètre ne les porte avant la PR de C1-4, qui décommente
+  `fiscal.energie.carbone.taux` (`euros_par_tonne_co2`, `legal`, `indexation: aucune`) avec les variantes de
+  `Unite` et `Valeur`. Les émissions de `macro.json` seront en `tonnes_co2` par trimestre, déclarées dans
+  `unites`.
 * Champ facultatif `serie` (ADR 0005-A1, point 2), paramètres `legal` seulement : modèle d'identifiant d'une série
   de longueur variable, qui contient une fois `<k>` (motif `^[a-z0-9_.]*<k>[a-z0-9_.]*$`), par exemple
   `fiscal.ir.bareme.tranche_<k>.taux`. L'`id` est le modèle où `<k>` vaut un entier `k ≥ 1` sans zéro en tête. La

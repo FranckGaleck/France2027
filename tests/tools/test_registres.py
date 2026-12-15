@@ -176,6 +176,16 @@ def test_parametre_legal_incertain(tmp_path):
     assert any("basse = centrale = haute" in e for e in erreurs)
 
 
+def test_unites_du_co2_au_schema(tmp_path):
+    """ADR 0003-A6, point 3 : tonnes_co2 et euros_par_tonne_co2 acceptées par le schéma (lues par le moteur à C1-4)."""
+    racine = depot(tmp_path)
+    ecrire(racine / "sources/registre.yaml", [SOURCE_OK])
+    taux = dict(PARAM_LEGAL, id="fiscal.energie.exemple.taux", unite="euros_par_tonne_co2", centrale=10.0)
+    taux.update(basse=10.0, haute=10.0)
+    ecrire(racine / "params/registre/a.yaml", [taux, dict(PARAM_OK, unite="tonnes_co2")])
+    assert controler_parametres(racine).ok
+
+
 def test_parametre_unite_inconnue(tmp_path):
     racine = depot(tmp_path)
     ecrire(racine / "sources/registre.yaml", [SOURCE_OK])
