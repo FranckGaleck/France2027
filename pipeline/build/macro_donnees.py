@@ -342,7 +342,7 @@ def fin001(apu: Apu, is_rows: list[dict], annee: int, total_recettes_trim: int, 
         note = "bénéfice imposable par taux publié à partir de 2018 (DGFiP n° 39)"
         is_ass = {k: {"valeur": None, "nature": "non_publie", "note": note} for k in ("taux_normal", "taux_reduit")}
     a_relever = lambda note: {"valeur": None, "nature": "a_relever", "note": note}  # noqa: E731
-    repss = "repss-financement-placss-2024, p. 31 (PDF) : valeur d'un point de CSG par assiette, relevé humain"
+    repss = "dss-repss-financement-placss-2024, p. 31 (PDF) : valeur d'un point de CSG par assiette, relevé humain"
     assiettes = {
         "csg": {"activite": a_relever(repss), "remplacement": a_relever(repss), "patrimoine": a_relever(repss)},
         "tva": {"taux_normal": a_relever("tresor-eco-371-tva-2025, inaccessible aux agents : relevé humain")},

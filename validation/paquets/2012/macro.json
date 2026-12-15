@@ -123,17 +123,17 @@
     "activite": {
      "valeur": null,
      "nature": "a_relever",
-     "note": "repss-financement-placss-2024, p. 31 (PDF) : valeur d'un point de CSG par assiette, relevé humain"
+     "note": "dss-repss-financement-placss-2024, p. 31 (PDF) : valeur d'un point de CSG par assiette, relevé humain"
     },
     "remplacement": {
      "valeur": null,
      "nature": "a_relever",
-     "note": "repss-financement-placss-2024, p. 31 (PDF) : valeur d'un point de CSG par assiette, relevé humain"
+     "note": "dss-repss-financement-placss-2024, p. 31 (PDF) : valeur d'un point de CSG par assiette, relevé humain"
     },
     "patrimoine": {
      "valeur": null,
      "nature": "a_relever",
-     "note": "repss-financement-placss-2024, p. 31 (PDF) : valeur d'un point de CSG par assiette, relevé humain"
+     "note": "dss-repss-financement-placss-2024, p. 31 (PDF) : valeur d'un point de CSG par assiette, relevé humain"
     }
    },
    "tva": {
@@ -4621,7 +4621,7 @@
   },
   {
    "champ": "segments",
-   "id": "insee-budget-famille-2017-tf206",
+   "id": "insee-bdf-2017-depenses",
    "tableau": "TF206 (Budget de famille 2017) : postes 045 (électricité, gaz et autres combustibles) et 072 (dépenses d'utilisation des véhicules) par décile de niveau de vie, pondérés par la répartition des foyers du segment entre dixièmes de RFR par part (menages.json)",
    "nature": "estime",
    "methode": "dixièmes de RFR par part assimilés aux déciles de niveau de vie ; part_energie_fossile = 045 + 072, majorant (électricité et entretien des véhicules compris), en attente de FIN-001"
@@ -4656,7 +4656,7 @@
   },
   {
    "champ": "etat_depart.recettes_observees",
-   "id": "insee-impots-categorie-2025",
+   "id": "insee-comptes-apu-2025",
    "tableau": "t_3217 (2012) : TVA (D211), CSG, IRPP et IS avant crédits, TICPE + TICGN + autres taxes sur l'énergie, cotisations sociales effectives ; reste = total des recettes de t_3201",
    "nature": "derive",
    "methode": "structure annuelle de 2012 × 4 × total trimestriel de départ / total annuel de 2012 (facteur des recettes 1.030143, des dépenses 1.016400) : Σ / 4 égale les totaux de comptes_depart.administrations"

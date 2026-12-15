@@ -149,12 +149,12 @@ REGISTRE = {
     "emploi": "insee-bdm-emploi-chomage-ipc",
     "patrimoine": "insee-cna-2020-patrimoine-t8200",
     "actifs": "insee-projection-population-active-2022",
-    "budget": "insee-budget-famille-2017-tf206",
+    "budget": "insee-bdf-2017-depenses",  # tableau TF206 (fusion J1-C1-3c)
     "bce": "bce-irs-taux-longs-fr-de-2009",
     "tes": "eurostat-naio-10-cp1700-fr",
     "detenteurs": "eurostat-gov-10dd-ggd-fr",
     "apu": "insee-comptes-apu-2025",
-    "impots": "insee-impots-categorie-2025",
+    "impots": "insee-comptes-apu-2025",  # tableau 3.217 (fusion J1-C1-3c)
     "fonctions": "insee-depenses-fonction-2025",
     "is": "dgfip-statistiques-39-is-2024",
     "cor": "cor-ra-2026-donnees-p2",

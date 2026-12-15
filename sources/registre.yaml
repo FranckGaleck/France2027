@@ -69,25 +69,6 @@
   verifie_le: null
   note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
   auteurs: de Mooij, Ederveen
-- id: mesange-2017
-  titre: 'Le modèle macroéconométrique Mésange : réestimation et nouveautés'
-  url: https://www.tresor.economie.gouv.fr/Articles/2017/05/12/le-modele-macroeconometrique-mesange-reestimation-et-nouveautes
-  type: rapport
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: >-
-    Non ouverte par verificateur-sources le 2026-12-15 (tâche J1-VS4) : page du site de la DG Trésor, qui coupe la
-    connexion aux agents ; rien n'a été contourné. Le document lui-même est vérifié sous insee-g2017-04-mesange. Le
-    PDF de l'Insee (p. 2) précise que l'étude est publiée parallèlement en document de travail n° 2017/04 de la DG
-    Trésor : il s'agit de la même étude. Fusion proposée vers insee-g2017-04-mesange : elle demande de changer la
-    référence dans params/registre/elasticites_initiales.yaml (macro.multiplicateur.depense.an1, sans page ; pages
-    utiles p. 102 et p. 105, première année 1,31 et 0,78) et dans les fiches qui la citent. Si la fusion est
-    refusée, À RELEVER PAR UN HUMAIN : que la page du Trésor du 12/05/2017 renvoie bien au document de travail
-    2017/04. — Note d'origine : Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser
-    par verificateur-sources.
-  auteurs: Insee, DG Trésor
-  annee: 2017
 - id: bandeira-pappa-sajedi-vella-2016
   titre: 'Fiscal consolidation in a low inflation environment: pay cuts versus lost jobs'
   url: https://www.bankofengland.co.uk/-/media/boe/files/working-paper/2016/fiscal-consolidation-in-a-low-inflation-environment-pay-cuts-versus-lost-jobs.pdf
@@ -1843,6 +1824,19 @@
     102-125 (variantes : investissement public, dépense composite, cotisations employeurs, TVA, CSG, IR, demande
     mondiale) ; p. 107 (baisse des cotisations employeurs de 1 point de PIB ex ante, 3,7 points de taux) ; p. 113
     (répercussion de la TVA instantanée et intégrale). Cité par MAC-001 et TRA-001.
+    — Fusion faite par data-engineer le 2026-12-15 (J1-C1-3c), acceptée par econometre (C1-revue-econometre, § 10.3)
+    : cette entrée absorbe mesange-2017, page de présentation de la DG Trésor du 12/05/2017
+    (https://www.tresor.economie.gouv.fr/Articles/2017/05/12/le-modele-macroeconometrique-mesange-reestimation-et-nouveautes),
+    même étude publiée en document de travail DG Trésor n° 2017/04 (PDF Insee p. 2). Citations reportées ici :
+    macro.multiplicateur.depense.an1 (p. 102 et p. 105). Note de l'entrée absorbée : Non ouverte par
+    verificateur-sources le 2026-12-15 (tâche J1-VS4) : page du site de la DG Trésor, qui coupe la connexion aux
+    agents ; rien n'a été contourné. Le document lui-même est vérifié sous insee-g2017-04-mesange. Le PDF de l'Insee
+    (p. 2) précise que l'étude est publiée parallèlement en document de travail n° 2017/04 de la DG Trésor : il
+    s'agit de la même étude. Fusion proposée vers insee-g2017-04-mesange : elle demande de changer la référence dans
+    params/registre/elasticites_initiales.yaml (macro.multiplicateur.depense.an1, sans page ; pages utiles p. 102 et
+    p. 105, première année 1,31 et 0,78) et dans les fiches qui la citent. Si la fusion est refusée, À RELEVER PAR
+    UN HUMAIN : que la page du Trésor du 12/05/2017 renvoie bien au document de travail 2017/04. — Note d'origine :
+    Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
   auteurs: Bardaji, Campagne, Khder, Lafféter, Simon (Insee) ; Dufernez, Elezaar, Leblanc, Masson, Partouche (DG Trésor)
   annee: 2017
 - id: insee-ip1815-epargne-quintiles-2017
@@ -1928,28 +1922,6 @@
     multiplicateurs proposé).
   auteurs: Le Garrec, Touzé (OFCE)
   annee: 2020
-- id: bce-irs-taux-long-terme-fr-de
-  titre: Taux d'intérêt à long terme harmonisés (critère de convergence), France et Allemagne, moyennes mensuelles (série IRS de la BCE)
-  url: https://data-api.ecb.europa.eu/service/data/IRS/M.FR.L.L40.CI.0000.EUR.N.Z?startPeriod=2023-01&format=csvdata
-  type: donnees
-  statut: verifiee
-  verifie_par: verificateur-sources
-  verifie_le: '2026-12-15'
-  note: >-
-    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : séries IRS M.FR et M.DE (L40, CI, 10 ans,
-    critère de convergence) rechargées depuis 2009-01 ; elles contiennent la fenêtre de cette entrée. Écarts FR − DE
-    recalculés, tous identiques aux relevés, en points de base : mai 2024 51 ; juin 2024 67 ; novembre 2024 78 ;
-    décembre 2024 83 ; janvier 2025 84 ; août 2025 75 ; septembre 2025 82 ; novembre 2025 78 ; janvier 2026 72 ;
-    octobre 2026 147 ; novembre 2026 152. Doublon de bce-irs-taux-longs-fr-de-2009 (mêmes séries, fenêtre plus
-    courte) : fusion proposée. — Note d'origine : Téléchargé par eco-macro le 2026-12-14 ; série allemande à la même
-    adresse avec DE à la place de FR. SHA-256 du fichier FR
-    90b4afe8d32b69f492923f6e123c90deeca327a423102b4faca85f324136f35f, du fichier DE
-    811c0389c6c1c77d59b908b2d822a35b272530f72868c1bf31327572cfc315a9 (les séries sont révisables). Écarts FR − DE en
-    points de base : mai 2024 51, juin 2024 67, novembre 2024 78, décembre 2024 83, janvier 2025 84, août 2025 75,
-    septembre 2025 82, novembre 2025 78, janvier 2026 72, octobre 2026 147, novembre 2026 152. Licence : mêmes
-    conditions que bce-taux-directeurs. Cité par MAC-001 (proposition de prime de risque pour FIN-001).
-  auteurs: Banque centrale européenne
-  annee: 2026
 - id: insee-impots-comptes-nationaux-2024
   titre: 'Insee, « Impôts. Données annuelles de 1995 à 2025 » (comptes nationaux annuels, base 2020)'
   url: https://www.insee.fr/fr/statistiques/2381408
@@ -1963,7 +1935,7 @@
     le 28/08/2026. Tableau « Impôts » en Md€, colonnes 2020 à 2025, 2024 semi-définitif. Valeurs 2024 : TVA 207,8 ;
     TICPE 30,2 ; CSG 153,1 (note 1 : hors CSG sur les jeux) ; CRDS 9,1 ; IRPP avant crédits 96,0 ; IS avant crédits
     68,0. Le tableau affiché couvre 2020-2025 ; la série longue est dans le classeur xlsx de la page, non ouvert.
-    Mêmes valeurs, arrondies, que insee-impots-categorie-2025 (t_3217). — Note d'origine : Proposée par
+    Mêmes valeurs, arrondies, que insee-comptes-apu-2025 (t_3217). — Note d'origine : Proposée par
     eco-fiscalite (tâche J1-C2a, 2026-12-14), page lue par l'outil de lecture web : tableau « Impôts », en Md€, paru
     le 28/08/2026 ; 2024 en données semi-définitives. Valeurs 2024 relevées : TVA 207,8 ; accises sur les produits
     énergétiques (TICPE) 30,2 ; CSG 153,1 (hors CSG sur les jeux) ; CRDS 9,1 ; IRPP avant crédits 96,0 ; IS avant
@@ -1971,38 +1943,6 @@
     verificateur-sources (valeurs et date de parution).
   auteurs: Insee
   annee: 2026
-- id: repss-financement-placss-2024
-  titre: 'Rapport d''évaluation des politiques de sécurité sociale, annexe 1 « Financement », projet de loi d''approbation des comptes de la sécurité sociale 2024'
-  url: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/922276/file/PLACSS%202024%20Annexe%201%20-%20REPSS%20Financement%202025.pdf
-  type: rapport
-  statut: verifiee
-  verifie_par: verificateur-sources
-  verifie_le: '2026-12-15'
-  note: >-
-    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : même fichier que
-    dss-repss-financement-placss-2024 (même URL, même SHA-256), page imprimée = page du PDF − 2. P. 24 : la CSG
-    prélève 9,2 % sur les revenus d'activité en 2024. P. 29 : depuis 2018, 17,2 % sur les revenus du capital, soit
-    CRDS 0,5 %, CSG 9,2 % et prélèvement de solidarité 7,5 %, ce dernier n'étant plus affecté à la sécurité sociale.
-    P. 31 : 17,6 Md€ et parts de 67,0 / 21,5 / 10,9 / 0,6 %, comme relevé. P. 57 : recettes de CSG de 128,2 Md€ en
-    2024, en hausse de 6,2 % (champ du régime général). Le chiffre de patrimoine (1,9 Md€) déduit par différence du
-    graphique 1 n'a pas été vérifié : le graphique est une image. Doublon de dss-repss-financement-placss-2024 :
-    fusion proposée. — Note d'origine : Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14), PDF téléchargé et lu
-    (SHA-256 c582bca3e9dc3bfbe791a479c7ad4a73cb8f2798f3598aa4080e8d010cc4f04f). Pagination imprimée = page du PDF −
-    2. p. 31 (PDF 33), § 1.4.1 et graphique 1 : valeur d'un point de CSG en 2024 = 17,6 Md€ (16,9 Md€ en 2023) ;
-    revenus d'activité 67,0 % du rendement, remplacement 21,5 %, patrimoine et placement 10,9 %, jeux 0,6 % ;
-    étiquettes du graphique 1 : activité 11,8 ; remplacement 3,8 ; jeux 0,1 Md€ (l'étiquette patrimoine est
-    illisible dans le texte extrait : 1,9 Md€ par différence, à lire sur le graphique). p. 32 (PDF 34) : méthode
-    (rendement constaté augmenté des exonérations, rapporté au taux en vigueur). p. 24 (PDF 26) : taux de CSG sur
-    les revenus d'activité de 9,2 % en 2024. p. 29 (PDF 31) : prélèvements sur les revenus du capital depuis 2018 =
-    CRDS 0,5 %, CSG 9,2 %, prélèvement de solidarité 7,5 %. p. 57 (PDF 59) : recettes de CSG du régime général 128,2
-    Md€ en 2024.
-    Relevés ajoutés par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), même PDF : p. 46 (PDF 48), § 1.6.1, tableau 1 (champ ASSO, droits constatés, Md€) : 2024, allègements généraux et modulations des taux 77,6 ; réduction générale
-    dégressive 39,4 ; famille des salariés 9,6 ; maladie 6 points des salariés 26,4 ; total des exonérations 88,9. p. 90 (PDF 92), indicateur 2.8, tableau 1 (législation au 1er janvier, non-cadre, AT-MP au taux moyen) : au SMIC en 2024,
-    régime général 1,66 % (toutes tailles), UNEDIC 0, AGIRC-ARRCO/CEG 0, autres 1,45 / 3,90 / 4,35 % ; au plafond, régime général 23,44 %, UNEDIC 4,05 %, AGIRC-ARRCO/CEG 6,01 %, autres 1,55 / 4,00 / 4,85 %.
-    p. 91 (PDF 93) : taux plafonné relevé de 0,25 point de 2012 à 2016, déplafonné de 0,3 point de 2013 à 2017, swap de 0,12 point vieillesse/AT-MP au 1er janvier 2024 ; taux moyen AT-MP de 2,12 % au 1er janvier
-    2024 ; Agirc-Arrco 4,72 % (6,01 % avec la CEG) ; AGS à 0,25 % depuis le 1er juillet 2024 ; chômage abaissé de 0,05 point au 1er mai 2025. p. 93 (PDF 95) : méthode (taux AT-MP moyen de 2,12 % en 2024 et 2025, CSA 0,3 %).
-  auteurs: Direction de la sécurité sociale
-  annee: 2025
 - id: service-public-f2971-csg-crds
   titre: 'Service-public.gouv.fr, fiche F2971 « CSG et CRDS sur les revenus d''activité et de remplacement »'
   url: https://www.service-public.gouv.fr/particuliers/vosdroits/F2971
@@ -2396,10 +2336,10 @@
   auteurs: SDES
   annee: 2026
 - id: insee-bdf-2017-depenses
-  titre: 'Insee Résultats, « Les dépenses des ménages en France en 2017 », enquête Budget de famille (tableau TF106, dépenses annuelles moyennes selon le niveau de vie)'
+  titre: 'Insee Résultats, « Les dépenses des ménages en France en 2017 », enquête Budget de famille (tableaux TF106, dépenses annuelles moyennes selon le niveau de vie, et TF206, structure des dépenses selon le niveau de vie)'
   url: https://www.insee.fr/fr/statistiques/4648335
   type: donnees
-  licence: Licence Ouverte Etalab 2.0
+  licence: Licence Ouverte 2.0 (conditions générales de l'Insee, https://www.insee.fr/fr/information/2008466)
   statut: verifiee
   verifie_par: verificateur-sources
   verifie_le: '2026-12-15'
@@ -2414,6 +2354,25 @@
     détaillée avec les postes 045 « Électricité, gaz et autres combustibles » et 0722 « Carburants et lubrifiants ».
     Découpage (déciles ou quintiles) et champ (France ou métropole) à confirmer par data-engineer à l'ouverture du
     fichier.
+    — Fusion faite par data-engineer le 2026-12-15 (J1-C1-3c), acceptée par econometre (C1-revue-econometre, § 10.3)
+    : une entrée pour la page, qui propose TF106 et TF206 ; elle absorbe insee-budget-famille-2017-tf206
+    (https://www.insee.fr/fr/statistiques/fichier/4648335/TF206.csv). Chaque citation garde son tableau (TF106 ou
+    TF206) dans page ou tableau. macro.json lit TF206 (fichier du pipeline, source insee_comptes). Note de l'entrée
+    absorbée : Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : TF206.csv rechargé, SHA-256
+    identique à celui de data-engineer ; page parue le 15/09/2020. Coefficients budgétaires (%) par décile DECUC 1 à
+    10 et TOT. Poste 045 : 6,0 au 1er décile, 6,1, 5,9, 5,6, 5,4, 5,0, 5,0, 4,4, 4,3, puis 4,0 au 10e ; 4,9 pour
+    l'ensemble. Poste 072 : 5,6 au 1er décile, 6,3, 6,3, 6,6, 7,2, 6,6, 6,5, 6,2, 6,2, puis 4,7 au 10e ; 6,1 pour
+    l'ensemble. Contexte : le poste 072 couvre toute l'utilisation des véhicules (pièces, entretien), au-delà des
+    carburants (0722) ; et le sous-poste 07221 range l'électricité avec les carburants. C'est donc bien un majorant,
+    comme l'indique la note d'origine. Le champ « France hors Mayotte » n'apparaît pas dans le texte de la page lu
+    ici : à confirmer dans la documentation. — Note d'origine : Fichier du pipeline (source insee_comptes), page
+    https://www.insee.fr/fr/statistiques/4648335 (« Les dépenses des ménages en France en 2017 »), téléchargé le
+    2026-12-14 par data-engineer (tâche J1-C1-3), 7 591 octets, sha256
+    a90587abe7da57949b503bf2cda5ee2afc27870fd23461df5bafec0d7f05ce7a. Postes lus : 045 (électricité, gaz et autres
+    combustibles) et 072 (dépenses d'utilisation des véhicules personnels), par décile de niveau de vie (DECUC 1 à
+    10). Relevés : 045 : 6,0 % au 1er décile, 4,0 % au 10e, 4,9 % pour l'ensemble ; 072 : 5,6 % au 1er décile, 4,7 %
+    au 10e, 6,1 % pour l'ensemble. Sert à l'estimation (majorant) de la part de l'énergie fossile par segment, en
+    attente de FIN-001. À vérifier par verificateur-sources.
   auteurs: Insee
   annee: 2020
 - id: labandeira-labeaga-lopez-otero-2017
@@ -2436,7 +2395,7 @@
   auteurs: Labandeira, Labeaga, López-Otero
   annee: 2017
 - id: insee-comptes-apu-2025
-  titre: 'Insee, « Dépenses et recettes des administrations publiques en 2025 », comptes nationaux annuels base 2020, tableaux 3.201 à 3.215'
+  titre: 'Insee, « Dépenses et recettes des administrations publiques en 2025 », comptes nationaux annuels base 2020, tableaux 3.201 à 3.215 et 3.217 (principaux impôts par catégorie)'
   url: https://www.insee.fr/fr/statistiques/8988845
   type: donnees
   licence: Licence Ouverte Etalab 2.0
@@ -2470,24 +2429,17 @@
     consolidées entre sous-secteurs. Sert aux comptes de départ de FIN-001.
     Ajout data-engineer (tâche J1-C1-3b, 2026-12-15) : copie du pipeline (source insee_comptes) de t_3201, t_3205, t_3212 et de t_3202_fr.xlsx (APUC, S1311 ; 33 672 octets, SHA-256
     b72a14c0143def4d251b09bf4f439d05d8111385666f3e0c6231e6236141e71a), années 2010 à 2025 ; sert à la dépense typée par sous-secteur, aux transferts internes (D73, D733) et aux APUL de macro.json.
-  auteurs: Insee
-  annee: 2026
-- id: insee-impots-categorie-2025
-  titre: 'Insee, tableau 3.217 « Principaux impôts par catégorie », comptes nationaux annuels base 2020 (édition 2025)'
-  url: https://www.insee.fr/fr/statistiques/fichier/8988845/t_3217_fr.xlsx
-  type: donnees
-  licence: Licence Ouverte Etalab 2.0
-  statut: verifiee
-  verifie_par: verificateur-sources
-  verifie_le: '2026-12-15'
-  note: >-
-    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : classeur t_3217 rechargé, SHA-256 identique à
-    celui d'eco-fiscalite. Valeurs 2024 et 2025 retrouvées (Md€) : TVA (D211) 207,753 et 208,821 ; TICPE 30,188 et
-    30,457 ; TICGN 3,179 et 3,395 ; CSG 153,148 et 156,583 ; IRPP avant crédits 96,018 et 103,626 ; IS avant crédits
-    67,955 et 69,473 ; cotisations sociales effectives 432,389 et 446,329 ; prélèvements obligatoires 1 254,024 et 1
-    305,067, soit 42,72 % et 43,63 % du PIB. Note (**) du tableau : la CSG et la CRDS sur les jeux sont classées
-    dans les impôts sur les produits, pas dans la ligne CSG. — Note d'origine : Proposée par eco-fiscalite (tâche
-    J1-C1, C1-2, 2026-12-14), classeur téléchargé et lu (SHA-256
+    — Fusion faite par data-engineer le 2026-12-15 (J1-C1-3c), acceptée par econometre : cette entrée absorbe
+    insee-impots-categorie-2025, tableau 3.217 « Principaux impôts par catégorie » de la même page
+    (https://www.insee.fr/fr/statistiques/fichier/8988845/t_3217_fr.xlsx). Citations reportées ici : FIN-001
+    (recettes de départ), FIS-005, macro.json (fichier t_3217_fr.xlsx de la source insee_comptes). Note de l'entrée
+    absorbée : Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : classeur t_3217 rechargé, SHA-256
+    identique à celui d'eco-fiscalite. Valeurs 2024 et 2025 retrouvées (Md€) : TVA (D211) 207,753 et 208,821 ; TICPE
+    30,188 et 30,457 ; TICGN 3,179 et 3,395 ; CSG 153,148 et 156,583 ; IRPP avant crédits 96,018 et 103,626 ; IS
+    avant crédits 67,955 et 69,473 ; cotisations sociales effectives 432,389 et 446,329 ; prélèvements obligatoires
+    1 254,024 et 1 305,067, soit 42,72 % et 43,63 % du PIB. Note (**) du tableau : la CSG et la CRDS sur les jeux
+    sont classées dans les impôts sur les produits, pas dans la ligne CSG. — Note d'origine : Proposée par
+    eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), classeur téléchargé et lu (SHA-256
     589b94cf953d0fdb6e07b123dcadfd11b831e866096ec0cfb0911d62ae432790). En Md€, 2024 puis 2025 : TVA (D211) 207,75 ;
     208,82 ; TICPE 30,19 ; 30,46 ; accise sur le gaz naturel 3,18 ; 3,40 ; CSG 153,15 ; 156,58 ; IRPP avant crédits
     96,02 ; 103,63 ; IS avant crédits 67,95 ; 69,47 ; cotisations sociales effectives 432,39 ; 446,33 ; prélèvements
@@ -2725,6 +2677,37 @@
     de 6 points de la cotisation patronale d'assurance maladie des salariés 26,4, baisse du taux d'allocations
     familiales des salariés 9,6, total des exonérations 88,9 Md€. Sert aux contrôles RDT-CSG, RDT-ALLEG-MALADIE et
     RDT-ALLEG-RG. À vérifier : le périmètre de la valeur du point (« affectée au régime général »).
+    — Fusion faite par data-engineer le 2026-12-15 (J1-C1-3c), acceptée par econometre (C1-revue-econometre, § 10.3)
+    : cette entrée absorbe repss-financement-placss-2024 (même URL, même SHA-256), identifiant gardé parce que les
+    contrôles gelés RDT-CSG et RDT-ALLEG le citent. Citations reportées ici : fiscal.csg.taux.activite (p. 24),
+    fiscal.csg.taux.patrimoine_placements (p. 29), barèmes de cotisations employeurs (p. 46, 90, 91, 93), FIS-002,
+    FIS-006, FIN-001, CSG-2018, macro.json (p. 31). Note de l'entrée absorbée : Vérifiée par verificateur-sources le
+    2026-12-15 (tâche J1-VS4) : même fichier que dss-repss-financement-placss-2024 (même URL, même SHA-256), page
+    imprimée = page du PDF − 2. P. 24 : la CSG prélève 9,2 % sur les revenus d'activité en 2024. P. 29 : depuis
+    2018, 17,2 % sur les revenus du capital, soit CRDS 0,5 %, CSG 9,2 % et prélèvement de solidarité 7,5 %, ce
+    dernier n'étant plus affecté à la sécurité sociale. P. 31 : 17,6 Md€ et parts de 67,0 / 21,5 / 10,9 / 0,6 %,
+    comme relevé. P. 57 : recettes de CSG de 128,2 Md€ en 2024, en hausse de 6,2 % (champ du régime général). Le
+    chiffre de patrimoine (1,9 Md€) déduit par différence du graphique 1 n'a pas été vérifié : le graphique est une
+    image. Doublon de dss-repss-financement-placss-2024 : fusion proposée. — Note d'origine : Proposée par
+    eco-fiscalite (tâche J1-C2a, 2026-12-14), PDF téléchargé et lu (SHA-256
+    c582bca3e9dc3bfbe791a479c7ad4a73cb8f2798f3598aa4080e8d010cc4f04f). Pagination imprimée = page du PDF − 2. p. 31
+    (PDF 33), § 1.4.1 et graphique 1 : valeur d'un point de CSG en 2024 = 17,6 Md€ (16,9 Md€ en 2023) ; revenus
+    d'activité 67,0 % du rendement, remplacement 21,5 %, patrimoine et placement 10,9 %, jeux 0,6 % ; étiquettes du
+    graphique 1 : activité 11,8 ; remplacement 3,8 ; jeux 0,1 Md€ (l'étiquette patrimoine est illisible dans le
+    texte extrait : 1,9 Md€ par différence, à lire sur le graphique). p. 32 (PDF 34) : méthode (rendement constaté
+    augmenté des exonérations, rapporté au taux en vigueur). p. 24 (PDF 26) : taux de CSG sur les revenus d'activité
+    de 9,2 % en 2024. p. 29 (PDF 31) : prélèvements sur les revenus du capital depuis 2018 = CRDS 0,5 %, CSG 9,2 %,
+    prélèvement de solidarité 7,5 %. p. 57 (PDF 59) : recettes de CSG du régime général 128,2 Md€ en 2024. Relevés
+    ajoutés par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), même PDF : p. 46 (PDF 48), § 1.6.1, tableau 1 (champ
+    ASSO, droits constatés, Md€) : 2024, allègements généraux et modulations des taux 77,6 ; réduction générale
+    dégressive 39,4 ; famille des salariés 9,6 ; maladie 6 points des salariés 26,4 ; total des exonérations 88,9.
+    p. 90 (PDF 92), indicateur 2.8, tableau 1 (législation au 1er janvier, non-cadre, AT-MP au taux moyen) : au SMIC
+    en 2024, régime général 1,66 % (toutes tailles), UNEDIC 0, AGIRC-ARRCO/CEG 0, autres 1,45 / 3,90 / 4,35 % ; au
+    plafond, régime général 23,44 %, UNEDIC 4,05 %, AGIRC-ARRCO/CEG 6,01 %, autres 1,55 / 4,00 / 4,85 %. p. 91 (PDF
+    93) : taux plafonné relevé de 0,25 point de 2012 à 2016, déplafonné de 0,3 point de 2013 à 2017, swap de 0,12
+    point vieillesse/AT-MP au 1er janvier 2024 ; taux moyen AT-MP de 2,12 % au 1er janvier 2024 ; Agirc-Arrco 4,72 %
+    (6,01 % avec la CEG) ; AGS à 0,25 % depuis le 1er juillet 2024 ; chômage abaissé de 0,05 point au 1er mai 2025.
+    p. 93 (PDF 95) : méthode (taux AT-MP moyen de 2,12 % en 2024 et 2025, CSA 0,3 %).
   auteurs: Direction de la sécurité sociale
   annee: 2025
 - id: senat-rapport-general-108-2017-t3-a11
@@ -2915,32 +2898,6 @@
     active simulée 30 123,6 en 2027, 30 193,6 en 2030, 30 460,7 en 2040. Exercice antérieur à la réforme des
     retraites de 2023. Sert au scénario de population active de macro.json (rythme seulement, raccordé au niveau de
     départ). À vérifier par verificateur-sources.
-- id: insee-budget-famille-2017-tf206
-  titre: Enquête Budget de famille 2017, France hors Mayotte, tableau TF206, structure des dépenses selon le niveau de vie (coefficients budgétaires par décile)
-  url: https://www.insee.fr/fr/statistiques/fichier/4648335/TF206.csv
-  type: donnees
-  licence: Licence Ouverte 2.0 (conditions générales de l'Insee, https://www.insee.fr/fr/information/2008466)
-  statut: verifiee
-  verifie_par: verificateur-sources
-  verifie_le: '2026-12-15'
-  auteurs: Insee
-  annee: 2020
-  note: >-
-    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : TF206.csv rechargé, SHA-256 identique à celui
-    de data-engineer ; page parue le 15/09/2020. Coefficients budgétaires (%) par décile DECUC 1 à 10 et TOT. Poste
-    045 : 6,0 au 1er décile, 6,1, 5,9, 5,6, 5,4, 5,0, 5,0, 4,4, 4,3, puis 4,0 au 10e ; 4,9 pour l'ensemble. Poste
-    072 : 5,6 au 1er décile, 6,3, 6,3, 6,6, 7,2, 6,6, 6,5, 6,2, 6,2, puis 4,7 au 10e ; 6,1 pour l'ensemble. Contexte
-    : le poste 072 couvre toute l'utilisation des véhicules (pièces, entretien), au-delà des carburants (0722) ; et
-    le sous-poste 07221 range l'électricité avec les carburants. C'est donc bien un majorant, comme l'indique la
-    note d'origine. Le champ « France hors Mayotte » n'apparaît pas dans le texte de la page lu ici : à confirmer
-    dans la documentation. — Note d'origine : Fichier du pipeline (source insee_comptes), page
-    https://www.insee.fr/fr/statistiques/4648335 (« Les dépenses des ménages en France en 2017 »), téléchargé le
-    2026-12-14 par data-engineer (tâche J1-C1-3), 7 591 octets, sha256
-    a90587abe7da57949b503bf2cda5ee2afc27870fd23461df5bafec0d7f05ce7a. Postes lus : 045 (électricité, gaz et autres
-    combustibles) et 072 (dépenses d'utilisation des véhicules personnels), par décile de niveau de vie (DECUC 1 à
-    10). Relevés : 045 : 6,0 % au 1er décile, 4,0 % au 10e, 4,9 % pour l'ensemble ; 072 : 5,6 % au 1er décile, 4,7 %
-    au 10e, 6,1 % pour l'ensemble. Sert à l'estimation (majorant) de la part de l'énergie fossile par segment, en
-    attente de FIN-001. À vérifier par verificateur-sources.
 - id: bce-irs-taux-longs-fr-de-2009
   titre: Taux d'intérêt à long terme harmonisés (critère de convergence, 10 ans), France et Allemagne, moyennes mensuelles depuis janvier 2009 (série IRS de la BCE), copie du pipeline
   url: https://data-api.ecb.europa.eu/service/data/IRS/M.FR.L.L40.CI.0000.EUR.N.Z?startPeriod=2009-01&format=csvdata
@@ -2964,6 +2921,23 @@
     Relevés : novembre 2026, France 4,81 %, Allemagne 3,293 % ; 2026T3 (moyenne des trois mois) : écart de 0,854
     point. Transformation : moyenne trimestrielle et conversion en part. À vérifier par verificateur-sources ;
     conditions de réutilisation à confirmer par conformite.
+    — Fusion faite par data-engineer le 2026-12-15 (J1-C1-3c), acceptée par econometre (C1-revue-econometre, § 10.3)
+    : cette entrée, lue par le pipeline et à la fenêtre la plus longue (depuis 2009), absorbe
+    bce-irs-taux-long-terme-fr-de (mêmes séries, fenêtre depuis 2023 ; adresse
+    https://data-api.ecb.europa.eu/service/data/IRS/M.FR.L.L40.CI.0000.EUR.N.Z?startPeriod=2023-01&format=csvdata).
+    Citations reportées ici : MAC-001 (prime de risque), CHARGE-2022-2025. Les écarts relevés sont gardés. Note de
+    l'entrée absorbée : Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : séries IRS M.FR et M.DE
+    (L40, CI, 10 ans, critère de convergence) rechargées depuis 2009-01 ; elles contiennent la fenêtre de cette
+    entrée. Écarts FR − DE recalculés, tous identiques aux relevés, en points de base : mai 2024 51 ; juin 2024 67 ;
+    novembre 2024 78 ; décembre 2024 83 ; janvier 2025 84 ; août 2025 75 ; septembre 2025 82 ; novembre 2025 78 ;
+    janvier 2026 72 ; octobre 2026 147 ; novembre 2026 152. Doublon de bce-irs-taux-longs-fr-de-2009 (mêmes séries,
+    fenêtre plus courte) : fusion proposée. — Note d'origine : Téléchargé par eco-macro le 2026-12-14 ; série
+    allemande à la même adresse avec DE à la place de FR. SHA-256 du fichier FR
+    90b4afe8d32b69f492923f6e123c90deeca327a423102b4faca85f324136f35f, du fichier DE
+    811c0389c6c1c77d59b908b2d822a35b272530f72868c1bf31327572cfc315a9 (les séries sont révisables). Écarts FR − DE en
+    points de base : mai 2024 51, juin 2024 67, novembre 2024 78, décembre 2024 83, janvier 2025 84, août 2025 75,
+    septembre 2025 82, novembre 2025 78, janvier 2026 72, octobre 2026 147, novembre 2026 152. Licence : mêmes
+    conditions que bce-taux-directeurs. Cité par MAC-001 (proposition de prime de risque pour FIN-001).
 - id: keynes-1936-theorie-generale
   titre: 'Keynes J. M., The General Theory of Employment, Interest and Money (1936), texte intégral, édition en chapitres du Project Gutenberg Australia (ebook 0300071h)'
   url: http://gutenberg.net.au/ebooks03/0300071h/0-index.html
