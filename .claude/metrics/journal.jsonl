@@ -146,3 +146,4 @@
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-N11", "agent": "narrative-designer", "version": "2", "modele": "sonnet", "domaine": "narration", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-C1-V1", "agent": "econometre", "version": "1", "modele": "opus", "domaine": "validation", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-EV3", "agent": "designer-evenements", "version": "1", "modele": "opus", "domaine": "evenements", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-UX4", "agent": "ux-designer", "version": "1", "modele": "opus", "domaine": "ux", "essais": 1, "verdict": "approuve"}
