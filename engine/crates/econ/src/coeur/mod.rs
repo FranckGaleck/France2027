@@ -6,6 +6,7 @@
 pub mod donnees;
 pub mod etat;
 pub mod finances;
+pub mod menages;
 pub mod parametres;
 pub mod tra001;
 pub mod trimestre;

@@ -42,8 +42,14 @@ fn decouper(octets: &[u8], longueurs: &[u32]) -> Result<Vec<Vec<u8>>, JsError> {
     Ok(sortie)
 }
 
-fn donnees(menages: &[u8], params: &[u8], territoires: &[u8]) -> Result<Donnees, JsError> {
-    Donnees::depuis_octets(menages, params, territoires).map_err(erreur)
+/// Paquet ; `macro.json` (version 2) en 4e fichier facultatif (J1-C1-4) : `undefined` = paquet sans cœur macro.
+fn donnees(
+    menages: &[u8],
+    params: &[u8],
+    territoires: &[u8],
+    macro_json: Option<Vec<u8>>,
+) -> Result<Donnees, JsError> {
+    Donnees::depuis_octets_paquet(menages, params, territoires, macro_json.as_deref()).map_err(erreur)
 }
 
 /// Partie en cours.
@@ -54,12 +60,18 @@ pub struct Partie {
 
 #[wasm_bindgen]
 impl Partie {
-    /// `new Partie(menages, params, territoires, graine)`.
+    /// `new Partie(menages, params, territoires, graine, macro?)` ; `macro` : octets de `macro.json` v2, facultatifs.
     #[wasm_bindgen(constructor)]
-    pub fn new(menages: &[u8], params: &[u8], territoires: &[u8], graine: &str) -> Result<Partie, JsError> {
+    pub fn new(
+        menages: &[u8],
+        params: &[u8],
+        territoires: &[u8],
+        graine: &str,
+        macro_json: Option<Vec<u8>>,
+    ) -> Result<Partie, JsError> {
         let graine = Graine::depuis_texte(graine).map_err(erreur)?;
-        let interne =
-            f27_api::Partie::creer(donnees(menages, params, territoires)?, graine).map_err(erreur)?;
+        let interne = f27_api::Partie::creer(donnees(menages, params, territoires, macro_json)?, graine)
+            .map_err(erreur)?;
         Ok(Partie { interne })
     }
 
@@ -246,9 +258,11 @@ impl Partie {
         menages: &[u8],
         params: &[u8],
         territoires: &[u8],
+        macro_json: Option<Vec<u8>>,
     ) -> Result<Partie, JsError> {
         let interne =
-            f27_api::Partie::charger(sauvegarde, donnees(menages, params, territoires)?).map_err(erreur)?;
+            f27_api::Partie::charger(sauvegarde, donnees(menages, params, territoires, macro_json)?)
+                .map_err(erreur)?;
         Ok(Partie { interne })
     }
 
@@ -258,9 +272,11 @@ impl Partie {
         menages: &[u8],
         params: &[u8],
         territoires: &[u8],
+        macro_json: Option<Vec<u8>>,
     ) -> Result<Partie, JsError> {
         let interne =
-            f27_api::Partie::rejouer(sauvegarde, donnees(menages, params, territoires)?).map_err(erreur)?;
+            f27_api::Partie::rejouer(sauvegarde, donnees(menages, params, territoires, macro_json)?)
+                .map_err(erreur)?;
         Ok(Partie { interne })
     }
 

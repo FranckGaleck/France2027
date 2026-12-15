@@ -4,6 +4,7 @@
 
 use f27_core::calendrier::TrimestreCivil;
 use f27_core::unites::{Mois, Ratio};
+use f27_econ::coeur::EtatMacro;
 use serde::{Deserialize, Serialize};
 
 /// Valeur publiée d'une variable pour un trimestre, avec son mois de publication.
@@ -37,6 +38,9 @@ pub struct Publications {
     pub historique_initial: Vec<Publication>,
     pub publiees: Vec<Publication>,
     pub provisoires: Vec<EstimationProvisoire>,
+    /// Ajout de C1-4 (A4b, points 12 et 14), en fin : état publié de départ des conseillers, celui du dernier
+    /// trimestre publié (à l'indice 0 : `macro.json`). `None` sans cœur macro. Jamais montré au joueur.
+    pub etat_publie_depart: Option<(TrimestreCivil, EtatMacro)>,
 }
 
 /// Section 12 : loi latente des conseillers et membres de l'ensemble (A4a, point 6). Réels latents en

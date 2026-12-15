@@ -27,6 +27,7 @@ pub mod commande;
 pub mod donnees;
 pub mod etat;
 pub mod immediat;
+pub mod macro_json;
 pub mod moteur;
 pub mod partie;
 pub mod prix;

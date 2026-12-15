@@ -11,6 +11,8 @@ use crate::parametres::{
     Distribution, EntreeParametre, Indexation, Nature, Parametre, Statut, TableParametres, Unite, Valeur,
 };
 use crate::population::{Colonne, DonneesColonne, Foyers, Menages, Population};
+use f27_econ::coeur::DonneesMacro;
+use f27_econ::coeur::menages::PopulationCoeur;
 use f27_econ::coeur::variables::VARIABLES_C2;
 use f27_econ::contraintes::{Contrainte, Relation};
 
@@ -31,6 +33,10 @@ struct Contenu {
     population: Population,
     // Ajout de C1-4 (A6, point 1), en fin.
     contraintes: Vec<Contrainte>,
+    // Ajout de C1-4 (A4b, point 15) : données résolues du cœur, absentes d'un paquet sans `macro.json` (la forme
+    // hachée d'un tel paquet ne change pas ; `Contenu` n'est jamais relu).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    coeur: Option<DonneesMacro>,
 }
 
 /// Paquet de données immuable et son empreinte.
@@ -38,15 +44,48 @@ struct Contenu {
 pub struct Donnees {
     contenu: Contenu,
     empreinte: Empreinte,
+    /// Foyers de FIS-001 et segments, pour `T^dir` du cœur (dérivés de la population, hors forme hachée).
+    population_coeur: Option<PopulationCoeur>,
 }
 
 impl Donnees {
     /// Décode et contrôle les trois fichiers du paquet ; toute anomalie donne `DonneesInvalides`.
     pub fn depuis_octets(menages: &[u8], params: &[u8], territoires: &[u8]) -> Result<Donnees, ErreurMoteur> {
+        Donnees::depuis_octets_paquet(menages, params, territoires, None)
+    }
+
+    /// Comme [`Donnees::depuis_octets`], avec `macro.json` (version 2) en 4e fichier facultatif : sans lui, la
+    /// partie n'a pas de cœur macro (comportement du J0 et des fixtures).
+    pub fn depuis_octets_paquet(
+        menages: &[u8],
+        params: &[u8],
+        territoires: &[u8],
+        macro_json: Option<&[u8]>,
+    ) -> Result<Donnees, ErreurMoteur> {
         let territoires = lire_territoires(territoires)?;
         let (millesime, graine_population, population) = lire_menages(menages, &territoires)?;
         let (parametres, contraintes) = lire_params(params, millesime)?;
         verifier_mecanismes(&parametres, &population, &territoires)?;
+        let (coeur, population_coeur) = match macro_json {
+            None => (None, None),
+            Some(octets) => {
+                let pc = PopulationCoeur::depuis(&population, &territoires)
+                    .map_err(|d| ErreurMoteur::donnees(MENAGES, d))?;
+                let reglages = TableParametres::nouvelle(
+                    parametres
+                        .iter()
+                        .filter(|p| p.nature == Nature::Jeu)
+                        .map(|p| EntreeParametre {
+                            id: p.id.clone(),
+                            valeur: p.centrale,
+                        })
+                        .collect(),
+                );
+                let calendrier = crate::moteur::calendrier(&reglages)?;
+                let d = crate::macro_json::lire_macro(octets, millesime, &calendrier, &parametres, &pc)?;
+                (Some(d), Some(pc))
+            }
+        };
         let contenu = Contenu {
             millesime,
             graine_population,
@@ -54,9 +93,14 @@ impl Donnees {
             parametres,
             population,
             contraintes,
+            coeur,
         };
         let empreinte = empreinte_de(CONTEXTE_PAQUET, &contenu)?;
-        Ok(Donnees { contenu, empreinte })
+        Ok(Donnees {
+            contenu,
+            empreinte,
+            population_coeur,
+        })
     }
 
     /// Empreinte du paquet (BLAKE3 de la forme canonique).
@@ -87,6 +131,16 @@ impl Donnees {
     /// Contraintes entre paramètres tirés (A6, point 1), triées par identifiant.
     pub fn contraintes(&self) -> &[Contrainte] {
         &self.contenu.contraintes
+    }
+
+    /// Données résolues du cœur macro (`None` : paquet sans `macro.json`).
+    pub fn coeur(&self) -> Option<&DonneesMacro> {
+        self.contenu.coeur.as_ref()
+    }
+
+    /// Population du cœur (`T^dir` par FIS-001), présente avec le cœur.
+    pub fn population_coeur(&self) -> Option<&PopulationCoeur> {
+        self.population_coeur.as_ref()
     }
 }
 

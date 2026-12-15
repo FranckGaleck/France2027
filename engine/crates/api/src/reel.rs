@@ -16,6 +16,20 @@ use f27_econ::parametres::Valeur;
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 
+use f27_conseil::sections::{Millesime, Publication, Publications};
+use f27_core::calendrier::{TrimestreCivil, rang_dans_trimestre, trimestre_de};
+use f27_core::flux::CHOCS;
+use f27_core::unites::Mois;
+use f27_econ::coeur::finances::FinancesNonBranchees;
+use f27_econ::coeur::parametres::ids;
+use f27_econ::coeur::trimestre::productivite_suivante;
+use f27_econ::coeur::variables::{VARIABLES_PUBLIEES, VariablesPubliees, croissance_annuelle, publiees};
+use f27_econ::coeur::{
+    Cadre, ChocsTrimestre, DonneesMacro, EntreesTrimestre, EtatMacro, ParametresCoeur, trimestre,
+};
+use f27_econ::parametres::TableParametres;
+
+use crate::donnees::Donnees;
 use crate::etat::Etat;
 
 /// Section 7 : `ids`, `z*` et `θ*` des paramètres `monde` tirés (A4a, point 6).
@@ -36,10 +50,18 @@ impl fmt::Debug for MondeCache {
     }
 }
 
-/// Section 10 : économie réelle non publiée (B3 : liste vide ; A4b : contenu macro).
+/// Section 10 : économie réelle non publiée (B3 : liste vide ; A4b, point 14 : contenu macro, en fin).
 #[derive(Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct EconomieReelle {
     valeurs: Vec<(String, Ratio)>,
+    /// `EtatMacro` réel du dernier trimestre simulé (`None` sans cœur macro).
+    etat: Option<EtatMacro>,
+    /// `y*` réels de chaque trimestre simulé : servent à `y⁽²⁾`, à la révélation et à l'écart au statu quo.
+    trimestres: Vec<(TrimestreCivil, VariablesPubliees)>,
+    /// `ln A_{t−2}`, `ln A_{t−1}`, `ln A_t` du monde réel (A8, point 1 : hors d'`EtatMacro`).
+    ln_productivite: Vec<Ratio>,
+    /// Législations des mois déjà simulés du trimestre en cours.
+    legislations: Vec<TableParametres>,
 }
 
 impl fmt::Debug for EconomieReelle {
@@ -101,15 +123,195 @@ pub(crate) fn tirer_monde_cache_plafond(
     Ok(m)
 }
 
-/// Économie réelle de départ (vide en B3).
-pub(crate) fn economie_initiale() -> EconomieReelle {
-    EconomieReelle::default()
+/// Économie réelle de départ : `economie.etat = macro.json.etat_depart` (A4b, point 12), `ln A_{t0} = 0`.
+pub(crate) fn economie_initiale(donnees: &Donnees) -> EconomieReelle {
+    match donnees.coeur() {
+        None => EconomieReelle::default(),
+        Some(d) => EconomieReelle {
+            valeurs: Vec::new(),
+            etat: Some(d.etat_depart.clone()),
+            trimestres: Vec::new(),
+            ln_productivite: vec![Ratio::ZERO; 3],
+            legislations: Vec::new(),
+        },
+    }
 }
 
-/// Étapes réelles du pas mensuel (A4a, point 8, étapes 4 à 6) : aucune fiche macro n'est validée en B3a ;
-/// l'économie réelle et le monde caché ne changent pas.
-pub(crate) fn pas_reel(_etat: &mut Etat) -> Result<(), ErreurMoteur> {
+/// Paramètres du cœur du monde réel : `θ*` pour les paramètres tirés, réglages pour les paramètres `fixe`.
+fn parametres_reels(etat: &Etat) -> Result<ParametresCoeur, ErreurMoteur> {
+    ParametresCoeur::depuis(|id| {
+        if let Some(j) = etat.monde_cache.ids.iter().position(|x| x == id) {
+            return Ok(etat.monde_cache.theta[j].brute());
+        }
+        etat.reglages.valeur(id).map(|v| v.brute()).ok_or_else(|| {
+            ErreurMoteur::calcul(format!("paramètre du cœur {id} absent du monde et des réglages"))
+        })
+    })
+}
+
+/// Chocs réels de `t` : `N(Choc{t, type})` sur le flux `chocs`, multipliés par les écarts-types du monde.
+fn chocs_reels(graine: Graine, t: TrimestreCivil, p: &ParametresCoeur) -> ChocsTrimestre {
+    let n = |type_choc: &str| {
+        tirage_indexe(
+            graine,
+            CHOCS,
+            &Cle::Choc {
+                t,
+                type_choc: type_choc.to_owned(),
+            },
+        )
+        .normale()
+    };
+    ChocsTrimestre::depuis_normales(
+        p,
+        [
+            n(ids::CHOC_DEMANDE),
+            n(ids::CHOC_PRODUCTIVITE),
+            n(ids::CHOC_PRIX_IMPORTES),
+        ],
+    )
+}
+
+/// Croissance trimestrielle du PIB publiée en `s` dans la série réelle : `y*` après le départ, historique
+/// initial avant.
+fn croissance_reelle(etat: &Etat, d: &DonneesMacro, s: TrimestreCivil) -> Result<Ratio, ErreurMoteur> {
+    if let Some((_, v)) = etat.economie.trimestres.iter().find(|(t, _)| *t == s) {
+        return Ok(v.valeurs[0]);
+    }
+    d.historique
+        .iter()
+        .find(|p| p.t == s)
+        .map(|p| p.valeurs[0])
+        .ok_or_else(|| ErreurMoteur::calcul(format!("croissance du PIB de {s:?} introuvable")))
+}
+
+/// Étapes réelles du pas mensuel (A4a, point 8, étapes 4 à 7) : au 3e mois du trimestre `t`, trimestre réel
+/// `y*_t = trimestre(θ*, chocs réels, législations des trois mois, état réel)`, puis publication de `y⁽¹⁾_t`
+/// (= `y*_t` tant que `jeu.publication.revisions_actives` vaut 0) et de `y⁽²⁾_{t−1} = y*_{t−1}`, et recalage de
+/// l'état publié de départ. Sans cœur macro, rien ne change.
+pub(crate) fn pas_reel(etat: &mut Etat, donnees: &Donnees) -> Result<(), ErreurMoteur> {
+    let (Some(d), Some(population)) = (donnees.coeur(), donnees.population_coeur()) else {
+        return Ok(());
+    };
+    let k = etat.mois.valeur();
+    let mois = etat.calendrier.mois_de_l_indice(k);
+    let t = trimestre_de(mois);
+    etat.economie.legislations.push(etat.legislation.clone());
+    if rang_dans_trimestre(mois) != 3 {
+        return Ok(());
+    }
+    // Un départ en cours de trimestre complète les premiers mois par la première législation connue.
+    let mut l = core::mem::take(&mut etat.economie.legislations);
+    while l.len() < 3 {
+        l.insert(0, l[0].clone());
+    }
+    let p = parametres_reels(etat)?;
+    let chocs = chocs_reels(etat.graine, t, &p);
+    let precedent = etat
+        .economie
+        .etat
+        .clone()
+        .ok_or_else(|| ErreurMoteur::calcul("économie réelle sans état macro"))?;
+    let la: Vec<f64> = etat.economie.ln_productivite.iter().map(|x| x.valeur()).collect();
+    let ln_a = [la[1], la[2], productivite_suivante(&p, la[2], &chocs)];
+    let finances = FinancesNonBranchees { donnees: d };
+    let cadre = Cadre {
+        donnees: d,
+        finances: &finances,
+        impots: population,
+        baremes: None,
+    };
+    let entrees = EntreesTrimestre {
+        t,
+        legislations: [&l[0], &l[1], &l[2]],
+        instabilite: [Ratio::ZERO; 3],
+    };
+    let (nouvel, comptes) = trimestre(&p, &precedent, &entrees, &chocs, ln_a, &cadre)?;
+    let g4 = [
+        croissance_reelle(etat, d, t.precedent().precedent().precedent())?,
+        croissance_reelle(etat, d, t.precedent().precedent())?,
+        croissance_reelle(etat, d, t.precedent())?,
+        comptes.variables[0],
+    ];
+    let y = publiees(comptes.variables, g4)?;
+    let e = &mut etat.economie;
+    e.ln_productivite = ln_a
+        .iter()
+        .map(|x| Ratio::nouveau(*x))
+        .collect::<Result<_, _>>()?;
+    e.etat = Some(nouvel.clone());
+    let y_precedent = e.trimestres.last().cloned();
+    e.trimestres.push((t, y.clone()));
+    // 6. Publication : y⁽¹⁾_t, puis y⁽²⁾_{t−1} = y*_{t−1}.
+    let publie_a = Mois(k + 1);
+    for (j, id) in VARIABLES_PUBLIEES.iter().enumerate() {
+        etat.publications.publiees.push(Publication {
+            variable: (*id).to_owned(),
+            trimestre: t,
+            y1: Some(Millesime {
+                valeur: y.valeurs[j],
+                publie_a,
+            }),
+            y2: None,
+        });
+    }
+    if let Some((tp, yp)) = y_precedent {
+        for (j, id) in VARIABLES_PUBLIEES.iter().enumerate() {
+            if let Some(pubp) = etat
+                .publications
+                .publiees
+                .iter_mut()
+                .find(|x| x.trimestre == tp && x.variable == *id)
+            {
+                pubp.y2 = Some(Millesime {
+                    valeur: yp.valeurs[j],
+                    publie_a,
+                });
+            }
+        }
+    }
+    // 7. Recalage : l'état publié de départ des conseillers devient celui de t.
+    etat.publications.etat_publie_depart = Some((t, nouvel));
     Ok(())
+}
+
+/// Publications de l'indice 0 : historique initial de `macro.json` (`y⁽¹⁾ = y⁽²⁾`, non révisé), avec
+/// `pib.croissance_annuelle` pour chaque trimestre précédé de trois autres, et état publié de départ.
+pub(crate) fn publications_initiales(donnees: &Donnees) -> Result<Publications, ErreurMoteur> {
+    let Some(d) = donnees.coeur() else {
+        return Ok(Publications::default());
+    };
+    let mut historique_initial = Vec::new();
+    for (i, p) in d.historique.iter().enumerate() {
+        let mut valeurs: Vec<Ratio> = p.valeurs.to_vec();
+        if i >= 3 {
+            let g = [
+                d.historique[i - 3].valeurs[0],
+                d.historique[i - 2].valeurs[0],
+                d.historique[i - 1].valeurs[0],
+                p.valeurs[0],
+            ];
+            valeurs.push(croissance_annuelle(g)?);
+        }
+        for (j, v) in valeurs.iter().enumerate() {
+            let m = Millesime {
+                valeur: *v,
+                publie_a: Mois(0),
+            };
+            historique_initial.push(Publication {
+                variable: VARIABLES_PUBLIEES[j].to_owned(),
+                trimestre: p.t,
+                y1: Some(m.clone()),
+                y2: Some(m),
+            });
+        }
+    }
+    Ok(Publications {
+        historique_initial,
+        publiees: Vec::new(),
+        provisoires: Vec::new(),
+        etat_publie_depart: Some((d.t0, d.etat_depart.clone())),
+    })
 }
 
 /// Révélation après `Terminer` (A4a, point 13) : `θ*` et la position de chaque `z*_j` dans la loi

@@ -108,8 +108,8 @@ pub fn etat_initial(donnees: &Donnees, graine: Graine) -> Result<Etat, ErreurMot
         monde_cache: reel::tirer_monde_cache(graine, &loi)?,
         population: donnees.population().clone(),
         sorties: Sorties::default(),
-        economie: reel::economie_initiale(),
-        publications: Default::default(),
+        economie: reel::economie_initiale(donnees),
+        publications: reel::publications_initiales(donnees)?,
         conseillers: conseillers_initiaux(&CleConseillers::depuis_graine(graine), ids, nb_membres, &loi)?,
         etudes: Default::default(),
         ressources: Ressources::default(),
@@ -202,8 +202,8 @@ pub fn pas_mensuel(
     }
     // 4. Mois réel : sorties de FIS-001 pour la législation du mois.
     suivant.sorties = calculer_sorties(&suivant, donnees)?;
-    // 5 et 6. Trimestre réel et publication (fiches macro et JEU-001 : phase C).
-    reel::pas_reel(&mut suivant)?;
+    // 5 à 7. Trimestre réel, publication et recalage de l'état publié (MAC-001, TRA-001 ; A4a, point 8).
+    reel::pas_reel(&mut suivant, donnees)?;
     // 7 à 11. Recalage, apprentissage C2, études rendues, retirage, estimations provisoires : JEU-001
     // (brouillon), sans effet en B3a.
     // 12. Opinion (`POL-`), puis ressources du mois : libération des occupations échues.

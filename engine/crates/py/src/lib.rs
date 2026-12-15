@@ -50,8 +50,15 @@ fn horizon(py: Python<'_>, nom: &str) -> PyResult<Horizon> {
     Horizon::depuis_nom(nom).map_err(|e| erreur(py, e))
 }
 
-fn donnees(py: Python<'_>, menages: &[u8], params: &[u8], territoires: &[u8]) -> PyResult<Donnees> {
-    Donnees::depuis_octets(menages, params, territoires).map_err(|e| erreur(py, e))
+/// Paquet ; `macro_json` (version 2) facultatif (J1-C1-4) : `None` = paquet sans cœur macro.
+fn donnees(
+    py: Python<'_>,
+    menages: &[u8],
+    params: &[u8],
+    territoires: &[u8],
+    macro_json: Option<&[u8]>,
+) -> PyResult<Donnees> {
+    Donnees::depuis_octets_paquet(menages, params, territoires, macro_json).map_err(|e| erreur(py, e))
 }
 
 fn lire_graine(py: Python<'_>, graine: &Bound<'_, PyAny>) -> PyResult<Graine> {
@@ -75,17 +82,20 @@ struct Partie {
 
 #[pymethods]
 impl Partie {
-    /// `Partie(menages, params, territoires, graine)` ; graine `str` ou `int` (< 2^40).
+    /// `Partie(menages, params, territoires, graine, macro_json=None)` ; graine `str` ou `int` (< 2^40) ;
+    /// `macro_json` : octets de `macro.json` v2, facultatifs.
     #[new]
+    #[pyo3(signature = (menages, params, territoires, graine, macro_json = None))]
     fn new(
         py: Python<'_>,
         menages: &[u8],
         params: &[u8],
         territoires: &[u8],
         graine: &Bound<'_, PyAny>,
+        macro_json: Option<&[u8]>,
     ) -> PyResult<Partie> {
         let graine = lire_graine(py, graine)?;
-        let d = donnees(py, menages, params, territoires)?;
+        let d = donnees(py, menages, params, territoires, macro_json)?;
         let interne = f27_api::Partie::creer(d, graine).map_err(|e| erreur(py, e))?;
         Ok(Partie { interne })
     }
@@ -269,28 +279,32 @@ impl Partie {
 
     /// Restaure une sauvegarde (instantané).
     #[staticmethod]
+    #[pyo3(signature = (sauvegarde, menages, params, territoires, macro_json = None))]
     fn charger(
         py: Python<'_>,
         sauvegarde: &[u8],
         menages: &[u8],
         params: &[u8],
         territoires: &[u8],
+        macro_json: Option<&[u8]>,
     ) -> PyResult<Partie> {
-        let d = donnees(py, menages, params, territoires)?;
+        let d = donnees(py, menages, params, territoires, macro_json)?;
         let interne = f27_api::Partie::charger(sauvegarde, d).map_err(|e| erreur(py, e))?;
         Ok(Partie { interne })
     }
 
     /// Rejoue une sauvegarde depuis l'état initial en contrôlant les empreintes.
     #[staticmethod]
+    #[pyo3(signature = (sauvegarde, menages, params, territoires, macro_json = None))]
     fn rejouer(
         py: Python<'_>,
         sauvegarde: &[u8],
         menages: &[u8],
         params: &[u8],
         territoires: &[u8],
+        macro_json: Option<&[u8]>,
     ) -> PyResult<Partie> {
-        let d = donnees(py, menages, params, territoires)?;
+        let d = donnees(py, menages, params, territoires, macro_json)?;
         let interne = f27_api::Partie::rejouer(sauvegarde, d).map_err(|e| erreur(py, e))?;
         Ok(Partie { interne })
     }
