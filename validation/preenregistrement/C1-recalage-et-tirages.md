@@ -66,15 +66,20 @@ restant celle-ci.
 ## 2. Contrôle de l'agrégat des élasticités de TRA-001 (R2 d'eco-travail)
 
 Fait dès que `data-engineer` livre la table des tranches de `macro.json` (paquet du jeu, puis paquet 2012), avant
-toute évaluation du CICE :
+le recalage du § 1 et avant toute évaluation du CICE, au monde central (ε_bas = 0,68, ε_haut = 0,33) :
 
-- `ε̄ = Σ_k n_k ε_k` au monde central (ε_bas = 0,68, ε_haut = 0,33, seuils 1,6 et 2,5 SMIC).
-- Part de l'emploi « en bas de grille » `n_bas = Σ_{k : r_k ≤ ρ_bas} n_k`.
-- **Tenu** si `ε̄` est dans [0,40 ; 0,48] (0,44 de Mésange, p. 40, ± 10 %) **et** `n_bas` dans [26 % ; 36 %]
-  (31 % ± 5 points, TRA-001 après revue).
-- Non tenu : aucun paramètre n'est réglé pour le faire tenir. Le résultat (les deux nombres, la table utilisée) va à
-  eco-travail et eco-macro, qui amendent la fiche (seuils ou découpage) ; la table de données n'est pas retouchée
-  pour l'occasion.
+1. Part d'emploi « bas salaires » au sens de TRA-001 (R2) : `n_bas = Σ_k n_k (1 − s_k)`, où
+   `s_k = min(1, max(0, (r_k − ρ_bas)/(ρ_haut − ρ_bas)))` est le poids d'interpolation de l'équation 3, avec les
+   seuils du registre (1,6 et 2,5 SMIC).
+2. Si `n_bas` est dans [26 % ; 36 %] (31 % ± 5 points, part de l'emploi non qualifié de Mésange, p. 46-47) : seuils
+   inchangés.
+3. Sinon, règle de TRA-001 (R2), appliquée une fois : `ρ_bas` et `ρ_haut` sont translatés ensemble (écart de 0,9
+   conservé), par pas de 0,05 SMIC, jusqu'à la plus petite translation qui ramène `n_bas` dans [26 % ; 36 %]. Les
+   nouveaux seuils sont inscrits au registre (statut `hypothese_de_jeu`, note citant ce paragraphe et le rapport).
+   C'est un calage sur une part d'emploi publiée, jamais sur la cible d'un épisode.
+4. Puis `ε̄ = Σ_k n_k ε_k`, rapporté. **Tenu** si `ε̄` est dans [0,40 ; 0,48] (0,44 de Mésange, p. 40, ± 10 %).
+   Non tenu : aucune élasticité n'est réglée ; le résultat (`n_bas`, `ε̄`, la table utilisée) va à eco-travail et
+   eco-macro, qui amendent la fiche. La table de données n'est pas retouchée pour l'occasion.
 
 ## 3. Tirage conditionné ε_bas ≥ ε_haut (R1 d'eco-travail)
 

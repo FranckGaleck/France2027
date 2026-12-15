@@ -154,4 +154,12 @@ note: >-
   juillet), finances publiques, TVA et fiscalité écologique du financement (FIN-, FIS-), crédit d'impôt (FIS-) ;
   population : salaires par niveau relatif au SMIC. Devient bloquant à la livraison J1-C1 (champ bloquant_des ;
   ADR 0004, partie 3, point 7). Usage calibrage conservé (60-validation.md) : la répartition entre calibrage et
-  validation ne change pas.
+  validation ne change pas. Ajouts du 2026-12-15 (econometre, J1-C1-R1), avant tout calcul, sans changement de la cible, des marges, des
+  témoins ni de l'usage, après la revue de TRA-001 par eco-travail (R3 et R4) : (6) la hiérarchie ε_bas ≥ ε_haut
+  vient des évaluations des exonérations générales, pas du CICE ; l'épisode ne sert pas à l'identifier ; (7) la
+  cible vient d'un modèle calé sur des estimations micro-économétriques : le verdict est un test de plausibilité de
+  la chaîne TRA-001 et MAC-001, pas une validation des élasticités ; (8) le rapport donne aussi l'effet pour
+  ρ_bas dans {1,4 ; 1,6 ; 1,8} SMIC (ρ_haut = ρ_bas + 0,9), sans verdict sur ces variantes : le verdict reste celui
+  des seuils du registre ; (9) ordre des calculs : contrôle de l'agrégat et des seuils, puis recalage de λ_P, puis
+  CICE (validation/preenregistrement/C1-recalage-et-tirages.md, § 1, § 2 et § 4, dont l'écart de verdict qui exige
+  une population de 2012).
