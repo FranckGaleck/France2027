@@ -66,6 +66,9 @@ de `params/`.
 | Téléphone | Parcours jouable minimal (M1) | `captures/29-mobile-parcours.png` |
 | Tous | Pastille « Cap », panneau du cap, 4 chiffres, prochain rendez-vous, « Ce qui est en jeu », avril (J1-UX4) | `captures/35-cap-et-enjeux.png` (à produire) |
 | Téléphone | Cap, 4 chiffres, « Ce qui est en jeu », avril (J1-UX4) | `captures/36-mobile-cap-et-enjeux.png` (à produire) |
+| Tous | Carte d'événement (E1, E2), marqueurs à échéance (J1-UX4) | `captures/37-carte-evenement.png` (à produire) |
+| Tous | « Ce qui a changé » et fil des voix, journal (J1-UX4) | `captures/38-fil-des-voix.png` (à produire) |
+| Téléphone | Carte d'événement, marqueur, fil des voix (J1-UX4) | `captures/39-mobile-evenement-voix.png` (à produire) |
 | 2, 6, 7 | Moment : hémicycle animé (vote d'un texte, motion de censure) | `captures/31-hemicycle-*.svg` |
 | Trimestre | Moment : carte qui s'allume (J1b) | `captures/32-carte-*.svg` |
 | Fait marquant | Moment : « une » de journal | `captures/33-une-*.svg` |

@@ -638,6 +638,79 @@ dominant). La lettre de la ministre, s'il y a départ, suit (E3, carte d'événe
 
 **Télémétrie** : `ecran` (`cap`) à l'ouverture du panneau ; rien d'autre (aucune action).
 
+### 4.16 Événements, marqueurs à échéance et fil des voix (maquettes 37 à 39, J1-UX4)
+
+**Deux registres** (`j1-perimetre-demo.md` §13.4) : la **voix du jeu** (titre, constat, chiffres, étiquettes,
+options, marqueurs) reste descriptive ; les **voix partisanes** (groupes et partis parodiques, organisations
+fictives, journaux, la ministre dans son rôle) peuvent juger, exagérer et faire rire, **entre guillemets,
+attribuées, jamais dans un titre, un chiffre ni la carte de fin**, et **en paires** : une voix qui grince, une
+qui s'en félicite, choisies par la même règle de répartie (G6 de `retours-par-decision.md`). Le passage 0 du panel
+(`playtest/panel/2026-12-15-passage-0.md`) le confirme : les voix sont ce que le joueur venu de TikTok lit ; une
+seule voix par carte, tirée au poids, peut aligner trois outrances du même côté sur cinq cartes.
+
+**Carte d'événement** (pause `evenement` ; dialogue non modal au-dessus du tableau de bord ; `ecran` =
+`evenement`). Ordre de lecture, de haut en bas :
+
+1. **En-tête** : catégorie et mois (« Événement · juillet 2027 »), **titre** (voix du jeu, fragment
+   `evenements.<id>.titre`), portrait ou emblème générique de l'acteur.
+2. **Les voix, en tête, une ligne chacune** : la paire de répliques, **100 caractères au plus par voix**
+   (demande du panel), entre guillemets, chacune attribuée (pastille de parti fictif ou d'organisation, une seule
+   teinte pour tous, nom fictif). Ordre de la paire : alphabétique des noms fictifs, jamais selon le sens. Au
+   toucher ou au clic, la voix s'ouvre sur sa version longue si elle existe.
+3. **Le constat** (voix du jeu) : deux à trois lignes, avec ses chiffres et leur bande, lus dans le contexte de la
+   carte (`contexteCarte`, valeurs différées comprises). Exemple E1 : solde prévu, bande, trajectoire de
+   référence, écart.
+4. **Les options**, même gabarit, dans l'ordre de `cartes.en_attente[].options` (ordre d'affichage rendu par le
+   moteur), **aucune présélection**. Chacune : libellé (`evenements.<id>.options.<option>`) ; **son bandeau**
+   (`prix({"type": "ChoisirOption", …})` : capital politique, capacité, places, dépense) ; ce qu'elle crée
+   (« crée : ⟨marqueur⟩ jusqu'en ⟨mois⟩ », lu dans la définition de la carte) ; la mention « Choix de récit : aucun
+   chiffre ne change » pour une option `recit` ; « Ouvre l'atelier : les coûts ordinaires du texte s'appliquent »
+   pour une option qui ouvre un outil ; le bouton **sous** son bandeau.
+5. **Simplification de jeu, repliée** (pied de carte, une ligne toujours visible, jamais au survol) :
+   « Simplification de jeu : ⟨résumé d'une ligne⟩ ▸ » ; le texte entier (jusqu'à 720 caractères aujourd'hui, E4)
+   s'ouvre au clic ou au clavier. Le résumé d'une ligne est un fragment à écrire (`evenements.<id>.simplification_courte`).
+   **À arbitrer** par `directeur-jeu`, avec l'avis de `neutralite` (les simplifications viennent de ses revues) ;
+   proposition : déplié la première fois qu'un type de carte paraît dans la partie, replié ensuite.
+6. **Mention « mise en scène »** des voix (« Les réactions citées sont une mise en scène : elles ne changent aucun
+   chiffre ») : une seule fois par partie en entier, à la première carte qui porte des voix, puis en une ligne
+   courte « Voix mises en scène, sans effet ▸ ». Même proposition, même arbitrage.
+
+- **Au choix** (A5 de `retours-par-decision.md`) : la carte choisie se soulève, les autres s'estompent ; paiement
+  comme au dépôt (jauge, étiquette « −⟨prix⟩ ») ; l'option qui ouvre un outil y mène directement ; le marqueur
+  créé entre dans « Ce qui est en jeu » (300 ms) et dans l'agenda ; les voix répondent en une ligne (P2).
+- **Échap** ferme sans décider ; la carte reste dans l'agenda du mois ; l'avance attend la décision si la carte
+  l'exige (`statu_quo` sinon, à la fin du mois, selon la règle des cartes).
+- **Un événement à choix par mois au plus** ; deux temps forts le même mois : l'un après l'autre, le second annoncé
+  dans l'agenda (`rythme-annee.md` §4).
+
+**Marqueurs à échéance** (`cartes.marqueurs`, `cartes.engagements`).
+- Visibles à trois endroits : **« Ce qui est en jeu »** (§4.15) ; **l'agenda**, au mois de leur fin ; et **sur
+  l'élément qu'ils concernent** (pastille sous le portrait de la ministre : « Mise en cause en cours · jusqu'en
+  mars 2028 » ; sur le texte au Parlement pour un engagement d'amender).
+- Libellé et échéance : `evenements.marqueurs.<m>.libelle` et `.echeance`, avec `fin` (mois), `probabilite`
+  (part, « 8 % par mois ») et `cout` (entier) lus dans la vue. **Aucun compte à rebours calculé par l'écran** :
+  « jusqu'en ⟨mois⟩ » seulement, sauf si le moteur rend un nombre de mois restants.
+- Fin d'un marqueur : une ligne dans « Ce qui a changé » (« L'affaire est close. », `evenements.commun.affaire_close`) ;
+  la ligne quitte « Ce qui est en jeu ».
+- Engagement rappelé au décret (E9) : la voix du jeu dit « Vous vous étiez engagé sur ⟨option⟩ ; le décret retient
+  ⟨option⟩ » (`evenements.commun.engagement_rappel`) ; les deux organisations répondent en paire, dans leur voix
+  (« promesse non tenue » d'un côté, satisfaction de l'autre ; §13.4, EV6 adoucie).
+
+**Fil des voix dans « Ce qui a changé »** (§13.2, point 5).
+- À l'**entrée en vigueur** d'une mesure et après un fait marquant (`faits` : `texte.issue`, `carte.choix`,
+  `ministre.depart`…) : une ligne de la voix du jeu (« Le texte ⟨intitulé⟩ est entré en vigueur le 1er janvier »),
+  puis **la paire de voix**, une ligne chacune, entre guillemets, attribuées. Elles ne portent **aucun nombre** et
+  ne lisent que ce qui est déjà affiché (effet mécanique par segment, effet sur le solde), jamais le rejet prévu.
+- « Grève » et « manifestation » n'y paraissent que comme un **appel** d'une organisation fictive (« ⟨organisation⟩
+  appelle à manifester »), jamais comme un fait constaté par le jeu.
+- Elles ne comptent pas dans le plafond d'un événement à choix par mois ; elles vont aussi au journal.
+- **Journal** : trois titres de journaux fictifs, chacun attribué au journal et entre guillemets ; un titre chargé
+  a son pendant dans le corpus (« Les agences sanctionnent » / « Les agences saluent »), vérifié par `neutralite`
+  sur l'ensemble.
+
+**Télémétrie** : `pause_auto` (motif `evenement`), `ecran` (`evenement`), `bandeau_affiche` par option affichée
+avec un prix complet, `action_validee` (`evenement`, avec l'option). Le fil des voix n'émet rien.
+
 ## 5. Le guide : bulles de première rencontre (révision J1-UX4, remplace le carnet en panneau)
 
 Le script est dans `j1-tutoriel.md` (§2 et §3). Forme commune :
@@ -679,7 +752,7 @@ Le script est dans `j1-tutoriel.md` (§2 et §3). Forme commune :
 | `ecran` | Tout changement d'écran ou d'étape d'atelier, ouverture d'un dialogue (décret, Pourquoi ?, P4) | Navigation, onglets, dialogues | `t`, `nom` (§2.2) |
 | `mois_affiche` | Premier écran d'un mois (tableau de bord ou pause en tête) | Tableau de bord | `t`, `indice` |
 | `mois_quitte` | « Mois suivant », « Jusqu'au prochain événement », « Passer en janvier 2028 » | Barre, « À vous » | `t`, `indice`, `mode` ∈ {`mois_suivant`, `prochain_evenement`} |
-| `pause_auto` | Affichage d'une pause automatique | Bandeau de pause, carte de décret | `t`, `indice`, `motif` ∈ {`publication`, `decret`, `etape_parlementaire`, `crise`, `fin_mise_en_oeuvre`, `noeud_pret`, `etude_rendue`} |
+| `pause_auto` | Affichage d'une pause automatique | Bandeau de pause, carte de décret | `t`, `indice`, `motif` ∈ {`publication`, `decret`, `etape_parlementaire`, `crise`, `fin_mise_en_oeuvre`, `noeud_pret`, `etude_rendue`, `evenement` (J1-UX4, §11.7 de l'annexe)} |
 | `cout_affiche` | **Avec chaque `bandeau_affiche` complet**, dans le même tour d'affichage (P5c) | Bandeau de coût : les valeurs émises sont celles que le bandeau rend, lues sur le même objet (jamais recalculées pour la télémétrie) | `t`, `empreinte_lot`, `capital_politique`, `capacite`, `places` |
 | `aide_observateur` | Version de test seulement : l'observateur presse sa touche au moment où il intervient (P3) | Raccourci réservé à l'observateur (proposition : Ctrl+Alt+A pour `aide`, Ctrl+Alt+I pour `incident_technique`, hors des touches des lecteurs d'écran), inactif hors configuration de test ; aucun retour visible ni sonore pour le testeur, seulement une ligne dans le fichier de session | `t`, `type` ∈ {`aide`, `incident_technique`} |
 | `indicateur_hors_bande` | Une tuile porte le repère hors bande au premier affichage du mois (une fois par indicateur et par mois) | Tableau de bord, « ce qui a changé » | `t`, `indice`, `indicateur` |
@@ -694,7 +767,8 @@ Le script est dans `j1-tutoriel.md` (§2 et §3). Forme commune :
 
 Nom d'écran ajouté par A6b : `etudes` (panneau des études). Valeurs proposées pour `action` (à aligner sur les commandes d'A4a) : `deposer_texte`,
 `session_extraordinaire`, `accepter_demande`, `rallier_groupe`, `recourir_49_3`, `decret`,
-`debloquer_noeud`, `lancer_etude`. Le retrait d'une mesure est un `deposer_texte` (un retrait est une mesure).
+`debloquer_noeud`, `lancer_etude`, `evenement` (J1-UX4). Noms d'écran ajoutés par J1-UX4 : `lancement.famille`,
+`lancement.cap`, `atelier.brouillon_juillet`, `atelier.session_juillet`, `cap`, `evenement`, `guide`. Le retrait d'une mesure est un `deposer_texte` (un retrait est une mesure).
 
 Exigence de conception tirée de P5 et P9 : **toute action qui coûte s'exécute depuis un bouton placé sous son
 bandeau complet**, et une action impossible garde son bandeau visible avec ce qui manque (sinon elle ne serait

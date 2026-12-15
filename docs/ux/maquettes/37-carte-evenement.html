@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>37 Carte d'événement et marqueurs à échéance — maquette J1</title><link rel="stylesheet" href="maquettes.css">
+<style>
+.evt { background: var(--surface); border: 2px solid var(--bordure); border-radius: 6px; padding: 12px 14px; box-shadow: 0 3px 10px rgba(20,24,29,.2); }
+.evt .cat { font-size: 12px; color: var(--texte-2); text-transform: uppercase; letter-spacing: .04em; }
+.voix { list-style: none; padding: 0; margin: 8px 0; }
+.voix li { display: grid; grid-template-columns: 170px 1fr; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--bordure-legere); font-size: 14px; }
+.voix li .qui { font-size: 12.5px; color: var(--texte-2); }
+.voix li q { font-style: italic; }
+.options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
+.options .choix { display: flex; flex-direction: column; gap: 6px; }
+.options .cout { flex-direction: column; align-items: flex-start; font-size: 12.5px; padding: 6px 8px; }
+.cree { font-size: 12px; border: 1px dashed var(--bordure); border-radius: 3px; padding: 2px 6px; }
+.replie { font-size: 12.5px; color: var(--texte-2); border-top: 1px solid var(--bordure-legere); padding-top: 6px; margin-top: 8px; }
+.marqueur { display: inline-block; font-size: 12px; border: 1px solid var(--bordure); border-radius: 10px; padding: 1px 8px; background: var(--survol); }
+.marqueur::before { content: "◷ "; }
+.ecran { border: 2px solid var(--bordure); border-radius: 6px; margin: 12px; background: var(--fond); }
+.ecran > .titre-ecran { background: var(--texte); color: var(--surface); font-size: 12px; padding: 3px 10px; }
+</style></head>
+<body>
+<div class="maquette"><span>Maquette basse fidélité · J1-UX4 · 37 Carte d'événement (E1 après le dépôt de juillet ; E2 et ses marqueurs à échéance) — ordinateur</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
+
+<div class="ecran">
+<div class="titre-ecran">a · Juillet 2027, juste après le dépôt : E1, « Rapport de la Cour des comptes » (pause evenement)</div>
+<main class="page sans-carnet">
+<section class="evt" role="dialog" aria-modal="false" aria-labelledby="t-e1">
+  <div class="cat">Événement · juillet 2027 <span class="repere">1</span></div>
+  <h1 id="t-e1">Rapport de la Cour des comptes</h1>
+  <p class="secondaire petit" style="margin:6px 0 0">Les voix <span class="repere">2</span></p>
+  <ul class="voix" aria-label="Réactions">
+    <li><span class="qui"><span class="parti"></span>⟨Parti fictif A⟩</span><q>La Cour chiffre tout, sauf ce qu'une dépense évite. Comme d'habitude.</q></li>
+    <li><span class="qui"><span class="parti"></span>⟨Parti fictif B⟩</span><q>On l'avait écrit avant la Cour ; on le redira après elle.</q></li>
+  </ul>
+  <p>La Cour des comptes publie son rapport sur les finances publiques. Selon vos conseillers, le solde public de l'année se situe à <b class="chiffre">−5,2 %</b> du PIB (bande −5,6 à −4,8) <span class="etat prevu">prévu</span>. La trajectoire de référence du scénario est de −5,0 % : l'écart est de 0,2 point, dans la bande de cette trajectoire. <span class="repere">3</span></p>
+  <p class="secondaire petit" style="margin:6px 0 0">Vos options <span class="repere">4</span></p>
+  <div class="options" role="group" aria-label="Options">
+    <div class="choix"><b>Commander une étude sur les finances publiques</b>
+      <div class="cout"><span class="terme"><b>Capital politique</b> 0</span><span class="terme"><b>Études</b> 1 place sur 1 · résultat en janvier 2028</span><span class="terme"><b>Dépense</b> ⟨d⟩ M€, passée par le moteur</span></div>
+      <span class="cree">ouvre le panneau des études ; aucune question présélectionnée</span>
+      <button>Choisir</button></div>
+    <div class="choix"><b>Ouvrir le brouillon du texte budgétaire</b>
+      <div class="cout"><span class="terme"><b>Capital politique</b> 0</span><span class="terme">Ouvre l'atelier : les coûts ordinaires du texte s'appliqueront au dépôt, en octobre.</span></div>
+      <span class="cree">ouvre l'atelier sur le brouillon du budget</span>
+      <button>Choisir</button></div>
+    <div class="choix"><b>Prendre acte du rapport et poursuivre l'année</b>
+      <div class="cout"><span class="terme"><b>Capital politique</b> 0</span><span class="terme">Aucun effet.</span></div>
+      <span class="cree">rien n'est créé</span>
+      <button>Choisir</button></div>
+  </div>
+  <p class="replie">Voix mises en scène : la première fois, la phrase entière s'affiche ici (« Les réactions citées sont une mise en scène : elles ne changent aucun chiffre. ») ; ensuite, une ligne <a href="#">Voix mises en scène, sans effet ▸</a> <span class="repere">5</span></p>
+</section>
+</main>
+</div>
+
+<div class="ecran">
+<div class="titre-ecran">b · Novembre 2027 : E2, « Mise en cause de la ministre » ; simplification repliée ; ce que crée chaque option</div>
+<main class="page sans-carnet">
+<section class="evt" role="dialog" aria-modal="false" aria-labelledby="t-e2">
+  <div class="perso"><div class="portrait">portrait</div><div>
+  <div class="cat">Événement · novembre 2027</div>
+  <h1 id="t-e2">Mise en cause de la ministre</h1></div></div>
+  <ul class="voix" aria-label="Réactions">
+    <li><span class="qui"><span class="parti"></span>⟨Groupe d'opposition fictif⟩</span><q>Un scandale de plus, et le gouvernement regarde ailleurs.</q></li>
+    <li><span class="qui"><span class="parti"></span>⟨Entourage de la ministre⟩</span><q>Une cabale, rien d'autre ; le dossier est vide.</q></li>
+  </ul>
+  <p>⟨Nom⟩, ministre des Comptes publics, fait l'objet d'un signalement pour ⟨conduite tirée parmi la liste fermée⟩, en lien avec ⟨secteur tiré⟩. Une enquête peut être ouverte.</p>
+  <div class="options" role="group" aria-label="Options">
+    <div class="choix"><b>Soutenir la ministre</b>
+      <div class="cout"><span class="terme"><b>Capital politique</b> 4</span></div>
+      <span class="cree">crée : <span class="marqueur">Mise en cause en cours</span> jusqu'en mars 2028 · suite possible, 8 % par mois</span>
+      <button>Choisir</button></div>
+    <div class="choix"><b>Demander une enquête</b>
+      <div class="cout"><span class="terme"><b>Capital politique</b> 0</span></div>
+      <span class="cree">crée : <span class="marqueur">Enquête en cours</span> · issue connue en décembre 2027</span>
+      <button>Choisir</button></div>
+    <div class="choix"><b>Remplacer la ministre</b>
+      <div class="cout"><span class="terme"><b>Capital politique</b> 6</span></div>
+      <span class="cree">crée : <span class="marqueur">Départ annoncé</span> · successeur nommé en décembre 2027</span>
+      <button>Choisir</button></div>
+  </div>
+  <p class="replie">Simplification de jeu : l'affaire suit une règle de jeu, sans procédure réelle. <a href="#">Lire la simplification ▸</a> <span class="repere">6</span></p>
+</section>
+</main>
+</div>
+
+<div class="ecran">
+<div class="titre-ecran">c · Après « Soutenir » : le marqueur sur l'élément qu'il concerne, dans « Ce qui est en jeu » et dans l'agenda</div>
+<main class="page sans-carnet">
+<div class="grille3">
+  <section class="zone perso"><div class="portrait">portrait</div><div><b>⟨Nom⟩, ministre des Comptes publics</b><br><span class="marqueur">Mise en cause en cours · jusqu'en mars 2028</span><p class="replique petit" style="margin-top:6px">« Merci. Je ne l'oublierai pas. »</p></div></section>
+  <section class="zone"><h3>Ce qui est en jeu</h3><p class="petit"><b>Jusqu'en mars 2028</b> · Mise en cause en cours · une suite est possible chaque mois jusqu'en mars 2028, avec une probabilité de 8 % par mois.</p><p class="petit"><b>Avril 2028</b> · Hypothèse haute · seuil provisoire +0,5 % · 1 chance sur 4 selon vos conseillers au dépôt</p></section>
+  <section class="zone"><h3>Agenda</h3><table class="petit"><tbody><tr><th scope="row">Décembre</th><td>Vote du budget</td></tr><tr><th scope="row">Janvier</th><td>Publication du 4e trimestre</td></tr><tr><th scope="row">Mars</th><td>Fin de la fenêtre : mise en cause en cours</td></tr></tbody></table></section>
+</div>
+<p class="secondaire petit" style="margin-top:8px">À la fin du marqueur, « Ce qui a changé » porte une ligne de la voix du jeu (« L'affaire est close. ») et la ligne quitte « Ce qui est en jeu ». <span class="repere">7</span></p>
+</main>
+</div>
+
+<div class="notes"><b>Repères</b><ol>
+<li>Pause <code>evenement</code>, dialogue non modal : Échap ferme sans décider, la carte reste dans l'agenda. Titre et constat : voix du jeu, descriptive (§13.4). Un événement à choix par mois au plus.</li>
+<li>Voix en tête, une ligne chacune (100 caractères au plus), en paire : une qui grince, une qui s'en félicite, par la même règle (G6) ; entre guillemets, attribuées, même pastille pour tous ; ordre alphabétique des noms fictifs. Textes ici inspirés des fragments existants (E1), à réécrire courts par narrative-designer.</li>
+<li>Constat : chiffres du contexte de la carte (<code>contexteCarte</code>), chaque prévision avec sa bande ; aucun écart calculé par l'écran (l'écart est une valeur du contexte).</li>
+<li>Options dans l'ordre rendu par le moteur, même gabarit, aucune présélection ; bandeau par option (<code>prix</code> de <code>ChoisirOption</code>), bouton sous le bandeau ; ce que l'option crée est écrit avant le choix. Télémétrie : <code>bandeau_affiche</code> par option, <code>action_validee</code> (<code>evenement</code>).</li>
+<li>Mention « mise en scène » : entière la première fois dans la partie, puis une ligne. Proposition à arbitrer (directeur-jeu, avis de neutralite).</li>
+<li>Simplification de jeu repliée en une ligne toujours visible (jamais au survol), texte entier au clic (jusqu'à 720 caractères aujourd'hui). Résumé d'une ligne à écrire. Proposition à arbitrer.</li>
+<li>Marqueur visible sur l'élément concerné, dans « Ce qui est en jeu » et dans l'agenda ; libellés de <code>marqueurs.yaml</code> (« Mise en cause en cours » selon §13.1) ; « jusqu'en ⟨mois⟩ », aucun compte à rebours calculé. Probabilité lue dans <code>probabilite_mensuelle</code>.</li>
+</ol></div>
+</body>
+</html>

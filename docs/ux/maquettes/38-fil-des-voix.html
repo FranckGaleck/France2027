@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>38 « Ce qui a changé » et fil des voix — maquette J1</title><link rel="stylesheet" href="maquettes.css">
+<style>
+.voix { list-style: none; padding: 0; margin: 6px 0; }
+.voix li { display: grid; grid-template-columns: 190px 1fr; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--bordure-legere); font-size: 14px; }
+.voix li .qui { font-size: 12.5px; color: var(--texte-2); }
+.voix li q { font-style: italic; }
+.narrateur { font-weight: 600; }
+.une { list-style: none; padding: 0; margin: 0; }
+.une li { padding: 4px 0; border-bottom: 1px solid var(--bordure-legere); }
+.une li .titre { font-family: Georgia, "Times New Roman", serif; font-weight: 700; }
+.une li .qui { font-size: 12px; color: var(--texte-2); }
+</style></head>
+<body>
+<div class="maquette"><span>Maquette basse fidélité · J1-UX4 · 38 Janvier 2028 (mois 8) : « Ce qui a changé » avec le fil des voix (entrée en vigueur du budget, rappel d'un engagement) et le journal</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
+<header class="barre" aria-label="Situation et avance du temps">
+  <button class="cap"><span>Cap</span><b>Dette publique contenue</b><span>en cours · mesuré en mai 2030</span></button>
+  <div class="date">Janvier 2028 <small>Mois 8 sur 12</small><span class="rdv">prochain : résultat de votre étude, en février</span></div>
+  <div class="ressource">Capital politique<b class="chiffre">31 / 100</b></div>
+  <div class="ressource">Capacité administrative<span class="blocs"><i class="occupe"></i><i class="occupe"></i><i class="occupe"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div class="ressource">Ordre du jour<b>Session ordinaire</b><span>2 places</span></div>
+  <div class="ressource">Popularité<b class="chiffre">43 % <span class="secondaire">(39 à 47)</span></b></div>
+  <div class="avancer"><button>Jusqu'au prochain événement</button><button class="principal">Mois suivant ▸</button></div>
+</header>
+<nav class="nav" aria-label="Écrans"><a class="actif" aria-current="page">Tableau de bord</a><a>Carte</a><a>Atelier de loi</a><a>Parlement</a><a>Arbres</a><a>Journal</a><a>Agenda</a><a>Guide</a></nav>
+<main class="page sans-carnet">
+  <div class="pile">
+    <div class="resume">Janvier 2028 : votre budget est entré en vigueur. Publication du 4e trimestre 2027 : un indicateur hors de la bande prévue.</div>
+    <section class="zone" aria-labelledby="t-change">
+      <h2 id="t-change">Ce qui a changé <span class="repere">1</span></h2>
+      <div class="grille3">
+        <div class="tuile horsbande"><div class="nom">Croissance du PIB</div><div class="secondaire">4e trimestre 2027</div><div class="valeur">+0,0 %</div><span class="etat publie">publié</span><div class="petit">prévu : +0,3 (bande +0,1 à +0,5)</div><div class="marque-hb">hors de la bande prévue, au-dessous</div></div>
+        <div class="tuile"><div class="nom">Chômage</div><div class="secondaire">4e trimestre 2027</div><div class="valeur">7,4 %</div><span class="etat publie">publié</span><div class="petit">prévu : 7,5 (bande 7,3 à 7,7) · dans la bande prévue</div></div>
+        <div class="tuile"><div class="nom">Capital politique</div><div class="valeur">+2</div><div class="petit">gain du mois (popularité 43 %)</div></div>
+      </div>
+
+      <h3 style="margin-top:10px">Le budget 2028 entre en vigueur <span class="repere">2</span></h3>
+      <p class="narrateur">Le texte budgétaire 2028 s'applique depuis le 1er janvier : TVA à taux normal relevée de 0,3 point, allègements de cotisations patronales étendus.</p>
+      <ul class="voix" aria-label="Réactions à l'entrée en vigueur">
+        <li><span class="qui"><span class="parti"></span>⟨Organisation fictive d'employeurs⟩</span><q>Enfin un budget qui regarde la fiche de paie avant le guichet.</q></li>
+        <li><span class="qui"><span class="parti"></span>⟨Organisation fictive de salariés⟩</span><q>La TVA, c'est l'impôt qu'on paie au rayon frais. Nous appelons à manifester le 18.</q></li>
+      </ul>
+
+      <h3 style="margin-top:10px">Décret de revalorisation du SMIC <span class="repere">3</span></h3>
+      <p class="narrateur">Vous vous étiez engagé sur « ⟨option A⟩ » ; le décret retient « ⟨option B⟩ ».</p>
+      <ul class="voix" aria-label="Réactions au décret">
+        <li><span class="qui"><span class="parti"></span>⟨Organisation fictive de salariés⟩</span><q>Promesse non tenue. On s'en souviendra au prochain décret.</q></li>
+        <li><span class="qui"><span class="parti"></span>⟨Organisation fictive d'employeurs⟩</span><q>Un choix raisonnable, pris au dernier moment, mais pris.</q></li>
+      </ul>
+      <p class="secondaire petit">Voix mises en scène, sans effet ▸ <span class="repere">4</span></p>
+    </section>
+
+    <div class="grille2">
+      <section class="zone" aria-labelledby="t-enjeu"><h2 id="t-enjeu">Ce qui est en jeu</h2><p class="petit">(maquette 35)</p></section>
+      <section class="zone" aria-labelledby="t-journal"><h2 id="t-journal">Journal <span class="repere">5</span></h2>
+        <ul class="une">
+          <li><span class="titre">« La TVA monte, la fiche de paie respire »</span><br><span class="qui">⟨Quotidien économique fictif⟩</span></li>
+          <li><span class="titre">« Budget 2028 : le caddie paiera »</span><br><span class="qui">⟨Quotidien populaire fictif⟩</span></li>
+          <li><span class="titre">« Croissance nulle au 4e trimestre, selon la première estimation »</span><br><span class="qui">⟨Agence de presse fictive⟩</span></li>
+        </ul></section>
+    </div>
+  </div>
+</main>
+<div class="notes"><b>Repères</b><ol>
+<li>« Ce qui a changé » : trois indicateurs au plus, hors bande d'abord ; bande prévue et position lues dans <code>publications.publiees[].prevu</code> et <code>position</code> (ADR 0003-A7, point 2) ; gain du mois lu dans <code>mouvements</code> (point 4).</li>
+<li>Entrée en vigueur : une ligne de la voix du jeu (descriptive, sans adjectif), puis la paire de voix (règle G6 : organisation d'employeurs et organisation de salariés pour une mesure qui touche le travail ; sinon le groupe le plus proche et le plus éloigné selon POL-003). Aucun nombre dans les voix ; « manifester » seulement comme appel d'une organisation fictive.</li>
+<li>Engagement d'E9 rappelé par la voix du jeu (<code>evenements.commun.engagement_rappel</code>) ; l'organisation à qui l'on avait promis le dit dans sa voix, l'autre aussi (§13.4, EV6 adoucie).</li>
+<li>Mention « mise en scène » en une ligne après sa première apparition entière (proposition à arbitrer, maquette 37).</li>
+<li>Titres attribués à des journaux fictifs, entre guillemets ; un titre chargé a son pendant dans le corpus, vérifié par neutralite sur l'ensemble. Le titre de la voix du jeu (agence) reste descriptif. Chaque titre s'ouvre sur le chiffre qu'il cite.</li>
+</ol></div>
+</body>
+</html>
