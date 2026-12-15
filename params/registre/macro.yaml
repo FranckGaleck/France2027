@@ -60,6 +60,10 @@
       estimé −0,16 : borne basse) ; p. 33 (Mésange 2010 : 0,6 en moyenne la première année : borne haute, 0,53)
   mecanismes:
   - MAC-001
+  question_etude: consommation_des_menages
+  localisation_c2:
+  - pib.croissance_trimestrielle
+  - chomage.taux
   verifie_par: verificateur-sources
   verifie_le: '2026-12-15'
   note: >-
@@ -85,6 +89,10 @@
     page: p. 33, tableau des élasticités de la consommation, ligne « taux de chômage (+1 point) » (−0,48 ; −0,38 ; −0,18 ; −0,02 ; 0)
   mecanismes:
   - MAC-001
+  question_etude: consommation_des_menages
+  localisation_c2:
+  - pib.croissance_trimestrielle
+  - chomage.taux
   verifie_par: verificateur-sources
   verifie_le: '2026-12-15'
   note: >-
@@ -233,6 +241,9 @@
     page: p. 47 (0,40 et 0,42 à 1 an, 0,88 et 0,92 à 2 ans) ; centrale dérivée
   mecanismes:
   - MAC-001
+  question_etude: ajustement_de_l_emploi
+  localisation_c2:
+  - chomage.taux
   verifie_par: verificateur-sources
   verifie_le: '2026-12-15'
   note: >-
@@ -256,6 +267,10 @@
     page: p. 101 (efficience de 1,2 % par an sur 1991-2014 dans le compte central ; hors fourchette retenue)
   mecanismes:
   - MAC-001
+  question_etude: productivite_tendancielle
+  localisation_c2:
+  - pib.croissance_trimestrielle
+  - chomage.taux
   verifie_par: verificateur-sources
   verifie_le: '2026-12-15'
   note: >-
@@ -299,6 +314,9 @@
     page: p. 44 (même tableau)
   mecanismes:
   - MAC-001
+  question_etude: investissement_des_entreprises
+  localisation_c2:
+  - pib.croissance_trimestrielle
   verifie_par: verificateur-sources
   verifie_le: '2026-12-15'
   note: Centrale dérivée avec l'accélérateur ; bornes de jeu.
@@ -339,6 +357,9 @@
     page: p. 78 (0,80 à 1 an, 0,87 à 2 ans, 0,96 à 5 ans) ; centrale dérivée
   mecanismes:
   - MAC-001
+  question_etude: exportations
+  localisation_c2:
+  - pib.croissance_trimestrielle
   verifie_par: verificateur-sources
   verifie_le: '2026-12-15'
   note: >-
@@ -361,6 +382,9 @@
     page: p. 78 (0,73 à long terme) ; p. 77 (0,77 biens, 0,81 services ; 0,6 dans Mésange 2010)
   mecanismes:
   - MAC-001
+  question_etude: exportations
+  localisation_c2:
+  - pib.croissance_trimestrielle
   verifie_par: verificateur-sources
   verifie_le: '2026-12-15'
   note: >-
@@ -402,6 +426,9 @@
     page: p. 84 (1,25 à 1 an, 1,18 à 2 ans, 1,04 à 5 ans) ; centrale dérivée
   mecanismes:
   - MAC-001
+  question_etude: importations
+  localisation_c2:
+  - pib.croissance_trimestrielle
   verifie_par: verificateur-sources
   verifie_le: '2026-12-15'
   note: >-
@@ -428,6 +455,9 @@
     page: p. 84 (−0,35 à long terme) ; p. 83 (0,44 biens, 0,29 services, 0 énergie)
   mecanismes:
   - MAC-001
+  question_etude: importations
+  localisation_c2:
+  - pib.croissance_trimestrielle
   verifie_par: verificateur-sources
   verifie_le: '2026-12-15'
   note: >-
@@ -455,6 +485,9 @@
       ex ante ; prix à la consommation −0,36 ; −0,70 ; −0,87 ; −1,09 à 1, 2, 3 et 5 ans)
   mecanismes:
   - MAC-001
+  question_etude: formation_des_prix
+  localisation_c2:
+  - prix.inflation
   verifie_par: verificateur-sources
   verifie_le: '2026-12-15'
   note: >-
@@ -475,6 +508,9 @@
     page: p. 71, élasticités du prix de production à la demande (0,03 ; 0,08 ; 0,10 ; 0,06 ; 0)
   mecanismes:
   - MAC-001
+  question_etude: formation_des_prix
+  localisation_c2:
+  - prix.inflation
   verifie_par: verificateur-sources
   verifie_le: '2026-12-15'
   note: >-
@@ -565,6 +601,10 @@
     page: p. 64, ligne « taux de chômage (+1 point) » (−0,61 ; −1,09 ; −1,83 ; −1,98 à 1, 2, 5 ans et long terme, qualifiés)
   mecanismes:
   - MAC-001
+  question_etude: formation_des_salaires
+  localisation_c2:
+  - prix.inflation
+  - chomage.taux
   verifie_par: verificateur-sources
   verifie_le: '2026-12-15'
   note: Centrale dérivée (0,30 ; 0,59 ; 0,92 du long terme à 1, 2 et 5 ans) ; bornes de jeu.
@@ -586,6 +626,10 @@
     page: p. 62-63 (−0,020 qualifiés, −0,015 non qualifiés, −0,018 agrégé ; −0,023 dans Mésange 2010)
   mecanismes:
   - MAC-001
+  question_etude: formation_des_salaires
+  localisation_c2:
+  - prix.inflation
+  - chomage.taux
   verifie_par: verificateur-sources
   verifie_le: '2026-12-15'
   note: >-
@@ -694,6 +738,9 @@
     page: p. 47 (élasticité de long terme de l'emploi non qualifié à son coût, −0,68)
   mecanismes:
   - TRA-001
+  question_etude: cout_du_travail_et_emploi
+  localisation_c2:
+  - chomage.taux
   verifie_par: verificateur-sources
   verifie_le: '2026-12-15'
   note: >-
@@ -720,6 +767,9 @@
     page: p. 47 (élasticité de long terme de l'emploi qualifié à son coût, −0,33)
   mecanismes:
   - TRA-001
+  question_etude: cout_du_travail_et_emploi
+  localisation_c2:
+  - chomage.taux
   verifie_par: verificateur-sources
   verifie_le: '2026-12-15'
   note: >-
