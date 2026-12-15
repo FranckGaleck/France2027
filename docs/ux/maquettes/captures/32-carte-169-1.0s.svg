@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-label="Carte, balayage (1 s)">
+<rect width="1920" height="1080" fill="#ffffff"/>
+<rect width="1920" height="96" fill="#4c276e"/>
+<text x="72" y="57.2" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="34" font-weight="700" fill="#ffffff" text-anchor="start">⟨Nom du jeu⟩</text>
+<text x="1848" y="55.8" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="30" font-weight="400" fill="#ffffff" text-anchor="end">Novembre 2027</text>
+<text x="72" y="168.7" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="52" font-weight="700" fill="#14181d" text-anchor="start">Chômage par région : variation sur un trimestre</text>
+<text x="72" y="215.2" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="30" font-weight="400" fill="#444d57" text-anchor="start">● publié au 3e trim. 2027 · variation depuis le 2e trim. 2027</text>
+<rect x="72" y="260" width="960" height="700" fill="#f1f3f5"/>
+<polygon points="452.0,310.0 602.0,301.7 635.3,410.0 502.0,443.3 435.3,393.3" fill="#eeeeee" stroke="#5b6673" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="518.7" y="386.7" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="28" font-weight="700" fill="#14181d" text-anchor="middle">A</text>
+<polygon points="635.3,410.0 785.3,376.7 835.3,510.0 685.3,543.3" fill="#966800" stroke="#5b6673" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="727.0" y="478.3" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">B</text>
+<polygon points="285.3,443.3 435.3,393.3 502.0,443.3 468.7,576.7 318.7,576.7" fill="#eeeeee" stroke="#5b6673" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="368.7" y="520.0" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="28" font-weight="700" fill="#14181d" text-anchor="middle">C</text>
+<polygon points="502.0,443.3 635.3,410.0 685.3,543.3 585.3,626.7 468.7,576.7" fill="#cab38d" stroke="#14181d" stroke-width="5.1" stroke-linejoin="round"/>
+<text x="560.3" y="545.0" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="28" font-weight="700" fill="#14181d" text-anchor="middle">D</text>
+<polygon points="685.3,543.3 835.3,510.0 868.7,676.7 718.7,693.3" fill="#eeeeee" stroke="#5b6673" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="777.0" y="620.0" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="28" font-weight="700" fill="#14181d" text-anchor="middle">E</text>
+<polygon points="218.7,593.3 318.7,576.7 468.7,576.7 435.3,726.7 252.0,743.3" fill="#eeeeee" stroke="#5b6673" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="335.3" y="670.0" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="28" font-weight="700" fill="#14181d" text-anchor="middle">F</text>
+<polygon points="468.7,576.7 585.3,626.7 618.7,760.0 435.3,726.7" fill="#eeeeee" stroke="#5b6673" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="518.7" y="686.7" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="28" font-weight="700" fill="#14181d" text-anchor="middle">G</text>
+<polygon points="585.3,626.7 685.3,543.3 718.7,693.3 752.0,826.7 618.7,760.0" fill="#eeeeee" stroke="#5b6673" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="660.3" y="736.7" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="28" font-weight="700" fill="#14181d" text-anchor="middle">H</text>
+<polygon points="252.0,743.3 435.3,726.7 468.7,876.7 285.3,893.3" fill="#eeeeee" stroke="#5b6673" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="352.0" y="828.3" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="28" font-weight="700" fill="#14181d" text-anchor="middle">I</text>
+<polygon points="435.3,726.7 618.7,760.0 618.7,893.3 468.7,876.7" fill="#eeeeee" stroke="#5b6673" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="527.0" y="836.7" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="28" font-weight="700" fill="#14181d" text-anchor="middle">J</text>
+<text x="1110" y="295.8" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="30" font-weight="700" fill="#14181d" text-anchor="start">Légende</text>
+<rect x="1110.0" y="309.4" width="90.0" height="40" fill="#4c276e" stroke="#5b6673" stroke-width="2"/>
+<rect x="1200.0" y="309.4" width="90.0" height="40" fill="#825ea9" stroke="#5b6673" stroke-width="2"/>
+<rect x="1290.0" y="309.4" width="90.0" height="40" fill="#b5a0cf" stroke="#5b6673" stroke-width="2"/>
+<rect x="1380.0" y="309.4" width="90.0" height="40" fill="#eeeeee" stroke="#5b6673" stroke-width="2"/>
+<rect x="1470.0" y="309.4" width="90.0" height="40" fill="#c2a678" stroke="#5b6673" stroke-width="2"/>
+<rect x="1560.0" y="309.4" width="90.0" height="40" fill="#966800" stroke="#5b6673" stroke-width="2"/>
+<rect x="1650.0" y="309.4" width="90.0" height="40" fill="#5d3200" stroke="#5b6673" stroke-width="2"/>
+<text x="1110" y="380.0" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="24" font-weight="400" fill="#14181d" text-anchor="start">−0,7 −0,5 −0,3 −0,1 +0,1 +0,3 +0,5 +0,7</text>
+<text x="1110" y="416.1" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="26" font-weight="400" fill="#14181d" text-anchor="start">Violet : baisse · ambre : hausse · même sens</text>
+<text x="1110" y="446.8" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="26" font-weight="400" fill="#14181d" text-anchor="start">pour tous les calques</text>
+<text x="1110" y="483.4" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="26" font-weight="400" fill="#444d57" text-anchor="start">Un écart de moins de 0,2 point entre deux</text>
+<text x="1110" y="514.1" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="26" font-weight="400" fill="#444d57" text-anchor="start">régions n'est pas significatif.</text>
+<text x="72" y="1014.4" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="26" font-weight="400" fill="#444d57" text-anchor="start">Jeu de simulation · partis fictifs · monde tiré au hasard</text>
+</svg>
