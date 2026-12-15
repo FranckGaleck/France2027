@@ -89,7 +89,8 @@ décrit pour `list` les fichiers versionnés lus par un constructeur sans interm
 ne lire que `jeu_dir` (et, s'ils existent, les intermédiaires et le cache, sinon `NOTE`) ; un check qui lève
 compte comme `ECHEC` ; un fichier du jeu absent est un `ECHEC`. Ordre de construction : celui du tableau
 ci-dessous (`population` après `params`, `territoires` et `validation`, dont il lit les sorties ; `macro` après
-`population`, dont il lit `menages.json`).
+`population`, dont il lit `menages.json` ; `params_millesimes` après `macro`, dont il lit le `trimestre_depart` de
+chaque paquet de validation).
 
 | Constructeur | Écrit | Contrôles principaux |
 | --- | --- | --- |
@@ -99,7 +100,8 @@ ci-dessous (`population` après `params`, `territoires` et `validation`, dont il
 | `validation` | `validation/donnees/*.json` (hors `data/jeu/`), 9 fichiers | voir « Données de validation » : en-tête de provenance, entrées du registre, valeurs de la cible égales à celles relevées dans le registre, sommes des tranches = totaux, cible et témoins dans les fourchettes gelées d'IR-REC, contrôles hors impôt du diagnostic (RFR par part, cases 2042, foyers imposés), à jour avec les intermédiaires, ≤ 80 ko par fichier |
 | `ir_rec_sommet` | `validation/donnees/ir_rec_sommet.json` (hors `data/jeu/`) | voir « `ir_rec_sommet.json` » : provenances (a) à (d) complètes et sous Licence Ouverte 2.0, empreinte citée dans la note du registre (`ALERTE` sinon), série publiée identique au pré-enregistrement, masses en euros entiers, recoupées avec le pré-enregistrement et `decl2042_cases.json`, bloc `preenregistrement` cohérent (`ALERTE` s'il est en attente), à jour avec le cache, ≤ 80 ko |
 | `population` | `menages.json` | voir « `menages.json` » : taille, contrat D15, colonnes de FIS-001 et colonne `segment`, cohérence de la fiche, graine 1, chaque marge d'IR-REC recalculée depuis le fichier dans sa tolérance gelée, segments (partition, recalcul, lisibilité, couverture par R1), chargement par le moteur, RFR et parts identiques à ceux du moteur |
-| `macro` | `macro.json`, `validation/paquets/2012/macro.json`, `validation/paquets/2012/population_ir.json` | voir « Entrées du cœur macro » : format, millésime égal à celui de `menages.json`, `trimestre_depart` égal au calendrier, invariants I2 à I7 sur les comptes de départ, dette sur PIB recalculée égale au ratio publié à 0,15 point, historique (≥ 8 trimestres) et scénario (≥ 52 trimestres) consécutifs, 10 branches dont les parts somment à 1, segments dans l'ordre de `menages.json`, entrées du registre, à jour avec les intermédiaires, ≤ 0,2 Mo par fichier ; données de J1-C1-3b : contenus en importations dans ]0, 1[ et importations induites = importations, parts de détention de somme 1, `rho_cal`, recettes et dépenses typées qui bouclent sur 4 × les totaux de départ, transferts internes versés = reçus, `null` toujours motivé par sa nature, tranches de salaire contiguës avec les bornes 1,0 / 1,3 / 1,6 / 2,0 / 2,5 / 3,5 Smic, parts de somme 1 et moyenne égale à la moyenne publiée |
+| `macro` | `macro.json`, `validation/paquets/2012/macro.json`, `validation/paquets/2020/macro.json`, `validation/paquets/2012/population_ir.json` | voir « Entrées du cœur macro » : format, millésime égal à celui de `menages.json`, `trimestre_depart` égal au calendrier, invariants I2 à I7 sur les comptes de départ, dette sur PIB recalculée égale au ratio publié à 0,15 point, historique (≥ 8 trimestres) et scénario (≥ 52 trimestres) consécutifs, 10 branches dont les parts somment à 1, segments dans l'ordre de `menages.json`, entrées du registre, à jour avec les intermédiaires, ≤ 0,2 Mo par fichier ; données de J1-C1-3b : contenus en importations dans ]0, 1[ et importations induites = importations, parts de détention de somme 1, `rho_cal`, recettes et dépenses typées qui bouclent sur 4 × les totaux de départ, transferts internes versés = reçus, `null` toujours motivé par sa nature, tranches de salaire contiguës avec les bornes 1,0 / 1,3 / 1,6 / 2,0 / 2,5 / 3,5 Smic, parts de somme 1 et moyenne égale à la moyenne publiée |
+| `params_millesimes` | `validation/paquets/<a>/params.json` (hors `data/jeu/`), un par dossier complet de `params/millesimes/` | voir « Paquets de validation par millésime » : `usage: validation`, entrées légales du millésime du dossier, entrées non légales identiques à `data/jeu/params.json` sauf le calendrier, dérivé de `trimestre_depart` ; à jour avec `params/` ; un dossier incomplet est noté (`NOTE`) et son paquet ne doit pas exister ; aucun `params.json` de paquet sans dossier |
 | `b10` | `B10-biais-sommet-ir.json` | voir « `B10-biais-sommet-ir.json` » : à jour avec `validation/diagnostics/B10-biais-sommet-ir.json`, identifiants uniques, rapport = modèle / publié et dans sa bande, classe conforme aux seuils du § 3 (injouable permis en plus si le contrôle RDT de la tranche échoue), textes non vides, ≤ 0,1 Mo |
 | `almanach` (dernier) | `sources.json` | licence, mention, millésime, entrée du registre, sha256 identiques au manifeste du cache, fichiers = fichiers utilisés, taille ≤ 0,1 Mo |
 
@@ -285,6 +287,42 @@ passer `r.salaires_exoneres` de la même graine. `construire(1, e).octets()` ég
     (`pib.croissance_trimestrielle`, `chomage.taux`, `prix.inflation`, `apu.solde_part_pib`, `apu.dette_part_pib`,
     `taux.prime_de_risque` ; `pib.croissance_annuelle`, dérivée de publication, est hors de `V_C2`), paramètres de
     `P` seulement.
+* Champ facultatif `serie` (ADR 0005-A1, point 2), paramètres `legal` seulement : modèle d'identifiant d'une série
+  de longueur variable, qui contient une fois `<k>` (motif `^[a-z0-9_.]*<k>[a-z0-9_.]*$`), par exemple
+  `fiscal.ir.bareme.tranche_<k>.taux`. L'`id` est le modèle où `<k>` vaut un entier `k ≥ 1` sans zéro en tête. La
+  **famille** est la partie du modèle avant `<k>`. Contrôles de `tools/registres.py` (`make check`), pour
+  `params/registre/` et chaque `params/millesimes/<a>/` : série contiguë de 1 à `n` ; même longueur pour les séries
+  d'une famille ; un identifiant qui correspond au modèle d'une série déclarée porte `serie`. Non lu par le moteur,
+  non haché ; une série se lit par `TableParametres::serie_indexee`, jamais avec un nombre d'éléments écrit dans le
+  code.
+* Le paquet du jeu ne porte jamais `usage` ni d'entrée dont le `fichier` commence par `millesimes/` (check).
+
+### Paquets de validation par millésime (`validation/paquets/<a>/`, ADR 0005 et amendement A1)
+
+Un paquet de validation est complet et d'un seul millésime (D8). Il vit hors de `data/jeu/` et n'est lu que par
+les évaluateurs de `validation/` (`Partie.pour_evaluation`).
+
+| Paquet | `params.json` | `macro.json` | Population | Autres fichiers |
+| --- | --- | --- | --- | --- |
+| `2020` (IR-2020) | `params/millesimes/2020/`, quand le dossier est complet | départ janvier 2021, `trimestre_depart` 2020T4, millésime 2020 | construite en mémoire pour chaque graine (`validation/donnees/2020`) | `territoires.json`, `evenements.json` de `data/jeu/` |
+| `2012` (CICE) | `params/millesimes/2012/`, y compris la législation de l'IR de 2012 (barème à 6 tranches) | départ janvier 2013, `trimestre_depart` 2012T4, millésime 2012 | population de 2020 ramenée aux revenus de 2012 (`population_ir.json`), millésime 2012 | idem |
+
+**`params/millesimes/<a>/*.yaml`** : mêmes identifiants que `params/registre/` ; unicité par paquet. Règles de
+`tools/registres.py` (`make check`) : (1) schéma, règles des paramètres légaux, `nature: legal` seulement,
+`millesime` égal à `<a>` ; (2) aucun doublon dans le dossier ; (3) identifiants légaux **hors séries** et
+**modèles** de séries égaux à ceux du registre, longueur d'une famille libre (`n ≥ 1`) ; (4) sources présentes au
+registre (vérifiées, avec page, pour le statut `source`). Un identifiant en plus est toujours refusé ; un
+identifiant manquant est refusé dès que `validation/paquets/<a>/params.json` existe, et seulement signalé
+(`AVERTISSEMENT`) tant que le dossier est en préparation. Un instrument absent une année porte sa valeur neutre
+(0), jamais un identifiant absent.
+
+**`validation/paquets/<a>/params.json`** (constructeur `params_millesimes`) : la liste de `data/jeu/params.json`
+dont **toutes** les entrées `legal` sont remplacées par celles du dossier (`fichier` : `millesimes/<a>/<nom>.yaml`) ;
+entrées `monde` et `jeu` reprises telles quelles, sauf `jeu.calendrier.depart_annee` et
+`jeu.calendrier.depart_mois`, **dérivés** de `trimestre_depart` du `macro.json` du paquet (le mois qui suit ce
+trimestre : 2012T4 donne janvier 2013) ; mêmes clés racines, plus `"usage": "validation"` après `version_format` ;
+tri par `id`, même sérialisation. Le constructeur refuse un dossier incomplet. Contrôle : `tests/tools/test_millesime_paquet.py`
+(millésime de `macro.json`, de `population_ir.json` et des entrées légales ; calendrier dérivé ; `usage`).
 
 ### `territoires.json` (`format: "france2027.territoires"`)
 
@@ -1155,7 +1193,8 @@ dans `make data-check` quand il les construit.
 
 **`macro.json`** (`format: "france2027.macro"`, `version_format` 1) : 4e fichier du paquet, inclus dans son
 empreinte, lu en octets. Constructeur `macro` (`pipeline/build/macro.py`). Il existe un `macro.json` pour le jeu
-(`data/jeu/`) et un pour chaque paquet de validation qui en a besoin (`validation/paquets/2012/`, épisode CICE).
+(`data/jeu/`) et un pour chaque paquet de validation (`validation/paquets/2012/`, épisode CICE ;
+`validation/paquets/2020/`, IR-2020).
 
 ```json
 {"format": "france2027.macro", "version_format": 1, "millesime": 2026,
@@ -1387,7 +1426,8 @@ Les dixièmes de RFR par part sont assimilés aux déciles de niveau de vie de l
 **Paquet 2012** (`validation/paquets/2012/`, hors de `data/jeu/`)
 
 * `macro.json` : millésime 2012 et `trimestre_depart` 2012T4 (départ en janvier 2013). Les segments sont ceux de
-  `menages.json` de 2024 (biais déclaré).
+  `menages.json` de 2024 (biais déclaré). Le paquet 2020 a le sien (`validation/paquets/2020/macro.json`,
+  millésime 2020, `trimestre_depart` 2020T4, départ en janvier 2021 ; ADR 0005-A1, point 5), même constructeur.
 * `population_ir.json` (`format: "france2027.population_ir"`) : indices de revenu nominal de 2012 sur 2020,
   calculés sur les sommes annuelles des comptes trimestriels des ménages (S14).
   * `salaires` : D11 reçus. Le fichier donne aussi `indice_par_salarie`.
@@ -1395,8 +1435,9 @@ Les dixièmes de RFR par part sont assimilés aux déciles de niveau de vie de l
   * `autres` : B2 de S14A, plus D41, D42, D44 et D45 reçus.
 
   Chaque indice cite ses séries. La population de 2020 est celle d'ADR 0005, à savoir `validation/donnees/2020` et
-  `validation/paquets/2020/params.json`. Le biais déclaré figure dans le fichier. Le choix entre indice agrégé et
-  indice par salarié revient à `econometre`, avant tout calcul.
+  `validation/paquets/2020/params.json`, ramenée aux revenus de 2012 ; la législation est celle de l'IR de 2012
+  (`params/millesimes/2012/`, champ `regle` ; ADR 0005-A1, point 1). Le biais déclaré figure dans le fichier.
+  `econometre` a retenu l'indice agrégé (`C1-recalage-et-tirages.md`, § 4).
 
 #### Données de calage de MAC-001, FIN-001 et TRA-001 (J1-C1-3b, `data-engineer`)
 

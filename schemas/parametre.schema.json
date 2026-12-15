@@ -62,6 +62,11 @@
       "minItems": 1,
       "uniqueItems": true,
       "items": {"enum": ["pib.croissance_trimestrielle", "chomage.taux", "prix.inflation", "apu.solde_part_pib", "apu.dette_part_pib", "taux.prime_de_risque"]}
+    },
+    "serie": {
+      "description": "Paramètres légaux seulement (ADR 0005-A1, point 2) : modèle d'identifiant d'une série de longueur variable, qui contient une fois <k> (par exemple fiscal.ir.bareme.tranche_<k>.taux). L'id est ce modèle où <k> est un entier k ≥ 1 sans zéro en tête. Non lu par le moteur.",
+      "type": "string",
+      "pattern": "^[a-z0-9_.]*<k>[a-z0-9_.]*$"
     }
   }
 }

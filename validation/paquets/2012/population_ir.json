@@ -8,7 +8,7 @@
   "parametres": "validation/paquets/2020/params.json",
   "construction": "constructeur population, procédure d'ADR 0005 (une population par graine)"
  },
- "regle": "Population et législation de l'IR du paquet 2020 ; chaque colonne de revenu de FIS-001 est multipliée par l'indice de sa source (salaires, pensions, autres revenus) et arrondie à l'euro (A4b, points 15 et 18).",
+ "regle": "Population de l'IR du paquet 2020, ramenée aux revenus de 2012 : chaque colonne de revenu de FIS-001 est multipliée par l'indice de sa source (salaires, pensions, autres revenus) et arrondie à l'euro ; législation de l'IR de 2012 (params/millesimes/2012/) ; millésime du paquet 2012 (ADR 0005-A1, points 1 et 4 ; A4b, points 15 et 18).",
  "biais": "La structure des revenus est celle de 2020 (année de crise sanitaire), non celle de 2012 ; le nombre de foyers est celui de 2020. L'indice agrégé ramène la masse de chaque revenu à 2012 ; l'indice par salarié ramène le salaire moyen. Le choix, et l'écart de verdict qui exigerait une population de 2012, reviennent à econometre avant tout calcul (A4b, point 15).",
  "definitions": {
   "salaires": "D11 reçus par les ménages (S14)",

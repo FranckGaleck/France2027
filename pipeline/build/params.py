@@ -55,7 +55,7 @@ def construire() -> dict:
                     raise ValueError(f"paramètre {e['id']} en double ({vus[e['id']]} et {fichier})")
                 vus[e["id"]] = fichier
                 e.setdefault("nature", "monde")
-                refus = [m for _, m in _controle_champs_a4b(e)]
+                refus = [m for _, m in _controle_champs(e)]
                 if refus:
                     raise ValueError(f"{fichier} : {' ; '.join(refus)}")
                 e["fichier"] = fichier
@@ -68,12 +68,14 @@ def build() -> None:
     write_jeu("params.json", construire())
 
 
-def _controle_champs_a4b(e: dict) -> list[tuple[str, str]]:
+def _controle_champs(e: dict) -> list[tuple[str, str]]:
     """Champs de l'ADR 0003-A4b, points 22 et 23 : `indexation` sur un paramètre légal seulement (« smic » refusé
     jusqu'à la fiche du SMIC, J1-C3) ; `question_etude` et `localisation_c2` sur un paramètre de P seulement
-    (nature monde, distribution non fixe)."""
+    (nature monde, distribution non fixe). ADR 0005-A1, point 2 : `serie` sur un paramètre légal seulement."""
     out = []
     pid = e.get("id")
+    if "serie" in e and e.get("nature") != "legal":
+        out.append(("ECHEC", f"params.json : {pid} : serie réservée aux paramètres légaux"))
     if "indexation" in e:
         if e.get("nature") != "legal":
             out.append(("ECHEC", f"params.json : {pid} : indexation réservée aux paramètres légaux"))
@@ -99,13 +101,17 @@ def check(jeu_dir: Path) -> list[tuple[str, str]]:
     ids = [e.get("id") for e in params]
     if ids != sorted(ids) or len(set(ids)) != len(ids):
         out.append(("ECHEC", "params.json : identifiants non triés ou en double"))
+    if "usage" in d:
+        out.append(("ECHEC", "params.json : le paquet du jeu ne porte pas usage (ADR 0005, point 4)"))
     validateur = _validateur()
     for e in params:
+        if str(e.get("fichier", "")).startswith("millesimes/"):
+            out.append(("ECHEC", f"params.json : {e.get('id')} vient de params/millesimes (ADR 0005, point 3)"))
         if e.get("nature") not in ("monde", "legal", "jeu"):
             out.append(("ECHEC", f"params.json : {e.get('id')} sans nature explicite"))
         if not e.get("fichier"):
             out.append(("ECHEC", f"params.json : {e.get('id')} sans fichier d'origine"))
-        out += _controle_champs_a4b(e)
+        out += _controle_champs(e)
         brut = {k: v for k, v in e.items() if k != "fichier"}
         for err in validateur.iter_errors(brut):
             out.append(("ECHEC", f"params.json : {e.get('id')} : {err.message}"))

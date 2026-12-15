@@ -22,9 +22,14 @@ MOTIF_ANNOTATION = re.compile(r"""(?:#\[mecanisme\(\s*"([A-Z]+-\d{3})"\s*\)\]|#\
 @dataclass
 class Rapport:
     erreurs: list[str] = field(default_factory=list)
+    # Constats qui ne font pas échouer make check (par exemple un dossier de millésime en préparation).
+    avertissements: list[str] = field(default_factory=list)
 
     def ajouter(self, message: str) -> None:
         self.erreurs.append(message)
+
+    def avertir(self, message: str) -> None:
+        self.avertissements.append(message)
 
     @property
     def ok(self) -> bool:
@@ -128,22 +133,166 @@ def controler_parametres(racine: Path = RACINE) -> Rapport:
             pass
         if p.get("nature") == "legal":
             controler_parametre_legal(p, lieu, rapport)
-        refs = p.get("sources") or []
-        if p.get("statut") == "source":
-            if not refs:
-                rapport.ajouter(f"paramètre {lieu} : statut source sans source")
-            for ref in refs:
-                src = sources.get(ref.get("id"))
-                if src is None:
-                    rapport.ajouter(f"paramètre {lieu} : source {ref.get('id')} absente du registre")
-                elif src.get("statut") != "verifiee":
-                    rapport.ajouter(f"paramètre {lieu} : source {ref.get('id')} non vérifiée")
-                if not ref.get("page"):
-                    rapport.ajouter(f"paramètre {lieu} : page ou tableau manquant pour {ref.get('id')}")
-        else:
-            for ref in refs:
-                if ref.get("id") not in sources:
-                    rapport.ajouter(f"paramètre {lieu} : source {ref.get('id')} absente du registre")
+        controler_references_sources(p, lieu, sources, rapport)
+    registre = [p for chemin, p in charger_parametres(racine) if chemin.parent.name == "registre"]
+    for message in controler_series(registre):
+        rapport.ajouter(f"params/registre : {message}")
+    millesimes = controler_millesimes(racine)
+    rapport.erreurs.extend(millesimes.erreurs)
+    rapport.avertissements.extend(millesimes.avertissements)
+    return rapport
+
+
+def controler_references_sources(p: dict, lieu: str, sources: dict[str, dict], rapport: Rapport) -> None:
+    """Sources d'un paramètre : présentes au registre ; vérifiées et avec page si le statut est `source`."""
+    refs = p.get("sources") or []
+    if p.get("statut") == "source" and not refs:
+        rapport.ajouter(f"paramètre {lieu} : statut source sans source")
+    for ref in refs:
+        src = sources.get(ref.get("id"))
+        if src is None:
+            rapport.ajouter(f"paramètre {lieu} : source {ref.get('id')} absente du registre")
+        if p.get("statut") != "source":
+            continue
+        if src is not None and src.get("statut") != "verifiee":
+            rapport.ajouter(f"paramètre {lieu} : source {ref.get('id')} non vérifiée")
+        if not ref.get("page"):
+            rapport.ajouter(f"paramètre {lieu} : page ou tableau manquant pour {ref.get('id')}")
+
+
+# --- Séries de longueur variable (ADR 0005-A1, point 2) ---
+
+JETON_SERIE = "<k>"
+
+
+def motif_serie(modele: str) -> re.Pattern[str]:
+    """Identifiants d'une série : le modèle où <k> est un entier k ≥ 1 écrit sans zéro en tête."""
+    avant, apres = modele.split(JETON_SERIE, 1)
+    return re.compile(re.escape(avant) + r"([1-9][0-9]*)" + re.escape(apres))
+
+
+def famille_serie(modele: str) -> str:
+    """Partie du modèle avant <k> (`fiscal.ir.bareme.tranche_` pour les seuils et les taux du barème)."""
+    return modele.split(JETON_SERIE, 1)[0]
+
+
+def controler_series(entrees: list[dict]) -> list[str]:
+    """Contrôles 1 à 3 des séries d'un ensemble de paramètres (registre ou dossier de millésime).
+
+    1. une série est contiguë à partir de 1, sans trou ni doublon ;
+    2. les séries d'une même famille ont la même longueur ;
+    3. un modèle n'est porté que par des identifiants qui lui correspondent, et un identifiant qui correspond au
+       modèle d'une série déclarée porte `serie`.
+    Le champ est réservé aux paramètres légaux."""
+    erreurs: list[str] = []
+    rangs: dict[str, list[int]] = {}
+    for p in entrees:
+        modele = p.get("serie")
+        if modele is None:
+            continue
+        ident = p.get("id", "?")
+        if not isinstance(modele, str) or modele.count(JETON_SERIE) != 1:
+            erreurs.append(f"{ident} : le modèle de série {modele!r} doit contenir une fois {JETON_SERIE}")
+            continue
+        if p.get("nature") != "legal":
+            erreurs.append(f"{ident} : serie réservée aux paramètres légaux")
+        m = motif_serie(modele).fullmatch(ident)
+        if m is None:
+            erreurs.append(f"{ident} : ne correspond pas au modèle de série {modele}")
+            continue
+        rangs.setdefault(modele, []).append(int(m.group(1)))
+    for modele, ks in sorted(rangs.items()):
+        if sorted(ks) != list(range(1, len(ks) + 1)):
+            erreurs.append(f"série {modele} : rangs {sorted(ks)}, attendu 1 à n sans trou ni doublon")
+    longueurs: dict[str, dict[str, int]] = {}
+    for modele, ks in rangs.items():
+        longueurs.setdefault(famille_serie(modele), {})[modele] = len(ks)
+    for famille, par_modele in sorted(longueurs.items()):
+        if len(set(par_modele.values())) > 1:
+            detail = ", ".join(f"{m} : {n}" for m, n in sorted(par_modele.items()))
+            erreurs.append(f"famille de séries {famille}<k> : longueurs différentes ({detail})")
+    motifs = {modele: motif_serie(modele) for modele in rangs}
+    for p in entrees:
+        if p.get("serie") is not None:
+            continue
+        for modele, motif in sorted(motifs.items()):
+            if motif.fullmatch(p.get("id", "")):
+                erreurs.append(f"{p.get('id')} : correspond au modèle de série {modele} sans porter serie")
+    return erreurs
+
+
+def ensemble_legal(entrees: list[dict]) -> tuple[set[str], set[str]]:
+    """(identifiants hors séries, modèles de séries) des paramètres légaux d'un ensemble."""
+    legaux = [p for p in entrees if p.get("nature") == "legal"]
+    return {p.get("id") for p in legaux if not p.get("serie")}, {p["serie"] for p in legaux if p.get("serie")}
+
+
+# --- Paramètres d'un autre millésime : params/millesimes/<a>/ (ADR 0005, point 2 ; amendement A1, point 2) ---
+
+
+def dossiers_millesimes(racine: Path = RACINE) -> list[Path]:
+    dossier = racine / "params" / "millesimes"
+    return sorted(d for d in dossier.iterdir() if d.is_dir()) if dossier.exists() else []
+
+
+def paquet_validation(racine: Path, millesime: str) -> Path:
+    return racine / "validation" / "paquets" / millesime / "params.json"
+
+
+def controler_millesimes(racine: Path = RACINE) -> Rapport:
+    """Règles 1 à 4 d'un dossier `params/millesimes/<a>/` (unicité par paquet, non sur tout params/).
+
+    Règle 3 (A1) : identifiants légaux hors séries et modèles de séries égaux à ceux du registre ; longueur d'une
+    famille libre. Un identifiant en plus est toujours refusé. Un identifiant manquant est refusé dès que le paquet
+    `validation/paquets/<a>/params.json` existe ; avant, le dossier est en préparation : avertissement seulement
+    (le constructeur `params_millesimes` refuse de construire un paquet incomplet)."""
+    rapport = Rapport()
+    dossiers = dossiers_millesimes(racine)
+    if not dossiers:
+        return rapport
+    validateur = charger_schema("parametre", racine)
+    sources = charger_sources(racine)
+    registre = [p for chemin, p in charger_parametres(racine) if chemin.parent.name == "registre"]
+    hors_reg, modeles_reg = ensemble_legal(registre)
+    for dossier in dossiers:
+        nom = dossier.name
+        if not re.fullmatch(r"(19|20)[0-9]{2}", nom):
+            rapport.ajouter(f"params/millesimes/{nom} : le nom du dossier est une année")
+            continue
+        entrees, vus = [], set()
+        for chemin in sorted(dossier.glob("*.yaml")):
+            for p in lire_yaml_liste(chemin):
+                ident = p.get("id", "?")
+                lieu = f"millesimes/{nom}/{chemin.name}:{ident}"
+                for err in validateur.iter_errors(p):
+                    rapport.ajouter(f"paramètre {lieu} : {err.message}")
+                if p.get("nature") != "legal":
+                    rapport.ajouter(f"paramètre {lieu} : un dossier de millésime ne contient que des paramètres légaux")
+                controler_parametre_legal(p, lieu, rapport)
+                if p.get("millesime") != int(nom):
+                    rapport.ajouter(f"paramètre {lieu} : millesime {p.get('millesime')} ≠ dossier {nom}")
+                if ident in vus:
+                    rapport.ajouter(f"paramètre {lieu} : identifiant en double dans le dossier")
+                vus.add(ident)
+                controler_references_sources(p, lieu, sources, rapport)
+                entrees.append(p)
+        for message in controler_series(entrees):
+            rapport.ajouter(f"params/millesimes/{nom} : {message}")
+        hors, modeles = ensemble_legal(entrees)
+        for ident in sorted(hors - hors_reg):
+            rapport.ajouter(f"params/millesimes/{nom} : {ident} absent des paramètres légaux du registre (hors séries)")
+        for modele in sorted(modeles - modeles_reg):
+            rapport.ajouter(f"params/millesimes/{nom} : série {modele} non déclarée au registre")
+        manquants = sorted(hors_reg - hors) + sorted(modeles_reg - modeles)
+        if manquants:
+            message = (
+                f"params/millesimes/{nom} : {len(manquants)} identifiant(s) ou série(s) légaux du registre absents "
+                f"(par exemple {', '.join(manquants[:3])})"
+            )
+            if paquet_validation(racine, nom).exists():
+                rapport.ajouter(message + " ; le paquet de validation existe, le dossier doit être complet")
+            else:
+                rapport.avertir(message + " ; dossier en préparation, paquet non construit")
     return rapport
 
 

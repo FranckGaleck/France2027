@@ -330,3 +330,117 @@ def test_episode_bloquant_des_et_livraisons(tmp_path):
     texte = "jalon_courant: 0\nlivraisons: [J1-0, mauvais]\n"
     (racine / "validation/jalon_courant.yaml").write_text(texte, encoding="utf-8")
     assert any("mauvais" in e for e in controler_episodes(racine).erreurs)
+
+
+# --- Séries de longueur variable et dossiers de millésime (ADR 0005, point 2 ; A1, point 2 ; test 10) ---
+
+
+def _tranche(k: int, champ: str, millesime: int = 2024, serie: bool = True) -> dict:
+    p = dict(
+        PARAM_LEGAL,
+        id=f"fiscal.ir.bareme.tranche_{k}.{champ}",
+        libelle=f"Barème, tranche {k}, {champ}",
+        unite="part" if champ == "taux" else "euros",
+        centrale=0.1 * k,
+        basse=0.1 * k,
+        haute=0.1 * k,
+        millesime=millesime,
+    )
+    if serie:
+        p["serie"] = f"fiscal.ir.bareme.tranche_<k>.{champ}"
+    return p
+
+
+def _bareme(n: int, millesime: int = 2024) -> list[dict]:
+    return [_tranche(k, c, millesime) for k in range(1, n + 1) for c in ("seuil", "taux")]
+
+
+def _depot_series(tmp_path: Path, registre: list[dict], millesime: list[dict] | None = None, a: int = 2012) -> Path:
+    racine = depot(tmp_path)
+    ecrire(racine / "sources/registre.yaml", [SOURCE_OK])
+    ecrire(racine / "params/registre/a.yaml", registre)
+    if millesime is not None:
+        (racine / f"params/millesimes/{a}").mkdir(parents=True)
+        ecrire(racine / f"params/millesimes/{a}/a.yaml", millesime)
+    return racine
+
+
+def test_series_du_registre_valides(tmp_path):
+    rapport = controler_parametres(_depot_series(tmp_path, _bareme(5) + [PARAM_LEGAL]))
+    assert rapport.ok, rapport.erreurs
+
+
+def test_serie_a_trou_refusee(tmp_path):
+    registre = [p for p in _bareme(5) if p["id"] != "fiscal.ir.bareme.tranche_3.taux"]
+    registre = [p for p in registre if "tranche_3.seuil" not in p["id"]]
+    erreurs = controler_parametres(_depot_series(tmp_path, registre)).erreurs
+    assert any("sans trou ni doublon" in e for e in erreurs), erreurs
+
+
+def test_series_d_une_famille_de_longueurs_differentes_refusees(tmp_path):
+    registre = _bareme(5) + [_tranche(6, "taux")]
+    erreurs = controler_parametres(_depot_series(tmp_path, registre)).erreurs
+    assert any("longueurs différentes" in e for e in erreurs), erreurs
+
+
+def test_identifiant_de_serie_sans_champ_serie_refuse(tmp_path):
+    registre = _bareme(4) + [_tranche(5, "seuil", serie=False), _tranche(5, "taux")]
+    erreurs = controler_parametres(_depot_series(tmp_path, registre)).erreurs
+    assert any("sans porter serie" in e for e in erreurs), erreurs
+
+
+def test_modele_sans_jeton_ou_identifiant_hors_modele_refuse(tmp_path):
+    sans_jeton = dict(_tranche(1, "taux"), serie="fiscal.ir.bareme.tranche_1.taux")
+    erreurs = controler_parametres(_depot_series(tmp_path / "a", [sans_jeton])).erreurs
+    assert any("doit contenir une fois <k>" in e for e in erreurs), erreurs
+    assert any("does not match" in e and "<k>" in e for e in erreurs), erreurs
+    hors_modele = dict(_tranche(1, "taux"), serie="fiscal.ir.bareme.palier_<k>.taux")
+    erreurs = controler_parametres(_depot_series(tmp_path / "b", [hors_modele])).erreurs
+    assert any("ne correspond pas au modèle" in e for e in erreurs), erreurs
+
+
+def test_serie_reservee_aux_parametres_legaux(tmp_path):
+    monde = dict(PARAM_OK, id="macro.x.tranche_1.taux", serie="macro.x.tranche_<k>.taux")
+    erreurs = controler_parametres(_depot_series(tmp_path, [monde])).erreurs
+    assert any("réservée aux paramètres légaux" in e for e in erreurs), erreurs
+
+
+def test_millesime_a_six_tranches_contre_registre_a_cinq_accepte(tmp_path):
+    racine = _depot_series(tmp_path, _bareme(5) + [PARAM_LEGAL], _bareme(6, 2012) + [dict(PARAM_LEGAL, millesime=2012)])
+    rapport = controler_parametres(racine)
+    assert rapport.ok, rapport.erreurs
+    assert not rapport.avertissements
+
+
+def test_millesime_identifiant_hors_serie_en_plus_refuse(tmp_path):
+    en_plus = dict(PARAM_LEGAL, id="fiscal.exemple.autre", millesime=2012)
+    millesime = _bareme(5, 2012) + [dict(PARAM_LEGAL, millesime=2012), en_plus]
+    erreurs = controler_parametres(_depot_series(tmp_path, _bareme(5) + [PARAM_LEGAL], millesime)).erreurs
+    assert any("fiscal.exemple.autre absent des paramètres légaux du registre" in e for e in erreurs), erreurs
+
+
+def test_millesime_identifiant_en_moins_avertit_puis_refuse_quand_le_paquet_existe(tmp_path):
+    racine = _depot_series(tmp_path, _bareme(5) + [PARAM_LEGAL], _bareme(5, 2012))
+    rapport = controler_parametres(racine)
+    assert rapport.ok and any("en préparation" in a for a in rapport.avertissements), rapport.avertissements
+    paquet = racine / "validation/paquets/2012/params.json"
+    paquet.parent.mkdir(parents=True)
+    paquet.write_text("{}", encoding="utf-8")
+    erreurs = controler_parametres(racine).erreurs
+    assert any("doit être complet" in e for e in erreurs), erreurs
+
+
+def test_millesime_serie_non_declaree_au_registre_refusee(tmp_path):
+    sans_serie = [_tranche(k, c, serie=False) for k in range(1, 6) for c in ("seuil", "taux")]
+    erreurs = controler_parametres(_depot_series(tmp_path, sans_serie, _bareme(5, 2012))).erreurs
+    assert any("non déclarée au registre" in e for e in erreurs), erreurs
+
+
+def test_millesime_regles_1_et_2(tmp_path):
+    autre_annee = dict(PARAM_LEGAL, millesime=2020)
+    monde = dict(PARAM_OK, millesime=2012)
+    racine = _depot_series(tmp_path, [PARAM_LEGAL], [autre_annee, autre_annee, monde])
+    erreurs = controler_parametres(racine).erreurs
+    assert any("millesime 2020 ≠ dossier 2012" in e for e in erreurs), erreurs
+    assert any("en double dans le dossier" in e for e in erreurs), erreurs
+    assert any("que des paramètres légaux" in e for e in erreurs), erreurs

@@ -17,3 +17,4 @@ REGISTRE_SOURCES = ROOT / "sources" / "registre.yaml"
 NOMENCLATURES = ROOT / "pipeline" / "nomenclatures"
 VALIDATION_DONNEES = ROOT / "validation" / "donnees"  # copies hors ligne des données de validation (versionnées)
 EPISODES = ROOT / "validation" / "episodes"
+PAQUETS = ROOT / "validation" / "paquets"  # paquets de validation par millésime (ADR 0005), jamais sous data/jeu

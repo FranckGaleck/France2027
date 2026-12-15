@@ -1,12 +1,18 @@
 """macro.json : entrées du cœur macro (ADR 0003, amendement A4b, point 15 ; docs/DATA_CONTRACTS.md, section « Entrées
-du cœur macro »), pour le jeu et pour le paquet de validation de 2012 (épisode CICE).
+du cœur macro »), pour le jeu et pour les paquets de validation de 2012 (épisode CICE) et de 2020 (IR-2020).
 
-Trois fichiers écrits :
+Quatre fichiers écrits :
 
 * `data/jeu/macro.json` : départ du jeu (trimestre qui précède le mois de départ de `params/jeu/calendrier.yaml`) ;
 * `validation/paquets/2012/macro.json` : départ en janvier 2013, `trimestre_depart` = 2012T4 ;
+* `validation/paquets/2020/macro.json` : départ en janvier 2021, `trimestre_depart` = 2020T4, comptes de 2020
+  (ADR 0005-A1, point 5) ;
 * `validation/paquets/2012/population_ir.json` : indices de revenu nominal de 2020 à 2012, pour ramener la
-  population et la législation de l'IR du paquet 2020 aux revenus de 2012 (A4b, point 15 ; biais déclaré).
+  population de l'IR du paquet 2020 aux revenus de 2012, sous la législation de l'IR de 2012 (ADR 0005-A1,
+  points 1 et 4 ; biais déclaré).
+
+Le calendrier d'un paquet de validation (`jeu.calendrier.depart_annee` et `depart_mois` de son `params.json`) est
+dérivé de `trimestre_depart` par le constructeur `params_millesimes`.
 
 Règles de construction (le détail est dans le contrat) :
 
@@ -39,7 +45,12 @@ from ..core.store import atomic_write_text, dumps_jeu, interim_exists, load_tabl
 from . import macro_donnees as md
 
 REQUIRES = ["insee_bdm", "insee_comptes", "bce_irs", "eurostat", "cor", "dgfip_is"]
-PRODUCES = ["macro.json", "validation/paquets/2012/macro.json", "validation/paquets/2012/population_ir.json"]
+PRODUCES = [
+    "macro.json",
+    "validation/paquets/2012/macro.json",
+    "validation/paquets/2020/macro.json",
+    "validation/paquets/2012/population_ir.json",
+]
 FORMAT = "france2027.macro"
 FORMAT_POPULATION_IR = "france2027.population_ir"
 TAILLE_MAX = 200_000  # 0,2 Mo, budget de l'état initial (53-pipeline.md)
@@ -48,8 +59,9 @@ NB_SCENARIO = 52
 FENETRE = 4  # trimestres publiés moyennés pour les comptes d'un départ non publié
 RYTHME = 8  # trimestres publiés pour le rythme des trimestres de scénario
 TOLERANCE = 1e-9  # invariants : |écart| ≤ 1e-9 × PIB nominal du trimestre (A4b, point 17)
-PAQUET_2012 = ("validation", "paquets", "2012")
-DEPART_2012 = (2013, 1)  # janvier 2013 (A4b, point 15)
+# Paquets de validation : millésime → mois de départ (janvier 2013 : A4b, point 15 ; janvier 2021 : ADR 0005-A1,
+# point 5). Le trimestre de départ est celui qui précède ce mois.
+DEPARTS_VALIDATION = {2012: (2013, 1), 2020: (2021, 1)}
 MILLESIME_2012 = 2012
 ANNEE_POPULATION_IR = 2020
 
@@ -1117,9 +1129,10 @@ def population_ir(b: Bdm) -> dict:
             "construction": "constructeur population, procédure d'ADR 0005 (une population par graine)",
         },
         "regle": (
-            "Population et législation de l'IR du paquet 2020 ; chaque colonne de revenu de FIS-001 est multipliée "
-            "par l'indice de sa source (salaires, pensions, autres revenus) et arrondie à l'euro (A4b, points 15 "
-            "et 18)."
+            "Population de l'IR du paquet 2020, ramenée aux revenus de 2012 : chaque colonne de revenu de FIS-001 est "
+            "multipliée par l'indice de sa source (salaires, pensions, autres revenus) et arrondie à l'euro ; "
+            "législation de l'IR de 2012 (params/millesimes/2012/) ; millésime du paquet 2012 (ADR 0005-A1, points 1 "
+            "et 4 ; A4b, points 15 et 18)."
         ),
         "biais": (
             "La structure des revenus est celle de 2020 (année de crise sanitaire), non celle de 2012 ; le nombre "
@@ -1148,8 +1161,8 @@ def population_ir(b: Bdm) -> dict:
 # --------------------------------------------------------------------------------------------- écriture
 
 
-def _dossier_2012() -> Path:
-    return paths.ROOT.joinpath(*PAQUET_2012)
+def _dossier(millesime: int) -> Path:
+    return paths.PAQUETS / str(millesime)
 
 
 def documents() -> dict[Path, dict]:
@@ -1191,22 +1204,25 @@ def documents() -> dict[Path, dict]:
         actifs,
         ext,
     )
-    v12, _ = construire(
-        trimestre_depart(*DEPART_2012),
-        MILLESIME_2012,
-        b,
-        comptes_annuels,
-        taux,
-        menages,
-        territoires,
-        budget,
-        actifs,
-        ext,
-    )
+    paquets = {
+        a: construire(
+            trimestre_depart(*depart),
+            a,
+            b,
+            comptes_annuels,
+            taux,
+            menages,
+            territoires,
+            budget,
+            actifs,
+            ext,
+        )[0]
+        for a, depart in DEPARTS_VALIDATION.items()
+    }
     return {
         paths.JEU / "macro.json": jeu,
-        _dossier_2012() / "macro.json": v12,
-        _dossier_2012() / "population_ir.json": population_ir(b),
+        **{_dossier(a) / "macro.json": doc for a, doc in paquets.items()},
+        _dossier(MILLESIME_2012) / "population_ir.json": population_ir(b),
     }
 
 
@@ -1474,11 +1490,11 @@ def controler_c13b(doc: dict, nom: str) -> list[tuple[str, str]]:
 def check(jeu_dir: Path) -> list[tuple[str, str]]:
     out: list[tuple[str, str]] = []
     p_jeu = jeu_dir / "macro.json"
-    p12 = _dossier_2012()
+    p_pir = _dossier(MILLESIME_2012) / "population_ir.json"
     chemins = {
         p_jeu: "macro.json",
-        p12 / "macro.json": "paquets/2012/macro.json",
-        p12 / "population_ir.json": "paquets/2012/population_ir.json",
+        **{_dossier(a) / "macro.json": f"paquets/{a}/macro.json" for a in DEPARTS_VALIDATION},
+        p_pir: f"paquets/{MILLESIME_2012}/population_ir.json",
     }
     for p, nom in chemins.items():
         if not p.exists():
@@ -1492,16 +1508,10 @@ def check(jeu_dir: Path) -> list[tuple[str, str]]:
     a, m = calendrier()
     docs = {p: json.loads(p.read_text(encoding="utf-8")) for p in chemins}
     out += controler(docs[p_jeu], menages["millesime"], trimestre_depart(a, m), ordre, nb_t, registre, "macro.json")
-    out += controler(
-        docs[p12 / "macro.json"],
-        MILLESIME_2012,
-        trimestre_depart(*DEPART_2012),
-        ordre,
-        nb_t,
-        registre,
-        "paquets/2012/macro.json",
-    )
-    pir = docs[p12 / "population_ir.json"]
+    for millesime, depart in DEPARTS_VALIDATION.items():
+        p = _dossier(millesime) / "macro.json"
+        out += controler(docs[p], millesime, trimestre_depart(*depart), ordre, nb_t, registre, chemins[p])
+    pir = docs[p_pir]
     if pir.get("format") != FORMAT_POPULATION_IR or set(pir.get("indices", {})) != {"salaires", "pensions", "autres"}:
         out.append(("ECHEC", "population_ir.json : format ou indices"))
     elif not all(0.3 < x["indice"] < 1.5 for x in pir["indices"].values()):
@@ -1539,7 +1549,7 @@ def check(jeu_dir: Path) -> list[tuple[str, str]]:
                 f"macro.json : départ {docs[p_jeu]['trimestre_depart']}, PIB trimestriel "
                 f"{docs[p_jeu]['comptes_depart']['pib_valeur'] / 1e9:.1f} Md€, dette "
                 f"{e['dette_apu'] / 1e9:.0f} Md€ ({h[4]['valeur']:.1%} du PIB), invariants I2 à I7 vérifiés ; "
-                f"paquet 2012 et population_ir conformes ; "
+                f"paquets {', '.join(map(str, DEPARTS_VALIDATION))} et population_ir conformes ; "
                 f"{sum(p.stat().st_size for p in chemins) / 1e3:.0f} ko au total",
             )
         )
