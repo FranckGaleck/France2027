@@ -6,7 +6,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { creerHoteDeTest, type HoteDeTest } from "../hote/doublure";
 import type { DonneesBrutes } from "../moteur/client";
 import type { ModuleMoteur } from "../moteur/executeur";
-import { chargerModule, clientMoteur, FIXTURES, FIXTURES_ENSEMBLE, moteurConstruit } from "../moteur/outils-test";
+import { chargerModule, clientMoteur, FIXTURES, FIXTURES_ENSEMBLE, groupeEnMemoire, moteurConstruit } from "../moteur/outils-test";
 import { SessionPartie, type Ouverture } from "../moteur/session";
 import type { Minuterie } from "./atelier";
 import { ETIQUETTE_MECANIQUE } from "./chiffre";
@@ -256,5 +256,40 @@ describe.runIf(moteurConstruit)("étiquette mécanique (R2), hausse et baisse", 
     expect(immediat.prix.complet).toBe(false);
     expect(termes[0]?.contenu).toMatchObject({ cle: "atelier.bandeau.capital_partiel" });
     await session.fermer();
+  });
+});
+
+describe.runIf(moteurConstruit)("prévision en cours (F7) : un état d'attente lisible, membre par membre", () => {
+  it("passe par « en cours (n sur 30) » avec n croissant, puis « faite »", async () => {
+    const modules = await Promise.all([chargerModule("f7-moteur"), chargerModule("f7-a"), chargerModule("f7-b")]);
+    const [moteur, a1, a2] = modules;
+    if (moteur === undefined || a1 === undefined || a2 === undefined) throw new Error("modules");
+    const minuterie = minuterieManuelle();
+    const ouvrir = async (o: Ouverture) =>
+      SessionPartie.ouvrir(await clientMoteur(moteur, FIXTURES_ENSEMBLE), groupeEnMemoire([a1, a2], 7), o);
+    const j = new Jeu({ hote: creerHoteDeTest(), ouvrir, minuterie });
+    await j.nouvellePartie();
+    await j.commencer();
+    const a = j.atelier;
+    if (a === null) throw new Error("atelier absent");
+    const recus: number[] = [];
+    const fin = a.prevision.subscribe((p) => {
+      if (p.etat === "en_cours") {
+        expect(p.total).toBe(30);
+        recus.push(p.recus);
+      }
+    });
+    a.choisirTexte("juillet");
+    const id = "fiscal.ir.bareme.tranche_3.taux";
+    a.modifier(id, (a.valeur(id) ?? 0) + 0.01);
+    await attendre(() => a.prevision.value.etat === "attente");
+    minuterie.toutLancer();
+    await attendre(() => a.prevision.value.etat === "faite", 2000);
+    fin();
+    expect(recus[0]).toBe(0);
+    expect(recus.length).toBeGreaterThan(2);
+    expect([...recus].sort((x, y) => x - y)).toEqual(recus);
+    await attendre(() => a.depot.value.actif);
+    await j.sessionOuverte?.fermer();
   });
 });
