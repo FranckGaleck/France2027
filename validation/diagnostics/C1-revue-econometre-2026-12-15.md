@@ -237,3 +237,88 @@ dépasse 2 % du PIB et la dette initiale 60 %. Ce ne sont pas des écarts avec l
 | FIS-005 | `fiscal.energie.carbone.taux` (encore en commentaire, unité absente du schéma) | `labandeira-labeaga-lopez-otero-2017` (ScienceDirect ; comportement non codé) | millésime de l'assiette `E` |
 
 Hors fiche : `macro.multiplicateur.depense.an1` reste `a_verifier` jusqu'à la fusion Mésange.
+
+## 11. Passage de MAC-001 et TRA-001 en `validee` (2026-12-15, tâche J1-C1-V1)
+
+### 11.1 Paramètres
+
+Aucun paramètre `a_verifier` dans les deux fiches : 30 paramètres de MAC-001 (18 `source`, 12 `hypothese_de_jeu`) et
+4 de TRA-001 (`hypothese_de_jeu`), d'après `params/registre/macro.yaml`. La colonne « Statut » des tableaux des fiches,
+restée à l'état du 2026-12-14, est alignée sur le registre (forme, sans changement de valeur).
+
+`question_etude` et `localisation_c2` sont inscrits pour les 15 paramètres de `P` des deux fiches (13 et 2), tels que
+les fiches les proposent : `consommation_des_menages` (λ_C, χ_C), `ajustement_de_l_emploi` (λ_N),
+`productivite_tendancielle` (g_A), `investissement_des_entreprises` (λ_I), `exportations` (λ_X, σ_X), `importations`
+(λ_M, σ_M), `formation_des_prix` (λ_P, δ_D), `formation_des_salaires` (λ_W, χ_W), `cout_du_travail_et_emploi` (ε_bas,
+ε_haut). Aucune `exclusion_etude` n'est prévue : les fiches n'excluent aucun paramètre. Le champ sera ajouté au
+schéma par data-engineer ; il n'y a rien à y inscrire pour ces 15 paramètres.
+
+### 11.2 Sources de doctrine : règle SOURCES-FERMEES appliquée par analogie
+
+Les quatre sources de J1-C1-M2 sont `a_verifier` : `keynes-1936-theorie-generale`,
+`lucas-sargent-1978-after-keynesian`, `insee-es348-crepon-desplatz-2001`, `eurostat-sec-2010`.
+
+La règle SOURCES-FERMEES (`validation/decisions.yaml`) laisse passer en `validee` une fiche dont un texte n'est pas
+vérifié, quand **la valeur que lit le moteur** vient d'une source vérifiée et que la source non vérifiée est localisée.
+L'analogie tient pour les trois sources de doctrine :
+- elles ne portent **aucune valeur** : les centrales et les bornes des paramètres déplacés par une école (λ_C, χ_W,
+  λ_W, λ_P, ε_bas, ε_haut) viennent de Mésange, d'e-mod.fr ou du COR, vérifiés, ou sont `hypothese_de_jeu` ;
+- elles ne portent qu'une **direction** (le préréglage place le paramètre en `basse` ou en `haute`) ;
+- elles sont localisées par chapitre et paragraphe (Keynes, édition sans pagination) ou par page (Lucas et Sargent,
+  Crépon et Desplatz), avec l'empreinte SHA-256 des deux PDF.
+
+Pour `eurostat-sec-2010`, l'analogie tient aussi, plus faiblement : la source ne porte pas de valeur mais l'ordre des
+calculs de la section 9 (revenus distribués `AUT` avant IS), qui change la répartition des flux. Elle est localisée au
+paragraphe et à la page (§ 8.26 à 8.30, p. 230 et 237, SHA-256). Ce choix est aussi celui que la revue de neutralité
+demandait de trancher (section 3.2), et il ne dépend pas du sens d'une mesure.
+
+**Ce qui reste à faire, sans bloquer `validee`** :
+1. `verificateur-sources` vérifie les quatre sources (les sites sont ouverts aux agents : ce n'est pas un relevé
+   humain). Un relevé contraire rouvre la fiche, comme le prévoit SOURCES-FERMEES.
+2. Tant qu'elles ne sont pas vérifiées, ce qui lit les préréglages d'école (mode « monde choisi », classement de
+   « l'école du monde » à la révélation, R-M2) n'est pas montré aux joueurs extérieurs. Cela ne touche pas le code de
+   C1-4 ni la démo, qui ne montre pas ces écrans sans R-M1 et R-M2 (revue de neutralité, section 8).
+3. Le miroir de λ_C pour la lecture de l'offre (Friedman, 1957) reste à ouvrir.
+
+### 11.3 Contrôle R2 de TRA-001 (protocole `C1-recalage-et-tirages.md`, § 2)
+
+La table des tranches est arrivée dans `data/jeu/macro.json` (`tranches_salaires`, 18 tranches, année 2023, forme
+2024). La NOTE de data-engineer (« contrôle R2 non calculable ») vise une part de non-qualifiés par tranche ; le § 2
+ne s'en sert pas : il calcule `n_bas = Σ n_k (1 − s_k)` sur les salaires moyens des tranches. Calcul fait le
+2026-12-15, au monde central, sans moteur :
+
+| Seuils (ρ_bas ; ρ_haut) | `n_bas` | `ε̄ = Σ n_k ε_k` | Lecture |
+| --- | --- | --- | --- |
+| 1,6 ; 2,5 (registre) | 71,1 % | 0,579 | hors de [26 % ; 36 %] : la règle 3 s'applique |
+| 0,9 ; 1,8 (translation de −0,70, plus petite translation par pas de 0,05) | 33,4 % | 0,447 | dans [26 % ; 36 %] ; `ε̄` dans [0,40 ; 0,48] : **tenu** |
+
+La règle 3 du § 2 fixe donc, sans choix, `ρ_bas = 0,9` et `ρ_haut = 1,8` SMIC (`hypothese_de_jeu`).
+
+**Pas inscrit dans cette tâche**, pour une raison de calendrier seulement : les deux seuils sont dans `params.json`
+et dans l'empreinte des données. Les changer maintenant forcerait une régénération des références de déterminisme,
+que l'ADR 0003-A6 (point 5) veut unique, dans la PR de C1-4. Le résultat ne se rediscute pas : l'inscription se fait
+telle quelle dans la PR de C1-4, avant toute évaluation du CICE et avant le recalage de λ_P.
+
+**Pour eco-travail et eco-macro** (lecture, pas un réglage) : avec 0,9 SMIC, le seuil bas tombe sous le SMIC. Dans
+cette table en équivalent temps plein, un tiers de l'emploi est sous 1,35 SMIC environ ; la part de non-qualifiés de
+Mésange (31 %) correspond donc à des salaires plus bas que la zone « 1 à 1,6 SMIC » de la spec 02. TRA-001 doit le
+dire dans R2 et R3 (la hiérarchie des élasticités porte alors sur 0,9 à 1,8 SMIC). Si eco-travail juge la
+correspondance « non-qualifiés ↔ bas de la distribution » trop fragile, la fiche se corrige par amendement, pas par
+un nouveau seuil choisi à la main.
+
+### 11.4 Verdict econometre
+
+**MAC-001 : favorable.** Les quatre points du § 8 sont faits : écoles (J1-C1-M2), choc de productivité et bornes de χ_C
+en `hypothese_de_jeu` (J1-C1-R3), champs d'étude (11.1).
+
+**TRA-001 : favorable**, avec R2 calculé (11.3) et la translation des seuils à inscrire dans la PR de C1-4.
+
+### 11.5 Ce qui bloque encore `validee`
+
+Le circuit (`docs/equipe.md` ; ADR 0003, tâche C1-1) demande aussi les revues de l'**architecte** et
+d'**eco-fiscalite**, qui sont `en_attente` dans les deux fiches. Je ne les remplis pas à leur place. Les fiches restent
+donc au statut `revue`. Le passage à `validee` est une ligne de chaque en-tête quand ces deux revues sont favorables :
+- architecte : chaque équation dans la signature de `trimestre` (A4b, point 11), `EtatMacro` sans variable latente,
+  `ExogenesTrimestre` (question ouverte 4 de MAC-001) ;
+- eco-fiscalite : interface avec FIN-001 (prime de risque, `AUT` avant IS dans FIN-001 et FIS-004) et, pour TRA-001,
+  les barèmes de FIS-006 (préalable du codage, pas de la fiche).
