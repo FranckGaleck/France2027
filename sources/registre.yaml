@@ -76,7 +76,16 @@
   statut: a_verifier
   verifie_par: null
   verifie_le: null
-  note: Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser par verificateur-sources.
+  note: >-
+    Non ouverte par verificateur-sources le 2026-12-15 (tâche J1-VS4) : page du site de la DG Trésor, qui coupe la
+    connexion aux agents ; rien n'a été contourné. Le document lui-même est vérifié sous insee-g2017-04-mesange. Le
+    PDF de l'Insee (p. 2) précise que l'étude est publiée parallèlement en document de travail n° 2017/04 de la DG
+    Trésor : il s'agit de la même étude. Fusion proposée vers insee-g2017-04-mesange : elle demande de changer la
+    référence dans params/registre/elasticites_initiales.yaml (macro.multiplicateur.depense.an1, sans page ; pages
+    utiles p. 102 et p. 105, première année 1,31 et 0,78) et dans les fiches qui la citent. Si la fusion est
+    refusée, À RELEVER PAR UN HUMAIN : que la page du Trésor du 12/05/2017 renvoie bien au document de travail
+    2017/04. — Note d'origine : Relevée pendant la recherche initiale (décembre 2026) ; page ou tableau à préciser
+    par verificateur-sources.
   auteurs: Insee, DG Trésor
   annee: 2017
 - id: bandeira-pappa-sajedi-vella-2016
@@ -2042,9 +2051,19 @@
   statut: a_verifier
   verifie_par: null
   verifie_le: null
-  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14) d''après des sources secondaires (cabinets, presse) repérées par recherche web : taux de 10,6 % sur les revenus du patrimoine (imposition des
-    revenus 2025) et les produits de placement (à compter du 1er janvier 2026), taux de 9,2 % maintenu pour une liste limitative (L136-8, IV). Texte non ouvert : numéro de la loi, article et JORFTEXT à
-    relever par un humain sur Légifrance. Sert seulement à la variante 2026 de FIS-002, pas à une valeur du registre.'
+  note: >-
+    Non ouvert par verificateur-sources le 2026-12-15 (tâche J1-VS4) : Légifrance refuse l'accès automatisé ; rien
+    n'a été contourné. Statut maintenu à a_verifier ; l'URL est générique (accueil de Légifrance) et devra être
+    remplacée par celle du texte. À RELEVER PAR UN HUMAIN : (1) le numéro et la date de la loi de financement de la
+    sécurité sociale pour 2026, avec son identifiant JORFTEXT ; (2) le numéro réel de l'article qui porte la CSG sur
+    le patrimoine et les placements de 9,2 % à 10,6 % (l'article 12 n'est connu que par des sources secondaires) ;
+    (3) les dates d'effet : revenus du patrimoine de 2025, placements à compter du 1er janvier 2026 ; (4) la liste
+    des revenus restés à 9,2 % (L136-8, IV). — Note d'origine : Proposée par eco-fiscalite (tâche J1-C2a,
+    2026-12-14) d'après des sources secondaires (cabinets, presse) repérées par recherche web : taux de 10,6 % sur
+    les revenus du patrimoine (imposition des revenus 2025) et les produits de placement (à compter du 1er janvier
+    2026), taux de 9,2 % maintenu pour une liste limitative (L136-8, IV). Texte non ouvert : numéro de la loi,
+    article et JORFTEXT à relever par un humain sur Légifrance. Sert seulement à la variante 2026 de FIS-002, pas à
+    une valeur du registre.
   auteurs: Parlement
 - id: dgfip-statistiques-37-tva-2024
   titre: 'DGFiP Statistiques n° 37, « La TVA économique augmente de 1,1 % en 2024 », septembre 2025 (et classeur de données)'
@@ -2263,59 +2282,112 @@
   titre: 'I4CE, Point climat n° 56, « La composante carbone en France : fonctionnement, revenus et exonérations », octobre 2018'
   url: https://www.i4ce.org/wp-content/uploads/2022/07/0326-i4ce2924-PC56-ContribuClimatEnergieFrance_V5-1.pdf
   type: rapport
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14), PDF téléchargé et lu (SHA-256 cc99dbc89be702b8385c32a08e761d246e513c66c8649ff8c54860308a739dfb) ; auteurs Rogissart, Postic, Grimault.
-    p. 1 : composante carbone 44,6 €/tCO2 en 2018 ; recettes de la composante 5,4 Md€ en 2017. p. 2 : 22 €/tCO2 en 2016, puis +8,5 €/tCO2 par an (soit 30,5 € en 2017). p. 3 : la hausse de la
-    trajectoire « devrait générer 2,7 milliards d''euros de revenus supplémentaires pour l''État en 2018 » ; avec la convergence gazole-essence, +3,7 Md€ de TICPE (PLF 2018).'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : PDF rechargé, SHA-256 identique à celui
+    d'eco-fiscalite, 7 pages. P. 1 : composante carbone de 44,6 €/tCO2 en 2018 ; recettes de 5,4 Md€ en 2017. P. 2 :
+    trajectoire initiale de 7 € puis 22 €/tCO2 en 2016 ; hausse de 8,5 €/tCO2 par an fixée par le PLF 2016 pour
+    2017-2019 ; le PLF 2018 vise 86,20 € en 2022. P. 3 : la hausse de la trajectoire « devrait générer 2,7 milliards
+    d'euros de revenus supplémentaires pour l'Etat en 2018 », jusqu'à 10,8 Md€ en 2022. Le même paragraphe reprend,
+    d'après un rapport de la commission des affaires économiques du Sénat, +3,7 Md€ de TICPE avec la convergence
+    gazole-essence. Ce chiffre n'est donc pas indépendant de senat-rapport-general-108-2017-t3-a11. Prix hors TVA.
+    La valeur de 30,5 € pour 2017 n'est pas écrite dans le texte : elle se déduit de 22 + 8,5. — Note d'origine :
+    Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14), PDF téléchargé et lu (SHA-256
+    cc99dbc89be702b8385c32a08e761d246e513c66c8649ff8c54860308a739dfb) ; auteurs Rogissart, Postic, Grimault. p. 1 :
+    composante carbone 44,6 €/tCO2 en 2018 ; recettes de la composante 5,4 Md€ en 2017. p. 2 : 22 €/tCO2 en 2016,
+    puis +8,5 €/tCO2 par an (soit 30,5 € en 2017). p. 3 : la hausse de la trajectoire « devrait générer 2,7
+    milliards d'euros de revenus supplémentaires pour l'État en 2018 » ; avec la convergence gazole-essence, +3,7
+    Md€ de TICPE (PLF 2018).
   auteurs: Rogissart, Postic, Grimault
   annee: 2018
 - id: cgdd-thema-tarification-carbone-2020
   titre: 'CGDD, Théma Essentiel, « La tarification du carbone est-elle alignée avec nos objectifs climatiques ? », mai 2020'
   url: https://www.notre-environnement.gouv.fr/IMG/pdf/thema_essentiel_fiscalite_carbone_cgdd_mai2020.pdf
   type: rapport
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14), PDF téléchargé et lu (SHA-256 dd9481afd0d369f39539613df096299356708478d331a42addf8dce59379aaeb). Données 2018, modèle Elfe, métropole.
-    p. 3 : composante carbone couvrant 58 % des émissions de CO2 ; note du graphique 2 : 200 MtCO2 = 63 % des émissions issues de la consommation d''énergies fossiles. p. 4 : tarification effective
-    moyenne 111 €/tCO2, « dont 25 €/tCO2 au titre de la composante carbone en moyenne ». p. 5, tableau 1 : part des émissions des ménages 38,5 % (résidentiel 14,4 %, transport 24,1 %), entreprises 61,5 %.'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : PDF rechargé, SHA-256 identique à celui
+    d'eco-fiscalite, 6 pages ; données de 2018, modèle Elfe (mai 2019), France métropolitaine. P. 3 : la composante
+    non carbone des TIC couvre 72 % des émissions de CO2, la composante carbone 58 % ; note du graphique 2 : 200
+    MtCO2, soit 63 % des émissions issues des énergies fossiles, sont tarifées à 163 €/tCO2 ou moins. Attention : un
+    autre 58 % figure en p. 2 (part des émissions tarifées sous 30 €/tCO2 en 2015, selon l'OCDE) ; il ne doit pas
+    être confondu avec le premier. P. 4 : tarification effective moyenne de 111 €/tCO2, « dont 25 €/tCO2 au titre de
+    la composante carbone en moyenne ». P. 5, tableau 1, part des émissions : ménages 38,5 % (résidentiel 14,4,
+    transport 24,1) ; « entreprises et administrations » 61,5 %. Contexte : ce sont des parts d'émissions, pas de
+    recettes. La valeur 0,66 de fiscal.energie.carbone.incidence.part_menages en est dérivée et non lue : le calcul
+    doit être écrit dans la fiche. — Note d'origine : Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14), PDF
+    téléchargé et lu (SHA-256 dd9481afd0d369f39539613df096299356708478d331a42addf8dce59379aaeb). Données 2018,
+    modèle Elfe, métropole. p. 3 : composante carbone couvrant 58 % des émissions de CO2 ; note du graphique 2 : 200
+    MtCO2 = 63 % des émissions issues de la consommation d'énergies fossiles. p. 4 : tarification effective moyenne
+    111 €/tCO2, « dont 25 €/tCO2 au titre de la composante carbone en moyenne ». p. 5, tableau 1 : part des
+    émissions des ménages 38,5 % (résidentiel 14,4 %, transport 24,1 %), entreprises 61,5 %.
   auteurs: Commissariat général au développement durable
   annee: 2020
 - id: mte-guide-fiscalite-energies-2024
   titre: 'Ministère de la transition écologique, « Guide 2024 sur la fiscalité des énergies »'
   url: https://connaissancedesenergies.org/sites/connaissancedesenergies.org/files/pdf-actualites/Guide%202024%20sur%20fiscalit%C3%A9%20des%20%C3%A9nergies.pdf
   type: rapport
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14), PDF téléchargé et lu (SHA-256 c1b386e3f21fbe487632e0ffb49916b4b92198c617d349a53c15b53c275ed714). Copie hébergée par
-    connaissancedesenergies.org : à rattacher à l''original ministériel par verificateur-sources. p. 7 : composante carbone « informelle » (LFI 2014, art. 32) de 7, 14,5, 22, 30,5 et 44,6 €/tCO2 de 2014
-    à 2018 ; gel des tarifs de l''accise aux niveaux de 2018 après l''automne 2018.'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : PDF rechargé depuis la copie de
+    connaissancedesenergies.org, SHA-256 identique à celui d'eco-fiscalite, 32 pages ; page imprimée = page du PDF.
+    P. 7 : composante carbone informelle de 7 ; 14,5 ; 22 ; 30,5 ; 44,6 €/tCO2 de 2014 à 2018 ; gel des tarifs après
+    le mouvement social de l'automne 2018. Réserve : copie hébergée par un tiers, dont le rattachement à l'original
+    ministériel n'a pas pu être fait. Les mêmes valeurs figurent dans le guide officiel de 2026
+    (mte-guide-fiscalite-energies-2026, p. 8-9) : il vaut mieux citer celui-ci. — Note d'origine : Proposée par
+    eco-fiscalite (tâche J1-C2a, 2026-12-14), PDF téléchargé et lu (SHA-256
+    c1b386e3f21fbe487632e0ffb49916b4b92198c617d349a53c15b53c275ed714). Copie hébergée par
+    connaissancedesenergies.org : à rattacher à l'original ministériel par verificateur-sources. p. 7 : composante
+    carbone « informelle » (LFI 2014, art. 32) de 7, 14,5, 22, 30,5 et 44,6 €/tCO2 de 2014 à 2018 ; gel des tarifs
+    de l'accise aux niveaux de 2018 après l'automne 2018.
   auteurs: Ministère de la transition écologique (DGEC)
   annee: 2024
 - id: mte-guide-fiscalite-energies-2026
   titre: 'Ministère de la transition écologique, « Guide 2026 sur la fiscalité des énergies »'
   url: https://www.ecologie.gouv.fr/sites/default/files/documents/Guide%202026%20sur%20fiscalit%C3%A9%20des%20%C3%A9nergies.pdf
   type: rapport
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14), PDF téléchargé et lu (SHA-256 c89da0259490e26057140e291d974b7e0a267805cfe96e5d6f4a8ca5d81420f2) ; à jour de la LFI pour 2026.
-    p. 8 : même historique de la composante carbone et gel. p. 22 (tableau L. 312-35 du CIBS) : tarifs normaux 2024 gazoles 59,40 €/MWh, essences 76,826 €/MWh. p. 30 : accise sur les produits
-    pétroliers, exécution 2024 (voies et moyens tome 1) : accise brute totale 31,6 Md€, transfert aux collectivités −11,9, accise nette État 16,0 Md€ ; accise sur les gaz naturels 2 739 M€ en 2024.'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : PDF rechargé depuis ecologie.gouv.fr, SHA-256
+    identique à celui d'eco-fiscalite, 38 pages ; page imprimée = page du PDF. P. 8-9 : même historique de la
+    composante carbone (7 à 44,6 €/tCO2, 2014-2018) et gel. P. 22, tableau L. 312-35 du CIBS, tarifs normaux en
+    €/MWh pour 2024 et jusqu'au 31 juillet 2025 : gazoles 59,40, essences 76,826 ; à partir du 1er août 2025 : 60,75
+    et 77,647 (sauf en Corse). P. 30 : accise sur les gaz naturels de 2 739 M€ en 2024 et 3 450 M€ prévus en 2025 ;
+    produits pétroliers, exécution 2024 : accise brute totale 31,6 Md€, transfert aux collectivités −11,9, accise
+    nette de l'État 16,0 Md€ (source : voies et moyens, tome 1). — Note d'origine : Proposée par eco-fiscalite
+    (tâche J1-C2a, 2026-12-14), PDF téléchargé et lu (SHA-256
+    c89da0259490e26057140e291d974b7e0a267805cfe96e5d6f4a8ca5d81420f2) ; à jour de la LFI pour 2026. p. 8 : même
+    historique de la composante carbone et gel. p. 22 (tableau L. 312-35 du CIBS) : tarifs normaux 2024 gazoles
+    59,40 €/MWh, essences 76,826 €/MWh. p. 30 : accise sur les produits pétroliers, exécution 2024 (voies et moyens
+    tome 1) : accise brute totale 31,6 Md€, transfert aux collectivités −11,9, accise nette État 16,0 Md€ ; accise
+    sur les gaz naturels 2 739 M€ en 2024.
   auteurs: Ministère de la transition écologique (DGEC)
   annee: 2026
 - id: sdes-chiffres-cles-climat-2026
   titre: 'SDES, Chiffres clés du climat, édition 2026, fiche « La tarification du carbone dans le monde »'
   url: https://www.statistiques.developpement-durable.gouv.fr/edition-numerique/chiffres-cles-du-climat/fr/19-la-tarification-du-carbone-dans
   type: donnees
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14), page lue par l''outil de lecture web : la taxe carbone française (44,6 €/tCO2e) « couvre 41 % des émissions » (année non précisée).
-    Sert à la borne basse de l''assiette du levier carbone.'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : page HTML rechargée et lue directement
+    (Chiffres clés du climat, édition 2026). Phrase retrouvée : en France, la taxe carbone (44,6 €/t CO2 éq) «
+    couvre 41 % des émissions », principalement dans les transports, le résidentiel, le tertiaire et l'industrie
+    hors ETS. L'année n'est pas précisée. Contexte : 41 % des émissions de gaz à effet de serre, tous gaz, alors que
+    cgdd-thema-tarification-carbone-2020 donne 58 % des émissions de CO2 d'origine énergétique en 2018. Les
+    dénominateurs diffèrent : la borne basse de l'assiette doit le dire. — Note d'origine : Proposée par
+    eco-fiscalite (tâche J1-C2a, 2026-12-14), page lue par l'outil de lecture web : la taxe carbone française (44,6
+    €/tCO2e) « couvre 41 % des émissions » (année non précisée). Sert à la borne basse de l'assiette du levier
+    carbone.
   auteurs: SDES
   annee: 2026
 - id: insee-bdf-2017-depenses
@@ -2346,8 +2418,16 @@
   statut: a_verifier
   verifie_par: null
   verifie_le: null
-  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14) pour la fourchette de l''élasticité-prix de la demande d''énergie (comportement non codé au J1). Non ouverte : valeurs et tableaux à relever
-    par verificateur-sources ; élasticité étrangère et multi-pays, facteur de transposition à fixer.'
+  note: >-
+    Non ouverte par verificateur-sources le 2026-12-15 (tâche J1-VS4) : le DOI mène à ScienceDirect, qui répond HTTP
+    403 aux agents ; rien n'a été contourné. Statut maintenu à a_verifier. À RELEVER PAR UN HUMAIN (ou par accès
+    institutionnel) : (1) que la référence existe, avec ses auteurs, le volume 102 et les pages 549-568 ; (2) les
+    élasticités-prix moyennes de court et de long terme de la demande d'énergie, pour toutes les énergies et pour
+    les carburants, avec le tableau et la page ; (3) le nombre d'études et d'estimations, et les pays couverts. Ce
+    comportement n'est pas codé au J1 : la vérification n'est pas sur le chemin critique. — Note d'origine :
+    Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14) pour la fourchette de l'élasticité-prix de la demande
+    d'énergie (comportement non codé au J1). Non ouverte : valeurs et tableaux à relever par verificateur-sources ;
+    élasticité étrangère et multi-pays, facteur de transposition à fixer.
   auteurs: Labandeira, Labeaga, López-Otero
   annee: 2017
 - id: insee-comptes-apu-2025
