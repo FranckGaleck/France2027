@@ -236,15 +236,25 @@ pub enum Cle {
     },
     /// Réservé à la phase D (décrets, crises ; flux `evenements`).
     Evenement { id: String, mois: u32 },
+    /// Essai `k ≥ 1` du tirage conditionné du monde caché (flux `monde`, ADR 0003-A6, point 1).
+    EpsilonEssai { essai: u8, parametre: String },
+    /// Essai `k ≥ 1` du tirage conditionné d'un membre (flux `ensemble`, conseillers ; A6, point 1).
+    MembreEssai {
+        revision: u32,
+        m: u16,
+        essai: u8,
+        parametre: String,
+    },
 }
 
 impl Cle {
-    /// Vrai pour les trois variantes des conseillers (A4b, point 8) : `Membres`, `ChocMembre` et `Provisoire`.
+    /// Vrai pour les variantes des conseillers (A4b, point 8 ; A6, point 1) : `Membres`, `ChocMembre`,
+    /// `Provisoire` et `MembreEssai`.
     /// Elles ne se tirent que par [`tirage_conseillers`] ; toutes les autres, que par [`tirage_indexe`].
     pub fn est_des_conseillers(&self) -> bool {
         matches!(
             self,
-            Cle::Membres { .. } | Cle::ChocMembre { .. } | Cle::Provisoire { .. }
+            Cle::Membres { .. } | Cle::ChocMembre { .. } | Cle::Provisoire { .. } | Cle::MembreEssai { .. }
         )
     }
 
@@ -252,7 +262,9 @@ impl Cle {
     /// pour `Provisoire` ; `None` pour les variantes du côté réel.
     fn flux_des_conseillers(&self) -> Option<&'static str> {
         match self {
-            Cle::Membres { .. } | Cle::ChocMembre { .. } => Some(crate::flux::ENSEMBLE),
+            Cle::Membres { .. } | Cle::ChocMembre { .. } | Cle::MembreEssai { .. } => {
+                Some(crate::flux::ENSEMBLE)
+            }
             Cle::Provisoire { .. } => Some(crate::flux::ESTIMATION),
             _ => None,
         }
@@ -343,6 +355,10 @@ pub fn tirage_conseillers(cle_conseillers: &CleConseillers, nom_flux: &str, cle:
 
 #[cfg(test)]
 mod tests {
+    /// Vecteurs figés des clés d'essai (A6, point 6).
+    const VECTEUR_EPSILON_ESSAI: u64 = 3_548_474_542_182_503_879;
+    const VECTEUR_MEMBRE_ESSAI: u64 = 5_343_005_384_709_780_797;
+
     use super::*;
 
     #[test]
@@ -491,6 +507,63 @@ mod tests {
         for (c, attendu) in cas {
             assert_eq!(postcard::to_allocvec(&c).unwrap(), attendu, "{c:?}");
         }
+        // Variantes d'A6, point 1, en fin : indices 8 et 9 ; les précédentes sont inchangées.
+        let essais: [(Cle, &[u8]); 2] = [
+            (
+                Cle::EpsilonEssai {
+                    essai: 3,
+                    parametre: "a.b".into(),
+                },
+                &[8, 3, 3, b'a', b'.', b'b'],
+            ),
+            (
+                Cle::MembreEssai {
+                    revision: 300,
+                    m: 2,
+                    essai: 63,
+                    parametre: "x".into(),
+                },
+                &[9, 0xAC, 0x02, 2, 63, 1, b'x'],
+            ),
+        ];
+        for (c, attendu) in essais {
+            assert_eq!(postcard::to_allocvec(&c).unwrap(), attendu, "{c:?}");
+        }
+    }
+
+    #[test]
+    fn vecteurs_des_essais() {
+        // Premiers tirages figés des clés d'essai (A6, point 6) : graine 2027, flux `monde` et `ensemble`.
+        let g = Graine::depuis_u64(2027).unwrap();
+        let e = tirage_indexe(
+            g,
+            crate::flux::MONDE,
+            &Cle::EpsilonEssai {
+                essai: 1,
+                parametre: "travail.cout.elasticite_emploi_bas_salaires".into(),
+            },
+        )
+        .suivant_u64();
+        let k = CleConseillers::depuis_graine(g);
+        let m = tirage_conseillers(
+            &k,
+            crate::flux::ENSEMBLE,
+            &Cle::MembreEssai {
+                revision: 0,
+                m: 1,
+                essai: 1,
+                parametre: "travail.cout.elasticite_emploi_bas_salaires".into(),
+            },
+        )
+        .suivant_u64();
+        assert_eq!((e, m), (VECTEUR_EPSILON_ESSAI, VECTEUR_MEMBRE_ESSAI));
+        assert!(
+            !Cle::EpsilonEssai {
+                essai: 1,
+                parametre: "a".into()
+            }
+            .est_des_conseillers()
+        );
     }
 
     #[test]

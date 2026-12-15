@@ -45,6 +45,13 @@ pub enum ErreurMoteur {
     /// Échec d'un calcul numérique (pivot de Cholesky non positif, probabilité hors de ]0, 1[) : bogue de
     /// modèle, sans repli silencieux (A4a, points 6 et 7).
     CalculNumerique { detail: String },
+    /// Invariant comptable violé dans `trimestre` (`I1` à `I7`, ADR 0003-A4b, point 17) : bogue de modèle,
+    /// sans repli. `trimestre` est au format `AAAA-Tn`.
+    InvariantComptable {
+        invariant: String,
+        trimestre: String,
+        ecart: f64,
+    },
 }
 
 impl ErreurMoteur {
@@ -67,6 +74,7 @@ impl ErreurMoteur {
             ErreurMoteur::PartieEnCours => "PARTIE_EN_COURS",
             ErreurMoteur::PrevisionIncoherente { .. } => "PREVISION_INCOHERENTE",
             ErreurMoteur::CalculNumerique { .. } => "CALCUL_NUMERIQUE",
+            ErreurMoteur::InvariantComptable { .. } => "INVARIANT_COMPTABLE",
         }
     }
 
@@ -153,6 +161,14 @@ impl fmt::Display for ErreurMoteur {
                 write!(f, "prévision incohérente : {detail}")
             }
             ErreurMoteur::CalculNumerique { detail } => write!(f, "échec de calcul numérique : {detail}"),
+            ErreurMoteur::InvariantComptable {
+                invariant,
+                trimestre,
+                ecart,
+            } => write!(
+                f,
+                "invariant comptable {invariant} violé au trimestre {trimestre} (écart {ecart})"
+            ),
         }
     }
 }

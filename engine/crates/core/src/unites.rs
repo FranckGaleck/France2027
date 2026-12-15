@@ -364,9 +364,167 @@ impl Mois {
     }
 }
 
+// ------------------------------------------------------------------------------------------------------
+// Ajouts du cœur macro (ADR 0003-A4b, point 11 ; A6, point 3 ; A8, point 7), en fin.
+
+unite!(
+    /// Volume en euros de l'année de base du paquet (A4b, point 11).
+    EurosVolume
+);
+unite!(
+    /// Indice de prix, égal à 1 au trimestre de base (A4b, point 11).
+    IndicePrix
+);
+unite!(
+    /// Euros courants par personne **et par trimestre** (A8, point 7) : salaires moyens par tête.
+    EurosParTete
+);
+unite!(
+    /// Tonnes de dioxyde de carbone émises (unité de registre `tonnes_co2`), flux sur la période du champ
+    /// qui la porte (A6, point 3).
+    TonnesCo2
+);
+unite!(
+    /// Euros courants par tonne de CO2 (unité de registre `euros_par_tonne_co2`, A6, point 3).
+    EurosParTonneCo2
+);
+
+/// `EurosVolume × IndicePrix → Euros` : valeur d'un volume (A8, point 7).
+impl Mul<IndicePrix> for EurosVolume {
+    type Output = Euros;
+    #[inline]
+    fn mul(self, prix: IndicePrix) -> Euros {
+        Euros(self.0 * prix.0)
+    }
+}
+
+/// `Euros / IndicePrix → EurosVolume` : montant déflaté (A8, point 7).
+impl Div<IndicePrix> for Euros {
+    type Output = EurosVolume;
+    #[inline]
+    fn div(self, prix: IndicePrix) -> EurosVolume {
+        EurosVolume(self.0 / prix.0)
+    }
+}
+
+/// `EurosParTete × Personnes → Euros` : masse salariale (A8, point 7).
+impl Mul<Personnes> for EurosParTete {
+    type Output = Euros;
+    #[inline]
+    fn mul(self, effectif: Personnes) -> Euros {
+        Euros(self.0 * effectif.0)
+    }
+}
+
+/// `Euros / Personnes → EurosParTete` : montant par tête (A8, point 7).
+impl Div<Personnes> for Euros {
+    type Output = EurosParTete;
+    #[inline]
+    fn div(self, effectif: Personnes) -> EurosParTete {
+        EurosParTete(self.0 / effectif.0)
+    }
+}
+
+/// `TonnesCo2 × EurosParTonneCo2 → Euros` : seule opération croisée du CO2 (A6, point 3).
+impl Mul<EurosParTonneCo2> for TonnesCo2 {
+    type Output = Euros;
+    #[inline]
+    fn mul(self, prix: EurosParTonneCo2) -> Euros {
+        Euros(self.0 * prix.0)
+    }
+}
+
+/// `TonnesCo2 × Ratio → TonnesCo2` (A6, point 3).
+impl Mul<Ratio> for TonnesCo2 {
+    type Output = TonnesCo2;
+    #[inline]
+    fn mul(self, r: Ratio) -> TonnesCo2 {
+        TonnesCo2(self.0 * r.0)
+    }
+}
+
+/// `EurosParTonneCo2 × Ratio → EurosParTonneCo2` (moyenne des trois mois, indexation ; A6, point 3).
+impl Mul<Ratio> for EurosParTonneCo2 {
+    type Output = EurosParTonneCo2;
+    #[inline]
+    fn mul(self, r: Ratio) -> EurosParTonneCo2 {
+        EurosParTonneCo2(self.0 * r.0)
+    }
+}
+
+impl Taux {
+    /// Conversion unique `Taux → Points` (× 100), pour les coefficients exprimés par point (A8, point 7).
+    /// C'est une conversion d'unité, pas une constante économique.
+    #[inline]
+    pub fn en_points(self) -> Points {
+        Points(self.0 * 100.0)
+    }
+}
+
+/// Doctests de non-compilation des opérations croisées interdites (A6, point 6 ; A8, point 7).
+///
+/// ```compile_fail
+/// use f27_core::unites::{IndicePrix, EurosVolume};
+/// let _ = IndicePrix::ZERO * EurosVolume::ZERO;
+/// ```
+///
+/// ```compile_fail
+/// use f27_core::unites::{EurosParTete, Personnes};
+/// let _ = Personnes::ZERO * EurosParTete::ZERO;
+/// ```
+///
+/// ```compile_fail
+/// use f27_core::unites::{Euros, EurosVolume};
+/// let _ = Euros::ZERO + EurosVolume::ZERO;
+/// ```
+///
+/// ```compile_fail
+/// use f27_core::unites::{EurosParTonneCo2, TonnesCo2};
+/// let _ = EurosParTonneCo2::ZERO * TonnesCo2::ZERO;
+/// ```
+///
+/// ```compile_fail
+/// use f27_core::unites::{Euros, TonnesCo2};
+/// let _ = Euros::ZERO + TonnesCo2::ZERO;
+/// ```
+///
+/// ```compile_fail
+/// use f27_core::unites::{Euros, TonnesCo2};
+/// let _ = Euros::ZERO / TonnesCo2::ZERO;
+/// ```
+///
+/// ```compile_fail
+/// use f27_core::unites::{EurosParTonneCo2, TonnesCo2};
+/// let _ = TonnesCo2::ZERO / EurosParTonneCo2::ZERO;
+/// ```
+///
+/// ```compile_fail
+/// use f27_core::unites::{EurosVolume, IndicePrix};
+/// let _ = EurosVolume::ZERO / IndicePrix::ZERO;
+/// ```
+pub mod operations_interdites {}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn operations_croisees_du_coeur() {
+        let v = EurosVolume::nouveau(100.0).unwrap();
+        let p = IndicePrix::nouveau(1.02).unwrap();
+        assert_eq!((v * p).valeur(), 100.0 * 1.02);
+        assert_eq!((Euros::nouveau(102.0).unwrap() / p).valeur(), 102.0 / 1.02);
+        let w = EurosParTete::nouveau(11_006.25).unwrap();
+        let n = Personnes::nouveau(2.0).unwrap();
+        assert_eq!((w * n).valeur(), 22_012.5);
+        assert_eq!((Euros::nouveau(22_012.5).unwrap() / n).valeur(), 11_006.25);
+        let t = TonnesCo2::nouveau(10.0).unwrap();
+        let c = EurosParTonneCo2::nouveau(44.6).unwrap();
+        assert_eq!((t * c).valeur(), 446.0);
+        assert_eq!((t * Ratio::nouveau(0.5).unwrap()).valeur(), 5.0);
+        assert_eq!((c * Ratio::nouveau(2.0).unwrap()).valeur(), 89.2);
+        assert_eq!(Taux::nouveau(0.082).unwrap().en_points().valeur(), 0.082 * 100.0);
+    }
 
     #[test]
     fn non_finis_refuses_a_la_construction() {

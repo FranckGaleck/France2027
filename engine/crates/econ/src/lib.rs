@@ -10,6 +10,8 @@
 //! `territoire`) et le branchement de FIS-001 sur ces types (`microsimulation`) vivent ici, sous `f27-conseil`
 //! et `f27-api`, qui les réexporte sous leurs chemins du J0.
 
+pub mod coeur;
+pub mod contraintes;
 pub mod fis001;
 pub mod microsimulation;
 pub mod parametres;

@@ -17,7 +17,7 @@ use crate::etat::{
 use crate::fis001;
 use crate::parametres::{EntreeParametre, Nature, TableParametres};
 use crate::reel;
-use crate::vue::lois_marginales;
+use crate::vue::loi_jointe;
 
 /// Paramètres de jeu de la date de départ (A4a, point 1).
 pub const DEPART_ANNEE: &str = "jeu.calendrier.depart_annee";
@@ -92,8 +92,8 @@ pub fn etat_initial(donnees: &Donnees, graine: Graine) -> Result<Etat, ErreurMot
         Err(ErreurMoteur::ParametreInconnu { .. }) => 0,
         Err(e) => return Err(e),
     };
-    let lois = lois_marginales(donnees);
-    let ids: Vec<String> = lois.iter().map(|l| l.id.clone()).collect();
+    let loi = loi_jointe(donnees);
+    let ids: Vec<String> = loi.lois.iter().map(|l| l.id.clone()).collect();
     let historique = Historique {
         changements: Vec::new(),
         initiale: Etat::valeurs_legales(&legislation),
@@ -105,12 +105,12 @@ pub fn etat_initial(donnees: &Donnees, graine: Graine) -> Result<Etat, ErreurMot
         legislation,
         reglages,
         calendrier,
-        monde_cache: reel::tirer_monde_cache(graine, &lois)?,
+        monde_cache: reel::tirer_monde_cache(graine, &loi)?,
         population: donnees.population().clone(),
         sorties: Sorties::default(),
         economie: reel::economie_initiale(),
         publications: Default::default(),
-        conseillers: conseillers_initiaux(&CleConseillers::depuis_graine(graine), ids, nb_membres)?,
+        conseillers: conseillers_initiaux(&CleConseillers::depuis_graine(graine), ids, nb_membres, &loi)?,
         etudes: Default::default(),
         ressources: Ressources::default(),
         parlement: Parlement::default(),

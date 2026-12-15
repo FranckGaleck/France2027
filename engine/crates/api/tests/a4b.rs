@@ -75,8 +75,13 @@ fn membres_fonction_de_la_cle() {
     let b = partie_ensemble(44);
     let ctx = ContextePrevision::depuis_octets(&a.contexte_prevision().unwrap()).unwrap();
     let c = &ctx.donnees().conseillers;
-    let recalcules =
-        conseillers_initiaux(&ctx.donnees().cle_conseillers, c.ids.clone(), c.nb_membres()).unwrap();
+    let recalcules = conseillers_initiaux(
+        &ctx.donnees().cle_conseillers,
+        c.ids.clone(),
+        c.nb_membres(),
+        &ctx.donnees().loi_jointe(),
+    )
+    .unwrap();
     assert_eq!(&recalcules, c);
     assert_ne!(a.etat().conseillers, b.etat().conseillers);
     assert_eq!(c, &a.etat().conseillers);

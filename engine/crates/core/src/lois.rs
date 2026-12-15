@@ -23,8 +23,45 @@ pub fn quantile_uniforme(u: f64, a: f64, b: f64) -> f64 {
     a + u * (b - a)
 }
 
+/// Fonction de répartition de la loi triangulaire (`a ≤ c ≤ b`) ; loi dégénérée : 1 à partir de `a`.
+pub fn repartition_triangulaire(x: f64, a: f64, c: f64, b: f64) -> f64 {
+    let largeur = b - a;
+    if largeur <= 0.0 {
+        return if x >= a { 1.0 } else { 0.0 };
+    }
+    if x <= a {
+        0.0
+    } else if x >= b {
+        1.0
+    } else if x <= c {
+        (x - a) * (x - a) / (largeur * (c - a))
+    } else {
+        1.0 - (b - x) * (b - x) / (largeur * (b - c))
+    }
+}
+
+/// Fonction de répartition de la loi uniforme sur `[a, b]` ; loi dégénérée : 1 à partir de `a`.
+pub fn repartition_uniforme(x: f64, a: f64, b: f64) -> f64 {
+    if b <= a {
+        return if x >= a { 1.0 } else { 0.0 };
+    }
+    ((x - a) / (b - a)).clamp(0.0, 1.0)
+}
+
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn repartitions_inverses_des_quantiles() {
+        for u in [0.05, 0.3, 0.5, 0.77, 0.95] {
+            let x = quantile_triangulaire(u, 0.3, 0.68, 1.0);
+            assert!((repartition_triangulaire(x, 0.3, 0.68, 1.0) - u).abs() < 1e-12);
+            let y = quantile_uniforme(u, 2.0, 4.0);
+            assert!((repartition_uniforme(y, 2.0, 4.0) - u).abs() < 1e-15);
+        }
+        assert_eq!(repartition_triangulaire(0.2, 0.3, 0.68, 1.0), 0.0);
+        assert_eq!(repartition_triangulaire(1.2, 0.3, 0.68, 1.0), 1.0);
+    }
+
     use super::*;
 
     #[test]

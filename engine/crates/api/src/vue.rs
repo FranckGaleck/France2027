@@ -8,7 +8,7 @@
 //! territoires (nécessaires à la microsimulation des membres).
 
 use f27_conseil::contexte::DonneesContexte;
-use f27_conseil::ensemble::LoiMarginale;
+use f27_conseil::ensemble::{LoiJointe, LoiMarginale};
 use f27_conseil::{ContextePrevision, Horizon};
 use f27_core::calendrier::{est_mois_de_resultats, rang_dans_trimestre};
 use f27_core::{CleConseillers, ErreurMoteur};
@@ -34,6 +34,14 @@ pub fn lois_marginales(donnees: &Donnees) -> Vec<LoiMarginale> {
             haute: p.haute.brute(),
         })
         .collect()
+}
+
+/// Loi a priori jointe de `P` : lois marginales et contraintes de tirage (A6, point 1).
+pub fn loi_jointe(donnees: &Donnees) -> LoiJointe {
+    LoiJointe {
+        lois: lois_marginales(donnees),
+        contraintes: donnees.contraintes().to_vec(),
+    }
 }
 
 /// Contexte de prévision de l'état (A4a, point 9).
@@ -68,6 +76,7 @@ pub fn contexte_prevision(etat: &Etat, donnees: &Donnees) -> Result<ContextePrev
         lois,
         theta_membres,
         etudes_rendues: etat.etudes.rendues.clone(),
+        contraintes: donnees.contraintes().to_vec(),
     })
 }
 

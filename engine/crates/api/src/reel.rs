@@ -5,11 +5,13 @@
 
 use core::fmt;
 
-use f27_conseil::ensemble::LoiMarginale;
+use f27_conseil::ensemble::{LoiJointe, LoiMarginale, thetas};
 use f27_core::flux::MONDE;
 use f27_core::math::phi;
+use f27_core::numerique::ESSAIS_MAX_CONTRAINTES;
 use f27_core::unites::Ratio;
 use f27_core::{Cle, ErreurMoteur, Graine, tirage_indexe};
+use f27_econ::contraintes::tirer_sous_contraintes_plafond;
 use f27_econ::parametres::Valeur;
 use serde::{Deserialize, Serialize};
 use serde_json::json;
@@ -48,21 +50,53 @@ impl fmt::Debug for EconomieReelle {
 
 /// Tire le monde caché à la création : `ε_j = N(Epsilon{id_j})` (flux `monde`, tirage indexé),
 /// `z* = L ε` avec `L Lᵀ = C` (`C = I` tant qu'A4b n'a pas fixé les corrélations, donc `z* = ε`), puis
-/// `θ*_j = F_j⁻¹(Φ(z*_j))`.
-pub(crate) fn tirer_monde_cache(graine: Graine, lois: &[LoiMarginale]) -> Result<MondeCache, ErreurMoteur> {
+/// `θ*_j = F_j⁻¹(Φ(z*_j))`. Sous les contraintes de tirage (A6, point 1) : si l'essai 0 en viole une, essais
+/// `k = 1 … 63` avec `ε_j = N(EpsilonEssai{k, id_j})` pour tous les `j`, puis repli sur les centrales.
+pub(crate) fn tirer_monde_cache(graine: Graine, loi: &LoiJointe) -> Result<MondeCache, ErreurMoteur> {
+    tirer_monde_cache_plafond(graine, loi, ESSAIS_MAX_CONTRAINTES)
+}
+
+/// [`tirer_monde_cache`] avec un plafond d'essais donné (tests du repli).
+pub(crate) fn tirer_monde_cache_plafond(
+    graine: Graine,
+    loi: &LoiJointe,
+    plafond: u8,
+) -> Result<MondeCache, ErreurMoteur> {
+    let ids: Vec<String> = loi.lois.iter().map(|l| l.id.clone()).collect();
+    let essai = |k: u8| -> Result<(Vec<f64>, Vec<f64>), ErreurMoteur> {
+        let z: Vec<f64> = loi
+            .lois
+            .iter()
+            .map(|l| {
+                let cle = if k == 0 {
+                    Cle::Epsilon {
+                        parametre: l.id.clone(),
+                    }
+                } else {
+                    Cle::EpsilonEssai {
+                        essai: k,
+                        parametre: l.id.clone(),
+                    }
+                };
+                tirage_indexe(graine, MONDE, &cle).normale()
+            })
+            .collect();
+        let theta = thetas(&loi.lois, &z)?;
+        Ok((z, theta))
+    };
+    let z = match tirer_sous_contraintes_plafond(plafond, &ids, &loi.contraintes, essai)? {
+        Some(z) => z,
+        None => loi
+            .lois
+            .iter()
+            .map(LoiMarginale::z_centrale)
+            .collect::<Result<_, _>>()?,
+    };
     let mut m = MondeCache::default();
-    for loi in lois {
-        let z = tirage_indexe(
-            graine,
-            MONDE,
-            &Cle::Epsilon {
-                parametre: loi.id.clone(),
-            },
-        )
-        .normale();
-        m.ids.push(loi.id.clone());
+    for (l, z) in loi.lois.iter().zip(z) {
+        m.ids.push(l.id.clone());
         m.z.push(Ratio::depuis_reel(z)?);
-        m.theta.push(loi.theta(z)?);
+        m.theta.push(l.theta(z)?);
     }
     Ok(m)
 }
@@ -150,5 +184,104 @@ pub mod test {
     /// `z*` dans l'ordre des identifiants.
     pub fn z(etat: &Etat) -> Vec<f64> {
         etat.monde_cache.z.iter().map(|x| x.valeur()).collect()
+    }
+}
+
+/// Tirage conditionné du monde caché (ADR 0003-A6, points 1 et 6).
+#[cfg(test)]
+mod tests_contraintes {
+    use super::*;
+    use f27_econ::contraintes::{Contrainte, Relation, respecte};
+    use f27_econ::parametres::{Distribution, Unite};
+
+    /// La paire de TRA-001 (R1) aux lois du registre, et un troisième paramètre libre.
+    pub(crate) fn loi_r1(avec_contrainte: bool) -> LoiJointe {
+        let loi = |id: &str, a: f64, c: f64, b: f64| LoiMarginale {
+            id: id.to_owned(),
+            unite: Unite::SansDimension,
+            distribution: Distribution::Triangulaire,
+            basse: a,
+            centrale: c,
+            haute: b,
+        };
+        LoiJointe {
+            lois: vec![
+                loi("a.libre", 0.0, 0.5, 1.0),
+                loi("travail.cout.elasticite_emploi_bas_salaires", 0.3, 0.68, 1.0),
+                loi("travail.cout.elasticite_emploi_hauts_salaires", 0.15, 0.33, 0.5),
+            ],
+            contraintes: if avec_contrainte {
+                vec![Contrainte {
+                    id: "tra001.r1.ordre_elasticites_emploi".to_owned(),
+                    a: "travail.cout.elasticite_emploi_bas_salaires".to_owned(),
+                    relation: Relation::SuperieurOuEgal,
+                    b: "travail.cout.elasticite_emploi_hauts_salaires".to_owned(),
+                }]
+            } else {
+                Vec::new()
+            },
+        }
+    }
+
+    fn bruts(m: &MondeCache) -> Vec<f64> {
+        m.theta.iter().map(|v| v.brute()).collect()
+    }
+
+    #[test]
+    fn essai_zero_neutre_et_contraintes_tenues() {
+        let (libre, contrainte) = (loi_r1(false), loi_r1(true));
+        let mut rejets = 0;
+        for g in 0..1_000u64 {
+            let graine = Graine::depuis_u64(g).unwrap();
+            let a = tirer_monde_cache(graine, &libre).unwrap();
+            let b = tirer_monde_cache(graine, &contrainte).unwrap();
+            assert!(
+                respecte(&b.ids, &bruts(&b), &contrainte.contraintes),
+                "graine {g}"
+            );
+            if respecte(&a.ids, &bruts(&a), &contrainte.contraintes) {
+                // Essai 0 accepté : identique au bit près au tirage sans contrainte.
+                assert_eq!(a, b, "graine {g}");
+            } else {
+                rejets += 1;
+                assert_ne!(a.z, b.z);
+            }
+        }
+        assert!(rejets > 0, "aucun rejet sur 1 000 graines");
+    }
+
+    #[test]
+    fn taux_de_rejet_de_l_essai_zero() {
+        // 100 000 tirages de l'essai 0 (clés `Epsilon`) : 1,7 % de rejets attendus (A6, point 1).
+        let loi = loi_r1(true);
+        let mut rejets = 0u32;
+        let n = 100_000u64;
+        for g in 0..n {
+            let a = tirer_monde_cache_plafond(Graine::depuis_u64(g).unwrap(), &loi_r1(false), 1).unwrap();
+            if !respecte(&a.ids, &bruts(&a), &loi.contraintes) {
+                rejets += 1;
+            }
+        }
+        let taux = f64::from(rejets) / n as f64;
+        assert!((0.015..=0.019).contains(&taux), "taux de rejet {taux}");
+    }
+
+    #[test]
+    fn repli_sur_les_centrales() {
+        let loi = loi_r1(true);
+        let m = tirer_monde_cache_plafond(Graine::depuis_u64(7).unwrap(), &loi, 0).unwrap();
+        for (t, l) in bruts(&m).iter().zip(&loi.lois) {
+            assert!(
+                (t - l.centrale).abs() < 1e-12,
+                "{} : {t} au lieu de {}",
+                l.id,
+                l.centrale
+            );
+        }
+        // Le repli ne dépend pas de la graine.
+        assert_eq!(
+            m,
+            tirer_monde_cache_plafond(Graine::depuis_u64(8).unwrap(), &loi, 0).unwrap()
+        );
     }
 }

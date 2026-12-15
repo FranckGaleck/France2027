@@ -90,6 +90,19 @@ pub struct DonneesContexte {
     /// `θ_m` de chaque membre, dans l'ordre de `conseillers.ids`.
     pub theta_membres: Vec<Vec<Valeur>>,
     pub etudes_rendues: Vec<EtudeRendue>,
+    // Ajouts de C1-4, en fin.
+    /// Contraintes de tirage du paquet (A6, point 1) : données publiques, comme les lois marginales.
+    pub contraintes: Vec<f27_econ::contraintes::Contrainte>,
+}
+
+impl DonneesContexte {
+    /// Loi a priori jointe de `P` (lois marginales et contraintes), pour retirer les membres.
+    pub fn loi_jointe(&self) -> crate::ensemble::LoiJointe {
+        crate::ensemble::LoiJointe {
+            lois: self.lois.clone(),
+            contraintes: self.contraintes.clone(),
+        }
+    }
 }
 
 /// Contexte de prévision et son empreinte (calculée une fois, à la construction ou au décodage).

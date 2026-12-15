@@ -3,8 +3,8 @@
 use std::collections::BTreeMap;
 
 use f27_core::unites::{
-    Annees, CapaciteAdministrative, CapitalPolitique, DureeMois, Entier, Euros, PartsFiscales, Personnes,
-    PlacesOrdreDuJour, Points, Ratio, Taux,
+    Annees, CapaciteAdministrative, CapitalPolitique, DureeMois, Entier, Euros, EurosParTonneCo2,
+    PartsFiscales, Personnes, PlacesOrdreDuJour, Points, Ratio, Taux, TonnesCo2,
 };
 use f27_core::{ErreurMoteur, canonique, quantifier};
 use serde::{Deserialize, Serialize};
@@ -27,6 +27,9 @@ pub enum Unite {
     CapitalPolitique,
     CapaciteAdministrative,
     PlacesOrdreDuJour,
+    // Ajouts d'A6, point 3 (CO2), en fin.
+    TonnesCo2,
+    EurosParTonneCo2,
 }
 
 impl Unite {
@@ -47,6 +50,8 @@ impl Unite {
             "capital_politique" => Unite::CapitalPolitique,
             "capacite_administrative" => Unite::CapaciteAdministrative,
             "places_ordre_du_jour" => Unite::PlacesOrdreDuJour,
+            "tonnes_co2" => Unite::TonnesCo2,
+            "euros_par_tonne_co2" => Unite::EurosParTonneCo2,
             _ => return None,
         })
     }
@@ -68,6 +73,8 @@ impl Unite {
             Unite::CapitalPolitique => "capital_politique",
             Unite::CapaciteAdministrative => "capacite_administrative",
             Unite::PlacesOrdreDuJour => "places_ordre_du_jour",
+            Unite::TonnesCo2 => "tonnes_co2",
+            Unite::EurosParTonneCo2 => "euros_par_tonne_co2",
         }
     }
 }
@@ -152,6 +159,9 @@ pub enum Valeur {
     CapitalPolitique(CapitalPolitique),
     CapaciteAdministrative(CapaciteAdministrative),
     PlacesOrdreDuJour(PlacesOrdreDuJour),
+    // Ajouts d'A6, point 3, en fin.
+    TonnesCo2(TonnesCo2),
+    EurosParTonneCo2(EurosParTonneCo2),
 }
 
 impl Valeur {
@@ -184,6 +194,8 @@ impl Valeur {
                 Valeur::CapaciteAdministrative(CapaciteAdministrative::depuis_registre(x)?)
             }
             Unite::PlacesOrdreDuJour => Valeur::PlacesOrdreDuJour(PlacesOrdreDuJour::depuis_registre(x)?),
+            Unite::TonnesCo2 => Valeur::TonnesCo2(TonnesCo2::nouveau(x)?),
+            Unite::EurosParTonneCo2 => Valeur::EurosParTonneCo2(EurosParTonneCo2::nouveau(x)?),
         })
     }
 
@@ -204,6 +216,8 @@ impl Valeur {
             Valeur::CapitalPolitique(_) => Unite::CapitalPolitique,
             Valeur::CapaciteAdministrative(_) => Unite::CapaciteAdministrative,
             Valeur::PlacesOrdreDuJour(_) => Unite::PlacesOrdreDuJour,
+            Valeur::TonnesCo2(_) => Unite::TonnesCo2,
+            Valeur::EurosParTonneCo2(_) => Unite::EurosParTonneCo2,
         }
     }
 
@@ -223,6 +237,8 @@ impl Valeur {
             Valeur::CapitalPolitique(v) => v.valeur() as f64,
             Valeur::CapaciteAdministrative(v) => v.valeur() as f64,
             Valeur::PlacesOrdreDuJour(v) => v.valeur() as f64,
+            Valeur::TonnesCo2(v) => v.valeur(),
+            Valeur::EurosParTonneCo2(v) => v.valeur(),
         }
     }
 }
@@ -234,6 +250,8 @@ pub fn quantum(unite: Unite) -> Option<i64> {
         Unite::Euros => Some(1),
         Unite::Part => Some(10_000),
         Unite::PartsFiscales => Some(4),
+        // 0,01 €/t (A6, point 3).
+        Unite::EurosParTonneCo2 => Some(100),
         _ => None,
     }
 }
@@ -256,6 +274,11 @@ pub fn verifier_domaine(id: &str, unite: Unite, x: f64) -> Result<f64, ErreurMot
     if unite == Unite::Part && !(0.0..=1.0).contains(&x) {
         return Err(hors("une part doit être comprise entre 0 et 1"));
     }
+    if unite == Unite::EurosParTonneCo2 && x < 0.0 {
+        return Err(hors(
+            "un prix du CO2 légal est positif ou nul (ADR 0003-A6, point 3)",
+        ));
+    }
     match quantum(unite) {
         None => Ok(x),
         Some(q) => match quantifier(x, q) {
@@ -263,9 +286,30 @@ pub fn verifier_domaine(id: &str, unite: Unite, x: f64) -> Result<f64, ErreurMot
             None => Err(hors(match unite {
                 Unite::Euros => "montant légal en euros entiers (ADR 0003-A1)",
                 Unite::Part => "taux légal multiple de 0,0001, un centième de point (ADR 0003-A1)",
+                Unite::EurosParTonneCo2 => "prix du CO2 multiple de 0,01 €/t (ADR 0003-A6, point 3)",
                 _ => "nombre de parts multiple de 0,25 (ADR 0003-A1)",
             })),
         },
+    }
+}
+
+/// Indexation d'un paramètre légal dans la base de référence (ADR 0003-A4b, point 22). Ordre gelé.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Indexation {
+    Aucune,
+    Prix,
+    Smic,
+}
+
+impl Indexation {
+    /// Indexation depuis son nom dans `params.json`.
+    pub fn depuis_nom(nom: &str) -> Option<Indexation> {
+        Some(match nom {
+            "aucune" => Indexation::Aucune,
+            "prix" => Indexation::Prix,
+            "smic" => Indexation::Smic,
+            _ => return None,
+        })
     }
 }
 
@@ -280,6 +324,13 @@ pub struct Parametre {
     pub centrale: Valeur,
     pub basse: Valeur,
     pub haute: Valeur,
+    // Champs d'A4b, points 22 et 23, et d'A6, point 2 (lus à partir de C1-4), en fin.
+    /// Question d'étude (paramètres de `P` lus par un mécanisme implémenté).
+    pub question_etude: Option<String>,
+    /// Variables publiées qui localisent l'apprentissage C2, triées (ordre des octets).
+    pub localisation_c2: Vec<String>,
+    /// Indexation dans la base de référence (paramètres légaux ; `Aucune` par défaut).
+    pub indexation: Indexation,
 }
 
 /// Entrée d'une table de paramètres de l'état.
@@ -403,6 +454,13 @@ impl TableParametres {
         Entier,
         Entier,
         "entier"
+    );
+    acces_type!(
+        /// Paramètre en euros par tonne de CO2 (A6, point 3).
+        euros_par_tonne_co2,
+        EurosParTonneCo2,
+        EurosParTonneCo2,
+        "euros_par_tonne_co2"
     );
     acces_type!(
         /// Paramètre booléen (A4a, point 14).
@@ -539,6 +597,20 @@ mod tests {
             "VALEUR_HORS_DOMAINE"
         );
         assert_eq!(verifier_domaine("p", Unite::PartsFiscales, 0.75), Ok(0.75));
+        // CO2 (A6, point 3) : pas de 0,01 €/t, valeur négative refusée, même contrôle dans les deux sens.
+        assert_eq!(verifier_domaine("c", Unite::EurosParTonneCo2, 44.6), Ok(44.6));
+        assert_eq!(verifier_domaine("c", Unite::EurosParTonneCo2, 0.0), Ok(0.0));
+        for x in [44.605, -0.01, -44.6] {
+            assert_eq!(
+                verifier_domaine("c", Unite::EurosParTonneCo2, x)
+                    .unwrap_err()
+                    .code(),
+                "VALEUR_HORS_DOMAINE"
+            );
+        }
+        assert_eq!(Unite::depuis_registre("tonnes_co2"), Some(Unite::TonnesCo2));
+        assert_eq!(Unite::EurosParTonneCo2.nom(), "euros_par_tonne_co2");
+        assert_eq!(quantum(Unite::TonnesCo2), None);
         assert_eq!(verifier_domaine("p", Unite::Points, 0.123_456), Ok(0.123_456));
         assert_eq!(
             verifier_domaine("p", Unite::Euros, 1e17).unwrap_err().code(),

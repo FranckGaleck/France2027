@@ -13,6 +13,7 @@ pub mod erreur;
 pub mod flux;
 pub mod lois;
 pub mod math;
+pub mod numerique;
 pub mod refus;
 pub mod somme;
 pub mod stats;
