@@ -99,7 +99,8 @@ ci-dessous (`population` après `params`, `territoires` et `validation`, dont il
 | `validation` | `validation/donnees/*.json` (hors `data/jeu/`), 9 fichiers | voir « Données de validation » : en-tête de provenance, entrées du registre, valeurs de la cible égales à celles relevées dans le registre, sommes des tranches = totaux, cible et témoins dans les fourchettes gelées d'IR-REC, contrôles hors impôt du diagnostic (RFR par part, cases 2042, foyers imposés), à jour avec les intermédiaires, ≤ 80 ko par fichier |
 | `ir_rec_sommet` | `validation/donnees/ir_rec_sommet.json` (hors `data/jeu/`) | voir « `ir_rec_sommet.json` » : provenances (a) à (d) complètes et sous Licence Ouverte 2.0, empreinte citée dans la note du registre (`ALERTE` sinon), série publiée identique au pré-enregistrement, masses en euros entiers, recoupées avec le pré-enregistrement et `decl2042_cases.json`, bloc `preenregistrement` cohérent (`ALERTE` s'il est en attente), à jour avec le cache, ≤ 80 ko |
 | `population` | `menages.json` | voir « `menages.json` » : taille, contrat D15, colonnes de FIS-001 et colonne `segment`, cohérence de la fiche, graine 1, chaque marge d'IR-REC recalculée depuis le fichier dans sa tolérance gelée, segments (partition, recalcul, lisibilité, couverture par R1), chargement par le moteur, RFR et parts identiques à ceux du moteur |
-| `macro` | `macro.json`, `validation/paquets/2012/macro.json`, `validation/paquets/2012/population_ir.json` | voir « Entrées du cœur macro » : format, millésime égal à celui de `menages.json`, `trimestre_depart` égal au calendrier, invariants I2 à I7 sur les comptes de départ, dette sur PIB recalculée égale au ratio publié à 0,15 point, historique (≥ 8 trimestres) et scénario (≥ 52 trimestres) consécutifs, 10 branches dont les parts somment à 1, segments dans l'ordre de `menages.json`, entrées du registre, à jour avec les intermédiaires, ≤ 0,2 Mo par fichier |
+| `macro` | `macro.json`, `validation/paquets/2012/macro.json`, `validation/paquets/2012/population_ir.json` | voir « Entrées du cœur macro » : format, millésime égal à celui de `menages.json`, `trimestre_depart` égal au calendrier, invariants I2 à I7 sur les comptes de départ, dette sur PIB recalculée égale au ratio publié à 0,15 point, historique (≥ 8 trimestres) et scénario (≥ 52 trimestres) consécutifs, 10 branches dont les parts somment à 1, segments dans l'ordre de `menages.json`, entrées du registre, à jour avec les intermédiaires, ≤ 0,2 Mo par fichier ; données de J1-C1-3b : contenus en importations dans ]0, 1[ et importations induites = importations, parts de détention de somme 1, `rho_cal`, recettes et dépenses typées qui bouclent sur 4 × les totaux de départ, transferts internes versés = reçus, `null` toujours motivé par sa nature, tranches de salaire contiguës avec les bornes 1,0 / 1,3 / 1,6 / 2,0 / 2,5 / 3,5 Smic, parts de somme 1 et moyenne égale à la moyenne publiée |
+| `b10` | `B10-biais-sommet-ir.json` | voir « `B10-biais-sommet-ir.json` » : à jour avec `validation/diagnostics/B10-biais-sommet-ir.json`, identifiants uniques, rapport = modèle / publié et dans sa bande, classe conforme aux seuils du § 3 (injouable permis en plus si le contrôle RDT de la tranche échoue), textes non vides, ≤ 0,1 Mo |
 | `almanach` (dernier) | `sources.json` | licence, mention, millésime, entrée du registre, sha256 identiques au manifeste du cache, fichiers = fichiers utilisés, taille ≤ 0,1 Mo |
 
 ## Fichiers du jeu (`data/jeu/`, versionnés)
@@ -112,6 +113,7 @@ ci-dessous (`population` après `params`, `territoires` et `validation`, dont il
 | `carte.json` | `carte` | 212 ko | 1,5 Mo | interface (`dev-carte`) seulement |
 | `sources.json` | `almanach` | 34 ko (24 ko avant J1-C1-3b) | 0,1 Mo | interface (Almanach) |
 | `macro.json` | `macro` | 106 ko (69 ko avant J1-C1-3b) ; paquet 2012 : 101 ko | 0,2 Mo (plafond du check) | moteur (à partir de J1-C1), interface (historique) |
+| `B10-biais-sommet-ir.json` | `b10` | 40 ko | 0,1 Mo (plafond du check) | interface (biais affiché à côté des leviers du barème) |
 | `evenements.json` (ADR 0003-A5, EV-D) | `evenements` | à mesurer | 0,3 Mo | moteur |
 
 Le moteur ne lit que `menages.json`, `params.json` et `territoires.json` (ADR 0003, D11 et D15), reçus en
@@ -324,6 +326,34 @@ départageant ; une case française côtière sans point dans une région prend 
 voisines françaises ; une case dont le centre est dans un cadre d'encart ne regarde que l'encart. Contours
 simplifiés par Douglas-Peucker (tolérance 1 unité), îlots de moins de 25 unités² omis. Lacs, relief, villes et
 couverture du sol : hors périmètre au J0 (`null` n'est pas utilisé : ces clés n'existent pas encore).
+
+### `B10-biais-sommet-ir.json` (`format: "france2027.b10_biais_sommet_ir"`)
+
+Écarts du sommet de l'IR entre le modèle et les données publiées, que l'interface affiche à côté des leviers du
+barème (pré-enregistrement `validation/preenregistrement/B10-sommet-ir.md`, § 2 et 3). Extraction, sans calcul ni
+arrondi, de `validation/diagnostics/B10-biais-sommet-ir.json` (écrit par `validation/b10.py`) ; le moteur ne le lit
+pas, il n'entre pas dans l'empreinte du paquet.
+
+```json
+{"format": "france2027.b10_biais_sommet_ir", "version_format": 1, "titre": "…", "regles": "…",
+ "seuils": {"negligeable": [0.95, 1.05], "affiche": [0.8, 1.25]}, "nombre_graines": 30,
+ "origine": {"fichier": "validation/diagnostics/B10-biais-sommet-ir.json", "sha256": "…"},
+ "affichage": [{"id": "tranche_1.foyers", "niveau": "tranche", "groupe": "tranche_1", "grandeur": "foyers",
+                "unite": "foyers", "modele": 0.0, "publie": 0.0, "rapport": 1.04, "bande": [1.03, 1.06],
+                "classe": "negligeable", "texte": "…"}],
+ "controles_rendement": {"RDT-IR-T5": {"id": "RDT-IR-T5", "groupe": "tranche_5", "statut": "evaluable",
+                         "fourchette_2024": [99.0, 189.0], "mediane_plus": 0.0,
+                         "mediane_moins_valeur_absolue": 0.0, "verdict": "échec"}}}
+```
+
+* `affichage` : toutes les entrées du diagnostic, dans son ordre (tranches, dixièmes, territoires, total).
+  `rapport` est la médiane sur les graines de modèle / publié ; `bande` va du 10e au 90e centile ; `classe` vaut
+  `negligeable`, `affiche` ou `injouable` (§ 3) ; `texte` est le fragment affiché, le même dans les deux sens.
+* `seuils` : ceux de `validation/b10.py` (hypothèses de jeu soumises à la neutralité).
+* `controles_rendement` : résumé des contrôles RDT-IR-* (rendement d'un point du barème). Le check signale par une
+  `NOTE` un contrôle en échec dont la tranche n'est pas classée `injouable` (au J1 : RDT-IR-T2, statut
+  `ordre_de_grandeur`, hors de la règle du § 3, qui ne retient que RDT-IR-T5).
+* À reconstruire (`python -m pipeline b10`) après chaque nouveau diagnostic : le check échoue sinon.
 
 ### `sources.json` (`format: "france2027.sources"`)
 

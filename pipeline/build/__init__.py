@@ -5,9 +5,10 @@ dont il lit les copies hors ligne (validation/donnees/).
 `ir_rec_sommet` écrit validation/donnees/ir_rec_sommet.json (contrôle du sommet d'IR-REC) depuis le cache.
 `validation_2020` écrit validation/donnees/2020/ (épisode IR-2020, ADR 0005) depuis le cache.
 `macro` écrit data/jeu/macro.json et validation/paquets/2012/ (ADR 0003, A4b, point 15) ; il suit `population`,
-dont il lit menages.json (segments)."""
+dont il lit menages.json (segments).
+`b10` recopie dans data/jeu/ les écarts de validation/diagnostics/B10-biais-sommet-ir.json (affichés par l'interface)."""
 
-from . import almanach, carte, ir_rec_sommet, macro, params, population, territoires, validation, validation_2020
+from . import almanach, b10, carte, ir_rec_sommet, macro, params, population, territoires, validation, validation_2020
 
 BUILDERS = {
     "params": params,
@@ -18,5 +19,6 @@ BUILDERS = {
     "validation_2020": validation_2020,
     "population": population,
     "macro": macro,
+    "b10": b10,
     "almanach": almanach,
 }
