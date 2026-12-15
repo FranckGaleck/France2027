@@ -46,6 +46,22 @@
     "mecanismes": {"type": "array", "items": {"type": "string"}},
     "verifie_par": {"type": ["string", "null"]},
     "verifie_le": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
-    "note": {"type": "string"}
+    "note": {"type": "string"},
+    "indexation": {
+      "description": "Paramètres légaux seulement (ADR 0003-A4b, point 22) : règle de la base de référence indexée. prix : multiplié par 1 + π̂ ; smic : règle de la fiche du SMIC (refusée jusqu'à J1-C3) ; aucune : défaut si absent.",
+      "enum": ["prix", "smic", "aucune"]
+    },
+    "question_etude": {
+      "description": "Paramètres de P seulement (nature monde, distribution non fixe) ; ADR 0003-A4b, point 23 : une question d'étude est l'ensemble des paramètres qui portent le même identifiant.",
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "localisation_c2": {
+      "description": "Paramètres de P seulement ; ADR 0003-A4b, point 23 : variables publiées (point 13) dont la prévision localise ce paramètre (L_v). Les dérivées de publication (pib.croissance_annuelle) sont hors de V_C2.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"enum": ["pib.croissance_trimestrielle", "chomage.taux", "prix.inflation", "apu.solde_part_pib", "apu.dette_part_pib", "taux.prime_de_risque"]}
+    }
   }
 }

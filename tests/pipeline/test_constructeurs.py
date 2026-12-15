@@ -81,6 +81,36 @@ def test_params_doublon_et_schema(params_tmp):
         params.construire()
 
 
+@pytest.mark.parametrize(
+    "ajout, motif",
+    [
+        ({"indexation": "prix"}, "indexation réservée"),
+        ({"nature": "legal", "distribution": "fixe", "indexation": "smic"}, "smic"),
+        ({"nature": "legal", "distribution": "fixe", "question_etude": "q1"}, "question_etude réservé"),
+        ({"distribution": "fixe", "localisation_c2": ["chomage.taux"]}, "localisation_c2 réservé"),
+        ({"nature": "jeu", "question_etude": "q1"}, "question_etude réservé"),
+    ],
+)
+def test_params_champs_a4b_refuses(params_tmp, ajout, motif):
+    ecrire(params_tmp / "registre" / "a.yaml", [{**PARAM, **ajout}])
+    with pytest.raises(ValueError, match=motif):
+        params.construire()
+
+
+def test_params_champs_a4b_acceptes_et_schema(params_tmp):
+    legal = {**PARAM, "id": "a.legal.taux", "nature": "legal", "distribution": "fixe", "indexation": "prix"}
+    monde = {**PARAM, "question_etude": "elasticite_travail", "localisation_c2": ["chomage.taux", "prix.inflation"]}
+    ecrire(params_tmp / "registre" / "a.yaml", [legal, monde])
+    d = {e["id"]: e for e in params.construire()["parametres"]}
+    assert d["a.legal.taux"]["indexation"] == "prix"
+    assert d["fiscal.exemple.taux"]["localisation_c2"] == ["chomage.taux", "prix.inflation"]
+    # Dérivée de publication hors de V_C2, identifiant de question hors motif : refusés par le schéma.
+    for mauvais in ({"localisation_c2": ["pib.croissance_annuelle"]}, {"question_etude": "Q 1"}, {"indexation": "x"}):
+        ecrire(params_tmp / "registre" / "a.yaml", [{**PARAM, **mauvais}])
+        with pytest.raises(ValueError, match="invalide"):
+            params.construire()
+
+
 def regions_synthetiques():
     """Un petit carré par région COG : métropole autour du centre de la carte, outre-mer dans les encarts."""
     out = []

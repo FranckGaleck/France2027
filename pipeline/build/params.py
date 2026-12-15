@@ -55,6 +55,9 @@ def construire() -> dict:
                     raise ValueError(f"paramètre {e['id']} en double ({vus[e['id']]} et {fichier})")
                 vus[e["id"]] = fichier
                 e.setdefault("nature", "monde")
+                refus = [m for _, m in _controle_champs_a4b(e)]
+                if refus:
+                    raise ValueError(f"{fichier} : {' ; '.join(refus)}")
                 e["fichier"] = fichier
                 entrees.append(e)
     entrees.sort(key=lambda e: e["id"])
@@ -63,6 +66,24 @@ def construire() -> dict:
 
 def build() -> None:
     write_jeu("params.json", construire())
+
+
+def _controle_champs_a4b(e: dict) -> list[tuple[str, str]]:
+    """Champs de l'ADR 0003-A4b, points 22 et 23 : `indexation` sur un paramètre légal seulement (« smic » refusé
+    jusqu'à la fiche du SMIC, J1-C3) ; `question_etude` et `localisation_c2` sur un paramètre de P seulement
+    (nature monde, distribution non fixe)."""
+    out = []
+    pid = e.get("id")
+    if "indexation" in e:
+        if e.get("nature") != "legal":
+            out.append(("ECHEC", f"params.json : {pid} : indexation réservée aux paramètres légaux"))
+        elif e["indexation"] == "smic":
+            out.append(("ECHEC", f"params.json : {pid} : indexation « smic » refusée jusqu'à la fiche du SMIC (J1-C3)"))
+    dans_p = e.get("nature") == "monde" and e.get("distribution") != "fixe"
+    for champ in ("question_etude", "localisation_c2"):
+        if champ in e and not dans_p:
+            out.append(("ECHEC", f"params.json : {pid} : {champ} réservé aux paramètres de P (monde, non fixe)"))
+    return out
 
 
 def check(jeu_dir: Path) -> list[tuple[str, str]]:
@@ -84,6 +105,7 @@ def check(jeu_dir: Path) -> list[tuple[str, str]]:
             out.append(("ECHEC", f"params.json : {e.get('id')} sans nature explicite"))
         if not e.get("fichier"):
             out.append(("ECHEC", f"params.json : {e.get('id')} sans fichier d'origine"))
+        out += _controle_champs_a4b(e)
         brut = {k: v for k, v in e.items() if k != "fichier"}
         for err in validateur.iter_errors(brut):
             out.append(("ECHEC", f"params.json : {e.get('id')} : {err.message}"))

@@ -274,6 +274,15 @@ passer `r.salaires_exoneres` de la même graine. `construire(1, e).octets()` ég
 * Le moteur lit `id`, `unite`, `nature`, `centrale`, `basse`, `haute`, `distribution`, `statut`, `millesime`
   et ignore le reste. **`make data-check` échoue si `params.json` n'est pas à jour avec les YAML** :
   après toute modification de `params/`, lancer `uv run python -m pipeline params` (hors ligne, sans source).
+* Champs facultatifs de l'ADR 0003-A4b (points 22 et 23), au schéma depuis J1-C1-3b ; la construction et le check
+  refusent un champ porté par un paramètre qui n'y a pas droit :
+  * `indexation` : `prix`, `smic` ou `aucune` (défaut si absent), paramètres `legal` seulement ; `smic` est refusé
+    jusqu'à la fiche du SMIC (J1-C3) ;
+  * `question_etude` : identifiant `^[a-z0-9_]+$`, paramètres de `P` seulement (`monde`, distribution non fixe) ;
+  * `localisation_c2` : liste non vide, sans doublon, de variables publiées du point 13
+    (`pib.croissance_trimestrielle`, `chomage.taux`, `prix.inflation`, `apu.solde_part_pib`, `apu.dette_part_pib`,
+    `taux.prime_de_risque` ; `pib.croissance_annuelle`, dérivée de publication, est hors de `V_C2`), paramètres de
+    `P` seulement.
 
 ### `territoires.json` (`format: "france2027.territoires"`)
 
