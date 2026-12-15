@@ -132,3 +132,4 @@
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-C1-R1", "agent": "econometre", "version": "1", "modele": "opus", "domaine": "validation", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-VS4", "agent": "verificateur-sources", "version": "1", "modele": "opus", "domaine": "sources", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-C1-M2", "agent": "eco-macro", "version": "1", "modele": "opus", "domaine": "macro", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-GX1", "agent": "game-designer-experience", "version": "1", "modele": "opus", "domaine": "experience", "essais": 1, "verdict": "approuve"}
