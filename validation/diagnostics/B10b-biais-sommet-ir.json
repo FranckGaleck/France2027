@@ -1,0 +1,3693 @@
+{
+ "format": "france2027.validation.b10_biais_sommet_ir",
+ "version_format": 1,
+ "titre": "B10 : biais du sommet de la population sur l'IR, rendement d'un point du barème",
+ "regles": "validation/preenregistrement/B10-sommet-ir.md ; validation/specifications/rendement-d-un-point.yaml",
+ "graines": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30
+ ],
+ "publie": {
+  "tranche_1": {
+   "foyers": 13132148.0,
+   "impot_net_euros_autre_definition": -597149896.0
+  },
+  "tranche_2": {
+   "foyers": 20930797.0,
+   "impot_net_euros_autre_definition": 12657756318.0
+  },
+  "tranche_3": {
+   "foyers": 6868031.0,
+   "impot_net_euros_autre_definition": 48857865978.0
+  },
+  "tranche_4": {
+   "foyers": 434112.0,
+   "impot_net_euros_autre_definition": 17791422895.0
+  },
+  "tranche_5": {
+   "foyers": 61476.0,
+   "impot_net_euros_autre_definition": 12541043306.0
+  },
+  "dixieme_1": {
+   "foyers": 4142656.4,
+   "parts": 6338264.292,
+   "rfr_euros": 1964861930.5200002,
+   "impot_euros": 63382642.92
+  },
+  "dixieme_2": {
+   "foyers": 4142656.4,
+   "parts": 7705340.904,
+   "rfr_euros": 38757864747.12,
+   "impot_euros": 77053409.04
+  },
+  "dixieme_3": {
+   "foyers": 4142656.4,
+   "parts": 7208222.136,
+   "rfr_euros": 68550192513.36,
+   "impot_euros": 0.0
+  },
+  "dixieme_4": {
+   "foyers": 4142656.4,
+   "parts": 6918236.187999999,
+   "rfr_euros": 87723234863.84,
+   "impot_euros": 0.0
+  },
+  "dixieme_5": {
+   "foyers": 4142656.4,
+   "parts": 7042515.88,
+   "rfr_euros": 109229421298.8,
+   "impot_euros": 422550952.8
+  },
+  "dixieme_6": {
+   "foyers": 4142656.4,
+   "parts": 6586823.676,
+   "rfr_euros": 119946059139.96,
+   "impot_euros": 1976047102.8
+  },
+  "dixieme_7": {
+   "foyers": 4142656.4,
+   "parts": 6421117.42,
+   "rfr_euros": 135549788736.2,
+   "impot_euros": 4558993368.2
+  },
+  "dixieme_8": {
+   "foyers": 4142656.4,
+   "parts": 6421117.42,
+   "rfr_euros": 159628979061.2,
+   "impot_euros": 8283241471.8
+  },
+  "dixieme_9": {
+   "foyers": 4142656.4,
+   "parts": 6421117.42,
+   "rfr_euros": 199183062368.4,
+   "impot_euros": 16117004724.2
+  },
+  "dixieme_10": {
+   "foyers": 4142656.4,
+   "parts": 6628250.24,
+   "rfr_euros": 446147523654.4,
+   "impot_euros": 66613914912.0
+  },
+  "territoire_FR1": {
+   "foyers": 7534743.0,
+   "rfr_euros": 318026363080.0,
+   "impot_euros": 32879509301.999996
+  },
+  "territoire_FRB": {
+   "foyers": 1552047.0,
+   "rfr_euros": 47263102525.0,
+   "impot_euros": 2669162421.0
+  },
+  "territoire_FRC": {
+   "foyers": 1674265.0,
+   "rfr_euros": 51887351977.0,
+   "impot_euros": 3105113305.3798933
+  },
+  "territoire_FRD": {
+   "foyers": 1997667.0,
+   "rfr_euros": 60421889478.0,
+   "impot_euros": 3409770905.0000005
+  },
+  "territoire_FRE": {
+   "foyers": 3468585.0,
+   "rfr_euros": 100561177265.0,
+   "impot_euros": 5721714142.0
+  },
+  "territoire_FRF": {
+   "foyers": 3256347.0,
+   "rfr_euros": 105146755223.0,
+   "impot_euros": 7130305697.0
+  },
+  "territoire_FRG": {
+   "foyers": 2292729.0,
+   "rfr_euros": 74020915765.0,
+   "impot_euros": 4010006587.0
+  },
+  "territoire_FRH": {
+   "foyers": 2087284.0,
+   "rfr_euros": 67192235933.0,
+   "impot_euros": 3791726860.0
+  },
+  "territoire_FRI": {
+   "foyers": 3838992.0,
+   "rfr_euros": 117187895333.0,
+   "impot_euros": 6879697609.0
+  },
+  "territoire_FRJ": {
+   "foyers": 3822314.0,
+   "rfr_euros": 111404041271.0,
+   "impot_euros": 6580656766.0
+  },
+  "territoire_FRK": {
+   "foyers": 4895214.0,
+   "rfr_euros": 169367605544.0,
+   "impot_euros": 12168330412.0
+  },
+  "territoire_FRL": {
+   "foyers": 3383531.0,
+   "rfr_euros": 110214786447.0,
+   "impot_euros": 7699893124.999999
+  },
+  "territoire_FRM": {
+   "foyers": 218066.0,
+   "rfr_euros": 6523817274.0,
+   "impot_euros": 428460836.0
+  },
+  "territoire_FRY": {
+   "foyers": 1315452.0,
+   "rfr_euros": 28682344339.0,
+   "impot_euros": 1442420968.0
+  },
+  "total": {
+   "foyers": 41337236.0,
+   "rfr_euros": 1367900281454.0,
+   "impot_euros": 97916768935.37988
+  }
+ },
+ "affichage": [
+  {
+   "id": "tranche_1.foyers",
+   "niveau": "tranche",
+   "groupe": "tranche_1",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 13103831.23,
+   "publie": 13132148.0,
+   "rapport": 0.9978437061476919,
+   "bande": [
+    0.9978436952583842,
+    0.9978437137625925
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %). Tout changement de ce paramètre, dans un sens comme dans l'autre, a donc un effet calculé environ 1,00 fois celui qu'indiquent les données publiées."
+  },
+  {
+   "id": "tranche_2.foyers",
+   "niveau": "tranche",
+   "groupe": "tranche_2",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 20885663.965,
+   "publie": 20930797.0,
+   "rapport": 0.9978437020338977,
+   "bande": [
+    0.9978436931474708,
+    0.9978437138346906
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %). Tout changement de ce paramètre, dans un sens comme dans l'autre, a donc un effet calculé environ 1,00 fois celui qu'indiquent les données publiées."
+  },
+  {
+   "id": "tranche_3.foyers",
+   "niveau": "tranche",
+   "groupe": "tranche_3",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 6853221.535,
+   "publie": 6868031.0,
+   "rapport": 0.9978437102278659,
+   "bande": [
+    0.9978436741185358,
+    0.9978437285737354
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %). Tout changement de ce paramètre, dans un sens comme dans l'autre, a donc un effet calculé environ 1,00 fois celui qu'indiquent les données publiées."
+  },
+  {
+   "id": "tranche_4.foyers",
+   "niveau": "tranche",
+   "groupe": "tranche_4",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 433175.92999999993,
+   "publie": 434112.0,
+   "rapport": 0.9978437131431519,
+   "bande": [
+    0.9978435979655021,
+    0.997843786856848
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %). Tout changement de ce paramètre, dans un sens comme dans l'autre, a donc un effet calculé environ 1,00 fois celui qu'indiquent les données publiées."
+  },
+  {
+   "id": "tranche_5.foyers",
+   "niveau": "tranche",
+   "groupe": "tranche_5",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 61343.45,
+   "publie": 61476.0,
+   "rapport": 0.9978438740321426,
+   "bande": [
+    0.9978432233717223,
+    0.9978441993623529
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %). Tout changement de ce paramètre, dans un sens comme dans l'autre, a donc un effet calculé environ 1,00 fois celui qu'indiquent les données publiées."
+  },
+  {
+   "id": "dixieme_1.foyers",
+   "niveau": "dixieme",
+   "groupe": "dixieme_1",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 4367530.164999999,
+   "publie": 4142656.4,
+   "rapport": 1.0542825045784632,
+   "bande": [
+    1.0370120985655484,
+    1.0653635252008835
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, le nombre de foyers vaut 105 % de la valeur publiée (bande de 104 à 107 %)."
+  },
+  {
+   "id": "dixieme_1.parts",
+   "niveau": "dixieme",
+   "groupe": "dixieme_1",
+   "grandeur": "parts",
+   "unite": "parts",
+   "modele": 6556453.3025,
+   "publie": 6338264.292,
+   "rapport": 1.0344240947439496,
+   "bande": [
+    1.0019741187687288,
+    1.0737181705391718
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de parts vaut 103 % de la valeur publiée (bande de 100 à 107 %)."
+  },
+  {
+   "id": "dixieme_1.rfr_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_1",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 2618497020.46,
+   "publie": 1964861930.5200002,
+   "rapport": 1.3326620969072445,
+   "bande": [
+    1.2338363572128475,
+    1.4586874430069916
+   ],
+   "classe": "injouable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 133 % de la valeur publiée (bande de 123 à 146 %)."
+  },
+  {
+   "id": "dixieme_1.impot_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_1",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 0.0,
+   "publie": 63382642.92,
+   "rapport": 0.0,
+   "bande": [
+    0.0,
+    0.0
+   ],
+   "classe": "injouable",
+   "texte": "Dans le modèle, l'impôt au barème vaut 0 % de la valeur publiée (bande de 0 à 0 %)."
+  },
+  {
+   "id": "dixieme_2.foyers",
+   "niveau": "dixieme",
+   "groupe": "dixieme_2",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 3731562.91,
+   "publie": 4142656.4,
+   "rapport": 0.9007657284828161,
+   "bande": [
+    0.8584345711123906,
+    0.9375290045778356
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, le nombre de foyers vaut 90 % de la valeur publiée (bande de 86 à 94 %)."
+  },
+  {
+   "id": "dixieme_2.parts",
+   "niveau": "dixieme",
+   "groupe": "dixieme_2",
+   "grandeur": "parts",
+   "unite": "parts",
+   "modele": 6940706.952499999,
+   "publie": 7705340.904,
+   "rapport": 0.9007657206830313,
+   "bande": [
+    0.8584345673228113,
+    0.9375290003392172
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, le nombre de parts vaut 90 % de la valeur publiée (bande de 86 à 94 %)."
+  },
+  {
+   "id": "dixieme_2.rfr_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_2",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 36349199572.255005,
+   "publie": 38757864747.12,
+   "rapport": 0.9378535120399277,
+   "bande": [
+    0.8852968605047742,
+    0.9804404223803291
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 94 % de la valeur publiée (bande de 89 à 98 %)."
+  },
+  {
+   "id": "dixieme_2.impot_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_2",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 0.0,
+   "publie": 77053409.04,
+   "rapport": 0.0,
+   "bande": [
+    0.0,
+    0.0
+   ],
+   "classe": "injouable",
+   "texte": "Dans le modèle, l'impôt au barème vaut 0 % de la valeur publiée (bande de 0 à 0 %)."
+  },
+  {
+   "id": "dixieme_3.foyers",
+   "niveau": "dixieme",
+   "groupe": "dixieme_3",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 4132323.1950000003,
+   "publie": 4142656.4,
+   "rapport": 0.9975056572396398,
+   "bande": [
+    0.9624022438839003,
+    1.042636734728953
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 96 à 104 %)."
+  },
+  {
+   "id": "dixieme_3.parts",
+   "niveau": "dixieme",
+   "groupe": "dixieme_3",
+   "grandeur": "parts",
+   "unite": "parts",
+   "modele": 7190242.369999999,
+   "publie": 7208222.136,
+   "rapport": 0.9975056587240556,
+   "bande": [
+    0.962371496967973,
+    1.0419511297369375
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de parts vaut 100 % de la valeur publiée (bande de 96 à 104 %)."
+  },
+  {
+   "id": "dixieme_3.rfr_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_3",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 68171112372.095,
+   "publie": 68550192513.36,
+   "rapport": 0.9944700353512337,
+   "bande": [
+    0.9621436698783854,
+    1.033829223827811
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 99 % de la valeur publiée (bande de 96 à 103 %)."
+  },
+  {
+   "id": "dixieme_4.foyers",
+   "niveau": "dixieme",
+   "groupe": "dixieme_4",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 4430994.459999999,
+   "publie": 4142656.4,
+   "rapport": 1.069602214656277,
+   "bande": [
+    1.0283774143083653,
+    1.0915635882811814
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, le nombre de foyers vaut 107 % de la valeur publiée (bande de 103 à 109 %)."
+  },
+  {
+   "id": "dixieme_4.parts",
+   "niveau": "dixieme",
+   "groupe": "dixieme_4",
+   "grandeur": "parts",
+   "unite": "parts",
+   "modele": 7399760.7524999995,
+   "publie": 6918236.187999999,
+   "rapport": 1.0696022152778228,
+   "bande": [
+    1.0283774155962657,
+    1.0915635893725
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, le nombre de parts vaut 107 % de la valeur publiée (bande de 103 à 109 %)."
+  },
+  {
+   "id": "dixieme_4.rfr_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_4",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 94213294039.26001,
+   "publie": 87723234863.84,
+   "rapport": 1.073983354415664,
+   "bande": [
+    1.0311965776937289,
+    1.0944861151915481
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 107 % de la valeur publiée (bande de 103 à 109 %)."
+  },
+  {
+   "id": "dixieme_5.foyers",
+   "niveau": "dixieme",
+   "groupe": "dixieme_5",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 3989213.5749999997,
+   "publie": 4142656.4,
+   "rapport": 0.9629602819582139,
+   "bande": [
+    0.9181656272530834,
+    0.9960919901539506
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 96 % de la valeur publiée (bande de 92 à 100 %)."
+  },
+  {
+   "id": "dixieme_5.parts",
+   "niveau": "dixieme",
+   "groupe": "dixieme_5",
+   "grandeur": "parts",
+   "unite": "parts",
+   "modele": 6779741.0275,
+   "publie": 7042515.88,
+   "rapport": 0.9626873610258725,
+   "bande": [
+    0.9181656254923489,
+    0.9960919877968384
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de parts vaut 96 % de la valeur publiée (bande de 92 à 100 %)."
+  },
+  {
+   "id": "dixieme_5.rfr_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_5",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 104543774941.135,
+   "publie": 109229421298.8,
+   "rapport": 0.9571027082085577,
+   "bande": [
+    0.9111838826592173,
+    0.9927967124084303
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 96 % de la valeur publiée (bande de 91 à 99 %)."
+  },
+  {
+   "id": "dixieme_5.impot_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_5",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 293053507.425,
+   "publie": 422550952.8,
+   "rapport": 0.6935341299862288,
+   "bande": [
+    0.5724940755334158,
+    0.7493555285079929
+   ],
+   "classe": "injouable",
+   "texte": "Dans le modèle, l'impôt au barème vaut 69 % de la valeur publiée (bande de 57 à 75 %)."
+  },
+  {
+   "id": "dixieme_6.foyers",
+   "niveau": "dixieme",
+   "groupe": "dixieme_6",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 3996943.56,
+   "publie": 4142656.4,
+   "rapport": 0.9648262308213638,
+   "bande": [
+    0.913766875524603,
+    1.0054699945667713
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 96 % de la valeur publiée (bande de 91 à 101 %)."
+  },
+  {
+   "id": "dixieme_6.parts",
+   "niveau": "dixieme",
+   "groupe": "dixieme_6",
+   "grandeur": "parts",
+   "unite": "parts",
+   "modele": 6359606.02,
+   "publie": 6586823.676,
+   "rapport": 0.9655042145992311,
+   "bande": [
+    0.9134850289713449,
+    1.0054962565844763
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de parts vaut 97 % de la valeur publiée (bande de 91 à 101 %)."
+  },
+  {
+   "id": "dixieme_6.rfr_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_6",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 115733002925.705,
+   "publie": 119946059139.96,
+   "rapport": 0.9648754094593557,
+   "bande": [
+    0.916462037079759,
+    1.0045363919895034
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 96 % de la valeur publiée (bande de 92 à 100 %)."
+  },
+  {
+   "id": "dixieme_6.impot_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_6",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 1799454958.5949998,
+   "publie": 1976047102.8,
+   "rapport": 0.9106336362353031,
+   "bande": [
+    0.8669223880967296,
+    0.9757011302493939
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, l'impôt au barème vaut 91 % de la valeur publiée (bande de 87 à 98 %)."
+  },
+  {
+   "id": "dixieme_7.foyers",
+   "niveau": "dixieme",
+   "groupe": "dixieme_7",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 4326869.14,
+   "publie": 4142656.4,
+   "rapport": 1.0444672988085615,
+   "bande": [
+    1.0017637190475175,
+    1.0807832254685665
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 104 % de la valeur publiée (bande de 100 à 108 %)."
+  },
+  {
+   "id": "dixieme_7.parts",
+   "niveau": "dixieme",
+   "groupe": "dixieme_7",
+   "grandeur": "parts",
+   "unite": "parts",
+   "modele": 6706647.16,
+   "publie": 6421117.42,
+   "rapport": 1.0444672977184086,
+   "bande": [
+    1.0017637166180338,
+    1.0808759333511768
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de parts vaut 104 % de la valeur publiée (bande de 100 à 108 %)."
+  },
+  {
+   "id": "dixieme_7.rfr_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_7",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 141091890671.905,
+   "publie": 135549788736.2,
+   "rapport": 1.0408860979229613,
+   "bande": [
+    1.0001170313393248,
+    1.0782196641555182
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 104 % de la valeur publiée (bande de 100 à 108 %)."
+  },
+  {
+   "id": "dixieme_7.impot_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_7",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 4614847452.5,
+   "publie": 4558993368.2,
+   "rapport": 1.012251407227217,
+   "bande": [
+    0.9641217551868078,
+    1.0507712684283612
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, l'impôt au barème vaut 101 % de la valeur publiée (bande de 96 à 105 %)."
+  },
+  {
+   "id": "dixieme_8.foyers",
+   "niveau": "dixieme",
+   "groupe": "dixieme_8",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 3610966.03,
+   "publie": 4142656.4,
+   "rapport": 0.8716547261800424,
+   "bande": [
+    0.8419197932997774,
+    0.9144266128371159
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, le nombre de foyers vaut 87 % de la valeur publiée (bande de 84 à 91 %)."
+  },
+  {
+   "id": "dixieme_8.parts",
+   "niveau": "dixieme",
+   "groupe": "dixieme_8",
+   "grandeur": "parts",
+   "unite": "parts",
+   "modele": 5596997.325,
+   "publie": 6421117.42,
+   "rapport": 0.8716547228317155,
+   "bande": [
+    0.841919785980179,
+    0.9144266086322402
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, le nombre de parts vaut 87 % de la valeur publiée (bande de 84 à 91 %)."
+  },
+  {
+   "id": "dixieme_8.rfr_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_8",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 138667594421.28998,
+   "publie": 159628979061.2,
+   "rapport": 0.8686868464411236,
+   "bande": [
+    0.8386251305914332,
+    0.9086670716614779
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 87 % de la valeur publiée (bande de 84 à 91 %)."
+  },
+  {
+   "id": "dixieme_8.impot_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_8",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 7058891928.63,
+   "publie": 8283241471.8,
+   "rapport": 0.8521895628253439,
+   "bande": [
+    0.8021328924246803,
+    0.8879932151889341
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, l'impôt au barème vaut 85 % de la valeur publiée (bande de 80 à 89 %)."
+  },
+  {
+   "id": "dixieme_9.foyers",
+   "niveau": "dixieme",
+   "groupe": "dixieme_9",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 4556427.665,
+   "publie": 4142656.4,
+   "rapport": 1.0998806623209205,
+   "bande": [
+    1.058238713691051,
+    1.135969474320873
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, le nombre de foyers vaut 110 % de la valeur publiée (bande de 106 à 114 %)."
+  },
+  {
+   "id": "dixieme_9.parts",
+   "niveau": "dixieme",
+   "groupe": "dixieme_9",
+   "grandeur": "parts",
+   "unite": "parts",
+   "modele": 7062462.8625,
+   "publie": 6421117.42,
+   "rapport": 1.0998806594787358,
+   "bande": [
+    1.0582387167279057,
+    1.1364965834871776
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, le nombre de parts vaut 110 % de la valeur publiée (bande de 106 à 114 %)."
+  },
+  {
+   "id": "dixieme_9.rfr_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_9",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 220625554748.195,
+   "publie": 199183062368.4,
+   "rapport": 1.1076521875144982,
+   "bande": [
+    1.06906834857086,
+    1.1510258664426452
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 111 % de la valeur publiée (bande de 107 à 115 %)."
+  },
+  {
+   "id": "dixieme_9.impot_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_9",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 18565079403.530003,
+   "publie": 16117004724.2,
+   "rapport": 1.1518938984769402,
+   "bande": [
+    1.1027859130799644,
+    1.199427103480702
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, l'impôt au barème vaut 115 % de la valeur publiée (bande de 110 à 120 %)."
+  },
+  {
+   "id": "dixieme_10.foyers",
+   "niveau": "dixieme",
+   "groupe": "dixieme_10",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 4283990.6049999995,
+   "publie": 4142656.4,
+   "rapport": 1.0341168060667545,
+   "bande": [
+    0.9917208702126491,
+    1.0630305248101193
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 103 % de la valeur publiée (bande de 99 à 106 %)."
+  },
+  {
+   "id": "dixieme_10.parts",
+   "niveau": "dixieme",
+   "groupe": "dixieme_10",
+   "grandeur": "parts",
+   "unite": "parts",
+   "modele": 6854384.9825,
+   "publie": 6628250.24,
+   "rapport": 1.0341168082543606,
+   "bande": [
+    0.9917208596517924,
+    1.0624402923870295
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de parts vaut 103 % de la valeur publiée (bande de 99 à 106 %)."
+  },
+  {
+   "id": "dixieme_10.rfr_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_10",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 448276564877.31,
+   "publie": 446147523654.4,
+   "rapport": 1.0047720565732854,
+   "bande": [
+    0.9798974554190074,
+    1.0177458370245778
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 100 % de la valeur publiée (bande de 98 à 102 %)."
+  },
+  {
+   "id": "dixieme_10.impot_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_10",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 63133299755.41499,
+   "publie": 66613914912.0,
+   "rapport": 0.9477494280109036,
+   "bande": [
+    0.9280162548790808,
+    0.9648726343683567
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, l'impôt au barème vaut 95 % de la valeur publiée (bande de 93 à 96 %)."
+  },
+  {
+   "id": "territoire_FR1.foyers",
+   "niveau": "territoire",
+   "groupe": "territoire_FR1",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 7534743.040000001,
+   "publie": 7534743.0,
+   "rapport": 1.0000000053087412,
+   "bande": [
+    0.9999999891170808,
+    1.0000000226948682
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FR1.rfr_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FR1",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 318026952255.215,
+   "publie": 318026363080.0,
+   "rapport": 1.000001852598663,
+   "bande": [
+    0.9999997332915573,
+    1.0000037244579396
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FR1.impot_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FR1",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 27814754821.34,
+   "publie": 32879509301.999996,
+   "rapport": 0.845960156091748,
+   "bande": [
+    0.8259299773489973,
+    0.8715037656867647
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, l'impôt au barème vaut 85 % de la valeur publiée (bande de 83 à 87 %)."
+  },
+  {
+   "id": "territoire_FRB.foyers",
+   "niveau": "territoire",
+   "groupe": "territoire_FRB",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 1552046.995,
+   "publie": 1552047.0,
+   "rapport": 0.9999999967784481,
+   "bande": [
+    0.9999999742275846,
+    1.0000000257724153
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRB.rfr_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRB",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 47263102584.455,
+   "publie": 47263102525.0,
+   "rapport": 1.0000000012579582,
+   "bande": [
+    0.9999999419583807,
+    1.0000000660321653
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRB.impot_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRB",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 3024673847.5549994,
+   "publie": 2669162421.0,
+   "rapport": 1.1331921293953358,
+   "bande": [
+    1.068690829590771,
+    1.232890225267037
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, l'impôt au barème vaut 113 % de la valeur publiée (bande de 107 à 123 %)."
+  },
+  {
+   "id": "territoire_FRC.foyers",
+   "niveau": "territoire",
+   "groupe": "territoire_FRC",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 1674265.02,
+   "publie": 1674265.0,
+   "rapport": 1.0000000119455403,
+   "bande": [
+    0.9999999695388724,
+    1.000000036433898
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRC.rfr_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRC",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 51887352572.420006,
+   "publie": 51887351977.0,
+   "rapport": 1.0000000114752436,
+   "bande": [
+    0.9999998631246011,
+    1.000000128630403
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRC.impot_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRC",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 3305206153.41,
+   "publie": 3105113305.3798933,
+   "rapport": 1.0644397895830169,
+   "bande": [
+    0.9964762508176638,
+    1.1335744574094897
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, l'impôt au barème vaut 106 % de la valeur publiée (bande de 100 à 113 %)."
+  },
+  {
+   "id": "territoire_FRD.foyers",
+   "niveau": "territoire",
+   "groupe": "territoire_FRD",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 1997667.01,
+   "publie": 1997667.0,
+   "rapport": 1.0000000050058393,
+   "bande": [
+    0.9999999844818982,
+    1.0000000255297805
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRD.rfr_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRD",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 60421890071.22001,
+   "publie": 60421889478.0,
+   "rapport": 1.000000009817965,
+   "bande": [
+    0.9999999290632248,
+    1.0000001267938172
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRD.impot_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRD",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 3783511514.1,
+   "publie": 3409770905.0000005,
+   "rapport": 1.1096087155157421,
+   "bande": [
+    1.0263021192261008,
+    1.157285662807308
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, l'impôt au barème vaut 111 % de la valeur publiée (bande de 103 à 116 %)."
+  },
+  {
+   "id": "territoire_FRE.foyers",
+   "niveau": "territoire",
+   "groupe": "territoire_FRE",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 3468585.0,
+   "publie": 3468585.0,
+   "rapport": 1.0,
+   "bande": [
+    0.9999999852965978,
+    1.000000017586422
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRE.rfr_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRE",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 100561156395.105,
+   "publie": 100561177265.0,
+   "rapport": 0.9999997924656854,
+   "bande": [
+    0.9999989795204591,
+    1.0000006284561171
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRE.impot_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRE",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 6053130281.575,
+   "publie": 5721714142.0,
+   "rapport": 1.0579225265977994,
+   "bande": [
+    1.0213306039199186,
+    1.1226162291457586
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, l'impôt au barème vaut 106 % de la valeur publiée (bande de 102 à 112 %)."
+  },
+  {
+   "id": "territoire_FRF.foyers",
+   "niveau": "territoire",
+   "groupe": "territoire_FRF",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 3256347.0,
+   "publie": 3256347.0,
+   "rapport": 1.0,
+   "bande": [
+    0.9999999812673528,
+    1.0000000251815915
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRF.rfr_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRF",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 105146763061.78,
+   "publie": 105146755223.0,
+   "rapport": 1.0000000745508504,
+   "bande": [
+    0.9999992046021028,
+    1.00000081574581
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRF.impot_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRF",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 6937394912.34,
+   "publie": 7130305697.0,
+   "rapport": 0.9729449489464154,
+   "bande": [
+    0.9467597275957297,
+    1.010123139786611
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, l'impôt au barème vaut 97 % de la valeur publiée (bande de 95 à 101 %)."
+  },
+  {
+   "id": "territoire_FRG.foyers",
+   "niveau": "territoire",
+   "groupe": "territoire_FRG",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 2292728.99,
+   "publie": 2292729.0,
+   "rapport": 0.9999999956383856,
+   "bande": [
+    0.9999999651070841,
+    1.0000000266058484
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRG.rfr_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRG",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 74020903928.025,
+   "publie": 74020915765.0,
+   "rapport": 0.9999998400860772,
+   "bande": [
+    0.9999985131377009,
+    1.0000007802477773
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRG.impot_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRG",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 4562482438.1,
+   "publie": 4010006587.0,
+   "rapport": 1.1377743001448093,
+   "bande": [
+    1.0803888750681996,
+    1.2145653432461558
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, l'impôt au barème vaut 114 % de la valeur publiée (bande de 108 à 121 %)."
+  },
+  {
+   "id": "territoire_FRH.foyers",
+   "niveau": "territoire",
+   "groupe": "territoire_FRH",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 2087284.0,
+   "publie": 2087284.0,
+   "rapport": 1.0,
+   "bande": [
+    0.9999999712545106,
+    1.0000000340154958
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRH.rfr_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRH",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 67192238238.545,
+   "publie": 67192235933.0,
+   "rapport": 1.0000000343126698,
+   "bande": [
+    0.9999998546710663,
+    1.0000001835282277
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRH.impot_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRH",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 4279223402.2349997,
+   "publie": 3791726860.0,
+   "rapport": 1.128568475587664,
+   "bande": [
+    1.0637370423419688,
+    1.2083241211243259
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, l'impôt au barème vaut 113 % de la valeur publiée (bande de 106 à 121 %)."
+  },
+  {
+   "id": "territoire_FRI.foyers",
+   "niveau": "territoire",
+   "groupe": "territoire_FRI",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 3838992.01,
+   "publie": 3838992.0,
+   "rapport": 1.0000000026048503,
+   "bande": [
+    0.999999981766047,
+    1.0000000158895876
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRI.rfr_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRI",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 117187881351.435,
+   "publie": 117187895333.0,
+   "rapport": 0.9999998806910478,
+   "bande": [
+    0.9999992329174892,
+    1.0000007117247627
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRI.impot_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRI",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 7203148400.545,
+   "publie": 6879697609.0,
+   "rapport": 1.0470152628688014,
+   "bande": [
+    0.9869621918266205,
+    1.0885475888366187
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, l'impôt au barème vaut 105 % de la valeur publiée (bande de 99 à 109 %)."
+  },
+  {
+   "id": "territoire_FRJ.foyers",
+   "niveau": "territoire",
+   "groupe": "territoire_FRJ",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 3822313.99,
+   "publie": 3822314.0,
+   "rapport": 0.9999999973837836,
+   "bande": [
+    0.9999999790702699,
+    1.0000000185751354
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRJ.rfr_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRJ",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 111404057872.3,
+   "publie": 111404041271.0,
+   "rapport": 1.000000149018831,
+   "bande": [
+    0.9999991401287072,
+    1.0000009519351793
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRJ.impot_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRJ",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 6884829631.344999,
+   "publie": 6580656766.0,
+   "rapport": 1.0462222656736264,
+   "bande": [
+    0.9877712541806195,
+    1.0939399534526641
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, l'impôt au barème vaut 105 % de la valeur publiée (bande de 99 à 109 %)."
+  },
+  {
+   "id": "territoire_FRK.foyers",
+   "niveau": "territoire",
+   "groupe": "territoire_FRK",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 4895214.025,
+   "publie": 4895214.0,
+   "rapport": 1.000000005107029,
+   "bande": [
+    0.999999987334568,
+    1.0000000185895856
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRK.rfr_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRK",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 169367598201.95,
+   "publie": 169367605544.0,
+   "rapport": 0.9999999566502109,
+   "bande": [
+    0.9999990809718158,
+    1.000000690109721
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRK.impot_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRK",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 12183146266.310001,
+   "publie": 12168330412.0,
+   "rapport": 1.0012175749513992,
+   "bande": [
+    0.9650571439739437,
+    1.0298441372120262
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, l'impôt au barème vaut 100 % de la valeur publiée (bande de 97 à 103 %)."
+  },
+  {
+   "id": "territoire_FRL.foyers",
+   "niveau": "territoire",
+   "groupe": "territoire_FRL",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 3383530.9850000003,
+   "publie": 3383531.0,
+   "rapport": 0.9999999955667616,
+   "bande": [
+    0.9999999734005689,
+    1.0000000150730108
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRL.rfr_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRL",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 110214775517.71,
+   "publie": 110214786447.0,
+   "rapport": 0.9999999008364453,
+   "bande": [
+    0.9999985484720865,
+    1.0000016577392916
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRL.impot_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRL",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 7287962181.774999,
+   "publie": 7699893124.999999,
+   "rapport": 0.946501732356837,
+   "bande": [
+    0.907991698154382,
+    1.0143981515591494
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, l'impôt au barème vaut 95 % de la valeur publiée (bande de 91 à 101 %)."
+  },
+  {
+   "id": "territoire_FRM.foyers",
+   "niveau": "territoire",
+   "groupe": "territoire_FRM",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 218066.00999999998,
+   "publie": 218066.0,
+   "rapport": 1.000000045857676,
+   "bande": [
+    0.9999998624269717,
+    1.0000001834307044
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRM.rfr_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRM",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 6523817474.434999,
+   "publie": 6523817274.0,
+   "rapport": 1.0000000307235766,
+   "bande": [
+    0.9999996588699672,
+    1.0000003837264129
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRM.impot_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRM",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 461895963.92499995,
+   "publie": 428460836.0,
+   "rapport": 1.0780354354837693,
+   "bande": [
+    0.9622118461837667,
+    1.1926623031188783
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, l'impôt au barème vaut 108 % de la valeur publiée (bande de 96 à 119 %)."
+  },
+  {
+   "id": "territoire_FRY.foyers",
+   "niveau": "territoire",
+   "groupe": "territoire_FRY",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 1315451.99,
+   "publie": 1315452.0,
+   "rapport": 0.9999999923980503,
+   "bande": [
+    0.9999999695922009,
+    1.000000031167994
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRY.rfr_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRY",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 28682343933.47,
+   "publie": 28682344339.0,
+   "rapport": 0.999999985861337,
+   "bande": [
+    0.9999999122724778,
+    1.0000000987278783
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRY.impot_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRY",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 1382496254.9150002,
+   "publie": 1442420968.0,
+   "rapport": 0.9584554617449239,
+   "bande": [
+    0.8954040391258372,
+    1.0671210144069398
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, l'impôt au barème vaut 96 % de la valeur publiée (bande de 90 à 107 %)."
+  },
+  {
+   "id": "total.foyers",
+   "niveau": "total",
+   "groupe": "total",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 41337236.11,
+   "publie": 41337236.0,
+   "rapport": 1.000000002661039,
+   "bande": [
+    0.9999999936860801,
+    1.000000009241063
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "total.rfr_euros",
+   "niveau": "total",
+   "groupe": "total",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 1367900754076.555,
+   "publie": 1367900281454.0,
+   "rapport": 1.0000003455095092,
+   "bande": [
+    0.9999999739631811,
+    1.0000008586602311
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "total.impot_euros",
+   "niveau": "total",
+   "groupe": "total",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 95337386020.59,
+   "publie": 97916768935.37988,
+   "rapport": 0.9736573934900553,
+   "bande": [
+    0.9698567533652919,
+    0.977981803391269
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, l'impôt au barème vaut 97 % de la valeur publiée (bande de 97 à 98 %)."
+  }
+ ],
+ "controles_rendement": {
+  "RDT-IR-T5": {
+   "id": "RDT-IR-T5",
+   "statut": "evaluable",
+   "fourchette_2024": [
+    99.0,
+    189.0
+   ],
+   "plus": {
+    "n": 30,
+    "mediane": 69.117209095,
+    "q10": 55.934229722999994,
+    "q90": 74.706892967,
+    "minimum": 49.92712161,
+    "maximum": 86.82039381,
+    "basse": 99.0,
+    "haute": 189.0,
+    "mediane_dans_fourchette": false,
+    "intervalle_recoupe": false,
+    "verdict": "échec"
+   },
+   "moins_valeur_absolue": {
+    "n": 30,
+    "mediane": 69.11989492,
+    "q10": 55.94035439899999,
+    "q90": 74.712606165,
+    "minimum": 49.898922389999996,
+    "maximum": 86.83156659000001,
+    "basse": 99.0,
+    "haute": 189.0,
+    "mediane_dans_fourchette": false,
+    "intervalle_recoupe": false,
+    "verdict": "échec"
+   },
+   "asymetrie": 3.885823591464584e-05,
+   "asymetrie_max": 0.02,
+   "verdict": "échec"
+  },
+  "RDT-IR-T2": {
+   "id": "RDT-IR-T2",
+   "statut": "ordre_de_grandeur",
+   "fourchette_2024": [
+    1.17,
+    3.067819012800001
+   ],
+   "plus": {
+    "n": 30,
+    "mediane": 4.450104656684999,
+    "q10": 4.424988874644,
+    "q90": 4.487408726658,
+    "minimum": 4.41296536588,
+    "maximum": 4.49140125525,
+    "basse": 1.17,
+    "haute": 3.067819012800001,
+    "mediane_dans_fourchette": false,
+    "intervalle_recoupe": false,
+    "verdict": "échec"
+   },
+   "moins_valeur_absolue": {
+    "n": 30,
+    "mediane": 4.453775376885,
+    "q10": 4.420526013057,
+    "q90": 4.491565037977,
+    "minimum": 4.40890654811,
+    "maximum": 4.507852139430001,
+    "basse": 1.17,
+    "haute": 3.067819012800001,
+    "mediane_dans_fourchette": false,
+    "intervalle_recoupe": false,
+    "verdict": "échec"
+   },
+   "asymetrie": 0.0008245214863994112,
+   "asymetrie_max": 0.1,
+   "verdict": "échec"
+  }
+ },
+ "groupes": {
+  "tranche_1": {
+   "foyers": {
+    "mediane": 13103831.23,
+    "q10": 13103831.087,
+    "q90": 13103831.330000002
+   },
+   "parts": {
+    "mediane": 22251662.917499997,
+    "q10": 21981373.6525,
+    "q90": 22485934.242000002
+   },
+   "rfr_euros": {
+    "mediane": 146930334111.035,
+    "q10": 143625930753.952,
+    "q90": 149625638717.66602
+   },
+   "impot_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t1_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t2_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t2_-_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t3_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t3_-_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t4_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t4_-_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t5_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t5_-_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   }
+  },
+  "tranche_2": {
+   "foyers": {
+    "mediane": 20885663.965,
+    "q10": 20885663.779000003,
+    "q90": 20885664.212
+   },
+   "parts": {
+    "mediane": 33809236.0975,
+    "q10": 33687354.259,
+    "q90": 34025844.885
+   },
+   "rfr_euros": {
+    "mediane": 652147274036.615,
+    "q10": 646816758499.728,
+    "q90": 660190718371.742
+   },
+   "impot_euros": {
+    "mediane": 19116444315.864998,
+    "q10": 18364520897.15,
+    "q90": 19947965925.243
+   },
+   "rendement_t1_+_euros": {
+    "mediane": 3615972671.6150002,
+    "q10": 3559329085.0889997,
+    "q90": 3651750597.7730002
+   },
+   "rendement_t2_+_euros": {
+    "mediane": 2714991605.4249997,
+    "q10": 2696754717.839,
+    "q90": 2751665134.6610003
+   },
+   "rendement_t2_-_euros": {
+    "mediane": -2712159863.56,
+    "q10": -2745003286.551,
+    "q90": -2676295497.0509996
+   },
+   "rendement_t3_+_euros": {
+    "mediane": 180935730.545,
+    "q10": 151686947.383,
+    "q90": 216404663.5
+   },
+   "rendement_t3_-_euros": {
+    "mediane": -172889941.01,
+    "q10": -212611993.921,
+    "q90": -141528778.91399997
+   },
+   "rendement_t4_+_euros": {
+    "mediane": 125013.195,
+    "q10": 0.0,
+    "q90": 2154783.2430000007
+   },
+   "rendement_t4_-_euros": {
+    "mediane": -125013.195,
+    "q10": -2168491.224,
+    "q90": 0.0
+   },
+   "rendement_t5_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t5_-_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   }
+  },
+  "tranche_3": {
+   "foyers": {
+    "mediane": 6853221.535,
+    "q10": 6853221.287000001,
+    "q90": 6853221.661
+   },
+   "parts": {
+    "mediane": 10590282.4125,
+    "q10": 10391434.617,
+    "q90": 10723562.043
+   },
+   "rfr_euros": {
+    "mediane": 446975141353.45996,
+    "q10": 438028835302.225,
+    "q90": 455694255145.647
+   },
+   "impot_euros": {
+    "mediane": 54508097159.149994,
+    "q10": 53274625598.282005,
+    "q90": 55461466336.224
+   },
+   "rendement_t1_+_euros": {
+    "mediane": 1051415083.915,
+    "q10": 1042211315.1850001,
+    "q90": 1065453965.601
+   },
+   "rendement_t2_+_euros": {
+    "mediane": 1629220111.4,
+    "q10": 1615129858.83,
+    "q90": 1650843544.7230003
+   },
+   "rendement_t2_-_euros": {
+    "mediane": -1641052077.8049998,
+    "q10": -1660831440.697,
+    "q90": -1624908950.8899999
+   },
+   "rendement_t3_+_euros": {
+    "mediane": 1317002297.96,
+    "q10": 1261507207.4919999,
+    "q90": 1374628578.241
+   },
+   "rendement_t3_-_euros": {
+    "mediane": -1316660620.7400002,
+    "q10": -1374104333.0779998,
+    "q90": -1260934455.872
+   },
+   "rendement_t4_+_euros": {
+    "mediane": 50880741.885000005,
+    "q10": 38568683.723000005,
+    "q90": 65432972.627000004
+   },
+   "rendement_t4_-_euros": {
+    "mediane": -50909831.57,
+    "q10": -65448006.13899999,
+    "q90": -38538194.191999994
+   },
+   "rendement_t5_+_euros": {
+    "mediane": 186375.655,
+    "q10": 0.0,
+    "q90": 1881441.5190000003
+   },
+   "rendement_t5_-_euros": {
+    "mediane": -183093.75,
+    "q10": -1880104.618,
+    "q90": 0.0
+   }
+  },
+  "tranche_4": {
+   "foyers": {
+    "mediane": 433175.92999999993,
+    "q10": 433175.88000000006,
+    "q90": 433175.962
+   },
+   "parts": {
+    "mediane": 559496.1200000001,
+    "q10": 529170.076,
+    "q90": 585553.1884999999
+   },
+   "rfr_euros": {
+    "mediane": 80142065339.405,
+    "q10": 76192818946.04602,
+    "q90": 88061675000.82199
+   },
+   "impot_euros": {
+    "mediane": 15212701068.575,
+    "q10": 14370135136.935,
+    "q90": 16118376464.729
+   },
+   "rendement_t1_+_euros": {
+    "mediane": 58354665.17,
+    "q10": 56591257.54000001,
+    "q90": 60742596.105000004
+   },
+   "rendement_t2_+_euros": {
+    "mediane": 90430584.13000001,
+    "q10": 87699113.042,
+    "q90": 94146862.572
+   },
+   "rendement_t2_-_euros": {
+    "mediane": -90437744.945,
+    "q10": -94144668.808,
+    "q90": -87662332.052
+   },
+   "rendement_t3_+_euros": {
+    "mediane": 276666224.76,
+    "q10": 268255176.46699998,
+    "q90": 287990484.66
+   },
+   "rendement_t3_-_euros": {
+    "mediane": -276662767.0,
+    "q10": -288002981.218,
+    "q90": -268242469.12599996
+   },
+   "rendement_t4_+_euros": {
+    "mediane": 135783350.34,
+    "q10": 122928441.12799999,
+    "q90": 149578104.223
+   },
+   "rendement_t4_-_euros": {
+    "mediane": -135792050.575,
+    "q10": -149557275.849,
+    "q90": -122910749.039
+   },
+   "rendement_t5_+_euros": {
+    "mediane": 10468955.175,
+    "q10": 6461772.041,
+    "q90": 16514786.089000003
+   },
+   "rendement_t5_-_euros": {
+    "mediane": -10470464.629999999,
+    "q10": -16509323.282,
+    "q90": -6462451.658999998
+   }
+  },
+  "tranche_5": {
+   "foyers": {
+    "mediane": 61343.45,
+    "q10": 61343.409999999996,
+    "q90": 61343.47000000001
+   },
+   "parts": {
+    "mediane": 76174.11249999999,
+    "q10": 72137.147,
+    "q90": 78802.525
+   },
+   "rfr_euros": {
+    "mediane": 39939851785.515,
+    "q10": 34849249588.906,
+    "q90": 43734988161.484
+   },
+   "impot_euros": {
+    "mediane": 6611754625.92,
+    "q10": 5971175283.271001,
+    "q90": 7075399343.627
+   },
+   "rendement_t1_+_euros": {
+    "mediane": 8155495.31,
+    "q10": 7818655.315,
+    "q90": 8445704.939000001
+   },
+   "rendement_t2_+_euros": {
+    "mediane": 12634534.485000001,
+    "q10": 12115064.558,
+    "q90": 13085008.487
+   },
+   "rendement_t2_-_euros": {
+    "mediane": -12629342.06,
+    "q10": -13081766.996000001,
+    "q90": -12115042.067000002
+   },
+   "rendement_t3_+_euros": {
+    "mediane": 38656008.815,
+    "q10": 37057760.163,
+    "q90": 40027329.706
+   },
+   "rendement_t3_-_euros": {
+    "mediane": -38651748.95999999,
+    "q10": -40027182.179,
+    "q90": -37062272.36100001
+   },
+   "rendement_t4_+_euros": {
+    "mediane": 68418296.5,
+    "q10": 65590690.6,
+    "q90": 70850209.99099998
+   },
+   "rendement_t4_-_euros": {
+    "mediane": -68412498.91,
+    "q10": -70845377.061,
+    "q90": -65594272.28399999
+   },
+   "rendement_t5_+_euros": {
+    "mediane": 56847632.55500001,
+    "q10": 45694553.235999994,
+    "q90": 64030070.596000016
+   },
+   "rendement_t5_-_euros": {
+    "mediane": -56840437.58499999,
+    "q10": -64051384.85,
+    "q90": -45697356.67099999
+   }
+  },
+  "dixieme_1": {
+   "foyers": {
+    "mediane": 4367530.164999999,
+    "q10": 4295984.807,
+    "q90": 4413435.026000001
+   },
+   "parts": {
+    "mediane": 6556453.3025,
+    "q10": 6350776.7785,
+    "q90": 6805509.54
+   },
+   "rfr_euros": {
+    "mediane": 2618497020.46,
+    "q10": 2424318086.7790003,
+    "q90": 2866119425.2920003
+   },
+   "impot_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t1_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t2_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t2_-_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t3_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t3_-_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t4_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t4_-_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t5_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t5_-_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   }
+  },
+  "dixieme_2": {
+   "foyers": {
+    "mediane": 3731562.91,
+    "q10": 3556199.47,
+    "q90": 3883860.531
+   },
+   "parts": {
+    "mediane": 6940706.952499999,
+    "q10": 6614530.984999999,
+    "q90": 7223980.555
+   },
+   "rfr_euros": {
+    "mediane": 36349199572.255005,
+    "q10": 34312215980.494003,
+    "q90": 37999777283.226006
+   },
+   "impot_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t1_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t2_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t2_-_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t3_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t3_-_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t4_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t4_-_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t5_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t5_-_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   }
+  },
+  "dixieme_3": {
+   "foyers": {
+    "mediane": 4132323.1950000003,
+    "q10": 3986901.815,
+    "q90": 4319285.742
+   },
+   "parts": {
+    "mediane": 7190242.369999999,
+    "q10": 6936987.5275,
+    "q90": 7510615.198000001
+   },
+   "rfr_euros": {
+    "mediane": 68171112372.095,
+    "q10": 65955133795.674,
+    "q90": 70869192319.334
+   },
+   "impot_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t1_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t2_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t2_-_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t3_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t3_-_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t4_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t4_-_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t5_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t5_-_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   }
+  },
+  "dixieme_4": {
+   "foyers": {
+    "mediane": 4430994.459999999,
+    "q10": 4260214.277,
+    "q90": 4521972.885000001
+   },
+   "parts": {
+    "mediane": 7399760.7524999995,
+    "q10": 7114557.8515,
+    "q90": 7551694.725500001
+   },
+   "rfr_euros": {
+    "mediane": 94213294039.26001,
+    "q10": 90459899575.815,
+    "q90": 96011862538.16
+   },
+   "impot_euros": {
+    "mediane": 1887732.35,
+    "q10": 113262.62899999999,
+    "q90": 3773950.683
+   },
+   "rendement_t1_+_euros": {
+    "mediane": 24094910.545,
+    "q10": 15976796.505000003,
+    "q90": 30866240.339999996
+   },
+   "rendement_t2_+_euros": {
+    "mediane": 1364649.4449999998,
+    "q10": 490820.00800000003,
+    "q90": 2366543.205
+   },
+   "rendement_t2_-_euros": {
+    "mediane": -1038799.8749999999,
+    "q10": -1813083.9389999998,
+    "q90": -113262.62899999997
+   },
+   "rendement_t3_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t3_-_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t4_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t4_-_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t5_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t5_-_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   }
+  },
+  "dixieme_5": {
+   "foyers": {
+    "mediane": 3989213.5749999997,
+    "q10": 3803644.712,
+    "q90": 4126466.858
+   },
+   "parts": {
+    "mediane": 6779741.0275,
+    "q10": 6466195.998,
+    "q90": 7014993.642
+   },
+   "rfr_euros": {
+    "mediane": 104543774941.135,
+    "q10": 99528088199.66,
+    "q90": 108442610363.72401
+   },
+   "impot_euros": {
+    "mediane": 293053507.425,
+    "q10": 241907917.08900002,
+    "q90": 316640892.557
+   },
+   "rendement_t1_+_euros": {
+    "mediane": 488071381.805,
+    "q10": 453913677.104,
+    "q90": 544644988.201
+   },
+   "rendement_t2_+_euros": {
+    "mediane": 134667296.785,
+    "q10": 114836519.144,
+    "q90": 151116368.43800002
+   },
+   "rendement_t2_-_euros": {
+    "mediane": -102964107.555,
+    "q10": -111820615.789,
+    "q90": -88697147.097
+   },
+   "rendement_t3_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t3_-_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t4_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t4_-_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t5_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t5_-_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   }
+  },
+  "dixieme_6": {
+   "foyers": {
+    "mediane": 3996943.56,
+    "q10": 3785422.195,
+    "q90": 4165316.7080000006
+   },
+   "parts": {
+    "mediane": 6359606.02,
+    "q10": 6016964.8165,
+    "q90": 6623026.549
+   },
+   "rfr_euros": {
+    "mediane": 115733002925.705,
+    "q10": 109926009699.097,
+    "q90": 120490181481.815
+   },
+   "impot_euros": {
+    "mediane": 1799454958.5949998,
+    "q10": 1713079473.3509998,
+    "q90": 1928031391.6280003
+   },
+   "rendement_t1_+_euros": {
+    "mediane": 980926369.175,
+    "q10": 931685183.376,
+    "q90": 1027032290.5020001
+   },
+   "rendement_t2_+_euros": {
+    "mediane": 521700737.27,
+    "q10": 493400203.03400004,
+    "q90": 543233056.5109999
+   },
+   "rendement_t2_-_euros": {
+    "mediane": -488759374.73,
+    "q10": -511587500.08100003,
+    "q90": -459523778.81899995
+   },
+   "rendement_t3_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 3876254.2680000025
+   },
+   "rendement_t3_-_euros": {
+    "mediane": 0.0,
+    "q10": -2377815.5069999998,
+    "q90": 0.0
+   },
+   "rendement_t4_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t4_-_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t5_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t5_-_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   }
+  },
+  "dixieme_7": {
+   "foyers": {
+    "mediane": 4326869.14,
+    "q10": 4149962.882,
+    "q90": 4477313.546
+   },
+   "parts": {
+    "mediane": 6706647.16,
+    "q10": 6432442.4514999995,
+    "q90": 6940431.2845
+   },
+   "rfr_euros": {
+    "mediane": 141091890671.905,
+    "q10": 135565652309.521,
+    "q90": 146152447687.497
+   },
+   "impot_euros": {
+    "mediane": 4614847452.5,
+    "q10": 4395424688.034,
+    "q90": 4790459244.26
+   },
+   "rendement_t1_+_euros": {
+    "mediane": 1050627125.5699999,
+    "q10": 998942048.0380001,
+    "q90": 1085999714.5119998
+   },
+   "rendement_t2_+_euros": {
+    "mediane": 811567223.6499999,
+    "q10": 775480907.194,
+    "q90": 840986390.21
+   },
+   "rendement_t2_-_euros": {
+    "mediane": -821491537.04,
+    "q10": -848277142.993,
+    "q90": -783278238.076
+   },
+   "rendement_t3_+_euros": {
+    "mediane": 12528979.825,
+    "q10": 7818316.347000001,
+    "q90": 17498504.175000004
+   },
+   "rendement_t3_-_euros": {
+    "mediane": -9841592.93,
+    "q10": -14979661.786999999,
+    "q90": -5026811.749
+   },
+   "rendement_t4_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t4_-_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t5_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t5_-_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   }
+  },
+  "dixieme_8": {
+   "foyers": {
+    "mediane": 3610966.03,
+    "q10": 3487784.42,
+    "q90": 3788155.2600000002
+   },
+   "parts": {
+    "mediane": 5596997.325,
+    "q10": 5406065.804,
+    "q90": 5871640.626
+   },
+   "rfr_euros": {
+    "mediane": 138667594421.28998,
+    "q10": 133868873411.376,
+    "q90": 145049596955.852
+   },
+   "impot_euros": {
+    "mediane": 7058891928.63,
+    "q10": 6644260440.427,
+    "q90": 7355462226.7300005
+   },
+   "rendement_t1_+_euros": {
+    "mediane": 779289204.23,
+    "q10": 746203460.2629999,
+    "q90": 822690233.7270001
+   },
+   "rendement_t2_+_euros": {
+    "mediane": 858204921.155,
+    "q10": 823902015.2459999,
+    "q90": 894506368.3369999
+   },
+   "rendement_t2_-_euros": {
+    "mediane": -883529066.25,
+    "q10": -923877569.8939999,
+    "q90": -847723019.0630001
+   },
+   "rendement_t3_+_euros": {
+    "mediane": 62077069.335,
+    "q10": 49775781.926,
+    "q90": 76269910.671
+   },
+   "rendement_t3_-_euros": {
+    "mediane": -59792226.08499999,
+    "q10": -73197163.017,
+    "q90": -48448438.736999996
+   },
+   "rendement_t4_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 117660.63600000012
+   },
+   "rendement_t4_-_euros": {
+    "mediane": 0.0,
+    "q10": -117660.63599999997,
+    "q90": 0.0
+   },
+   "rendement_t5_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t5_-_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   }
+  },
+  "dixieme_9": {
+   "foyers": {
+    "mediane": 4556427.665,
+    "q10": 4383919.38,
+    "q90": 4705931.213
+   },
+   "parts": {
+    "mediane": 7062462.8625,
+    "q10": 6795075.0585,
+    "q90": 7297578.01
+   },
+   "rfr_euros": {
+    "mediane": 220625554748.195,
+    "q10": 212940307549.472,
+    "q90": 229264856943.28702
+   },
+   "impot_euros": {
+    "mediane": 18565079403.530003,
+    "q10": 17773605770.891,
+    "q90": 19331172293.131996
+   },
+   "rendement_t1_+_euros": {
+    "mediane": 741623171.6800001,
+    "q10": 712270019.8959999,
+    "q90": 770840631.0189999
+   },
+   "rendement_t2_+_euros": {
+    "mediane": 1108985075.015,
+    "q10": 1063374677.0770001,
+    "q90": 1153030116.0500002
+   },
+   "rendement_t2_-_euros": {
+    "mediane": -1141885551.2800002,
+    "q10": -1183295722.446,
+    "q90": -1098169479.616
+   },
+   "rendement_t3_+_euros": {
+    "mediane": 328187907.40000004,
+    "q10": 297330509.192,
+    "q90": 351903623.19500005
+   },
+   "rendement_t3_-_euros": {
+    "mediane": -326950028.22,
+    "q10": -350961360.6510001,
+    "q90": -297148306.59999996
+   },
+   "rendement_t4_+_euros": {
+    "mediane": 265938.62,
+    "q10": 0.0,
+    "q90": 9897074.176
+   },
+   "rendement_t4_-_euros": {
+    "mediane": -265938.62,
+    "q10": -9895539.783999998,
+    "q90": 0.0
+   },
+   "rendement_t5_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   },
+   "rendement_t5_-_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 0.0
+   }
+  },
+  "dixieme_10": {
+   "foyers": {
+    "mediane": 4283990.6049999995,
+    "q10": 4108358.81,
+    "q90": 4403770.2069999995
+   },
+   "parts": {
+    "mediane": 6854384.9825,
+    "q10": 6573374.026,
+    "q90": 7042120.123
+   },
+   "rfr_euros": {
+    "mediane": 448276564877.31,
+    "q10": 437178823170.438,
+    "q90": 454064784898.09
+   },
+   "impot_euros": {
+    "mediane": 63133299755.41499,
+    "q10": 61818795839.467995,
+    "q90": 64273943566.730995
+   },
+   "rendement_t1_+_euros": {
+    "mediane": 663288907.74,
+    "q10": 632402726.6110001,
+    "q90": 676420437.064
+   },
+   "rendement_t2_+_euros": {
+    "mediane": 1027304516.3899999,
+    "q10": 979533869.96,
+    "q90": 1047719988.2080001
+   },
+   "rendement_t2_-_euros": {
+    "mediane": -1026948157.5350001,
+    "q10": -1047178225.451,
+    "q90": -979235859.966
+   },
+   "rendement_t3_+_euros": {
+    "mediane": 1406784064.96,
+    "q10": 1368521511.709,
+    "q90": 1452470075.346
+   },
+   "rendement_t3_-_euros": {
+    "mediane": -1406603782.475,
+    "q10": -1452397986.457,
+    "q90": -1368208252.097
+   },
+   "rendement_t4_+_euros": {
+    "mediane": 253947192.1,
+    "q10": 238351553.80299997,
+    "q90": 266519609.24400002
+   },
+   "rendement_t4_-_euros": {
+    "mediane": -253930463.27,
+    "q10": -266523049.914,
+    "q90": -238378072.975
+   },
+   "rendement_t5_+_euros": {
+    "mediane": 69117209.095,
+    "q10": 55934229.723000005,
+    "q90": 74706892.967
+   },
+   "rendement_t5_-_euros": {
+    "mediane": -69119894.92,
+    "q10": -74712606.16499999,
+    "q90": -55940354.399000004
+   }
+  },
+  "territoire_FR1": {
+   "foyers": {
+    "mediane": 7534743.040000001,
+    "q10": 7534742.918,
+    "q90": 7534743.171
+   },
+   "parts": {
+    "mediane": 12925875.995000001,
+    "q10": 12767504.4,
+    "q90": 13038193.6735
+   },
+   "rfr_euros": {
+    "mediane": 318026952255.215,
+    "q10": 318026278259.68396,
+    "q90": 318027547555.813
+   },
+   "impot_euros": {
+    "mediane": 27814754821.34,
+    "q10": 27156172373.047,
+    "q90": 28654616170.626003
+   },
+   "rendement_t1_+_euros": {
+    "mediane": 918791294.115,
+    "q10": 905713990.3629999,
+    "q90": 948298691.9890001
+   },
+   "rendement_t2_+_euros": {
+    "mediane": 917309067.4549999,
+    "q10": 897193493.6689999,
+    "q90": 931205323.749
+   },
+   "rendement_t2_-_euros": {
+    "mediane": -920202791.225,
+    "q10": -936573267.449,
+    "q90": -901959605.4850001
+   },
+   "rendement_t3_+_euros": {
+    "mediane": 531222584.2049999,
+    "q10": 517454029.11800003,
+    "q90": 546527530.156
+   },
+   "rendement_t3_-_euros": {
+    "mediane": -529200237.78999996,
+    "q10": -545362605.8740001,
+    "q90": -515144427.137
+   },
+   "rendement_t4_+_euros": {
+    "mediane": 118034308.26499999,
+    "q10": 101421480.883,
+    "q90": 133569105.88700001
+   },
+   "rendement_t4_-_euros": {
+    "mediane": -118016716.64500001,
+    "q10": -133559135.07900001,
+    "q90": -101434213.793
+   },
+   "rendement_t5_+_euros": {
+    "mediane": 39888208.214999996,
+    "q10": 30754446.219000004,
+    "q90": 52023591.507
+   },
+   "rendement_t5_-_euros": {
+    "mediane": -39897706.69,
+    "q10": -52019051.986,
+    "q90": -30749229.752
+   }
+  },
+  "territoire_FRB": {
+   "foyers": {
+    "mediane": 1552046.995,
+    "q10": 1552046.96,
+    "q90": 1552047.04
+   },
+   "parts": {
+    "mediane": 2494097.5599999996,
+    "q10": 2456096.367,
+    "q90": 2545870.7505
+   },
+   "rfr_euros": {
+    "mediane": 47263102584.455,
+    "q10": 47263099781.773,
+    "q90": 47263105645.884995
+   },
+   "impot_euros": {
+    "mediane": 3024673847.5549994,
+    "q10": 2852509402.011001,
+    "q90": 3290784258.501
+   },
+   "rendement_t1_+_euros": {
+    "mediane": 178069518.94500002,
+    "q10": 170109399.14000002,
+    "q90": 186816973.121
+   },
+   "rendement_t2_+_euros": {
+    "mediane": 163501931.41500002,
+    "q10": 156501318.88100004,
+    "q90": 171112238.076
+   },
+   "rendement_t2_-_euros": {
+    "mediane": -164347475.475,
+    "q10": -169727586.813,
+    "q90": -154362645.189
+   },
+   "rendement_t3_+_euros": {
+    "mediane": 56009140.91500001,
+    "q10": 50527047.309,
+    "q90": 60544690.68500002
+   },
+   "rendement_t3_-_euros": {
+    "mediane": -54997733.394999996,
+    "q10": -60393811.756000005,
+    "q90": -50456107.378000006
+   },
+   "rendement_t4_+_euros": {
+    "mediane": 7581786.799999999,
+    "q10": 3529774.7440000004,
+    "q90": 11414167.760000002
+   },
+   "rendement_t4_-_euros": {
+    "mediane": -7582285.165,
+    "q10": -11415166.118,
+    "q90": -3525646.828999999
+   },
+   "rendement_t5_+_euros": {
+    "mediane": 289450.26,
+    "q10": 0.0,
+    "q90": 2953396.503000001
+   },
+   "rendement_t5_-_euros": {
+    "mediane": -293467.86,
+    "q10": -2955536.0859999997,
+    "q90": 0.0
+   }
+  },
+  "territoire_FRC": {
+   "foyers": {
+    "mediane": 1674265.02,
+    "q10": 1674264.9490000003,
+    "q90": 1674265.061
+   },
+   "parts": {
+    "mediane": 2692736.1675,
+    "q10": 2625221.714,
+    "q90": 2728206.797
+   },
+   "rfr_euros": {
+    "mediane": 51887352572.420006,
+    "q10": 51887344874.897995,
+    "q90": 51887358651.291
+   },
+   "impot_euros": {
+    "mediane": 3305206153.41,
+    "q10": 3094171664.9089994,
+    "q90": 3519877130.3409996
+   },
+   "rendement_t1_+_euros": {
+    "mediane": 193695513.435,
+    "q10": 181300096.29999998,
+    "q90": 200829933.74000004
+   },
+   "rendement_t2_+_euros": {
+    "mediane": 178356479.01999998,
+    "q10": 173667123.824,
+    "q90": 186774491.737
+   },
+   "rendement_t2_-_euros": {
+    "mediane": -177026792.42000002,
+    "q10": -185892686.994,
+    "q90": -172970903.028
+   },
+   "rendement_t3_+_euros": {
+    "mediane": 62059010.935,
+    "q10": 57670223.677,
+    "q90": 68492612.21599999
+   },
+   "rendement_t3_-_euros": {
+    "mediane": -61111453.25,
+    "q10": -68433668.454,
+    "q90": -57272249.88499999
+   },
+   "rendement_t4_+_euros": {
+    "mediane": 5701339.380000001,
+    "q10": 3252736.8,
+    "q90": 8254100.868000001
+   },
+   "rendement_t4_-_euros": {
+    "mediane": -5701519.41,
+    "q10": -8249038.438,
+    "q90": -3256821.4880000004
+   },
+   "rendement_t5_+_euros": {
+    "mediane": 534172.37,
+    "q10": 0.0,
+    "q90": 3123857.8130000015
+   },
+   "rendement_t5_-_euros": {
+    "mediane": -532781.615,
+    "q10": -3123038.4049999993,
+    "q90": 0.0
+   }
+  },
+  "territoire_FRD": {
+   "foyers": {
+    "mediane": 1997667.01,
+    "q10": 1997666.969,
+    "q90": 1997667.051
+   },
+   "parts": {
+    "mediane": 3189804.7275,
+    "q10": 3148548.5345,
+    "q90": 3255725.8385
+   },
+   "rfr_euros": {
+    "mediane": 60421890071.22001,
+    "q10": 60421885191.866005,
+    "q90": 60421897139.122
+   },
+   "impot_euros": {
+    "mediane": 3783511514.1,
+    "q10": 3499455105.8770003,
+    "q90": 3946078981.8139997
+   },
+   "rendement_t1_+_euros": {
+    "mediane": 227683872.975,
+    "q10": 218187006.943,
+    "q90": 241108133.789
+   },
+   "rendement_t2_+_euros": {
+    "mediane": 210975947.33499998,
+    "q10": 201366108.858,
+    "q90": 217178516.206
+   },
+   "rendement_t2_-_euros": {
+    "mediane": -209917575.435,
+    "q10": -216954891.47300002,
+    "q90": -201914999.525
+   },
+   "rendement_t3_+_euros": {
+    "mediane": 67398068.795,
+    "q10": 63704052.405,
+    "q90": 73192514.936
+   },
+   "rendement_t3_-_euros": {
+    "mediane": -66990452.84,
+    "q10": -72589258.647,
+    "q90": -63670465.36699999
+   },
+   "rendement_t4_+_euros": {
+    "mediane": 6242818.705,
+    "q10": 3760428.726,
+    "q90": 11078971.035
+   },
+   "rendement_t4_-_euros": {
+    "mediane": -6249987.7700000005,
+    "q10": -11091681.443,
+    "q90": -3762609.7249999987
+   },
+   "rendement_t5_+_euros": {
+    "mediane": 1002867.5249999999,
+    "q10": 0.0,
+    "q90": 3169021.0190000003
+   },
+   "rendement_t5_-_euros": {
+    "mediane": -1007131.9149999999,
+    "q10": -3169021.0190000003,
+    "q90": 0.0
+   }
+  },
+  "territoire_FRE": {
+   "foyers": {
+    "mediane": 3468585.0,
+    "q10": 3468584.9489999996,
+    "q90": 3468585.061
+   },
+   "parts": {
+    "mediane": 5519366.614999999,
+    "q10": 5439702.285000001,
+    "q90": 5620181.3549999995
+   },
+   "rfr_euros": {
+    "mediane": 100561156395.105,
+    "q10": 100561074644.37599,
+    "q90": 100561240463.287
+   },
+   "impot_euros": {
+    "mediane": 6053130281.575,
+    "q10": 5843761760.106,
+    "q90": 6423289154.342
+   },
+   "rendement_t1_+_euros": {
+    "mediane": 373130148.16,
+    "q10": 360400644.269,
+    "q90": 395624130.297
+   },
+   "rendement_t2_+_euros": {
+    "mediane": 340128116.87,
+    "q10": 331057600.042,
+    "q90": 351408831.577
+   },
+   "rendement_t2_-_euros": {
+    "mediane": -340949046.485,
+    "q10": -351406183.523,
+    "q90": -326435543.216
+   },
+   "rendement_t3_+_euros": {
+    "mediane": 115395227.36,
+    "q10": 106453785.609,
+    "q90": 124440190.97399999
+   },
+   "rendement_t3_-_euros": {
+    "mediane": -115406574.76,
+    "q10": -123750015.97,
+    "q90": -104553496.59999998
+   },
+   "rendement_t4_+_euros": {
+    "mediane": 9629649.545,
+    "q10": 6032765.43,
+    "q90": 14273841.572999999
+   },
+   "rendement_t4_-_euros": {
+    "mediane": -9634247.875,
+    "q10": -14265645.683999998,
+    "q90": -6028202.793999999
+   },
+   "rendement_t5_+_euros": {
+    "mediane": 1744561.7100000002,
+    "q10": 597360.25,
+    "q90": 4358923.441
+   },
+   "rendement_t5_-_euros": {
+    "mediane": -1745064.165,
+    "q10": -4358006.819999999,
+    "q90": -597375.9459999999
+   }
+  },
+  "territoire_FRF": {
+   "foyers": {
+    "mediane": 3256347.0,
+    "q10": 3256346.9390000002,
+    "q90": 3256347.082
+   },
+   "parts": {
+    "mediane": 5328545.2725,
+    "q10": 5211964.1705,
+    "q90": 5426623.798
+   },
+   "rfr_euros": {
+    "mediane": 105146763061.78,
+    "q10": 105146671589.492,
+    "q90": 105146840996.02501
+   },
+   "impot_euros": {
+    "mediane": 6937394912.34,
+    "q10": 6750686279.365999,
+    "q90": 7202486778.292
+   },
+   "rendement_t1_+_euros": {
+    "mediane": 383526525.59000003,
+    "q10": 371580608.169,
+    "q90": 405708925.112
+   },
+   "rendement_t2_+_euros": {
+    "mediane": 359834434.26,
+    "q10": 347617595.376,
+    "q90": 372131605.057
+   },
+   "rendement_t2_-_euros": {
+    "mediane": -359612513.245,
+    "q10": -375062061.95799994,
+    "q90": -347751257.22599995
+   },
+   "rendement_t3_+_euros": {
+    "mediane": 133389958.14000002,
+    "q10": 126288960.394,
+    "q90": 145710278.89499998
+   },
+   "rendement_t3_-_euros": {
+    "mediane": -132972305.29499999,
+    "q10": -143779500.66200003,
+    "q90": -125037494.99099998
+   },
+   "rendement_t4_+_euros": {
+    "mediane": 14298260.88,
+    "q10": 10044993.196,
+    "q90": 21539217.029
+   },
+   "rendement_t4_-_euros": {
+    "mediane": -14290622.374999998,
+    "q10": -21531809.633,
+    "q90": -10048720.28
+   },
+   "rendement_t5_+_euros": {
+    "mediane": 2278535.16,
+    "q10": 1099861.6930000002,
+    "q90": 4516307.953
+   },
+   "rendement_t5_-_euros": {
+    "mediane": -2279762.045,
+    "q10": -4516972.958,
+    "q90": -1099443.807
+   }
+  },
+  "territoire_FRG": {
+   "foyers": {
+    "mediane": 2292728.99,
+    "q10": 2292728.92,
+    "q90": 2292729.061
+   },
+   "parts": {
+    "mediane": 3722400.6274999995,
+    "q10": 3660856.8159999996,
+    "q90": 3793927.8785
+   },
+   "rfr_euros": {
+    "mediane": 74020903928.025,
+    "q10": 74020805706.091,
+    "q90": 74020973519.655
+   },
+   "impot_euros": {
+    "mediane": 4562482438.1,
+    "q10": 4332366505.545,
+    "q90": 4870415026.759001
+   },
+   "rendement_t1_+_euros": {
+    "mediane": 278702494.45500004,
+    "q10": 265958016.546,
+    "q90": 291331300.809
+   },
+   "rendement_t2_+_euros": {
+    "mediane": 256208361.70000002,
+    "q10": 248608839.95200002,
+    "q90": 265233152.97399998
+   },
+   "rendement_t2_-_euros": {
+    "mediane": -256351775.09999996,
+    "q10": -266748692.84999996,
+    "q90": -249260985.392
+   },
+   "rendement_t3_+_euros": {
+    "mediane": 86589009.67999998,
+    "q10": 77602136.15900001,
+    "q90": 91467754.47
+   },
+   "rendement_t3_-_euros": {
+    "mediane": -86377258.595,
+    "q10": -90929540.93,
+    "q90": -77396378.84
+   },
+   "rendement_t4_+_euros": {
+    "mediane": 7217565.1049999995,
+    "q10": 4227036.488,
+    "q90": 11062529.649000002
+   },
+   "rendement_t4_-_euros": {
+    "mediane": -7216649.9350000005,
+    "q10": -11066510.251000002,
+    "q90": -4230342.686000001
+   },
+   "rendement_t5_+_euros": {
+    "mediane": 1321731.625,
+    "q10": 334703.43700000003,
+    "q90": 2830170.0770000005
+   },
+   "rendement_t5_-_euros": {
+    "mediane": -1321066.78,
+    "q10": -2826746.729,
+    "q90": -334581.3019999999
+   }
+  },
+  "territoire_FRH": {
+   "foyers": {
+    "mediane": 2087284.0,
+    "q10": 2087283.94,
+    "q90": 2087284.071
+   },
+   "parts": {
+    "mediane": 3388863.6325,
+    "q10": 3314476.5505,
+    "q90": 3455522.5825
+   },
+   "rfr_euros": {
+    "mediane": 67192238238.545,
+    "q10": 67192226168.023994,
+    "q90": 67192248264.67199
+   },
+   "impot_euros": {
+    "mediane": 4279223402.2349997,
+    "q10": 4033400315.4249997,
+    "q90": 4581635025.653
+   },
+   "rendement_t1_+_euros": {
+    "mediane": 254509593.46,
+    "q10": 242065889.44,
+    "q90": 269184600.813
+   },
+   "rendement_t2_+_euros": {
+    "mediane": 233961707.59500003,
+    "q10": 227041317.38199997,
+    "q90": 244059285.23800004
+   },
+   "rendement_t2_-_euros": {
+    "mediane": -233597917.74,
+    "q10": -245943731.689,
+    "q90": -225511684.645
+   },
+   "rendement_t3_+_euros": {
+    "mediane": 76897142.835,
+    "q10": 70865204.17999999,
+    "q90": 83453118.34300002
+   },
+   "rendement_t3_-_euros": {
+    "mediane": -76195597.525,
+    "q10": -83298921.28100002,
+    "q90": -70814998.331
+   },
+   "rendement_t4_+_euros": {
+    "mediane": 8673843.174999999,
+    "q10": 5364235.249000001,
+    "q90": 12513805.595999999
+   },
+   "rendement_t4_-_euros": {
+    "mediane": -8676008.165,
+    "q10": -12510356.525999997,
+    "q90": -5358183.4969999995
+   },
+   "rendement_t5_+_euros": {
+    "mediane": 1535910.935,
+    "q10": 466884.67000000004,
+    "q90": 4105947.075
+   },
+   "rendement_t5_-_euros": {
+    "mediane": -1537220.7650000001,
+    "q10": -4111625.144,
+    "q90": -466173.706
+   }
+  },
+  "territoire_FRI": {
+   "foyers": {
+    "mediane": 3838992.01,
+    "q10": 3838991.93,
+    "q90": 3838992.0610000007
+   },
+   "parts": {
+    "mediane": 6162127.7675,
+    "q10": 6065687.8780000005,
+    "q90": 6236728.6605
+   },
+   "rfr_euros": {
+    "mediane": 117187881351.435,
+    "q10": 117187805440.21501,
+    "q90": 117187978738.52701
+   },
+   "impot_euros": {
+    "mediane": 7203148400.545,
+    "q10": 6790001431.283001,
+    "q90": 7488878244.202001
+   },
+   "rendement_t1_+_euros": {
+    "mediane": 438216692.58,
+    "q10": 415457766.29499996,
+    "q90": 453307035.853
+   },
+   "rendement_t2_+_euros": {
+    "mediane": 401188894.35,
+    "q10": 387204700.12200004,
+    "q90": 414882928.50200003
+   },
+   "rendement_t2_-_euros": {
+    "mediane": -398315844.045,
+    "q10": -415451266.034,
+    "q90": -385505460.714
+   },
+   "rendement_t3_+_euros": {
+    "mediane": 134224876.055,
+    "q10": 123459087.71400002,
+    "q90": 145010096.28399998
+   },
+   "rendement_t3_-_euros": {
+    "mediane": -133437762.52000001,
+    "q10": -143852981.76399997,
+    "q90": -123439818.18800001
+   },
+   "rendement_t4_+_euros": {
+    "mediane": 11293389.715,
+    "q10": 6040486.4290000005,
+    "q90": 18729684.749
+   },
+   "rendement_t4_-_euros": {
+    "mediane": -11280608.885,
+    "q10": -18720071.197,
+    "q90": -6039608.286
+   },
+   "rendement_t5_+_euros": {
+    "mediane": 1986704.165,
+    "q10": 571752.679,
+    "q90": 4294214.234000002
+   },
+   "rendement_t5_-_euros": {
+    "mediane": -1984452.2349999999,
+    "q10": -4294009.629999999,
+    "q90": -571817.3139999999
+   }
+  },
+  "territoire_FRJ": {
+   "foyers": {
+    "mediane": 3822313.99,
+    "q10": 3822313.92,
+    "q90": 3822314.0710000005
+   },
+   "parts": {
+    "mediane": 6028254.985,
+    "q10": 5919970.6895,
+    "q90": 6129438.737
+   },
+   "rfr_euros": {
+    "mediane": 111404057872.3,
+    "q10": 111403945477.863,
+    "q90": 111404147320.42601
+   },
+   "impot_euros": {
+    "mediane": 6884829631.344999,
+    "q10": 6500183587.084,
+    "q90": 7198843356.285999
+   },
+   "rendement_t1_+_euros": {
+    "mediane": 407452357.46,
+    "q10": 394800659.315,
+    "q90": 420473185.24700004
+   },
+   "rendement_t2_+_euros": {
+    "mediane": 380897408.825,
+    "q10": 368523046.94899994,
+    "q90": 392902209.6449999
+   },
+   "rendement_t2_-_euros": {
+    "mediane": -381901399.20500004,
+    "q10": -391120004.29,
+    "q90": -366224920.128
+   },
+   "rendement_t3_+_euros": {
+    "mediane": 128828608.16499999,
+    "q10": 118360340.37800004,
+    "q90": 135432395.56700003
+   },
+   "rendement_t3_-_euros": {
+    "mediane": -128568414.16,
+    "q10": -135400406.29299998,
+    "q90": -117314655.238
+   },
+   "rendement_t4_+_euros": {
+    "mediane": 12334151.004999999,
+    "q10": 7544651.211,
+    "q90": 17484954.657
+   },
+   "rendement_t4_-_euros": {
+    "mediane": -12337295.125,
+    "q10": -17475395.431,
+    "q90": -7549356.393999999
+   },
+   "rendement_t5_+_euros": {
+    "mediane": 1802956.6199999999,
+    "q10": 763797.712,
+    "q90": 3483494.425000001
+   },
+   "rendement_t5_-_euros": {
+    "mediane": -1801299.99,
+    "q10": -3492163.7389999996,
+    "q90": -763370.8479999999
+   }
+  },
+  "territoire_FRK": {
+   "foyers": {
+    "mediane": 4895214.025,
+    "q10": 4895213.937999999,
+    "q90": 4895214.091
+   },
+   "parts": {
+    "mediane": 8085960.285,
+    "q10": 7985174.9514999995,
+    "q90": 8198290.3065
+   },
+   "rfr_euros": {
+    "mediane": 169367598201.95,
+    "q10": 169367449890.39703,
+    "q90": 169367722426.23102
+   },
+   "impot_euros": {
+    "mediane": 12183146266.310001,
+    "q10": 11743134194.336,
+    "q90": 12531483734.457
+   },
+   "rendement_t1_+_euros": {
+    "mediane": 604242811.66,
+    "q10": 581269319.254,
+    "q90": 623334076.3840001
+   },
+   "rendement_t2_+_euros": {
+    "mediane": 569410405.045,
+    "q10": 555438923.97,
+    "q90": 580202291.2459999
+   },
+   "rendement_t2_-_euros": {
+    "mediane": -571622684.145,
+    "q10": -582179631.2300001,
+    "q90": -560428683.3610001
+   },
+   "rendement_t3_+_euros": {
+    "mediane": 238880305.755,
+    "q10": 228337576.47200003,
+    "q90": 246837145.00300002
+   },
+   "rendement_t3_-_euros": {
+    "mediane": -237648382.33500004,
+    "q10": -246742340.52600002,
+    "q90": -226152805.836
+   },
+   "rendement_t4_+_euros": {
+    "mediane": 28783454.27,
+    "q10": 22287643.638,
+    "q90": 36255006.337
+   },
+   "rendement_t4_-_euros": {
+    "mediane": -28762638.060000002,
+    "q10": -36240214.442999996,
+    "q90": -22277728.042
+   },
+   "rendement_t5_+_euros": {
+    "mediane": 6097393.42,
+    "q10": 3324054.7900000005,
+    "q90": 11146869.218
+   },
+   "rendement_t5_-_euros": {
+    "mediane": -6100764.664999999,
+    "q10": -11144531.132000001,
+    "q90": -3326034.8529999997
+   }
+  },
+  "territoire_FRL": {
+   "foyers": {
+    "mediane": 3383530.9850000003,
+    "q10": 3383530.91,
+    "q90": 3383531.051
+   },
+   "parts": {
+    "mediane": 5423388.805000001,
+    "q10": 5313599.1745,
+    "q90": 5536559.9205
+   },
+   "rfr_euros": {
+    "mediane": 110214775517.71,
+    "q10": 110214626467.16098,
+    "q90": 110214969154.382
+   },
+   "impot_euros": {
+    "mediane": 7287962181.774999,
+    "q10": 6991439034.176001,
+    "q90": 7810757353.203
+   },
+   "rendement_t1_+_euros": {
+    "mediane": 382197549.735,
+    "q10": 361434511.114,
+    "q90": 400819371.026
+   },
+   "rendement_t2_+_euros": {
+    "mediane": 359666502.11,
+    "q10": 349913174.60600007,
+    "q90": 369673829.36099994
+   },
+   "rendement_t2_-_euros": {
+    "mediane": -359338896.84499997,
+    "q10": -371176657.959,
+    "q90": -350546645.192
+   },
+   "rendement_t3_+_euros": {
+    "mediane": 142021393.97000003,
+    "q10": 130415157.155,
+    "q90": 149615298.42
+   },
+   "rendement_t3_-_euros": {
+    "mediane": -141986298.28000003,
+    "q10": -149636194.483,
+    "q90": -129627694.23699999
+   },
+   "rendement_t4_+_euros": {
+    "mediane": 16356359.145,
+    "q10": 10033255.491000002,
+    "q90": 22112315.117000002
+   },
+   "rendement_t4_-_euros": {
+    "mediane": -16348246.53,
+    "q10": -22105109.157,
+    "q90": -10000912.815999998
+   },
+   "rendement_t5_+_euros": {
+    "mediane": 3108915.17,
+    "q10": 1204760.249,
+    "q90": 5147646.608000001
+   },
+   "rendement_t5_-_euros": {
+    "mediane": -3108145.9149999996,
+    "q10": -5147963.438999999,
+    "q90": -1203998.962
+   }
+  },
+  "territoire_FRM": {
+   "foyers": {
+    "mediane": 218066.00999999998,
+    "q10": 218065.97,
+    "q90": 218066.03999999998
+   },
+   "parts": {
+    "mediane": 340300.3425,
+    "q10": 330346.1825,
+    "q90": 358665.7155
+   },
+   "rfr_euros": {
+    "mediane": 6523817474.434999,
+    "q10": 6523815048.53,
+    "q90": 6523819777.361001
+   },
+   "impot_euros": {
+    "mediane": 461895963.92499995,
+    "q10": 412270092.02500004,
+    "q90": 511009087.46000004
+   },
+   "rendement_t1_+_euros": {
+    "mediane": 22537549.42,
+    "q10": 20605162.804,
+    "q90": 24783109.111999996
+   },
+   "rendement_t2_+_euros": {
+    "mediane": 20632970.854999997,
+    "q10": 19709011.773,
+    "q90": 22453593.232
+   },
+   "rendement_t2_-_euros": {
+    "mediane": -20613324.235,
+    "q10": -22688951.343999997,
+    "q90": -19546882.912000008
+   },
+   "rendement_t3_+_euros": {
+    "mediane": 8509733.98,
+    "q10": 7153470.1790000005,
+    "q90": 9459279.117000002
+   },
+   "rendement_t3_-_euros": {
+    "mediane": -8459987.165,
+    "q10": -9416601.144,
+    "q90": -7144735.414
+   },
+   "rendement_t4_+_euros": {
+    "mediane": 1310529.5949999997,
+    "q10": 425907.916,
+    "q90": 2875665.88
+   },
+   "rendement_t4_-_euros": {
+    "mediane": -1310223.3599999999,
+    "q10": -2872312.7819999997,
+    "q90": -424296.93099999987
+   },
+   "rendement_t5_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 829765.0120000006
+   },
+   "rendement_t5_-_euros": {
+    "mediane": 0.0,
+    "q10": -828602.1419999999,
+    "q90": 0.0
+   }
+  },
+  "territoire_FRY": {
+   "foyers": {
+    "mediane": 1315451.99,
+    "q10": 1315451.96,
+    "q90": 1315452.041
+   },
+   "parts": {
+    "mediane": 2009704.8775,
+    "q10": 1955578.6669999997,
+    "q90": 2051393.3994999996
+   },
+   "rfr_euros": {
+    "mediane": 28682343933.47,
+    "q10": 28682341822.768997,
+    "q90": 28682347170.747005
+   },
+   "impot_euros": {
+    "mediane": 1382496254.9150002,
+    "q10": 1291549560.867,
+    "q90": 1539237726.574
+   },
+   "rendement_t1_+_euros": {
+    "mediane": 58419736.24,
+    "q10": 55012634.88699999,
+    "q90": 62382679.407
+   },
+   "rendement_t2_+_euros": {
+    "mediane": 63745732.469999984,
+    "q10": 61567914.11500001,
+    "q90": 67488419.98300001
+   },
+   "rendement_t2_-_euros": {
+    "mediane": -62321442.855000004,
+    "q10": -65356902.71300001,
+    "q90": -59299823.102
+   },
+   "rendement_t3_+_euros": {
+    "mediane": 33139831.025,
+    "q10": 31184461.708999995,
+    "q90": 36536927.27900001
+   },
+   "rendement_t3_-_euros": {
+    "mediane": -33127253.939999998,
+    "q10": -36557961.763000004,
+    "q90": -31218440.755999997
+   },
+   "rendement_t4_+_euros": {
+    "mediane": 4655610.540000001,
+    "q10": 2533186.99,
+    "q90": 7065265.119000001
+   },
+   "rendement_t4_-_euros": {
+    "mediane": -4657134.01,
+    "q10": -7063644.726,
+    "q90": -2539857.2009999985
+   },
+   "rendement_t5_+_euros": {
+    "mediane": 0.0,
+    "q10": 0.0,
+    "q90": 2137761.907
+   },
+   "rendement_t5_-_euros": {
+    "mediane": 0.0,
+    "q10": -2137549.355,
+    "q90": 0.0
+   }
+  },
+  "total": {
+   "foyers": {
+    "mediane": 41337236.11,
+    "q10": 41337235.739,
+    "q90": 41337236.382
+   },
+   "parts": {
+    "mediane": 67310542.08250001,
+    "q10": 67066524.997,
+    "q90": 67489182.1205
+   },
+   "rfr_euros": {
+    "mediane": 1367900754076.555,
+    "q10": 1367900245838.228,
+    "q90": 1367901456015.572
+   },
+   "impot_euros": {
+    "mediane": 95337386020.59,
+    "q10": 94965239619.68701,
+    "q90": 95760818265.66899
+   },
+   "rendement_t1_+_euros": {
+    "mediane": 4733309919.385,
+    "q10": 4679820456.882999,
+    "q90": 4760793394.5
+   },
+   "rendement_t2_+_euros": {
+    "mediane": 4450104656.684999,
+    "q10": 4424988874.644,
+    "q90": 4487408726.658
+   },
+   "rendement_t2_-_euros": {
+    "mediane": -4453775376.885,
+    "q10": -4491565037.976999,
+    "q90": -4420526013.057
+   },
+   "rendement_t3_+_euros": {
+    "mediane": 1817607513.29,
+    "q10": 1769326873.6880002,
+    "q90": 1843157026.2640002
+   },
+   "rendement_t3_-_euros": {
+    "mediane": -1808703312.6550002,
+    "q10": -1839470632.952,
+    "q90": -1765375839.394
+   },
+   "rendement_t4_+_euros": {
+    "mediane": 256884935.185,
+    "q10": 238387955.41599998,
+    "q90": 274246521.079
+   },
+   "rendement_t4_-_euros": {
+    "mediane": -256888219.275,
+    "q10": -274194044.24499995,
+    "q90": -238415505.01
+   },
+   "rendement_t5_+_euros": {
+    "mediane": 69117209.095,
+    "q10": 55934229.723,
+    "q90": 74706892.96700001
+   },
+   "rendement_t5_-_euros": {
+    "mediane": -69119894.91999999,
+    "q10": -74712606.16499999,
+    "q90": -55940354.39899999
+   }
+  }
+ }
+}

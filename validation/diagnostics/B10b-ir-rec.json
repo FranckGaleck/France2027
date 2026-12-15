@@ -1,0 +1,2274 @@
+{
+ "format": "france2027.validation.rapport",
+ "version_format": 1,
+ "nom": "31fd29b615ee-modifie",
+ "commit": "31fd29b615ee",
+ "arbre_modifie": true,
+ "jalon_courant": 1,
+ "livraisons": [],
+ "cloture": false,
+ "version_moteur": "0.1.0",
+ "graines": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30
+ ],
+ "conclusion": "tous les épisodes bloquants réussissent",
+ "episodes": [
+  {
+   "id": "IR-REC",
+   "titre": "Recettes de l'impôt sur le revenu à l'état initial",
+   "usage": "calibrage",
+   "jalon": 0,
+   "grandeur": "Impôt au barème (droits simples) des foyers fiscaux résidents, revenus 2024, et sa répartition informative par dixième de RFR par part",
+   "unite": "Md€",
+   "bloquant": true,
+   "qualification": "IR-REC est un contrôle comptable du barème et de la population, pas une validation indépendante : la population est calée sur les revenus et les parts qui déterminent l'essentiel de l'impôt au barème (ADR 0002-D3). Seul le total est bloquant ; témoins et répartitions sont informatifs au J0 (ADR 0002-D2).",
+   "cible": {
+    "basse": 94.979,
+    "haute": 100.854,
+    "centrale": 97.91676893537988
+   },
+   "graines": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+   ],
+   "valeurs": [
+    95.03229558024998,
+    95.28483774462002,
+    95.31661543085998,
+    95.53110773975003,
+    95.58559923469002,
+    95.55380642350998,
+    95.06801826334996,
+    95.16364565839001,
+    95.17840646415003,
+    95.05368660212002,
+    95.51457995859,
+    95.78801518518998,
+    95.85352930891999,
+    95.69218011937002,
+    95.75926360361998,
+    95.04290461645998,
+    95.15655605690003,
+    95.08709086809,
+    95.77481022411,
+    95.5316652097,
+    94.10958055939997,
+    95.54732799291996,
+    95.34276821418003,
+    95.44528464212001,
+    95.37509088126001,
+    94.96810844004999,
+    94.93942023641995,
+    95.332003827,
+    95.75787006812001,
+    94.93038268166005
+   ],
+   "resume": {
+    "n": 30,
+    "mediane": 95.33738602059,
+    "q10": 94.96523961968698,
+    "q90": 95.76081826566899,
+    "minimum": 94.10958055939997,
+    "maximum": 95.85352930891999,
+    "basse": 94.979,
+    "haute": 100.854,
+    "mediane_dans_fourchette": true,
+    "intervalle_recoupe": true,
+    "verdict": "réussi"
+   },
+   "verdict": "réussi",
+   "graine_versionnee": {
+    "graine": 1,
+    "fichier": "data/jeu/menages.json",
+    "reproduite_par_le_pipeline": false,
+    "valeur": 95.03229558024998
+   },
+   "controle_somme_foyers_euros": 6.103515625e-05,
+   "temoins": [
+    {
+     "id": "foyers_taux_marginal_0",
+     "tranche_marginale": 1,
+     "taux_marginal": 0.0,
+     "publie": 13132148.0,
+     "unite": "foyers",
+     "resume": {
+      "n": 30,
+      "mediane": 13103831.23,
+      "q10": 13103831.087,
+      "q90": 13103831.330000002,
+      "minimum": 13103831.01,
+      "maximum": 13103831.47,
+      "basse": 12475541.0,
+      "haute": 13788755.0,
+      "mediane_dans_fourchette": true,
+      "intervalle_recoupe": true,
+      "verdict": "réussi"
+     },
+     "statut": "dans la fourchette",
+     "graine_versionnee": 13103831.31,
+     "impot_mediane_euros": 0.0
+    },
+    {
+     "id": "foyers_taux_marginal_11",
+     "tranche_marginale": 2,
+     "taux_marginal": 0.11,
+     "publie": 20930797.0,
+     "unite": "foyers",
+     "resume": {
+      "n": 30,
+      "mediane": 20885663.965,
+      "q10": 20885663.779000003,
+      "q90": 20885664.212,
+      "minimum": 20885663.65,
+      "maximum": 20896515.04,
+      "basse": 19884257.0,
+      "haute": 21977337.0,
+      "mediane_dans_fourchette": true,
+      "intervalle_recoupe": true,
+      "verdict": "réussi"
+     },
+     "statut": "dans la fourchette",
+     "graine_versionnee": 20885663.8,
+     "impot_mediane_euros": 19116444315.864998
+    },
+    {
+     "id": "foyers_taux_marginal_30",
+     "tranche_marginale": 3,
+     "taux_marginal": 0.30000000000000004,
+     "publie": 6868031.0,
+     "unite": "foyers",
+     "resume": {
+      "n": 30,
+      "mediane": 6853221.535,
+      "q10": 6853221.287000001,
+      "q90": 6853221.661,
+      "minimum": 6842370.359999999,
+      "maximum": 6853221.709999999,
+      "basse": 6387269.0,
+      "haute": 7348793.0,
+      "mediane_dans_fourchette": true,
+      "intervalle_recoupe": true,
+      "verdict": "réussi"
+     },
+     "statut": "dans la fourchette",
+     "graine_versionnee": 6853221.290000001,
+     "impot_mediane_euros": 54508097159.149994
+    },
+    {
+     "id": "foyers_taux_marginal_41",
+     "tranche_marginale": 4,
+     "taux_marginal": 0.41,
+     "publie": 434112.0,
+     "unite": "foyers",
+     "resume": {
+      "n": 30,
+      "mediane": 433175.92999999993,
+      "q10": 433175.88000000006,
+      "q90": 433175.962,
+      "minimum": 433175.83,
+      "maximum": 433997.33,
+      "basse": 390701.0,
+      "haute": 477523.0,
+      "mediane_dans_fourchette": true,
+      "intervalle_recoupe": true,
+      "verdict": "réussi"
+     },
+     "statut": "dans la fourchette",
+     "graine_versionnee": 433175.94,
+     "impot_mediane_euros": 15212701068.575
+    },
+    {
+     "id": "foyers_taux_marginal_45",
+     "tranche_marginale": 5,
+     "taux_marginal": 0.45,
+     "publie": 61476.0,
+     "unite": "foyers",
+     "resume": {
+      "n": 30,
+      "mediane": 61343.45,
+      "q10": 61343.409999999996,
+      "q90": 61343.47000000001,
+      "minimum": 61343.380000000005,
+      "maximum": 61389.41,
+      "basse": 52255.0,
+      "haute": 70697.0,
+      "mediane_dans_fourchette": true,
+      "intervalle_recoupe": true,
+      "verdict": "réussi"
+     },
+     "statut": "dans la fourchette",
+     "graine_versionnee": 61343.409999999996,
+     "impot_mediane_euros": 6611754625.92
+    }
+   ],
+   "territoires": [
+    {
+     "id": "FR1",
+     "mediane": 27814754821.34001,
+     "q10": 27156172373.04702,
+     "q90": 28654616170.626003,
+     "publie": 32879509301.999996,
+     "graine_versionnee": 27642933168.18,
+     "ecart_mediane": -0.15403984390825154
+    },
+    {
+     "id": "FRB",
+     "mediane": 3024673847.5549994,
+     "q10": 2852509402.0110016,
+     "q90": 3290784258.501,
+     "publie": 2669162421.0,
+     "graine_versionnee": 3149011484.71,
+     "ecart_mediane": 0.13319212939533553
+    },
+    {
+     "id": "FRC",
+     "mediane": 3305206153.41,
+     "q10": 3094171664.9090004,
+     "q90": 3519877130.3410006,
+     "publie": 3105113305.3798933,
+     "graine_versionnee": 3375045166.1499996,
+     "ecart_mediane": 0.06443978958301688
+    },
+    {
+     "id": "FRD",
+     "mediane": 3783511514.1,
+     "q10": 3499455105.877,
+     "q90": 3946078981.8139997,
+     "publie": 3409770905.0000005,
+     "graine_versionnee": 3829016943.5000005,
+     "ecart_mediane": 0.10960871551574214
+    },
+    {
+     "id": "FRE",
+     "mediane": 6053130281.574999,
+     "q10": 5843761760.106001,
+     "q90": 6423289154.342002,
+     "publie": 5721714142.0,
+     "graine_versionnee": 5929093609.400001,
+     "ecart_mediane": 0.05792252659779917
+    },
+    {
+     "id": "FRF",
+     "mediane": 6937394912.34,
+     "q10": 6750686279.365999,
+     "q90": 7202486778.291999,
+     "publie": 7130305697.0,
+     "graine_versionnee": 6842598305.169995,
+     "ecart_mediane": -0.027055051053584522
+    },
+    {
+     "id": "FRG",
+     "mediane": 4562482438.100001,
+     "q10": 4332366505.545001,
+     "q90": 4870415026.759001,
+     "publie": 4010006587.0,
+     "graine_versionnee": 5009157516.64,
+     "ecart_mediane": 0.13777430014480951
+    },
+    {
+     "id": "FRH",
+     "mediane": 4279223402.2349997,
+     "q10": 4033400315.425,
+     "q90": 4581635025.653001,
+     "publie": 3791726860.0,
+     "graine_versionnee": 4147222396.3800006,
+     "ecart_mediane": 0.12856847558766393
+    },
+    {
+     "id": "FRI",
+     "mediane": 7203148400.544999,
+     "q10": 6790001431.283002,
+     "q90": 7488878244.201997,
+     "publie": 6879697609.0,
+     "graine_versionnee": 7176841962.909997,
+     "ecart_mediane": 0.04701526286880142
+    },
+    {
+     "id": "FRJ",
+     "mediane": 6884829631.344999,
+     "q10": 6500183587.0840025,
+     "q90": 7198843356.286,
+     "publie": 6580656766.0,
+     "graine_versionnee": 7028799964.660002,
+     "ecart_mediane": 0.04622226567362642
+    },
+    {
+     "id": "FRK",
+     "mediane": 12183146266.310001,
+     "q10": 11743134194.336004,
+     "q90": 12531483734.457005,
+     "publie": 12168330412.0,
+     "graine_versionnee": 11477757318.220003,
+     "ecart_mediane": 0.0012175749513991807
+    },
+    {
+     "id": "FRL",
+     "mediane": 7287962181.774999,
+     "q10": 6991439034.176,
+     "q90": 7810757353.202999,
+     "publie": 7699893124.999999,
+     "graine_versionnee": 7366189472.530002,
+     "ecart_mediane": -0.05349826764316301
+    },
+    {
+     "id": "FRM",
+     "mediane": 461895963.9250001,
+     "q10": 412270092.0250001,
+     "q90": 511009087.46,
+     "publie": 428460836.0,
+     "graine_versionnee": 519762144.01,
+     "ecart_mediane": 0.07803543548376979
+    },
+    {
+     "id": "FRY",
+     "mediane": 1382496254.915,
+     "q10": 1291549560.8669999,
+     "q90": 1539237726.5740001,
+     "publie": 1442420968.0,
+     "graine_versionnee": 1538866127.7900002,
+     "ecart_mediane": -0.0415445382550762
+    }
+   ],
+   "dixiemes": [
+    {
+     "dixieme": 1,
+     "borne_inferieure_euros": null,
+     "borne_superieure_euros": 1970.0,
+     "parts_publie": 1.53,
+     "impot_par_part_publie_euros": 10.0,
+     "effectif_part": {
+      "mediane": 0.10565607618306518,
+      "q10": 0.10392530449510527,
+      "q90": 0.10676657232938379
+     },
+     "parts": {
+      "mediane": 1.504713027047122,
+      "q10": 1.4516125508990807,
+      "q90": 1.543740286037115
+     },
+     "impot_par_part_euros": {
+      "mediane": 0.0,
+      "q10": 0.0,
+      "q90": 0.0
+     },
+     "rfr_par_part_euros": {
+      "mediane": 408.59508732055417,
+      "q10": 361.86589975476073,
+      "q90": 436.53111530429567
+     },
+     "complement_par_part_euros": {
+      "mediane": 15.144451573121476,
+      "q10": 10.011095863667341,
+      "q90": 21.75062678549576
+     },
+     "impot_total_euros": {
+      "mediane": 0.0,
+      "q10": 0.0,
+      "q90": 0.0
+     }
+    },
+    {
+     "dixieme": 2,
+     "borne_inferieure_euros": 1970.0,
+     "borne_superieure_euros": 7640.0,
+     "parts_publie": 1.86,
+     "impot_par_part_publie_euros": 10.0,
+     "effectif_part": {
+      "mediane": 0.09027122520339645,
+      "q10": 0.08602896024074898,
+      "q90": 0.09395549566808832
+     },
+     "parts": {
+      "mediane": 1.8599999930152111,
+      "q10": 1.8599999739428863,
+      "q90": 1.8600000144793523
+     },
+     "impot_par_part_euros": {
+      "mediane": 0.0,
+      "q10": 0.0,
+      "q90": 0.0
+     },
+     "rfr_par_part_euros": {
+      "mediane": 5256.745251866609,
+      "q10": 5163.613920533786,
+      "q90": 5354.56023938694
+     },
+     "complement_par_part_euros": {
+      "mediane": 236.06174179661127,
+      "q10": 200.45496571932063,
+      "q90": 279.6160407215182
+     },
+     "impot_total_euros": {
+      "mediane": 0.0,
+      "q10": 0.0,
+      "q90": 0.0
+     }
+    },
+    {
+     "dixieme": 3,
+     "borne_inferieure_euros": 7640.0,
+     "borne_superieure_euros": 11250.0,
+     "parts_publie": 1.74,
+     "impot_par_part_publie_euros": 0.0,
+     "effectif_part": {
+      "mediane": 0.09996612229896984,
+      "q10": 0.09644819449642252,
+      "q90": 0.10448898226379062
+     },
+     "parts": {
+      "mediane": 1.7399999974619544,
+      "q10": 1.7393101495384276,
+      "q90": 1.7400000254700139
+     },
+     "impot_par_part_euros": {
+      "mediane": 0.0,
+      "q10": 0.0,
+      "q90": 0.0
+     },
+     "rfr_par_part_euros": {
+      "mediane": 9451.909730587155,
+      "q10": 9421.290177466815,
+      "q90": 9530.68509271937
+     },
+     "complement_par_part_euros": {
+      "mediane": 405.3422688932327,
+      "q10": 345.3392564210003,
+      "q90": 459.1639773847349
+     },
+     "impot_total_euros": {
+      "mediane": 0.0,
+      "q10": 0.0,
+      "q90": 0.0
+     }
+    },
+    {
+     "dixieme": 4,
+     "borne_inferieure_euros": 11250.0,
+     "borne_superieure_euros": 14130.0,
+     "parts_publie": 1.67,
+     "impot_par_part_publie_euros": 0.0,
+     "effectif_part": {
+      "mediane": 0.10719135874949105,
+      "q10": 0.10305996845156673,
+      "q90": 0.10939224217530774
+     },
+     "parts": {
+      "mediane": 1.6700000059974434,
+      "q10": 1.6699999922224766,
+      "q90": 1.670604390266439
+     },
+     "impot_par_part_euros": {
+      "mediane": 0.2552193739828438,
+      "q10": 0.015447442740755346,
+      "q90": 0.5039728585994804
+     },
+     "rfr_par_part_euros": {
+      "mediane": 12714.57010275796,
+      "q10": 12680.447252654116,
+      "q90": 12753.27770404274
+     },
+     "complement_par_part_euros": {
+      "mediane": 457.3069315709547,
+      "q10": 405.3547380938946,
+      "q90": 534.6566049926658
+     },
+     "impot_total_euros": {
+      "mediane": 1887732.35,
+      "q10": 113262.62899999999,
+      "q90": 3773950.683
+     }
+    },
+    {
+     "dixieme": 5,
+     "borne_inferieure_euros": 14130.0,
+     "borne_superieure_euros": 16880.0,
+     "parts_publie": 1.7,
+     "impot_par_part_publie_euros": 60.0,
+     "effectif_part": {
+      "mediane": 0.09650411946827263,
+      "q10": 0.09201497528333581,
+      "q90": 0.09982445020537116
+     },
+     "parts": {
+      "mediane": 1.699999993569031,
+      "q10": 1.6989888793515904,
+      "q90": 1.7000000054183457
+     },
+     "impot_par_part_euros": {
+      "mediane": 43.301227493491595,
+      "q10": 36.25374206075519,
+      "q90": 47.74086225586311
+     },
+     "rfr_par_part_euros": {
+      "mediane": 15452.444048491754,
+      "q10": 15412.658111153105,
+      "q90": 15486.484114251276
+     },
+     "complement_par_part_euros": {
+      "mediane": 641.382873969839,
+      "q10": 544.6457124774519,
+      "q90": 704.1854716353442
+     },
+     "impot_total_euros": {
+      "mediane": 293053507.425,
+      "q10": 241907917.08900002,
+      "q90": 316640892.557
+     }
+    },
+    {
+     "dixieme": 6,
+     "borne_inferieure_euros": 16880.0,
+     "borne_superieure_euros": 19600.0,
+     "parts_publie": 1.59,
+     "impot_par_part_publie_euros": 300.0,
+     "effectif_part": {
+      "mediane": 0.09669111727486956,
+      "q10": 0.09157414898751473,
+      "q90": 0.10076427706588523
+     },
+     "parts": {
+      "mediane": 1.5900000016892397,
+      "q10": 1.5899999853496292,
+      "q90": 1.5904972168543023
+     },
+     "impot_par_part_euros": {
+      "mediane": 283.81040351999053,
+      "q10": 271.4160289206338,
+      "q90": 299.8531756074745
+     },
+     "rfr_par_part_euros": {
+      "mediane": 18194.68285603564,
+      "q10": 18155.44011226774,
+      "q90": 18247.167832167488
+     },
+     "complement_par_part_euros": {
+      "mediane": 805.4693436651526,
+      "q10": 669.2381202375377,
+      "q90": 881.8950275384393
+     },
+     "impot_total_euros": {
+      "mediane": 1799454958.5949998,
+      "q10": 1713079473.3509998,
+      "q90": 1928031391.6280003
+     }
+    },
+    {
+     "dixieme": 7,
+     "borne_inferieure_euros": 19600.0,
+     "borne_superieure_euros": 22770.0,
+     "parts_publie": 1.55,
+     "impot_par_part_publie_euros": 710.0,
+     "effectif_part": {
+      "mediane": 0.10467243463528789,
+      "q10": 0.10039284843856411,
+      "q90": 0.10831187529942314
+     },
+     "parts": {
+      "mediane": 1.5499999996135367,
+      "q10": 1.5499999865360439,
+      "q90": 1.550000016408256
+     },
+     "impot_par_part_euros": {
+      "mediane": 692.482363794757,
+      "q10": 676.9909045734646,
+      "q90": 702.7779951184513
+     },
+     "rfr_par_part_euros": {
+      "mediane": 21063.42585224846,
+      "q10": 21027.94129653559,
+      "q90": 21111.00524509481
+     },
+     "complement_par_part_euros": {
+      "mediane": 911.8191476908645,
+      "q10": 804.3457704384936,
+      "q90": 1080.6716630183523
+     },
+     "impot_total_euros": {
+      "mediane": 4614847452.5,
+      "q10": 4395424688.034,
+      "q90": 4790459244.26
+     }
+    },
+    {
+     "dixieme": 8,
+     "borne_inferieure_euros": 22770.0,
+     "borne_superieure_euros": 27310.0,
+     "parts_publie": 1.55,
+     "impot_par_part_publie_euros": 1290.0,
+     "effectif_part": {
+      "mediane": 0.08735383303471533,
+      "q10": 0.0843739143348201,
+      "q90": 0.09164026474333102
+     },
+     "parts": {
+      "mediane": 1.549999997628086,
+      "q10": 1.5499999819934767,
+      "q90": 1.5500000117400279
+     },
+     "impot_par_part_euros": {
+      "mediane": 1251.1424158039786,
+      "q10": 1225.5522319728107,
+      "q90": 1291.1966694303787
+     },
+     "rfr_par_part_euros": {
+      "mediane": 24737.63693391479,
+      "q10": 24681.99657361591,
+      "q90": 24840.641201253446
+     },
+     "complement_par_part_euros": {
+      "mediane": 1198.3226378851027,
+      "q10": 1047.8627072188551,
+      "q90": 1331.7507670479301
+     },
+     "impot_total_euros": {
+      "mediane": 7058891928.63,
+      "q10": 6644260440.427,
+      "q90": 7355462226.7300005
+     }
+    },
+    {
+     "dixieme": 9,
+     "borne_inferieure_euros": 27310.0,
+     "borne_superieure_euros": 35880.0,
+     "parts_publie": 1.55,
+     "impot_par_part_publie_euros": 2510.0,
+     "effectif_part": {
+      "mediane": 0.11022574499520901,
+      "q10": 0.10605255326581606,
+      "q90": 0.11384242497132785
+     },
+     "parts": {
+      "mediane": 1.5499999985423725,
+      "q10": 1.5499999852615045,
+      "q90": 1.550071937788707
+     },
+     "impot_par_part_euros": {
+      "mediane": 2626.935050612178,
+      "q10": 2561.7868154462058,
+      "q90": 2715.3974335139933
+     },
+     "rfr_par_part_euros": {
+      "mediane": 31427.631323777794,
+      "q10": 31162.590511888346,
+      "q90": 31554.41281247667
+     },
+     "complement_par_part_euros": {
+      "mediane": 1367.3180147267717,
+      "q10": 1204.9444523932693,
+      "q90": 1508.4731599179563
+     },
+     "impot_total_euros": {
+      "mediane": 18565079403.530003,
+      "q10": 17773605770.891,
+      "q90": 19331172293.131996
+     }
+    },
+    {
+     "dixieme": 10,
+     "borne_inferieure_euros": 35880.0,
+     "borne_superieure_euros": null,
+     "parts_publie": 1.6,
+     "impot_par_part_publie_euros": 10050.0,
+     "effectif_part": {
+      "mediane": 0.10363514850233636,
+      "q10": 0.09938639327401456,
+      "q90": 0.10653276820023212
+     },
+     "parts": {
+      "mediane": 1.5999999939048224,
+      "q10": 1.599999975372138,
+      "q90": 1.6000000178392082
+     },
+     "impot_par_part_euros": {
+      "mediane": 9213.843679522946,
+      "q10": 9089.305524514752,
+      "q90": 9394.343610609998
+     },
+     "rfr_par_part_euros": {
+      "mediane": 65323.49142834392,
+      "q10": 64539.6957518999,
+      "q90": 66517.90507370404
+     },
+     "complement_par_part_euros": {
+      "mediane": 15397.113287751452,
+      "q10": 14806.148134779092,
+      "q90": 16044.739235938987
+     },
+     "impot_total_euros": {
+      "mediane": 63133299755.41499,
+      "q10": 61818795839.467995,
+      "q90": 64273943566.730995
+     }
+    }
+   ],
+   "hors_impot": [
+    {
+     "grandeur": "foyers",
+     "publie": 41337236.0,
+     "source": "IRCOM 2025, foyers résidents (marge 1, calée)",
+     "mediane": 41337236.11,
+     "q10": 41337235.739,
+     "q90": 41337236.382,
+     "graine_versionnee": 41337235.75,
+     "ecart_mediane": 2.661038944751226e-09
+    },
+    {
+     "grandeur": "rfr_euros",
+     "publie": 1367900281454.0,
+     "source": "IRCOM 2025, RFR des résidents (marge 2, calée)",
+     "mediane": 1367900754076.555,
+     "q10": 1367900245838.228,
+     "q90": 1367901456015.572,
+     "graine_versionnee": 1367899834998.71,
+     "ecart_mediane": 3.4550950922529466e-07
+    },
+    {
+     "grandeur": "salaires_ircom_euros",
+     "publie": 927389564442.0,
+     "source": "IRCOM 2025, salaires des résidents (marge 4, calée sur salaires imposables + S1, S2, S4, S5)",
+     "mediane": 927389585156.615,
+     "q10": 927389516309.7651,
+     "q90": 927389644927.576,
+     "graine_versionnee": 927389512518.49,
+     "ecart_mediane": 2.233647622418289e-08
+    },
+    {
+     "grandeur": "salaires_euros",
+     "publie": null,
+     "source": "salaires imposables passés à FIS-001 (annexe FIS-001-rfr, § 7, règle 2)",
+     "mediane": 900709888399.4401,
+     "q10": 899885681544.966,
+     "q90": 901492571936.4779,
+     "graine_versionnee": 900657473216.54,
+     "ecart_mediane": null
+    },
+    {
+     "grandeur": "pensions_euros",
+     "publie": 391685773487.0,
+     "source": "IRCOM 2025, pensions des résidents (marge 5, calée)",
+     "mediane": 391685775783.92004,
+     "q10": 391685768140.034,
+     "q90": 391685780402.745,
+     "graine_versionnee": 391685768011.01,
+     "ecart_mediane": 5.864190688598114e-09
+    },
+    {
+     "grandeur": "complement_rfr_euros",
+     "publie": 144997981381.6176,
+     "source": "déclaration n° 2042, groupes S1 à E1 de l'annexe FIS-001-rfr × coefficients, part des non-résidents retirée (structure a priori contrôlée, non calée)",
+     "mediane": 144645643118.445,
+     "q10": 143746549373.147,
+     "q90": 145450020265.65198,
+     "graine_versionnee": 144667177378.5,
+     "ecart_mediane": -0.002429952884966724
+    },
+    {
+     "grandeur": "revenu_imposable_euros",
+     "publie": null,
+     "source": "aucun total publié dans les copies hors ligne",
+     "mediane": 1223254961877.6099,
+     "q10": 1222450809811.374,
+     "q90": 1224153982066.377,
+     "graine_versionnee": 1223232657620.21,
+     "ecart_mediane": null
+    },
+    {
+     "grandeur": "autres_revenus_nets_euros",
+     "publie": null,
+     "source": "résidu de construction, sans total publié",
+     "mediane": 70262670112.08,
+     "q10": 69659145099.05,
+     "q90": 71005201812.91501,
+     "graine_versionnee": 70134907519.57,
+     "ecart_mediane": null
+    },
+    {
+     "grandeur": "parts_moyennes",
+     "publie": null,
+     "source": "PAR_003 national : 1,63 (non-résidents compris), hors copies hors ligne",
+     "mediane": 1.628327097255633,
+     "q10": 1.6224240269274073,
+     "q90": 1.6326486332079795,
+     "graine_versionnee": 1.6311481821810014,
+     "ecart_mediane": null
+    }
+   ],
+   "foyers_droits_simples_positifs": {
+    "mediane": 20731253.970000003,
+    "q10": 20565510.274,
+    "q90": 20895145.018000003
+   },
+   "foyers_imposes_ircom_residents": 19555809.0,
+   "controles_corrections": [
+    {
+     "code": "C2",
+     "libelle": "complément de RFR des résidents (Σ poids × complément)",
+     "releve": 144.99798138161762,
+     "unite": "Md€",
+     "tolerance": "± 2 %",
+     "resume": {
+      "mediane": 144.645643118445,
+      "q10": 143.746549373147,
+      "q90": 145.450020265652
+     },
+     "tirages_dans_tolerance": 30,
+     "n": 30,
+     "mediane_dans_tolerance": true
+    },
+    {
+     "code": "C2",
+     "libelle": "salaires imposables + S1, S2, S4, S5 : écart maximal à IRCOM par territoire (marge 4)",
+     "releve": 0.0,
+     "unite": "%",
+     "tolerance": "± 2 %",
+     "resume": {
+      "mediane": 1.7757529113815451e-06,
+      "q10": -4.65471982002974e-05,
+      "q90": 5.1029894307941255e-05
+     },
+     "tirages_dans_tolerance": 30,
+     "n": 30,
+     "mediane_dans_tolerance": true
+    },
+    {
+     "code": "C3",
+     "libelle": "effectif du dixième 1 aux bornes publiées",
+     "releve": 10.0,
+     "unite": "%",
+     "tolerance": "10 % ± 1 point",
+     "resume": {
+      "mediane": 10.565607618306519,
+      "q10": 10.392530449510527,
+      "q90": 10.676657232938378
+     },
+     "tirages_dans_tolerance": 30,
+     "n": 30,
+     "mediane_dans_tolerance": true
+    },
+    {
+     "code": "C3",
+     "libelle": "effectif du dixième 2 aux bornes publiées",
+     "releve": 10.0,
+     "unite": "%",
+     "tolerance": "10 % ± 1 point",
+     "resume": {
+      "mediane": 9.027122520339645,
+      "q10": 8.602896024074898,
+      "q90": 9.395549566808832
+     },
+     "tirages_dans_tolerance": 19,
+     "n": 30,
+     "mediane_dans_tolerance": true
+    },
+    {
+     "code": "C3",
+     "libelle": "effectif du dixième 3 aux bornes publiées",
+     "releve": 10.0,
+     "unite": "%",
+     "tolerance": "10 % ± 1 point",
+     "resume": {
+      "mediane": 9.996612229896986,
+      "q10": 9.644819449642252,
+      "q90": 10.448898226379063
+     },
+     "tirages_dans_tolerance": 30,
+     "n": 30,
+     "mediane_dans_tolerance": true
+    },
+    {
+     "code": "C3",
+     "libelle": "effectif du dixième 4 aux bornes publiées",
+     "releve": 10.0,
+     "unite": "%",
+     "tolerance": "10 % ± 1 point",
+     "resume": {
+      "mediane": 10.719135874949107,
+      "q10": 10.305996845156674,
+      "q90": 10.939224217530775
+     },
+     "tirages_dans_tolerance": 28,
+     "n": 30,
+     "mediane_dans_tolerance": true
+    },
+    {
+     "code": "C3",
+     "libelle": "effectif du dixième 5 aux bornes publiées",
+     "releve": 10.0,
+     "unite": "%",
+     "tolerance": "10 % ± 1 point",
+     "resume": {
+      "mediane": 9.650411946827262,
+      "q10": 9.20149752833358,
+      "q90": 9.982445020537115
+     },
+     "tirages_dans_tolerance": 30,
+     "n": 30,
+     "mediane_dans_tolerance": true
+    },
+    {
+     "code": "C3",
+     "libelle": "effectif du dixième 6 aux bornes publiées",
+     "releve": 10.0,
+     "unite": "%",
+     "tolerance": "10 % ± 1 point",
+     "resume": {
+      "mediane": 9.669111727486957,
+      "q10": 9.157414898751473,
+      "q90": 10.076427706588523
+     },
+     "tirages_dans_tolerance": 29,
+     "n": 30,
+     "mediane_dans_tolerance": true
+    },
+    {
+     "code": "C3",
+     "libelle": "effectif du dixième 7 aux bornes publiées",
+     "releve": 10.0,
+     "unite": "%",
+     "tolerance": "10 % ± 1 point",
+     "resume": {
+      "mediane": 10.467243463528789,
+      "q10": 10.039284843856413,
+      "q90": 10.831187529942314
+     },
+     "tirages_dans_tolerance": 30,
+     "n": 30,
+     "mediane_dans_tolerance": true
+    },
+    {
+     "code": "C3",
+     "libelle": "effectif du dixième 8 aux bornes publiées",
+     "releve": 10.0,
+     "unite": "%",
+     "tolerance": "10 % ± 1 point",
+     "resume": {
+      "mediane": 8.735383303471533,
+      "q10": 8.43739143348201,
+      "q90": 9.164026474333102
+     },
+     "tirages_dans_tolerance": 6,
+     "n": 30,
+     "mediane_dans_tolerance": false
+    },
+    {
+     "code": "C3",
+     "libelle": "effectif du dixième 9 aux bornes publiées",
+     "releve": 10.0,
+     "unite": "%",
+     "tolerance": "10 % ± 1 point",
+     "resume": {
+      "mediane": 11.022574499520902,
+      "q10": 10.605255326581608,
+      "q90": 11.384242497132785
+     },
+     "tirages_dans_tolerance": 14,
+     "n": 30,
+     "mediane_dans_tolerance": false
+    },
+    {
+     "code": "C3",
+     "libelle": "effectif du dixième 10 aux bornes publiées",
+     "releve": 10.0,
+     "unite": "%",
+     "tolerance": "10 % ± 1 point",
+     "resume": {
+      "mediane": 10.363514850233635,
+      "q10": 9.938639327401456,
+      "q90": 10.653276820023212
+     },
+     "tirages_dans_tolerance": 30,
+     "n": 30,
+     "mediane_dans_tolerance": true
+    },
+    {
+     "code": "C3",
+     "libelle": "RFR moyen par part du dixième 1 (effectif égal)",
+     "releve": 0.31,
+     "unite": "k€",
+     "tolerance": "± 3 %",
+     "resume": {
+      "mediane": 0.31278088252914826,
+      "q10": 0.2879301714436314,
+      "q90": 0.3262273649516492
+     },
+     "tirages_dans_tolerance": 14,
+     "n": 30,
+     "mediane_dans_tolerance": true
+    },
+    {
+     "code": "C3",
+     "libelle": "RFR moyen par part du dixième 2 (effectif égal)",
+     "releve": 5.03,
+     "unite": "k€",
+     "tolerance": "± 3 %",
+     "resume": {
+      "mediane": 5.158347940056917,
+      "q10": 5.05934722131939,
+      "q90": 5.280730441468695
+     },
+     "tirages_dans_tolerance": 17,
+     "n": 30,
+     "mediane_dans_tolerance": true
+    },
+    {
+     "code": "C3",
+     "libelle": "RFR moyen par part du dixième 3 (effectif égal)",
+     "releve": 9.51,
+     "unite": "k€",
+     "tolerance": "± 3 %",
+     "resume": {
+      "mediane": 9.639034269474593,
+      "q10": 9.550256866855339,
+      "q90": 9.697377708327219
+     },
+     "tirages_dans_tolerance": 30,
+     "n": 30,
+     "mediane_dans_tolerance": true
+    },
+    {
+     "code": "C3",
+     "libelle": "RFR moyen par part du dixième 4 (effectif égal)",
+     "releve": 12.68,
+     "unite": "k€",
+     "tolerance": "± 3 %",
+     "resume": {
+      "mediane": 12.747437761561397,
+      "q10": 12.680569915349885,
+      "q90": 12.838028310936924
+     },
+     "tirages_dans_tolerance": 30,
+     "n": 30,
+     "mediane_dans_tolerance": true
+    },
+    {
+     "code": "C3",
+     "libelle": "RFR moyen par part du dixième 5 (effectif égal)",
+     "releve": 15.51,
+     "unite": "k€",
+     "tolerance": "± 3 %",
+     "resume": {
+      "mediane": 15.446361763778203,
+      "q10": 15.350491851629078,
+      "q90": 15.519992649282413
+     },
+     "tirages_dans_tolerance": 30,
+     "n": 30,
+     "mediane_dans_tolerance": true
+    },
+    {
+     "code": "C3",
+     "libelle": "RFR moyen par part du dixième 6 (effectif égal)",
+     "releve": 18.21,
+     "unite": "k€",
+     "tolerance": "± 3 %",
+     "resume": {
+      "mediane": 18.295240729306265,
+      "q10": 18.188850973529714,
+      "q90": 18.377061355605882
+     },
+     "tirages_dans_tolerance": 30,
+     "n": 30,
+     "mediane_dans_tolerance": true
+    },
+    {
+     "code": "C3",
+     "libelle": "RFR moyen par part du dixième 7 (effectif égal)",
+     "releve": 21.11,
+     "unite": "k€",
+     "tolerance": "± 3 %",
+     "resume": {
+      "mediane": 21.164155770942813,
+      "q10": 21.028847388504182,
+      "q90": 21.245945187250914
+     },
+     "tirages_dans_tolerance": 30,
+     "n": 30,
+     "mediane_dans_tolerance": true
+    },
+    {
+     "code": "C3",
+     "libelle": "RFR moyen par part du dixième 8 (effectif égal)",
+     "releve": 24.86,
+     "unite": "k€",
+     "tolerance": "± 3 %",
+     "resume": {
+      "mediane": 25.21203452997463,
+      "q10": 25.012859900134792,
+      "q90": 25.368286072908994
+     },
+     "tirages_dans_tolerance": 29,
+     "n": 30,
+     "mediane_dans_tolerance": true
+    },
+    {
+     "code": "C3",
+     "libelle": "RFR moyen par part du dixième 9 (effectif égal)",
+     "releve": 31.02,
+     "unite": "k€",
+     "tolerance": "± 3 %",
+     "resume": {
+      "mediane": 32.1024643571753,
+      "q10": 31.964645883683286,
+      "q90": 32.21681177643035
+     },
+     "tirages_dans_tolerance": 3,
+     "n": 30,
+     "mediane_dans_tolerance": false
+    },
+    {
+     "code": "C3",
+     "libelle": "RFR moyen par part du dixième 10 (effectif égal)",
+     "releve": 67.31,
+     "unite": "k€",
+     "tolerance": "± 3 %",
+     "resume": {
+      "mediane": 66.41248714138752,
+      "q10": 66.0913743755694,
+      "q90": 66.75056913218638
+     },
+     "tirages_dans_tolerance": 30,
+     "n": 30,
+     "mediane_dans_tolerance": true
+    },
+    {
+     "code": "C4",
+     "libelle": "parts moyennes du dernier centième (RFR par part > 89,68 k€)",
+     "releve": 1.73,
+     "unite": "parts",
+     "tolerance": "± 5 %",
+     "resume": {
+      "mediane": 1.4835969283180948,
+      "q10": 1.4059420074029667,
+      "q90": 1.5396003705939625
+     },
+     "tirages_dans_tolerance": 0,
+     "n": 30,
+     "mediane_dans_tolerance": false
+    },
+    {
+     "code": "C4",
+     "libelle": "parts moyennes du dernier millième (RFR par part > 301,76 k€)",
+     "releve": 1.82,
+     "unite": "parts",
+     "tolerance": "± 5 %",
+     "resume": {
+      "mediane": 1.6452972719024412,
+      "q10": 1.506585649815443,
+      "q90": 1.7955796944732274
+     },
+     "tirages_dans_tolerance": 6,
+     "n": 30,
+     "mediane_dans_tolerance": false
+    }
+   ],
+   "controle_sommet": {
+    "grandeur": "S, part des cases 2DC, 2TR, 3VG, 3UA dans le RFR de G1 (dernier millième des parts classées par RFR par part)",
+    "valeurs": [
+     0.6230363131621347,
+     0.599201793082396,
+     0.5908682977007308,
+     0.5832345846280964,
+     0.6109754023671704,
+     0.6004233989566145,
+     0.5898542621978384,
+     0.606402685107919,
+     0.6032612884114553,
+     0.5833623076419966,
+     0.5919873031408129,
+     0.5892238224523509,
+     0.6090328923895365,
+     0.5813774320010069,
+     0.6125645595742164,
+     0.6044942581189239,
+     0.6101988632452435,
+     0.5879422337831008,
+     0.6124350854245083,
+     0.5893310216857754,
+     0.6119502020669805,
+     0.5975510720864645,
+     0.6184066182315515,
+     0.5926639514437497,
+     0.598729984348057,
+     0.6079497448000845,
+     0.5914076883429051,
+     0.5984785259561811,
+     0.6098312591481777,
+     0.5981103561507031
+    ],
+    "alpha": [
+     0.8720828926933715,
+     0.8720828926933715,
+     0.8720828926933712,
+     0.8720828926933714,
+     0.8720828926933715,
+     0.8720828926933714,
+     0.8720828926933716,
+     0.8720828926933714,
+     0.8720828926933716,
+     0.8720828926933712,
+     0.8720828926933712,
+     0.8720828926933714,
+     0.8720828926933716,
+     0.8720828926933714,
+     0.8720828926933716,
+     0.8720828926933715,
+     0.8720828926933714,
+     0.8720828926933717,
+     0.8720828926933712,
+     0.8720828926933714,
+     0.8720828926933715,
+     0.8720828926933714,
+     0.8720828926933716,
+     0.8720828926933714,
+     0.8720828926933715,
+     0.8720828926933716,
+     0.8720828926933716,
+     0.8720828926933716,
+     0.8720828926933717,
+     0.8720828926933716
+    ],
+    "alpha_median": 0.8720828926933715,
+    "alphas_postes": {
+     "heures_supplementaires": 0.0,
+     "prime_partage_valeur": 0.0,
+     "salaires_etrangers_et_impatries": 0.0,
+     "salaires_exoneres_hors_ircom": 0.0,
+     "pensions_exonerees_et_capital": 0.0,
+     "epargne_retraite": 0.0,
+     "micro_versement_liberatoire": 0.0,
+     "independants_autres": 0.0,
+     "capitaux_et_plus_values": 0.8720828926933715
+    },
+    "basse": 0.49963082393891084,
+    "basse_arrondie": 0.5,
+    "haute": 0.73,
+    "fourchette_part_vraie": [
+     0.55,
+     0.73
+    ],
+    "enveloppe_transportee": {
+     "basse": 0.5665,
+     "haute": 0.7186,
+     "centre": 0.646
+    },
+    "resume": {
+     "n": 30,
+     "mediane": 0.5989658887152265,
+     "q10": 0.5874842411689905,
+     "q90": 0.6124480328394791,
+     "minimum": 0.5813774320010069,
+     "maximum": 0.6230363131621347,
+     "basse": 0.49963082393891084,
+     "haute": 0.73,
+     "mediane_dans_fourchette": true,
+     "intervalle_recoupe": true,
+     "verdict": "réussi"
+    },
+    "verdict": "tenu",
+    "resume_arrondie": {
+     "n": 30,
+     "mediane": 0.5989658887152265,
+     "q10": 0.5874842411689905,
+     "q90": 0.6124480328394791,
+     "minimum": 0.5813774320010069,
+     "maximum": 0.6230363131621347,
+     "basse": 0.5,
+     "haute": 0.73,
+     "mediane_dans_fourchette": true,
+     "intervalle_recoupe": true,
+     "verdict": "réussi"
+    },
+    "resume_part_vraie": {
+     "n": 30,
+     "mediane": 0.5989658887152265,
+     "q10": 0.5874842411689905,
+     "q90": 0.6124480328394791,
+     "minimum": 0.5813774320010069,
+     "maximum": 0.6230363131621347,
+     "basse": 0.55,
+     "haute": 0.73,
+     "mediane_dans_fourchette": true,
+     "intervalle_recoupe": true,
+     "verdict": "réussi"
+    },
+    "graine_versionnee": 0.6230363131621347,
+    "foyers_g1": {
+     "mediane": 231.0,
+     "q10": 224.0,
+     "q90": 237.2
+    },
+    "construction": [
+     0.6230363131621347,
+     0.599201793082396,
+     0.5908682977007308,
+     0.5832345846280964,
+     0.6109754023671704,
+     0.6004233989566145,
+     0.5898542621978384,
+     0.606402685107919,
+     0.6032612884114553,
+     0.5833623076419966,
+     0.5919873031408129,
+     0.5892238224523509,
+     0.6090328923895365,
+     0.5813774320010069,
+     0.6125645595742164,
+     0.6044942581189239,
+     0.6101988632452435,
+     0.5879422337831008,
+     0.6124350854245083,
+     0.5893310216857754,
+     0.6119502020669805,
+     0.5975510720864645,
+     0.6184066182315515,
+     0.5926639514437497,
+     0.598729984348057,
+     0.6079497448000845,
+     0.5914076883429051,
+     0.5984785259561811,
+     0.6098312591481777,
+     0.5981103561507031
+    ],
+    "ecart_max_construction": 0.0,
+    "ecart_max_alphas": 0.0,
+    "publie_2020_g1": 54.0,
+    "fractiles": [
+     {
+      "groupe": "99-99,1",
+      "publie_2020": 7.2,
+      "mediane": 0.08103854252026477,
+      "q10": 0.017115312313637526,
+      "q90": 0.15911008462618192
+     },
+     {
+      "groupe": "99,1-99,2",
+      "publie_2020": 8.1,
+      "mediane": 0.09844731382380671,
+      "q10": 0.05869074335692507,
+      "q90": 0.22403445067978867
+     },
+     {
+      "groupe": "99,2-99,3",
+      "publie_2020": 8.6,
+      "mediane": 0.1438518553284912,
+      "q10": 0.09057695046268974,
+      "q90": 0.2178957342416987
+     },
+     {
+      "groupe": "99,3-99,4",
+      "publie_2020": 9.6,
+      "mediane": 0.12594926525494715,
+      "q10": 0.09532412406127762,
+      "q90": 0.21748956124491842
+     },
+     {
+      "groupe": "99,4-99,5",
+      "publie_2020": 10.6,
+      "mediane": 0.17222066800887667,
+      "q10": 0.131544403616246,
+      "q90": 0.26389519008800394
+     },
+     {
+      "groupe": "99,5-99,6",
+      "publie_2020": 12.1,
+      "mediane": 0.20898518050682682,
+      "q10": 0.15866131438252612,
+      "q90": 0.24653365810387862
+     },
+     {
+      "groupe": "99,6-99,7",
+      "publie_2020": 14.9,
+      "mediane": 0.2288539755441515,
+      "q10": 0.17295372444836635,
+      "q90": 0.30728634212640005
+     },
+     {
+      "groupe": "99,7-99,8",
+      "publie_2020": 18.1,
+      "mediane": 0.273358092249094,
+      "q10": 0.23072049259624494,
+      "q90": 0.33669739515744884
+     },
+     {
+      "groupe": "99,8-99,9",
+      "publie_2020": 24.6,
+      "mediane": 0.334476844214599,
+      "q10": 0.2999817935252676,
+      "q90": 0.4131185622757283
+     }
+    ]
+   },
+   "tirages": [
+    {
+     "graine": 1,
+     "impot_total_euros": 95032295580.24998,
+     "revenu_imposable_euros": 1223232657620.21,
+     "complement_rfr_euros": 144667177378.5,
+     "parts_moyennes": 1.6311481821810014,
+     "foyers_droits_simples_positifs": 20939413.16,
+     "temoins": {
+      "1": 13103831.31,
+      "2": 20885663.8,
+      "3": 6853221.290000001,
+      "4": 433175.94,
+      "5": 61343.409999999996
+     },
+     "effectifs_dixiemes": [
+      0.10795001719484834,
+      0.08525999830552289,
+      0.10481064109372625,
+      0.10033986827481564,
+      0.09586182090078435,
+      0.09981553326288879,
+      0.10472696762264758,
+      0.09145068075820721,
+      0.10532130731552362,
+      0.10446316527103533
+     ]
+    },
+    {
+     "graine": 2,
+     "impot_total_euros": 95284837744.62003,
+     "revenu_imposable_euros": 1223941453908.08,
+     "complement_rfr_euros": 143959794488.22,
+     "parts_moyennes": 1.6228163606663029,
+     "foyers_droits_simples_positifs": 20357146.79,
+     "temoins": {
+      "1": 13103831.239999998,
+      "2": 20885664.14,
+      "3": 6853221.52,
+      "4": 433175.89,
+      "5": 61343.45
+     },
+     "effectifs_dixiemes": [
+      0.10724027373921018,
+      0.08544450938841962,
+      0.10372898021302258,
+      0.10881975088714832,
+      0.09706486245728749,
+      0.09521822521340387,
+      0.10069330580868074,
+      0.08875981932361524,
+      0.10947416981934155,
+      0.10355610314987036
+     ]
+    },
+    {
+     "graine": 3,
+     "impot_total_euros": 95316615430.85999,
+     "revenu_imposable_euros": 1223769695351.7803,
+     "complement_rfr_euros": 144131177991.53,
+     "parts_moyennes": 1.6271697439667054,
+     "foyers_droits_simples_positifs": 20710381.34,
+     "temoins": {
+      "1": 13103831.01,
+      "2": 20885663.990000002,
+      "3": 6853221.260000001,
+      "4": 433175.91000000003,
+      "5": 61343.40999999999
+     },
+     "effectifs_dixiemes": [
+      0.10372296066344741,
+      0.09067141059169974,
+      0.10057853510677356,
+      0.10741135631595611,
+      0.09735157597106062,
+      0.09492115582829207,
+      0.10923254026654483,
+      0.08299320338827552,
+      0.10613380281584855,
+      0.1069834590521014
+     ]
+    },
+    {
+     "graine": 4,
+     "impot_total_euros": 95531107739.75003,
+     "revenu_imposable_euros": 1222956798618.97,
+     "complement_rfr_euros": 144943778977.75,
+     "parts_moyennes": 1.6310508607691203,
+     "foyers_droits_simples_positifs": 20789285.240000002,
+     "temoins": {
+      "1": 13103831.239999998,
+      "2": 20885664.16,
+      "3": 6853221.529999999,
+      "4": 433175.91000000003,
+      "5": 61343.42999999999
+     },
+     "effectifs_dixiemes": [
+      0.10600396773937497,
+      0.09013086108768056,
+      0.09629201342830848,
+      0.10920788657746423,
+      0.10028848210659538,
+      0.0913702400259668,
+      0.10886070129622627,
+      0.08522486643735169,
+      0.11058799214686832,
+      0.10203298915416342
+     ]
+    },
+    {
+     "graine": 5,
+     "impot_total_euros": 95585599234.69002,
+     "revenu_imposable_euros": 1223248864446.47,
+     "complement_rfr_euros": 144651451036.1,
+     "parts_moyennes": 1.628395323840742,
+     "foyers_droits_simples_positifs": 20874800.83,
+     "temoins": {
+      "1": 13103831.47,
+      "2": 20885663.93,
+      "3": 6853221.5600000005,
+      "4": 433175.83,
+      "5": 61343.46
+     },
+     "effectifs_dixiemes": [
+      0.10503654510768122,
+      0.0918177058825504,
+      0.10109702556614437,
+      0.1065558672902328,
+      0.09015320563430265,
+      0.09692528440384061,
+      0.10416500087133909,
+      0.08653317407014602,
+      0.11042517192958201,
+      0.10729101924418084
+     ]
+    },
+    {
+     "graine": 6,
+     "impot_total_euros": 95553806423.50998,
+     "revenu_imposable_euros": 1223920940102.1702,
+     "complement_rfr_euros": 143980118798.49,
+     "parts_moyennes": 1.6278493977944777,
+     "foyers_droits_simples_positifs": 20663831.64,
+     "temoins": {
+      "1": 13103831.29,
+      "2": 20885663.919999998,
+      "3": 6853221.620000001,
+      "4": 433175.94999999995,
+      "5": 61343.53999999999
+     },
+     "effectifs_dixiemes": [
+      0.10615011381099511,
+      0.08885557736773247,
+      0.10005851595837892,
+      0.10599605489058976,
+      0.09729155860509643,
+      0.10348353980138555,
+      0.09777431027832198,
+      0.0906256971559438,
+      0.10328194069264282,
+      0.10648269143891331
+     ]
+    },
+    {
+     "graine": 7,
+     "impot_total_euros": 95068018263.34996,
+     "revenu_imposable_euros": 1222196828358.7002,
+     "complement_rfr_euros": 145704155644.26,
+     "parts_moyennes": 1.6275496229787936,
+     "foyers_droits_simples_positifs": 20704817.4,
+     "temoins": {
+      "1": 13103831.09,
+      "2": 20896515.04,
+      "3": 6842370.359999999,
+      "4": 433175.88,
+      "5": 61343.42
+     },
+     "effectifs_dixiemes": [
+      0.10596316048446641,
+      0.09026252986423987,
+      0.09987372863956077,
+      0.106971361183026,
+      0.09279147520860391,
+      0.0980166170419205,
+      0.10526208191822589,
+      0.0861738629088919,
+      0.117177121000717,
+      0.09750806175034762
+     ]
+    },
+    {
+     "graine": 8,
+     "impot_total_euros": 95163645658.39001,
+     "revenu_imposable_euros": 1223200891619.27,
+     "complement_rfr_euros": 144699104754.94,
+     "parts_moyennes": 1.6193376477395036,
+     "foyers_droits_simples_positifs": 20887953.099999998,
+     "temoins": {
+      "1": 13103831.23,
+      "2": 20885663.98,
+      "3": 6853221.5600000005,
+      "4": 433175.92000000004,
+      "5": 61343.45
+     },
+     "effectifs_dixiemes": [
+      0.10415158999548926,
+      0.08783982939019976,
+      0.1018735859779715,
+      0.10832944309178963,
+      0.09175782815169121,
+      0.10361459521613774,
+      0.10158120721420828,
+      0.08451051536606191,
+      0.1150922009852592,
+      0.10124920461119151
+     ]
+    },
+    {
+     "graine": 9,
+     "impot_total_euros": 95178406464.15002,
+     "revenu_imposable_euros": 1223877603896.27,
+     "complement_rfr_euros": 144023956243.47,
+     "parts_moyennes": 1.6264941469697283,
+     "foyers_droits_simples_positifs": 20828788.33,
+     "temoins": {
+      "1": 13103831.27,
+      "2": 20885664.240000002,
+      "3": 6852353.98,
+      "4": 433997.33,
+      "5": 61389.41
+     },
+     "effectifs_dixiemes": [
+      0.10384883875919443,
+      0.09090569720461449,
+      0.09985505216249432,
+      0.10776394472079102,
+      0.09533487212529108,
+      0.09593945729544967,
+      0.10282325495470114,
+      0.08875572932806107,
+      0.11245678022920885,
+      0.10231637322019387
+     ]
+    },
+    {
+     "graine": 10,
+     "impot_total_euros": 95053686602.12003,
+     "revenu_imposable_euros": 1222403220491.1602,
+     "complement_rfr_euros": 145497832311.52997,
+     "parts_moyennes": 1.6224334405800942,
+     "foyers_droits_simples_positifs": 20703271.05,
+     "temoins": {
+      "1": 13103831.330000002,
+      "2": 20885663.770000003,
+      "3": 6853221.54,
+      "4": 433175.95,
+      "5": 61343.43
+     },
+     "effectifs_dixiemes": [
+      0.10578957112382183,
+      0.08524832546363363,
+      0.10281403062226314,
+      0.10607189672474862,
+      0.0982828304735794,
+      0.09941586970187562,
+      0.1007166731705445,
+      0.08613591165788834,
+      0.11181069720684243,
+      0.10371419385480236
+     ]
+    },
+    {
+     "graine": 11,
+     "impot_total_euros": 95514579958.59001,
+     "revenu_imposable_euros": 1223652486325.06,
+     "complement_rfr_euros": 144247743717.43002,
+     "parts_moyennes": 1.6309400536024905,
+     "foyers_droits_simples_positifs": 20705801.12,
+     "temoins": {
+      "1": 13103831.149999999,
+      "2": 20885663.86,
+      "3": 6853221.59,
+      "4": 433175.93,
+      "5": 61343.450000000004
+     },
+     "effectifs_dixiemes": [
+      0.10411374655243702,
+      0.0941079016962372,
+      0.09855690549728911,
+      0.10473560211173075,
+      0.09210380882364937,
+      0.10008041592334832,
+      0.09859317521790432,
+      0.09423040214601208,
+      0.10904559516705258,
+      0.10443244686433915
+     ]
+    },
+    {
+     "graine": 12,
+     "impot_total_euros": 95788015185.18997,
+     "revenu_imposable_euros": 1224146592281.76,
+     "complement_rfr_euros": 143753925194.02,
+     "parts_moyennes": 1.623254787782572,
+     "foyers_droits_simples_positifs": 20609281.490000002,
+     "temoins": {
+      "1": 13103831.330000002,
+      "2": 20885664.07,
+      "3": 6853221.549999999,
+      "4": 433175.98,
+      "5": 61343.47000000001
+     },
+     "effectifs_dixiemes": [
+      0.10498878463970077,
+      0.09395299706102268,
+      0.09646554794843519,
+      0.10504845190860412,
+      0.09906846820558136,
+      0.09346124696425039,
+      0.1065630081647161,
+      0.08801362976456743,
+      0.10801466882774004,
+      0.10442319651538194
+     ]
+    },
+    {
+     "graine": 13,
+     "impot_total_euros": 95853529308.91998,
+     "revenu_imposable_euros": 1223238261092.78,
+     "complement_rfr_euros": 144663011426.90997,
+     "parts_moyennes": 1.6315153407748462,
+     "foyers_droits_simples_positifs": 20727633.200000003,
+     "temoins": {
+      "1": 13103831.2,
+      "2": 20885664.229999997,
+      "3": 6853221.52,
+      "4": 433175.93999999994,
+      "5": 61343.42
+     },
+     "effectifs_dixiemes": [
+      0.10673672271923591,
+      0.08833937645503906,
+      0.10155965697649708,
+      0.10794060170202026,
+      0.09867378964116336,
+      0.09722169982195406,
+      0.09539913675956146,
+      0.08975418850394838,
+      0.11002631806083603,
+      0.10434850935974438
+     ]
+    },
+    {
+     "graine": 14,
+     "impot_total_euros": 95692180119.37003,
+     "revenu_imposable_euros": 1222947266180.85,
+     "complement_rfr_euros": 144953047792.71002,
+     "parts_moyennes": 1.625672922472461,
+     "foyers_droits_simples_positifs": 20866334.11,
+     "temoins": {
+      "1": 13103831.16,
+      "2": 20885663.979999997,
+      "3": 6853221.37,
+      "4": 433175.94999999995,
+      "5": 61343.45999999999
+     },
+     "effectifs_dixiemes": [
+      0.10469259213110928,
+      0.09397798313167911,
+      0.09435787210225255,
+      0.10424454862776901,
+      0.10331007347140495,
+      0.09626117473603928,
+      0.10825089463311167,
+      0.08247648092867453,
+      0.10730990331779303,
+      0.10511847692016656
+     ]
+    },
+    {
+     "graine": 15,
+     "impot_total_euros": 95759263603.61998,
+     "revenu_imposable_euros": 1222346511092.1401,
+     "complement_rfr_euros": 145554933354.08002,
+     "parts_moyennes": 1.6339178695654006,
+     "foyers_droits_simples_positifs": 20565689.490000002,
+     "temoins": {
+      "1": 13103831.309999999,
+      "2": 20885663.919999998,
+      "3": 6853221.66,
+      "4": 433175.92000000004,
+      "5": 61343.45999999999
+     },
+     "effectifs_dixiemes": [
+      0.10568790403558344,
+      0.08719268933360647,
+      0.10445324239379777,
+      0.10770728311198732,
+      0.09686313651563333,
+      0.09108777847184314,
+      0.10628085611007394,
+      0.087271673810911,
+      0.1074882225066567,
+      0.10596721370990678
+     ]
+    },
+    {
+     "graine": 16,
+     "impot_total_euros": 95042904616.45998,
+     "revenu_imposable_euros": 1223373376642.92,
+     "complement_rfr_euros": 144526969363.68,
+     "parts_moyennes": 1.6261741371052825,
+     "foyers_droits_simples_positifs": 20778512.14,
+     "temoins": {
+      "1": 13103831.030000001,
+      "2": 20885663.98,
+      "3": 6853221.46,
+      "4": 433175.95999999996,
+      "5": 61343.47
+     },
+     "effectifs_dixiemes": [
+      0.10703521882071462,
+      0.08647685971668947,
+      0.1013323757334244,
+      0.10973841069039646,
+      0.09624445087776178,
+      0.09275119311980896,
+      0.1052264075063616,
+      0.08491475527032034,
+      0.11239515775170639,
+      0.10388517051281602
+     ]
+    },
+    {
+     "graine": 17,
+     "impot_total_euros": 95156556056.90002,
+     "revenu_imposable_euros": 1222931068260.4502,
+     "complement_rfr_euros": 144969940575.3,
+     "parts_moyennes": 1.6347041250071435,
+     "foyers_droits_simples_positifs": 20617947.57,
+     "temoins": {
+      "1": 13103831.09,
+      "2": 20885663.89,
+      "3": 6853221.470000001,
+      "4": 433175.91000000003,
+      "5": 61343.45
+     },
+     "effectifs_dixiemes": [
+      0.10633483768009111,
+      0.08917051921280848,
+      0.10106077796787252,
+      0.10855952174998613,
+      0.09781333707421885,
+      0.09159680553879783,
+      0.10702758598410503,
+      0.0868107869257163,
+      0.1067913430469893,
+      0.10483448481941444
+     ]
+    },
+    {
+     "graine": 18,
+     "impot_total_euros": 95087090868.09,
+     "revenu_imposable_euros": 1222562314912.71,
+     "complement_rfr_euros": 145338311648.37,
+     "parts_moyennes": 1.6288320758616461,
+     "foyers_droits_simples_positifs": 20844320.96,
+     "temoins": {
+      "1": 13103831.09,
+      "2": 20885663.78,
+      "3": 6853221.34,
+      "4": 433175.89,
+      "5": 61343.43999999999
+     },
+     "effectifs_dixiemes": [
+      0.10474478671439479,
+      0.09027992054255304,
+      0.09953920832510514,
+      0.10935377900696455,
+      0.09204354718685187,
+      0.10036909546080401,
+      0.10368496789904107,
+      0.085459495388404,
+      0.11574804573881287,
+      0.09877715373706869
+     ]
+    },
+    {
+     "graine": 19,
+     "impot_total_euros": 95774810224.11,
+     "revenu_imposable_euros": 1223261059308.75,
+     "complement_rfr_euros": 144639835200.79,
+     "parts_moyennes": 1.6278715765448786,
+     "foyers_droits_simples_positifs": 20711870.78,
+     "temoins": {
+      "1": 13103831.299999999,
+      "2": 20885663.85,
+      "3": 6853221.5600000005,
+      "4": 433175.93000000005,
+      "5": 61343.42
+     },
+     "effectifs_dixiemes": [
+      0.10599227930093011,
+      0.09005459906890542,
+      0.09975124277818007,
+      0.1086336145813422,
+      0.09077987687791238,
+      0.10026026132914122,
+      0.10094092052849263,
+      0.09153354216784082,
+      0.10926537791360982,
+      0.1027882854536453
+     ]
+    },
+    {
+     "graine": 20,
+     "impot_total_euros": 95531665209.7,
+     "revenu_imposable_euros": 1224220490127.9302,
+     "complement_rfr_euros": 143680166985.29,
+     "parts_moyennes": 1.6388261999418012,
+     "foyers_droits_simples_positifs": 20734874.740000002,
+     "temoins": {
+      "1": 13103831.06,
+      "2": 20885663.879999995,
+      "3": 6853221.41,
+      "4": 433175.87,
+      "5": 61343.419999999984
+     },
+     "effectifs_dixiemes": [
+      0.10393380068798426,
+      0.08766808723158247,
+      0.10573571919672758,
+      0.10295797588075001,
+      0.09421927590705241,
+      0.09849932408300731,
+      0.10483367992335349,
+      0.08590955261080926,
+      0.10899713878400022,
+      0.10724544569473296
+     ]
+    },
+    {
+     "graine": 21,
+     "impot_total_euros": 94109580559.39998,
+     "revenu_imposable_euros": 1222456097513.62,
+     "complement_rfr_euros": 145444707816.11,
+     "parts_moyennes": 1.6287848326477246,
+     "foyers_droits_simples_positifs": 20761959.17,
+     "temoins": {
+      "1": 13103831.23,
+      "2": 20885664.009999998,
+      "3": 6853221.65,
+      "4": 433175.95999999996,
+      "5": 61343.380000000005
+     },
+     "effectifs_dixiemes": [
+      0.10483120753136041,
+      0.09174201847698127,
+      0.09852438918120675,
+      0.10358411714260847,
+      0.09899112769010585,
+      0.09589141973461827,
+      0.10557830972823116,
+      0.08769976298921035,
+      0.11370356096977992,
+      0.09945408655589744
+     ]
+    },
+    {
+     "graine": 22,
+     "impot_total_euros": 95547327992.91997,
+     "revenu_imposable_euros": 1224989183059.88,
+     "complement_rfr_euros": 142911920086.35,
+     "parts_moyennes": 1.6276853340286124,
+     "foyers_droits_simples_positifs": 20890966.26,
+     "temoins": {
+      "1": 13103831.2,
+      "2": 20885664.18,
+      "3": 6853221.550000001,
+      "4": 433176.00999999995,
+      "5": 61343.44
+     },
+     "effectifs_dixiemes": [
+      0.10518224997023858,
+      0.09183714859653132,
+      0.10108125544700482,
+      0.10202518937721014,
+      0.09674263086283273,
+      0.1010053391479288,
+      0.10461790164792821,
+      0.08810854592500458,
+      0.10307377640904597,
+      0.10632596261627494
+     ]
+    },
+    {
+     "graine": 23,
+     "impot_total_euros": 95342768214.18002,
+     "revenu_imposable_euros": 1223857722687.85,
+     "complement_rfr_euros": 144044374264.31,
+     "parts_moyennes": 1.6307178729383789,
+     "foyers_droits_simples_positifs": 20563897.33,
+     "temoins": {
+      "1": 13103831.15,
+      "2": 20885663.77,
+      "3": 6853221.569999999,
+      "4": 433175.96,
+      "5": 61343.450000000004
+     },
+     "effectifs_dixiemes": [
+      0.10562424833054691,
+      0.09083253870876257,
+      0.09980509412822157,
+      0.11395992372097621,
+      0.09626560807371252,
+      0.08879983942032273,
+      0.10556366663113048,
+      0.08552618415398208,
+      0.11077047002071079,
+      0.10285242681163398
+     ]
+    },
+    {
+     "graine": 24,
+     "impot_total_euros": 95445284642.12001,
+     "revenu_imposable_euros": 1223208906158.6199,
+     "complement_rfr_euros": 144691796664.76,
+     "parts_moyennes": 1.6289632359709663,
+     "foyers_droits_simples_positifs": 20932753.840000004,
+     "temoins": {
+      "1": 13103831.18,
+      "2": 20885664.19,
+      "3": 6853221.49,
+      "4": 433175.9,
+      "5": 61343.39
+     },
+     "effectifs_dixiemes": [
+      0.10585480011585147,
+      0.09199374980467823,
+      0.09785139977240592,
+      0.10633329993447081,
+      0.09451424221548978,
+      0.09383873382158861,
+      0.10307839654635448,
+      0.09316116263859116,
+      0.11325370286034474,
+      0.1001205122902248
+     ]
+    },
+    {
+     "graine": 25,
+     "impot_total_euros": 95375090881.26001,
+     "revenu_imposable_euros": 1223889844048.21,
+     "complement_rfr_euros": 144010426983.58,
+     "parts_moyennes": 1.6282588706705237,
+     "foyers_droits_simples_positifs": 20935429.9,
+     "temoins": {
+      "1": 13103831.27,
+      "2": 20885664.21,
+      "3": 6853221.6,
+      "4": 433175.92999999993,
+      "5": 61343.45000000001
+     },
+     "effectifs_dixiemes": [
+      0.1064084971973475,
+      0.08609389922434113,
+      0.1048924749528358,
+      0.10307130095943526,
+      0.09224553638678341,
+      0.09646977450606285,
+      0.10903003843426255,
+      0.09260076792274274,
+      0.11089884043012777,
+      0.098288869986061
+     ]
+    },
+    {
+     "graine": 26,
+     "impot_total_euros": 94968108440.04999,
+     "revenu_imposable_euros": 1222710707006.6602,
+     "complement_rfr_euros": 145189540586.65,
+     "parts_moyennes": 1.6209533864666568,
+     "foyers_droits_simples_positifs": 20856348.48,
+     "temoins": {
+      "1": 13103831.31,
+      "2": 20885663.950000003,
+      "3": 6853221.45,
+      "4": 433175.88000000006,
+      "5": 61343.439999999995
+     },
+     "effectifs_dixiemes": [
+      0.10399606898923086,
+      0.09455769532252395,
+      0.09359915494088733,
+      0.1060492161792947,
+      0.09977612429158825,
+      0.10073749239010261,
+      0.10757896311143372,
+      0.08314450505364376,
+      0.10892518833944882,
+      0.10163559138184594
+     ]
+    },
+    {
+     "graine": 27,
+     "impot_total_euros": 94939420236.41995,
+     "revenu_imposable_euros": 1223526609756.56,
+     "complement_rfr_euros": 144374698219.99,
+     "parts_moyennes": 1.6223393040532252,
+     "foyers_droits_simples_positifs": 20809775.16,
+     "temoins": {
+      "1": 13103831.26,
+      "2": 20885664.16,
+      "3": 6853221.67,
+      "4": 433175.8999999999,
+      "5": 61343.47000000001
+     },
+     "effectifs_dixiemes": [
+      0.10621993427762877,
+      0.09040876072149505,
+      0.09846094849466869,
+      0.10847368072945439,
+      0.09365097987975175,
+      0.09668289881611501,
+      0.10531912079349488,
+      0.08491722066124788,
+      0.11324634327042774,
+      0.10262011235571603
+     ]
+    },
+    {
+     "graine": 28,
+     "impot_total_euros": 95332003827.0,
+     "revenu_imposable_euros": 1224508020436.19,
+     "complement_rfr_euros": 143392570070.93,
+     "parts_moyennes": 1.6325076069460438,
+     "foyers_droits_simples_positifs": 20724700.28,
+     "temoins": {
+      "1": 13103831.129999999,
+      "2": 20885663.93,
+      "3": 6853221.709999999,
+      "4": 433175.93,
+      "5": 61343.450000000004
+     },
+     "effectifs_dixiemes": [
+      0.10639843467135135,
+      0.09013165240366462,
+      0.09960868900520334,
+      0.10613191007933412,
+      0.09860258569802807,
+      0.09765740421907718,
+      0.10059281212974854,
+      0.08743599225851967,
+      0.10937756369568019,
+      0.10406295583939276
+     ]
+    },
+    {
+     "graine": 29,
+     "impot_total_euros": 95757870068.12001,
+     "revenu_imposable_euros": 1223500401315.08,
+     "complement_rfr_euros": 144399864243.41998,
+     "parts_moyennes": 1.6313407165972031,
+     "foyers_droits_simples_positifs": 20624791.16,
+     "temoins": {
+      "1": 13103831.12,
+      "2": 20885663.93,
+      "3": 6853221.49,
+      "4": 433175.9,
+      "5": 61343.41999999999
+     },
+     "effectifs_dixiemes": [
+      0.1034874698561908,
+      0.09174541042957873,
+      0.09718997573051563,
+      0.10915222307754952,
+      0.10025938342941734,
+      0.09472211042995461,
+      0.10091798939165933,
+      0.08781269149910692,
+      0.11188408425913557,
+      0.10282866189689154
+     ]
+    },
+    {
+     "graine": 30,
+     "impot_total_euros": 94930382681.66005,
+     "revenu_imposable_euros": 1222688094344.5,
+     "complement_rfr_euros": 145213587741.71002,
+     "parts_moyennes": 1.6293446991630607,
+     "foyers_droits_simples_positifs": 20545490.96,
+     "temoins": {
+      "1": 13103831.34,
+      "2": 20885663.65,
+      "3": 6853221.6899999995,
+      "4": 433175.93000000005,
+      "5": 61343.47
+     },
+     "effectifs_dixiemes": [
+      0.10402004530923152,
+      0.09288561703954155,
+      0.10020577940875239,
+      0.11070371059989843,
+      0.09329566162905394,
+      0.09669933573362413,
+      0.10059853184069004,
+      0.08954702953134645,
+      0.11056009214440929,
+      0.10148419676345231
+     ]
+    }
+   ],
+   "bloquant_des": null,
+   "decision": null
+  }
+ ]
+}

@@ -206,14 +206,17 @@ def test_population_conforme_et_calee(pop1, entrees):
     assert len(doc["foyers"]["id"]) == entrees.structure["plan"]["foyers"] == 5000
     assert doc["graine_population"] == 1 and doc["millesime"] == 2024
     tol = entrees.marges.tolerances
-    assert tol == {1: 0.01, 2: 0.01, 3: 0.05, 4: 0.02, 5: 0.02, 6: 0.02}
+    attendu = {1: 0.01, 2: 0.01, 3: 0.05, 4: 0.02, 5: 0.02, 6: 0.02}
+    if entrees.marges.tranches_quotient is not None:  # C-B10-b activée (reconstruction groupée)
+        attendu |= {7: 0.02, 8: 0.05}
+    assert tol == attendu
     for k, m in pop1.rapport["par_marge"].items():
         assert abs(m["max"]) <= tol[k], (k, m)
     # Recalcul depuis le fichier (RFR et parts par fiscal.py) : mêmes conclusions. La marge 4 a besoin des
     # salaires exonérés (S1, S2, S4, S5), qui ne sont pas une colonne de FIS-001.
     ec = population.ecarts_document(doc, entrees, pop1.salaires_exoneres)
-    assert set(ec) == {1, 2, 3, 4, 5, 6} and all(ec[k] <= tol[k] for k in ec)
-    assert set(population.ecarts_document(doc, entrees)) == {1, 2, 3, 5, 6}
+    assert set(ec) == set(attendu) and all(ec[k] <= tol[k] for k in ec)
+    assert set(population.ecarts_document(doc, entrees)) == set(attendu) - {4}
     assert len(pop1.octets()) <= population.TAILLE_MAX
     # Hauts revenus sur-représentés : poids moyen au-delà de 100 000 € bien plus faible.
     assert pop1.rapport["hauts_revenus"] >= 400
@@ -370,7 +373,8 @@ def test_verifier_document_refuse_les_incoherences(pop1, entrees):
 def test_check_du_fichier_versionne():
     resultats = population.check(RACINE / "data/jeu")
     assert [m for n, m in resultats if n == "ECHEC"] == []
-    assert sum(1 for n, m in resultats if n == "OK" and m.startswith("marge ")) == 6
+    nb_marges = 8 if population.Entrees.charger().marges.tranches_quotient is not None else 6
+    assert sum(1 for n, m in resultats if n == "OK" and m.startswith("marge ")) == nb_marges
 
 
 def test_moteur_charge_la_population(pop1):
@@ -439,8 +443,10 @@ def test_marges_tranches_quotient_ramenees_aux_residents(entrees):
     assert tq.seuils == list(LEG.seuils[1:])
     assert sum(tq.cibles) == pytest.approx(41_337_236, rel=1e-12)
     assert all(c / p == pytest.approx(41_337_236 / 41_426_564) for c, p in zip(tq.cibles, tq.publies, strict=True))
-    # Désactivée dans la structure versionnée tant que la reconstruction groupée n'a pas eu lieu.
-    assert entrees.marges.tranches_quotient is None
+    # Désactivée dans la structure versionnée tant que la reconstruction groupée n'a pas eu lieu ; activée,
+    # elle donne les mêmes cibles.
+    if entrees.marges.tranches_quotient is not None:
+        assert entrees.marges.tranches_quotient.cibles == tq.cibles
 
 
 @pytest.fixture(scope="module")
