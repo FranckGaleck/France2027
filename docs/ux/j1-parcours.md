@@ -537,7 +537,7 @@ rebours en mois, réponses proposées par le moteur avec leur bandeau, entrée �
 qui tombe en saison budgétaire est annoncée dans l'agenda et présentée après l'étape budgétaire du mois
 (design.md §5).
 
-### 4.14 Bilan d'étape et révélation (maquettes 17 à 20)
+### 4.14 Bilan d'étape et révélation (maquettes 17 à 20, et 40)
 
 Ordre de design.md §12.1, avec retour arrière possible entre les écrans 1 à 3 :
 
@@ -557,13 +557,31 @@ Ordre de design.md §12.1, avec retour arrière possible entre les écrans 1 à 
    étiqueté comme tel. Chaque ligne s'ouvre sur sa cascade. Pas de ventilation par décile ni par région tant
    que §11.4 s'applique.
 5. **Questionnaire Q-B** (version de test), avant la révélation.
-6. **Révélation** (après « Terminer » seulement) : école du monde, paramètres qui ont le plus pesé placés dans
-   la fourchette des conseillers (dessin et mots), prévisions qui se sont trompées et canal qui l'explique,
-   graine, la **même ligne de limite connue** qu'à l'écran 3, Q-C (version de test), « Rejouer ce monde » et
-   « Nouvelle partie ». La partie est close.
+6. **Révélation, en temps successifs** (après « Terminer » seulement ; révision J1-UX4, maquettes 20 et 40 ;
+   `retours-par-decision.md` A7 ; ADR 0003-A7, point 6). Un **bandeau de rejeu collant en tête**, dès le premier
+   temps : « Rejouer ce monde », « Autre monde », « Passer à l'écran de fin », et ce que veut dire « mêmes chocs »
+   (`textes.rejeu.aide.meme`, plus une phrase d'exemple à écrire : un événement tiré au hasard revient au même mois
+   quand ses conditions sont réunies, par exemple la mise en cause de la ministre ; le mois est lu dans le journal
+   de la partie). Puis :
+   1. **La vraie valeur tombe** : pour `parametres_determinants[0]`, les 30 avis des conseillers en points, leur
+      fourchette et leur médiane ; 3 s plus tard, la valeur du monde (triangle) et son **quart dit en mots**
+      (`textes.rejeu.quart.*`). Les deux paramètres suivants au clic, un par un. Une phrase dit comment le moteur
+      l'a désigné (année rejouée avec ce paramètre à la médiane des conseillers). Mouvement réduit : pas de chute.
+   2. **Ce que vos conseillers ont manqué** : `erreurs_de_prevision[0]` (publié, médiane, bande, position), relié
+      au paramètre du temps 1 (`canal` nul au J1) ; cascade à un clic ; les autres prévisions dans l'ordre du moteur.
+   3. **Le pari d'avril et les études**, relus avec la vraie valeur (champs de l'hypothèse, D6 ; études rendues).
+   4. **Le crochet de rejeu** (`rejeu.crochet`, J1-N11) : il ne suggère ni levier ni sens.
+   5. **La réplique de clôture** de la ministre (ou de qui lui a succédé), selon son trait, jamais affiché.
+   6. **Écran de fin** : « Rejouer ce monde » et « Autre monde » en tête, puis la carte de fin et la une finale ;
+      école du monde, graine, et la **même ligne de limite connue** qu'à l'écran 3, derrière un lien.
+   Version de test : un clic sur un bouton de rejeu ouvre d'abord **Q-C**, puis lance ; « Passer » mène à l'écran
+   de fin, où Q-C précède aussi les boutons. La partie est close. Données manquantes : les 30 valeurs des
+   conseillers, les bornes et l'unité par paramètre, la position de chaque erreur (§8.1, D9) ; sans elles, l'axe
+   montre la fourchette et la vraie valeur seulement.
 
 **Télémétrie** : `bilan_ouvert` (à l'ouverture de l'écran 1), `ecran` à chaque écran, `questionnaire_debut`
-et `questionnaire_fin` (Q-B, Q-C), `revelation_ouverte`, `rejouer` (`ce_monde` ou `autre_monde`),
+et `questionnaire_fin` (Q-B, Q-C), `revelation_ouverte`, `ecran` par temps de la révélation (`revelation.1` à
+`revelation.6`), `rejouer` (`ce_monde` ou `autre_monde`),
 `session_fin`.
 
 ### 4.15 Clarté de l'objectif : pastille « Cap », 4 chiffres, prochain rendez-vous, « Ce qui est en jeu » (maquettes 35 et 36, J1-UX4)

@@ -55,7 +55,8 @@ de `params/`.
 | Bilan | Objectifs et année | `captures/17-bilan-objectifs-annee.png` |
 | Bilan | Choix de la suite | `captures/18-bilan-choix-suite.png` |
 | Bilan | Écart à la France tendancielle | `captures/19-bilan-ecart-tendanciel.png` |
-| Bilan | Révélation | `captures/20-revelation.png` |
+| Bilan | Révélation en temps successifs, boutons de rejeu en tête (J1-UX4) | `captures/20-revelation.png` (à régénérer) |
+| Bilan | Téléphone : révélation en temps successifs (J1-UX4) | `captures/40-mobile-revelation.png` (à produire) |
 | Fin | Écran de fin, bloc « Votre carte de fin » | `captures/23-fin-partager.png` |
 | Fin | Carte de fin, format carré | `captures/24-carte-de-fin-carre.png` |
 | Fin | Carte de fin, format vertical et zones sûres | `captures/25-carte-de-fin-verticale.png` |
