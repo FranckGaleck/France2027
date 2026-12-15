@@ -38,7 +38,8 @@ export default defineConfig({
     // Dossier de build configurable (F2027_DIST) : deux suites e2e locales ne partagent pas le même dist.
     outDir: process.env["F2027_DIST"] ?? "dist",
     // Deux pages : le jeu et le banc de déterminisme (pont du moteur, T13 ; banc complet de qa, T16).
-    rolldownOptions: { input: { index: page("index.html"), banc: page("banc.html") } },
+    // Troisième page : vitrine des composants de dev-ux sur fixtures (J1-DX1), pour les tests e2e et les captures.
+    rolldownOptions: { input: { index: page("index.html"), banc: page("banc.html"), vitrine: page("vitrine-fin.html") } },
   },
   // Le Worker du moteur est un module ES (import du code généré par wasm-bindgen).
   worker: { format: "es" },
