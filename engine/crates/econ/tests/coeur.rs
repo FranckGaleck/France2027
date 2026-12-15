@@ -425,6 +425,29 @@ fn calage_du_depart() {
         &sans_choc,
     )
     .unwrap();
+    // Relecture (règle d'écriture de `macro.json` v2) : les flottants de calage écrits dans leur représentation la
+    // plus courte se relisent au bit près, et I4 en t0 tient sur les valeurs relues.
+    let mut relue = f.brutes.clone();
+    let relire = |x: f64| -> f64 { format!("{x}").parse::<f64>().unwrap() };
+    relue.rho_cal = relire(f.brutes.rho_cal);
+    assert_eq!(relue.rho_cal.to_bits(), f.brutes.rho_cal.to_bits());
+    relue.mu_p = relire(f.brutes.mu_p);
+    relue.part_revenus_distribues = relire(f.brutes.part_revenus_distribues);
+    relue.calage.delta_cal = relire(f.brutes.calage.delta_cal);
+    assert_eq!(relue, f.brutes);
+    construire(
+        relue,
+        &centrale(),
+        &legislation_depart(),
+        &f.ir,
+        Some(&BaremeTest),
+    )
+    .unwrap();
+    // Un `rho_cal` arrondi à 1e-8 (forme de la v1) casse I4 en t0 à 1e-9.
+    let mut arrondie = f.brutes.clone();
+    arrondie.rho_cal = (f.brutes.rho_cal * 1e8 + 0.37).trunc() / 1e8 - 4e-9;
+    let err = construire(arrondie, &centrale(), &legislation_depart(), &f.ir, None).unwrap_err();
+    assert_eq!(err.code(), "DONNEES_INVALIDES", "{err}");
     // I4 en t0 refusé au chargement si les composantes ne bouclent pas.
     let mut b = f.brutes.clone();
     b.etat.consommation = EurosVolume::nouveau(4.3e11).unwrap();

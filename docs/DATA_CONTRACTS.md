@@ -1580,9 +1580,11 @@ du J0 et des fixtures). Il refuse la version 1 (`DONNEES_INVALIDES`, « version_
 `comptes_depart`, `raccords`, `coefficients`, `tableau_entrees_sorties`, `finances_publiques`, `sources`, `unites`)
 restent pour `make data-check` et l'affichage ; le moteur les ignore. Dans `coeur`, toute clé inconnue ou manquante
 est refusée. Nombres JSON simples (aucun `{valeur, nature}` dans `coeur`) : la nature et la méthode de chaque
-valeur vont dans `sources`, clé `champ: "coeur.<chemin>"`. Montants et volumes **trimestriels**, **non arrondis**
-(écrits avec 17 chiffres significatifs : le moteur vérifie I4 en `t0` à 10⁻⁹ près du PIB, ce qu'un arrondi à 10⁻⁸
-de `rho_cal` ne permet pas).
+valeur vont dans `sources`, clé `champ: "coeur.<chemin>"`. Montants et volumes **trimestriels**, **non arrondis**.
+**Règle d'écriture des flottants de `coeur`** (décision du manager) : chaque flottant est écrit dans sa
+représentation la plus courte qui se relit à l'identique (`repr` d'un `float` Python, `Display` d'un `f64` Rust),
+jamais arrondi à un nombre fixe de décimales : le moteur vérifie I4 en `t0` à 10⁻⁹ près du PIB, ce qu'un arrondi à
+10⁻⁸ de `rho_cal` ne permet pas. Le test du moteur sur I4 en `t0` relit les valeurs ainsi écrites.
 
 ```json
 {"coeur": {
@@ -1633,9 +1635,10 @@ plus ancien au plus récent ; listes de 4 : `t0 − 3` à `t0` ; listes de 2 : `
 **Autres clés de `coeur`**
 
 * `ebe_precedent` (euros) : `EBE_{t0−1}`, même champ que `excedent_brut_exploitation` ; il fait `AUT_{t0} = α EBE_{t0−1}`.
-* `contenus` : `μ` de MAC-001, section 6, valeurs de `coefficients.contenus_importations` (`mu_g` : **sur la base
-  des achats publics `G^ach`**, base retenue par MAC-001 ; le `mu_G` de la v1, sur la dépense de consommation des
-  APU, est à convertir ou à faire trancher par `eco-macro`).
+* `contenus` : `μ` de MAC-001, section 6, valeurs de `coefficients.contenus_importations`. `mu_g` est **sur la base
+  des achats publics `G^ach`** : c'est `coefficients.contenus_importations.mu_G_achats`
+  (`μ_G^ach = μ_G^{P3} × consommation_apu / G^ach`, conversion tranchée par `eco-macro` en J1-C1-M3, environ
+  0,242), jamais le `mu_G` de la v1.
 * `mu_p` (part) : `μ_P` de MAC-001, section 1, part des consommations intermédiaires importées dans les coûts de la
   production marchande (TES, même année que les contenus). **Absent de la v1.**
 * `part_revenus_distribues` : `α_AUT`, valeur de la v1. `rho_cal` : `ρ^cal` **recalculé à pleine précision**, tel
@@ -1643,7 +1646,7 @@ plus ancien au plus récent ; listes de 4 : `t0 − 3` à `t0` ; listes de 2 : `
 * `taux_epargne_depart` (part) : `s̄_0`, taux d'épargne des ménages au départ (valeur de
   `comptes_depart.taux_epargne_menages`). `taux_epargne_reference` (part) : `s̄^{2017}`, taux d'épargne de
   l'ensemble des ménages dans la source des taux par cinquième de MAC-001 (même source que `s_q`). **Absent de la
-  v1** ; s'il relève de `params/` plutôt que des données, `econometre` le dit et le moteur le lira là.
+  v1.** Donnée observée (Insee) : elle vit dans `macro.json` avec sa source, pas dans `params/`.
 * `calage` (ADR 0003-A8, points 6 et 8 ; valeurs de `t0`, volumes = valeurs puisque les prix valent 1) :
   * `remuneration_publique_par_tete` (euros par tête) : `w^pub_0` = D1 des APU / `N^pub` ;
   * `part_salaire_brut_public` (part) : D11 / D1 des APU ;
