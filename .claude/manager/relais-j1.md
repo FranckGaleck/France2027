@@ -3,12 +3,19 @@
 Besoins entre agents à créer en tâches. Cocher en supprimant la ligne une fois la tâche lancée.
 
 ## Chemin critique C1 (cœur macro) et barème
-- Revues avant `validee` de MAC-001, TRA-001, FIN-001, FIS-002 à 005 : econometre (J1-C1-R1), eco-travail (R2), verificateur-sources (VS4, ~50 sources), neutralite (N9). Puis architecte (champs `etat_depart` figés avec eco-macro et eco-fiscalite, `ExogenesTrimestre`).
+- Revues avant `validee` de MAC-001, TRA-001, FIN-001, FIS-002 à 005 : eco-travail (R2) FAIT, neutralite (N9) FAIT ; en cours : econometre (J1-C1-R1), verificateur-sources (VS4), eco-macro (J1-C1-M2, réserves R-M et R-T), eco-fiscalite (J1-C1-FIS6, barèmes a(r) et c(r), bloquant pour C1-4). Puis architecte (champs `etat_depart` figés avec eco-macro et eco-fiscalite, `ExogenesTrimestre`).
 - data-engineer C1-3b : μ_k (entrées-sorties), revenus distribués, détention de la dette ; recettes_observees, assiettes_legales, depenses[θ][k], chômage, APUL, retraités, part taux normal ; tranches de salaire (jeu et 2012) ; champs `question_etude` et `localisation_c2` au schéma des fiches ; `B10-biais-sommet-ir.json` dans `data/jeu/`.
 - dev-moteur C1-4 : MAC/TRA/FIN + `pib.croissance_annuelle` (ADR 0010-A1 point 8) ; retirer le repli `avec_parametres_jeu`, constantes v2 et contrôle SHA256SUMS en Rust ; READMEs du moteur.
 - econometre C1-5 (CICE) ; C-B10-b (calage foyers par tranche) avec data-scientist en phase C, avant le 15 janvier pour la décision, reconstruction groupée.
 - devops : unités `euros_par_tonne_co2`, `tonnes_co2` (décommenter `fiscal.energie.carbone.taux`) ; motif `J1b` dans le schéma des épisodes ; `tools/check_exposition.py` (spécification rendement d'un point §5).
 - Relevés humains : AFT (maturité, titres indexés), Trésor-Éco 371, textes de loi (CSS, CGI, CIBS…), directives 2006/112/CE et 2022/2523.
+
+### Suites de la revue de neutralité J1-N9 (`docs/neutralite/revue-c1-fis-j1.md`)
+- eco-fiscalite, après J1-C1-FIS6 (barèmes) : R-P1 (domaine du déficit selon l'échantillon de la source), R-P2 (`I_0` mesuré au départ, avec politologue), R-P3 (indexation du point d'indice en `hypothese_de_jeu`, bandeau dans les deux sens), R-P5 (renommer `ue.pilier2.taux_minimum` → `jeu.is.plancher_pilier2`, avec eco-europe), R-F2a (règle 4 de D2 dans FIS-002 et `leviers.yaml`), R-F2b (« levier à fort rendement »), R-F3 (Limites de φ = 1 en baisse), R-F4 (biais IS « bénéfices fixes », règle BIAIS-COMMUN 5 %), `AUT` avant/après IS (réponse d'eco-macro J1-C1-M2), remarques de forme FIS-005.
+- `leviers.yaml` (R-L1) : barème avec `biais: levier.biais.sommet_ir` et condition IR-REC vert ou B10 affiché ; conditions de la CSG reprises de `demo.yaml` ; règle BIAIS-COMMUN en en-tête. Confier à eco-fiscalite avec la tâche ci-dessus.
+- Au passage en `validee` : `neutralite: favorable_avec_reserves` dans les `revues` des 7 fiches, renvoyant à la revue.
+- narrative-designer : textes des biais `benefices_fixes` et `emissions_fixes` (deux faces ; dire que l'effet sur les émissions n'est pas calculé) ; bandeau de D2 (R-P3) ; fragments de K1 symétriques (R-P4 : déclenchement par la seule prime, aucune mesure désignée, décrue rapportée comme la montée).
+- game-designer-equilibrage : robots, vérifier que « déficit » ne domine pas sur 12 mois ; si oui, corriger par l'information, les objectifs ou le seuil de K1, jamais par les β.
 
 ## Événements (coupe-circuit 18 janvier)
 - EV-S devops : schéma A5, `check_evenements.py`, contrôles textuels (`api::cartes`, `statu_quo` absent de `web/src/`), ids de `base`.
