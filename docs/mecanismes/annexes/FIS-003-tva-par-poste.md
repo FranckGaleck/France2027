@@ -12,7 +12,8 @@ colonne manque, FIS-003 applique un `π_s` commun à tous les segments (`simplif
 ## 1. Ce que la colonne doit contenir
 
 `π_s = Σ_p C_{s,p} θ_p / Σ_p C_{s,p}`, où `C_{s,p}` est la dépense du segment `s` en poste `p` (enquête Budget de
-famille 2017, `insee-bdf-2017-depenses`, tableau TF106, par niveau de vie) et `θ_p` la part de la dépense du poste
+famille 2017, `insee-bdf-2017-depenses`, tableau TF206 (structure par décile de niveau de vie), comme `macro.json` ;
+TF106 donne les montants) et `θ_p` la part de la dépense du poste
 taxée à 20 %. Le numérateur et le dénominateur portent sur la **consommation des ménages toutes taxes comprises**,
 loyers compris (exonérés, donc `θ = 0`), pour que `π_s` dise bien quelle part du budget est touchée.
 
@@ -48,7 +49,8 @@ bas que celui des ménages aisés. Ce sens n'est pas une valeur : il ne doit ser
    produit, donc `θ_p` après passage à la nomenclature COICOP. Tableau et colonne exacts à identifier par
    `data-engineer` ; non ouvert dans cette tâche.
 2. **BOFiP, BOI-TVA-LIQ-30** (taux réduits, ouvert aux agents) : listes de biens et services par taux, à relier aux
-   sous-postes de TF106.
+   sous-postes de la nomenclature de l'enquête (si TF206 ne publie que des postes à trois chiffres, à vérifier sur le fichier, la part `θ` des
+   postes mixtes doit venir d'une autre source, piste 1).
 3. **Relevé humain** des articles du CGI (`cgi-art-278`), versions au 1er janvier 2024.
 
 ## 4. Contrôle de cohérence proposé (pour `data-engineer`, avant de publier la colonne)
@@ -62,4 +64,5 @@ fixera. Un écart fort signale un `θ` mal classé, pas une valeur à caler.
 - IPP, barèmes de la taxation indirecte : https://baremes.ipp.eu/parameters/taxation-indirecte/ (taux par catégorie
   légale, sans correspondance avec la consommation). L'ancienne adresse
   https://www.ipp.eu/en/ipp-tax-and-benefit-tables/indirect-taxation/ répond 404.
-- Insee, Budget de famille 2017, TF106 (`insee-bdf-2017-depenses`), déjà au registre.
+- Insee, Budget de famille 2017, TF206 (`insee-bdf-2017-depenses`), déjà au registre ; champ : ménages ordinaires, France
+  hors Mayotte (Insee Première n° 1749, https://www.insee.fr/fr/statistiques/4127596), à confirmer.
