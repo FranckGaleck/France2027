@@ -134,6 +134,8 @@ def controler_parametres(racine: Path = RACINE) -> Rapport:
         if p.get("nature") == "legal":
             controler_parametre_legal(p, lieu, rapport)
         controler_references_sources(p, lieu, sources, rapport)
+    for message in controler_champs_etude([p for _, p in charger_parametres(racine)], charger_fiches(racine)):
+        rapport.ajouter(message)
     registre = [p for chemin, p in charger_parametres(racine) if chemin.parent.name == "registre"]
     for message in controler_series(registre):
         rapport.ajouter(f"params/registre : {message}")
@@ -158,6 +160,42 @@ def controler_references_sources(p: dict, lieu: str, sources: dict[str, dict], r
             rapport.ajouter(f"paramètre {lieu} : source {ref.get('id')} non vérifiée")
         if not ref.get("page"):
             rapport.ajouter(f"paramètre {lieu} : page ou tableau manquant pour {ref.get('id')}")
+
+
+# --- Champs d'étude (ADR 0003-A4b, point 23 ; A6, point 2) ---
+
+STATUTS_FICHE_IMPLEMENTEE = {"implementee", "validee-donnees"}
+CHAMPS_ETUDE = ("question_etude", "exclusion_etude", "localisation_c2")
+
+
+def controler_champs_etude(parametres: list[dict], fiches: dict[str, dict]) -> list[str]:
+    """Champs d'étude réservés aux paramètres de P ; `question_etude` et `exclusion_etude` s'excluent ; tout
+    paramètre de P lu par un mécanisme implémenté (fiche `implementee` ou `validee-donnees`) porte exactement un
+    des deux (contrôle 1 du point 2 d'A6). Les autres paramètres de P peuvent les porter à l'avance."""
+    erreurs = []
+    lus = {
+        (ident, pid)
+        for ident, f in fiches.items()
+        if f.get("statut") in STATUTS_FICHE_IMPLEMENTEE
+        for pid in f.get("parametres") or []
+    }
+    lus_par: dict[str, list[str]] = {}
+    for ident, pid in sorted(lus):
+        lus_par.setdefault(pid, []).append(ident)
+    for p in parametres:
+        pid = p.get("id", "?")
+        dans_p_ = p.get("nature", "monde") == "monde" and p.get("distribution") != "fixe"
+        for champ in CHAMPS_ETUDE:
+            if champ in p and not dans_p_:
+                erreurs.append(f"paramètre {pid} : {champ} réservé aux paramètres de P (monde, non fixe)")
+        if "question_etude" in p and "exclusion_etude" in p:
+            erreurs.append(f"paramètre {pid} : question_etude et exclusion_etude s'excluent")
+        if dans_p_ and pid in lus_par and ("question_etude" in p) == ("exclusion_etude" in p):
+            erreurs.append(
+                f"paramètre {pid} : lu par {', '.join(lus_par[pid])} (implémenté) ; il porte exactement un champ "
+                "parmi question_etude et exclusion_etude"
+            )
+    return erreurs
 
 
 # --- Séries de longueur variable (ADR 0005-A1, point 2) ---

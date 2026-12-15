@@ -282,11 +282,20 @@ passer `r.salaires_exoneres` de la même graine. `construire(1, e).octets()` ég
   refusent un champ porté par un paramètre qui n'y a pas droit :
   * `indexation` : `prix`, `smic` ou `aucune` (défaut si absent), paramètres `legal` seulement ; `smic` est refusé
     jusqu'à la fiche du SMIC (J1-C3) ;
-  * `question_etude` : identifiant `^[a-z0-9_]+$`, paramètres de `P` seulement (`monde`, distribution non fixe) ;
+  * `question_etude` : identifiant `^[a-z][a-z0-9_]{2,63}$` (ADR 0003-A6, point 2), paramètres de `P` seulement
+    (`monde`, distribution non fixe) ; une question est l'ensemble des paramètres qui portent le même identifiant ;
+  * `exclusion_etude` (A6, point 2) : raison de l'exclusion, au moins 20 caractères, reprise dans le tableau de
+    JEU-001 ; paramètres de `P` seulement ; exclut `question_etude` ;
   * `localisation_c2` : liste non vide, sans doublon, de variables publiées du point 13
     (`pib.croissance_trimestrielle`, `chomage.taux`, `prix.inflation`, `apu.solde_part_pib`, `apu.dette_part_pib`,
     `taux.prime_de_risque` ; `pib.croissance_annuelle`, dérivée de publication, est hors de `V_C2`), paramètres de
     `P` seulement.
+
+  Contrôle 1 (`make check`, `tools/registres.py`) : tout paramètre de `P` lu par un mécanisme implémenté (cité
+  dans `parametres:` d'une fiche `implementee` ou `validee-donnees`) porte **exactement un** champ parmi
+  `question_etude` et `exclusion_etude` ; les autres peuvent les porter à l'avance. Filtre 2 (constructeur
+  `params`, vérifié par `make data-check`) : `question_etude` et `localisation_c2` ne sont recopiés que pour les
+  paramètres lus par un mécanisme implémenté ; `exclusion_etude` n'est **jamais** recopié.
 * Champ facultatif `serie` (ADR 0005-A1, point 2), paramètres `legal` seulement : modèle d'identifiant d'une série
   de longueur variable, qui contient une fois `<k>` (motif `^[a-z0-9_.]*<k>[a-z0-9_.]*$`), par exemple
   `fiscal.ir.bareme.tranche_<k>.taux`. L'`id` est le modèle où `<k>` vaut un entier `k ≥ 1` sans zéro en tête. La

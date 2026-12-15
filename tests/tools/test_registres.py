@@ -444,3 +444,43 @@ def test_millesime_regles_1_et_2(tmp_path):
     assert any("millesime 2020 ≠ dossier 2012" in e for e in erreurs), erreurs
     assert any("en double dans le dossier" in e for e in erreurs), erreurs
     assert any("que des paramètres légaux" in e for e in erreurs), erreurs
+
+
+# --- Champs d'étude (ADR 0003-A6, point 2, contrôle 1) ---
+
+MOTIF_EXCLUSION = "paramètre calibré sur une convention comptable, sans étude possible"
+
+
+def _depot_etude(tmp_path: Path, parametre: dict, statut_fiche: str = "implementee") -> Path:
+    racine = depot(tmp_path)
+    ecrire(racine / "sources/registre.yaml", [SOURCE_OK])
+    ecrire(racine / "params/registre/a.yaml", [parametre])
+    (racine / "docs/mecanismes/TRA-009.md").write_text(
+        f"---\nid: TRA-009\nstatut: {statut_fiche}\nparametres: [{parametre['id']}]\n---\n\nTexte.\n",
+        encoding="utf-8",
+    )
+    return racine
+
+
+def test_parametre_de_p_lu_par_un_mecanisme_implemente_sans_champ_d_etude(tmp_path):
+    erreurs = controler_parametres(_depot_etude(tmp_path, PARAM_OK)).erreurs
+    assert any("exactement un champ" in e for e in erreurs), erreurs
+    assert controler_parametres(_depot_etude(tmp_path / "b", PARAM_OK, "revue")).ok
+
+
+def test_parametre_de_p_lu_avec_question_ou_exclusion(tmp_path):
+    for i, champ in enumerate(({"question_etude": "question_a"}, {"exclusion_etude": MOTIF_EXCLUSION})):
+        rapport = controler_parametres(_depot_etude(tmp_path / str(i), dict(PARAM_OK, **champ)))
+        assert rapport.ok, rapport.erreurs
+
+
+def test_question_et_exclusion_s_excluent(tmp_path):
+    p = dict(PARAM_OK, question_etude="question_a", exclusion_etude=MOTIF_EXCLUSION)
+    erreurs = controler_parametres(_depot_etude(tmp_path, p, "revue")).erreurs
+    assert any("s'excluent" in e for e in erreurs), erreurs
+
+
+def test_champs_d_etude_hors_de_p_refuses(tmp_path):
+    p = dict(PARAM_LEGAL, exclusion_etude=MOTIF_EXCLUSION)
+    erreurs = controler_parametres(_depot_etude(tmp_path, p, "revue")).erreurs
+    assert any("exclusion_etude réservé aux paramètres de P" in e for e in erreurs), erreurs

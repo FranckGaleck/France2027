@@ -22,6 +22,8 @@ REQUIRES: list[str] = []
 PRODUCES = ["params.json"]
 FORMAT = "france2027.params"
 SOUS_DOSSIERS = ("registre", "jeu")
+CHAMPS_ETUDE = ("question_etude", "exclusion_etude", "localisation_c2")
+STATUTS_IMPLEMENTES = {"implementee", "validee-donnees"}
 
 
 def _texte_dates(v):
@@ -62,6 +64,8 @@ def construire() -> dict:
                 e["fichier"] = fichier
                 entrees.append(e)
     entrees.sort(key=lambda e: e["id"])
+    lus = parametres_lus_par_mecanismes_implementes()
+    entrees = [filtrer_champs_etude(e, lus) for e in entrees]
     return {
         "format": FORMAT,
         "version_format": 1,
@@ -115,10 +119,34 @@ def _controle_champs(e: dict) -> list[tuple[str, str]]:
         elif e["indexation"] == "smic":
             out.append(("ECHEC", f"params.json : {pid} : indexation « smic » refusée jusqu'à la fiche du SMIC (J1-C3)"))
     dans_p = e.get("nature") == "monde" and e.get("distribution") != "fixe"
-    for champ in ("question_etude", "localisation_c2"):
+    for champ in CHAMPS_ETUDE:
         if champ in e and not dans_p:
             out.append(("ECHEC", f"params.json : {pid} : {champ} réservé aux paramètres de P (monde, non fixe)"))
+    if "question_etude" in e and "exclusion_etude" in e:
+        out.append(("ECHEC", f"params.json : {pid} : question_etude et exclusion_etude s'excluent (ADR 0003-A6)"))
     return out
+
+
+def parametres_lus_par_mecanismes_implementes() -> set[str]:
+    """Paramètres cités dans `parametres:` d'une fiche au statut `implementee` ou `validee-donnees` (ADR 0003-A6,
+    point 2)."""
+    lus: set[str] = set()
+    dossier = paths.MECANISMES
+    for chemin in sorted(dossier.glob("*.md")) if dossier.exists() else []:
+        texte = chemin.read_text(encoding="utf-8")
+        if chemin.name.startswith("_") or not texte.startswith("---"):
+            continue
+        entete = yaml.safe_load(texte.split("---", 2)[1]) or {}
+        if entete.get("statut") in STATUTS_IMPLEMENTES:
+            lus.update(entete.get("parametres") or [])
+    return lus
+
+
+def filtrer_champs_etude(e: dict, lus: set[str]) -> dict:
+    """Filtre du constructeur (ADR 0003-A6, point 2) : `question_etude` et `localisation_c2` recopiés pour les seuls
+    paramètres lus par un mécanisme implémenté ; `exclusion_etude` jamais recopié."""
+    retires = {"exclusion_etude"} | (set() if e["id"] in lus else {"question_etude", "localisation_c2"})
+    return {k: v for k, v in e.items() if k not in retires}
 
 
 def check(jeu_dir: Path) -> list[tuple[str, str]]:
@@ -137,6 +165,7 @@ def check(jeu_dir: Path) -> list[tuple[str, str]]:
     if "usage" in d:
         out.append(("ECHEC", "params.json : le paquet du jeu ne porte pas usage (ADR 0005, point 4)"))
     validateur = _validateur()
+    lus = parametres_lus_par_mecanismes_implementes()
     for e in params:
         if str(e.get("fichier", "")).startswith("millesimes/"):
             out.append(("ECHEC", f"params.json : {e.get('id')} vient de params/millesimes (ADR 0005, point 3)"))
@@ -145,6 +174,12 @@ def check(jeu_dir: Path) -> list[tuple[str, str]]:
         if not e.get("fichier"):
             out.append(("ECHEC", f"params.json : {e.get('id')} sans fichier d'origine"))
         out += _controle_champs(e)
+        if "exclusion_etude" in e:
+            out.append(("ECHEC", f"params.json : {e.get('id')} : exclusion_etude n'est jamais recopié (ADR 0003-A6)"))
+        if e.get("id") not in lus and ("question_etude" in e or "localisation_c2" in e):
+            out.append(
+                ("ECHEC", f"params.json : {e.get('id')} : champ d'étude sur un paramètre qu'aucun mécanisme implémenté ne lit")
+            )
         brut = {k: v for k, v in e.items() if k != "fichier"}
         for err in validateur.iter_errors(brut):
             out.append(("ECHEC", f"params.json : {e.get('id')} : {err.message}"))

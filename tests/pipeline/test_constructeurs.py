@@ -31,7 +31,15 @@ def params_tmp(tmp_path, monkeypatch):
     for d in ("registre", "jeu"):
         (tmp_path / "params" / d).mkdir(parents=True)
     monkeypatch.setattr(paths, "PARAMS", tmp_path / "params")
+    monkeypatch.setattr(paths, "MECANISMES", tmp_path / "mecanismes")
     return tmp_path / "params"
+
+
+def fiche(params_tmp, ident: str, statut: str, parametres: list[str]) -> None:
+    dossier = params_tmp.parent / "mecanismes"
+    dossier.mkdir(exist_ok=True)
+    entete = yaml.safe_dump({"id": ident, "statut": statut, "parametres": parametres})
+    (dossier / f"{ident}.md").write_text(f"---\n{entete}---\n\nTexte.\n", encoding="utf-8")
 
 
 def ecrire(chemin, donnees):
@@ -86,9 +94,10 @@ def test_params_doublon_et_schema(params_tmp):
     [
         ({"indexation": "prix"}, "indexation réservée"),
         ({"nature": "legal", "distribution": "fixe", "indexation": "smic"}, "smic"),
-        ({"nature": "legal", "distribution": "fixe", "question_etude": "q1"}, "question_etude réservé"),
+        ({"nature": "legal", "distribution": "fixe", "question_etude": "question_1"}, "question_etude réservé"),
         ({"distribution": "fixe", "localisation_c2": ["chomage.taux"]}, "localisation_c2 réservé"),
-        ({"nature": "jeu", "question_etude": "q1"}, "question_etude réservé"),
+        ({"nature": "jeu", "question_etude": "question_1"}, "question_etude réservé"),
+        ({"distribution": "fixe", "exclusion_etude": "x" * 20}, "exclusion_etude réservé"),
     ],
 )
 def test_params_champs_a4b_refuses(params_tmp, ajout, motif):
@@ -101,14 +110,54 @@ def test_params_champs_a4b_acceptes_et_schema(params_tmp):
     legal = {**PARAM, "id": "a.legal.taux", "nature": "legal", "distribution": "fixe", "indexation": "prix"}
     monde = {**PARAM, "question_etude": "elasticite_travail", "localisation_c2": ["chomage.taux", "prix.inflation"]}
     ecrire(params_tmp / "registre" / "a.yaml", [legal, monde])
+    fiche(params_tmp, "TRA-009", "implementee", ["fiscal.exemple.taux"])
     d = {e["id"]: e for e in params.construire()["parametres"]}
     assert d["a.legal.taux"]["indexation"] == "prix"
     assert d["fiscal.exemple.taux"]["localisation_c2"] == ["chomage.taux", "prix.inflation"]
     # Dérivée de publication hors de V_C2, identifiant de question hors motif : refusés par le schéma.
-    for mauvais in ({"localisation_c2": ["pib.croissance_annuelle"]}, {"question_etude": "Q 1"}, {"indexation": "x"}):
+    for mauvais in (
+        {"localisation_c2": ["pib.croissance_annuelle"]},
+        {"question_etude": "Q 1"},
+        {"question_etude": "q1"},  # motif d'A6 : une lettre puis 2 à 63 caractères
+        {"exclusion_etude": "trop court"},
+        {"indexation": "x"},
+    ):
         ecrire(params_tmp / "registre" / "a.yaml", [{**PARAM, **mauvais}])
         with pytest.raises(ValueError, match="invalide"):
             params.construire()
+
+
+def test_params_filtre_des_champs_d_etude(params_tmp, dossiers):
+    """ADR 0003-A6, point 2 : question_etude et localisation_c2 recopiés pour les seuls paramètres lus par un
+    mécanisme implémenté ; exclusion_etude jamais recopié ; les deux champs s'excluent."""
+    motif = "paramètre calibré sur une convention comptable, sans étude possible"
+    lu = {**PARAM, "id": "a.lu", "question_etude": "question_a", "localisation_c2": ["chomage.taux"]}
+    exclu = {**PARAM, "id": "b.exclu", "exclusion_etude": motif}
+    non_lu = {**PARAM, "id": "c.non_lu", "question_etude": "question_c", "localisation_c2": ["prix.inflation"]}
+    ecrire(params_tmp / "registre" / "a.yaml", [lu, exclu, non_lu])
+    fiche(params_tmp, "TRA-009", "implementee", ["a.lu", "b.exclu"])
+    fiche(params_tmp, "TRA-010", "revue", ["c.non_lu"])
+    d = {e["id"]: e for e in params.construire()["parametres"]}
+    assert d["a.lu"]["question_etude"] == "question_a" and d["a.lu"]["localisation_c2"] == ["chomage.taux"]
+    assert "exclusion_etude" not in d["b.exclu"]
+    assert not {"question_etude", "localisation_c2"} & set(d["c.non_lu"])
+    params.build()
+    assert [n for n, _ in params.check(dossiers["jeu"])] == ["OK"]
+    # Une copie hors filtre est refusée par le check.
+    p = dossiers["jeu"] / "params.json"
+    brut = json.loads(p.read_text(encoding="utf-8"))
+    for e in brut["parametres"]:
+        if e["id"] == "c.non_lu":
+            e["question_etude"] = "question_c"
+        if e["id"] == "b.exclu":
+            e["exclusion_etude"] = motif
+    p.write_text(dumps_jeu(brut), encoding="utf-8")
+    messages = [m for n, m in params.check(dossiers["jeu"]) if n == "ECHEC"]
+    assert any("aucun mécanisme implémenté" in m for m in messages), messages
+    assert any("jamais recopié" in m for m in messages), messages
+    ecrire(params_tmp / "registre" / "a.yaml", [{**lu, "exclusion_etude": motif}])
+    with pytest.raises(ValueError, match="s'excluent"):
+        params.construire()
 
 
 def test_params_contraintes_tirage(params_tmp):

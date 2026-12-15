@@ -52,9 +52,14 @@
       "enum": ["prix", "smic", "aucune"]
     },
     "question_etude": {
-      "description": "Paramètres de P seulement (nature monde, distribution non fixe) ; ADR 0003-A4b, point 23 : une question d'étude est l'ensemble des paramètres qui portent le même identifiant.",
+      "description": "Paramètres de P seulement (nature monde, distribution non fixe) ; ADR 0003-A4b, point 23, et A6, point 2 : une question d'étude est l'ensemble des paramètres qui portent le même identifiant. Exclut exclusion_etude.",
       "type": "string",
-      "pattern": "^[a-z0-9_]+$"
+      "pattern": "^[a-z][a-z0-9_]{2,63}$"
+    },
+    "exclusion_etude": {
+      "description": "Paramètres de P seulement ; ADR 0003-A6, point 2 : raison pour laquelle le paramètre n'est pas étudiable (reprise dans le tableau de JEU-001). Exclut question_etude. Jamais recopié dans params.json.",
+      "type": "string",
+      "minLength": 20
     },
     "localisation_c2": {
       "description": "Paramètres de P seulement ; ADR 0003-A4b, point 23 : variables publiées (point 13) dont la prévision localise ce paramètre (L_v). Les dérivées de publication (pib.croissance_annuelle) sont hors de V_C2.",
