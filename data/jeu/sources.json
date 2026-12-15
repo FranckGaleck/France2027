@@ -299,54 +299,54 @@
     {
      "chemin": "chomage_ipc.xml",
      "url": "https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/001688527+011814630",
-     "sha256": "46d9bf170a3f3ee9a64abb1bd7f756aae4f60f7a636ba97ebb05149c7a30472d",
+     "sha256": "11bfd713c6598c4f8f9dbfa6d7a43e2d8e56765004005d51a71bfb37bf1d44d3",
      "octets": 61088,
-     "recupere_le": "2026-12-14T20:54:16+00:00",
+     "recupere_le": "2026-12-15T18:14:57+00:00",
      "empreinte_contenu": "6fe90452f3e8937490872200649c2a7464975fe12b9a2a0ef5aef4c332f00fff",
      "registre": "insee-bdm-emploi-chomage-ipc"
     },
     {
      "chemin": "cnt_branches.xml",
      "url": "https://bdm.insee.fr/series/sdmx/data/CNT-2020-CB?startPeriod=2009",
-     "sha256": "95a559b70fe1863735343841a42d60f88e81134196044d8361467d3fb3b933f0",
+     "sha256": "cdcbc5827691fee12cd153d3bc0ae0d71ea46a6215aaf79a6a35128e6497752b",
      "octets": 4296058,
-     "recupere_le": "2026-12-14T20:54:10+00:00",
+     "recupere_le": "2026-12-15T18:14:51+00:00",
      "empreinte_contenu": "5ffdaa80d7a4929e7a5078139b1412d5da5c30a14d701e3786ffc6f9ca3e0169",
      "registre": "insee-bdm-cnt-2020"
     },
     {
      "chemin": "cnt_pib.xml",
      "url": "https://bdm.insee.fr/series/sdmx/data/CNT-2020-PIB-EQB-RF?startPeriod=2009",
-     "sha256": "6ddabcad7ee2816e89d42ba20c06ba8a8e1eaa13d82090c3bf624b531fa2cb71",
+     "sha256": "e4c86755180ae663214e9f883429139bb902b595a815fa22afcbf410015f95a1",
      "octets": 492827,
-     "recupere_le": "2026-12-14T20:54:03+00:00",
+     "recupere_le": "2026-12-15T18:14:43+00:00",
      "empreinte_contenu": "7f408cc030c7aad287f30ea3896a7adf1c3f02ef53680102ec35e2548988d8b4",
      "registre": "insee-bdm-cnt-2020"
     },
     {
      "chemin": "cnt_secteurs.xml",
      "url": "https://bdm.insee.fr/series/sdmx/data/CNT-2020-CSI?startPeriod=2009",
-     "sha256": "5ad78d2ae712730355bf4d0b8b46c3e97f4bd32d68fff456629075642f720612",
+     "sha256": "4043a0b24cf0ef0a571ea88e1fb8ed1c0150f703b4600f8722a7abbc69a038a1",
      "octets": 2365056,
-     "recupere_le": "2026-12-14T20:54:05+00:00",
+     "recupere_le": "2026-12-15T18:14:46+00:00",
      "empreinte_contenu": "2f07cc264d03aadc325b1080414298ae4a653bb86b17e88f6df07b0d674b9cb1",
      "registre": "insee-bdm-cnt-2020"
     },
     {
      "chemin": "dette_apu.xml",
      "url": "https://bdm.insee.fr/series/sdmx/data/DETTE-TRIM-APU-2020?startPeriod=2009",
-     "sha256": "65c9533398eaa6f2480141a93aaaf6ef5a8057365867816caa68b521907076ca",
+     "sha256": "43946ea2c3025a5dca732d642787c4d6c56dc12a709cd0fe988e1ae4f677332e",
      "octets": 144309,
-     "recupere_le": "2026-12-14T20:54:10+00:00",
+     "recupere_le": "2026-12-15T18:14:51+00:00",
      "empreinte_contenu": "9edb26f84a359f083350fdeb38c918460482668986df9e7c273b6051eb921362",
      "registre": "insee-bdm-dette-trim-apu-2020"
     },
     {
      "chemin": "emploi_regional.xml",
      "url": "https://bdm.insee.fr/series/sdmx/data/TCRED-EMPLOI-SALARIE-TRIM?startPeriod=2011",
-     "sha256": "f40f00999739fe63f8c806f4d85c4e38ecb8c519c8ffc9349b859e4f07782e67",
+     "sha256": "2ed3a923e8e5aeb49c294eb3d08b4ec935519a5485a086d5f99e944aa2089be5",
      "octets": 8905189,
-     "recupere_le": "2026-12-14T20:54:15+00:00",
+     "recupere_le": "2026-12-15T18:14:56+00:00",
      "empreinte_contenu": "3eac42aec5131d2c5c8ae5903e29b0c88da1da5fc4374cce4fad8cb51e237487",
      "registre": "insee-bdm-emploi-chomage-ipc"
     }
@@ -360,12 +360,14 @@
    "licence": "Licence Ouverte 2.0 (conditions générales de l'Insee, https://www.insee.fr/fr/information/2008466)",
    "mention": "Source : Insee, comptes nationaux annuels (base 2020), projections de population active 2022-2070, enquête Budget de famille 2017",
    "registre": "insee-cna-2020-patrimoine-t8200",
-   "millesime": "Comptes de patrimoine 2025 (base 2020) ; projection de population active 2022 ; Budget de famille 2017",
+   "millesime": "Comptes de patrimoine 2025 et comptes des APU 2025 (base 2020) ; projection de population active 2022 ; Budget de famille 2017 ; salaires du privé 2024 (base Tous salariés)",
    "description": "Patrimoine financier net des secteurs institutionnels en fin d'année (2012 et 2025), population active projetée en moyenne annuelle, coefficients budgétaires par décile de niveau de vie.",
    "utilise_pour": [
     "Patrimoine financier net de départ des quatre secteurs (macro.json)",
     "Scénario de population active (macro.json, scenario_exogene)",
-    "Parts de l'énergie dans la consommation par segment (macro.json, segments)"
+    "Parts de l'énergie dans la consommation par segment (macro.json, segments)",
+    "Recettes observées, dépense typée par sous-secteur et dépense de chômage (macro.json, FIN-001)",
+    "Tranches de salaire en multiples du Smic (macro.json, TRA-001)"
    ],
    "fichiers": [
     {
@@ -373,23 +375,71 @@
      "url": "https://www.insee.fr/fr/statistiques/fichier/6453758/ECRT2022_EC1.xlsx",
      "sha256": "670e599b7724761622fb1150eb8c8df6a761ec16c4b5ba459b0749267bd1de01",
      "octets": 46083,
-     "recupere_le": "2026-12-14T20:54:19+00:00",
+     "recupere_le": "2026-12-15T18:15:03+00:00",
      "registre": "insee-projection-population-active-2022"
+    },
+    {
+     "chemin": "SL2023_EQTP08.csv",
+     "url": "https://www.insee.fr/fr/statistiques/fichier/8660332/EQTP08.csv",
+     "sha256": "0d9e7c8fed0d4d6555f234417ef8bc92cc6c75c4c3d17e8d72454b16cead120f",
+     "octets": 6008,
+     "recupere_le": "2026-12-15T18:21:35+00:00",
+     "registre": "insee-salaires-prive-series-longues-2023"
+    },
+    {
+     "chemin": "SL2023_SMIC35.csv",
+     "url": "https://www.insee.fr/fr/statistiques/fichier/8660332/SMIC35.csv",
+     "sha256": "4675c9defc215d14257c9d9199090bf2e66088ce110df59f0226f8a1768b9d4a",
+     "octets": 2024,
+     "recupere_le": "2026-12-15T18:21:35+00:00",
+     "registre": "insee-salaires-prive-series-longues-2023"
     },
     {
      "chemin": "TF206.csv",
      "url": "https://www.insee.fr/fr/statistiques/fichier/4648335/TF206.csv",
      "sha256": "a90587abe7da57949b503bf2cda5ee2afc27870fd23461df5bafec0d7f05ce7a",
      "octets": 7591,
-     "recupere_le": "2026-12-14T20:54:19+00:00",
+     "recupere_le": "2026-12-15T18:15:03+00:00",
      "registre": "insee-budget-famille-2017-tf206"
+    },
+    {
+     "chemin": "T_3301_fr.xlsx",
+     "url": "https://www.insee.fr/fr/statistiques/fichier/8988847/T_3301_fr.xlsx",
+     "sha256": "85d7904d60819cc582ec7bae8c78c84a7a2047ab640401e799b40734077a6fcd",
+     "octets": 138142,
+     "recupere_le": "2026-12-15T18:19:03+00:00",
+     "registre": "insee-depenses-fonction-2025"
+    },
+    {
+     "chemin": "T_3302_fr.xlsx",
+     "url": "https://www.insee.fr/fr/statistiques/fichier/8988847/T_3302_fr.xlsx",
+     "sha256": "67a9a0be17b8cb8b7457ed9bfa4bed99071665a0822754fad4edd15fac4dc0b7",
+     "octets": 129089,
+     "recupere_le": "2026-12-15T18:19:03+00:00",
+     "registre": "insee-depenses-fonction-2025"
+    },
+    {
+     "chemin": "T_3305_fr.xlsx",
+     "url": "https://www.insee.fr/fr/statistiques/fichier/8988847/T_3305_fr.xlsx",
+     "sha256": "0250ef8342b0c105f3c1761c0b16e6832f8d9f36acfdd56b4d0da8b4f383bc69",
+     "octets": 124438,
+     "recupere_le": "2026-12-15T18:19:04+00:00",
+     "registre": "insee-depenses-fonction-2025"
+    },
+    {
+     "chemin": "T_3306_fr.xlsx",
+     "url": "https://www.insee.fr/fr/statistiques/fichier/8988847/T_3306_fr.xlsx",
+     "sha256": "34d01453f454f917adcb919c1c084c256a275f3d1c4b8ace263be0d24015c759",
+     "octets": 99839,
+     "recupere_le": "2026-12-15T18:19:04+00:00",
+     "registre": "insee-depenses-fonction-2025"
     },
     {
      "chemin": "T_8200_1959_2019_fr.zip",
      "url": "https://www.insee.fr/fr/statistiques/fichier/8988859/T_8200_1959_2019_fr.zip",
      "sha256": "8a2ba41097266a0436c0d5c3b32d786f375d8c3181786d4536f8dfadc75b2a3d",
      "octets": 770570,
-     "recupere_le": "2026-12-14T20:54:18+00:00",
+     "recupere_le": "2026-12-15T18:15:01+00:00",
      "registre": "insee-cna-2020-patrimoine-t8200"
     },
     {
@@ -397,8 +447,56 @@
      "url": "https://www.insee.fr/fr/statistiques/fichier/8988859/T_8200_2025_fr.xlsx",
      "sha256": "d289d4c8c46a7acb30c6b0980d7fc2044b691e182c8d7d28a8e40fd57eb61b13",
      "octets": 14897,
-     "recupere_le": "2026-12-14T20:54:18+00:00",
+     "recupere_le": "2026-12-15T18:14:59+00:00",
      "registre": "insee-cna-2020-patrimoine-t8200"
+    },
+    {
+     "chemin": "ip2079.xlsx",
+     "url": "https://www.insee.fr/fr/statistiques/fichier/8657156/ip2079.xlsx",
+     "sha256": "34b7e19cce45d8a5bc7a83f125d00d694ea6266e06b94531f8815a957f5b7d11",
+     "octets": 42082,
+     "recupere_le": "2026-12-15T18:19:04+00:00",
+     "registre": "insee-ip2079-salaires-prive-2024"
+    },
+    {
+     "chemin": "t_3201_fr.xlsx",
+     "url": "https://www.insee.fr/fr/statistiques/fichier/8988845/t_3201_fr.xlsx",
+     "sha256": "487d4299a5bac8d616000952fd012a0eb6d251a3586508165fc37d64a73a397a",
+     "octets": 43948,
+     "recupere_le": "2026-12-15T18:19:03+00:00",
+     "registre": "insee-comptes-apu-2025"
+    },
+    {
+     "chemin": "t_3202_fr.xlsx",
+     "url": "https://www.insee.fr/fr/statistiques/fichier/8988845/t_3202_fr.xlsx",
+     "sha256": "b72a14c0143def4d251b09bf4f439d05d8111385666f3e0c6231e6236141e71a",
+     "octets": 33672,
+     "recupere_le": "2026-12-15T18:19:03+00:00",
+     "registre": "insee-comptes-apu-2025"
+    },
+    {
+     "chemin": "t_3205_fr.xlsx",
+     "url": "https://www.insee.fr/fr/statistiques/fichier/8988845/t_3205_fr.xlsx",
+     "sha256": "8a9f601ebfe07b23300b5b0eb4fa6d1a35e7a8690ca69dcb1b935384fd15e1df",
+     "octets": 31140,
+     "recupere_le": "2026-12-15T18:19:03+00:00",
+     "registre": "insee-comptes-apu-2025"
+    },
+    {
+     "chemin": "t_3212_fr.xlsx",
+     "url": "https://www.insee.fr/fr/statistiques/fichier/8988845/t_3212_fr.xlsx",
+     "sha256": "6d384593ca748741641802a9a0c4c39be8db49432d8726cc16a5f58f14fea9db",
+     "octets": 34899,
+     "recupere_le": "2026-12-15T18:19:03+00:00",
+     "registre": "insee-comptes-apu-2025"
+    },
+    {
+     "chemin": "t_3217_fr.xlsx",
+     "url": "https://www.insee.fr/fr/statistiques/fichier/8988845/t_3217_fr.xlsx",
+     "sha256": "589b94cf953d0fdb6e07b123dcadfd11b831e866096ec0cfb0911d62ae432790",
+     "octets": 53683,
+     "recupere_le": "2026-12-15T18:19:03+00:00",
+     "registre": "insee-impots-categorie-2025"
     }
    ]
   },
@@ -421,14 +519,103 @@
      "url": "https://data-api.ecb.europa.eu/service/data/IRS/M.DE.L.L40.CI.0000.EUR.N.Z?startPeriod=2009-01&format=csvdata",
      "sha256": "ed369331e198791b4a85ab266f538e172b70b0a9a90beaeb4b5197294c40e117",
      "octets": 77835,
-     "recupere_le": "2026-12-14T20:54:20+00:00"
+     "recupere_le": "2026-12-15T18:15:08+00:00"
     },
     {
      "chemin": "irs_FR.csv",
      "url": "https://data-api.ecb.europa.eu/service/data/IRS/M.FR.L.L40.CI.0000.EUR.N.Z?startPeriod=2009-01&format=csvdata",
      "sha256": "aab853b4ed744c314e6d90902a16cd2b2809579959b803d86ba1b3c08895eee5",
      "octets": 77524,
-     "recupere_le": "2026-12-14T20:54:20+00:00"
+     "recupere_le": "2026-12-15T18:15:06+00:00"
+    }
+   ]
+  },
+  {
+   "id": "eurostat",
+   "titre": "Eurostat : tableau entrées-sorties symétrique de la France (naio_10_cp1700) et dette publique par secteur détenteur (gov_10dd_ggd)",
+   "editeur": "Eurostat (Commission européenne), données transmises par l'Insee",
+   "page": "https://ec.europa.eu/eurostat/web/esa-supply-use-input-tables",
+   "licence": "Réutilisation autorisée avec mention de la source (décision 2011/833/UE ; politique de droits d'auteur d'Eurostat, CC BY 4.0 : https://ec.europa.eu/eurostat/about-us/policies/copyright), à confirmer par conformite",
+   "mention": "Source : Eurostat, tableaux entrées-sorties (naio_10_cp1700) et dette publique (gov_10dd_ggd) ; calculs France2027",
+   "registre": "eurostat-naio-10-cp1700-fr",
+   "millesime": "TES symétrique 2012, 2022 ; dette par détenteur 2020 à 2025",
+   "description": "Tableau entrées-sorties produit × produit aux prix de base, emplois intérieurs et importés séparés ; dette de Maastricht par secteur détenteur.",
+   "utilise_pour": [
+    "Contenus en importations des emplois finals (macro.json, MAC-001)",
+    "Parts de détention de la dette publique (macro.json, MAC-001)"
+   ],
+   "fichiers": [
+    {
+     "chemin": "gov_10dd_ggd_FR.json",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_ggd?format=JSON&geo=FR&unit=MIO_EUR&sector=S13&na_item=GD&maturity=TOTAL&sinceTimePeriod=2019&lang=fr",
+     "sha256": "54be7ef9f44626cdf8ab74b5e271c69f77acd69f05ac0e9ad5bc25a267a4e8c8",
+     "octets": 4642,
+     "recupere_le": "2026-12-15T18:16:00+00:00",
+     "registre": "eurostat-gov-10dd-ggd-fr"
+    },
+    {
+     "chemin": "naio_10_cp1700_FR_2012.json",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_cp1700?format=JSON&geo=FR&unit=MIO_EUR&time=2012&lang=fr",
+     "sha256": "8795fbdc62f320a8984ff65b693566f52cf9e76b0b15f9e1946f05d47ee3834b",
+     "octets": 257162,
+     "recupere_le": "2026-12-15T18:16:00+00:00",
+     "registre": "eurostat-naio-10-cp1700-fr"
+    },
+    {
+     "chemin": "naio_10_cp1700_FR_2022.json",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/naio_10_cp1700?format=JSON&geo=FR&unit=MIO_EUR&time=2022&lang=fr",
+     "sha256": "a8bcc071cfe2cfabd64672908b8ba27985e5c5b468b16b0992da6043bf21eab9",
+     "octets": 493273,
+     "recupere_le": "2026-12-15T18:16:00+00:00",
+     "registre": "eurostat-naio-10-cp1700-fr"
+    }
+   ]
+  },
+  {
+   "id": "cor",
+   "titre": "Conseil d'orientation des retraites, rapport annuel de juin 2026 : données de la partie 2 (tableau 2.1, croissance du nombre de retraités)",
+   "editeur": "Conseil d'orientation des retraites",
+   "page": "https://www.cor-retraites.fr/rapports-du-cor/rapport-annuel-cor-juin-2026-evolutions-perspectives-retraites-france",
+   "licence": "Données publiques d'un organisme public ; conditions de réutilisation à confirmer par conformite (mentions légales du site non trouvées le 2026-12-15)",
+   "mention": "Source : Conseil d'orientation des retraites, rapport annuel de juin 2026, tableau 2.1",
+   "registre": "cor-ra-2026-donnees-p2",
+   "millesime": "Rapport annuel du COR de juin 2026, scénario de référence",
+   "description": "Taux de croissance annuel moyen du nombre de retraités de droit direct par sous-période, observé (2002-2025) et projeté dans le scénario de référence.",
+   "utilise_pour": [
+    "Scénario des effectifs de retraités (macro.json, FIN-001, dérive des pensions)"
+   ],
+   "fichiers": [
+    {
+     "chemin": "Donnees_RA2026_P2.xlsx",
+     "url": "https://www.cor-retraites.fr/sites/default/files/2026-06/Donn%C3%A9es_RA2026_P2.xlsx",
+     "sha256": "0a05bb83be269c72b7148f9b396a36aad73d9d2fc3cb210ef39f6d48d69e33f6",
+     "octets": 736733,
+     "recupere_le": "2026-12-15T18:19:34+00:00",
+     "registre": "cor-ra-2026-donnees-p2"
+    }
+   ]
+  },
+  {
+   "id": "dgfip_is",
+   "titre": "DGFiP Statistiques n° 39, L'impôt sur le bénéfice 2024 des entreprises : bénéfice imposable par taux",
+   "editeur": "Direction générale des Finances publiques",
+   "page": "https://www.impots.gouv.fr/dgfip-statistiques-limpot-sur-le-benefice-2024-des-entreprises",
+   "licence": "Licence Ouverte Etalab 2.0 (mentions légales d'impots.gouv.fr, rubrique « Droits de reproduction »)",
+   "mention": "Source : DGFiP, DGFiP Statistiques n° 39 (septembre 2025)",
+   "registre": "dgfip-statistiques-39-is-2024",
+   "millesime": "DGFiP Statistiques n° 39, impôt sur les bénéfices 2018 à 2024 (2024 provisoire)",
+   "description": "Bénéfice imposable à l'IS par taux d'imposition (15 %, 25 %, taux antérieurs) et déficits, 2018 à 2024, en milliards d'euros.",
+   "utilise_pour": [
+    "Assiettes légales de l'IS au taux normal et au taux réduit (macro.json, FIN-001, FIS-004)"
+   ],
+   "fichiers": [
+    {
+     "chemin": "dgfip_stat_39_is_2024.xlsx",
+     "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/0_publications/dgfip_statistiques/2025/num39_09/dgfip_stat_39_limpot-sur-le-benefice-2024-des-entreprises.xlsx",
+     "sha256": "9637d62fc2f33c36bad5999025e8b077799ab23d5e6630039d1e0f3c4ab82308",
+     "octets": 66743,
+     "recupere_le": "2026-12-15T18:19:54+00:00",
+     "registre": "dgfip-statistiques-39-is-2024"
     }
    ]
   }

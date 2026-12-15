@@ -110,8 +110,8 @@ ci-dessous (`population` après `params`, `territoires` et `validation`, dont il
 | `params.json` | `params` | 61 ko | 0,5 Mo (avec `rules/`, `events/`, `content/`) | moteur |
 | `territoires.json` | `territoires` | 2 ko | 0,8 Mo | moteur, interface |
 | `carte.json` | `carte` | 212 ko | 1,5 Mo | interface (`dev-carte`) seulement |
-| `sources.json` | `almanach` | 24 ko | 0,1 Mo | interface (Almanach) |
-| `macro.json` | `macro` | 69 ko | 0,2 Mo (plafond du check) | moteur (à partir de J1-C1), interface (historique) |
+| `sources.json` | `almanach` | 34 ko (24 ko avant J1-C1-3b) | 0,1 Mo | interface (Almanach) |
+| `macro.json` | `macro` | 106 ko (69 ko avant J1-C1-3b) ; paquet 2012 : 101 ko | 0,2 Mo (plafond du check) | moteur (à partir de J1-C1), interface (historique) |
 | `evenements.json` (ADR 0003-A5, EV-D) | `evenements` | à mesurer | 0,3 Mo | moteur |
 
 Le moteur ne lit que `menages.json`, `params.json` et `territoires.json` (ADR 0003, D11 et D15), reçus en
@@ -1212,8 +1212,8 @@ un bogue de modèle, sans repli.
 
 #### `macro.json` tel que construit (J1-C1-3, `data-engineer`)
 
-Le constructeur `macro` (`pipeline/build/macro.py`) lit `insee_bdm`, `insee_comptes`, `bce_irs`,
-`data/jeu/menages.json`, `data/jeu/territoires.json` et `params/jeu/calendrier.yaml`. Il n'a aucune constante
+Le constructeur `macro` (`pipeline/build/macro.py`, calculs de J1-C1-3b dans `pipeline/build/macro_donnees.py`)
+lit `insee_bdm`, `insee_comptes`, `bce_irs`, `eurostat`, `cor`, `dgfip_is`, `data/jeu/menages.json`, `data/jeu/territoires.json` et `params/jeu/calendrier.yaml`. Il n'a aucune constante
 économique. Les comptes publiés vont jusqu'à 2026T3 : le départ du jeu (2027T1) n'est pas publié.
 
 **Règles de construction**
@@ -1263,6 +1263,8 @@ Le constructeur `macro` (`pipeline/build/macro.py`) lit `insee_bdm`, `insee_comp
   PIB publié et les capacités de financement des trimestres de raccord.
 * Dans `historique_initial` et `scenario_exogene`, chaque valeur porte sa propre `nature`.
 * Chaque entrée de `sources` porte `nature` (`observe`, `scenario`, `derive` ou `estime`) et `methode`.
+* Blocs ajoutés par J1-C1-3b : `coefficients`, `tableau_entrees_sorties`, `finances_publiques`,
+  `tranches_salaires` (section suivante).
 
 **`etat_depart`**
 
@@ -1284,22 +1286,8 @@ Les noms suivent le brouillon de MAC-001 et, pour la dette, le contrat de FIN-00
 `solde_4_trimestres`). Le moteur refuse un champ inconnu : la liste est à figer avec `eco-macro` et
 `eco-fiscalite` quand les fiches seront validées.
 
-**Données demandées par les fiches et pas encore fournies** (à construire dans une tâche suivante) :
-
-* MAC-001 :
-  * contenus en importations `μ_k` (tableau entrées-sorties) ;
-  * part des revenus distribués (`AUT`) ;
-  * parts de détention de la dette ;
-  * `ρ^cal`, qui se déduit de `comptes_depart` : `variation_stocks / pib_valeur`.
-  Les parts `ω_s` se calculent sur la population du paquet (MAC-001, section 4).
-* FIN-001 :
-  * `recettes_observees` par ligne de la table des impôts (les lignes de `comptes_depart.administrations` sont celles
-    des comptes trimestriels, pas celles de la table) ;
-  * `assiettes_legales` (fiches FIS-002 à FIS-005) ;
-  * `depenses[θ][k]` et `depense_chomage` ;
-  * scénario des APUL, `retraites_effectifs` ;
-  * `part_consommation_taux_normal` par segment.
-* TRA-001 : table des tranches de salaire (base « Tous salariés » ou DSN agrégée), pour le jeu et pour 2012.
+**Données demandées par les fiches** : fournies par J1-C1-3b (section « Données de calage de MAC-001, FIN-001 et
+TRA-001 » ci-dessous), sauf celles que cette section marque `null`.
 
 **`historique_initial`**
 
@@ -1314,7 +1302,7 @@ donc `scenario` : sa dette n'est pas encore publiée.
 
 **`scenario_exogene`**
 
-Quatre identifiants, dans l'ordre :
+Sept identifiants, dans l'ordre (les trois derniers ajoutés par J1-C1-3b, en fin) :
 
 | Identifiant | Jeu | Paquet 2012 |
 | --- | --- | --- |
@@ -1322,12 +1310,22 @@ Quatre identifiants, dans l'ordre :
 | `prix_etrangers.croissance` | `null` (`sentier_reference`) | `observe` : déflateur des importations, tant qu'il est publié |
 | `population_active` | `projection` | `observe` : emploi / (1 − chômage), puis projection |
 | `taux_allemand_10_ans` | dernier trimestre complet maintenu (`scenario`) | `observe` |
+| `retraites_effectifs.indice` | `projection` (COR) | `estime` (rythme 2002-2025 du COR) |
+| `apul.depenses` | `null` (`sentier_reference`) | `estime` : annuel publié / 4, jusqu'à 2025 |
+| `apul.recettes` | `null` (`sentier_reference`) | `estime` : annuel publié / 4, jusqu'à 2025 |
 
 Notes :
 * `null` de nature `sentier_reference` : aucune donnée. Le moteur prend la valeur du sentier de référence de
   MAC-001 (paramètre de `params/`), jamais zéro.
 * Projection de population active : projection Insee 2022 (scénario central), interpolée en log entre les milieux
   d'années, puis raccordée au niveau de départ.
+* `retraites_effectifs.indice` : `N^ret_t / N^ret_0` de FIN-001, égal à 1 au départ. Chaque année croît au taux
+  annuel moyen de sa sous-période (COR, rapport annuel 2026, tableau 2.1), interpolation log-linéaire entre milieux
+  d'années. Nature `projection` pour les taux de la projection du COR (à partir de 2025), `estime` pour le taux
+  moyen observé 2002-2025 (paquet 2012 : moyenne de période, pas le rythme annuel effectif).
+* `apul.*` : montants **trimestriels** (annuel publié / 4, tableau 3.205). Jeu : aucune donnée après le départ,
+  le moteur prend le sentier de référence (APUL exogènes de FIN-001).
+* Natures permises dans `scenario_exogene` : `observe`, `scenario`, `projection`, `estime`, `sentier_reference`.
 
 **`branches`**
 
@@ -1360,6 +1358,98 @@ Les dixièmes de RFR par part sont assimilés aux déciles de niveau de vie de l
   Chaque indice cite ses séries. La population de 2020 est celle d'ADR 0005, à savoir `validation/donnees/2020` et
   `validation/paquets/2020/params.json`. Le biais déclaré figure dans le fichier. Le choix entre indice agrégé et
   indice par salarié revient à `econometre`, avant tout calcul.
+
+#### Données de calage de MAC-001, FIN-001 et TRA-001 (J1-C1-3b, `data-engineer`)
+
+Natures des valeurs (chaque valeur porte la sienne) : `observe`, `derive` (calcul comptable sur des valeurs
+publiées), `estime` (hypothèse de forme ou proxy, méthode écrite à côté), `projection`, et pour les `null` :
+`sentier_reference`, `a_relever` (la source existe mais le pipeline ne la lit pas : PDF, site fermé aux agents ; un
+humain ou l'économiste de la fiche relève la valeur), `non_publie` (aucune source ouverte), `non_isole` (la grandeur
+est comprise dans une autre ligne publiée). `null` n'est jamais un zéro ; le check refuse un `null` sans l'une de
+ces quatre natures, et une valeur avec l'une d'elles.
+
+**Sources intermédiaires ajoutées**
+
+| Table | Colonnes | Fichier figé |
+| --- | --- | --- |
+| `eurostat/tes` | `annee`, `flux` (`TOTAL`, `DOM`, `IMP`), `ligne`, `colonne`, `valeur` (M€) | `naio_10_cp1700`, France, 2012 et 2022 |
+| `eurostat/dette_detenteurs` | `annee`, `detenteur` (secteur ESA), `valeur` (M€) | `gov_10dd_ggd`, France, 2019 à 2025 |
+| `cor/retraites` | `debut`, `fin`, `croissance_annuelle` | rapport annuel 2026, tableau 2.1 |
+| `dgfip_is/benefice_imposable` | `annee`, `taux`, `milliards` | DGFiP Statistiques n° 39, graphique 2 |
+| `insee_comptes/apu_comptes` | `tableau`, `secteur`, `cote`, `rang`, `libelle`, `code`, `annee`, `valeur_milliards` | tableaux 3.201, 3.202, 3.205, 3.212 |
+| `insee_comptes/impots` | `rang`, `libelle`, `niveau`, `annee`, `valeur_milliards` | tableau 3.217 |
+| `insee_comptes/apu_fonctions` | `tableau`, `secteur`, `operation`, `fonction`, `annee`, `valeur_milliards` | tableaux 3.301, 3.302, 3.305, 3.306 |
+| `insee_comptes/salaires_quantiles`, `insee_comptes/smic` | `annee`, `indicateur`, `euros` | séries longues EQTP08 et SMIC35 (jusqu'à 2023) |
+| `insee_comptes/salaires_centiles` | `annee`, `centile`, `euros_mensuels` | Insee Première n° 2079, tableau complémentaire 3 (2024) |
+
+**`coefficients`** (MAC-001), chaque entrée `{valeur, nature, methode, …}` :
+
+* `contenus_importations` : `mu_C`, `mu_H`, `mu_I`, `mu_G`, `mu_GI`, `mu_X`. Tableau entrées-sorties symétrique
+  de la dernière année publiée au plus tard au millésime (2022 pour le jeu, 2012 pour le paquet), 65 produits.
+  `μ_u = (M_u + m·(I − A_d)⁻¹·f_u) / F_u` : importations directes de l'emploi `u`, plus importations intermédiaires
+  induites par sa part intérieure, sur l'emploi total aux prix d'acquisition. `mu_C` (P3_S14 + P3_S15) et `mu_X`
+  (P6) sont `derive` ; `mu_I`, `mu_GI` (FBCF de tous les secteurs, non ventilée), `mu_H` (FBCF en produits de la
+  construction, aux prix de base) et `mu_G` (dépense de consommation des APU, et non leurs seuls achats) sont
+  `estime`. Le choix de base pour `mu_G` revient à `eco-macro`.
+* `part_revenus_distribues` (`AUT`, `derive`) : (D41 + D42 + D44 + D45 reçus par les ménages + B2 de S14A) /
+  (B2 de S11 + S12 + B2 de S14A), au trimestre de départ.
+* `parts_detention_dette` : `menages`, `entreprises`, `reste_du_monde`, dernière fin d'année publiée au plus tard au
+  départ (2025). `menages` comprend les sociétés non financières (majorant), `entreprises` les sociétés financières.
+  Paquet 2012 : `null`, `non_publie` (ventilation publiée pour la France à partir de 2020).
+* `rho_cal` (`derive`) : `variation_stocks / pib_valeur` de `comptes_depart`.
+
+`tableau_entrees_sorties` porte, pour chaque emploi final, le total, les importations directes et indirectes, et le
+contrôle : la somme des importations induites par les six emplois finals égale les importations (à 10⁻⁴ près).
+
+**FIN-001** (dans `etat_depart`). Montants **annuels**, en euros, au niveau du départ : structure de la dernière
+année annuelle publiée au départ (2025 pour le jeu, 2012 pour le paquet), multipliée par
+`4 × total trimestriel de départ / total annuel de cette année` (un facteur pour les recettes, un pour les dépenses,
+dans `finances_publiques`). Ainsi `Σ / 4` égale exactement `comptes_depart.administrations.total_recettes` et
+`total_depenses` ; les arrondis vont à `autres_prelevements` et à `depenses.autres.ecart_consolidation`.
+
+* `recettes_observees` : `tva` (D211), `csg`, `is` et `ir` (avant crédits d'impôt), `accises_energetiques` (TICPE,
+  TICGN, autres taxes sur l'énergie ; hors TICFE), `cotisations_sociales` (effectives), `composante_carbone`
+  (`null`, `non_isole` : comprise dans les accises), `autres_prelevements` (total des recettes − lignes).
+* `assiettes_legales` :
+  * `csg.activite`, `csg.remplacement`, `csg.patrimoine` : `null`, `a_relever` (REPSS, PDF) ;
+  * `tva.taux_normal` : `null`, `a_relever` (Trésor-Éco n° 371, inaccessible aux agents) ;
+  * `is.taux_normal`, `is.taux_reduit` : bénéfice imposable à 25 % et à 15 % (DGFiP, 2024) × facteur des recettes
+    depuis 2024, `derive` ; paquet 2012 : `null`, `non_publie` (série publiée depuis 2018) ;
+  * `carbone.emissions_tonnes_co2` : `null`, `a_relever`.
+* `depenses[θ][k]`, θ ∈ {`remunerations`, `achats`, `investissement`, `pensions`, `transferts_actifs`, `autres`,
+  `interets`}, k ∈ {`apuc`, `asso`, `apul`, `ecart_consolidation`} :
+  * `remunerations` = D1 ; `achats` = P2 + D632 ; `investissement` = acquisitions moins cessions d'actifs non
+    financiers ; `pensions` = D62 des fonctions 10.2 et 10.3 ; `transferts_actifs` = D62 − pensions ;
+    `autres` = D3 + D7 hors D73 + D9 + D29 + D4 hors D41 + D5 ; `interets` = D41 ;
+  * `apuc` = tableau 3.202 (État et ODAC), `asso` = 3.212, `apul` = 3.205 ; `ecart_consolidation` = APU
+    consolidées − somme des sous-secteurs (flux internes, sans répartition inventée).
+* `transferts_internes[k]` : `verses` (D73 versés) et `recus` (D73 hors D733 + D733 reçus) ; leurs sommes sont égales
+  (contrôle à 0,5 %).
+* `depense_chomage` : D62 de la fonction 10.5 des APU.
+* `finances_publiques.apul` : dépenses et recettes des APUL au départ, capacité de financement publiée de l'année.
+* `segments[].part_consommation_taux_normal` : `null`, `part_consommation_taux_normal_statut: "a_relever"`. La table
+  poste de consommation → taux de TVA revient à `eco-fiscalite`.
+
+**`tranches_salaires`** (TRA-001)
+
+Convention (relais du manager, la même pour les barèmes d'`eco-fiscalite`) : les bornes sont des multiples du
+**Smic horaire brut** de l'année, rapporté au salaire horaire brut. Faute de salaires horaires bruts publiés par
+centile, le rapport est estimé par celui du salaire net annuel en équivalent temps plein au Smic net annuel
+(35 heures) de la même année (`estime`) : il suppose un taux de cotisations salariales uniforme le long de la
+distribution.
+
+* Bornes : 0 ; 1,0 à 2,0 par pas de 0,1 ; 2,25 ; 2,5 ; 2,75 ; 3,0 ; 3,25 ; 3,5 ; tranche ouverte (18 tranches). Le
+  check exige au moins 1,0, 1,3, 1,6, 2,0, 2,5 et 3,5.
+* Par tranche : `borne_basse_smic`, `borne_haute_smic` (`null` pour la dernière), `salaire_moyen_smic`,
+  `part_emploi` (EQTP), `part_masse_salariale`, `part_non_qualifies` (`null`, `non_publie` : aucune source ouverte
+  ne croise tranche de salaire et qualification ; le contrôle R2 de TRA-001 n'est pas calculable).
+* Année : dernière année des séries longues au plus tard au millésime (2023 pour le jeu, 2012 pour le paquet).
+* Méthode : centiles 5 à 99 de 2024 (Insee Première n° 2079) recalés sur D1, Q1, D5, Q3, D9, C95 et C99 de l'année
+  par un rapport interpolé linéairement entre ancres ; répartition linéaire entre centiles ; les 5 % du bas au 5e
+  centile ; le 1 % du haut à la moyenne qui ferme la moyenne publiée.
+* Champ : salariés du privé, apprentis et stagiaires compris, hors agriculture et particuliers employeurs.
+* Contrôles : sommes des parts à 1, `Σ part_emploi × salaire_moyen_smic` = `salaire_moyen_smic` publié, chaque
+  moyenne dans sa tranche, tranches contiguës.
 
 ### Sauvegarde, version de format 2
 

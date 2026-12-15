@@ -12,6 +12,18 @@ Quatre fichiers figés :
 * `TF206.csv` : enquête Budget de famille 2017, France hors Mayotte, coefficients budgétaires (en %) par poste de
   la nomenclature Coicop et par décile de niveau de vie (`DECUC`).
 
+Ajouts de J1-C1-3b (FIN-001 et TRA-001) :
+
+* tableaux 3.201, 3.202, 3.205 et 3.212 des comptes nationaux annuels : dépenses et recettes des APU, de l'APUC
+  (État et ODAC), des APUL et des ASSO, en milliards d'euros, par opération (table `apu_comptes`) ;
+* tableau 3.217 « Principaux impôts par catégorie » (table `impots`) ;
+* tableaux 3.301, 3.302, 3.305 et 3.306 : dépenses par fonction et par opération (table `apu_fonctions`) ;
+* séries longues sur les salaires du secteur privé (base Tous salariés) : `EQTP08.csv` (moyenne et quantiles du
+  salaire net annuel en équivalent temps plein, jusqu'à 2023) et `SMIC35.csv` (Smic brut et net, horaire, mensuel,
+  annuel) ;
+* `ip2079.xlsx` (Insee Première n° 2079, salaires du privé en 2024), onglet « Tableau complémentaire 3 » :
+  centiles 5 à 99 du salaire mensuel net en EQTP (table `salaires_centiles`).
+
 Tableaux publiés, aucune microdonnée.
 """
 
@@ -33,12 +45,29 @@ URL_ACTIFS = "https://www.insee.fr/fr/statistiques/fichier/6453758/ECRT2022_EC1.
 PAGE_BDF = "https://www.insee.fr/fr/statistiques/4648335"
 URL_BDF = "https://www.insee.fr/fr/statistiques/fichier/4648335/TF206.csv"
 
+PAGE_APU = "https://www.insee.fr/fr/statistiques/8988845"
+URL_APU = "https://www.insee.fr/fr/statistiques/fichier/8988845/"
+PAGE_FONCTIONS = "https://www.insee.fr/fr/statistiques/8988847"
+URL_FONCTIONS = "https://www.insee.fr/fr/statistiques/fichier/8988847/"
+URL_SALAIRES_SL = "https://www.insee.fr/fr/statistiques/fichier/8660332/"  # édition jusqu'à 2023
+URL_IP2079 = "https://www.insee.fr/fr/statistiques/fichier/8657156/ip2079.xlsx"
+# tableau des comptes des APU → secteur
+TABLEAUX_APU = {"t_3201": "S13", "t_3202": "S1311", "t_3205": "S1313", "t_3212": "S1314"}
+TABLEAUX_FONCTIONS = {"T_3301": "S13", "T_3302": "S1311", "T_3305": "S1313", "T_3306": "S1314"}
+ANNEE_MIN_APU = 2010  # années conservées des tableaux annuels (paquet 2012 et jeu)
+
 # fichier du cache → (url, entrée du registre)
 FICHIERS: dict[str, tuple[str, str]] = {
     "T_8200_2025_fr.xlsx": (URL_PATRIMOINE + "T_8200_2025_fr.xlsx", "insee-cna-2020-patrimoine-t8200"),
     "T_8200_1959_2019_fr.zip": (URL_PATRIMOINE + "T_8200_1959_2019_fr.zip", "insee-cna-2020-patrimoine-t8200"),
     "ECRT2022_EC1.xlsx": (URL_ACTIFS, "insee-projection-population-active-2022"),
     "TF206.csv": (URL_BDF, "insee-budget-famille-2017-tf206"),
+    **{f"{t}_fr.xlsx": (URL_APU + f"{t}_fr.xlsx", "insee-comptes-apu-2025") for t in TABLEAUX_APU},
+    "t_3217_fr.xlsx": (URL_APU + "t_3217_fr.xlsx", "insee-impots-categorie-2025"),
+    **{f"{t}_fr.xlsx": (URL_FONCTIONS + f"{t}_fr.xlsx", "insee-depenses-fonction-2025") for t in TABLEAUX_FONCTIONS},
+    "SL2023_EQTP08.csv": (URL_SALAIRES_SL + "EQTP08.csv", "insee-salaires-prive-series-longues-2023"),
+    "SL2023_SMIC35.csv": (URL_SALAIRES_SL + "SMIC35.csv", "insee-salaires-prive-series-longues-2023"),
+    "ip2079.xlsx": (URL_IP2079, "insee-ip2079-salaires-prive-2024"),
 }
 # (fichier, membre d'archive ou None, année)
 PATRIMOINES = [("T_8200_1959_2019_fr.zip", "T_8200_2012.xlsx", 2012), ("T_8200_2025_fr.xlsx", None, 2025)]
@@ -125,6 +154,161 @@ def lire_budget_famille(texte: str) -> list[dict]:
     return sortie
 
 
+def _annees(entete: list) -> dict[int, int]:
+    """Colonnes des années d'une ligne d'en-tête : {colonne: année}."""
+    return {j: int(str(c).strip()) for j, c in enumerate(entete) if c and re.fullmatch(r"\d{4}", str(c).strip())}
+
+
+def _code_operation(libelle: str) -> str:
+    """Code SEC entre parenthèses à la fin du libellé (« (D1) », « (D7 hors D73) »), sinon chaîne vide."""
+    m = re.search(r"\(([A-Z][^()]*)\)\s*$", libelle.strip())
+    return m.group(1).strip() if m else ""
+
+
+def lire_apu(lignes: list[list], tableau: str, secteur: str) -> list[dict]:
+    """Tableaux 3.201 à 3.214 : une ligne par (côté, libellé, année), en milliards d'euros."""
+    titre = str(lignes[0][0] or "")
+    if not titre.startswith(tableau.replace("t_", "").replace("3", "3.", 1)) or f"({secteur})" not in titre:
+        raise ValueError(f"{tableau} : titre inattendu {titre!r}")
+    k = next(i for i, r in enumerate(lignes) if len(_annees(r)) > 10)
+    cols = {j: a for j, a in _annees(lignes[k]).items() if a >= ANNEE_MIN_APU}
+    cote, sortie, rang = None, [], 0
+    for r in lignes[k + 1 :]:
+        r = list(r) + [None] * (max(cols) + 2)
+        lib = str(r[1] or "").strip()
+        if lib in ("DEPENSES", "RECETTES", "SOLDES"):
+            cote = lib.lower()
+            continue
+        if not lib or cote is None or all(r[j] in (None, "") for j in cols):
+            continue
+        if lib.startswith("Milliards") or lib.startswith("Source"):
+            break
+        rang += 1
+        for j, a in cols.items():
+            sortie.append(
+                {
+                    "tableau": tableau,
+                    "secteur": secteur,
+                    "cote": cote,
+                    "rang": rang,
+                    "libelle": lib,
+                    "code": _code_operation(lib),
+                    "annee": a,
+                    "valeur_milliards": _nombre(r[j]),
+                }
+            )
+    for attendu in ("Total des dépenses", "Total des recettes", "Capacité (+) ou besoin (-) de financement (B9NF)"):
+        if not any(x["libelle"] == attendu for x in sortie):
+            raise ValueError(f"{tableau} : ligne {attendu!r} absente")
+    return sortie
+
+
+def lire_impots(lignes: list[list]) -> list[dict]:
+    """Tableau 3.217 : une ligne par (rang, libellé, année), en milliards d'euros."""
+    if not str(lignes[0][0] or "").startswith("3.217 Principaux impôts par catégorie"):
+        raise ValueError(f"t_3217 : titre inattendu {lignes[0][0]!r}")
+    k = next(i for i, r in enumerate(lignes) if len(_annees(r)) > 10)
+    cols = {j: a for j, a in _annees(lignes[k]).items() if a >= ANNEE_MIN_APU}
+    sortie, rang = [], 0
+    for r in lignes[k + 1 :]:
+        r = list(r) + [None] * (max(cols) + 2)
+        lib = str(r[1] or "").rstrip()
+        if lib.startswith("Milliards"):
+            break
+        if not lib.strip() or all(r[j] in (None, "") for j in cols):
+            continue
+        rang += 1
+        for j, a in cols.items():
+            v = r[j]
+            sortie.append(
+                {
+                    "rang": rang,
+                    "libelle": lib.strip(),
+                    "niveau": len(lib) - len(lib.lstrip()),
+                    "annee": a,
+                    "valeur_milliards": None if str(v).strip() in ("N.D.", "nd") else _nombre(v),
+                }
+            )
+    return sortie
+
+
+def lire_fonctions(lignes: list[list], tableau: str, secteur: str) -> list[dict]:
+    """Tableaux 3.301 à 3.306 : opération (STO) × fonction (COFOG) × année, en milliards d'euros."""
+    if not str(lignes[0][0] or "").startswith(tableau.replace("T_", "").replace("3", "3.", 1)) or (
+        f"({secteur})" not in str(lignes[0][0])
+    ):
+        raise ValueError(f"{tableau} : titre inattendu {lignes[0][0]!r}")
+    k = next(i for i, r in enumerate(lignes) if len(_annees(r)) > 10)
+    cols = {j: a for j, a in _annees(lignes[k]).items() if a >= ANNEE_MIN_APU}
+    if [str(c) for c in lignes[k + 1][:3]] != ["STO", "Opération comptable", "EXPENDITURE"]:
+        raise ValueError(f"{tableau} : en-tête des colonnes inattendu")
+    sortie = []
+    for r in lignes[k + 2 :]:
+        r = list(r) + [None] * (max(cols) + 2)
+        if not r[2] or not re.fullmatch(r"[A-Z0-9_]+", str(r[0] or "")):
+            continue
+        for j, a in cols.items():
+            sortie.append(
+                {
+                    "tableau": tableau,
+                    "secteur": secteur,
+                    "operation": str(r[0]),
+                    "fonction": str(r[2]),
+                    "annee": a,
+                    "valeur_milliards": _nombre(r[j]),
+                }
+            )
+    return sortie
+
+
+def _csv_insee(brut: bytes) -> list[dict]:
+    try:
+        texte = brut.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        texte = brut.decode("latin-1")
+    return list(csv.DictReader(io.StringIO(texte), delimiter=";"))
+
+
+def lire_quantiles_salaires(brut: bytes) -> list[dict]:
+    """EQTP08.csv : salaire net annuel en EQTP, ensemble des salariés (SEXE = E), moyenne et quantiles."""
+    lignes = _csv_insee(brut)
+    attendu = ["ANNEE1", "SEXE", "MOYENNE", "D1", "Q1", "D5", "Q3", "D9", "C95", "C99"]
+    if not lignes or list(lignes[0])[: len(attendu)] != attendu:
+        raise ValueError(f"EQTP08 : colonnes inattendues {list(lignes[0]) if lignes else None}")
+    sortie = []
+    for r in lignes:
+        if r["SEXE"] != "E":
+            continue
+        for q in attendu[2:]:
+            sortie.append({"annee": int(r["ANNEE1"]), "indicateur": q, "euros": _nombre(r[q])})
+    return sortie
+
+
+def lire_smic(brut: bytes) -> list[dict]:
+    """SMIC35.csv : Smic (base 35 heures) par année : horaire, mensuel et annuel, brut et net."""
+    lignes = _csv_insee(brut)
+    attendu = ["ANNEE12", "DUREE", "SMICBH", "SMICBM", "SMICBA", "SMICNH", "SMICNM", "SMICNA"]
+    if not lignes or list(lignes[0])[: len(attendu)] != attendu:
+        raise ValueError(f"SMIC35 : colonnes inattendues {list(lignes[0]) if lignes else None}")
+    return [{"annee": int(r["ANNEE12"]), "indicateur": k, "euros": _nombre(r[k])} for r in lignes for k in attendu[2:]]
+
+
+def lire_centiles(lignes: list[list]) -> list[dict]:
+    """ip2079, Tableau complémentaire 3 : centiles du salaire mensuel net en EQTP en 2024 (c5 à c99)."""
+    titre = str(lignes[0][0] or "")
+    m = re.search(r"en (\d{4}), par centile", titre)
+    if not m or "salaires mensuels nets" not in titre:
+        raise ValueError(f"ip2079 : titre inattendu {titre!r}")
+    annee = int(m.group(1))
+    sortie = []
+    for r in lignes:
+        if r and re.fullmatch(r"c\d{1,2}", str(r[0] or "").strip()):
+            sortie.append({"annee": annee, "centile": int(str(r[0]).strip()[1:]), "euros_mensuels": _nombre(r[1])})
+    if [x["centile"] for x in sortie] != list(range(5, 100)):
+        raise ValueError("ip2079 : centiles 5 à 99 attendus")
+    return sortie
+
+
 class InseeComptes(Source):
     info = SourceInfo(
         id="insee_comptes",
@@ -142,6 +326,8 @@ class InseeComptes(Source):
             "Patrimoine financier net de départ des quatre secteurs (macro.json)",
             "Scénario de population active (macro.json, scenario_exogene)",
             "Parts de l'énergie dans la consommation par segment (macro.json, segments)",
+            "Recettes observées, dépense typée par sous-secteur et dépense de chômage (macro.json, FIN-001)",
+            "Tranches de salaire en multiples du Smic (macro.json, TRA-001)",
         ],
     )
     colonnes = {
@@ -183,6 +369,46 @@ class InseeComptes(Source):
             Colonne("decile", "texte", "", "DECUC", "Décile de niveau de vie (1 à 10) ou ensemble."),
             Colonne("coefficient", "reel", "part", "COEFF_BUDG", "Coefficient budgétaire publié en %, divisé par 100."),
         ],
+        "apu_comptes": [
+            Colonne("tableau", "texte", "", "(fichier)", "t_3201 (APU), t_3202 (APUC), t_3205 (APUL), t_3212 (ASSO)."),
+            Colonne("secteur", "texte", "", "(titre)", "S13, S1311, S1313 ou S1314."),
+            Colonne("cote", "texte", "", "(section)", "depenses, recettes ou soldes."),
+            Colonne("rang", "entier", "", "", "Rang de la ligne dans le tableau (lignes non vides)."),
+            Colonne("libelle", "texte", "", "(colonne B)", "Libellé Insee de la ligne."),
+            Colonne("code", "texte", "", "(libellé)", "Code SEC entre parenthèses en fin de libellé, sinon vide."),
+            Colonne("annee", "entier", "année", "(en-tête)", "Année (2010 et après)."),
+            Colonne("valeur_milliards", "reel", "milliards d'euros", "(cellule)", "Montant ; null si vide."),
+        ],
+        "impots": [
+            Colonne("rang", "entier", "", "", "Rang de la ligne dans le tableau 3.217 (lignes non vides)."),
+            Colonne("libelle", "texte", "", "(colonne B)", "Libellé Insee de la ligne."),
+            Colonne("niveau", "entier", "", "(indentation)", "Nombre d'espaces en tête du libellé (0 : catégorie)."),
+            Colonne("annee", "entier", "année", "(en-tête)", "Année (2010 et après)."),
+            Colonne("valeur_milliards", "reel", "milliards d'euros", "(cellule)", "Montant ; null si vide ou N.D."),
+        ],
+        "apu_fonctions": [
+            Colonne("tableau", "texte", "", "(fichier)", "T_3301 (APU), T_3302 (APUC), T_3305 (APUL), T_3306 (ASSO)."),
+            Colonne("secteur", "texte", "", "(titre)", "S13, S1311, S1313 ou S1314."),
+            Colonne("operation", "texte", "", "STO", "Opération (OTE, D1, P2, D62…)."),
+            Colonne("fonction", "texte", "", "EXPENDITURE", "Fonction COFOG (GF01… ; _Z : total)."),
+            Colonne("annee", "entier", "année", "(en-tête)", "Année (2010 et après)."),
+            Colonne("valeur_milliards", "reel", "milliards d'euros", "(cellule)", "Montant ; null si vide."),
+        ],
+        "salaires_quantiles": [
+            Colonne("annee", "entier", "année", "ANNEE1", "Année."),
+            Colonne("indicateur", "texte", "", "(colonne)", "MOYENNE, D1, Q1, D5, Q3, D9, C95, C99."),
+            Colonne("euros", "reel", "euros", "(cellule)", "Salaire net annuel en EQTP, secteur privé, ensemble."),
+        ],
+        "smic": [
+            Colonne("annee", "entier", "année", "ANNEE12", "Année."),
+            Colonne("indicateur", "texte", "", "(colonne)", "SMICBH, SMICBM, SMICBA, SMICNH, SMICNM, SMICNA."),
+            Colonne("euros", "reel", "euros", "(cellule)", "Smic (35 heures), moyenne annuelle publiée."),
+        ],
+        "salaires_centiles": [
+            Colonne("annee", "entier", "année", "(titre)", "Année (2024)."),
+            Colonne("centile", "entier", "", "Centile", "Centile 5 à 99."),
+            Colonne("euros_mensuels", "reel", "euros", "Salaire net", "Salaire mensuel net en EQTP au centile."),
+        ],
     }
 
     def fetch(self, force: bool = False) -> None:
@@ -202,11 +428,39 @@ class InseeComptes(Source):
             list(xlsx.read_rows(io.BytesIO((self.cache_dir / "ECRT2022_EC1.xlsx").read_bytes()), "Figure_1"))
         )
         budget = lire_budget_famille((self.cache_dir / "TF206.csv").read_bytes().decode("latin-1"))
-        print(f"    patrimoine {len(patrimoine)} cellules, actifs {len(actifs)} années, budget {len(budget)} lignes")
+
+        def feuille(fichier, nom=None):
+            brut = (self.cache_dir / fichier).read_bytes()
+            nom = nom or xlsx.sheet_names(io.BytesIO(brut))[-1]
+            return list(xlsx.read_rows(io.BytesIO(brut), nom))
+
+        apu = [x for t, sec in TABLEAUX_APU.items() for x in lire_apu(feuille(f"{t}_fr.xlsx"), t, sec)]
+        impots = lire_impots(feuille("t_3217_fr.xlsx"))
+        fonctions = [
+            x for t, sec in TABLEAUX_FONCTIONS.items() for x in lire_fonctions(feuille(f"{t}_fr.xlsx", t), t, sec)
+        ]
+        quantiles = lire_quantiles_salaires((self.cache_dir / "SL2023_EQTP08.csv").read_bytes())
+        smic = lire_smic((self.cache_dir / "SL2023_SMIC35.csv").read_bytes())
+        centiles = lire_centiles(feuille("ip2079.xlsx", "Tableau complémentaire 3"))
+        print(
+            f"    patrimoine {len(patrimoine)} cellules, actifs {len(actifs)} années, budget {len(budget)} lignes, "
+            f"APU {len(apu)}, impôts {len(impots)}, fonctions {len(fonctions)}, salaires {len(quantiles)} + "
+            f"{len(centiles)} centiles"
+        )
         return Resultat(
-            tables={"patrimoine": patrimoine, "population_active": actifs, "budget_famille": budget},
-            millesime="Comptes de patrimoine 2025 (base 2020) ; projection de population active 2022 ; "
-            "Budget de famille 2017",
+            tables={
+                "patrimoine": patrimoine,
+                "population_active": actifs,
+                "budget_famille": budget,
+                "apu_comptes": apu,
+                "impots": impots,
+                "apu_fonctions": fonctions,
+                "salaires_quantiles": quantiles,
+                "smic": smic,
+                "salaires_centiles": centiles,
+            },
+            millesime="Comptes de patrimoine 2025 et comptes des APU 2025 (base 2020) ; projection de population "
+            "active 2022 ; Budget de famille 2017 ; salaires du privé 2024 (base Tous salariés)",
             fichiers=list(FICHIERS),
             notes=[
                 "Patrimoine de 2012 lu dans le membre T_8200_2012.xlsx de l'archive 1959-2019 "

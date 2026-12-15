@@ -36,8 +36,9 @@ import yaml
 
 from ..core import paths
 from ..core.store import atomic_write_text, dumps_jeu, interim_exists, load_table
+from . import macro_donnees as md
 
-REQUIRES = ["insee_bdm", "insee_comptes", "bce_irs"]
+REQUIRES = ["insee_bdm", "insee_comptes", "bce_irs", "eurostat", "cor", "dgfip_is"]
 PRODUCES = ["macro.json", "validation/paquets/2012/macro.json", "validation/paquets/2012/population_ir.json"]
 FORMAT = "france2027.macro"
 FORMAT_POPULATION_IR = "france2027.population_ir"
@@ -113,7 +114,19 @@ VARIABLES_PUBLIEES = [
     "apu.dette_part_pib",
     "taux.prime_de_risque",
 ]
-EXOGENES = ["demande_mondiale.croissance", "prix_etrangers.croissance", "population_active", "taux_allemand_10_ans"]
+EXOGENES = [
+    "demande_mondiale.croissance",
+    "prix_etrangers.croissance",
+    "population_active",
+    "taux_allemand_10_ans",
+    # FIN-001 (J1-C1-3b), ajoutés en fin
+    "retraites_effectifs.indice",
+    "apul.depenses",
+    "apul.recettes",
+]
+NATURES_SCENARIO = ("observe", "scenario", "projection", "estime", "sentier_reference")
+NATURES_VIDES = ("sentier_reference", "a_relever", "non_publie", "non_isole")
+BORNES_TRA_REQUISES = (1.0, 1.3, 1.6, 2.0, 2.5, 3.5)  # TRA-001, relais du manager (J1-C1-3b)
 IDBANK_CHOMAGE = "001688527"  # taux de chômage BIT, France hors Mayotte, CVS
 IDBANK_IPC = "011814630"  # IPC base 2025, ensemble des ménages, France
 SOUS_SECTEURS_DETTE = {"apuc": ("S13111", "S13112"), "asso": ("S1314",), "apul": ("S1313",)}  # FIN-001
@@ -126,6 +139,15 @@ REGISTRE = {
     "actifs": "insee-projection-population-active-2022",
     "budget": "insee-budget-famille-2017-tf206",
     "bce": "bce-irs-taux-longs-fr-de-2009",
+    "tes": "eurostat-naio-10-cp1700-fr",
+    "detenteurs": "eurostat-gov-10dd-ggd-fr",
+    "apu": "insee-comptes-apu-2025",
+    "impots": "insee-impots-categorie-2025",
+    "fonctions": "insee-depenses-fonction-2025",
+    "is": "dgfip-statistiques-39-is-2024",
+    "cor": "cor-ra-2026-donnees-p2",
+    "salaires_sl": "insee-salaires-prive-series-longues-2023",
+    "salaires_centiles": "insee-ip2079-salaires-prive-2024",
 }
 
 
@@ -307,7 +329,10 @@ def construire(
     territoires: list[dict],
     budget: list[dict],
     actifs: list[dict],
+    ext: dict | None = None,
 ) -> tuple[dict, dict]:
+    """`ext` : intermédiaires de J1-C1-3b (tes, detenteurs, apu, impots, fonctions, is, cor, salaires) ; sans lui,
+    le document est celui de J1-C1-3 (tests sur extraits)."""
     c = Comptes(b, t0)
     sources: list[dict] = []
     nat_depart = "observe" if c.observe else "scenario"
@@ -698,6 +723,8 @@ def construire(
                 "valeurs": [v("demande_mondiale.croissance", None, "sentier_reference"), pe, pa, bund_n],
             }
         )
+    if ext is not None:
+        ajouter_scenario_fin001(scenario, t0, ext, source)
     source(
         "scenario_exogene",
         "actifs",
@@ -765,6 +792,16 @@ def construire(
         "majorant (électricité et entretien des véhicules compris), en attente de FIN-001",
     )
 
+    calage = {}
+    if ext is not None:
+        calage = blocs_c13b(
+            c, b, t0, millesime, demande, pib_depart, secteurs_out, total_recettes, total_depenses, ext, source
+        )
+        etat.update(calage.pop("etat_depart"))
+        for ligne in seg_out:
+            ligne["part_consommation_taux_normal"] = None
+            ligne["part_consommation_taux_normal_statut"] = "a_relever"
+
     doc = {
         "format": FORMAT,
         "version_format": 1,
@@ -822,9 +859,188 @@ def construire(
         "scenario_exogene": scenario,
         "branches": branches,
         "segments": seg_out,
+        **calage,
         "sources": sources,
     }
     return doc, c.__dict__
+
+
+def ajouter_scenario_fin001(scenario: list[dict], t0: int, ext: dict, source) -> None:
+    """Scénario de FIN-001 : indice des effectifs de retraités (COR) et APUL (publiés pour un paquet passé)."""
+    ns = [n_de(x["trimestre"]) for x in scenario]
+    a0, a1 = t0 // 4, ns[-1] // 4
+    indice = md.indice_retraites(ext["cor"], a0, range(a0 - 1, a1 + 2))
+    niveaux = {a: x for a, (x, _) in indice.items()}
+    base = interpoler_annuel(niveaux, t0)
+    apu = ext["apu"]
+    for x, n in zip(scenario, ns, strict=True):
+        a = n // 4
+        x["valeurs"].append(
+            {
+                "id": "retraites_effectifs.indice",
+                "valeur": round(interpoler_annuel(niveaux, n) / base, 8),
+                "nature": indice[a][1],  # nature du taux qui mène de l'année a à a + 1
+            }
+        )
+        ap = md.apul_scenario(apu, a)
+        for cle in ("depenses", "recettes"):
+            val = ap[cle]
+            x["valeurs"].append(
+                {
+                    "id": f"apul.{cle}",
+                    "valeur": None if val is None else entier(val * 1e9 / 4),
+                    "nature": "sentier_reference" if val is None else "estime",
+                }
+            )
+    source(
+        "scenario_exogene.retraites_effectifs",
+        "cor",
+        "Données_RA2026_P2.xlsx, Tab 2.1 : croissance annuelle moyenne du nombre de retraités par sous-période "
+        "(2002-2025 observé, 2025-2030 et 2030-2045 projetés, scénario de référence)",
+        "estime",
+        "indice égal à 1 au départ ; chaque année croît au taux de sa sous-période, interpolation log-linéaire entre "
+        "milieux d'années ; nature projection dans la projection du COR, estime sur la moyenne observée 2002-2025",
+    )
+    source(
+        "scenario_exogene.apul",
+        "apu",
+        "t_3205 : total des dépenses et des recettes des APUL (S1313), annuels",
+        "estime",
+        "montant annuel publié / 4 pour chaque trimestre de l'année ; années non publiées : null (sentier_reference, "
+        "FIN-001 : APUL exogènes)",
+    )
+
+
+def blocs_c13b(c, b, t0, millesime, demande, pib_depart, secteurs_out, total_recettes, total_depenses, ext, source):
+    """Données de MAC-001, FIN-001 et TRA-001 ajoutées par J1-C1-3b."""
+    annee_tes = max(a for a in {r["annee"] for r in ext["tes"]} if a <= millesime)
+    tes = md.contenus_importations(ext["tes"], annee_tes)
+    source(
+        "coefficients.contenus_importations",
+        "tes",
+        f"naio_10_cp1700, France, {annee_tes} : tableau symétrique produit × produit (65 produits), emplois "
+        "intérieurs (DOM) et importés (IMP), emplois finals P3_S14, P3_S15, P3_S13, P51G, P5M, P6",
+        "estime",
+        "inverse de Leontief des coefficients intérieurs ; nature de chaque contenu dans le fichier",
+    )
+    # Revenus distribués (AUT) : flux des entreprises vers les ménages hors salaires, en part de l'EBE.
+    men = secteurs_out["menages"]["operations"]
+    ent = secteurs_out["entreprises"]["operations"]
+    b2_ei = entier(c.flux(b.une("cnt_secteurs.xml", operation="B2", secteur="S14A", unite="EUROS")))
+    proprietes = sum(men.get(k, 0) for k in ("D41_R", "D42_R", "D44_R", "D45_R"))
+    ebe = ent["B2_SO"] + b2_ei
+    aut = {
+        "valeur": round((proprietes + b2_ei) / ebe, 8),
+        "nature": "derive",
+        "revenus_proprietes_recus_menages": proprietes,
+        "ebe_revenu_mixte_entrepreneurs_individuels": b2_ei,
+        "ebe_entreprises": ent["B2_SO"],
+        "methode": "(D41 + D42 + D44 + D45 reçus par les ménages + B2 des entrepreneurs individuels S14A) / (B2 des "
+        "sociétés S11 + S12 + B2 de S14A), au trimestre de départ ; les intérêts reçus comprennent ceux de la dette "
+        "publique détenue par les ménages (part petite, à séparer par eco-macro si besoin)",
+    }
+    source(
+        "coefficients.part_revenus_distribues",
+        "cnt",
+        "cnt_secteurs.xml : D41, D42, D44, D45 reçus par S14 + S15 ; B2 de S11 + S12 et de S14A",
+        "derive",
+        aut["methode"],
+    )
+    detention = md.detention_dette(ext["detenteurs"], t0 // 4)
+    source(
+        "coefficients.parts_detention_dette",
+        "detenteurs",
+        f"gov_10dd_ggd, France, GD par secteur détenteur, fin {detention['annee']}"
+        if detention["annee"]
+        else "gov_10dd_ggd : France publiée à partir de 2020 seulement",
+        "estime",
+        detention["methode"],
+    )
+    rho = {
+        "valeur": round(demande["variation_stocks"] / pib_depart, 8),
+        "nature": "derive",
+        "methode": "comptes_depart.demande.variation_stocks / comptes_depart.pib_valeur (MAC-001, section 8)",
+    }
+    source(
+        "coefficients.rho_cal", "cnt", "comptes_depart (variation de stocks et PIB de départ)", "derive", rho["methode"]
+    )
+
+    # FIN-001
+    apu = ext["apu"]
+    annee_fin = max(a for a in apu.annees if (a + 1) * 4 - 1 <= t0)
+    f = md.fin001(apu, ext["is"], annee_fin, total_recettes, total_depenses)
+    meth_fin = (
+        f"structure annuelle de {annee_fin} × 4 × total trimestriel de départ / total annuel de {annee_fin} "
+        f"(facteur des recettes {f['facteur_recettes']:.6f}, des dépenses {f['facteur_depenses']:.6f}) : Σ / 4 égale "
+        "les totaux de comptes_depart.administrations"
+    )
+    source(
+        "etat_depart.recettes_observees",
+        "impots",
+        f"t_3217 ({annee_fin}) : TVA (D211), CSG, IRPP et IS avant crédits, TICPE + TICGN + autres taxes sur "
+        "l'énergie, cotisations sociales effectives ; reste = total des recettes de t_3201",
+        "derive",
+        meth_fin,
+    )
+    source(
+        "etat_depart.assiettes_legales",
+        "is",
+        "DGFiP n° 39, graphique 2 : bénéfice imposable à 25 % et à 15 % ; CSG, TVA et carbone : à relever",
+        "derive",
+        "nature de chaque assiette dans le fichier ; IS projeté par le facteur des recettes",
+    )
+    source(
+        "etat_depart.depenses",
+        "apu",
+        f"t_3201, t_3202, t_3205, t_3212 ({annee_fin}) : D1 ; P2 + D632 ; acquisitions nettes d'actifs non "
+        "financiers ; D62 ; D3 + D7 hors D73 + D9 + D29 + D4 hors D41 + D5 ; D41 ; T_3301 à T_3306 : D62 des "
+        "fonctions 10.2 et 10.3 (pensions)",
+        "derive",
+        meth_fin + " ; ecart_consolidation = APU consolidées − somme des sous-secteurs",
+    )
+    source(
+        "etat_depart.depense_chomage",
+        "fonctions",
+        f"T_3301 ({annee_fin}) : D62, fonction 10.5 (chômage)",
+        "derive",
+        meth_fin,
+    )
+    # TRA-001
+    sal_annees = sorted({r["annee"] for r in ext["salaires_quantiles"]})
+    annee_tra = max(a for a in sal_annees if a <= millesime)
+    tra = md.tranches_salaires(ext["salaires_centiles"], ext["salaires_quantiles"], ext["salaires_smic"], annee_tra)
+    source(
+        "tranches_salaires",
+        "salaires_sl",
+        f"EQTP08 et SMIC35 ({annee_tra}) des séries longues ; forme : centiles 5 à 99 de 2024 (Insee Première "
+        "n° 2079, tableau complémentaire 3, insee-ip2079-salaires-prive-2024)",
+        "estime",
+        tra["methode"],
+    )
+    return {
+        "etat_depart": {
+            "recettes_observees": f["recettes_observees"],
+            "assiettes_legales": f["assiettes_legales"],
+            "depenses": f["depenses"],
+            "depense_chomage": f["depense_chomage"],
+            "transferts_internes": f["transferts_internes"],
+        },
+        "coefficients": {
+            "contenus_importations": tes["contenus"],
+            "part_revenus_distribues": aut,
+            "parts_detention_dette": detention,
+            "rho_cal": rho,
+        },
+        "tableau_entrees_sorties": {k: v for k, v in tes.items() if k != "contenus"},
+        "finances_publiques": {
+            "annee_structure": f["annee_structure"],
+            "facteur_recettes": f["facteur_recettes"],
+            "facteur_depenses": f["facteur_depenses"],
+            "unite": "euros par an au niveau du départ (le moteur divise par 4)",
+            "apul": f["apul"],
+        },
+        "tranches_salaires": tra,
+    }
 
 
 def segments_macro(menages: dict, budget: list[dict]) -> list[dict]:
@@ -948,12 +1164,44 @@ def documents() -> dict[Path, dict]:
     actifs = load_table("insee_comptes", "population_active")
     menages = json.loads((paths.JEU / "menages.json").read_text(encoding="utf-8"))
     territoires = json.loads((paths.JEU / "territoires.json").read_text(encoding="utf-8"))["territoires"]
+    ext = {
+        "tes": load_table("eurostat", "tes"),
+        "detenteurs": load_table("eurostat", "dette_detenteurs"),
+        "apu": md.Apu(
+            load_table("insee_comptes", "apu_comptes"),
+            load_table("insee_comptes", "impots"),
+            load_table("insee_comptes", "apu_fonctions"),
+        ),
+        "is": load_table("dgfip_is", "benefice_imposable"),
+        "cor": load_table("cor", "retraites"),
+        "salaires_quantiles": load_table("insee_comptes", "salaires_quantiles"),
+        "salaires_smic": load_table("insee_comptes", "smic"),
+        "salaires_centiles": load_table("insee_comptes", "salaires_centiles"),
+    }
     a, m = calendrier()
     jeu, _ = construire(
-        trimestre_depart(a, m), menages["millesime"], b, comptes_annuels, taux, menages, territoires, budget, actifs
+        trimestre_depart(a, m),
+        menages["millesime"],
+        b,
+        comptes_annuels,
+        taux,
+        menages,
+        territoires,
+        budget,
+        actifs,
+        ext,
     )
     v12, _ = construire(
-        trimestre_depart(*DEPART_2012), MILLESIME_2012, b, comptes_annuels, taux, menages, territoires, budget, actifs
+        trimestre_depart(*DEPART_2012),
+        MILLESIME_2012,
+        b,
+        comptes_annuels,
+        taux,
+        menages,
+        territoires,
+        budget,
+        actifs,
+        ext,
     )
     return {
         paths.JEU / "macro.json": jeu,
@@ -1102,12 +1350,7 @@ def controler(
             echec(f"scenario {x['trimestre']} : identifiants ≠ {EXOGENES}")
             break
         for v in x["valeurs"]:
-            if (v["valeur"] is None) != (v["nature"] == "sentier_reference") or v["nature"] not in (
-                "observe",
-                "scenario",
-                "projection",
-                "sentier_reference",
-            ):
+            if (v["valeur"] is None) != (v["nature"] == "sentier_reference") or v["nature"] not in NATURES_SCENARIO:
                 echec(f"scenario {x['trimestre']} : {v['id']} valeur/nature incohérentes")
     # Branches.
     br = doc["branches"]
@@ -1127,6 +1370,8 @@ def controler(
                 echec(f"segment {x['segment']} : {champ} ne somme pas à 1")
         if not 0 < x["part_energie_fossile"] < 1:
             echec(f"segment {x['segment']} : part_energie_fossile hors de ]0, 1[")
+    if "coefficients" in doc:
+        out += controler_c13b(doc, nom)
     # Sources.
     for s in doc["sources"]:
         if s["id"] not in registre:
@@ -1136,6 +1381,93 @@ def controler(
     texte = json.dumps(doc, allow_nan=False)
     if "NaN" in texte:
         echec("NaN")
+    return out
+
+
+def _vide_ok(x: dict) -> bool:
+    """`null` si et seulement si la nature dit pourquoi (jamais un zéro déguisé)."""
+    return (x["valeur"] is None) == (x["nature"] in NATURES_VIDES)
+
+
+def controler_c13b(doc: dict, nom: str) -> list[tuple[str, str]]:
+    """Contrôles des données de MAC-001, FIN-001 et TRA-001 (J1-C1-3b)."""
+    out: list[tuple[str, str]] = []
+
+    def echec(m):
+        out.append(("ECHEC", f"{nom} : {m}"))
+
+    cd, e, co = doc["comptes_depart"], doc["etat_depart"], doc["coefficients"]
+    adm = cd["administrations"]
+    # MAC-001 : contenus en importations, bouclage des importations induites.
+    for k, x in co["contenus_importations"].items():
+        if not 0 < x["valeur"] < 1 or x["nature"] not in ("derive", "estime"):
+            echec(f"contenu en importations {k} = {x['valeur']} ({x['nature']})")
+    ctl = doc["tableau_entrees_sorties"]["controle"]
+    if abs(ctl["importations_induites_euros"] - ctl["importations_euros"]) > 1e-4 * ctl["importations_euros"]:
+        echec("TES : importations induites par les emplois finals ≠ importations totales (> 1e-4)")
+    det = co["parts_detention_dette"]
+    parts = list(det["parts"].values())
+    if det["nature"] == "non_publie":
+        if any(v is not None for v in parts):
+            echec("parts de détention de la dette : non_publie avec des valeurs")
+    elif None in parts or abs(sum(parts) - 1) > 1e-5 or min(parts) < 0:
+        echec("parts de détention de la dette : somme ≠ 1 ou part négative")
+    if not 0 < co["part_revenus_distribues"]["valeur"] < 1:
+        echec("part des revenus distribués hors de ]0, 1[")
+    if abs(co["rho_cal"]["valeur"] - cd["demande"]["variation_stocks"] / cd["pib_valeur"]) > 1e-8:
+        echec("rho_cal ≠ variation de stocks / PIB de départ")
+    # FIN-001 : bouclage sur les totaux de départ, null motivés.
+    rec = e["recettes_observees"]
+    if not all(_vide_ok(x) for x in rec.values()):
+        echec("recettes_observees : valeur null sans nature qui le motive, ou l'inverse")
+    elif sum(x["valeur"] for x in rec.values() if x["valeur"] is not None) != 4 * adm["total_recettes"]:
+        echec("recettes_observees : Σ ≠ 4 × total des recettes de départ")
+    elif rec["autres_prelevements"]["valeur"] < 0:
+        echec("recettes_observees : autres_prelevements négatif")
+    for impot, assiettes in e["assiettes_legales"].items():
+        for k, x in assiettes.items():
+            if not _vide_ok(x) or (x["valeur"] is not None and x["valeur"] <= 0):
+                echec(f"assiette {impot}.{k} : valeur {x['valeur']} / nature {x['nature']}")
+    dep = e["depenses"]
+    if list(dep) != md.THETA or any(list(v) != [*md.SOUS_SECTEURS, "ecart_consolidation"] for v in dep.values()):
+        echec("depenses : types θ ou sous-secteurs ≠ FIN-001")
+    elif sum(sum(v.values()) for v in dep.values()) != 4 * adm["total_depenses"]:
+        echec("depenses : Σ ≠ 4 × total des dépenses de départ")
+    ecart = sum(abs(v["ecart_consolidation"]) for v in dep.values())
+    if ecart > 0.03 * 4 * adm["total_depenses"]:
+        out.append(("ALERTE", f"{nom} : écart de consolidation des dépenses > 3 % du total"))
+    ti = e["transferts_internes"]
+    verses, recus = sum(x["verses"] for x in ti.values()), sum(x["recus"] for x in ti.values())
+    if abs(verses - recus) > 0.005 * verses:
+        echec(f"transferts internes : versés {verses} ≠ reçus {recus} (> 0,5 %)")
+    actifs = sum(dep["transferts_actifs"].values())
+    if not 0 < e["depense_chomage"] < actifs + 4 * adm["total_depenses"] * 0.05:
+        echec("depense_chomage hors de ]0, transferts aux actifs]")
+    # TRA-001 : tranches en multiples du Smic.
+    tra = doc["tranches_salaires"]
+    tr = tra["tranches"]
+    bornes = [x["borne_basse_smic"] for x in tr]
+    if any(b not in bornes for b in BORNES_TRA_REQUISES) or bornes != sorted(bornes):
+        echec(f"tranches de salaire : bornes {BORNES_TRA_REQUISES} requises, croissantes")
+    if any(tr[k]["borne_haute_smic"] != tr[k + 1]["borne_basse_smic"] for k in range(len(tr) - 1)):
+        echec("tranches de salaire : tranches non contiguës")
+    for champ in ("part_emploi", "part_masse_salariale"):
+        if abs(sum(x[champ] for x in tr) - 1) > 1e-5:
+            echec(f"tranches de salaire : Σ {champ} ≠ 1")
+    moy = sum(x["part_emploi"] * x["salaire_moyen_smic"] for x in tr if x["salaire_moyen_smic"] is not None)
+    if abs(moy - tra["salaire_moyen_smic"]) > 1e-4 * tra["salaire_moyen_smic"]:
+        echec("tranches de salaire : Σ part × salaire moyen ≠ salaire moyen publié")
+    for x in tr:
+        sm = x["salaire_moyen_smic"]
+        if sm is not None and not (x["borne_basse_smic"] <= sm <= (x["borne_haute_smic"] or math.inf)):
+            echec(f"tranche {x['borne_basse_smic']} : salaire moyen {sm} hors de la tranche")
+    if any(x["part_non_qualifies"] is not None for x in tr) and tra["part_non_qualifies"]["nature"] == "non_publie":
+        echec("tranches de salaire : part_non_qualifies renseignée mais déclarée non publiée")
+    for x in doc["segments"]:
+        if (x["part_consommation_taux_normal"] is None) != (
+            x.get("part_consommation_taux_normal_statut") in NATURES_VIDES
+        ):
+            echec(f"segment {x['segment']} : part_consommation_taux_normal null sans statut")
     return out
 
 
@@ -1178,7 +1510,7 @@ def check(jeu_dir: Path) -> list[tuple[str, str]]:
         taille = p.stat().st_size
         if taille > TAILLE_MAX:
             out.append(("ECHEC", f"{nom} : {taille} octets > budget de {TAILLE_MAX}"))
-    for s in ("insee_bdm", "insee_comptes", "bce_irs"):
+    for s in REQUIRES:
         if not interim_exists(s):
             out.append(("NOTE", f"intermédiaire {s} absent : reconstruction non comparée (CI sans cache)"))
             break

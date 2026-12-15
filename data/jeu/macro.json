@@ -81,7 +81,149 @@
    -39644861977
   ],
   "taux_allemand_10_ans": 0.03242667,
-  "prime_de_risque": 0.00854
+  "prime_de_risque": 0.00854,
+  "recettes_observees": {
+   "tva": {
+    "valeur": 216067821824,
+    "nature": "derive"
+   },
+   "csg": {
+    "valeur": 162016979828,
+    "nature": "derive"
+   },
+   "is": {
+    "valeur": 71883957004,
+    "nature": "derive"
+   },
+   "ir": {
+    "valeur": 107222186008,
+    "nature": "derive"
+   },
+   "accises_energetiques": {
+    "valeur": 36033549763,
+    "nature": "derive"
+   },
+   "cotisations_sociales": {
+    "valeur": 461818183262,
+    "nature": "derive"
+   },
+   "composante_carbone": {
+    "valeur": null,
+    "nature": "non_isole",
+    "note": "comprise dans accises_energetiques (TICPE, TICGN) ; non isolée dans les comptes publiés"
+   },
+   "autres_prelevements": {
+    "valeur": 561701941559,
+    "nature": "derive",
+    "note": "total des recettes des APU (tableau 3.201) moins les lignes ci-dessus : autres impôts, recettes non fiscales, impôts et cotisations non recouvrables"
+   }
+  },
+  "assiettes_legales": {
+   "csg": {
+    "activite": {
+     "valeur": null,
+     "nature": "a_relever",
+     "note": "repss-financement-placss-2024, p. 31 (PDF) : valeur d'un point de CSG par assiette, relevé humain"
+    },
+    "remplacement": {
+     "valeur": null,
+     "nature": "a_relever",
+     "note": "repss-financement-placss-2024, p. 31 (PDF) : valeur d'un point de CSG par assiette, relevé humain"
+    },
+    "patrimoine": {
+     "valeur": null,
+     "nature": "a_relever",
+     "note": "repss-financement-placss-2024, p. 31 (PDF) : valeur d'un point de CSG par assiette, relevé humain"
+    }
+   },
+   "tva": {
+    "taux_normal": {
+     "valeur": null,
+     "nature": "a_relever",
+     "note": "tresor-eco-371-tva-2025, inaccessible aux agents : relevé humain"
+    }
+   },
+   "is": {
+    "taux_normal": {
+     "valeur": 272630959272,
+     "nature": "derive",
+     "annee": 2024,
+     "methode": "bénéfice imposable de 2024 (DGFiP n° 39, graphique 2) × 4 × recettes trimestrielles de départ / recettes des APU de 2024"
+    },
+    "taux_reduit": {
+     "valeur": 32393394814,
+     "nature": "derive",
+     "annee": 2024,
+     "methode": "bénéfice imposable de 2024 (DGFiP n° 39, graphique 2) × 4 × recettes trimestrielles de départ / recettes des APU de 2024"
+    }
+   },
+   "carbone": {
+    "emissions_tonnes_co2": {
+     "valeur": null,
+     "nature": "a_relever",
+     "note": "FIS-005, contrat de données : source à relever"
+    }
+   }
+  },
+  "depenses": {
+   "remunerations": {
+    "apuc": 191479734231,
+    "asso": 91330846073,
+    "apul": 100414858701,
+    "ecart_consolidation": 0
+   },
+   "achats": {
+    "apuc": 87401877005,
+    "asso": 200117459058,
+    "apul": 78737016554,
+    "ecart_consolidation": 0
+   },
+   "investissement": {
+    "apuc": 55109138039,
+    "asso": 11617568482,
+    "apul": 75923922344,
+    "ecart_consolidation": 0
+   },
+   "pensions": {
+    "apuc": 68817806705,
+    "asso": 361676439286,
+    "apul": 221642120,
+    "ecart_consolidation": 1035711
+   },
+   "transferts_actifs": {
+    "apuc": 44725101166,
+    "asso": 109404932356,
+    "apul": 16778308452,
+    "ecart_consolidation": -1035712
+   },
+   "autres": {
+    "apuc": 137227543340,
+    "asso": 30705719247,
+    "apul": 62132500381,
+    "ecart_consolidation": -16566194870
+   },
+   "interets": {
+    "apuc": 55367030038,
+    "asso": 5954301614,
+    "apul": 6944337605,
+    "ecart_consolidation": -197820770
+   }
+  },
+  "depense_chomage": 42245609417,
+  "transferts_internes": {
+   "apuc": {
+    "verses": 65290175587,
+    "recus": 6188372264
+   },
+   "asso": {
+    "verses": 21038394275,
+    "recus": 24271883515
+   },
+   "apul": {
+    "verses": 6309550432,
+    "recus": 62177864516
+   }
+  }
  },
  "comptes_depart": {
   "pib_valeur": 771232598806,
@@ -825,6 +967,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.00132298,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -853,6 +1010,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.0026477,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -881,6 +1053,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.00397418,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -909,6 +1096,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.00530241,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -937,6 +1139,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.0066324,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -965,6 +1182,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.00796415,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -993,6 +1225,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.00929766,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1021,6 +1268,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.01063294,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1049,6 +1311,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.01196998,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1077,6 +1354,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.01330879,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1105,6 +1397,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.01464937,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1133,6 +1440,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.01599173,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1161,6 +1483,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.01733586,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1189,6 +1526,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.01903407,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1217,6 +1569,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.02108812,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1245,6 +1612,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.02314631,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1273,6 +1655,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.02520864,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1301,6 +1698,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.02727514,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1329,6 +1741,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.0293458,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1357,6 +1784,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.03142063,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1385,6 +1827,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.03349965,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1413,6 +1870,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.03558286,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1441,6 +1913,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.03767026,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1469,6 +1956,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.03976187,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1497,6 +1999,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.0418577,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1525,6 +2042,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.04395776,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1553,6 +2085,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.04606205,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1581,6 +2128,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.04817057,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1609,6 +2171,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.05028335,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1637,6 +2214,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.05240039,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1665,6 +2257,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.05452169,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1693,6 +2300,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.05664728,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1721,6 +2343,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.05877714,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1749,6 +2386,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.0609113,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1777,6 +2429,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.06304976,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1805,6 +2472,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.06519253,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1833,6 +2515,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.06733962,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1861,6 +2558,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.06949104,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1889,6 +2601,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.07164679,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1917,6 +2644,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.07380689,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1945,6 +2687,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.07597134,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -1973,6 +2730,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.07814016,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -2001,6 +2773,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.08031335,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -2029,6 +2816,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.08249092,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -2057,6 +2859,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.08467287,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -2085,6 +2902,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.08685923,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -2113,6 +2945,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.08904999,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -2141,6 +2988,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.09124517,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -2169,6 +3031,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.09344477,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -2197,6 +3074,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.09564881,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -2225,6 +3117,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.09785729,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   },
@@ -2253,6 +3160,21 @@
      "id": "taux_allemand_10_ans",
      "valeur": 0.03242667,
      "nature": "scenario"
+    },
+    {
+     "id": "retraites_effectifs.indice",
+     "valeur": 1.10007022,
+     "nature": "projection"
+    },
+    {
+     "id": "apul.depenses",
+     "valeur": null,
+     "nature": "sentier_reference"
+    },
+    {
+     "id": "apul.recettes",
+     "valeur": null,
+     "nature": "sentier_reference"
     }
    ]
   }
@@ -2551,7 +3473,9 @@
    "part_energie_logement": 0.05254035,
    "part_utilisation_vehicules": 0.06153595,
    "part_energie_fossile": 0.1140763,
-   "part_energie_fossile_statut": "estime"
+   "part_energie_fossile_statut": "estime",
+   "part_consommation_taux_normal": null,
+   "part_consommation_taux_normal_statut": "a_relever"
   },
   {
    "segment": "outremer_retraites_autres",
@@ -2577,7 +3501,9 @@
    "part_energie_logement": 0.05662269,
    "part_utilisation_vehicules": 0.06030897,
    "part_energie_fossile": 0.11693166,
-   "part_energie_fossile_statut": "estime"
+   "part_energie_fossile_statut": "estime",
+   "part_consommation_taux_normal": null,
+   "part_consommation_taux_normal_statut": "a_relever"
   },
   {
    "segment": "retraites_seuls_d1_3",
@@ -2603,7 +3529,9 @@
    "part_energie_logement": 0.05974164,
    "part_utilisation_vehicules": 0.06237502,
    "part_energie_fossile": 0.12211666,
-   "part_energie_fossile_statut": "estime"
+   "part_energie_fossile_statut": "estime",
+   "part_consommation_taux_normal": null,
+   "part_consommation_taux_normal_statut": "a_relever"
   },
   {
    "segment": "retraites_seuls_d4_6",
@@ -2629,7 +3557,9 @@
    "part_energie_logement": 0.05332617,
    "part_utilisation_vehicules": 0.06782209,
    "part_energie_fossile": 0.12114826,
-   "part_energie_fossile_statut": "estime"
+   "part_energie_fossile_statut": "estime",
+   "part_consommation_taux_normal": null,
+   "part_consommation_taux_normal_statut": "a_relever"
   },
   {
    "segment": "retraites_seuls_d7_9",
@@ -2655,7 +3585,9 @@
    "part_energie_logement": 0.04554327,
    "part_utilisation_vehicules": 0.06295245,
    "part_energie_fossile": 0.10849572,
-   "part_energie_fossile_statut": "estime"
+   "part_energie_fossile_statut": "estime",
+   "part_consommation_taux_normal": null,
+   "part_consommation_taux_normal_statut": "a_relever"
   },
   {
    "segment": "retraites_couples_d1_3",
@@ -2681,7 +3613,9 @@
    "part_energie_logement": 0.05997758,
    "part_utilisation_vehicules": 0.0628737,
    "part_energie_fossile": 0.12285128,
-   "part_energie_fossile_statut": "estime"
+   "part_energie_fossile_statut": "estime",
+   "part_consommation_taux_normal": null,
+   "part_consommation_taux_normal_statut": "a_relever"
   },
   {
    "segment": "retraites_couples_d4_6",
@@ -2707,7 +3641,9 @@
    "part_energie_logement": 0.05320546,
    "part_utilisation_vehicules": 0.06839066,
    "part_energie_fossile": 0.12159612,
-   "part_energie_fossile_statut": "estime"
+   "part_energie_fossile_statut": "estime",
+   "part_consommation_taux_normal": null,
+   "part_consommation_taux_normal_statut": "a_relever"
   },
   {
    "segment": "retraites_couples_d7_9",
@@ -2733,7 +3669,9 @@
    "part_energie_logement": 0.04615808,
    "part_utilisation_vehicules": 0.06322265,
    "part_energie_fossile": 0.10938073,
-   "part_energie_fossile_statut": "estime"
+   "part_energie_fossile_statut": "estime",
+   "part_consommation_taux_normal": null,
+   "part_consommation_taux_normal_statut": "a_relever"
   },
   {
    "segment": "retraites_d10",
@@ -2759,7 +3697,9 @@
    "part_energie_logement": 0.04,
    "part_utilisation_vehicules": 0.047,
    "part_energie_fossile": 0.087,
-   "part_energie_fossile_statut": "estime"
+   "part_energie_fossile_statut": "estime",
+   "part_consommation_taux_normal": null,
+   "part_consommation_taux_normal_statut": "a_relever"
   },
   {
    "segment": "salaries_regions_seuls_d1_3",
@@ -2785,7 +3725,9 @@
    "part_energie_logement": 0.0597705,
    "part_utilisation_vehicules": 0.06000652,
    "part_energie_fossile": 0.11977702,
-   "part_energie_fossile_statut": "estime"
+   "part_energie_fossile_statut": "estime",
+   "part_consommation_taux_normal": null,
+   "part_consommation_taux_normal_statut": "a_relever"
   },
   {
    "segment": "salaries_regions_seuls_d4_6",
@@ -2811,7 +3753,9 @@
    "part_energie_logement": 0.05305594,
    "part_utilisation_vehicules": 0.0678883,
    "part_energie_fossile": 0.12094424,
-   "part_energie_fossile_statut": "estime"
+   "part_energie_fossile_statut": "estime",
+   "part_consommation_taux_normal": null,
+   "part_consommation_taux_normal_statut": "a_relever"
   },
   {
    "segment": "salaries_regions_seuls_d7_9",
@@ -2837,7 +3781,9 @@
    "part_energie_logement": 0.04570618,
    "part_utilisation_vehicules": 0.06300719,
    "part_energie_fossile": 0.10871337,
-   "part_energie_fossile_statut": "estime"
+   "part_energie_fossile_statut": "estime",
+   "part_consommation_taux_normal": null,
+   "part_consommation_taux_normal_statut": "a_relever"
   },
   {
    "segment": "parents_seuls_regions_d1_3",
@@ -2863,7 +3809,9 @@
    "part_energie_logement": 0.05979249,
    "part_utilisation_vehicules": 0.0612697,
    "part_energie_fossile": 0.12106219,
-   "part_energie_fossile_statut": "estime"
+   "part_energie_fossile_statut": "estime",
+   "part_consommation_taux_normal": null,
+   "part_consommation_taux_normal_statut": "a_relever"
   },
   {
    "segment": "parents_seuls_regions_d4_9",
@@ -2889,7 +3837,9 @@
    "part_energie_logement": 0.05150015,
    "part_utilisation_vehicules": 0.06648513,
    "part_energie_fossile": 0.11798528,
-   "part_energie_fossile_statut": "estime"
+   "part_energie_fossile_statut": "estime",
+   "part_consommation_taux_normal": null,
+   "part_consommation_taux_normal_statut": "a_relever"
   },
   {
    "segment": "couples_regions_sans_enfant_d1_6",
@@ -2915,7 +3865,9 @@
    "part_energie_logement": 0.05607904,
    "part_utilisation_vehicules": 0.06537442,
    "part_energie_fossile": 0.12145346,
-   "part_energie_fossile_statut": "estime"
+   "part_energie_fossile_statut": "estime",
+   "part_consommation_taux_normal": null,
+   "part_consommation_taux_normal_statut": "a_relever"
   },
   {
    "segment": "couples_regions_sans_enfant_d7_9",
@@ -2941,7 +3893,9 @@
    "part_energie_logement": 0.0460865,
    "part_utilisation_vehicules": 0.06319472,
    "part_energie_fossile": 0.10928122,
-   "part_energie_fossile_statut": "estime"
+   "part_energie_fossile_statut": "estime",
+   "part_consommation_taux_normal": null,
+   "part_consommation_taux_normal_statut": "a_relever"
   },
   {
    "segment": "familles_regions_d1_3",
@@ -2967,7 +3921,9 @@
    "part_energie_logement": 0.05993593,
    "part_utilisation_vehicules": 0.0622907,
    "part_energie_fossile": 0.12222663,
-   "part_energie_fossile_statut": "estime"
+   "part_energie_fossile_statut": "estime",
+   "part_consommation_taux_normal": null,
+   "part_consommation_taux_normal_statut": "a_relever"
   },
   {
    "segment": "familles_regions_d4_6",
@@ -2993,7 +3949,9 @@
    "part_energie_logement": 0.05334359,
    "part_utilisation_vehicules": 0.06795147,
    "part_energie_fossile": 0.12129506,
-   "part_energie_fossile_statut": "estime"
+   "part_energie_fossile_statut": "estime",
+   "part_consommation_taux_normal": null,
+   "part_consommation_taux_normal_statut": "a_relever"
   },
   {
    "segment": "familles_regions_d7_9",
@@ -3019,7 +3977,9 @@
    "part_energie_logement": 0.04543968,
    "part_utilisation_vehicules": 0.06287617,
    "part_energie_fossile": 0.10831585,
-   "part_energie_fossile_statut": "estime"
+   "part_energie_fossile_statut": "estime",
+   "part_consommation_taux_normal": null,
+   "part_consommation_taux_normal_statut": "a_relever"
   },
   {
    "segment": "familles_nombreuses_regions",
@@ -3045,7 +4005,9 @@
    "part_energie_logement": 0.05368301,
    "part_utilisation_vehicules": 0.06377838,
    "part_energie_fossile": 0.11746139,
-   "part_energie_fossile_statut": "estime"
+   "part_energie_fossile_statut": "estime",
+   "part_consommation_taux_normal": null,
+   "part_consommation_taux_normal_statut": "a_relever"
   },
   {
    "segment": "salaries_regions_seuls_d10",
@@ -3071,7 +4033,9 @@
    "part_energie_logement": 0.04,
    "part_utilisation_vehicules": 0.047,
    "part_energie_fossile": 0.087,
-   "part_energie_fossile_statut": "estime"
+   "part_energie_fossile_statut": "estime",
+   "part_consommation_taux_normal": null,
+   "part_consommation_taux_normal_statut": "a_relever"
   },
   {
    "segment": "couples_regions_d10",
@@ -3097,7 +4061,9 @@
    "part_energie_logement": 0.04,
    "part_utilisation_vehicules": 0.047,
    "part_energie_fossile": 0.087,
-   "part_energie_fossile_statut": "estime"
+   "part_energie_fossile_statut": "estime",
+   "part_consommation_taux_normal": null,
+   "part_consommation_taux_normal_statut": "a_relever"
   },
   {
    "segment": "salaries_idf_seuls_d1_6",
@@ -3123,7 +4089,9 @@
    "part_energie_logement": 0.0566686,
    "part_utilisation_vehicules": 0.06404766,
    "part_energie_fossile": 0.12071626,
-   "part_energie_fossile_statut": "estime"
+   "part_energie_fossile_statut": "estime",
+   "part_consommation_taux_normal": null,
+   "part_consommation_taux_normal_statut": "a_relever"
   },
   {
    "segment": "salaries_idf_seuls_d7_9",
@@ -3149,7 +4117,9 @@
    "part_energie_logement": 0.04574356,
    "part_utilisation_vehicules": 0.06302007,
    "part_energie_fossile": 0.10876363,
-   "part_energie_fossile_statut": "estime"
+   "part_energie_fossile_statut": "estime",
+   "part_consommation_taux_normal": null,
+   "part_consommation_taux_normal_statut": "a_relever"
   },
   {
    "segment": "couples_idf_d1_9",
@@ -3175,7 +4145,9 @@
    "part_energie_logement": 0.05213456,
    "part_utilisation_vehicules": 0.06441704,
    "part_energie_fossile": 0.1165516,
-   "part_energie_fossile_statut": "estime"
+   "part_energie_fossile_statut": "estime",
+   "part_consommation_taux_normal": null,
+   "part_consommation_taux_normal_statut": "a_relever"
   },
   {
    "segment": "salaries_idf_d10",
@@ -3201,7 +4173,9 @@
    "part_energie_logement": 0.04,
    "part_utilisation_vehicules": 0.047,
    "part_energie_fossile": 0.087,
-   "part_energie_fossile_statut": "estime"
+   "part_energie_fossile_statut": "estime",
+   "part_consommation_taux_normal": null,
+   "part_consommation_taux_normal_statut": "a_relever"
   },
   {
    "segment": "autres_revenus_d1",
@@ -3227,7 +4201,9 @@
    "part_energie_logement": 0.06,
    "part_utilisation_vehicules": 0.056,
    "part_energie_fossile": 0.116,
-   "part_energie_fossile_statut": "estime"
+   "part_energie_fossile_statut": "estime",
+   "part_consommation_taux_normal": null,
+   "part_consommation_taux_normal_statut": "a_relever"
   },
   {
    "segment": "autres_revenus_d2_3",
@@ -3253,7 +4229,9 @@
    "part_energie_logement": 0.06013905,
    "part_utilisation_vehicules": 0.063,
    "part_energie_fossile": 0.12313905,
-   "part_energie_fossile_statut": "estime"
+   "part_energie_fossile_statut": "estime",
+   "part_consommation_taux_normal": null,
+   "part_consommation_taux_normal_statut": "a_relever"
   },
   {
    "segment": "autres_revenus_d4_9",
@@ -3279,7 +4257,9 @@
    "part_energie_logement": 0.04975715,
    "part_utilisation_vehicules": 0.06544793,
    "part_energie_fossile": 0.11520508,
-   "part_energie_fossile_statut": "estime"
+   "part_energie_fossile_statut": "estime",
+   "part_consommation_taux_normal": null,
+   "part_consommation_taux_normal_statut": "a_relever"
   },
   {
    "segment": "autres_revenus_d10",
@@ -3305,9 +4285,318 @@
    "part_energie_logement": 0.04,
    "part_utilisation_vehicules": 0.047,
    "part_energie_fossile": 0.087,
-   "part_energie_fossile_statut": "estime"
+   "part_energie_fossile_statut": "estime",
+   "part_consommation_taux_normal": null,
+   "part_consommation_taux_normal_statut": "a_relever"
   }
  ],
+ "coefficients": {
+  "contenus_importations": {
+   "mu_C": {
+    "valeur": 0.256273,
+    "nature": "derive",
+    "emplois_tes": [
+     "P3_S14",
+     "P3_S15"
+    ],
+    "produits": "tous",
+    "methode": "dépense de consommation finale des ménages et des ISBLSM"
+   },
+   "mu_H": {
+    "valeur": 0.27459,
+    "nature": "estime",
+    "emplois_tes": [
+     "P51G"
+    ],
+    "produits": [
+     "CPA_F"
+    ],
+    "methode": "FBCF en produits de la construction seulement (le tableau ne ventile pas la FBCF par secteur) ; dénominateur aux prix de base"
+   },
+   "mu_I": {
+    "valeur": 0.317722,
+    "nature": "estime",
+    "emplois_tes": [
+     "P51G"
+    ],
+    "produits": "tous",
+    "methode": "FBCF de tous les secteurs (le tableau ne la ventile pas par secteur)"
+   },
+   "mu_G": {
+    "valeur": 0.119051,
+    "nature": "estime",
+    "emplois_tes": [
+     "P3_S13"
+    ],
+    "produits": "tous",
+    "methode": "dépense de consommation finale des APU, production non marchande comprise : contenu par euro de consommation publique, pas par euro d'achats (eco-macro choisit la base qui le porte)"
+   },
+   "mu_GI": {
+    "valeur": 0.317722,
+    "nature": "estime",
+    "emplois_tes": [
+     "P51G"
+    ],
+    "produits": "tous",
+    "methode": "FBCF de tous les secteurs, comme mu_I"
+   },
+   "mu_X": {
+    "valeur": 0.380421,
+    "nature": "derive",
+    "emplois_tes": [
+     "P6"
+    ],
+    "produits": "tous",
+    "methode": "exportations de biens et services"
+   }
+  },
+  "part_revenus_distribues": {
+   "valeur": 0.49483661,
+   "nature": "derive",
+   "revenus_proprietes_recus_menages": 49215459241,
+   "ebe_revenu_mixte_entrepreneurs_individuels": 34310584840,
+   "ebe_entreprises": 134484614892,
+   "methode": "(D41 + D42 + D44 + D45 reçus par les ménages + B2 des entrepreneurs individuels S14A) / (B2 des sociétés S11 + S12 + B2 de S14A), au trimestre de départ ; les intérêts reçus comprennent ceux de la dette publique détenue par les ménages (part petite, à séparer par eco-macro si besoin)"
+  },
+  "parts_detention_dette": {
+   "annee": 2025,
+   "parts": {
+    "menages": 0.011534,
+    "entreprises": 0.444991,
+    "reste_du_monde": 0.543475
+   },
+   "nature": "estime",
+   "methode": "fin d'année ; entreprises = sociétés financières (banque centrale, banques, autres) ; ménages = sociétés non financières, ménages et ISBLSM, que la publication ne sépare pas (majorant des ménages) ; reste du monde = non-résidents",
+   "montants_euros": {
+    "menages": 39908900000,
+    "entreprises": 1539717700000,
+    "reste_du_monde": 1880484400000
+   }
+  },
+  "rho_cal": {
+   "valeur": -0.00046949,
+   "nature": "derive",
+   "methode": "comptes_depart.demande.variation_stocks / comptes_depart.pib_valeur (MAC-001, section 8)"
+  }
+ },
+ "tableau_entrees_sorties": {
+  "annee": 2022,
+  "unite": "part des importations directes et indirectes dans l'emploi final (prix d'acquisition)",
+  "methode": "μ_u = (M_u + m·(I − A_d)⁻¹·f_u^dom) / F_u : M_u importations directes de l'emploi u, A_d coefficients techniques intérieurs, m importations intermédiaires par unité produite, F_u emploi u total",
+  "emplois": {
+   "P3_S14": {
+    "total_euros": 1386561300000,
+    "importations_directes_euros": 168540430000,
+    "importations_indirectes_euros": 195999481336,
+    "contenu_importations": 0.262909
+   },
+   "P3_S15": {
+    "total_euros": 61249300000,
+    "importations_directes_euros": 0,
+    "importations_indirectes_euros": 6495024501,
+    "contenu_importations": 0.106042
+   },
+   "P3_S13": {
+    "total_euros": 653543800000,
+    "importations_directes_euros": 14724490000,
+    "importations_indirectes_euros": 63080279139,
+    "contenu_importations": 0.119051
+   },
+   "P51G": {
+    "total_euros": 623311700000,
+    "importations_directes_euros": 80505380000,
+    "importations_indirectes_euros": 117534742548,
+    "contenu_importations": 0.317722
+   },
+   "P5M": {
+    "total_euros": 14267400000,
+    "importations_directes_euros": 11069110000,
+    "importations_indirectes_euros": -123890615,
+    "contenu_importations": 0.767149
+   },
+   "P6": {
+    "total_euros": 924639270000,
+    "importations_directes_euros": 70390640000,
+    "importations_indirectes_euros": 281361553813,
+    "contenu_importations": 0.380421
+   }
+  },
+  "controle": {
+   "importations_induites_euros": 1009577240722,
+   "importations_euros": 1009575570000
+  }
+ },
+ "finances_publiques": {
+  "annee_structure": 2025,
+  "facteur_recettes": 1.034703511,
+  "facteur_depenses": 1.035710839,
+  "unite": "euros par an au niveau du départ (le moteur divise par 4)",
+  "apul": {
+   "depenses": 347462136588,
+   "recettes": 331029486622,
+   "capacite_financement_publiee": -15554900000
+  }
+ },
+ "tranches_salaires": {
+  "annee": 2023,
+  "annee_forme": 2024,
+  "convention": "multiples du Smic horaire brut de l'année, rapporté au salaire horaire brut ; estimés par le rapport des salaires nets annuels en équivalent temps plein au Smic net annuel (35 heures)",
+  "champ": "salariés du secteur privé, apprentis et stagiaires compris, hors agriculture et particuliers employeurs (base Tous salariés)",
+  "smic_net_annuel_euros": 16476.89,
+  "salaire_moyen_smic": 1.936166,
+  "nature": "estime",
+  "methode": "centiles 5 à 99 de 2024 (Insee Première n° 2079) recalés sur D1, Q1, D5, Q3, D9, C95 et C99 de 2023 (séries longues) par un rapport interpolé linéairement ; répartition linéaire entre centiles ; les 5 % du bas au 5e centile ; le 1 % du haut à la moyenne qui ferme la moyenne publiée ; rapport des salaires nets assimilé au rapport des salaires bruts",
+  "part_non_qualifies": {
+   "nature": "non_publie",
+   "note": "aucune source ouverte ne croise tranche de salaire et qualification ; contrôle R2 de TRA-001 non calculable"
+  },
+  "tranches": [
+   {
+    "borne_basse_smic": 0.0,
+    "borne_haute_smic": 1.0,
+    "salaire_moyen_smic": 0.968783,
+    "part_emploi": 0.066748,
+    "part_masse_salariale": 0.033398,
+    "part_non_qualifies": null
+   },
+   {
+    "borne_basse_smic": 1.0,
+    "borne_haute_smic": 1.1,
+    "salaire_moyen_smic": 1.053493,
+    "part_emploi": 0.066911,
+    "part_masse_salariale": 0.036407,
+    "part_non_qualifies": null
+   },
+   {
+    "borne_basse_smic": 1.1,
+    "borne_haute_smic": 1.2,
+    "salaire_moyen_smic": 1.151444,
+    "part_emploi": 0.083348,
+    "part_masse_salariale": 0.049567,
+    "part_non_qualifies": null
+   },
+   {
+    "borne_basse_smic": 1.2,
+    "borne_haute_smic": 1.3,
+    "salaire_moyen_smic": 1.249878,
+    "part_emploi": 0.091005,
+    "part_masse_salariale": 0.058748,
+    "part_non_qualifies": null
+   },
+   {
+    "borne_basse_smic": 1.3,
+    "borne_haute_smic": 1.4,
+    "salaire_moyen_smic": 1.349159,
+    "part_emploi": 0.083367,
+    "part_masse_salariale": 0.058091,
+    "part_non_qualifies": null
+   },
+   {
+    "borne_basse_smic": 1.4,
+    "borne_haute_smic": 1.5,
+    "salaire_moyen_smic": 1.44878,
+    "part_emploi": 0.074186,
+    "part_masse_salariale": 0.055512,
+    "part_non_qualifies": null
+   },
+   {
+    "borne_basse_smic": 1.5,
+    "borne_haute_smic": 1.6,
+    "salaire_moyen_smic": 1.548643,
+    "part_emploi": 0.064158,
+    "part_masse_salariale": 0.051317,
+    "part_non_qualifies": null
+   },
+   {
+    "borne_basse_smic": 1.6,
+    "borne_haute_smic": 1.7,
+    "salaire_moyen_smic": 1.648701,
+    "part_emploi": 0.055508,
+    "part_masse_salariale": 0.047267,
+    "part_non_qualifies": null
+   },
+   {
+    "borne_basse_smic": 1.7,
+    "borne_haute_smic": 1.8,
+    "salaire_moyen_smic": 1.748767,
+    "part_emploi": 0.047548,
+    "part_masse_salariale": 0.042946,
+    "part_non_qualifies": null
+   },
+   {
+    "borne_basse_smic": 1.8,
+    "borne_haute_smic": 1.9,
+    "salaire_moyen_smic": 1.848802,
+    "part_emploi": 0.041179,
+    "part_masse_salariale": 0.039321,
+    "part_non_qualifies": null
+   },
+   {
+    "borne_basse_smic": 1.9,
+    "borne_haute_smic": 2.0,
+    "salaire_moyen_smic": 1.948838,
+    "part_emploi": 0.035655,
+    "part_masse_salariale": 0.035889,
+    "part_non_qualifies": null
+   },
+   {
+    "borne_basse_smic": 2.0,
+    "borne_haute_smic": 2.25,
+    "salaire_moyen_smic": 2.118124,
+    "part_emploi": 0.070378,
+    "part_masse_salariale": 0.076992,
+    "part_non_qualifies": null
+   },
+   {
+    "borne_basse_smic": 2.25,
+    "borne_haute_smic": 2.5,
+    "salaire_moyen_smic": 2.368236,
+    "part_emploi": 0.049738,
+    "part_masse_salariale": 0.060838,
+    "part_non_qualifies": null
+   },
+   {
+    "borne_basse_smic": 2.5,
+    "borne_haute_smic": 2.75,
+    "salaire_moyen_smic": 2.61837,
+    "part_emploi": 0.036421,
+    "part_masse_salariale": 0.049253,
+    "part_non_qualifies": null
+   },
+   {
+    "borne_basse_smic": 2.75,
+    "borne_haute_smic": 3.0,
+    "salaire_moyen_smic": 2.868453,
+    "part_emploi": 0.027127,
+    "part_masse_salariale": 0.040188,
+    "part_non_qualifies": null
+   },
+   {
+    "borne_basse_smic": 3.0,
+    "borne_haute_smic": 3.25,
+    "salaire_moyen_smic": 3.118621,
+    "part_emploi": 0.020297,
+    "part_masse_salariale": 0.032693,
+    "part_non_qualifies": null
+   },
+   {
+    "borne_basse_smic": 3.25,
+    "borne_haute_smic": 3.5,
+    "salaire_moyen_smic": 3.369858,
+    "part_emploi": 0.015683,
+    "part_masse_salariale": 0.027296,
+    "part_non_qualifies": null
+   },
+   {
+    "borne_basse_smic": 3.5,
+    "borne_haute_smic": null,
+    "salaire_moyen_smic": 5.59078,
+    "part_emploi": 0.070745,
+    "part_masse_salariale": 0.204278,
+    "part_non_qualifies": null
+   }
+  ]
+ },
  "sources": [
   {
    "champ": "etat_depart.demande",
@@ -3401,6 +4690,20 @@
    "methode": "nature de chaque valeur dans le fichier ; scénario : rythme moyen de huit trimestres ou dernier publié"
   },
   {
+   "champ": "scenario_exogene.retraites_effectifs",
+   "id": "cor-ra-2026-donnees-p2",
+   "tableau": "Données_RA2026_P2.xlsx, Tab 2.1 : croissance annuelle moyenne du nombre de retraités par sous-période (2002-2025 observé, 2025-2030 et 2030-2045 projetés, scénario de référence)",
+   "nature": "estime",
+   "methode": "indice égal à 1 au départ ; chaque année croît au taux de sa sous-période, interpolation log-linéaire entre milieux d'années ; nature projection dans la projection du COR, estime sur la moyenne observée 2002-2025"
+  },
+  {
+   "champ": "scenario_exogene.apul",
+   "id": "insee-comptes-apu-2025",
+   "tableau": "t_3205 : total des dépenses et des recettes des APUL (S1313), annuels",
+   "nature": "estime",
+   "methode": "montant annuel publié / 4 pour chaque trimestre de l'année ; années non publiées : null (sentier_reference, FIN-001 : APUL exogènes)"
+  },
+  {
    "champ": "scenario_exogene",
    "id": "insee-projection-population-active-2022",
    "tableau": "population active : observée (emploi / (1 − chômage)) puis projection Insee 2022-2070 (scénario central), interpolée entre milieux d'années et raccordée au départ ; prix étrangers : déflateur des importations (CNT) quand il est publié ; taux allemand : BCE, sinon dernier trimestre complet maintenu ; demande mondiale : aucune donnée, sentier de référence de MAC-001",
@@ -3420,6 +4723,69 @@
    "tableau": "TF206 (Budget de famille 2017) : postes 045 (électricité, gaz et autres combustibles) et 072 (dépenses d'utilisation des véhicules) par décile de niveau de vie, pondérés par la répartition des foyers du segment entre dixièmes de RFR par part (menages.json)",
    "nature": "estime",
    "methode": "dixièmes de RFR par part assimilés aux déciles de niveau de vie ; part_energie_fossile = 045 + 072, majorant (électricité et entretien des véhicules compris), en attente de FIN-001"
+  },
+  {
+   "champ": "coefficients.contenus_importations",
+   "id": "eurostat-naio-10-cp1700-fr",
+   "tableau": "naio_10_cp1700, France, 2022 : tableau symétrique produit × produit (65 produits), emplois intérieurs (DOM) et importés (IMP), emplois finals P3_S14, P3_S15, P3_S13, P51G, P5M, P6",
+   "nature": "estime",
+   "methode": "inverse de Leontief des coefficients intérieurs ; nature de chaque contenu dans le fichier"
+  },
+  {
+   "champ": "coefficients.part_revenus_distribues",
+   "id": "insee-bdm-cnt-2020",
+   "tableau": "cnt_secteurs.xml : D41, D42, D44, D45 reçus par S14 + S15 ; B2 de S11 + S12 et de S14A",
+   "nature": "derive",
+   "methode": "(D41 + D42 + D44 + D45 reçus par les ménages + B2 des entrepreneurs individuels S14A) / (B2 des sociétés S11 + S12 + B2 de S14A), au trimestre de départ ; les intérêts reçus comprennent ceux de la dette publique détenue par les ménages (part petite, à séparer par eco-macro si besoin)"
+  },
+  {
+   "champ": "coefficients.parts_detention_dette",
+   "id": "eurostat-gov-10dd-ggd-fr",
+   "tableau": "gov_10dd_ggd, France, GD par secteur détenteur, fin 2025",
+   "nature": "estime",
+   "methode": "fin d'année ; entreprises = sociétés financières (banque centrale, banques, autres) ; ménages = sociétés non financières, ménages et ISBLSM, que la publication ne sépare pas (majorant des ménages) ; reste du monde = non-résidents"
+  },
+  {
+   "champ": "coefficients.rho_cal",
+   "id": "insee-bdm-cnt-2020",
+   "tableau": "comptes_depart (variation de stocks et PIB de départ)",
+   "nature": "derive",
+   "methode": "comptes_depart.demande.variation_stocks / comptes_depart.pib_valeur (MAC-001, section 8)"
+  },
+  {
+   "champ": "etat_depart.recettes_observees",
+   "id": "insee-impots-categorie-2025",
+   "tableau": "t_3217 (2025) : TVA (D211), CSG, IRPP et IS avant crédits, TICPE + TICGN + autres taxes sur l'énergie, cotisations sociales effectives ; reste = total des recettes de t_3201",
+   "nature": "derive",
+   "methode": "structure annuelle de 2025 × 4 × total trimestriel de départ / total annuel de 2025 (facteur des recettes 1.034704, des dépenses 1.035711) : Σ / 4 égale les totaux de comptes_depart.administrations"
+  },
+  {
+   "champ": "etat_depart.assiettes_legales",
+   "id": "dgfip-statistiques-39-is-2024",
+   "tableau": "DGFiP n° 39, graphique 2 : bénéfice imposable à 25 % et à 15 % ; CSG, TVA et carbone : à relever",
+   "nature": "derive",
+   "methode": "nature de chaque assiette dans le fichier ; IS projeté par le facteur des recettes"
+  },
+  {
+   "champ": "etat_depart.depenses",
+   "id": "insee-comptes-apu-2025",
+   "tableau": "t_3201, t_3202, t_3205, t_3212 (2025) : D1 ; P2 + D632 ; acquisitions nettes d'actifs non financiers ; D62 ; D3 + D7 hors D73 + D9 + D29 + D4 hors D41 + D5 ; D41 ; T_3301 à T_3306 : D62 des fonctions 10.2 et 10.3 (pensions)",
+   "nature": "derive",
+   "methode": "structure annuelle de 2025 × 4 × total trimestriel de départ / total annuel de 2025 (facteur des recettes 1.034704, des dépenses 1.035711) : Σ / 4 égale les totaux de comptes_depart.administrations ; ecart_consolidation = APU consolidées − somme des sous-secteurs"
+  },
+  {
+   "champ": "etat_depart.depense_chomage",
+   "id": "insee-depenses-fonction-2025",
+   "tableau": "T_3301 (2025) : D62, fonction 10.5 (chômage)",
+   "nature": "derive",
+   "methode": "structure annuelle de 2025 × 4 × total trimestriel de départ / total annuel de 2025 (facteur des recettes 1.034704, des dépenses 1.035711) : Σ / 4 égale les totaux de comptes_depart.administrations"
+  },
+  {
+   "champ": "tranches_salaires",
+   "id": "insee-salaires-prive-series-longues-2023",
+   "tableau": "EQTP08 et SMIC35 (2023) des séries longues ; forme : centiles 5 à 99 de 2024 (Insee Première n° 2079, tableau complémentaire 3, insee-ip2079-salaires-prive-2024)",
+   "nature": "estime",
+   "methode": "centiles 5 à 99 de 2024 (Insee Première n° 2079) recalés sur D1, Q1, D5, Q3, D9, C95 et C99 de 2023 (séries longues) par un rapport interpolé linéairement ; répartition linéaire entre centiles ; les 5 % du bas au 5e centile ; le 1 % du haut à la moyenne qui ferme la moyenne publiée ; rapport des salaires nets assimilé au rapport des salaires bruts"
   }
  ]
 }
