@@ -263,7 +263,6 @@ describe.runIf(moteurConstruit)("prévision en cours (F7) : un état d'attente l
   it("passe par « en cours (n sur 30) » avec n croissant, puis « faite »", async () => {
     const modules = await Promise.all([chargerModule("f7-moteur"), chargerModule("f7-a"), chargerModule("f7-b")]);
     const [moteur, a1, a2] = modules;
-    if (moteur === undefined || a1 === undefined || a2 === undefined) throw new Error("modules");
     const minuterie = minuterieManuelle();
     const ouvrir = async (o: Ouverture) =>
       SessionPartie.ouvrir(await clientMoteur(moteur, FIXTURES_ENSEMBLE), groupeEnMemoire([a1, a2], 7), o);
