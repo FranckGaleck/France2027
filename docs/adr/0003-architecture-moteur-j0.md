@@ -2518,3 +2518,301 @@ autres champs sont des sorties : ils ne sont pas hachés et ne touchent aucune r
 - `game-designer-systemes` avec `eco-macro` et `eco-travail` : `delta` de chaque texte de la paire, sourcé.
 - `narrative-designer` : les libellés de `position`, de `quart` et de `mois_repasse`, sans adjectif de jugement.
 - `neutralite` : relit les points 3, 5 et 6 (même règle dans tous les sens, aucun levier désigné).
+
+### A8 (2026-12-15) — Revue technique de MAC-001 et de TRA-001 : contrats de codage de C1-4 ; fait public daté n° 10 (amende A4b, points 11, 12, 15 et 25 ; A5, point 8 ; complète A6)
+
+**Contexte.** Revue de l'architecte exigée par le circuit de `docs/equipe.md` et par le critère de C1-1 (A4b, partie 3)
+avant le passage de `MAC-001` et de `TRA-001` en `validee` (tâche J1-C1-A2, fiches au commit 075462d ; revue
+d'`econometre`, `validation/diagnostics/C1-revue-econometre-2026-12-15.md`, § 11). Chaque équation a été confrontée à
+la signature de `trimestre` (A4b, point 11), aux champs de `data/jeu/macro.json` et au moteur actuel, qui n'a pas
+encore de module `f27_econ::coeur`. Les équations de comportement des deux fiches tiennent : forme fermée ou
+récurrence, aucun point fixe, aucune branche selon le signe d'une mesure, fonctions de `f27_core::math` seulement.
+Ce qui manque relève du contrat : où vivent les grandeurs, quels retards l'état garde, comment le départ boucle,
+quelles unités se croisent. Cet amendement le fixe ; **il prime sur le texte des fiches en cas d'écart**, et
+`eco-macro` aligne les fiches (point 13). Auteur : architecte ; consulté : manager. Le point 12 répond aussi au
+besoin B18 de `designer-evenements` (`docs/evenements/systeme.md`, § 13).
+
+#### 1. La productivité tendancielle sort d'`EtatMacro` (amende A4b, point 12)
+
+*Constat.* `A_t` (MAC-001, section 0) porte la tendance `g_A` du monde, tiré dans `P`, et le cumul des chocs
+`ε^prod`. Ni l'Insee ni aucun autre organisme ne la publie. Elle ne se déduit pas non plus du PIB et de l'emploi
+publiés sans connaître `λ_N`, `a_N`, `g_A` et `c^TRA`, donc `θ`. La liste indicative d'A4b, point 12, qui la
+classait parmi les grandeurs observables, est corrigée. Recalée sur la valeur réelle, elle donnerait aux
+conseillers la tendance et les chocs réels de productivité. Ce serait une fuite du monde caché que la condition
+d'A4a, point 4, interdit.
+
+*Décision.*
+- `EtatMacro` ne contient pas `A`. Le niveau `ln A_t` est une **trajectoire propre à chaque monde**, fonction pure
+  de `θ`, des clés de chocs et de `t` :
+  `ln A_t = ln A_{t0} + Σ_{s = t0+1 … t} (g_A / 4 + σ_prod · N(clé_s))`, avec `ln A_{t0} = 0` (normalisation,
+  `etat_depart.productivite_tendancielle` = 1, contrôlé au chargement).
+  - Réel : `clé_s = Choc{s, "macro.productivite"}`. La valeur courante est rangée dans la section 10 `economie`,
+    privée, jamais copiée dans `contexte_prevision`.
+  - Membre `m` : `clé_s = ChocMembre{m, s, "macro.productivite"}`. `prevoir_membre` reconstruit `ln A` de `t0` au
+    trimestre de recalage, puis le prolonge. Le coût est d'au plus 52 tirages par membre, négligeable.
+- Le recalage (étape 7) remplace l'`EtatMacro` du membre par l'état réel publié ; il ne touche pas à sa trajectoire
+  de productivité. L'écart de production d'un membre se calcule donc avec la production publiée et sa propre
+  productivité, ce que fait un prévisionniste qui ne connaît pas la tendance.
+- Une grandeur qui dépend de `θ` ou d'un choc non publié n'entre jamais dans `EtatMacro`. C'est le cas de `A`, `e_t`,
+  `N*`, `W*`, `c^TRA`, et de `C*` s'il dépendait un jour d'un paramètre tiré. Chaque monde la recalcule depuis
+  `EtatMacro` et son propre `θ`.
+- Test (aveuglement, A4b, point 25) : remplacer `θ*` et les chocs réels laisse `contexte_prevision` identique au bit
+  près, y compris après une publication. La trajectoire du membre ne dépend que de `(cle_conseillers, m)` et de
+  `θ_m`.
+
+#### 2. Retards gardés dans `EtatMacro` et liste figée d'`etat_depart` (complète A4b, points 12 et 15)
+
+*Règle.* Pour toute variable que les équations lisent avec un retard `k`, `EtatMacro` garde les valeurs `t−1` à
+`t−k`. Chacune est une grandeur publiée ou se déduit de grandeurs publiées, de la législation publique et de
+paramètres `fixe`. Relevé sur les fiches actuelles, à compléter par `dev-moteur` en codant :
+
+| Champ ajouté ou allongé | Retards | Lu par |
+| --- | --- | --- |
+| `salaire_moyen` | `t−1`, `t−2` | `W*_{t−1}` (MAC-001, 2) ; `z_{k,t−1}` de `N*_{t−1}` (TRA-001, 3) |
+| `chomage_taux` | `t−1`, `t−2` | `W*_{t−1}` lit `U_{t−2}` |
+| `emploi_public` | `t−1`, `t−2` | `Y^m_{t−2}`, pour `e_{t−2}` et `Δ ln Y^m_{t−1}` |
+| `population_active` | `t−1`, `t−2` | `Y^{m*}_{t−2}` |
+| `achats_publics_volume`, `investissement_public_volume` | `t−1` | `D^M_{t−1}` (MAC-001, 6) |
+| `revenu_disponible_pondere` (`Σ_s θ_s YD_{s,t−1}`, en `Euros`) | `t−1` | `C*_{t−1}` (MAC-001, 4) ; `θ_s` ne dépend que de paramètres `fixe` et de données |
+| `log_taux_employeur_tranches` (`ℓ_{k,t−1}`, `K` valeurs) | `t−1` | `c^TRA_{t−1}` ; fonction de la législation publique seule |
+| `excedent_brut_exploitation` | `t−1` | `AUT_t` (point 4) |
+
+- `pib_volume`, `pib_valeur`, `prix_hors_taxes` et `prix_consommation` (`t−1` à `t−4`) suffisent déjà.
+- **Liste figée.** Le moteur refuse un champ inconnu de `macro.json` (`DATA_CONTRACTS.md`, `etat_depart`). La liste des
+  champs d'`etat_depart` est donc figée **dans la PR de C1-4**, par `dev-moteur` avec `data-engineer`, sur ce tableau.
+  `productivite_tendancielle` reste dans `etat_depart` comme normalisation (valeur 1), sans entrer dans `EtatMacro`.
+- Les valeurs de `t0 − 1` sont fournies par `data-engineer` quand elles sont publiées (chômage, emploi, salaire par
+  tête, population active : comptes trimestriels et enquête Emploi). Sinon, elles suivent la règle du point 3.
+- **Périodes.** `etat_depart.depenses` et `recettes_observees` sont **annuels** (« le moteur divise par 4 »,
+  `macro.json.finances_publiques.unite`), alors que les autres flux sont trimestriels. Chaque champ de flux de
+  `macro.json` déclare sa période dans `unites`. Le moteur convertit **une fois, au chargement** (`Donnees`), jamais
+  dans `trimestre` : il n'y a pas d'autre facteur 4 dans le pas.
+
+#### 3. Constantes de départ, termes indicés 0 et retards initiaux
+
+*Constat.* Les fiches écrivent des termes de référence (`CSU_0`, `[ln W_0 − ln P^ht_0 − ln A_0]`, `U_0`, `ℓ_{k,0}`,
+`P^c_0/P^ht_0`) et des constantes `κ_·` « calculées pour que le trimestre de base soit reproduit ». Lus littéralement,
+avec les retards des équations (par exemple `W_{t−1}` contre `A_t`), ils laissent un écart constant sur le sentier.
+Par exemple, `z_{k,t}` de TRA-001 vaut `−g_A/4` à législation constante, et « `Δ^ref_t` nul par construction » est
+faux. Les propriétés « sentier exact » et « `c^TRA = 0` sans réforme » échoueraient alors à 1e-9.
+
+*Décision : une seule règle, pour toutes les fiches du cœur.*
+1. **Terme indicé 0.** C'est la **même expression**, avec les mêmes retards, évaluée au trimestre `t0`. Par exemple :
+   `ln CSU_0 = ln W_{t0−1} + ln(1 + τ^emp_{t0}) − ln A_{t0}` ; le crochet de référence de `z` vaut
+   `ln W_{t0−1} − ln P^ht_{t0−1} − ln A_{t0}` ; `U_0 = U_{t0−1}` dans `W*`. Avec cette règle, `Δ^ref_t ≡ 0` :
+   le terme disparaît de TRA-001.
+2. **Constantes `κ_·`.** Elles sont fixées par la **condition de niveau** au départ : la cible égale la valeur
+   observée, `ln X_{t0} = ln X*_{t0}`, pour `C`, `N`, `W`, `I^f`, `X` et `M`. Avec des indices de prix égaux à 1 en
+   `t0` et la règle 1, aucune `κ` ne dépend de `θ`. Elles se calculent donc une fois, dans `Donnees`, et sont les
+   mêmes pour le réel et pour tous les membres. Test : deux mondes cachés différents donnent des `κ` identiques au
+   bit près.
+3. **Retards initiaux non publiés.** `X_{t0−k} = X_{t0} · exp(−k · g_X)`, où `g_X` est la croissance de `X` sur le
+   sentier de référence **aux valeurs centrales** (`π^e`, `g_A` centrale, `g_PA` observé). Ce sont des données
+   identiques pour tous les mondes et toutes les voies. `e_{t0−1} = e_{t0} = 0` prolonge l'hypothèse d'écart nul de
+   MAC-001 (section 0). Statut `hypothese_de_jeu`, à déclarer par `eco-macro` dans « Limites ».
+4. **Tests correspondants** (remplacent « Départ reproduit » de MAC-001, que les données ne permettent pas : il
+   n'existe pas d'`EtatMacro` complet en `t0 − 1`) :
+   - *Calage du départ* : en `t0`, chaque cible égale la valeur observée à 1e-12 près, et `I2` à `I7` tiennent sur
+     `etat_depart`.
+   - *Sentier exact* : sur un **paquet de fixture** dont tous les retards sont sur le sentier du monde central,
+     60 trimestres sans choc ni réforme reproduisent `Y_t = Y_{t0}(1 + g*)^{t−t0}` et `c^TRA_t = 0` à 1e-9 près.
+     Sur `etat_depart` réel, dont les retards publiés ne sont pas sur le sentier, la propriété testée est la
+     **stabilité** de MAC-001, pas l'exactitude.
+
+#### 4. Ordre de calcul et simultanéités (précise A4b, point 11)
+
+- L'ordre est celui des **dépendances**, pas celui de la numérotation des sections :
+  1. législation du trimestre, puis `τ_{k,m}`, `ℓ_{k,t}`, `τ^emp_t` et `τ^cot_t` (point 8) ;
+  2. `ln A_t`, `P^w_t`, `e_{t−1}` et `e_{t−2}` ;
+  3. prix (1), salaire (2), emploi et chômage (3) ;
+  4. revenus et consommation, puis `I^h` (4) ; investissement (5) ;
+  5. **demande publique (7) avant le commerce extérieur (6)** : `D^M_t` lit `G^ach_t` et `G^inv_t` ;
+  6. PIB et ventilation (8) ;
+  7. flux, EBE, impôts de FIN-001 (dont l'IS), capacités, patrimoines, invariants (9) ;
+  8. grandeurs rangées pour `t+1` (`N*_t` se recalcule à `t+1`, point 2).
+- **`AUT` est retardé.** `AUT_t = α_AUT · EBE_{t−1}`. Avec `EBE_t`, la consommation dépendrait de la production du
+  même trimestre, et la résolution explicite d'A4b, point 11, ne tiendrait plus. Le retard est le même dans les deux
+  sens ; `eco-macro` l'écrit dans la section 9.
+- Aucune autre simultanéité : `WB^net_t` (2, 3), `PEN_t` et `TR_t` (législation), `T^dir_{s,t}` (FIS-001 sur l'indice
+  de revenu du trimestre, A4b point 18) sont calculés avant `C_t`. L'IS se calcule sur `EBE_t` après la section 8 :
+  rien en amont ne le lit (règle « `AUT` avant IS »).
+
+#### 5. Exogènes : des données identiques pour tous les mondes (précise A4b, point 11)
+
+- `ExogenesTrimestre` est une **donnée du paquet**, résolue une fois dans `Donnees`, en champs typés (aucune
+  recherche par chaîne dans le pas) : `demande_mondiale` (indice de volume, `Ratio`, 1 en `t0`), `prix_etrangers`
+  (`IndicePrix`), `population_active` (`Personnes`), `taux_allemand_10_ans` (`Taux`), et les entrées de FIN-001
+  (`retraites_effectifs.indice`, APUL). `EntreesTrimestre.exogenes` reste une référence partagée.
+- **`population_active` y vit** (question 4 de MAC-001) : c'est une projection publique, pas un choc ni une grandeur
+  du monde caché.
+- **Valeurs `sentier_reference`** (`null` dans `macro.json`) : elles sont calculées au chargement aux **valeurs
+  centrales** (`g*` avec la centrale de `g_A`, `π^e`), et non avec le `θ` de chaque monde. Un exogène ne dépend
+  jamais de `θ`. Dans les équations, `g*_t` reste celui du monde.
+  - Conséquence, à déclarer par `eco-macro` : dans un monde où `g_A` s'écarte de sa centrale, le rapport des
+    exportations au PIB dérive lentement (de l'ordre de 4 % en 13 ans pour 0,3 point de `g_A`).
+  - La propriété « sentier exact », définie au monde central, n'est pas touchée.
+  - Alternative écartée : le `g*` de chaque monde. L'exogène deviendrait une fonction de `θ`, calculée par monde,
+    hors de la donnée partagée que fixe la signature d'A4b.
+
+#### 6. Bouclage du départ : écarts de calage constants (complète A4b, point 15)
+
+*Constat* (calcul sur `data/jeu/macro.json`, trimestre de départ) :
+- `N^pub · w^pub_0` (salaire brut public par tête) vaut 63,3 Md€ par trimestre ; les rémunérations publiques (D1)
+  de FIN-001 valent 95,8 Md€, soit le quart du montant annuel ;
+- `Y^nm_0 + G^ach_0` = 63,3 + 91,6 Md€, contre une consommation finale des APU de 186,0 Md€ : l'écart est de
+  31,2 Md€, 4 % du PIB ;
+- l'investissement public typé (35,7 Md€) diffère de la FBCF des APU (33,9 Md€).
+
+Lue telle quelle, la table de la section 7 de MAC-001 ne vérifie pas `I4` au départ.
+
+*Décision (forme ; le contenu économique revient à `eco-macro`, avec `eco-fiscalite`).*
+- `eco-macro` choisit `w^pub_0` en cohérence avec le montant « rémunérations » de FIN-001 : rémunération par tête
+  (D1 / `N^pub`) ou salaire brut. Ce choix fixe l'ampleur de l'effet comptable d'un emploi public, d'environ
+  50 %.
+- Les composantes de la demande publique au départ sont celles des **comptes** (`consommation_apu`,
+  `investissement_apu`). Les montants typés de FIN-001 entrent **en variation** depuis leur valeur de départ.
+  L'écart entre les deux est un **écart de calage constant** par composante, en euros de l'année de base. C'est une
+  donnée de `macro.json`, calculée par le pipeline, identique pour tous les mondes et pour les deux sens d'une
+  mesure. Le même principe vaut pour le taux employeur (point 8, `δ`).
+- `make data-check` et le chargeur (`DonneesInvalides`) vérifient `I4` en `t0` à 1e-9 près du PIB, avec ces écarts.
+
+#### 7. Unités : opérations croisées permises (amende A4b, point 11, « sans opération croisée avec `Euros` »)
+
+La valeur d'un volume est le produit d'un volume par un prix ; la masse salariale est le produit d'un salaire
+par tête par un effectif. Interdire ces produits pousserait le code vers des `f64` nus. Quatre opérations sont
+ajoutées, et aucune autre :
+
+| Opération | Résultat | Usage |
+| --- | --- | --- |
+| `EurosVolume × IndicePrix` | `Euros` | composantes du PIB en valeur, invariant `I4` |
+| `Euros / IndicePrix` | `EurosVolume` | `G^ach`, `G^inv` (montant déflaté) |
+| `EurosParTete × Personnes` | `Euros` | `W N^m`, `W^pub N^pub`, coût par tranche |
+| `Euros / Personnes` | `EurosParTete` | salaire public par tête à partir du montant de FIN-001 |
+
+- `EurosParTete` (nouveau, en fin de `f27_core::unites`) : euros courants par personne **et par trimestre**.
+  `salaire_moyen` et `salaire_moyen_public` en sont (`DATA_CONTRACTS.md` : salaire brut trimestriel par salarié).
+- Les indices sans dimension (productivité, demande mondiale) sont des `Ratio`, et non des `IndicePrix`. La table
+  `EtatMacro` de MAC-001 donnait `IndicePrix` à la productivité : c'est corrigé.
+- Taux de chômage : `Taux`. Le passage en points pour `χ_W` et `χ_C` (unité `par_point`) passe par une conversion
+  unique, `Taux → Points` (× 100), de `f27_core::unites`. C'est une conversion d'unité, pas une constante économique.
+- **Logarithmes** : à l'intérieur de `trimestre`, les écarts en logarithme sont des `f64` locaux calculés par
+  `f27_core::math` (`ln`, `exp`). Tout ce qui sort d'une fonction ou entre dans l'état est typé : `EtatMacro`,
+  `ComptesTrimestre`, `Flux`.
+- Les quatre opérations s'ajoutent à la liste des tests `compile_fail` d'A6, point 6 : `IndicePrix × EurosVolume`
+  (ordre inverse), `Personnes × EurosParTete` et `Euros + EurosVolume` ne compilent pas.
+
+#### 8. Interface TRA-001, FIS-006 et FIN-001 (complète A4b, point 11)
+
+- **Deux taux**, comme le propose FIS-006 (« Interfaces et absence de double compte ») :
+  - `τ^emp_t` (allègements **et** crédit déduits) entre dans le coût salarial unitaire (MAC-001, 1) et dans `z` ;
+  - `τ^cot_t` (crédit **non** déduit) est le seul que FIN-001 lit pour les cotisations.
+
+  La section 4 de TRA-001 (« FIN-001 lit `τ^emp_t` × masse salariale… et le coût du crédit ») compterait le CICE
+  deux fois : elle est remplacée par cette règle. `variables_sortie` de TRA-001 gagne `taux_cotisations_hors_credit`.
+- **Écart de calage du taux employeur `δ`** : une donnée de `macro.json`, calculée par le pipeline, qui est le taux
+  apparent publié moins le taux du barème au départ, le même pour toutes les tranches et tous les mondes. Il
+  s'ajoute à `τ_{k,m}`. La propriété de TRA-001 « `τ^emp` du départ égal au taux publié à 1e-6 » tient alors par
+  construction. Le contrôle qui a du sens est le contrôle de masse de FIS-006, avec la tolérance d'`econometre`.
+  `data-engineer` ajoute à `macro.json` le taux apparent publié des cotisations employeurs des branches
+  marchandes, avec sa source.
+- **Évaluation par tranche** :
+  - `a(r)` et `c(r)` sont évalués en `r_k` = `salaire_moyen_smic` de la tranche (« au milieu » dans TRA-001 se lit
+    ainsi) ;
+  - les indicatrices des marches (bandeaux, CICE) sont moyennées sur la tranche, comme le recommande FIS-006 :
+    `clamp((σ − r_bas,k) / (r_haut,k − r_bas,k), 0, 1)` ;
+  - pour la tranche ouverte (`borne_haute_smic` nulle), l'indicatrice est évaluée en `r_k`.
+
+  Ce sont les mêmes formules à la hausse et à la baisse.
+- `K` se lit dans les données (18 tranches dans le paquet actuel), jamais dans le code ; il n'y a aucun nombre de
+  tranches écrit dans le moteur.
+- **Dépendance** : le code de `a(r)`, `c(r)` et `τ^brut(r)` porte `#[mecanisme("FIS-006")]`. Il ne peut fusionner que
+  si FIS-006 est `validee` (contrôle de traçabilité). Sans FIS-006 validée, C1-4 livre MAC-001 avec `c^TRA ≡ 0` et
+  `τ^emp` constant au taux de départ, comme le prévoit MAC-001 (« 0 en permanence si TRA-001 n'est pas branché »).
+  Dans ce cas, l'épisode CICE n'est pas évaluable.
+
+#### 9. Seuils de TRA-001 : 0,9 et 1,8 SMIC dans la PR de C1-4 (confirme le § 11.3 de la revue d'`econometre`)
+
+Plan confirmé, avec quatre précisions.
+1. **Pourquoi pas plus tôt.** `travail.cout.seuil_bas_salaires` et `…_hauts_salaires` sont des paramètres `monde`
+   `fixe` : ils figurent dans `params.json` (section 5, `reglages`) et dans `empreinte_donnees`. Changer leur valeur
+   maintenant régénérerait les références du J0 sans aucun lecteur dans le moteur. La PR de C1-4 régénère déjà les
+   références une fois (A6, point 5) ; les seuils y entrent.
+2. **Ordre dans la PR.** Le commit `fix(params)` d'`econometre` (centrales 0,9 et 1,8, `basse = haute = centrale`,
+   statut `hypothese_de_jeu`) précède la régénération. La note et la source citent le § 11.3. La source du plafond du
+   CICE (`tepp-2020-cice-rapport-vi`, p. 4) ne justifie plus 1,8 : elle passe en note de l'historique. Le calcul du
+   CICE et le recalage de `λ_P` (C1-5) viennent après, donc sur les nouveaux seuils.
+3. **Tests.** Aucun test ne code 1,6, 2,5, 0,9 ni 1,8 : ils lisent les seuils dans les paramètres. La propriété de
+   TRA-001 « au-delà de 2,5 SMIC » se lit « au-delà de `ρ_haut` ».
+4. **À lire par `eco-travail` et `econometre`** (pas un réglage) :
+   - avec `ρ_bas = 0,9`, aucune tranche du paquet (`r_0 = 0,969`) ne reçoit `ε_bas` en entier : `ε_bas` devient
+     l'ancre de l'interpolation, sous la tranche la plus basse ;
+   - la sensibilité `ρ_bas ∈ {1,4 ; 1,6 ; 1,8}` du calage CICE est à recentrer sur 0,9 par `econometre` ;
+   - le contrôle R2 est fait sur la table de 2023 ; les seuils s'appliquent tels quels au paquet 2012, ce sont des
+     paramètres du monde.
+
+#### 10. Tests des fiches : précisions pour `dev-moteur`
+
+| Propriété de la fiche | Ce qui est testé |
+| --- | --- |
+| Départ reproduit (MAC-001) | Remplacé par le calage du départ et le sentier exact sur fixture (point 3) |
+| Homogénéité nominale à 1e-9 (MAC-001) | Impossible avec l'arrondi légal à l'euro de FIS-001 (A1). Elle est testée avec un **barème de l'IR linéaire de fixture** (une tranche, sans décote ni plafonnement), à 1e-9 ; sur le paquet réel, à 1e-6 près en relatif |
+| Effet comptable de l'emploi public (MAC-001) | Dans le trimestre, `Y^nm` varie de `±1 000 × w^pub_0` exactement. `Y` varie de ce montant divisé par `(1 − ρ^cal)`, plus l'effet de la même période sur `C` (chômage, revenu) : la propriété porte sur `Y^nm` et sur le signe de `ΔY`, pas sur `Y` à 1e-9 |
+| Stabilité sur 1 000 mondes (MAC-001) | Dans `make valider`, pas dans `cargo test` : 60 000 trimestres, chacun avec une passe de FIS-001. `cargo test` garde 20 mondes |
+| `c^TRA = 0` sans réforme (TRA-001) | Sur la fixture du point 3, à 1e-12 près |
+| Moyenne des trois mois (TRA-001) | Égalité exacte des deux tiers sur `ℓ_k` quand le barème est le même. Dès qu'une marche est franchie, la propriété devient « même formule, sans branche » |
+| Symétrie (les deux) | Inchangée (A4b, point 25), sur `±δ` |
+
+#### 11. « Hors du domaine des données » : renvoyé, hors de C1-4
+
+Les deux fiches prévoient qu'au-delà de leur domaine, « la fourchette est doublée et l'interface affiche “hors du
+domaine des données” ». Aucun contrat ne le décrit (qui mesure la distance au domaine, avec quelle règle
+symétrique, où l'élargissement s'applique dans `Prevision`). L'interface ne calcule rien (A7). C1-4 ne l'implémente
+donc pas, et les fiches le portent dans « Ce qui attend ». Le manager inscrit une tâche à la ROADMAP. Son contrat
+(amendement) passe avant toute exposition d'un levier dont le domaine peut être franchi dans la démo. Dans cette
+tâche, `neutralite` vérifie que la mention tombe des deux côtés (revue J1-N9, R-P1).
+
+#### 12. Fait public daté n° 10 : `mesure.entree_en_vigueur` (amende A5, point 8 ; besoin B18)
+
+Ajouté **en fin** de la liste fermée des types de `VueJoueur.faits` :
+
+| # | `type` | Valeurs | Source | Livré par |
+| --- | --- | --- | --- | --- |
+| 10 | `mesure.entree_en_vigueur` | `nature` (`texte_budgetaire`, `texte_ordinaire`, `texte_rectificatif`, `retrait`, `decret`), `leviers` (`entites`, genre `levier`, dans l'ordre de `vue_joueur.leviers`) ; `objet` = identifiant stable de la mesure (B4) | section 16 `historique` (premier mois d'application), sections 15 (textes adoptés, retraits) et 19 (décrets signés) | tâche de B4 et B18 (`dev-moteur`), après les identifiants stables des mesures |
+
+- C'est un fait par mesure, au mois où sa législation **s'applique** pour la première fois. Une mesure adoptée en
+  décembre et applicable en janvier est datée de janvier.
+- Il ne porte ni le rejet prévu, ni un sens, ni un montant, ni la famille ou la voie du joueur. Le sens d'une
+  mesure ne se lit pas dans `faits`.
+- Il est calculé à la lecture et n'est pas rangé dans l'état (règle d'A5, point 8). Il n'y a donc rien de plus à
+  hacher.
+- **Distinct du déclencheur** de même nom (`systeme.md`, § 4.2), qui prend l'argument `rejet_prevu_min` et lit R dans
+  `vue_evenements`. Les deux reposent sur **une seule fonction** du moteur, celle qui liste les mesures entrées en
+  vigueur dans le mois. Le déclencheur y ajoute le filtre sur R, et le fait public ne lit jamais R.
+- `neutralite` relit l'ajout dans sa revue par lot, comme pour chaque type de la liste.
+
+#### 13. Prérequis de C1-4 et conséquences
+
+*Prérequis* : à fusionner avant C1-4, ou dans sa PR avant le commit du moteur.
+
+| # | Qui | Quoi |
+| --- | --- | --- |
+| P1 | `eco-macro` | Fiches alignées sur les points 1 à 9 : `EtatMacro` sans `A` et avec les retards du point 2 ; règle du point 3 (`Δ^ref` retiré, `U_0` = `U_{t0−1}`), et retards initiaux en `hypothese_de_jeu` ; `AUT` sur `EBE_{t−1}` ; dérive déclarée du point 5 ; choix de `w^pub_0` et écarts de calage (point 6) ; deux taux, `δ` et l'évaluation par tranche (point 8) ; « hors du domaine » renvoyé (point 11) ; tests reformulés (point 10). Ce sont des corrections de forme et de contrat : aucune équation de comportement ne change |
+| P2 | `eco-fiscalite`, puis les relecteurs | FIS-006 `validee`, pour la partie TRA-001 de C1-4 (point 8) |
+| P3 | `data-engineer` | Champs du point 2 (valeurs de `t0 − 1`) ; période de chaque flux déclarée dans `unites` ; écarts de calage de la demande publique et `δ`, avec le taux apparent publié des cotisations employeurs (points 6 et 8). `devops` (EV-S) exclut `content/evenements/voix/` du constructeur d'`evenements.json` (ADR 0008-A2) |
+| P4 | `data-engineer` | **Fait** par J1-C1-3c (intégrée en 1e5167b) : motif de `question_etude`, champ `exclusion_etude`, contrôle 1 et filtre 2 d'A6, point 2 (`params.json` ne porte plus de champ d'étude tant qu'aucune fiche n'est `implementee`) ; `params/ecoles/contraintes.yaml` (entrée R1), son schéma, ses contrôles et `contraintes_tirage` dans `params.json` ; unités du CO2 au schéma ; paquet 2020 de `macro.json`. Reste : les dossiers de millésime incomplets, réglés par l'ADR 0005-A2 (`params/millesimes/2012` complet avant C1-5) |
+| P5 | `econometre` | Seuils du point 9 et retrait du multiplicateur (A6, point 4), dans la PR de C1-4, avant la régénération |
+
+*Conséquences.*
+- `dev-moteur` (C1-4) : points 1 à 8 et 10 ; `EurosParTete` et les quatre opérations du point 7 ; une seule
+  régénération des références (A6, point 5) ; `version_format` « `main` + 1 ». Le point 12 relève de la tâche B4 et
+  B18.
+- `qa` : le test d'aveuglement du point 1 entre dans la suite de non-régression.
+- `econometre` : point 9 ; tolérance du contrôle de masse de FIS-006.
+- `neutralite` : relit les points 3 (retraits initiaux, mêmes pour toutes les voies), 6 (écarts constants, mêmes dans
+  les deux sens) et 12.
+- `designer-evenements` : le besoin B18 est servi par le point 12 ; le texte du § 4.2 de `systeme.md` gagne le renvoi
+  à ce point.
+
+*Réversibilité.* Les points 1 à 8 se règlent avant le premier code du cœur : rien n'est encore rangé. Remettre `A`
+dans l'état plus tard changerait la disposition de la section 10 et les références. Le point 12 est un ajout en fin,
+retirable tant qu'aucun écran ne le lit.

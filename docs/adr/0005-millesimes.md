@@ -388,3 +388,72 @@ millésime n'a de série d'une autre longueur. Abandonner le paquet 2012 ne touc
   les équations sont déjà écrites pour `K` tranches.
 - `data-scientist` : la fonction du point 4 et le test 13.
 - `dev-moteur` : le test 12.
+
+### A2 (2026-12-15) — Dossier de millésime « en préparation » (amende le point 3 ; précise A1, points 1 et 3)
+
+- Auteur : architecte (tâche J1-C1-A2), consulté : manager.
+- Source : question de `data-engineer` (J1-C1-3c, intégrée en 1e5167b ; `.claude/manager/relais-j1.md`, « Suites de
+  J1-C1-3c »).
+
+**Constat.**
+- `params/millesimes/2012/` porte 26 des 83 identifiants légaux du registre, et `params/millesimes/2020/`
+  n'existe pas.
+- `data-engineer` a mis en place la règle suivante (`tools/registres.py`, `controler_millesimes` ;
+  `pipeline/build/params_millesimes.py`) :
+  - un identifiant manquant donne un **avertissement** tant que `validation/paquets/<a>/params.json` n'existe pas,
+    et une **erreur** dès que le paquet existe ;
+  - le constructeur n'écrit aucun paquet pour un dossier incomplet ;
+  - un paquet présent à côté d'un dossier incomplet est une erreur.
+- Le point 3 (« le fichier existe pour chaque dossier ») ne prévoyait pas de dossier incomplet.
+
+**Décision : la règle est validée, et le point 3 est amendé.**
+1. **Deux états d'un dossier.**
+   - Un dossier est **complet** quand il porte exactement les identifiants légaux hors séries et les modèles de
+     séries du registre (A1, point 2). Sinon, il est **en préparation**.
+   - Le point 3 se lit désormais : « le fichier existe, à jour, pour chaque dossier **complet** ; il n'existe pour
+     aucun dossier en préparation ».
+2. **Ce que l'état « en préparation » ne relâche pas.** Toutes les autres règles s'appliquent aux entrées
+   présentes, en erreur :
+   - schéma ;
+   - nature `legal` et distribution `fixe` ;
+   - millésime égal au dossier ;
+   - sources ;
+   - identifiant en double ;
+   - **identifiant en plus** du registre ;
+   - séries contiguës.
+
+   Seul l'identifiant **manquant** est un avertissement. Le message donne le nombre d'identifiants manquants, pour
+   que l'avancement se lise dans `make check`.
+3. **Aucun repli.**
+   - L'évaluateur d'un épisode dont le paquet de validation n'est pas construit rend « non évalué », avec le motif
+     « paquet `<a>` en préparation ». Cela vaut aussi quand le dossier est absent, comme celui de 2020.
+   - Il ne charge jamais `data/jeu/params.json` à la place, ni un paquet partiel.
+   - Le runner compte déjà un « non évalué » bloquant comme un échec (`validation/runner.py`, règle « bloquant à sa
+     PR » d'ADR 0004, T0.5). Un dossier incomplet ne peut donc pas laisser passer un épisode bloquant.
+4. **Échéances**, qui découlent de la règle précédente et de la date à laquelle chaque épisode devient bloquant :
+   - `params/millesimes/2012/` complet, et son paquet construit, **avant C1-5**, l'évaluation du CICE
+     (`bloquant_des: J1-C1`) ;
+   - `params/millesimes/2020/` créé et complet avant la livraison `J1-IR2020` d'IR-2020.
+
+   Les valeurs viennent d'`eco-fiscalite`, qui propose, et de `verificateur-sources`, qui vérifie. Le statut
+   `a_verifier` est permis pour les paramètres que l'épisode ne lit pas (A1, point 3).
+5. **Références.** Le point 7 d'A1 est inchangé : ni un dossier de millésime ni un paquet de validation ne touche
+   l'empreinte du paquet de jeu ou une référence de déterminisme. Compléter un dossier plus tard ne régénère donc
+   rien.
+
+**Alternative écartée.** Exiger tout de suite les 83 identifiants dans chaque dossier, à valeurs provisoires.
+- Il faudrait écrire 57 valeurs légales de 2012, et 83 de 2020, sans relevé.
+- Le contrôle passerait au vert avec des valeurs que personne n'a lues, ce qui est plus dangereux qu'un
+  avertissement visible.
+- Le garde-fou réel est le point 3 (« non évalué » au moment où l'épisode compte).
+
+**Conséquences.**
+- `data-engineer` :
+  - le message de `controler_millesimes` et la NOTE de `params_millesimes.check` disent déjà l'état ; rien à
+    changer ;
+  - test : un dossier en préparation avec un identifiant en plus reste en erreur.
+- `econometre` : l'évaluateur du CICE (C1-5), puis celui d'IR-2020, rendent le « non évalué » du point 3 quand le
+  paquet manque.
+- `eco-fiscalite` : compléter `params/millesimes/2012/` (57 entrées) et créer `params/millesimes/2020/`, aux
+  échéances du point 4 (déjà relayé par le manager).
+- `DATA_CONTRACTS.md` (`data-engineer`, à sa prochaine tâche) : une phrase sur les deux états d'un dossier.
