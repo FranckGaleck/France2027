@@ -11,6 +11,8 @@ import type {
   SemaineIso,
 } from "./hote";
 import { semaineIsoDepuisMs } from "./semaine";
+import type { StockageMemoire } from "./stockage-memoire";
+import { creerStockageMemoire } from "./stockage-memoire";
 
 export type AppelPartage =
   | { readonly methode: "copierImage" }
@@ -22,6 +24,8 @@ export interface OptionsDoublure {
   readonly capacites?: Partial<CapacitesPartage>;
   /** Réponse de la feuille de partage simulée, quand `partagerLien` est vrai. */
   readonly reponsePartage?: ResultatPartage;
+  /** Stockage des sauvegardes (par défaut : en mémoire, vide). */
+  readonly stockage?: StockageMemoire;
   /** Réponse du presse-papiers simulé, quand la capacité est vraie. */
   readonly reponseCopie?: ResultatCopie;
   /** Instant lu par l'horloge (ms depuis 1970-01-01T00:00:00Z), modifiable par `regler`. */
@@ -33,6 +37,7 @@ export interface HoteDeTest extends Hote {
   readonly appels: AppelPartage[];
   /** Règle l'instant lu par l'horloge. */
   regler(instantMs: number): void;
+  readonly stockage: StockageMemoire;
 }
 
 const AUCUNE_CAPACITE: CapacitesPartage = {
@@ -55,7 +60,8 @@ export function creerHoteDeTest(options: OptionsDoublure = {}): HoteDeTest {
     regler(instantMs: number) {
       instant = instantMs;
     },
-    horloge: { semaineIsoUtc: (): SemaineIso => semaineIsoDepuisMs(instant) },
+    horloge: { semaineIsoUtc: (): SemaineIso => semaineIsoDepuisMs(instant), instantMs: () => instant },
+    stockage: options.stockage ?? creerStockageMemoire(),
     partage: {
       capacites: () => capacites,
       copierImage(png: Promise<Blob>): Promise<ResultatCopie> {
