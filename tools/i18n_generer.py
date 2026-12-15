@@ -32,7 +32,7 @@ ENTETE_PARAMETRES = (
     "# GÉNÉRÉ par `make i18n` (tools/i18n_generer.py) depuis le champ `libelle` de params/.\n"
     "# Ne s'édite jamais à la main (ADR 0008, point 1.4) : pour changer un libellé, modifier le registre.\n"
 )
-CATEGORIES_ENTITES = ("partis", "territoires", "segments", "institutions", "personnages", "ecoles")
+CATEGORIES_ENTITES = ("partis", "territoires", "segments", "institutions", "personnages", "ecoles", "bases")
 
 
 def lire_yaml(chemin: Path):

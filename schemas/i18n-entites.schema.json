@@ -10,7 +10,8 @@
     "segments": {"$ref": "#/$defs/categorie"},
     "institutions": {"$ref": "#/$defs/categorie"},
     "personnages": {"$ref": "#/$defs/categorie"},
-    "ecoles": {"$ref": "#/$defs/categorie"}
+    "ecoles": {"$ref": "#/$defs/categorie"},
+    "bases": {"$ref": "#/$defs/categorie"}
   },
   "$defs": {
     "categorie": {

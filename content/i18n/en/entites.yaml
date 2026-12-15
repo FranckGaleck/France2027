@@ -17,6 +17,65 @@ partis:
     nom: null
 territoires: {}
 segments: {}
-institutions: {}
-personnages: {}
+institutions:
+  union_travailleurs:
+    nom: null
+  confederation_dialogue:
+    nom: null
+  union_patronale:
+    nom: null
+  chambre_independants:
+    nom: null
+  institut_offre:
+    nom: null
+  observatoire_demande:
+    nom: null
+  centre_equilibres:
+    nom: null
+  laboratoire_transition:
+    nom: null
+  journal_courrier:
+    nom: null
+  journal_echo:
+    nom: null
+  journal_soir:
+    nom: null
+  journal_gazette:
+    nom: null
+  cour_des_comptes:
+    nom: null
+  haut_conseil_finances_publiques:
+    nom: null
+  agence_notation:
+    nom: null
+personnages:
+  vantrenne:
+    nom: null
+  cornevaux:
+    nom: null
+  saugrain:
+    nom: null
+  trevignon:
+    nom: null
+  delmotte:
+    nom: null
+  marquevaux:
+    nom: null
+  pelletanche:
+    nom: null
 ecoles: {}
+bases:
+  salaries:
+    nom: null
+  fonction_publique:
+    nom: null
+  retraites:
+    nom: null
+  agriculteurs:
+    nom: null
+  independants:
+    nom: null
+  organisations_patronales:
+    nom: null
+  elus_locaux:
+    nom: null

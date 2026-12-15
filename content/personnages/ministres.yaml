@@ -1,0 +1,19 @@
+# Personnages fictifs : la ministre des Comptes publics et la réserve commune de successeurs (E3, design §17.6).
+# Auteur : narrative-designer (version du prompt 2), tâche J1-N10, 2026-12-15. Statut : proposition ; conformite fait le
+# contrôle d'homonymie (Légifrance, presse, réseaux) avant la démo. Aucun de ces noms n'est celui d'une personne réelle connue.
+# Le genre de la personne est un fait de contenu, le même dans toutes les langues (ADR 0008, point 4.4) ; les formes du nom
+# vivent dans content/i18n/<langue>/entites.yaml (section personnages). Le trait (prudente ou volontariste) n'est pas ici :
+# c'est un état de la partie (ministre.trait), jamais un attribut d'un nom. La réserve est commune à toutes les familles et
+# à toutes les voies ; le tirage du successeur est la clé e3/successeur du flux evenements.
+format: france2027.personnages
+version_format: 1
+statut: proposition
+valide_par: null
+personnages:
+  - {id: vantrenne, genre: f, role: ministre_comptes_publics, reserve: false}
+  - {id: cornevaux, genre: f, role: ministre_comptes_publics, reserve: true}
+  - {id: saugrain, genre: f, role: ministre_comptes_publics, reserve: true}
+  - {id: trevignon, genre: f, role: ministre_comptes_publics, reserve: true}
+  - {id: delmotte, genre: m, role: ministre_comptes_publics, reserve: true}
+  - {id: marquevaux, genre: m, role: ministre_comptes_publics, reserve: true}
+  - {id: pelletanche, genre: m, role: ministre_comptes_publics, reserve: true}
