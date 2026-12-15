@@ -25,11 +25,15 @@ Le modèle de distribution :
    `playtest/criteres.yaml`, bloquants). La précision ne passe pas devant ce critère.
 3. **Exposition commandée par la validation** : ce qui est montré au public est validé.
    - Un levier est exposé si et seulement si trois conditions sont réunies : sa fiche est `validee`, son épisode est vert (ou son biais est affiché), et ses deux sens sont réglables.
+   - **On préfère ouvrir que fermer** (décision de l'humain du 2026-12-15) : un levier sans épisode vert peut s'ouvrir avec une valeur `hypothese_de_jeu` et sa fourchette, expliquées dans « Pourquoi ce chiffre ? ». Il n'est fermé que si son chiffre serait faux d'un facteur important (cas du sommet de l'IR) ou contredirait en public un chiffrage officiel.
    - La liste des leviers exposés est une donnée (`params/jeu/`), contrôlée en CI contre le dernier rapport de validation.
    - Un levier fermé l'est pour tous, avec le même texte dans les deux sens.
    - On vérifie ensuite, voie par voie, que chaque voie garde ses instruments. Un écart est affiché, jamais compensé.
-4. **Hors compromis** (ADR 0004, point 11) : neutralité, « aucun chiffre sans source », déterminisme, validation
-   historique. Cibles gelées : en cas de retard, on décale un épisode par décision écrite, on ne touche jamais
+4. **Hors compromis** (ADR 0004, point 11) : neutralité sur ses cinq points non négociables (mêmes équations dans les
+   deux sens, aucune voie gagnante par construction, aucun effet hors moteur, aucune personne réelle, aucun
+   « programme de tel parti »), « aucun chiffre sans source », déterminisme, validation historique. Ton, humour,
+   parodie, palette et formulations sont des avis de `neutralite`, arbitrés par `directeur-jeu` ; les personnages
+   peuvent être partisans, avec un équilibre global entre camps. Cibles gelées : en cas de retard, on décale un épisode par décision écrite, on ne touche jamais
    une fourchette.
 5. **Commerce et neutralité** :
    - aucune voie, famille ni doctrine payante : une extension ajoute un domaine pour toutes les voies ;
@@ -83,10 +87,11 @@ sans le tutoriel). Il voit la révélation (« votre monde n'était pas la médi
 | 4 à 5 décrets (SMIC, point d'indice, crédits, aide exceptionnelle) ; crises K1 et K3 simplifiée | moyenne / haute | S-M | K3 seulement si ses 7 assiettes sont prêtes (POL-004), sinon absente |
 | **Drame** (avancé du J2, ADR 0006 point 20) : une dizaine d'événements à choix, une « mobilisation contre la mesure », une ministre mise en cause ou démissionnaire | haute | M | périmètre J1-DJ3 ; socle des cartes (ADR 0003-A5) **fusionné avant le 18 janvier** ; structure par `designer-evenements`, textes par `narrative-designer` ; la mobilisation n'existe que si K3 est prête ou si la réserve P1-d est levée (JEU-002) |
 | Étiquettes de prudence : une mention discrète par écran, détail dans « Pourquoi ce chiffre ? » | haute | S | ADR 0006 point 22 |
-| **Diffusion 1 : carte de fin partageable** (image au mois 12, carré et vertical, phrase d'accroche tirée des fragments, code de partie, rien n'est envoyé) | très haute | M | ADR 0006 point 28 ; lancé en premier |
+| **Diffusion 1 : carte de fin partageable** (image au mois 12, carré et vertical, phrase d'accroche tirée des fragments, code de partie, rien n'est envoyé) | très haute | M | ADR 0006 point 28 ; lancé en premier ; génération par `dev-ux` |
 | **Diffusion 2 : lien de défi (même monde)** (code de partie et bilan annoncé dans le fragment de l'URL, comparaison côte à côte sans verdict, colonne « Écart ») | très haute | S | ADR 0010-A1 ; attend `pib.croissance_annuelle` (J1-C1-4) |
 | **Diffusion 3 : mobile jouable**, au moins en lecture et en décisions simples, sinon un écran d'accueil mobile soigné | très haute | M-L | **bloquant pour la sortie publique** ; amende l'ADR 0007 ; lancé en premier |
-| Diffusion 4 : moments spectaculaires (hémicycle animé, carte qui s'allume, « une » de journal) | haute | M | 3 s de vidéo chacun |
+| Diffusion 4 : moments spectaculaires (hémicycle animé, carte qui s'allume, « une » de journal) | haute | M | 3 s de vidéo chacun ; `dev-ux` |
+| **Les 5 premières minutes, rythme de l'année, retours à chaque décision (juice), clarté de l'objectif** | très haute | M | `game-designer-experience` spécifie, `dev-ux` réalise ; vérifié par `panel-joueurs` chaque semaine |
 | Diffusion 5 à 8 : défis (3 et un hebdomadaire, classement local), succès symétriques, mode présentation, appel à l'action Steam | moyenne à haute | S-M | ce qui ne tient pas avant le gel passe au J1b ou au J2, dans cet ordre |
 | Arbre commun + 3 nœuds jouables par voie partielle (SD1-3, L1-3 : L5 n'est jamais prêt avant le mois 12 ; réserves de démo pour SD3 et L3, voir `j1-perimetre-demo.md`), les autres visibles et fermés | haute | S | symétrie |
 | Ministre des Comptes publics comme voix du budget ; choix de l'hypothèse de croissance (basse, centrale, haute), jugé en avril | haute | M | règle après J1-C1, coupe-circuit si C1 n'est pas fusionné 4 semaines avant le gel |
@@ -95,7 +100,7 @@ sans le tutoriel). Il voit la révélation (« votre monde n'était pas la médi
 | Clés de traduction (français, anglais prévu), télémétrie facultative, hébergement statique versionné (`/v/N/`) | basse / haute pour nous | S-M | ADR « hôte web et bureau » et « i18n » |
 | Page Méthode publique et mentions (« jeu de simulation, partis et entreprises fictifs, ni chiffrage de programme ni sondage ») | haute (confiance) | S | neutralité |
 
-**Avant toute exposition publique** (réserve bloquante de la neutralité) :
+**Avant toute exposition publique** (réserve bloquante de la neutralité, sur ses cinq points ; les autres points ci-dessous sont des avis depuis le 2026-12-15) :
 - R1 : barème, PFU, L3 et gagnants et perdants par décile ou par région restent fermés sans B10 testé dans les deux sens ;
 - **valeur de α (POL-001, P1)** : il faut une fourchette sourcée, faute de quoi le rejet prévu ne peut pas être montré. C'est le nouveau point critique ;
 - POL-003 : codes ParlGov (le MoDem est classé Conservative), règle appliquée sans exception ;
@@ -118,14 +123,17 @@ Le reste devient la **clôture du J1**, ci-dessous.
 - P0a 5 testeurs sur 5, P0b au moins 4 sur 5 ;
 - CICE et IR-2020 verts, invariants verts ;
 - rendement d'un point de chaque levier exposé, dans la fourchette des chiffrages publiés ;
-- réserves bloquantes levées ;
+- réserves bloquantes levées (neutralité et expérience) ;
 - budget de performance tenu (au plus 3 Mo compressés) ;
 - aucun appel réseau dans les tests.
 
 **Agents principaux :**
-- dev-moteur, dev-interface, econometre, eco-macro, politologue ;
-- narrative-designer, ux-designer, testeur-de-jeu ;
-- neutralite, conformite.
+- expérience (au moins la moitié des tâches restantes, décision de l'humain du 2026-12-15) : game-designer-experience,
+  ux-designer, dev-ux, dev-interface, narrative-designer, designer-evenements, panel-joueurs (chaque semaine),
+  testeur-de-jeu ;
+- moteur et leviers de la démo : dev-moteur, econometre, eco-macro, eco-fiscalite, eco-travail, politologue ;
+- neutralite (revue par lot hebdomadaire), conformite.
+- En pause pendant le J1 : eco-logement, eco-europe, eco-ia, eco-comparee.
 
 ### J1b — Clôture du J1 et page Steam (avril à mai 2027)
 
@@ -260,6 +268,23 @@ Ce qui rend le jeu vendable et la bande-annonce possible : on comble l'écart av
 - le manager ne commite que les fichiers listés dans le rapport de l'agent ;
 - le journal porte la date système ;
 - on commite et on pousse souvent, avec une PR brouillon du jalon ouverte pour la CI.
+
+## 8. Décisions de l'humain du 2026-12-15 (expérience de jeu)
+
+1. **Rééquilibrage de l'équipe vers l'expérience.** Deux nouveaux agents : `dev-ux` (animations, mobile et
+   responsive, accessibilité, carte de fin, moments spectaculaires ; `dev-interface` garde écrans, état et pont avec
+   le moteur) et `game-designer-experience` (5 premières minutes, tutoriel, rythme, retours à chaque décision,
+   clarté de l'objectif, avec `ux-designer` et `panel-joueurs`).
+2. **Réserve bloquante expérience** du directeur de jeu, au même rang que celle de la neutralité, contre toute
+   livraison qui dégrade P0 (finir et vouloir rejouer).
+3. **Équilibre du J1** : au moins la moitié des tâches restantes portent sur l'expérience ; `panel-joueurs` passe sur
+   chaque démo interne, au moins une fois par semaine. eco-logement, eco-europe, eco-ia et eco-comparee en pause
+   pendant le J1, sauf demande précise ; les autres économistes ne servent qu'aux leviers de la démo.
+4. **Neutralité allégée** : réserve bloquante sur cinq points (mêmes équations, aucune voie gagnante par
+   construction, aucun effet hors moteur, aucune personne réelle, aucun « programme de parti ») ; ton, humour,
+   parodie, palette, formulations, événements et succès deviennent des avis arbitrés par le directeur de jeu ;
+   personnages partisans permis avec équilibre global ; leviers ouverts de préférence avec une `hypothese_de_jeu`
+   expliquée ; revue par lot chaque semaine et avant chaque démo.
 
 ## Annexe A — Bilan du J0
 

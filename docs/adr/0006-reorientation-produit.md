@@ -178,6 +178,17 @@ a demandé à la voir.
     auteurs. Jamais sur `main`.
 38. **Repli mobile par plateforme** : une plateforme qui ne tient pas les seuils au 1er février 2027
     (ADR 0010, point 1.8) sort en mai avec le seul accueil mobile M0.
+39. **Expérience de jeu** (décision de l'humain du 2026-12-15) : agents `dev-ux` et `game-designer-experience` ;
+    `RÉSERVE BLOQUANTE EXPÉRIENCE` du directeur de jeu (critère P0), au même rang que celle de la neutralité ; au J1,
+    au moins la moitié des tâches restantes sur l'expérience, `panel-joueurs` chaque semaine ; eco-logement,
+    eco-europe, eco-ia et eco-comparee en pause.
+40. **Neutralité allégée** (décision de l'humain du 2026-12-15) : réserve bloquante limitée à cinq points (mêmes
+    équations dans les deux sens, aucune voie gagnante par construction, aucun effet hors moteur, aucune personne
+    réelle, aucun « programme de tel parti ») ; le reste est un avis arbitré par le directeur de jeu ; personnages
+    partisans avec équilibre global ; leviers ouverts de préférence avec une `hypothese_de_jeu` expliquée, fermés
+    seulement si faux d'un facteur important ou contraires à un chiffrage officiel ; revue par lot hebdomadaire et
+    avant chaque démo. Remplace, pour la suite, la règle « exposition si et seulement si épisode vert ou biais
+    affiché » par la préférence d'ouverture ci-dessus.
 
 ## Correction de dates
 
