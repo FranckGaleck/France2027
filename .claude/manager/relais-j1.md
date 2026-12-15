@@ -29,6 +29,20 @@ Besoins entre agents à créer en tâches. Cocher en supprimant la ligne une foi
 - narrative-designer : textes des biais `benefices_fixes` et `emissions_fixes` (deux faces ; dire que l'effet sur les émissions n'est pas calculé) ; bandeau de D2 (R-P3) ; fragments de K1 symétriques (R-P4 : déclenchement par la seule prime, aucune mesure désignée, décrue rapportée comme la montée).
 - game-designer-equilibrage : robots, vérifier que « déficit » ne domine pas sur 12 mois ; si oui, corriger par l'information, les objectifs ou le seuil de K1, jamais par les β.
 
+### Suites de J1-C1-FIS7 et J1-C1-A2 (2026-12-15)
+- MAC-001 et TRA-001 : toutes les revues rendues (favorables ou avec réserves). eco-macro J1-C1-M3 lancée (P1 : alignement sur ADR 0003-A8, réserves M1, M2, T1 à T3, forme du champ `revues`). Puis passage en `validee` par le manager.
+- dev-moteur C1-4 : brief après M3 et prérequis P2 (FIS-006 `validee`, sinon C1-4 livre `c^TRA` nul et CICE non évaluable), P3 (data-engineer : t0−1, période des flux, écarts de calage, `δ`, taux apparent publié), P5 (econometre : seuils 0,9 et 1,8 SMIC en `fix(params)` avant l'unique régénération, retrait du multiplicateur). Version_format « main + 1 ». Annotation FIS-006 sur le code du barème.
+- econometre : inscrire `fiscal.ir.bareme.ecart_indexation` (FIS-007, forme A recommandée ; bornes ±0,10 en hypothèse de jeu), borne haute de μ_apu à 0,18 après relevé humain, fourchette de `B_r` 360–451 Md€, donnée E = 166,5 Mt (140–172), domaine de β_d (solde −18 % à +12 %, dette ≤ 145 %) ; aligner A5.1 de RDT-IR-G1 sur `J_A` (plafonds outre-mer non indexés), décision écrite avant calcul ; note de millésime CSG au registre (« année du RFR ») ; facteur f de l'IS.
+- eco-fiscalite (tâche dédiée) : `params/millesimes/2012` complet avant C1-5 ; `params/millesimes/2020` avant J1-IR2020 (ADR 0005-A2). FIS-006 vers `validee` (revues eco-travail, eco-macro).
+- verificateur-sources : lecture de Baldacci et Kumar p. 17 (effet de niveau) ; « hors Mayotte » de TF206 (Insee Première n° 1749) ; Trésor-Éco 371 « net » (relevé humain).
+- data-engineer : champs `etat`, `motif`, `conditions`, `parametre_propose` de `leviers.yaml` au schéma ; π_s et table TVA par poste (`a_relever`) ; assiette du remplacement par taux de CSG (5 champs `a_relever`) ; index des voix G6 (ADR 0008-A2).
+- devops : contrôles `signe: toujours` (ADR 0008-A2), règle des voix servie par le moteur, exclusion de `voix/` ; forme YAML du champ `revues` dans toutes les fiches (virgules = clés parasites).
+- dev-interface : `format.ts` et clés `format.signe.*` (ADR 0008-A2).
+- narrative-designer : remplacer les types signés par `signe: toujours`.
+- neutralite : relire ADR 0003-A8 points 3, 6, 12 et ADR 0008-A2 point 2 ; FIS-007 (forme A).
+- ROADMAP : tâche « hors du domaine des données » (doublement des fourchettes), renvoyée hors de C1-4.
+- Humain : rien à décider sur l'IR global (eco-fiscalite recommande la forme A, seule évaluable ; G2 non proposé).
+
 ### Suites de J1-C1-3c (2026-12-15)
 - architecte : écart à ADR 0005 point 3 — `params/millesimes/2012` incomplet (26/83), `millesimes/2020` absent ; identifiant manquant = AVERTISSEMENT tant que le paquet n'existe pas, erreur ensuite ; aucun `validation/paquets/<a>/params.json` construit aujourd'hui. À valider.
 - eco-fiscalite : compléter `params/millesimes/2012` (57 entrées) et créer `params/millesimes/2020` pour construire les paquets ; FIS-003 et FIS-005 citent « TF106, postes 045 et 0722 » alors que macro.json lit TF206, postes 045 et 072 ; « hors Mayotte » de TF206 à confirmer.
