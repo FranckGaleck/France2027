@@ -342,9 +342,6 @@
   domaine_validite: MAC-001, section 6
   statut: a_verifier
   nature: monde
-  ecoles:
-    keynesienne: basse
-    nouvelle_synthese: centrale
   sources:
   - id: insee-g2017-04-mesange
     page: p. 84 (1,25 à 1 an, 1,18 à 2 ans, 1,04 à 5 ans) ; centrale dérivée
@@ -354,7 +351,11 @@
   verifie_le: null
   note: >-
     La forme réduite donne environ 1,15 la première année contre 1,25 dans Mésange : la fuite par les importations
-    est un peu sous-estimée à 1 an (déclaré dans MAC-001). Bornes hypothese_de_jeu.
+    est un peu sous-estimée à 1 an (déclaré dans MAC-001). Bornes hypothese_de_jeu. Préréglage d'école retiré le
+    2026-12-15 (econometre, J1-C1-R1 ; neutralité R-M1) : avec une élasticité d'impact de 1,17 (> 1), un rappel lent
+    prolonge la surréaction des importations et augmente la fuite (réponse moyenne 1,16 ; 1,13 ; 1,07 à 1, 2 et 5 ans
+    pour 0,05, contre 1,13 ; 1,05 ; 1,00 pour 0,20) : « keynésienne : basse » allait contre la thèse qu'il portait,
+    et aucune thèse publiée d'une école ne porte sur cette vitesse.
 - id: macro.importations.elasticite_prix
   libelle: Élasticité de long terme des importations à la compétitivité-prix
   unite: sans_dimension
