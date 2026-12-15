@@ -17,6 +17,16 @@ Besoins entre agents à créer en tâches. Cocher en supprimant la ligne une foi
 - narrative-designer : textes des biais `benefices_fixes` et `emissions_fixes` (deux faces ; dire que l'effet sur les émissions n'est pas calculé) ; bandeau de D2 (R-P3) ; fragments de K1 symétriques (R-P4 : déclenchement par la seule prime, aucune mesure désignée, décrue rapportée comme la montée).
 - game-designer-equilibrage : robots, vérifier que « déficit » ne domine pas sur 12 mois ; si oui, corriger par l'information, les objectifs ou le seuil de K1, jamais par les β.
 
+### Suites de J1-GX1 (game-designer-experience, intégré 710c2ff, `docs/experience/`)
+- ux-designer (J1-UX4, après UX3) : écarts du §3 de `cinq-premieres-minutes.md` dans `docs/ux/` (lancement en deux écrans, juin raccourci, brouillon de juillet en juin, T2.2-T2.5 en octobre, bulles de première rencontre) ; maquettes pastille Cap + panneau, bande des 4 chiffres, « Ce qui est en jeu », révélation en temps successifs (maquette 20) ; octobre allégé. Attendre les arbitrages de directeur-jeu (J1-DJ5).
+- narrative-designer (J1-N11, après N10) : table de répartie G6 (voix contente / voix qui grince par fait signé) ; répliques de la ministre (accueil de juin, bandeau, dépôt, octobre, avril, révélation) ; crochet de rejeu ; libellés de clarté (« la démo s'arrête en mai 2028 », seuil négatif).
+- dev-ux (première tâche, dès qu'une place de développeur se libère) : `retours-par-decision.md` P1 puis P2.
+- dev-interface : pastille Cap, bande BILAN_V1, prochain rendez-vous, « Ce qui est en jeu », lancement en deux écrans, brouillon de juillet en juin, E1 après le dépôt (après DJ5 et architecte A1 point 5).
+- panel-joueurs : protocole de `frictions.md` (temps jusqu'au premier choix, bandeau, dépôt ; 3 questions de clarté aux mois 3, 7, 10 ; « quel moment racontez-vous ? »).
+- game-designer-equilibrage : borne basse de P7c (55 min) ; question libre facultative en Q-A.
+- designer-evenements + game-designer-systemes : un rendez-vous par mois dans la part non guidée (friction 3).
+- architecte + dev-moteur : champs de `VueJoueur` (relayé à architecte J1-C1-A1 point 5).
+
 ### Suites de J1-C1-M2 (eco-macro, intégré e1434b4)
 - eco-fiscalite (après FIS6) : écrire « `AUT` avant IS » dans FIN-001 et FIS-004 (SEC 2010 § 8.26-8.30) ; ajouter « la distribution des bénéfices » au texte du biais IS (R-F4).
 - verificateur-sources : vérifier `keynes-1936-theorie-generale`, `lucas-sargent-1978-after-keynesian`, `insee-es348-crepon-desplatz-2001`, `eurostat-sec-2010` ; ouvrir Friedman 1957 (NBER, 403 aux agents → relevé humain si besoin) pour le miroir `λ_C` bas de l'école de l'offre.
