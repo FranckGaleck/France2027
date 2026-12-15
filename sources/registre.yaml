@@ -3343,3 +3343,44 @@
     mensuel net en 2024, en euros : c5 1 362 ; c10 1 492 ; c25 1 746 ; c50 2 190 ; c75 3 014 ; c90 4 334 ; c95 5 593 ;
     c99 10 261. Sert à la forme de la distribution des tranches de salaire de TRA-001 (macro.json), recalée sur les
     quantiles des séries longues. À vérifier par verificateur-sources.
+- id: plf-2024-evaluations-prealables
+  titre: 'Projet de loi de finances pour 2024, « Évaluations préalables des articles du projet de loi » (annexe, Assemblée nationale, XVIe législature), article 2 : indexation sur l''inflation du barème de l''impôt sur le revenu pour les revenus de 2023'
+  url: https://www.assemblee-nationale.fr/dyn/content/download/705211/file/Evaluations%20pr%C3%A9alables%20des%20articles%20du%20projet%20de%20loi.pdf
+  type: rapport
+  licence: Document parlementaire public (annexe d'un projet de loi) ; réutilisation à confirmer par conformite
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  auteurs: Gouvernement (ministère de l'Économie, des Finances et de la Souveraineté industrielle et numérique)
+  annee: 2023
+  note: >-
+    Ouvert par econometre le 2026-12-15 (tâche J1-C1-V1), SHA-256
+    fbde509e1798506788944ad9206543ebe34e99d23bb22e2fc9abe239a5e5b7c6 ; page imprimée = page du PDF (en-tête
+    « 18 PLF »). Relevés, p. 18 (article 2, § 4.2.1 et 4.3) : « En l'absence d'indexation du barème de l'IR pour tenir compte de l'inflation entre 2022
+    et 2023, le rendement de l'IR aurait été majoré d'environ 6,1 Md€ au titre des revenus de 2023 » ; méthode :
+    échantillon de 500 000 déclarations de 2021 et 2022 vieillies en 2023, législation de la loi de finances pour 2023 ;
+    mesure chiffrée : « indexation de 4,8 % des limites de tranches du barème et des seuils associés, des plafonds du
+    quotient familial, de la décote et revalorisation du plafond de déduction des pensions alimentaires versées aux
+    enfants majeurs non rattachés et de l'abattement pour rattachement d'enfant marié ». Référence de RDT-IR-G1
+    (validation/specifications/rendement-d-un-point.md, A5.7). À vérifier par verificateur-sources.
+- id: plf-2025-evaluations-prealables
+  titre: 'Projet de loi de finances pour 2025, « Évaluations préalables des articles du projet de loi » (annexe, Assemblée nationale, XVIIe législature), article 2 : indexation sur l''inflation du barème de l''impôt sur le revenu pour les revenus de 2024'
+  url: https://www2.assemblee-nationale.fr/static/17/Annexes-DL/PLF-2025/PLF-2025_Evaluations%20prealables.pdf
+  type: rapport
+  licence: Document parlementaire public (annexe d'un projet de loi) ; réutilisation à confirmer par conformite
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  auteurs: Gouvernement (ministère de l'Économie, des Finances et de l'Industrie)
+  annee: 2024
+  note: >-
+    Ouvert par econometre le 2026-12-15 (tâche J1-C1-V1), 464 pages, SHA-256
+    7531aecda4536173e274a5fe151f582cf52cd967dfd389d9c8c31e6a12bd2857 ; page imprimée = page du PDF (en-tête
+    « 18 Projet de loi de finances »). Relevés, p. 18 (article 2, § 4.2.1 et 4.3) : « En l'absence d'indexation du
+    barème de l'IR pour tenir compte de l'inflation entre 2023 et 2024, le rendement de l'IR aurait été majoré d'environ
+    3,7 Md€ en 2025 (somme de l'effet sur les avis d'imposition au titre des revenus 2024 et de l'effet sur le
+    prélèvement à la source) » ; mesure chiffrée : indexation de 2 % des limites de tranches et des seuils associés, des
+    plafonds du quotient familial, de la décote, et des deux plafonds de déduction des pensions alimentaires ;
+    échantillon de 500 000 déclarations de 2022 et 2023 vieillies en 2024. P. 12 : historique des indexations
+    (0,1 % en 2017 à 4,8 % en 2024). Grandeur d'année budgétaire (avis plus prélèvement à la source), écartée comme
+    référence de RDT-IR-G1 (rendement-d-un-point.md, A5.7) et gardée en témoin sans verdict.

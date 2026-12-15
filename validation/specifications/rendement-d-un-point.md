@@ -61,8 +61,8 @@ Pour chaque contrôle `c` du fichier gelé :
 | RDT-IR-T2 (11 %) | 1 point | Fipeco, réformes du quinquennat (2022), p. 7 et 9 : 5,4 Md€ pour la réforme de 2020 (composite) | 1,8 Md€ (2020) | 1,17 à 2,43 Md€ (2020) | ordre_de_grandeur |
 | RDT-IR-T3 (30 %) | 1 point | aucune | — | — | non_evaluable |
 | RDT-IR-T4 (41 %) | 1 point | aucune | — | — | non_evaluable |
-| RDT-IR-G1 (indexation des seuils) | 1 point | règle d'A5.3 (addendum A5) | — | — | non_evaluable (avant A5.7) |
-| RDT-IR-G2 (tous les taux) | 1 % | règle d'A5.3 (addendum A5) | — | — | non_evaluable (avant A5.7) |
+| RDT-IR-G1 (indexation des seuils) | 1 point | PLF 2024, évaluations préalables, art. 2, p. 18 : 6,1 Md€ pour 4,8 %, revenus 2023 (addendum A5.7 ; choix soumis au manager) | 1,271 Md€ (2023) | 1,08 à 1,55 Md€ (2024) | evaluable |
+| RDT-IR-G2 (tous les taux) | 1 % | aucune (addendum A5.7) | — | — | non_evaluable |
 | RDT-CSG | 1 point, tous les taux | DSS, REPSS Financement (PLACSS 2024), p. 31 : 17,6 Md€ ; Fipeco, IR et CSG (2026), p. 5 : 18 Md€ (2025) | 17,6 Md€ (2024) | 16,72 (2024) à 18,9 (2025) Md€ | evaluable |
 | RDT-TVA-NORMAL | 1 point du taux de 20 % | Fipeco, TVA (2026), p. 3, d'après la DG Trésor : 8,9 Md€ brut, 11,5 / 14 net des APU ; Trésor-Éco n° 371 (non ouvert) | 8,9 brut ; 7,31 net (2025) | brut 8,28 à 9,52 ; net 6,80 à 8,03 Md€ (2025) | evaluable |
 | RDT-IS | 1 point | Fipeco (2022), p. 1 et 9, d'après le RESF du PLF 2022 : 11,1 Md€ pour 8,33 points | 1,332 Md€ (2022) | 1,0 à 1,665 Md€ (2022) | evaluable |
@@ -342,3 +342,47 @@ quand une référence admissible y entre.
   un biais affiché « non chiffré ». **Mais la décision de l'humain du 2026-12-15 dit que ce levier n'est ouvert « que
   s'il passe »** : un contrôle non évaluable ne passe pas. L'ouverture dans ce cas relève donc de l'humain, pas de
   cette lecture.
+
+#### A5.7 Références trouvées par la règle d'A5.3 (2026-12-15, après le commit 6730959 d'A5.1 à A5.6)
+
+Aucun calcul du moteur sur ces variations avant ou pendant cette recherche : je ne connais pas l'effet de RDT-IR-G1
+dans le moteur. Pour RDT-IR-G2, je connais l'approximation d'A5 (1,16 Md€).
+
+**RDT-IR-G1.** Ordre d'A5.3 suivi :
+
+1. *Revenus 2024* : évaluation préalable de l'article 2 du PLF 2025 (`plf-2025-evaluations-prealables`, p. 18,
+   § 4.2.1) : « En l'absence d'indexation […], le rendement de l'IR aurait été majoré d'environ 3,7 Md€ en 2025
+   (somme de l'effet sur les avis d'imposition au titre des revenus 2024 et de l'effet sur le prélèvement à la
+   source) », pour une indexation de 2 %. **Écartée comme référence, gardée en témoin sans verdict.** Le § 2,
+   point 3, de cette spécification, gelé le 2026-12-14, exige que la grandeur mesurée soit exactement celle de la
+   source. Celle-ci est une recette de l'**année budgétaire 2025** : l'effet sur le solde des avis de 2025 (revenus
+   2024) plus l'effet sur le prélèvement à la source de 2025 (taux de septembre à décembre et grilles par défaut),
+   qui porte sur les revenus de 2025. Le moteur mesure l'effet annuel sur les droits simples d'une année de revenus.
+   C'est le défaut qui a rendu RDT-IS non comparable (addendum A3) : une grandeur de caisse contre une grandeur
+   annuelle.
+2. *Revenus 2023* : évaluation préalable de l'article 2 du PLF 2024 (`plf-2024-evaluations-prealables`, p. 18,
+   § 4.2.1) : « En l'absence d'indexation du barème de l'IR pour tenir compte de l'inflation entre 2022 et 2023, le
+   rendement de l'IR aurait été majoré d'environ 6,1 Md€ **au titre des revenus de 2023** », pour une indexation de
+   4,8 % des limites de tranches et des seuils associés, des plafonds du quotient familial et de la décote (§ 4.3).
+   C'est la grandeur du moteur : un effet annuel sur une année de revenus. **Référence retenue.**
+
+Calcul, règles d'A5.4 : valeur par point 6,1 / 4,8 = 1,271 Md€ (revenus 2023) ; marge 15 % : 1,080 à 1,462 Md€ ;
+transport à 2024 (n = 1, facteurs 1 et 1,06) : **1,08 à 1,55 Md€ par point** (arrondis vers l'extérieur).
+
+Témoin sans verdict (PLF 2025) : 3,7 / 2 = 1,85 Md€ par point, année budgétaire 2025. Si le seul effet sur les avis
+valait les trois quarts du total (quatre mois de prélèvement à la source en plus de l'année de revenus), l'effet
+annuel serait d'environ 1,39 Md€ par point, dans la fourchette retenue. C'est une lecture, pas une donnée publiée.
+
+**Déclaration.** J'ai lu les deux valeurs avant de choisir. Le choix tient au seul texte des définitions citées
+ci-dessus et au § 2, point 3 ; il ne dépend d'aucune valeur du moteur, que je ne connais pas. Les deux fourchettes ne
+se recouvrent pas (PLF 2025 lu comme référence : 1,57 à 2,13 Md€ par point, n = 0). Le choix compte donc : il est
+soumis au manager, qui le confirme ou le remplace par une ligne de `validation/decisions.yaml` **avant tout calcul**
+de RDT-IR-G1 dans le moteur.
+
+**RDT-IR-G2.** Aucun chiffrage officiel d'une variation proportionnelle de tous les taux du barème, ni d'une
+majoration proportionnelle de l'impôt, trouvé le 2026-12-15 : recherches sur les évaluations préalables des PLF 2024
+et 2025 (articles 2), les rapports de la commission des finances de l'Assemblée (dont le rapport n° 1699 de la
+XVe législature sur la progressivité de l'IR, non chiffré d'après l'extrait) et du Sénat sur le PLF 2026, la Cour des
+comptes et le CPO. Les chiffrages trouvés portent sur l'indexation ou le gel du barème, qui sont l'objet de RDT-IR-G1.
+**RDT-IR-G2 reste `non_evaluable`** (règle de RDT-IR-T2). Lecture selon l'ADR 0006, point 40, et décision de
+l'humain : voir A5.6, dernier point.

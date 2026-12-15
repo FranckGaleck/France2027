@@ -141,15 +141,33 @@ controles:
       familial et décote, avant réductions et crédits), somme pondérée des foyers résidents, état initial, sans
       comportement ; valeur absolue de l'effet de +1 % (baisse de l'impôt) et de −1 %.
     regle_reference: rendement-d-un-point.md, A5.3 (premier chiffrage officiel admissible, ordre des millésimes puis des documents, quelle que soit sa valeur)
-    references: []
+    # Références inscrites le 2026-12-15 par la règle d'A5.3 (A5.7), après le commit 6730959 de la règle, sans
+    # calcul du moteur. Choix entre PLF 2025 et PLF 2024 soumis au manager avant tout calcul (A5.7, Déclaration).
+    references:
+      - source: plf-2024-evaluations-prealables
+        page: p. 18 (article 2, § 4.2.1 « Incidences budgétaires » ; § 4.3, champ de la mesure chiffrée)
+        millesime: 2023
+        valeur: 6.1
+        unite: Md€ au titre des revenus de 2023 pour une indexation de 4,8 % (tranches, seuils associés, plafonds du quotient familial, décote)
+    temoins_sans_verdict:
+      - source: plf-2025-evaluations-prealables
+        page: p. 18 (article 2, § 4.2.1)
+        millesime: 2024
+        valeur: 3.7
+        unite: Md€ en 2025 pour une indexation de 2 % (année budgétaire, somme des avis sur les revenus 2024 et du prélèvement à la source) ; écartée comme référence par le § 2, point 3 (grandeur différente), A5.7
+    valeur_par_unite: {valeur: 1.271, unite: Md€ par point (revenus 2023), calcul: '6,1 / 4,8 = 1,271 Md€.'}
     transport: {g_bas: 0.0, g_haut: 0.06, justification: 'revenus imposables nominaux, 0 à 6 % par an (comme RDT-IR-T2) ; n = 2024 − millésime des revenus de la référence.'}
     marge_methode: 0.15
+    fourchette_au_millesime: {basse: 1.08, haute: 1.462, unite: Md€ par point, millesime: 2023}
+    fourchette_millesime_cible: {basse: 1.08, haute: 1.55, unite: Md€ par point, millesime: 2024}
+    calcul_fourchette: '1,271 × 0,85 = 1,080 ; 1,271 × 1,15 = 1,462 ; au millésime 2024 (n = 1) : 1,080 × 1 = 1,08 et 1,462 × 1,06 = 1,550 → 1,55.'
     asymetrie_max: 0.03
-    statut: non_evaluable
+    statut: evaluable
     pouvoir: >-
       Teste le nombre de foyers et de parts près des seuils, surtout ceux des tranches à 11 % et 30 % (classés
-      négligeable et affiché par B10) ; peu dépendant du biais du sommet. Non évaluable tant qu'aucune référence n'est
-      inscrite par la règle d'A5.3.
+      négligeable et affiché par B10) ; peu dépendant du biais du sommet. Détecte un écart d'environ 15 % au centre
+      transporté (1,31 Md€ par point). Référence retenue sous réserve de confirmation par le manager avant tout calcul
+      (A5.7).
   - id: RDT-IR-G2
     levier: Barème de l'IR, variation proportionnelle de tous les taux (levier IR global, forme 2)
     unite: >-
@@ -162,6 +180,10 @@ controles:
     marge_methode: 0.15
     asymetrie_max: 0.02
     statut: non_evaluable
+    recherche: >-
+      Aucun chiffrage officiel d'une variation proportionnelle de tous les taux ni d'une majoration proportionnelle de
+      l'impôt trouvé le 2026-12-15 (évaluations préalables des PLF 2024 et 2025, commissions des finances de
+      l'Assemblée et du Sénat, Cour des comptes, CPO) : non évaluable par la règle de RDT-IR-T2 (A5.7).
     pouvoir: >-
       Presque une mesure du niveau de l'impôt (1 % de l'impôt issu du barème, amplifié par la décote) : non
       indépendant d'IR-REC (écart de −3,9 %, A5.6). Effet du moteur prévisible par l'arithmétique des rendements
