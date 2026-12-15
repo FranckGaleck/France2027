@@ -2954,3 +2954,80 @@
     Relevés : novembre 2026, France 4,81 %, Allemagne 3,293 % ; 2026T3 (moyenne des trois mois) : écart de 0,854
     point. Transformation : moyenne trimestrielle et conversion en part. À vérifier par verificateur-sources ;
     conditions de réutilisation à confirmer par conformite.
+- id: keynes-1936-theorie-generale
+  titre: 'Keynes J. M., The General Theory of Employment, Interest and Money (1936), texte intégral, édition en chapitres du Project Gutenberg Australia (ebook 0300071h)'
+  url: http://gutenberg.net.au/ebooks03/0300071h/0-index.html
+  type: autre
+  licence: Domaine public (auteur mort en 1946, durée de 70 ans échue dans l'Union) ; à confirmer par conformite
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  auteurs: John Maynard Keynes
+  annee: 1936
+  note: >-
+    Lu par eco-macro le 2026-12-15 (tâche J1-C1-M2) par un outil de lecture web, chapitres 2, 8, 9, 10, 19 et 21
+    (fichiers chap02.html ... chap21.html). Localisation par chapitre et section (pas de pagination dans cette
+    édition). Relevés : ch. 2, § II « Whilst workers will usually resist a reduction of money-wages » ; ch. 2, § III
+    « Every trade union will put up some resistance to a cut in money-wages, however small » ; ch. 9, § II
+    « short-period changes in consumption largely depend on changes in the rate at which income [...] is being
+    earned » ; ch. 9, § I : motif de précaution, sans lien entre épargne et risque de chômage ; ch. 19, § II : une
+    baisse des salaires nominaux « will have no lasting tendency to increase employment except by virtue of its
+    repercussion » sur la propension à consommer, l'efficacité marginale du capital ou le taux d'intérêt ; ch. 21,
+    § IV (4) « the wage-unit does not change continuously in terms of money in response to every small change in
+    effective demand » ; aucune thèse sur les élasticités-prix du commerce extérieur. Cité par MAC-001 et TRA-001
+    (lecture keynésienne). À vérifier par verificateur-sources.
+- id: lucas-sargent-1978-after-keynesian
+  titre: 'Lucas R. E. et Sargent T. J., « After Keynesian Macroeconomics », dans After the Phillips Curve: Persistence of High Inflation and High Unemployment, Federal Reserve Bank of Boston, Conference Series n° 19, juin 1978, p. 49-72'
+  url: https://www.bostonfed.org/economic/conf/conf19/conf19d.pdf
+  type: article
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  auteurs: Robert E. Lucas Jr., Thomas J. Sargent
+  annee: 1978
+  note: >-
+    Ouvert par eco-macro le 2026-12-15 (tâche J1-C1-M2), 34 pages, SHA-256
+    2322954c74ab35cada8d3e0e775e1eee246e47f3382d8ae99003ef4fa5802537 ; page du PDF = page imprimée − 48 ; texte
+    suivi de commentaires (p. 73 et suivantes). Version révisée publiée dans le Quarterly Review de la Fed de
+    Minneapolis (vol. 3, n° 2, printemps 1979), dont le PDF refuse la lecture automatique. Relevés : p. 58, les deux
+    postulats classiques « that markets be assumed to clear, and (b) that agents be assumed to act in their own
+    self-interest » et la critique du postulat keynésien des salaires nominaux « sticky » ; p. 64, § 6.1 « Cleared
+    Markets » : « One essential feature of equilibrium models is that all markets clear », y compris le marché du
+    travail, et rejet de la « rigidité » des salaires comme principe. Cité par MAC-001 (lecture de l'offre).
+    À vérifier par verificateur-sources.
+- id: insee-es348-crepon-desplatz-2001
+  titre: 'Crépon B. et Desplatz R., « Une nouvelle évaluation des effets des allégements de charges sociales sur les bas salaires », Économie et Statistique n° 348, 2001-8, p. 3-34'
+  url: https://www.insee.fr/fr/statistiques/fichier/1376044/es348a1.pdf
+  type: article
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  auteurs: Bruno Crépon, Rozenn Desplatz (Insee)
+  annee: 2001
+  note: >-
+    Ouvert par eco-macro le 2026-12-15 (tâche J1-C1-M2), 22 pages, SHA-256
+    fd1b9c134daa0852b94836f3bbe3b6fff4d6c257df5592d534e4cc70f17b0c33 ; page du PDF = page imprimée − 2. Relevés :
+    p. 3 (résumé) « 460 000 emplois auraient été ainsi créés ou sauvegardés dans l'économie, entre 1994 et 1997 »,
+    la moitié non qualifiés ; p. 18, fourchette de 255 000 à 670 000, estimation paramétrique de 290 000, effets de
+    bouclage keynésiens, effets Phillips et financement non pris en compte ; p. 19, « forte sensibilité de l'emploi
+    des bas salaires à leur coût » (à propos de Kramarz et Philippon, 2001) ; la méthode n'estime pas d'élasticité
+    de la demande de travail à son coût (même page). Cité par MAC-001 et TRA-001 (lecture de l'offre, `ε_bas`).
+    À vérifier par verificateur-sources.
+- id: eurostat-sec-2010
+  titre: 'Système européen des comptes SEC 2010 (Eurostat, Office des publications de l''Union européenne, 2013 ; annexe A du règlement (UE) n° 549/2013)'
+  url: https://ec.europa.eu/eurostat/documents/3859598/5925793/KS-02-13-269-FR.PDF
+  type: texte_legal
+  licence: © Union européenne, 2013 ; reproduction autorisée moyennant mention de la source
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  auteurs: Eurostat
+  annee: 2013
+  note: >-
+    Ouvert par eco-macro le 2026-12-15 (tâche J1-C1-M2), 762 pages, SHA-256
+    b2b1d8bbf4ba8f5ae2b43786e099a273be5befa385046733175bc31573db42aa ; page du PDF = page imprimée + 32.
+    Relevés : § 8.26 (p. 230) le compte du revenu d'entreprise détermine un solde « équivalant au concept de profit
+    courant avant distribution et impôt sur le revenu » ; § 8.28-8.29 (p. 230) dividendes et prélèvements sur les
+    revenus des quasi-sociétés enregistrés au compte d'affectation des autres revenus primaires ; § 8.30 (p. 237)
+    le compte de distribution secondaire du revenu enregistre les impôts courants sur le revenu et le patrimoine.
+    Cité par MAC-001 (revenus distribués AUT calculés avant IS). À vérifier par verificateur-sources.
