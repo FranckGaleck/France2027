@@ -52,3 +52,23 @@ impl VariablesPubliees {
 pub fn rang(id: &str) -> Option<usize> {
     VARIABLES_PUBLIEES.iter().position(|v| *v == id)
 }
+
+/// `pib.croissance_annuelle` (ADR 0010-A1, point 4) : `Π_{k = 3, 2, 1, 0} (1 + g_{t−k}) − 1`, où `g` est
+/// `pib.croissance_trimestrielle` de la **même série**, `g[0]` le plus ancien. Produit dans cet ordre fixe : le
+/// résultat est le même au bit près dans tous les moteurs. Une seule fonction, réexportée par `f27-conseil`, sert
+/// à la série réelle, aux publications, aux estimations, aux projections des membres et à l'historique initial.
+pub fn croissance_annuelle(g: [Ratio; 4]) -> Result<Ratio, f27_core::ErreurMoteur> {
+    let mut produit = 1.0;
+    for x in g {
+        produit *= 1.0 + x.valeur();
+    }
+    Ratio::nouveau(produit - 1.0)
+}
+
+/// Vecteur des sept variables publiées : les six de `V_C2` et la croissance annuelle (`g4` : les quatre
+/// croissances trimestrielles de la même série, le plus ancien d'abord, la dernière étant celle de `v6[0]`).
+pub fn publiees(v6: [Ratio; 6], g4: [Ratio; 4]) -> Result<VariablesPubliees, f27_core::ErreurMoteur> {
+    let mut valeurs = v6.to_vec();
+    valeurs.push(croissance_annuelle(g4)?);
+    Ok(VariablesPubliees { valeurs })
+}
