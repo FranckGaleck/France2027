@@ -17,7 +17,7 @@
   sources:
   - id: service-public-f2971-csg-crds
     page: tableau « Salaires » (9,2 %, dont 6,8 % déductible)
-  - id: repss-financement-placss-2024
+  - id: dss-repss-financement-placss-2024
     page: 'p. 24 (PDF 26) : taux de 9,2 % sur les revenus d''activité en 2024'
   mecanismes:
   - FIS-002
@@ -137,7 +137,7 @@
   nature: legal
   millesime: 2024
   sources:
-  - id: repss-financement-placss-2024
+  - id: dss-repss-financement-placss-2024
     page: 'p. 29 (PDF 31) : depuis 2018, CRDS 0,5 %, CSG 9,2 % et prélèvement de solidarité 7,5 % sur les revenus du capital'
   mecanismes:
   - FIS-002

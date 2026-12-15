@@ -22,7 +22,7 @@
       du 19/12/2023 (JO du 29/12/2023)'
   - id: insee-smic-1375188
     page: 'tableau « Smic », ligne 2024 : 11,65 €/h, 1 766,92 € par mois au 01/01/2024'
-  - id: repss-financement-placss-2024
+  - id: dss-repss-financement-placss-2024
     page: 'p. 90 (PDF 92), finalité de l''indicateur 2.8 : plafond de 3 925 € par mois en 2025, « soit 2,2 Smic brut » (ordre
       de grandeur)'
   mecanismes:
@@ -101,7 +101,7 @@
   - id: dss-chiffres-cles-2024-ed2025
     page: 'p. 10, tableau 4 : déplafonnées 2,02 % employeur ; p. 11, dernier paragraphe : passage de 1,90 % à 2,02 % au 1er
       janvier 2024'
-  - id: repss-financement-placss-2024
+  - id: dss-repss-financement-placss-2024
     page: 'p. 91 (PDF 93), 2e puce : hausse de 0,12 point du taux déplafonné au 1er janvier 2024 (« swap » avec l''AT-MP)'
   mecanismes:
   - FIS-006
@@ -148,7 +148,7 @@
   sources:
   - id: dss-chiffres-cles-2024-ed2025
     page: 'p. 10, tableau 4 : CSA 0,30 % employeur'
-  - id: repss-financement-placss-2024
+  - id: dss-repss-financement-placss-2024
     page: 'p. 93 (PDF 95), précisions méthodologiques : contribution de solidarité pour l''autonomie (0,3 %)'
   mecanismes:
   - FIS-006
@@ -170,7 +170,7 @@
   nature: legal
   millesime: 2024
   sources:
-  - id: repss-financement-placss-2024
+  - id: dss-repss-financement-placss-2024
     page: 'p. 91 (PDF 93), 3e puce : taux moyen AT-MP de 2,12 % au 1er janvier 2024 ; p. 93 (PDF 95) : taux moyen calculé
       sur l''ensemble des salariés, 2,12 % en 2024'
   - id: dss-chiffres-cles-2024-ed2025
@@ -198,7 +198,7 @@
   sources:
   - id: ipp-baremes-prelevements-sociaux
     page: 'table fnal, ligne 01/01/2020 : 0,1 % (moins de 50 salariés, sous plafond) et 0,5 % ; loi PACTE art. 11, CCH L813-5'
-  - id: repss-financement-placss-2024
+  - id: dss-repss-financement-placss-2024
     page: 'p. 90 (PDF 92), tableau 1 : taux effectifs par taille ; écart de 0,40 point entre moins et plus de 50 salariés
       au plafond (FNAL)'
   mecanismes:
@@ -223,7 +223,7 @@
   sources:
   - id: ipp-baremes-prelevements-sociaux
     page: 'table fnal, ligne 01/01/2020 : 0,5 % sur la totalité (50 salariés et plus)'
-  - id: repss-financement-placss-2024
+  - id: dss-repss-financement-placss-2024
     page: p. 90 (PDF 92), tableau 1 (écart de 0,40 point entre les tailles)
   mecanismes:
   - FIS-006
@@ -244,7 +244,7 @@
   nature: legal
   millesime: 2024
   sources:
-  - id: repss-financement-placss-2024
+  - id: dss-repss-financement-placss-2024
     page: 'p. 90 (PDF 92), tableau 1, ligne « UNEDIC » : 4,05 % au plafond en 2024 ; p. 91 (PDF 93), dernière puce'
   mecanismes:
   - FIS-006
@@ -267,7 +267,7 @@
   sources:
   - id: ipp-baremes-prelevements-sociaux
     page: 'table ags, ligne 01/01/2024 : 0,2 % (conseil d''administration de l''AGS du 27/11/2023)'
-  - id: repss-financement-placss-2024
+  - id: dss-repss-financement-placss-2024
     page: 'p. 91 (PDF 93), avant-dernière puce : taux réhaussé deux fois en 2024, 0,25 % depuis le 1er juillet 2024'
   mecanismes:
   - FIS-006
@@ -290,7 +290,7 @@
   nature: legal
   millesime: 2024
   sources:
-  - id: repss-financement-placss-2024
+  - id: dss-repss-financement-placss-2024
     page: 'p. 90 (PDF 92), tableau 1, ligne « AGIRC-ARRCO / CEG » : 6,01 % ; p. 91 (PDF 93), 1re puce des autres cotisations
       : 4,72 %, 6,01 % avec la contribution d''équilibre général'
   - id: ipp-baremes-prelevements-sociaux
@@ -342,7 +342,7 @@
   - id: ipp-baremes-prelevements-sociaux
     page: 'table allegement_general, note : « Avec la loi PACTE, le seuil est passé de 20 à 50 salariés au 1er janvier 2020
       »'
-  - id: repss-financement-placss-2024
+  - id: dss-repss-financement-placss-2024
     page: 'p. 90 (PDF 92), tableau 1 : colonnes « < 11 », « 11 à 49 », « >= 50 salariés »'
   mecanismes:
   - FIS-006
@@ -391,7 +391,7 @@
   sources:
   - id: ipp-baremes-prelevements-sociaux
     page: 'table allegement_general, ligne 01/01/2024 : 32,34 % (50 salariés et plus), CSS art. D241-7, JO du 30/12/2023'
-  - id: repss-financement-placss-2024
+  - id: dss-repss-financement-placss-2024
     page: 'p. 90 (PDF 92), tableau 1 : taux effectif du régime général au SMIC de 1,66 % en 2024, soit le taux AT-MP moyen
       (2,12 %) moins la part mutualisée comprise dans T (0,46 %)'
   mecanismes:

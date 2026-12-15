@@ -38,7 +38,7 @@ temoins:
 - id: valeur_du_point_2018
   grandeur: Valeur d'un point de CSG en 2018, toutes assiettes (indicateur 1.4.1 du REPSS de l'édition correspondante)
   source:
-    id: repss-financement-placss-2024
+    id: dss-repss-financement-placss-2024
     page: p. 31, indicateur 1.4.1 (série publiée ; l'édition de 2018 ou 2019, si elle est inscrite au registre, la remplace pour l'année 2018)
   note: >-
     Contrôle de concept : 1,7 × (valeur du point hors remplacement à taux réduit et chômage) doit majorer V, puisque

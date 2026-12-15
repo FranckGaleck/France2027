@@ -71,6 +71,6 @@ note: >-
   « Épisodes de validation proposés »). Usage validation : aucun paramètre n'est calé sur cet épisode ; la maturité
   moyenne vient du bulletin de l'AFT (aft-bulletin-mensuel-2026-07, relevé humain demandé par FIN-001), jamais de
   cet épisode. Entrées à relever avant le calcul, avec page ou tableau : taux de l'OAT à 10 ans mensuel 2022-2025
-  (bce-irs-taux-long-terme-fr-de, série de la France) ; dette de la fin de 2021 et D41 de 2021
+  (bce-irs-taux-longs-fr-de-2009, série de la France) ; dette de la fin de 2021 et D41 de 2021
   (insee-dette-maastricht-sous-secteur, insee-comptes-apu-2025). Bloquant à J1-C2 : la charge d'intérêts est le seul
   coût de la prime de risque au J1, et le budget de la démo l'affiche.

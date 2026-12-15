@@ -95,7 +95,7 @@
   domaine_validite: pas de taux plancher, écart de production modéré
   statut: a_verifier
   sources:
-  - id: mesange-2017
+  - id: insee-g2017-04-mesange
     page: >-
       p. 102 (variante « investissement public » : effet sur le PIB de 1,31 la première année) ; p. 105 (variante
       « dépense publique » générique : 0,78 la première année) ; pages imprimées du document de travail Insee
