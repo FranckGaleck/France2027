@@ -58,13 +58,14 @@ comparaison attend).
 ## 3. A4 : moments spectaculaires
 
 Trois moments, 3 secondes au plus chacun, toujours **passables** (un toucher, Échap ou Entrée), jamais au milieu
-d'une saisie.
+d'une saisie. Détail (états, chronologie, mobile, données, accroches pour `dev-ux`) : **`j1-moments.md`** (J1-UX3) et
+maquettes 31 à 33 ; en cas d'écart, `j1-moments.md` fait foi.
 
 | Moment | Déclencheur (fait du moteur) | Ce qu'on voit | Avant le gel |
 | --- | --- | --- | --- |
 | **« Une » de journal fictif** | Les faits de priorité ≥ 70 de `j1-carte-de-fin.md` §5.1 (censure, 49.3, démission, mobilisation, mise en cause, crise, loi spéciale), au plus une fois par mois | Une page de journal plein écran : nom du journal fictif, titre tiré des fragments, date du jeu, petite ligne « fiction · ⟨nom du jeu⟩ ». Le titre suit la règle d'accroche (aucun jugement, miroir pour toute formulation orientée) | **oui** (S : gabarit HTML et fragments ; la « une » est aussi une bonne capture) |
 | **Hémicycle animé** | Vote d'un texte, vote d'une motion de censure | Les sièges se remplissent groupe par groupe (pour, contre, abstention), puis le décompte. Le **résultat** est calculé avant l'animation ; l'animation ne crée aucun suspense faux (elle ne montre pas un décompte qui hésite) | **oui** si l'écran Parlement est prêt fin janvier (S-M) |
-| **Carte qui s'allume** | Publication d'un trimestre, ou fin de la mobilisation | Les régions prennent leur nouvelle classe d'est en ouest, en 2 s | non : J1b (`dev-carte`) |
+| **Carte qui s'allume** | Publication d'un trimestre, ou fin de la mobilisation | Les régions prennent la classe de leur variation, du nord au sud, en 1,8 s | non : J1b (`dev-carte`) |
 
 Règles : avec `prefers-reduced-motion` ou « moins d'animations », l'état final s'affiche directement. Aucun son
 au J1. Le journal fictif a un nom inventé, relu par `neutralite` (aucune ressemblance avec un titre réel). Les

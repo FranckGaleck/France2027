@@ -11,9 +11,11 @@ Dossier de `ux-designer` (et `palette.md`, de `directeur-artistique`).
 | `j1-accessibilite.md` | Règles communes et listes de contrôle par écran (J1-A5) |
 | `j1-carte-de-fin.md` | Carte de fin partageable (A1) et lien de défi (A2) : hiérarchie, règles de choix des événements et de l'accroche, états, accessibilité (J1-DIF1) |
 | `j1-mobile.md` | La démo sur téléphone (A3) : repli M0 et parcours jouable M1, simplifications, ce qui tient avant le gel (J1-DIF1) |
+| `j1-moments.md` | Moments spectaculaires (A4) : hémicycle animé, carte qui s'allume, « une » de journal ; états, chronologie de 3 s, moins d'animations, mobile, données du moteur, accroches pour `dev-ux` (J1-UX3) |
 | `j1-diffusion-perimetre.md` | Périmètre « diffusion » de la démo, A1 à A8 : priorité, coût, ce qui tient avant le gel (J1-DIF1, à valider par `directeur-jeu`) |
 | `maquettes/` | Maquettes basse fidélité en HTML statique (`NN-nom.html`, feuille `maquettes.css` aux couleurs du thème) et leurs captures PNG (`captures/`) |
 | `maquettes/diffusion.css` | Feuille des maquettes 23 à 30 (carte de fin à taille réelle, cadres de téléphone), mêmes jetons |
+| `maquettes/moments.mjs` | Images clés des moments (`captures/31-*.svg` à `33-*.svg`) et contrôle statique R-C9 de chaque scène, sans navigateur (`node docs/ux/maquettes/moments.mjs`) ; feuille `maquettes/moments.css` |
 | `maquettes/verifier-boites.mjs` | Contrôle R-C9 des cartes de fin des maquettes : boîtes englobantes des blocs disjointes, dans les marges et les zones sûres (Playwright de `web/` ; `WEB=<web installé>` dans un worktree) |
 
 Régénérer les captures (Playwright de `web/node_modules`, sans réseau) :
@@ -61,6 +63,9 @@ de `params/`.
 | Fin | Carte de fin : contenus les plus longs permis (contrôle R-C9) | `captures/30-carte-de-fin-limites.png` |
 | Téléphone | Accueil mobile de repli (M0), défi reçu, partage natif | `captures/28-mobile-accueil.png` |
 | Téléphone | Parcours jouable minimal (M1) | `captures/29-mobile-parcours.png` |
+| 2, 6, 7 | Moment : hémicycle animé (vote d'un texte, motion de censure) | `captures/31-hemicycle-*.svg` |
+| Trimestre | Moment : carte qui s'allume (J1b) | `captures/32-carte-*.svg` |
+| Fait marquant | Moment : « une » de journal | `captures/33-une-*.svg` |
 
 Capture « avant » de `j1-mobile.md` : `captures/avant-mobile-02-tableau-de-bord.png`, la maquette 02 dans une
 fenêtre de 390 × 844 px (hors du script : `page.setViewportSize({width: 390, height: 844})`, sans `fullPage`).

@@ -334,9 +334,10 @@ const BUDGET = {
   base: 555, majorite: 278,
   issue: "Texte adopté", ecart: "19 voix d'écart",
 };
-// Contenus les plus longs permis : titre de scrutin de 48 caractères, sigles de 4, issue de 40, écart de 30.
+// Contenus les plus longs permis : titre de scrutin de 48 caractères, sigles de 4, issue la plus longue de la liste
+// fermée (38), écart de 30.
 const CENSURE = {
-  titre: "Motion de censure déposée par plusieurs groupes",
+  titre: "Motion de censure, déposée par plusieurs groupes",
   date: "Septembre 2027",
   censure: true,
   groupes: [
@@ -470,18 +471,19 @@ const CHOMAGE = {
   liste: ["Région H : +0,6 point", "Région E : +0,4 point", "Région I : −0,3 point"],
   national: "France : +0,2 point, à 7,6 % au 3e trim. 2027",
 };
-// Contenus les plus longs permis : titre de calque de 48, noms de région de 28, valeur avec bande (projection).
+// Contenus les plus longs permis : titre de calque de 48, état de 64, ligne de liste de 50 (nom de région de 28 et
+// valeur avec bande, projection), précision de 90.
 const valeursPop = { A: [-1, 2], B: [-3, 1], C: [0, 3], D: [2, 5], E: [-4, 0], F: [1, 4], G: [0, 3], H: [-2, 2], I: [3, 6], J: [1, 4] };
 const POPULARITE = {
   titre: "Popularité de l'exécutif par région, sur un mois",
-  etat: "projection du modèle, pas un sondage · septembre → octobre 2027",
+  etat: "projection du modèle, pas un sondage · de septembre à octobre 2027",
   date: "Octobre 2027",
   valeurs: Object.fromEntries(Object.entries(valeursPop).map(([k, [v, c]]) => [k, { v, classe: c }])),
   top: ["E", "I", "B"],
   bornes: "−4,0 −2,9 −1,7 −0,6 +0,6 +1,7 +2,9 +4,0",
-  precision: "Bande à 80 %. Un écart de moins de 2 points entre deux régions n'est pas significatif.",
+  precision: "Bande à 80 %. Un écart de moins de 2 points entre deux régions n'est jamais significatif.",
   titreListe: "Plus fortes variations",
-  liste: ["Provence-Alpes-Côte d'Azur : −4 points (−7 à −1)", "Bourgogne-Franche-Comté : +3 points (0 à +6)", "Auvergne-Rhône-Alpes : −3 points (−6 à 0)"],
+  liste: ["Provence-Alpes-Côte d'Azur : −4 points (−7 à −1,5)", "Bourgogne-Franche-Comté : +3 points (0 à +6)", "Auvergne-Rhône-Alpes : −3 points (−6 à 0)"],
   national: "France : −1 point (−3 à +1), projection",
 };
 
@@ -603,15 +605,16 @@ const UNE_B = {
   titre: "Enfin un budget : le 49.3 clôt le feuilleton",
   chapo: "Après six semaines de débats, le texte budgétaire est considéré comme adopté. Les oppositions promettent une motion de censure.",
 };
-// Contenus les plus longs permis : journal 24, devise 48, titre 60, chapô 160, fait 45, brèves 45.
+// Contenus les plus longs permis : journal 24, devise 48, titre 60, chapô 160, fait « mois · libellé » (libellé 45),
+// brèves au libellé long ou court.
 const UNE_LIMITES = {
   journal: "LE COURRIER DES COULOIRS",
-  devise: "Tout ce qu'on se dit dans les couloirs, en pire",
+  devise: "Tout ce qu'on se dit dans les couloirs, en pire.",
   dateUne: "Septembre 2027",
-  titre: "Tension sur la dette : les marchés posent leurs conditions",
-  chapo: "Les taux exigés pour prêter à l'État ont franchi le seuil d'alerte. Le gouvernement réunit les ministres concernés et promet un plan d'ici la fin du mois.",
-  fait: "Septembre · Tension sur la dette, 2 mois de crise",
-  breves: [["Septembre", "Démission de la ministre des Comptes publics", "Démission de la ministre"], ["Septembre", "Texte de la session extraordinaire adopté", "Texte de juillet adopté"]],
+  titre: "Démission aux Comptes publics : la ministre claque la porte",
+  chapo: "Après trois mois de tensions avec ses collègues, la ministre quitte le gouvernement. Son successeur hérite d'un budget à boucler et d'une majorité introuvable.",
+  fait: "Septembre · Démission de la ministre des Comptes publics",
+  breves: [["Septembre", "Tension sur la dette, 12 mois de crise", "Tension sur la dette"], ["Septembre", "Texte de la session extraordinaire adopté", "Texte de juillet adopté"]],
   mention: "Journal fictif · ⟨Nom du jeu⟩, jeu de simulation",
 };
 

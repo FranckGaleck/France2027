@@ -4,7 +4,7 @@
 <text x="72" y="57.2" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="34" font-weight="700" fill="#ffffff" text-anchor="start">⟨Nom du jeu⟩</text>
 <text x="1848" y="55.8" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="30" font-weight="400" fill="#ffffff" text-anchor="end">Octobre 2027</text>
 <text x="72" y="168.7" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="52" font-weight="700" fill="#14181d" text-anchor="start">Popularité de l'exécutif par région, sur un mois</text>
-<text x="72" y="215.2" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="30" font-weight="400" fill="#444d57" text-anchor="start">projection du modèle, pas un sondage · septembre → octobre 2027</text>
+<text x="72" y="215.2" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="30" font-weight="400" fill="#444d57" text-anchor="start">projection du modèle, pas un sondage · de septembre à octobre 2027</text>
 <rect x="72" y="260" width="960" height="700" fill="#f1f3f5"/>
 <polygon points="452.0,310.0 602.0,301.7 635.3,410.0 502.0,443.3 435.3,393.3" fill="#b5a0cf" stroke="#5b6673" stroke-width="2.0" stroke-linejoin="round"/>
 <text x="518.7" y="386.7" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="28" font-weight="700" fill="#14181d" text-anchor="middle">A</text>
@@ -41,10 +41,10 @@
 <text x="1110" y="416.1" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="26" font-weight="400" fill="#14181d" text-anchor="start">Violet : baisse · ambre : hausse · même sens</text>
 <text x="1110" y="446.8" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="26" font-weight="400" fill="#14181d" text-anchor="start">pour tous les calques</text>
 <text x="1110" y="483.4" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="26" font-weight="400" fill="#444d57" text-anchor="start">Bande à 80 %. Un écart de moins de 2 points</text>
-<text x="1110" y="514.1" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="26" font-weight="400" fill="#444d57" text-anchor="start">entre deux régions n'est pas significatif.</text>
+<text x="1110" y="514.1" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="26" font-weight="400" fill="#444d57" text-anchor="start">entre deux régions n'est jamais significatif.</text>
 <text x="1110" y="582.2" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="30" font-weight="700" fill="#14181d" text-anchor="start">Plus fortes variations</text>
 <text x="1110" y="619.9" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="28" font-weight="400" fill="#14181d" text-anchor="start">1. Provence-Alpes-Côte d'Azur : −4 points (−7</text>
-<text x="1110" y="653.0" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="28" font-weight="400" fill="#14181d" text-anchor="start">à −1)</text>
+<text x="1110" y="653.0" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="28" font-weight="400" fill="#14181d" text-anchor="start">à −1,5)</text>
 <text x="1110" y="690.0" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="28" font-weight="400" fill="#14181d" text-anchor="start">2. Bourgogne-Franche-Comté : +3 points (0 à</text>
 <text x="1110" y="723.0" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="28" font-weight="400" fill="#14181d" text-anchor="start">+6)</text>
 <text x="1110" y="760.1" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="28" font-weight="400" fill="#14181d" text-anchor="start">3. Auvergne-Rhône-Alpes : −3 points (−6 à 0)</text>
