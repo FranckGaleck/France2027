@@ -1,0 +1,119 @@
+# E11 — Le solde de l'année écoulée (février, indice 8). Rendez-vous de février de la part non guidée.
+# designer-evenements (version du prompt 1), tâche J1-EV3, 2026-12-15. Statut : proposition (neutralite, revue
+# hebdomadaire ; arbitrage de directeur-jeu sur son rang dans la liste de coupe).
+# Pourquoi : friction 3 de docs/experience/frictions.md (février, mars et mai paraissent vides) ; J1-DJ5 §13.2
+# (« un rendez-vous par mois »). Ancrage réel : chaque début février, le ministre chargé des Comptes publics présente
+# le solde de l'année écoulée. Le jeu le transpose au solde public de l'année, à partir des quatre trimestres publiés
+# (le 4e l'est en janvier) ; la Cour des comptes (E1) n'y figure pas, pour ne pas doubler E1.
+# Rendez-vous « de repli » : il ne passe jamais devant un autre événement (rang le plus bas, report jamais). Si février
+# a déjà une carte, E11 tombe : le mois n'est pas vide.
+format: france2027.evenement
+version_format: 1
+id: e11
+etiquette: E11
+categorie: evenement
+statut: proposition
+valide_par: null
+chaine: saison_budgetaire
+intention: >-
+  Clore l'année 2027 par un chiffre que le joueur attendait : la ministre présente le solde public de l'année, et le
+  situe par rapport à la bande que prévoyaient les conseillers. C'est la leçon du jeu en petit, deux mois avant le
+  verdict d'avril (« votre monde n'est pas la médiane de vos conseillers »). Le joueur peut préparer un texte
+  rectificatif, ouvrir le brouillon du budget suivant, ou prendre acte.
+
+entree:
+  exige: [socle.evenements, personnage.ministre_comptes_publics, publication.solde_annuel]
+
+declencheur:
+  # Calendrier seul : le mois est un paramètre commun (février = indice 8 pour un départ en juin), pas un indice écrit
+  # à la main. Aucun tirage : le rendez-vous est certain s'il trouve le mois libre.
+  type: calendrier
+  condition:
+    {fait: calendrier.indice, min: jeu.evenements.rendez_vous.indice_fevrier, max: jeu.evenements.rendez_vous.indice_fevrier}
+  occurrences: une_par_partie
+  # Un rendez-vous de repli ne se reporte pas : s'il est déplacé, le mois a déjà sa carte.
+  report: jamais
+
+contexte:
+  - {nom: ministre, type: entite, genre_entite: personnage, source: ministre.personnage, note: "la ministre en poste (ou son successeur) présente le chiffre"}
+  - {nom: trait, type: variable, valeurs: [prudente, volontariste], source: ministre.trait, note: "ton du commentaire seulement ; jamais dans un titre ni dans le nom d'une option (§17.6)"}
+  - {nom: solde, type: taux, source: annee.solde_public.valeur, note: "solde public de l'année en part du PIB, à partir des quatre trimestres publiés"}
+  - {nom: bande_basse, type: taux, source: annee.solde_public.bande_basse, note: "borne basse de la bande des conseillers pour l'année, affichée avant la publication du 4e trimestre"}
+  - {nom: bande_haute, type: taux, source: annee.solde_public.bande_haute}
+  - {nom: position, type: variable, valeurs: [au_dessus, dans, au_dessous], source: annee.solde_public.position, note: "position du solde publié par rapport à cette bande ; même règle dans les deux sens"}
+  - {nom: composante_principale, type: entite, genre_entite: levier, source: annee.solde_public.composante_principale, note: "poste de recettes ou de dépenses dont la contribution à l'écart à la médiane est la plus grande en valeur absolue (cascade publique) ; absent si position = dans"}
+  - {nom: trajectoire, type: taux, source: annee.solde_public.trajectoire, note: "trajectoire de référence du scénario pour l'année close (comme E1)"}
+  - {nom: sens_ecart, type: sens, source: annee.solde_public.ecart_trajectoire, note: "hausse = solde au-dessus de la trajectoire, baisse = au-dessous, stable = à moins d'un quantum d'affichage"}
+
+textes:
+  titre: evenements.e11.titre
+  corps:
+    occasion: evenement.e11.corps
+    variables: [position, sens_ecart, trait]
+  emplacements: [ministre, solde, bande_basse, bande_haute, composante_principale, trajectoire]
+
+options:
+  - id: texte_rectificatif
+    texte: evenements.e11.options.texte_rectificatif
+    cout: {}
+    effets:
+      - {type: interface.ouvrir_atelier, nature_suggeree: texte_rectificatif, prerempli: aucun}
+    recit: false
+    note: "Comme E7 : atelier sans levier ni valeur préréglés, dans les deux sens ; coûts ordinaires au dépôt."
+  - id: brouillon_budget
+    texte: evenements.e11.options.brouillon_budget
+    cout: {}
+    effets:
+      - {type: interface.ouvrir_atelier, nature_suggeree: texte_budgetaire, prerempli: aucun}
+    recit: false
+    note: >-
+      Ouvre le brouillon du budget suivant (atelier gratuit tant qu'on ne dépose pas, design §17.5) : la correction
+      « brouillon d'octobre ouvert » de la friction 3. Le brouillon n'engage rien ; il affiche « prévision à refaire
+      après la publication d'octobre », comme celui de septembre (J1-DJ5, §13.7 bis, point 2).
+  - id: prendre_acte
+    texte: evenements.e11.options.prendre_acte
+    cout: {}
+    effets:
+      - {type: aucun}
+    recit: true
+
+ordre_options: fixe
+# Politique « statu quo » (ADR 0003-A5, point 7 ; robots et tests, jamais un choix par défaut du joueur) : aucun
+# outil ouvert.
+statu_quo: prendre_acte
+
+symetrie:
+  type: deux_sens_dans_l_evenement
+  justification: >-
+    Le solde publié se situe au-dessus, dans ou au-dessous de la bande des conseillers, et au-dessus ou au-dessous de
+    la trajectoire : même déclencheur (le calendrier), mêmes options, même gabarit (select sur position et sur
+    sens_ecart), quel que soit le sens. Le déclencheur ne lit ni la famille, ni la voie, ni la politique menée ; la
+    carte paraît dans toutes les parties qui ont février libre.
+
+emprunt_au_genre: >-
+  Democracy 4 : un chiffre attendu, situé dans sa bande, avec sa cause en un clic (la composante principale de la
+  cascade). Paradox : un rendez-vous de calendrier qui relance la tension avant le sommet d'avril.
+
+lecture_publique:
+  - calendrier (indice du mois)
+  - solde public de l'année close, somme des quatre trimestres publiés (publications)
+  - bande des conseillers pour l'année, affichée avant la publication du 4e trimestre (signal du type indicateur_hors_bande)
+  - composante principale de la cascade publique de l'écart
+  - trajectoire de référence du scénario
+  - ministre en poste et son trait (ton seulement)
+
+limites:
+  - >-
+    Rendez-vous de repli : sans février libre, E11 ne paraît pas. Il ne fabrique pas d'effet : ses options ouvrent
+    des outils ordinaires, aux coûts ordinaires, ou prennent acte (règle 1 du §11.1).
+  - >-
+    Le jeu transpose le solde d'exécution de l'État au solde public de l'année (seul solde publié par le moteur).
+    Les fragments disent « solde public de l'année », jamais « solde de l'État ».
+
+questions:
+  - >-
+    directeur-jeu : rang d'E11 dans la liste de coupe (proposition : après E9 et E8, avant E5 ; docs/evenements/demo.md,
+    §5).
+  - >-
+    game-designer-systemes : si l'étape de février du texte ordinaire (calendrier du texte, F3) prend la forme d'une
+    pause de calendrier, E11 reste compatible (les pauses sont hors plafond).

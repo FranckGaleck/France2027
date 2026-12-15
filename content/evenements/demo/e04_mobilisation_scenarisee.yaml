@@ -2,6 +2,12 @@
 # J1-EV2 (2026-12-14) : corrections de la revue J1-N8 (EV1 condition 1, EV2, EV3, EV4).
 # designer-evenements, J1-EV1, 2026-12-14. Cadrage : j1-perimetre-demo.md §11.3, E4. Forme K3 : e04_k3_mobilisation.yaml.
 # Les deux formes sont exclusives : celle-ci exige crise.k3_absente, l'autre crise.k3.
+# J1-EV3 (2026-12-15), arbitrage J1-DJ5 §13.2 : AUCUNE mobilisation à choix dans la démo publique tant que ni K3 ni
+# la levée de la réserve P1-d ne sont acquises au 15 février 2027. Cette forme ne vit que dans la démo interne
+# (paquet interne : regles.yaml, capacites_demo_interne), avec la mention « réserve P1 », dès que les tests T1 à T10
+# de JEU-002 sont verts ; le panel et les robots jouent une partie avec et une sans (§13.6). Elle sort du plancher.
+# Titre fixé : « Mobilisation contre la mesure » (§13.1). Aucune forme de contournement (substitut du rejet prévu,
+# mobilisation tirée au hasard) n'est admise : voir docs/evenements/demo.md, §1.
 format: france2027.evenement
 version_format: 1
 id: e4

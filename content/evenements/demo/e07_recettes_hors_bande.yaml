@@ -32,7 +32,9 @@ declencheur:
 contexte:
   - {nom: sens, type: sens, source: publication.sens}
   - {nom: valeur, type: montant, source: publication.valeur}
-  - {nom: bande, type: montant, source: publication.bande, note: "bornes basse et haute de la bande affichée avant la publication"}
+  # J1-EV3 : la bande devient deux emplacements (demande de narrative-designer, J1-N10).
+  - {nom: bande_basse, type: montant, source: publication.bande_basse, note: "borne basse de la bande affichée avant la publication"}
+  - {nom: bande_haute, type: montant, source: publication.bande_haute, note: "borne haute de la bande affichée avant la publication"}
   - {nom: ecart, type: montant, source: publication.ecart, note: "écart au bord de bande le plus proche, en valeur absolue"}
   - {nom: impot_principal, type: entite, genre_entite: levier, source: publication.composante_principale, note: "impôt dont la contribution à l'écart est la plus grande en valeur absolue (cascade)"}
 
@@ -41,7 +43,7 @@ textes:
   corps:
     occasion: evenement.e7.corps
     variables: [sens]
-  emplacements: [sens, valeur, bande, ecart, impot_principal]
+  emplacements: [sens, valeur, bande_basse, bande_haute, ecart, impot_principal]
 
 options:
   - id: laisser_jouer

@@ -2,6 +2,8 @@
 # designer-evenements, J1-EV1, 2026-12-14. Cadrage : j1-perimetre-demo.md §11.3, E2 ; design.md §17.1 et §17.6.
 # Chaîne : e2 → (soutenir) e2b dans la fenêtre ; (enquête) e2c ; (remplacer) e3. Graphe : docs/evenements/demo.md.
 # J1-EV2 (2026-12-14) : règles de vocabulaire de la revue J1-N8, EV5 (limites ci-dessous).
+# J1-EV3 (2026-12-15) : arbitrages J1-DJ5 (§13.1, §13.4) : titre de e2b « Nouvelle mise en cause » ; secteur tiré
+# dans une liste fermée de sept, pour le seul sujet conflit_interets (EV5, point 4, adouci).
 format: france2027.evenement
 version_format: 1
 id: e2
@@ -42,12 +44,17 @@ contexte:
     valeurs: [conflit_interets, usage_fonds_publics, declaration_patrimoine_incomplete, cumul_fonctions]
     source: tirage.enumeration
     cle_tirage: e2/sujet
+  # J1-DJ5 §13.4 (EV5, point 4, adouci) : un détail concret rend l'affaire racontable. Secteur tiré uniformément dans
+  # une liste fermée d'acteurs de tous bords, par le flux evenements, indépendamment de la famille, de la voie, du
+  # trait et du sujet. Tiré à chaque occurrence (le tirage est indexé : le tirer toujours ne décale rien), cité par
+  # les seuls fragments du sujet conflit_interets. e2b et e2c le reprennent par origine.secteur.
+  - {nom: secteur, type: variable, valeurs: [entreprise, banque, syndicat, association, collectivite, fondation, cabinet_conseil], source: tirage.enumeration, cle_tirage: e2/secteur}
 
 textes:
   titre: evenements.e2.titre
   corps:
     occasion: evenement.e2.corps
-    variables: [sujet, trait]
+    variables: [sujet, secteur, trait]
   emplacements: [ministre]
   simplification_de_jeu: evenements.e2.simplification
 
@@ -107,7 +114,7 @@ emprunt_au_genre: >-
 lecture_publique:
   - calendrier (indice, mois du vote budgétaire)
   - état de la ministre (en poste, départ annoncé)
-  - tirages indexés du flux evenements (e2, e2/sujet)
+  - tirages indexés du flux evenements (e2, e2/sujet, e2/secteur)
 
 limites:
   - >-
@@ -120,10 +127,15 @@ limites:
   - >-
     Vocabulaire (revue J1-N8, EV5), pour toute la chaîne e2, e2b, e2c, e3 et pour les fragments : « mise en cause »,
     « signalement », « enquête », jamais « révélations », « scandale », « a détourné », « fraude » ni « faute ». Le
-    titre de e2b est « Nouveaux éléments » ; la forme courte de la carte de fin est « Ministre mise en cause ».
+    titre de e2b est « Nouvelle mise en cause » (J1-DJ5, §13.1) ; le marqueur affaire_ouverte s'affiche « Mise en
+    cause en cours » ; la forme courte de la carte de fin est « Ministre mise en cause ». Registres (J1-DJ5, §13.4) :
+    le narrateur et les titres restent descriptifs ; une voix partisane peut « dénoncer un scandale » si, dans la
+    même paire, une autre voix parle d'une « cabale », entre guillemets et attribuées.
   - >-
-    Sujet conflit_interets : le fragment ne nomme ni un secteur ni un type d'organisation (ni « une banque », ni
-    « un syndicat », ni « une association ») : sinon la mise en cause suggérerait une proximité avec un camp (PE3).
+    Sujet conflit_interets (J1-DJ5, §13.4, EV5 point 4 adouci) : le fragment cite le secteur tiré (variable
+    secteur, liste fermée [entreprise, banque, syndicat, association, collectivite, fondation, cabinet_conseil]), couvrant des acteurs de tous bords,
+    tiré uniformément, indépendant de la famille, de la voie et du trait. Un fragment par secteur, de même registre ;
+    neutralite relit l'ensemble. Les autres sujets ne citent pas de secteur.
   - >-
     Trait et sujet ne se croisent pas : la phrase qui décrit la conduite est la même pour les deux traits ; le trait
     ne change qu'une phrase séparée (réaction, ton). Table de couverture sujet × trait à tenir par narrative-designer.

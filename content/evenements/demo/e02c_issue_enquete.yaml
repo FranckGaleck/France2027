@@ -31,13 +31,14 @@ contexte:
   - {nom: ministre, type: entite, genre_entite: personnage, source: ministre.personnage}
   - {nom: trait, type: variable, valeurs: [prudente, volontariste], source: ministre.trait}
   - {nom: sujet, type: variable, valeurs: [conflit_interets, usage_fonds_publics, declaration_patrimoine_incomplete, cumul_fonctions], source: origine.sujet, note: "copié de l'instance d'origine (e2 ou e2b, qui le tient d'e2), sans nouveau tirage"}
+  - {nom: secteur, type: variable, valeurs: [entreprise, banque, syndicat, association, collectivite, fondation, cabinet_conseil], source: origine.secteur, note: "copié de l'instance d'origine, sans nouveau tirage (J1-EV3)"}
   - {nom: issue, type: variable, valeurs: [sans_suite, reprise], source: tirage.issue, cle_tirage: e2c/issue}
 
 textes:
   titre: evenements.e2c.titre
   corps:
     occasion: evenement.e2c.corps
-    variables: [issue, sujet, trait]
+    variables: [issue, sujet, secteur, trait]
   emplacements: [ministre]
   simplification_de_jeu: evenements.e2.simplification
 

@@ -2,6 +2,9 @@
 # Auteur : designer-evenements (version du prompt 1), tâche J1-EV1, 2026-12-14. Statut : proposition.
 # Conception : docs/evenements/systeme.md (socle) ; docs/evenements/demo.md (graphes, symétrie, textes).
 # Décisions de cadrage : docs/spec/design-annexes/j1-perimetre-demo.md, §11 (directeur-jeu, J1-DJ3).
+# J1-EV3 (2026-12-15) : arbitrages J1-DJ5 (§13.1, §13.2) : démo publique sans mobilisation à choix, E10 en
+# priorité 2 et hors coupe, nouveau plancher, E9 seulement avec une contrepartie validée ; rendez-vous de février
+# (e11) et de mars (e12) pour la friction 3 ; paquet de la démo interne (capacites_demo_interne).
 # Schéma proposé : docs/evenements/evenement.schema.json (définition « regles »).
 #
 # Aucune valeur numérique ici : le plafond mensuel est un paramètre de params/jeu/.
@@ -17,8 +20,10 @@ max_evenements_par_mois: jeu.evenements.max_par_mois
 # Ordre de priorité de production du §11.3, qui tranche aussi les conflits d'un même mois. Les nœuds d'une chaîne
 # (e2b, e2c) prennent le rang de leur racine (e2), juste après elle ; la forme K3 de la mobilisation prend le rang de la
 # forme scénarisée (les deux ne coexistent jamais dans une partie : entrées exclusives).
+# J1-DJ5 §13.2, point 4 : e10 passe en priorité 2, juste après e5. Les rendez-vous de repli e11 et e12 ferment la
+# liste : ils ne déplacent jamais un autre événement (report jamais).
 # Un événement reporté passe devant les déclenchements nouveaux du mois suivant (systeme.md, §6).
-priorites: [e4, e4_k3, e2, e2b, e2c, e3, e1, e6, e7, e5, e8, e9, e10]
+priorites: [e4, e4_k3, e2, e2b, e2c, e3, e1, e6, e7, e5, e10, e8, e9, e11, e12]
 
 # Ce qui ne compte pas dans le plafond : cartes de décret, crises (K1), pauses de calendrier (publication, étape
 # parlementaire, étude rendue).
@@ -29,8 +34,12 @@ hors_plafond: [decrets, crises, pauses_calendrier]
 # Cible de la démo au 2026-12-14. Absentes, par décision de revue, jusqu'à leur levée :
 #   - affichage.rejet_prevu et fiche.jeu_mobilisation_scenarisee : réserve P1-d de POL-001 et fiche JEU-002 en
 #     brouillon (revue J1-N8, EV1, condition 1) ; sans elles, e4 n'existe pas ;
-#   - regle.contrepartie_engagement : aucune contrepartie validée (docs/evenements/demo.md, §5) ;
+#   - regle.contrepartie_engagement : aucune contrepartie validée (docs/evenements/demo.md, §5) ; sans elle, e9 n'existe
+#     pas (J1-DJ5, §13.1) ;
+#   - regle.revision_hypothese : la fiche JEU- de l'hypothèse ne définit pas encore la révision de mars au prix du
+#     mois ; sans elle, l'option reviser_hypothese d'e12 est absente ;
 #   - crise.k3 : POL-004 n'est pas prête ; crise.k3_absente la remplace (jamais les deux).
+# Ajoutée (J1-EV3) : publication.solde_annuel (solde public de l'année close et sa bande, pour e11 ; besoin B16).
 # À l'intégration (EV-D, EV-M1), la liste est réduite aux capacités que le moteur sert déjà (CAPACITES_SERVIES) :
 # décision du manager, signalée dans le rapport J1-EV2.
 capacites:
@@ -47,16 +56,29 @@ capacites:
   - carte.emploi_par_territoire
   - publication.recettes_publiques
   - publication.prime_de_risque
+  - publication.solde_annuel
   - prevision.risque_k1
   - atelier.retrait
+
+# Démo INTERNE seulement (J1-DJ5, §13.2, point 2) : capacités ajoutées à la liste ci-dessus pour construire le paquet
+# interne, avec la mention « réserve P1 » (POL-001, P1-d le permet), dès que les tests T1 à T10 de JEU-002 sont
+# verts. Le panel et les robots jouent chaque semaine une partie avec e4 et une sans. Jamais dans le paquet public
+# tant que ni K3 ni la levée de P1-d ne sont acquises au 15 février 2027 (contrôle de data-engineer, EV-D).
+capacites_demo_interne:
+  - affichage.rejet_prevu
+  - fiche.jeu_mobilisation_scenarisee
 
 # Aucune carte aux indices jeu.calendrier.indice_bilan et jeu.calendrier.indice_fin, ni à l'indice 0 (ADR 0003-A5,
 # point 5) : les candidates à report si_condition_tient passent dans les reportées, les autres tombent.
 fin: aucune_carte_aux_indices_de_bilan_et_de_fin
 
-# Ordre de coupe si le temps manque (§11.3) et plancher en dessous duquel la décision revient à l'humain.
-ordre_coupe: [e10, e9, e8, e5]
-plancher: [e1, e2, e2b, e2c, e3, e4, e6, e7]
+# Ordre de coupe si le temps manque et plancher en dessous duquel la décision revient à l'humain.
+# J1-DJ5 §13.2, point 4 : la coupe devient e9, e8, e5 ; e10 en sort ; le plancher devient le socle plus e1, e2, e3, e6,
+# e7 et e10 (e2b et e2c sont des nœuds de la chaîne d'e2 ; e4 sort du plancher). e11 et e12 (J1-EV3) y sont insérés à
+# titre de PROPOSITION, à arbitrer par directeur-jeu : après e9 et e8, avant e5 (ils comblent des mois creux, alors
+# qu'e8 tombe en mois de résultats déjà chargés ; e5 sert la chaîne du pari).
+ordre_coupe: [e9, e8, e12, e11, e5]
+plancher: [e1, e2, e2b, e2c, e3, e6, e7, e10]
 
 # Coupe-circuit (§11.2) : si le socle n'est pas fusionné à cette date, le drame se réduit à e3 (règle du design
 # §17.6, livrée avec l'hypothèse de croissance) et à la forme K3 de la mobilisation si POL-004 est prête.
@@ -65,6 +87,9 @@ coupe_circuit:
   si_socle_absent: [e3, e4_k3]
 
 note: >-
-  Visée du directeur de jeu : 4 à 6 événements par partie sur les 10 possibles. Les fréquences attendues par
+  Visée du directeur de jeu : 4 à 6 événements par partie. Démo publique sans mobilisation à choix (J1-DJ5, §13.2) :
+  le drame repose sur trois arcs, la chaîne de la ministre (e2, e2b, e2c, e3, puis e12 et le pari jugé en avril), la
+  négociation (e6 sur tout texte en examen, e9 avant D1 s'il a sa contrepartie) et le pays qui répond (e1, e5, e7, e8,
+  e10, e11). Les voix G6 de l'entrée en vigueur (content/evenements/voix/) sont hors plafond et sans effet. Les fréquences attendues par
   événement sont estimées dans docs/evenements/demo.md (§3) et seront mesurées, sans seuil, dans la campagne de
   fumée (événements reçus par partie, par robot et par famille).

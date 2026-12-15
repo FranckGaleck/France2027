@@ -26,7 +26,9 @@ declencheur:
 
 contexte:
   - {nom: solde_prevu, type: taux, source: prevision.solde_public.mediane, note: "solde public de l'année en part du PIB, médiane des conseillers, base de référence"}
-  - {nom: solde_prevu_bande, type: taux, source: prevision.solde_public.bande, note: "bornes basse et haute, rendues comme deux emplacements solde_prevu_bas et solde_prevu_haut"}
+  # J1-EV3 : la bande devient deux emplacements (demande de narrative-designer, J1-N10).
+  - {nom: solde_prevu_bas, type: taux, source: prevision.solde_public.bande_basse, note: "borne basse de la bande des conseillers"}
+  - {nom: solde_prevu_haut, type: taux, source: prevision.solde_public.bande_haute, note: "borne haute de la bande des conseillers"}
   - {nom: trajectoire, type: taux, source: scenario.trajectoire_solde, note: "trajectoire de référence du scénario ; si elle manque, l'événement garde le seul constat (variable comparaison = absente)"}
   - {nom: ecart, type: points, source: ecart.trajectoire_solde}
   - {nom: sens_ecart, type: sens, source: ecart.trajectoire_solde, note: "hausse = solde prévu au-dessus de la trajectoire, baisse = au-dessous, stable = dans la bande"}
@@ -37,7 +39,7 @@ textes:
   corps:
     occasion: evenement.e1.corps
     variables: [comparaison, sens_ecart]
-  emplacements: [solde_prevu, solde_prevu_bande, trajectoire, ecart, sens_ecart]
+  emplacements: [solde_prevu, solde_prevu_bas, solde_prevu_haut, trajectoire, ecart, sens_ecart]
 
 options:
   - id: etude

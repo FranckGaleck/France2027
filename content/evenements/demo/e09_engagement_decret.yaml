@@ -1,8 +1,9 @@
 # E9 — Engagement public avant un décret salarial (un mois avant D1 ; D2 exclu tant que la revue J1-N8, EV6, tient).
 # designer-evenements, J1-EV1, 2026-12-14. Cadrage : j1-perimetre-demo.md §11.3, E9.
-# Condition d'entrée : une règle d'engagement est écrite et validée avant le 18 janvier 2027. Sans contrepartie
-# (regle.contrepartie_engagement), l'engagement est un choix de récit : il est mémorisé et cité, sans coût de
-# rupture (sinon s'engager serait toujours dominé).
+# J1-EV3 (2026-12-15), arbitrage J1-DJ5 §13.1 : E9 n'entre dans la démo QU'AVEC une contrepartie validée avant le
+# 18 janvier 2027 (capacité regle.contrepartie_engagement, désormais EXIGÉE). Sans elle, E9 sort : pas de version
+# « choix de récit », un engagement sans enjeu serait un faux choix. Avant D1 seulement (écart 14 accepté).
+# Contrepartie recommandée à game-designer-systemes : piste 2 de docs/evenements/demo.md, §5 (allié de négociation).
 # J1-EV2 (2026-12-14), revue J1-N8, EV6 : E9 ne s'ouvre qu'avant D1 tant que politologue n'a pas sourcé, pour D2,
 # une référence (l'option « au niveau de la règle »), deux parties qui la contestent publiquement de part et
 # d'autre, et leurs demandes, chacune avec une source. Aucune indexation légale du point d'indice n'existe : « le
@@ -22,8 +23,7 @@ intention: >-
   de l'engagement jusqu'au décret.
 
 entree:
-  exige: [socle.evenements, regle.engagement, decret.d1]
-  facultatif: [regle.contrepartie_engagement]
+  exige: [socle.evenements, regle.engagement, regle.contrepartie_engagement, decret.d1]
 
 declencheur:
   type: calendrier
@@ -49,15 +49,23 @@ contexte:
   # rapports annuels du groupe d'experts sur le SMIC, qui reproduisent les positions des organisations ; elle n'est
   # pas au registre (sources/registre.yaml) au 2026-12-14. Sans source, E9 ne passe pas au statut relu_neutralite.
   # Pour D2 : aucune partie tant que EV6 tient (voir l'en-tête).
-  - {nom: parties, type: entites, genre_entite: institution, source: negociation.parties}
-  - {nom: options_demandees, type: variable, valeurs: [hausse, maintien], source: negociation.options}
+  # J1-EV3 (demandes de narrative-designer, J1-N10) : une entrée par partie et par demande, pour que le corps et les
+  # libellés des deux options nomment chacune sa partie (« S'engager sur la demande de ⟨partie_a⟩ »). partie_a et
+  # partie_b suivent l'ordre de déclaration dans content/decrets/ (pas un camp) ; l'ordre affiché suit la parité de
+  # la graine. demande_a et demande_b : énumération fermée déclarée avec le décret (pour D1 : hausse = revalorisation
+  # au-delà de la seule règle légale, maintien = la seule règle légale). levier_decret : le levier que règle le décret.
+  - {nom: partie_a, type: entite, genre_entite: institution, source: negociation.partie_a}
+  - {nom: partie_b, type: entite, genre_entite: institution, source: negociation.partie_b}
+  - {nom: demande_a, type: variable, valeurs: [hausse, maintien], source: negociation.demande_a}
+  - {nom: demande_b, type: variable, valeurs: [hausse, maintien], source: negociation.demande_b}
+  - {nom: levier_decret, type: entite, genre_entite: levier, source: decret.levier}
 
 textes:
   titre: evenements.e9.titre
   corps:
     occasion: evenement.e9.corps
     variables: [decret]
-  emplacements: [mois_decret, parties]
+  emplacements: [mois_decret, partie_a, partie_b, demande_a, demande_b, levier_decret]
 
 options:
   - id: engager_partie_a
@@ -70,7 +78,6 @@ options:
         a_echeance:
           si: option_du_decret_differente
           cout_capital_politique: jeu.evenements.engagement.cout_rupture
-          exige_perimetre: regle.contrepartie_engagement
     recit: false
   - id: engager_partie_b
     texte: evenements.e9.options.engager_partie_b
@@ -82,7 +89,6 @@ options:
         a_echeance:
           si: option_du_decret_differente
           cout_capital_politique: jeu.evenements.engagement.cout_rupture
-          exige_perimetre: regle.contrepartie_engagement
     recit: false
   - id: ne_pas_s_engager
     texte: evenements.e9.options.ne_pas_s_engager
@@ -102,7 +108,7 @@ symetrie:
   type: deux_sens_dans_l_evenement
   justification: >-
     Les deux demandes, à la hausse et au maintien, sont dans le même événement, au même rang, avec le même coût de
-    rupture. Le déclencheur est le calendrier des décrets, le même pour toutes les familles. Pour D1, l'absence
+    rupture et la même contrepartie (règle commune, sans table « organisation → groupe »). Le déclencheur est le calendrier des décrets, le même pour toutes les familles. Pour D1, l'absence
     d'option sous la règle légale est l'asymétrie du droit (design §10.2), citée sur la carte.
 
 emprunt_au_genre: >-
@@ -115,16 +121,17 @@ lecture_publique:
 
 limites:
   - >-
-    Sans contrepartie, s'engager n'apporte rien que l'option elle-même : l'engagement est alors un choix de récit,
-    mémorisé (le décret et les fragments le citent), sans coût de rupture. Contrepartie à définir par
-    game-designer-systemes (pistes dans docs/evenements/demo.md, §5).
+    Sans contrepartie validée avant le 18 janvier 2027, E9 sort de la démo (J1-DJ5, §13.1) : la capacité
+    regle.contrepartie_engagement n'est pas déclarée, la carte n'existe pas dans la partie. Contrepartie à valider par
+    game-designer-systemes et neutralite (pistes dans docs/evenements/demo.md, §5 ; recommandation : piste 2).
   - >-
     Ici « partie_a » et « partie_b » désignent l'ordre de déclaration dans content/decrets/, pas un camp : l'ordre
     affiché suit la parité de la graine.
   - >-
-    Fragments (revue J1-N8, EV6, point 3) : les deux demandes ont la même longueur et le même registre. Un
-    engagement rompu se dit sans jugement (« Vous vous étiez engagé sur ⟨option⟩ ; le décret retient ⟨option⟩ »),
-    jamais « promesse trahie ».
+    Fragments (revue J1-N8, EV6, point 3, adouci par J1-DJ5 §13.4) : les deux demandes ont la même longueur et le
+    même registre. Le narrateur dit un engagement rompu sans jugement (« Vous vous étiez engagé sur ⟨option⟩ ; le
+    décret retient ⟨option⟩ ») ; l'organisation à qui l'on avait promis peut dire « promesse non tenue » dans sa
+    voix, et celle qui y gagne le dit aussi (paire de voix G6 du décret, content/evenements/voix/).
   - >-
     Contrepartie, piste 2 (demo.md §5) : seulement sous la forme de la distance de POL-003 entre la position de
     chaque groupe sur le levier du décret et l'option engagée. Aucune table « organisation → groupe

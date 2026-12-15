@@ -1,6 +1,10 @@
 # E4 K3 — Mobilisation sociale, forme K3 simplifiée (si les sept assiettes et le calibrage A, B, C de POL-004 sont
 # prêts au gel). designer-evenements, J1-EV1, 2026-12-14. Cadrage : j1-perimetre-demo.md §11.3, E4 ; POL-004.
 # J1-EV2 (2026-12-14) : règle « reculer » sur R (revue J1-N8, EV3) et biais R1 sur la carte (EV4).
+# J1-EV3 (2026-12-15) : titre selon la base (J1-DJ5, §13.1) : « Grève contre la mesure » si la base est les salariés
+# ou la fonction publique, « Blocages contre la mesure » si POL-004 donne le blocage comme mode d'action de la base
+# (agriculteurs, indépendants), « Mobilisation contre la mesure » sinon. La forme vient de la base, jamais de la
+# mesure ; la même règle donne le libellé de la carte de fin (22 à 25 caractères).
 # Exclusive de e04_mobilisation_scenarisee.yaml. Mêmes options, mêmes coûts : seul le déclencheur et les effets de la
 # mobilisation diffèrent (ceux de POL-004 et des fiches MAC- et FIN-, hors de cet événement).
 format: france2027.evenement
@@ -33,7 +37,10 @@ declencheur:
 
 contexte:
   - {nom: base, type: entite, genre_entite: base, source: k3.base, note: "genre d'entité « base » à ajouter à ADR 0008, point 3.3 (architecte)"}
-  - {nom: forme, type: variable, valeurs: [greve, blocages_manifestations], source: k3.forme}
+  # forme : mode d'action de la base, déclaré par POL-004 pour chaque base (table publique de la fiche), jamais lu
+  # dans la mesure. greve : salariés, fonction publique ; blocages : bases dont POL-004 donne le blocage comme mode
+  # d'action ; mobilisation : les autres. Le titre (evenements.e4_k3.titre) est un select sur forme.
+  - {nom: forme, type: variable, valeurs: [greve, blocages, mobilisation], source: k3.forme}
   - {nom: leviers, type: entites, genre_entite: levier, source: k3.mesure_principale, note: "mesure en vigueur dont l'impulsion publique sur la base est la plus forte selon les conseillers (POL-004, équation 3)"}
   - {nom: rejet_prevu, type: entier, source: mesure.rejet_prevu_points}
   - {nom: leviers_biais_affiche, type: entites, genre_entite: levier, source: mesure.leviers_biais_affiche, note: "leviers de la mesure exposés avec un biais affiché (condition R1) ; la carte montre la ligne demo.levier.biais_affiche de chacun, comme le bandeau du dépôt (revue J1-N8, EV4)"}

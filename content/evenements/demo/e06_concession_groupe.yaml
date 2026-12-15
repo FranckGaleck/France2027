@@ -36,6 +36,11 @@ contexte:
   # égalité, triés par id ASCII (revue J1-N8, EV8 : l'id ASCII seul favoriserait toujours le même groupe). La règle
   # ne lit que la distance ; le tirage n'est consommé qu'en cas d'égalité.
   - {nom: groupe, type: entite, genre_entite: parti, source: groupe.le_plus_distant, cle_tirage: e6/groupe}
+  # J1-EV3 (demande de narrative-designer, J1-N10) : famille du GROUPE DEMANDEUR, pour choisir la voix partisane du
+  # corps (une voix par groupe, couverture égale). Attribut fixe du groupe tiré ci-dessus, lu dans content/partis.yaml
+  # (et le bloc divers de POL-003) ; ce n'est jamais la famille du joueur, qu'aucune source ne lit. Aucune condition
+  # (déclencheur, disponible_si) ne lit cette variable : elle ne sert qu'aux fragments.
+  - {nom: famille, type: variable, valeurs: [gauche_radicale, sociale_democratie, ecologistes, centre_liberal, droite, droite_nationale, souverainistes, divers], source: groupe.famille}
   # La concession : déplacer un levier du texte vers la position du groupe, d'une ampleur fixée par la même règle
   # pour tous les groupes (POL-003, phase C). Les valeurs ont le type de l'unité du levier (taux, montant ou
   # points), choisi par le moteur.
@@ -47,7 +52,7 @@ textes:
   titre: evenements.e6.titre
   corps:
     occasion: evenement.e6.corps
-    variables: []
+    variables: [famille]
   emplacements: [groupe, levier, valeur_actuelle, valeur_demandee]
 
 options:
@@ -98,6 +103,7 @@ emprunt_au_genre: >-
 lecture_publique:
   - textes en examen et groupes ralliés (file parlementaire, POL-003)
   - positions des groupes et distance au texte (POL-003, publiques)
+  - famille du groupe demandeur (attribut public du groupe, pour les fragments seulement)
   - décompte des voix prévu avec sa bande (conseillers)
   - tirages indexés e6, e6/groupe et e6/reponse du flux evenements, suffixés par l'identifiant du texte (moteur)
 

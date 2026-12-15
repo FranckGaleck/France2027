@@ -29,15 +29,18 @@ declencheur:
 contexte:
   - {nom: sens, type: sens, source: publication.sens, note: "hausse de la prime = perspective abaissée ; baisse = perspective relevée"}
   - {nom: valeur, type: points, source: publication.valeur}
-  - {nom: bande, type: points, source: publication.bande}
+  # J1-EV3 : la bande devient deux emplacements ; previsions_k1 dit si la prévision de K1 existe (demandes J1-N10).
+  - {nom: bande_basse, type: points, source: publication.bande_basse}
+  - {nom: bande_haute, type: points, source: publication.bande_haute}
   - {nom: conseillers_k1, type: entier, source: prevision.k1_conseillers, note: "nombre de conseillers sur 30 qui prévoient une tension (fiche FIN- de K1) ; absent sans cette fiche"}
+  - {nom: previsions_k1, type: variable, valeurs: [presentes, absentes], source: perimetre.prevision_risque_k1, note: "presentes si la capacité prevision.risque_k1 est déclarée (conseillers_k1 calculé), absentes sinon ; lu une fois, à la création de la partie ; source immédiate"}
 
 textes:
   titre: evenements.e8.titre
   corps:
     occasion: evenement.e8.corps
-    variables: [sens]
-  emplacements: [sens, valeur, bande, conseillers_k1]
+    variables: [sens, previsions_k1]
+  emplacements: [sens, valeur, bande_basse, bande_haute, conseillers_k1]
   simplification_de_jeu: evenements.e8.simplification
 
 options:

@@ -1,0 +1,129 @@
+# E12 — Un mois avant le verdict (mars, indice 9). Rendez-vous de mars de la part non guidée.
+# designer-evenements (version du prompt 1), tâche J1-EV3, 2026-12-15. Statut : proposition (neutralite, revue
+# hebdomadaire ; arbitrage de directeur-jeu sur son rang dans la liste de coupe ; game-designer-systemes pour
+# l'option de révision, qui dépend de la fiche JEU- de l'hypothèse).
+# Pourquoi : friction 3 (mars vide) et friction 9 (« le pari d'avril et le départ de la ministre paraissent
+# arbitraires, parce que le choix d'octobre est oublié ») de docs/experience/frictions.md ; J1-DJ5 §13.2 (« le compte à
+# rebours d'avril »). Ancrage réel : au printemps, le gouvernement met à jour sa prévision de croissance pour la
+# trajectoire transmise à la Commission européenne en avril.
+# Rendez-vous de repli, comme E11 : rang le plus bas, report jamais.
+format: france2027.evenement
+version_format: 1
+id: e12
+etiquette: E12
+categorie: evenement
+statut: proposition
+valide_par: null
+chaine: hypothese
+intention: >-
+  Rappeler le pari d'octobre un mois avant qu'il soit jugé, avec la ministre qui l'a recommandé ou non, et le dernier
+  signal publié : la croissance du 4e trimestre est sortie au-dessus, dans ou au-dessous de la bande des conseillers.
+  Le joueur ne peut pas acheter le résultat (une mesure déplace le seuil autant que la prévision, design §17.6) ; il
+  peut préparer la trajectoire du printemps, attendre, ou, si la règle le permet, revenir à l'hypothèse centrale au
+  prix juste du mois.
+
+entree:
+  exige: [socle.evenements, personnage.ministre_comptes_publics, regle.hypothese_croissance]
+  # Révision au prix du mois : seulement si la fiche JEU- de l'hypothèse la valide (game-designer-systemes). Sans
+  # elle, l'option reviser_hypothese est absente (pas grisée).
+  facultatif: [regle.revision_hypothese]
+
+declencheur:
+  type: calendrier
+  condition:
+    tous:
+      - {fait: calendrier.indice, min: jeu.evenements.rendez_vous.indice_mars, max: jeu.evenements.rendez_vous.indice_mars}
+      # Une hypothèse a été déposée avec le texte budgétaire (aucun budget déposé : aucun pari, aucune carte).
+      - {fait: hypothese.deposee}
+  occurrences: une_par_partie
+  report: jamais
+
+contexte:
+  - {nom: ministre, type: entite, genre_entite: personnage, source: ministre.personnage}
+  - {nom: trait, type: variable, valeurs: [prudente, volontariste], source: ministre.trait, note: "ton seulement"}
+  - {nom: hypothese, type: variable, valeurs: [basse, centrale, haute], source: hypothese.niveau}
+  - {nom: seuil_provisoire, type: taux, source: hypothese.seuil_provisoire, note: "seuil montré au dépôt ; le seuil final est recalculé en avril (§17.6), l'écran le rappelle"}
+  - {nom: chance_depot, type: taux, source: hypothese.chance_depot, note: "chance de réussite selon les conseillers au dépôt (1 − q), déjà montrée dans le bandeau d'octobre"}
+  - {nom: recommandation, type: variable, valeurs: [suivie, ecartee, sans_objet], source: hypothese.recommandation, note: "sans_objet si la personne en poste n'a pas recommandé l'hypothèse en cours (successeur arrivé après le dépôt)"}
+  - {nom: dernier_trimestre, type: variable, valeurs: [au_dessus, dans, au_dessous], source: publication.croissance.derniere_position, note: "position de la dernière croissance trimestrielle publiée (janvier) par rapport à la bande affichée avant sa publication ; un signal, pas une prévision"}
+  - {nom: mois_verdict, type: mois, source: hypothese.mois_resolution}
+
+textes:
+  titre: evenements.e12.titre
+  corps:
+    occasion: evenement.e12.corps
+    variables: [hypothese, recommandation, dernier_trimestre, trait]
+  emplacements: [ministre, seuil_provisoire, chance_depot, mois_verdict]
+
+options:
+  - id: preparer_trajectoire
+    texte: evenements.e12.options.preparer_trajectoire
+    cout: {}
+    effets:
+      - {type: interface.ouvrir_atelier, nature_suggeree: texte_ordinaire, prerempli: aucun}
+    recit: false
+    note: >-
+      Comme E8 (option trajectoire) : brouillon d'un texte qui présente la trajectoire du printemps ; si C7 est
+      débloqué, l'atelier propose la règle d'affectation. Coûts ordinaires au dépôt. Sans effet sur le pari (§17.6).
+  - id: reviser_hypothese
+    texte: evenements.e12.options.reviser_hypothese
+    # Option absente si la capacité facultative manque (exige_perimetre), ou si l'hypothèse est déjà la centrale.
+    exige_perimetre: regle.revision_hypothese
+    disponible_si:
+      non: {fait: hypothese.niveau, niveau: centrale}
+    cout: {}
+    effets:
+      - {type: commande.changer_hypothese, vers: centrale}
+    recit: false
+    note: >-
+      Même commande qu'E5 (« revenir à l'hypothèse centrale »), mais en mars. Elle n'entre dans la démo que si la
+      fiche JEU- de l'hypothèse définit un recalcul de l'enjeu AU PRIX DU MOIS : chance de réussite selon les
+      conseillers du mois, gain moyen nul pour chaque hypothèse avec l'information du mois (le joueur ne gagne rien
+      en moyenne à réviser, il réduit seulement l'écart des issues). Révisée, l'hypothèse suit la centrale : la
+      branche « hypothèse » d'E3 ne s'applique plus que selon la recommandation de la ministre, comme au dépôt.
+  - id: attendre
+    texte: evenements.e12.options.attendre
+    cout: {}
+    effets:
+      - {type: aucun}
+    recit: true
+
+ordre_options: fixe
+# Politique « statu quo » (ADR 0003-A5, point 7 ; robots et tests, jamais un choix par défaut du joueur) : le pari reste
+# tel qu'il a été déposé.
+statu_quo: attendre
+
+symetrie:
+  type: deux_sens_dans_l_evenement
+  justification: >-
+    Les trois hypothèses reçoivent la même carte, avec le même gabarit ; le dernier trimestre se lit au-dessus, dans
+    ou au-dessous de la bande, avec la même phrase (select). La révision, si elle existe, ramène à la centrale depuis
+    la basse comme depuis la haute, au prix juste du mois (gain moyen nul). Le déclencheur ne lit que le calendrier
+    et l'existence d'un dépôt : ni la famille, ni la voie, ni le trait, ni la politique menée.
+
+emprunt_au_genre: >-
+  Suzerain : le personnage se souvient de ce qu'il a recommandé, un mois avant que la promesse soit jugée. Paradox :
+  le compte à rebours visible d'une chaîne d'octobre à avril.
+
+lecture_publique:
+  - calendrier (indice du mois)
+  - hypothèse déposée, seuil provisoire, chance au dépôt, mois de résolution (règle §17.6, publics depuis octobre)
+  - recommandation de la personne en poste (règle §17.6)
+  - position de la dernière croissance publiée par rapport à sa bande (publications, signal indicateur_hors_bande)
+  - ministre en poste et son trait (ton seulement)
+
+limites:
+  - >-
+    Sans la capacité regle.revision_hypothese, la carte garde deux options (préparer la trajectoire, attendre) : elle
+    reste un rendez-vous d'information et de personnage, qui corrige la friction 9 sans toucher au pari.
+  - >-
+    La carte ne montre pas de « chance actuelle » : la calculer demanderait une prévision d'ensemble de plus sur le
+    seuil recalculé. Le dernier trimestre publié en tient lieu, comme signal public.
+
+questions:
+  - >-
+    game-designer-systemes : la fiche JEU- de l'hypothèse peut-elle définir la révision de mars au prix du mois (gain
+    moyen nul avec l'information du mois) avant le 18 janvier 2027 ? Sinon, regle.revision_hypothese n'est pas
+    déclarée et l'option est absente.
+  - >-
+    directeur-jeu : rang d'E12 dans la liste de coupe (proposition : après E9 et E8, avant E11 et E5).

@@ -350,3 +350,37 @@
   nature: jeu
   sources: []
   note: Cadrage §11.3, E10 « mois 8 à 12 ».
+
+# ------------------------------------------------------------------- Rendez-vous de la part non guidée (E11, E12)
+# J1-EV3 (2026-12-15) : friction 3 de docs/experience/frictions.md (février et mars vides) ; J1-DJ5, §13.2.
+- id: jeu.evenements.rendez_vous.indice_fevrier
+  libelle: Indice du mois du rendez-vous de février (E11, solde de l'année écoulée)
+  unite: entier
+  centrale: 8
+  basse: 8
+  haute: 8
+  distribution: fixe
+  domaine_validite: >-
+    Entier, strictement supérieur à l'indice de la publication du 4e trimestre et inférieur à
+    jeu.evenements.rendez_vous.indice_mars
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    Février 2028 pour un départ en juin 2027 (indice = mois de jeu − 1, calendrier.yaml) : le mois qui suit la
+    publication du 4e trimestre (janvier), quand les quatre trimestres de l'année sont publiés.
+
+- id: jeu.evenements.rendez_vous.indice_mars
+  libelle: Indice du mois du rendez-vous de mars (E12, un mois avant le verdict de l'hypothèse)
+  unite: entier
+  centrale: 9
+  basse: 9
+  haute: 9
+  distribution: fixe
+  domaine_validite: Entier, égal à l'indice de résolution de l'hypothèse (avril) moins un
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    Mars 2028 pour un départ en juin 2027 : un mois avant la publication d'avril qui juge l'hypothèse (design §17.6).
+    Si le mois de résolution change, cette valeur suit (règle « résolution − 1 »).
