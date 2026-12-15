@@ -1,5 +1,17 @@
 # Relais du manager — J1 (reconstitué le 2026-12-14 après le plantage de WSL)
 
+## Série de 10 tâches approuvée par l'humain le 2026-12-15 (au moins la moitié sur l'expérience)
+1. ux-designer J1-UX4 — lancée
+2. dev-interface J1-B4b (boucle jouable, démo interne v0 le 23 décembre) — lancée (place développeur 1)
+3. designer-evenements J1-EV3 — lancée
+4. narrative-designer J1-N11 — lancée
+5. panel-joueurs J1-PJ0 (passage 0 sur maquettes) — lancée ; puis chaque semaine (protocole §13.6)
+6. dev-ux J1-DX1 (écran de fin du mois 12, révélation, crochet de rejeu, carte de fin DIF-3) — **en attente** d'une place de développeur (après J1-B4b ou J1-C1-3c)
+7. econometre J1-C1-V1 (MAC-001 et TRA-001 en validee, contrôle RDT-IR-G) — lancée ; FIN et FIS en validee dans une seconde étape après J1-C1-FIS7
+8. eco-fiscalite J1-C1-FIS7 (levier IR global, réserves FIN et FIS, leviers.yaml) — lancée
+9. data-engineer J1-C1-3c (ADR 0005-A1, 0003-A6 : séries, contraintes, unités CO2, textes_prepares, fusions) — lancée (place développeur 2)
+10. dev-moteur J1-C1-4 (cœur macro, A6, A7 points 1-2, retrait du multiplicateur, carbone) — **en attente** de J1-C1-3c et des fiches validee
+
 Besoins entre agents à créer en tâches. Cocher en supprimant la ligne une fois la tâche lancée.
 
 ## Chemin critique C1 (cœur macro) et barème
