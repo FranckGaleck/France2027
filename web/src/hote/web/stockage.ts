@@ -53,8 +53,9 @@ function ouvrir(fabrique: IDBFactory): Promise<IDBDatabase> {
 
 /** Stockage IndexedDB ; `null` si l'API est absente (l'appelant choisit alors le stockage en mémoire). */
 export function creerStockageIndexedDb(
-  fabrique: IDBFactory | undefined = globalThis.indexedDB,
-  stockageNavigateur: StorageManager | undefined = globalThis.navigator?.storage,
+  fabrique: IDBFactory | undefined = (globalThis as { indexedDB?: IDBFactory }).indexedDB,
+  stockageNavigateur: StorageManager | undefined = (globalThis as { navigator?: { storage?: StorageManager } }).navigator
+    ?.storage,
 ): StockageSauvegardes | null {
   if (fabrique === undefined) return null;
   let base: Promise<IDBDatabase> | null = null;
@@ -91,7 +92,7 @@ export function creerStockageIndexedDb(
       await termine;
     },
     async persister(): Promise<"accorde" | "refuse" | "indisponible"> {
-      if (stockageNavigateur?.persist === undefined) return "indisponible";
+      if (stockageNavigateur === undefined || !("persist" in stockageNavigateur)) return "indisponible";
       try {
         return (await stockageNavigateur.persist()) ? "accorde" : "refuse";
       } catch {

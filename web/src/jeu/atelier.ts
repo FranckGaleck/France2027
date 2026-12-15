@@ -13,7 +13,7 @@
 
 import { batch, computed, signal } from "@preact/signals";
 import type { CleInterface } from "../i18n/t";
-import type { Changement, Lot, Prevision, Prix, Refus, VueJoueur } from "../moteur/client";
+import type { Bornes, Changement, Lot, Prevision, Prix, Refus, VueJoueur } from "../moteur/client";
 import { ErreurMoteur } from "../moteur/client";
 import type { Brouillon } from "../moteur/session";
 import type { ProgressionMembre } from "../moteur/session";
@@ -90,6 +90,9 @@ export class Atelier {
   readonly depose = signal<Prix | null>(null);
   /** Vrai pendant l'avance du mois : les commandes vers le moteur sont suspendues. */
   readonly suspendu = signal(false);
+
+  /** Dernières bornes lues, gardées affichées pendant le calcul d'une nouvelle version. */
+  dernieresBornes: ReadonlyMap<string, Bornes> = new Map();
 
   private annulerMinuterie: (() => void) | null = null;
 
@@ -266,6 +269,7 @@ export class Atelier {
       return;
     }
     if (version !== this.version.value) return;
+    this.dernieresBornes = new Map([...this.dernieresBornes, ...reponse.bornes]);
     this.reponse.value = { version, valeur: reponse };
     if (reponse.immediat.refus !== null || lot.changements.length === 0) return;
     this.prevision.value = { etat: "attente" };

@@ -14,7 +14,7 @@ document.documentElement.dataset["profil"] = hote.profil;
 
 async function afficherJeu(racine: HTMLElement): Promise<void> {
   const { App } = await import("./application");
-  render(<App />, racine);
+  render(<App hote={hote} />, racine);
 }
 
 const racine = document.getElementById("app");

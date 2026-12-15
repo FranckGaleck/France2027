@@ -226,6 +226,7 @@ atelier:
   hausse: null
   annuler: null
   bornes: null
+  bornes_min: null
   avant_apres: null
   effet:
     titre: null

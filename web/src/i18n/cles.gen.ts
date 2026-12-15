@@ -45,6 +45,7 @@ export interface ArgsCles {
   readonly "atelier.bandeau.solde": Record<string, never>;
   readonly "atelier.bandeau.titre": Record<string, never>;
   readonly "atelier.bornes": { readonly max: Valeur; readonly min: Valeur };
+  readonly "atelier.bornes_min": { readonly min: Valeur };
   readonly "atelier.depose": { readonly total: Valeur };
   readonly "atelier.deposer": Record<string, never>;
   readonly "atelier.effet.gagnants": Record<string, never>;

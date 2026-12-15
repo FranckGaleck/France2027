@@ -169,7 +169,7 @@ pause_auto:
   continuer: "Continuer"
 tableau:
   titre: "Tableau de bord"
-  resume: "{date} : {publications}. {brouillons}."
+  resume: "En {date} : {publications} ; {brouillons}."
   resume_publications: "{n} indicateur(s) publié(s) ce mois-ci"
   resume_sans_publication: "aucun indicateur publié ce mois-ci"
   resume_brouillons: "{n} brouillon(s) préparé(s)"
@@ -239,6 +239,7 @@ atelier:
   hausse: "Hausse d'un pas"
   annuler: "Revenir à la règle actuelle"
   bornes: "Valeurs admises : de {min} à {max}"
+  bornes_min: "Valeurs admises : à partir de {min}"
   avant_apres: "{avant} → {apres}"
   effet:
     titre: "Ce que change le texte, tout de suite"
