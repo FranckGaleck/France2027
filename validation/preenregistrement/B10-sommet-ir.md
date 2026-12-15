@@ -84,3 +84,33 @@ Recommandation pour la démo : aucune correction de population avant le gel ; le
 § 3 restent fermés ; les autres sont exposés avec le biais affiché, si leur contrôle RDT est réussi. C-B10-b est
 soumise à l'humain : si elle est retenue, la décision doit tomber avant le 15 janvier pour entrer dans la
 reconstruction groupée de la phase C et laisser le temps de la revalidation.
+
+## Addendum (2026-12-15, econometre, J1-C1-V1) : lecture du § 3 pour la tranche à 11 %
+
+Question posée par la NOTE du constructeur `pipeline/build/b10.py` (« RDT-IR-T2 en échec mais tranche_2 classée
+négligeable ; § 3 : seul RDT-IR-T5 entre dans la règle ; à trancher par econometre »). Cet addendum ne change ni une
+règle, ni un seuil, ni une classe : il dit comment le § 3 se lit.
+
+**Lecture retenue : `tranche_2.foyers` reste `negligeable`.**
+
+1. Le § 3 définit ses entrées dans sa première phrase : le rapport `r_k` des foyers de chaque tranche et, **pour la
+   tranche 5 seulement**, le verdict de RDT-IR-T5. La condition « contrôle RDT de la tranche en échec » du tableau
+   renvoie à ces entrées : elle ne vise que RDT-IR-T5. Au moment de l'écrire, RDT-IR-T5 était le seul contrôle
+   `evaluable` d'un taux du barème ; RDT-IR-T2 était déjà `ordre_de_grandeur` (référence composite) et RDT-IR-T3 et
+   RDT-IR-T4 `non_evaluable`.
+2. La classe du § 3 dit la taille du biais de la population sur la base d'une tranche ; c'est ce que le texte affiché
+   en reprend. Pour la tranche à 11 %, les foyers sont à 1,004 de la valeur publiée [0,991 ; 1,010] : rien ne
+   justifie de dire au joueur que cette base est fausse de plus de 25 %.
+3. L'échec de RDT-IR-T2 (4,51 Md€ par point contre 1,17 à 3,07 Md€) a une autre cause probable : la référence est un
+   chiffrage composite de la réforme de 2020, qui a aussi abaissé le seuil de la tranche à 30 % et changé la décote
+   (évaluation préalable du PLF 2025, p. 12 : le gain a été plafonné pour les foyers à 30 % et neutralisé à 41 % et
+   45 %). Le chiffrage d'un point du seul taux de 11 % est donc attendu plus haut que 1,8 Md€. C'est une lecture, non
+   testée.
+4. La fermeture du taux ne passe pas par cette classe. Elle vient de deux règles qui s'appliquent déjà : la règle de
+   la CI (`validation/specifications/rendement-d-un-point.md`, § 5, point 4 : un taux dont le contrôle échoue ou n'est
+   pas évaluable reste à sa valeur légale) et la décision de l'humain du 2026-12-15 (taux par tranche fermés).
+
+**Pour data-engineer** : la NOTE du constructeur peut devenir un message `OK` qui cite cet addendum (« RDT-IR-T2 en
+échec : taux fermé par la règle de la CI, classe des foyers inchangée »). Le contrôle de cohérence ne change pas :
+la classe `injouable` reste permise en plus pour une tranche dont le contrôle échoue, ce qui ne s'applique qu'à la
+tranche 5.
