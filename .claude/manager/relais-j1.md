@@ -29,6 +29,15 @@ Besoins entre agents à créer en tâches. Cocher en supprimant la ligne une foi
 - narrative-designer : textes des biais `benefices_fixes` et `emissions_fixes` (deux faces ; dire que l'effet sur les émissions n'est pas calculé) ; bandeau de D2 (R-P3) ; fragments de K1 symétriques (R-P4 : déclenchement par la seule prime, aucune mesure désignée, décrue rapportée comme la montée).
 - game-designer-equilibrage : robots, vérifier que « déficit » ne domine pas sur 12 mois ; si oui, corriger par l'information, les objectifs ou le seuil de K1, jamais par les β.
 
+### Suites de J1-UX4 (2026-12-15)
+- dev-interface (B4b) : relayé (maquettes 01, 02, 34, 21, 06 à 11, 35, 37 ; §8.1 D1 à D10).
+- dev-ux (tâche 6) : révélation en temps successifs (20, 40), bulles du guide, animation d'option vers « Ce qui est en jeu », feuilles du bas 36, 39, 40 ; captures à rendre en CI ou hors WSL (`rendre-captures.mjs`).
+- dev-moteur et architecte : D1 à D10 (§8.1 de `docs/ux/j1-parcours.md`) ; D3 (où vit un brouillon) à trancher par l'architecte ; confirmer qu'un événement tiré revient au même mois au rejeu (« mêmes chocs ») ; fourchette des conseillers d'avant étude disponible pour la révélation.
+- narrative-designer : voix d'événement en une ligne (100 car.) ; `evenements.<id>.simplification_courte` ; ligne « Voix mises en scène, sans effet » ; `textes.rejeu.aide.exemple` ; formes de la pastille Cap ; bulles ; lignes de juin ; dialogue du budget non déposé ; avec marketing, `accueil_mobile.deroule`, `.prerequis`, `.envoyer`, `.envoyer_aide`.
+- directeur-artistique : portraits de la ministre et de sa succession ; bulle du guide ; pastille Cap ; pastille d'attribution des voix ; icône de marqueur à échéance ; triangle de la vraie valeur.
+- directeur-jeu (avec avis de neutralite) : repli des simplifications (déplié à la première carte d'un type) ; mention « mise en scène » ; ordre des familles au lancement.
+- Tutoriel estimé de 43 à 58 min : borne basse de P7c à surveiller au panel.
+
 ### Suites de J1-N11, J1-C1-V1 et J1-EV3 (2026-12-15)
 - MAC-001 et TRA-001 en `revue` : attendent les avis architecte (J1-C1-A2 lancée) et eco-fiscalite (ajouté à FIS7). Puis passage en `validee` par le manager.
 - dev-moteur C1-4 : inscrire les seuils bas de TRA-001 à 0,9 et 1,8 SMIC (contrôle R2, n_bas = 33,4 %) dans la PR de C1-4, une seule régénération des références de déterminisme.
