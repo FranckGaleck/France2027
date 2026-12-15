@@ -1791,24 +1791,47 @@
   titre: 'Le modèle macroéconométrique Mésange : réestimation et nouveautés (document de travail Insee G2017/04)'
   url: https://www.insee.fr/fr/statistiques/fichier/2848300/G2017-04.pdf
   type: rapport
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
   note: >-
-    Ouvert par eco-macro le 2026-12-14 (tâche J1-C1a), SHA-256
+    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : PDF Insee rechargé, SHA-256 identique à celui
+    d'eco-macro ; page du PDF = page imprimée + 1, confirmé. Auteurs (couverture) : division Études macroéconomiques
+    de l'Insee et bureau Macro 1 de la DG Trésor ; PDF p. 2 : l'étude « est publiée parallèlement en document de
+    travail n°2017/04 par la Direction générale du Trésor », donc même document que mesange-2017 (fusion proposée).
+    Toutes les valeurs citées par params/registre/macro.yaml retrouvées aux pages imprimées indiquées : p. 29
+    (déterminants de long terme non robustes) ; p. 31 (rappel −0,16, SER 0,4 %) ; p. 33 (consommation 0,11 / 0,46 /
+    0,85 / 0,98 / 1,00 et chômage −0,48 / −0,38 / −0,18 / −0,02 / 0,00 ; la même page donne 0,5 % la première année
+    contre 0,6 % dans Mésange 2010) ; p. 40 (élasticité de l'emploi à son coût 0,44, SER 0,1 %, efficience 1,2 % par
+    an) ; p. 44 (investissement des SNFEI 1,19 / 1,79 / 2,00 / 1,36 / 1,00) ; p. 47 (emploi qualifié 0,15 / 0,40 /
+    0,88, non qualifié 0,17 / 0,42 / 0,92 ; −0,33 et −0,68 de long terme, la seconde calibrée et non estimée
+    librement, −0,58 estimée) ; p. 62-63 (−0,020, −0,015, −0,018 agrégé, −0,023 en 2010) ; p. 64 (prix 0,14 et 0,16
+    en t, 0,59 et 0,70 à 1 an ; chômage qualifiés −0,43 / −0,61 / −1,09 / −1,83 / −1,98) ; p. 71 (demande 0,03 /
+    0,08 / 0,10 / 0,06 / 0,00) ; p. 73 (prix de demande comptables) ; p. 77 (0,77 et 0,81 ; 0,6 en 2010) ; p. 78
+    (0,73 / 0,80 / 0,87 / 0,96 / 1,00 ; compétitivité 0,73 à long terme) ; p. 83 (0,44, 0,29, 0 énergie ; tableau 9)
+    ; p. 84 (1,17 / 1,25 / 1,18 / 1,04 / 1,00 ; −0,35) ; p. 88 (SER 0,65 %) ; p. 101 (efficience 1,2 %, prix 2,0 %)
+    ; p. 107 (3,7 points, prix −0,36 / −0,70 / −0,87 / −1,09) ; p. 113 (TVA répercutée instantanément et
+    intégralement). Contexte : France, branches marchandes, estimations trimestrielles 1985-2014 ; ce sont des
+    propriétés du modèle, pas des estimations quasi expérimentales. Réserves d'usage (pour econometre) : (1)
+    macro.prix.repercussion_taxes_produits = 1 repose sur une convention comptable du modèle (p. 113), pas sur une
+    mesure de l'incidence ; (2) macro.chocs.productivite.ecart_type reprend le SER de l'équation d'emploi (p. 40),
+    pas un écart-type de choc de productivité ; (3) les paramètres « dérivés » sont des calages d'eco-macro, la
+    source n'en fixe que les cibles. Pour macro.multiplicateur.depense.an1 (cité sous mesange-2017 sans page) :
+    effet sur le PIB la première année de 1,31 pour l'investissement public (p. 102) et de 0,78 pour la dépense
+    générique (p. 105). — Note d'origine : Ouvert par eco-macro le 2026-12-14 (tâche J1-C1a), SHA-256
     a90bc25445928e3f5573eab4bcecae0670480c28cee5a66e68a60c1030032150 ; page du PDF = page imprimée + 1 ; les pages
     citées sont imprimées. Même modèle que l'entrée mesange-2017 (page de présentation de la DG Trésor) : fusion à
-    décider par verificateur-sources. Relevés : p. 29 (effets ricardiens, de richesse et de précaution de long
-    terme jugés non robustes) ; p. 31 (rappel −0,16 de la consommation, écart-type du résidu 0,4 %) ; p. 33
-    (élasticités de la consommation au revenu 0,11 / 0,46 / 0,85 / 0,98 / 1, au chômage −0,48 / −0,38 / −0,18 /
-    −0,02 / 0 ; 0,6 la première année dans Mésange 2010) ; p. 40 (élasticité de l'emploi à son coût 0,44, résidu
-    0,1 %) ; p. 44 (investissement : 1,19 / 1,79 / 2,00 / 1,36 / 1) ; p. 47 (emploi à la valeur ajoutée 0,15 / 0,40 /
-    0,88 qualifiés, 0,17 / 0,42 / 0,92 non qualifiés ; élasticités de long terme au coût −0,33 et −0,68) ; p. 62-64
+    décider par verificateur-sources. Relevés : p. 29 (effets ricardiens, de richesse et de précaution de long terme
+    jugés non robustes) ; p. 31 (rappel −0,16 de la consommation, écart-type du résidu 0,4 %) ; p. 33 (élasticités
+    de la consommation au revenu 0,11 / 0,46 / 0,85 / 0,98 / 1, au chômage −0,48 / −0,38 / −0,18 / −0,02 / 0 ; 0,6
+    la première année dans Mésange 2010) ; p. 40 (élasticité de l'emploi à son coût 0,44, résidu 0,1 %) ; p. 44
+    (investissement : 1,19 / 1,79 / 2,00 / 1,36 / 1) ; p. 47 (emploi à la valeur ajoutée 0,15 / 0,40 / 0,88
+    qualifiés, 0,17 / 0,42 / 0,92 non qualifiés ; élasticités de long terme au coût −0,33 et −0,68) ; p. 62-64
     (semi-élasticité du salaire au chômage −0,020, −0,015, −0,018 agrégé, −0,023 en 2010 ; tableaux des salaires) ;
     p. 71 (prix de production) ; p. 77-78 (exportations : 0,73 / 0,80 / 0,87 / 0,96 / 1 à la demande ; 0,73 à long
-    terme à la compétitivité) ; p. 83-84 (importations : 1,17 / 1,25 / 1,18 / 1,04 / 1 ; −0,35 aux prix ; tableau 9) ;
-    p. 88 (résidu des prix d'importation de biens agricoles et manufacturés 0,65 %) ; p. 101 (compte central) ;
-    p. 102-125 (variantes : investissement public, dépense composite, cotisations employeurs, TVA, CSG, IR, demande
+    terme à la compétitivité) ; p. 83-84 (importations : 1,17 / 1,25 / 1,18 / 1,04 / 1 ; −0,35 aux prix ; tableau 9)
+    ; p. 88 (résidu des prix d'importation de biens agricoles et manufacturés 0,65 %) ; p. 101 (compte central) ; p.
+    102-125 (variantes : investissement public, dépense composite, cotisations employeurs, TVA, CSG, IR, demande
     mondiale) ; p. 107 (baisse des cotisations employeurs de 1 point de PIB ex ante, 3,7 points de taux) ; p. 113
     (répercussion de la TVA instantanée et intégrale). Cité par MAC-001 et TRA-001.
   auteurs: Bardaji, Campagne, Khder, Lafféter, Simon (Insee) ; Dufernez, Elezaar, Leblanc, Masson, Partouche (DG Trésor)
@@ -1844,13 +1867,21 @@
   titre: Évolutions et perspectives des retraites en France, rapport annuel du COR de juin 2025 (synthèse)
   url: https://www.cor-retraites.fr/sites/default/files/2025-06/Synth%C3%A8se_Def_.pdf
   type: rapport
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
   note: >-
-    Ouvert par eco-macro le 2026-12-14, SHA-256 57fb1cfa0bd439a96468ba1fce50135fe5683878710dc0495ecff87cea6af06f.
-    P. 12 : productivité horaire du travail de 0,7 % par an à long terme (à partir de 2040), sensibilités à 0,4 % et
-    1,0 % ; chômage de 7 % à partir de 2032, variantes à 5 % et 10 %. Cité par MAC-001.
+    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : PDF rechargé, SHA-256 identique à celui
+    d'eco-macro, 14 pages, page imprimée = page du PDF. P. 12 : hypothèses de long terme de gains de productivité
+    horaire du travail de 0,7 % et de chômage à 7,0 %, et sensibilités à 0,4 % et 1,0 % pour la productivité, 5,0 %
+    et 10,0 % pour le chômage. Les notes des figures précisent 0,7 % à partir de 2040 et 7,0 % à partir de 2032.
+    Contexte : ce sont des hypothèses conventionnelles de projection, retenues par les membres du COR (p. 2), pas
+    des estimations. Elles portent sur la productivité horaire, pas sur l'efficience par tête de Mésange. L'usage
+    comme fourchette 0,4 % / 0,7 % / 1,0 % de macro.productivite.croissance_tendancielle est conforme. — Note
+    d'origine : Ouvert par eco-macro le 2026-12-14, SHA-256
+    57fb1cfa0bd439a96468ba1fce50135fe5683878710dc0495ecff87cea6af06f. P. 12 : productivité horaire du travail de 0,7
+    % par an à long terme (à partir de 2040), sensibilités à 0,4 % et 1,0 % ; chômage de 7 % à partir de 2032,
+    variantes à 5 % et 10 %. Cité par MAC-001.
   auteurs: Conseil d'orientation des retraites
   annee: 2025
 - id: ofce-wp-2020-28-legarrec-touze
@@ -2208,14 +2239,32 @@
   titre: 'Baldacci E. et Kumar M. S., « Fiscal Deficits, Public Debt, and Sovereign Bond Yields », IMF Working Paper WP/10/184, août 2010'
   url: https://www.imf.org/external/pubs/ft/wp/2010/wp10184.pdf
   type: article
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Proposée par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), PDF téléchargé et lu (SHA-256 1b68b6058b410114913fbe7ebf6375ee59e92a092bd8405889c0da62cdbc2328). Pagination imprimée =
-    page du PDF − 1. Panel de 31 économies avancées et émergentes, 1980-2008, taux à 10 ans (niveaux, pas écarts). p. 13 (PDF 14), tableau 2 colonne 1 : + 1 point de déficit = + 17 points de
-    base ; p. 14 (PDF 15) : + 1 point de dette (variation) = environ + 5 points de base ; p. 16 (PDF 17) : élasticités directes à la dette de 3 à 5 points de base ; p. 17 (PDF 18) :
-    simulation = 3 à 4 points de base par point de dette ; p. 7 (PDF 8), note 12 : Reinhart et Sack, 9 pb (OCDE) et 12 pb (G7) par point de déficit ; déficit initial > 2 % du PIB : + 14 points de base ; dette initiale > 60 % du PIB : + 6 points de base. Élasticité
-    multi-pays : facteur de transposition explicite dans FIN-001.'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : le téléchargement direct (curl) reçoit un HTTP
+    403 du site du FMI ; le PDF a été obtenu par l'outil de lecture web à la même adresse, SHA-256 identique à celui
+    d'eco-fiscalite (1b68b605…). Pagination imprimée = page du PDF − 1, confirmée. Valeurs retrouvées : p. 13,
+    tableau 2, colonne 1 : +1 point de PIB de déficit = +17 points de base sur le taux nominal à 10 ans (inflation,
+    dette initiale et croissance contrôlées) ; p. 14 : +1 point de dette (variation) ≈ +5 points de base ; p. 16 :
+    élasticités directes à la dette « in the range of 3–5 basis points » ; p. 17 : 2 à 4 points de base par
+    cohérence avec l'élasticité au déficit, et 3 à 4 points de base en simulation sur 50 ans, pour les taux réels ;
+    p. 17, et non p. 7 : déficit initial supérieur à 2 % du PIB, +14 points de base, et dette initiale supérieure à
+    60 % du PIB, +6 points de base ; p. 7, note 12 : Reinhart et Sack, 9 (OCDE) et 12 (G7) points de base.
+    Échantillon : 31 économies avancées et émergentes, 1980-2008 (résumé et p. 3). Contexte : il s'agit de niveaux
+    de taux nominaux ou réels, pas d'écarts avec l'Allemagne ; l'échantillon est multi-pays avec des émergents ; le
+    facteur de transposition à la France est à afficher dans FIN-001. fin.prime.sensibilite_dette (centrale 3 pb, 1
+    à 6) est dans la fourchette publiée ; fin.prime.sensibilite_solde (centrale 5 pb contre 17 publiés) reste à
+    juste titre hypothese_de_jeu. — Note d'origine : Proposée par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), PDF
+    téléchargé et lu (SHA-256 1b68b6058b410114913fbe7ebf6375ee59e92a092bd8405889c0da62cdbc2328). Pagination imprimée
+    = page du PDF − 1. Panel de 31 économies avancées et émergentes, 1980-2008, taux à 10 ans (niveaux, pas écarts).
+    p. 13 (PDF 14), tableau 2 colonne 1 : + 1 point de déficit = + 17 points de base ; p. 14 (PDF 15) : + 1 point de
+    dette (variation) = environ + 5 points de base ; p. 16 (PDF 17) : élasticités directes à la dette de 3 à 5
+    points de base ; p. 17 (PDF 18) : simulation = 3 à 4 points de base par point de dette ; p. 7 (PDF 8), note 12 :
+    Reinhart et Sack, 9 pb (OCDE) et 12 pb (G7) par point de déficit ; déficit initial > 2 % du PIB : + 14 points de
+    base ; dette initiale > 60 % du PIB : + 6 points de base. Élasticité multi-pays : facteur de transposition
+    explicite dans FIN-001.
   auteurs: Baldacci, Kumar
   annee: 2010
 - id: aft-bulletin-mensuel-2026-07
