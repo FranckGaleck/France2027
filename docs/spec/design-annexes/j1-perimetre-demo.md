@@ -568,7 +568,7 @@ Ordre de priorité de production. Le même ordre tranche les conflits d'un même
 
 | # | Événement | Mois de la démo | Coût | Priorité |
 | --- | --- | --- | --- | --- |
-| E4 | Mobilisation sociale (grève) | 8 à 12 en général, dès le mois 4 si un texte est adopté en juillet | M | 1 |
+| E4 | Mobilisation contre la mesure (titre fixé au §13.1) | 8 à 12 en général, dès le mois 4 si un texte est adopté en juillet | M | 1 |
 | E2 | Mise en cause de la ministre | 3 à 11 | S à M | 1 |
 | E3 | Démission de la ministre (suite d'E2, ou §17.6 en avril) | 11, ou un mois après E2 | S (règle déjà au §17.6) | 1 |
 | E1 | Rapport de la Cour des comptes sur les finances publiques | 2 | S | 1 |
@@ -576,8 +576,8 @@ Ordre de priorité de production. Le même ordre tranche les conflits d'un même
 | E7 | Recettes plus fortes ou plus faibles que prévu | 2, 5, 8, 11 (mois de résultats) | S à M | 2 |
 | E5 | Avis du Haut Conseil des finances publiques sur l'hypothèse | 5, après le dépôt | S | 2 |
 | E8 | Une agence de notation change sa perspective | 2, 5, 8, 11 | S | 3 |
-| E9 | Engagement public avant un décret salarial | 5 (avant D2) et 6 (avant D1) | L | 3 |
-| E10 | Fermeture d'un site industriel | 8 à 12 | M | 3 |
+| E9 | Engagement public avant un décret salarial | 6, avant D1 seulement (§13.1) | L | 3 |
+| E10 | Fermeture d'un site industriel | 8 à 12 | M | 3 (2 si E4 est absente, §13.2) |
 
 **Ce qu'on coupe si le temps manque**, dans cet ordre :
 1. E10 ;
@@ -627,7 +627,7 @@ ministre du §17.6. Seuls E4 (sous sa forme simplifiée) et E9 demandent une rè
   jamais sur une opinion ou sur la politique menée.
 - **Choix.**
   1. **La soutenir** : coût en capital politique (`params/jeu/`). Le risque reste ouvert : une suite E2b
-     (« nouvelles révélations ») peut tomber dans les 3 mois, avec la même probabilité commune. Elle propose
+     (« Nouvelle mise en cause », §13.1) peut tomber dans les 3 mois, avec la même probabilité commune. Elle propose
      les mêmes choix, à un coût plus élevé.
   2. **La remplacer** : remaniement. Il coûte du capital (coût commun du remaniement, §17.1). La successeure ou
      le successeur arrive avec l'autre trait (prudent ou volontariste, §17.6) et en prend la recommandation.
@@ -653,7 +653,7 @@ ministre du §17.6. Seuls E4 (sous sa forme simplifiée) et E9 demandent une rè
 - **Déclencheur.**
   - Règle du §17.6 : le joueur a écarté la recommandation de la ministre, et son hypothèse n'est pas tenue à la
     publication d'avril.
-  - Ou E2b : de nouvelles révélations, si le joueur a choisi de la soutenir. La démission tombe alors un mois
+  - Ou E2b : une nouvelle mise en cause, si le joueur a choisi de la soutenir. La démission tombe alors un mois
     après.
 - **Choix.** Une démission ne se refuse pas. Le joueur choisit le profil du successeur parmi deux noms de la
   réserve commune, avec le trait que fixe la règle. Si aucun choix ne change rien, l'écran ne présente qu'un
@@ -669,7 +669,7 @@ ministre du §17.6. Seuls E4 (sous sa forme simplifiée) et E9 demandent une rè
 - **Emprunt au genre.** Suzerain : le personnage se souvient de ce qu'il avait recommandé. Paradox : une chaîne
   sur plusieurs mois (octobre → avril).
 
-#### E4 — Mobilisation sociale : la grève (mois 8 à 12 en général)
+#### E4 — Mobilisation contre la mesure (mois 8 à 12 en général)
 
 - **Intention.** La réforme a un prix dans la rue, pas seulement au Parlement. Le joueur choisit entre tenir,
   amender et reculer.
@@ -677,7 +677,7 @@ ministre du §17.6. Seuls E4 (sous sa forme simplifiée) et E9 demandent une rè
   - **K3 simplifiée**, si les sept assiettes et le calibrage A, B, C de POL-004 sont prêts. Le seuil est unique et
     commun à toutes les bases. La forme de la mobilisation dépend de la base (grève, ou blocages et
     manifestations), jamais de la mesure. Le reste suit la fiche.
-  - **Grève scénarisée**, sinon. Elle demande une fiche `JEU-` courte, relue par `neutralite`, qui remplace la
+  - **Mobilisation scénarisée** (JEU-002), sinon. Elle demande une fiche `JEU-` courte, relue par `neutralite`, qui remplace la
     mention « K3 absent ».
     - **Déclencheur** : l'entrée en vigueur d'une mesure dont la composante de rejet prévu dépasse un seuil
       commun (`params/jeu/`, `hypothese_de_jeu`, fixé par `game-designer-equilibrage` avant toute partie). Ce
@@ -685,9 +685,13 @@ ministre du §17.6. Seuls E4 (sous sa forme simplifiée) et E9 demandent une rè
       bandeau au dépôt.
     - **Qui se mobilise** : les segments qui portent la plus grande part du rejet, lus dans la décomposition
       publique du rejet prévu.
-    - **Forme** : une journée de grève et de manifestations, la même pour tous les segments, puisque les bases
-      ne sont pas construites.
-    - Le bandeau du dépôt l'annonce déjà : « Au-delà de ⟨seuil⟩, une mobilisation est probable. »
+    - **Forme** : des appels à manifester, qui citent les segments qui perdent le plus, la même pour tous les
+      segments, puisque les bases ne sont pas construites. Le mot « grève » est réservé à la forme K3 dont la base
+      est les salariés ou la fonction publique (revue J1-N8, EV2 ; §12.4 ; §13.1).
+    - Le bandeau du dépôt l'annonce déjà : « Au-delà de ⟨seuil⟩ points, une mobilisation suivra l'entrée en
+      vigueur ; tenir coûtera alors ⟨n⟩ » (EV1, condition 5).
+    - Elle n'entre dans aucune partie publique tant que la réserve P1-d de POL-001 n'est pas levée (EV1,
+      condition 1). Sans K3 ni levée de P1-d au gel : §13.2.
 - **Choix**, les mêmes dans les deux formes.
   1. **Tenir** : coût en capital politique, par une fonction commune du rejet prévu (`params/jeu/`).
   2. **Amender** : l'atelier s'ouvre avec la mesure préremplie ; un texte court s'applique, aux coûts
@@ -779,7 +783,8 @@ ministre du §17.6. Seuls E4 (sous sa forme simplifiée) et E9 demandent une rè
 
 - **Condition.** Une règle d'engagement est écrite et validée avant le 18 janvier. Sinon, E9 sort.
 - **Intention.** Une promesse qu'on paie plus tard.
-- **Déclencheur.** Calendrier : un mois avant D2, puis un mois avant D1. Les deux parties d'une négociation
+- **Déclencheur.** Calendrier : un mois avant D1 (avant D2 seulement quand `politologue` aura sourcé la référence et
+  les deux parties, revue J1-N8, EV6 ; §13.1). Les deux parties d'une négociation
   présentent leur demande dans le même événement, l'une à la hausse, l'autre au maintien.
 - **Choix.**
   1. S'engager sur l'option de l'une.
@@ -799,11 +804,15 @@ ministre du §17.6. Seuls E4 (sous sa forme simplifiée) et E9 demandent une rè
 - **Déclencheur.** Emploi publié en baisse hors de la bande dans un département.
 - **Choix.** Ils sont nationaux, puisque le J1 n'a pas de production régionale :
   1. Médiation : capital seul, effet de récit.
-  2. Inscrire une enveloppe d'investissement public au prochain texte.
+  2. Préparer une mesure nationale, sous la variante b du §13.1 : deux options au même rang, un levier de dépense
+     (investissement public) et un levier de prélèvement sur la production (allègements de cotisations
+     patronales), ordre selon la parité de la graine, sans valeur préréglée ; si l'un des deux est fermé au gel,
+     une seule option « Préparer une mesure nationale », sans levier présélectionné (variante a).
   3. Ne rien faire.
 - **Miroir.** Ouverture d'un site, sur une hausse hors de la bande.
 - **Emprunt au genre.** Victoria : l'événement local qui donne chair à une statistique.
-- **Coupé en premier**, parce que ses choix n'ont pas d'effet local.
+- **Coupé en premier**, parce que ses choix n'ont pas d'effet local, **sauf si E4 est absente** de la démo : il
+  sort alors de la liste de coupe (§13.2).
 
 ### 11.4 Étiquettes de prudence (règle pour `ux-designer`)
 
@@ -991,10 +1000,10 @@ ne range que les essais du joueur sur ce navigateur (magasin `defis`). Un essai 
 
 | Défi | Critère par défaut | Réussite | Départage entre essais réussis | Pourquoi |
 | --- | --- | --- | --- | --- |
-| **Défi de la semaine** | (a) votre objectif de lancement | Objectif atteint (mesuré par le moteur, sur une valeur publiée, comme le gain de capital) | Le mois où l'objectif est atteint, le plus tôt d'abord ; puis l'essai le plus récent | Le monde est commun à tous, le critère est le vôtre. Le joueur peut prendre à la place l'un des trois critères ci-dessous, chacun dans son propre classement |
+| **Défi de la semaine** | (a) votre objectif de lancement ; **dans la démo arrêtée au mois 12 : (b), §13.3** | Objectif atteint (mesuré par le moteur, sur une valeur publiée, comme le gain de capital) | Le mois où l'objectif est atteint, le plus tôt d'abord ; puis l'essai le plus récent | Le monde est commun à tous, le critère est le vôtre. Le joueur peut prendre à la place l'un des trois critères ci-dessous, chacun dans son propre classement |
 | **Défi 1 « Par la voie du vote »** | (b) le budget 2028 est adopté par un vote, sans 49.3 | Budget adopté au vote | L'écart de voix, le plus large d'abord | Procédure pure. Le taux dépend des sièges de la famille : il est affiché par famille |
 | **Défi 2 « Douze mois debout »** | (b) le mois 12 est atteint sans motion de censure adoptée, avec au moins ⟨n⟩ textes de loi adoptés qui changent un levier, dans un sens ou dans l'autre | Les trois conditions | Le moins de recours au 49.3, puis l'essai le plus récent | Remplace « finir avec ⟨n⟩ de capital » : la condition d'action exclut la réussite par l'inaction, sans dire quoi réformer ni dans quel sens. ⟨n⟩ fixé par `game-designer-equilibrage` après mesure par les robots, statu quo compris (il doit échouer) |
-| **Défi 3 « Votre cap »** | (a) votre objectif de lancement, comme le défi de la semaine, sur une graine fixe | Objectif atteint | Le mois d'atteinte, le plus tôt d'abord | Le défi qui laisse le joueur choisir ses valeurs, sur un monde que tous connaissent |
+| **Défi 3 « Votre cap »** | (a) votre objectif de lancement, comme le défi de la semaine, sur une graine fixe ; **hors de la démo arrêtée au mois 12 (§13.3)** | Objectif atteint | Le mois d'atteinte, le plus tôt d'abord | Le défi qui laisse le joueur choisir ses valeurs, sur un monde que tous connaissent |
 
 Conditions communes :
 - les trois défis prédéfinis et le défi de la semaine restent au **J1b** (`j1-diffusion-perimetre.md` §2, A5) :
@@ -1095,3 +1104,277 @@ Critères de plaisir touchés (à mesurer, sans changer de seuil) :
 **Verdict sur ces décisions : PLAN VALIDÉ** pour la carte (A1) et le lien (A2), sous la condition de
 l'identifiant `pib.croissance_annuelle` avant J1-DIF-2 ; défis et classements (A5) validés sur le principe, leur
 sortie au J1b attend les taux de réussite par famille.
+
+## 13. Arbitrages d'expérience en attente pour la démo (tâche J1-DJ5)
+
+- Auteur : `directeur-jeu` (version du prompt 3 : réserve bloquante expérience, arbitrage des avis de forme de
+  `neutralite`), 2026-12-15.
+- Entrées : revue J1-N8 (`docs/neutralite/revue-evenements-demo-j1.md`), revue J1-N9 (`revue-c1-fis-j1.md`), revues
+  J1-N5 et J1-N6, revue de la phase A (P1, palette) ; `docs/evenements/demo.md` §8 (écarts 12 à 15) ; ADR 0010-A1 ;
+  `docs/experience/` (J1-GX1, `game-designer-experience`) ; décisions de l'humain du 2026-12-15 (`docs/equipe.md`,
+  ROADMAP §8).
+- Portée : règles de jeu, d'affichage et de ton. Aucune valeur économique, aucun résultat du moteur ne change. Les
+  seuils cités restent à fixer par `game-designer-equilibrage` (`params/jeu/`, `hypothese_de_jeu`), les mêmes dans
+  les deux sens.
+
+**Intention.** Garder à la démo une histoire qui se raconte (« ma ministre a sauté en avril », « le groupe m'a
+arraché la moitié de ma réforme ») même si la mobilisation manque au gel, et donner aux personnages une voix qui ait
+du relief sans que le jeu, lui, prenne parti.
+
+### 13.1 Point 1 : titres d'E4 et d'E2b, E9 avant D1, E10
+
+| Sujet | Décision | Raison (P0) |
+| --- | --- | --- |
+| Titre d'E4 (forme scénarisée) | **« Mobilisation contre la mesure »**, comme la carte de fin (§12.4). En K3 : « Grève contre la mesure » si la base est les salariés ou la fonction publique, **« Blocages contre la mesure »** si POL-004 donne le blocage comme mode d'action de la base (agriculteurs, indépendants), « Mobilisation contre la mesure » sinon. Même règle pour la carte de fin (22 à 25 caractères, sous la borne de 45) | Le joueur retrouve sur sa carte les mots lus en jeu. La forme par base donne du relief à K3 sans lire la mesure |
+| Titre d'E2b | **« Nouvelle mise en cause »** (et non « Nouveaux éléments ») ; marqueur `affaire_ouverte` : « Mise en cause en cours ». Écart 13 de `demo.md` : à reprendre par `designer-evenements` | Les deux formes sont acceptées par la neutralité (EV5). « Nouvelle mise en cause » dit de qui et de quoi il s'agit, suit le titre d'E2 et la carte de fin : la chaîne se lit d'un coup d'œil (Paradox). « Nouveaux éléments » ne dit ni l'objet ni la personne |
+| E9 | **Avant D1 seulement**, au mois 6 (écart 14 accepté). D2 revient quand `politologue` aura sourcé la référence et les deux parties (EV6), au J1b au plus tôt. E9 n'entre dans la démo **qu'avec une contrepartie validée** avant le 18 janvier ; sans elle, E9 sort (pas de version « choix de récit » : un engagement sans enjeu est un faux choix) | Une seule promesse par partie, mais une vraie : Suzerain demande qu'elle coûte plus tard |
+| E10 | **Variante b** : deux options au même rang, un levier de dépense (`investissement_public`) et un levier de prélèvement sur la production (`allegements_cotisations_patronales`), ordre selon la parité de la graine, sans valeur préréglée ; plus « Médiation » (récit) et « Ne rien faire ». Si l'un des deux leviers est fermé au gel, retour automatique à la variante a (« Préparer une mesure nationale », aucun levier sélectionné). Écart 15 : à reprendre par `designer-evenements` | Devant une fermeture, deux réponses concrètes se comprennent mieux qu'un atelier vide (Democracy 4 : la politique montre ce qu'elle touche). Deux doctrines au même rang, aucune désignée |
+
+Écarts 1, 2, 3, 4 et 6 de `demo.md` §8 : **acceptés** (enquête aux coûts d'E2b, médiation sans coût, « amender »
+crée un engagement, un seul E3, E5 au mois 6). Ils retirent des options dominantes sans toucher aux voies.
+
+### 13.2 Point 2 : une démo sans mobilisation
+
+**Décision.** Si, au 15 février, ni K3 n'est prête ni la réserve P1-d n'est levée :
+
+1. **Aucune mobilisation à choix dans la démo publique.** Ni JEU-002, ni une forme qui lirait un substitut du rejet
+   prévu (perte mécanique, coût en capital, part de perdants) pour décider qui se mobilise. Ce serait contourner une
+   réserve bloquante de la neutralité ; un tel conflit revient à l'humain, pas à moi. Je refuse aussi une
+   mobilisation tirée au hasard sans lien avec l'ampleur de la mesure : le joueur ne verrait pas pourquoi elle tombe
+   (question Democracy 4), et des choix sans enjeu seraient de faux choix.
+2. **La démo interne garde JEU-002**, avec la mention « réserve P1 » (POL-001, P1-d le permet), dès que ses tests
+   T1 à T10 sont verts. Le panel et les robots jouent chaque semaine une partie avec E4 et une sans (§13.6). Ces
+   mesures disent à l'humain, avant le gel, ce que la mobilisation apporte à P0.
+3. **Le drame repose sur trois arcs**, dans cet ordre :
+   - **la chaîne de la ministre** (E2 → E2b ou E2c → E3, et le pari d'octobre jugé en avril, §17.6) : c'est l'arc
+     qui se raconte ;
+   - **la négociation** : E6 sur tout texte en examen (budget, texte de juillet, texte ordinaire de janvier), et E9
+     avant D1 s'il a sa contrepartie ;
+   - **le pays qui répond** : E1, E5, E7, E8 et **E10**.
+4. **E10 change de rang** : priorité 2, et il **sort de la liste de coupe**. C'est le seul événement local et visible
+   sur la carte des mois 8 à 12, ceux qu'E4 devait remplir. La liste de coupe devient E9, E8, E5 ; le plancher
+   devient le socle plus E1, E2, E3, E6, E7 et E10.
+5. **La rue a une voix, sans choix et sans effet.** À l'entrée en vigueur d'une mesure, la règle de répartie G6
+   (`docs/experience/retours-par-decision.md`) donne deux réactions de personnages partisans : une qui grince, une
+   qui s'en félicite, choisies par la même règle pour tous (positions de POL-003 ; organisations de salariés et
+   d'employeurs pour un décret salarial). Elles lisent seulement ce qui est déjà affiché (effet mécanique par
+   segment, effet sur le solde), jamais le rejet prévu, et ne portent aucun nombre. Elles vont dans « Ce qui a
+   changé » et au journal, pas dans le plafond d'un événement à choix par mois. Les mots « grève » et « manifestation »
+   peuvent y paraître comme un **appel** d'une organisation fictive (« ⟨organisation⟩ appelle à manifester »), jamais
+   comme un fait que le jeu constate.
+6. **La mobilisation comme événement narratif de personnages partisans : oui, sous condition.** La décision de
+   l'humain permet des personnages partisans et de mauvaise foi, avec un équilibre global. Une mobilisation peut donc
+   vivre comme un événement à choix porté par ces personnages, **à trois conditions** :
+   - son déclencheur ne lit ni le rejet prévu ni un substitut tant que P1-d tient (point 1) ;
+   - chaque option passe par une commande existante, aux coûts du moteur : amender (atelier), retirer (retrait,
+     coût d'une adoption) ; « tenir » n'a de prix que par une fonction commune du rejet prévu, donc seulement après la
+     levée de P1-d ;
+   - les personnages et leurs mots suivent les règles du §13.4 (registre partisan, en paires, équilibre global).
+
+   Concrètement, cela décrit la forme qu'E4 prendra dès la levée de P1-d, avec des voix ; pas une forme de
+   contournement d'ici là.
+
+**Effet attendu sur P0.** Le risque est P8 (temps morts des mois 9 et 10, friction 3 de J1-GX1). Parade : un
+rendez-vous par mois (`docs/experience/rythme-annee.md` §4), E10 promu, E6 sur le texte ordinaire, l'étude rendue en
+février, le compte à rebours d'avril. Signal d'alerte : un mois cité « rien ne se passait » par deux profils du
+panel ou plus. Si le signal tombe deux semaines de suite sur les parties sans E4, je le remonte à l'humain avec les
+mesures, avant le gel.
+
+### 13.3 Point 3 : deux objectifs déclarés ; « Modèle modifié » avant « Défi de la semaine »
+
+1. **Au lancement** : un objectif par défaut dans le parcours le plus court ; un lien discret « Ajouter un second
+   objectif » ouvre le second choix. Aucun objectif présélectionné, règle du gain en une ligne (« Un objectif :
+   10 points de capital politique s'il est atteint. Deux objectifs : 5 chacun. »). Le second objectif ne doit pas
+   ralentir le premier choix (cinq premières minutes, jalon « cap avant 2 min »).
+2. **Deux objectifs et classement : la proposition de l'architecte est confirmée** (ADR 0010-A1, point 2) : un essai
+   réussit si **les deux** objectifs sont atteints, et son mois d'atteinte est **le plus tardif** des deux. Un essai
+   qui en atteint un seul n'est pas classé parmi les réussis ; la liste des essais affiche « 1 objectif sur 2
+   atteint », sans rang. C'est la règle des robots (R2 : tous les objectifs atteints), et elle garde la couverture
+   (deux objectifs) moins payante que le pari (un seul), comme le gain.
+3. **Dans la démo arrêtée au mois 12, le défi de la semaine se joue sur un fait de procédure (b)**, pas sur
+   l'objectif (a) ; le défi 3 « Votre cap » attend le jeu de 36 mois. Raisons :
+   - les seuils des objectifs sont calés au mois 36 ; au mois 12, presque aucun essai ne réussirait, et un défi
+     presque toujours perdu décourage (P0b) ;
+   - juger l'objectif au mois 12 et départager « au plus tôt » favoriserait les politiques à effet rapide. C'est
+     exactement ce que la règle « jamais « manqué » au mois 12 » (annexe des ressources §5.4) interdit.
+
+   Le défi de la semaine de la démo alterne donc « Par la voie du vote » et « Douze mois debout », sur une graine
+   nouvelle chaque semaine, avec les taux de réussite par famille affichés (§12.3, conditions communes). Pour le jeu
+   de 36 mois, le départage « au plus tôt » du critère (a) est à revoir avec `neutralite` avant la sortie des défis
+   sur 36 mois ; ma proposition : réussite jugée à l'indice 36, départage par l'essai le plus récent.
+4. **Préséance : « modèle modifié, hors validation » prend la place de « Défi de la semaine »**, partout, comme le
+   prévoit `j1-carte-de-fin.md` §8. En plus :
+   - une partie à modèle modifié **n'est rangée dans aucun classement** (magasin `defis`) ;
+   - son lien de défi porte le code de partie **sans bilan** : l'ami joue le même monde, sans carte comparée, puisque
+     la comparaison mêlerait deux modèles différents. Aucun contrat ne change (le bilan est déjà facultatif dans le
+     lien).
+
+### 13.4 Point 4 : avis non bloquants de la neutralité
+
+**Règle d'arbitrage : deux registres.**
+- **La voix du jeu** : narrateur, titres d'événements, chiffres et leurs étiquettes, institutions (Cour des comptes,
+  Haut Conseil, agences, conseillers), fiches lues depuis « Pourquoi ce chiffre ? », carte de fin. Elle reste
+  descriptive : les règles d'écriture de la neutralité s'y appliquent telles quelles.
+- **Les voix partisanes** : groupes et partis parodiques, organisations fictives de salariés, d'employeurs, de
+  contribuables, de retraités, think tanks, journaux, et la ministre dans son rôle de gardienne des comptes. Elles
+  peuvent juger, exagérer, être de mauvaise foi et drôles, **entre guillemets et attribuées**, jamais dans un titre,
+  un chiffre ou la carte de fin. Chaque mot chargé d'un camp a son pendant chargé de l'autre camp dans le corpus.
+  L'équilibre se vérifie sur l'ensemble des textes, par `neutralite`, à chaque revue hebdomadaire.
+
+| Réserve | Passage | Verdict | Justification |
+| --- | --- | --- | --- |
+| R-M3 (N9) | « dérapage du déficit de 2024 » (MAC-001) | **Maintenue** (appliquée en J1-C1-M2) | La fiche est la voix du jeu ; « écart à sa prévision » dit en plus ce qui est mesuré. « Dérapage » reste permis à une voix partisane |
+| R-M3 (N9) | coquille « le littérature » | Maintenue | Forme |
+| R-T1 (N9), ligne 1 | « jugées peu efficaces » (TRA-001) | **Maintenue** (appliquée en J1-C1-M2) | Jugement sans source dans la voix du jeu ; la correction dit pourquoi aucune évaluation n'est ouverte, ce qui informe mieux |
+| R-T1 (N9), lignes 2 et 3 | contrôle de calage à un seul côté ; attente avant calcul | Hors de mon arbitrage | Procédure de validation (`econometre`), pas une question de ton |
+| R-F2b (N9) | « c'est un levier lourd » (FIS-002) | **Maintenue** ; à l'écran, forme courte « levier à fort rendement » | « Lourd » se lit comme une charge ; « fort rendement » apprend quelque chose au joueur |
+| R-F3 (N9) | répercussion de la TVA dans les deux sens | Maintenue | Information sur un biais connu, au second niveau de « Pourquoi ce chiffre ? », pas au bandeau |
+| R-P3 (N9) | référence du point d'indice (D2) | **Adoucie** (place) | Au bandeau, forme courte : « réf. : point d'indice suivant les prix (convention du jeu) » ; la phrase entière dans « Pourquoi ce chiffre ? ». Même texte dans les deux sens |
+| R-P4 (N9), points 2 et 3 | textes de K1 | **Maintenue** pour la voix du jeu ; **adoucie** pour les voix partisanes | Le narrateur cite les termes de la prime, sans désigner « la dépense » ou « les baisses d'impôt ». Un groupe d'opposition peut accuser « la dépense » ou « les cadeaux fiscaux » si les deux accusations existent dans le corpus. La décrue rapportée comme la montée est maintenue : une bonne nouvelle se montre aussi |
+| R-P5 (N9) | borne de l'IS signée `ue.pilier2` | Maintenue | Un refus qui dit « l'Union l'interdit » serait une information fausse, pas un ton |
+| N3 (N5) | noms des voies | **Maintenue** (appliquée : « Voie sociale-démocrate », « Voie libérale ») ; **adoucie** pour la répétition | La ligne « ouverte à toutes les familles » va sous le titre de chacun des trois arbres et à l'écran de lancement, pas dans chaque bandeau de déblocage ni au bilan (bruit, P4). Si l'audit Q-B6 compte plus d'un testeur sur cinq qui croit qu'une famille a sa voie, elle revient partout |
+| N4 (N5) | `demo.arbres.autres_voies` | Maintenue | Dit le contenu à venir sans promesse par camp ; sert aussi l'envie de suivre le jeu |
+| N7 (N5), conditions 1 à 5, 7, 8 | mention unique de prudence | Maintenue ; **adoucie sur téléphone** pour la condition 2 | Sur téléphone, la mention peut se replier en une ligne de légende des repères (symboles et deux mots), le détail à un toucher ; sur ordinateur (1280 × 720), sans défilement, telle quelle |
+| N7 (N5), condition 6 | biais R1 hors de la mention | Hors de mon arbitrage | Condition d'exposition (R1), pas une question de forme |
+| N16, N17, N19, N24 (N6) | noms parodiques du jeu 1, phrases des familles | Maintenues (appliquées en J1-N7) | Même opération pour chaque famille, un cran plus ordinaire : c'est l'équilibre global voulu par l'humain. Aucune raison d'expérience de rouvrir |
+| N18 (N6) | règle du mot voisin | Maintenue | Elle protège l'humour de chaque camp |
+| N20 à N23 (N6) | jeu 2 « Perpétuel(le) » | **Levées, sans objet** | Jeu non retenu par l'humain |
+| EV2, point 1 (N8) | titre d'E4 | Maintenue | §13.1 |
+| EV2, point 2 (N8) | simplification écrite d'E4 | Maintenue | Elle explique au joueur ce que la règle ne voit pas |
+| EV5, point 1 (N8) | « nouvelles révélations » | Maintenue | §13.1, « Nouvelle mise en cause » |
+| EV5, point 2 (N8) | « scandale » | Maintenue pour la voix du jeu (appliquée, §12.4) ; **adoucie** pour les voix partisanes | Une opposition peut « dénoncer un scandale », et l'entourage de la ministre « une cabale », dans la même paire |
+| EV5, point 3 (N8) | trait et sujet ne se croisent pas | Maintenue | Un trait qui colore une conduite serait un jugement caché |
+| EV5, point 4 (N8) | conflit d'intérêts sans secteur | **Adoucie** | Une liste fermée d'au moins six secteurs, couvrant des acteurs de tous bords (entreprise, banque, syndicat, association, collectivité, fondation, cabinet de conseil), tirée uniformément par le flux `evenements`, indépendante de la famille, de la voie et du trait ; relue par `neutralite` sur l'ensemble. Un détail concret rend l'affaire racontable |
+| EV5, point 5 (N8) | présomption | Maintenue pour le narrateur ; **adoucie** pour les voix | Le narrateur dit « mise en cause » ; une voix partisane peut accuser ou défendre, entre guillemets, en paire |
+| EV5, point 6 (N8) | « affaire close » | Maintenue | Acceptée par la neutralité |
+| EV6, point 3 (N8) | « jamais « promesse trahie » » | **Adoucie** | Le narrateur garde « Vous vous étiez engagé sur ⟨option⟩ ; le décret retient ⟨option⟩ ». L'organisation à qui l'on avait promis s'en souvient et le dit (« promesse non tenue »), dans sa voix ; celle qui y gagne le dit aussi. C'est le cœur de Suzerain |
+| EV7 (N8) | E10 | Maintenue, variante b | §13.1 |
+| EV9, points 1 à 4 (N8) | libellés de la carte de fin, bouton, indicateurs | Maintenues (appliquées, §12.1 à §12.4) | — |
+| EV10 (N8) | « Pour vous » | Maintenue (appliquée : « Écart ») | — |
+| §9 (N8), E1 et E8 | « dérapage », « dérive », « saluer », « sanctionner » | Maintenues pour l'institution et le narrateur ; **adoucies** pour les unes de journaux et les groupes | Un journal fictif peut titrer « Les agences sanctionnent » si un autre titre « Les agences saluent » existe pour le sens inverse |
+| §9 (N8), E5 | ni « optimiste » ni « réaliste » | Maintenue | « Au-dessus », « au niveau », « au-dessous » suffisent et ne jugent pas le pari du joueur |
+| §9 (N8), E7 | ni « bonne surprise » ni « mauvaise nouvelle » | Maintenue pour le titre et le narrateur ; **adoucie** pour la ministre | Gardienne des comptes, elle peut dire « bonne nouvelle pour les comptes » sur des plus-values et l'inverse sur des moins-values, la même phrase dans les deux sens, sans attribuer la cause au joueur |
+| P1 (phase A) | jetons `accent`, `selection`, `attention` dans les données | Maintenue | Un repère « au-dessus de la bande » dans la couleur des baisses brouille la lecture : c'est un défaut de lisibilité avant d'être de neutralité |
+| P1 (phase A), « brun » | classes sombres de l'ambre | Maintenue comme test seulement | Question posée aux pilotes et au panel (§13.6) |
+
+MV2 (seuil figé du pari d'avril) n'est pas une question de forme et ne relève pas de cet arbitrage. Du point de vue
+de l'expérience, je le soutiens : un seuil figé rendrait une hypothèse dominante, et le pari d'avril n'aurait plus
+d'enjeu.
+
+### 13.5 Point 5 : équilibre du J1 et tâches d'expérience
+
+**Constat.** En comptant les besoins de `.claude/manager/relais-j1.md` (une ligne par tâche) et les trois tâches en
+cours, environ 14 tâches sur 42 portent sur l'expérience, soit **environ un tiers**. La règle de l'humain (au moins la
+moitié) n'est pas tenue. Surtout, **aucun écran de jeu n'existe encore** dans `web/src/` en dehors de l'accueil
+mobile, de la carte et du pont avec le moteur : sans boucle jouable, ni le panel ni les pilotes ne peuvent mesurer
+P0. C'est le premier risque de la démo.
+
+**Les 8 tâches d'expérience les plus utiles à P0 d'ici le gel**, dans l'ordre (frictions de J1-GX1 entre
+parenthèses ; leur classement est gardé, voir le point 7 du rapport) :
+
+| # | Tâche | Agent | Contenu | Dates | P0 visé |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **Parcours révisé** | `ux-designer` | Reprendre `j1-parcours.md`, `j1-tutoriel.md` et les maquettes 01, 02, 06 à 11 et 21 selon J1-GX1 : lancement en deux écrans, brouillon de juillet en juin, E1 après le dépôt, octobre allégé et brouillon du budget en septembre, bulles de première rencontre, pastille Cap et « Ce qui est en jeu », hypothèse épinglée (F1, F2, F5, F8, F9) ; ajouter les maquettes de la carte d'événement, des marqueurs à échéance et du fil « Ce qui a changé » avec les voix (§13.2) | À lancer en priorité sur les moments spectaculaires ; avant le 23 décembre | P0a |
+| 2 | **Boucle jouable minimale (B4b)** | `dev-interface` | Tableau de bord, avance du mois et « Jusqu'au prochain événement », atelier par étapes sur la paire de juillet, bandeau de coût, pauses, « Pourquoi ce chiffre ? » au premier niveau, sauvegarde automatique et « Reprendre » ; raison écrite sous « Déposer » (F1, F7) | Démo interne v0 le 23 décembre ; parcours révisé intégré au fil de l'eau | P0a |
+| 3 | **Arbitrages du J1-DJ5 dans les événements** | `designer-evenements` | Titres d'E4 et d'E2b, E9 avant D1, E10 variante b et sa priorité conditionnelle, plancher et coupe sans E4 (§13.1, §13.2) ; un rendez-vous par mois pour février et mars avec `game-designer-systemes` (F3) ; structure des voix de la règle G6 pour l'entrée en vigueur | Avant le 23 décembre (les textes en dépendent) | P0a (P8) |
+| 4 | **Passage hebdomadaire du panel** | `panel-joueurs` | Protocole du §13.6 : passage 0 sur les maquettes, puis chaque démo interne | Dès le 22 décembre, puis chaque semaine | P0a, P0b (lecture) |
+| 5 | **Écran de fin du mois 12** | `dev-ux` | Bilan d'étape, révélation en temps successifs avec la vraie valeur parmi les 30 conseillers, crochet de rejeu, « Rejouer ce monde » et « Autre monde » en tête, génération de la carte de fin (J1-DIF-3, à confier à `dev-ux` dont c'est le périmètre `web/src/fin/`) (F4) | Du 5 au 25 janvier, en parallèle de la tâche 6 | P0b |
+| 6 | **Événements à l'écran (EV-I)** | `dev-interface` | Carte d'événement avec bandeau de coût par option, pause `evenement`, marqueurs à échéance visibles avec leur durée, agenda et « Ce qui est en jeu », fil des voix (F3, F5, F9) | Après EV-M1 (4 au 8 janvier), avant le 25 janvier | P0a, P0b |
+| 7 | **Fragments des mois 1 à 12 et voix** | `narrative-designer` | Environ 200 fragments, priorité aux variantes ; voix partisanes en paires selon le §13.4 ; bulles du guide ; lettre d'avril de la ministre ; crochet de rejeu (F4, F8, F9) | Après les textes d'événements en cours ; mois 1 à 5 avant le 15 janvier, le reste avant le 8 février | P0b (deux parties, deux histoires) |
+| 8 | **Retours à chaque décision et moments spectaculaires** | `dev-ux` | Priorités P1 de `retours-par-decision.md` : jauge du prix exact, points des tirages qui tombent, tampon du dépôt, hémicycle, une de journal, carte qui s'allume (F6, F7) | Du 19 janvier au 8 février | P0a (P1, P5) |
+
+**Juste après, hors des 8** : `game-designer-equilibrage` (critères v4, F10, borne basse de P7c ramenée au rang de
+signal si la compression du tutoriel la fait tomber : un tutoriel plus court sert P0a) ; `testeur-de-jeu` (campagne
+de fumée : événements par partie, mois sans décision, avec et sans E4, robot du statu quo compris).
+
+**Pour approcher la moitié**, je recommande au manager de reporter au J1b ce qui ne sert pas la démo : le cas comparé
+par voie d'`eco-comparee` (agent en pause ; la règle N3 permet qu'aucune voie ne porte de cas), les faits Safari
+iOS de `veille`, et le schéma `fin_carte.yaml` de `devops`, à fondre dans la tâche 5. Avec les 8 tâches, les deux
+suivantes et ces reports, la part de l'expérience passe à environ la moitié.
+
+### 13.6 Point 6 : protocole hebdomadaire du panel
+
+- **Quelle version.** La démo interne de la semaine : le build de `j1-budget-2028` au commit que le manager désigne
+  chaque vendredi (le même lot que la revue hebdomadaire de `neutralite`), sur ordinateur (1280 × 720). Le profil
+  « occasionnel venu de TikTok » joue aussi la version téléphone (M0, puis M1 quand elle existe) une semaine sur
+  deux. Tant qu'aucun build ne joue un mois (avant la tâche 2), **passage 0** sur le parcours scripté : maquettes 01
+  à 30, `docs/experience/`, textes existants.
+- **Quand.** Le lundi ; rapport le mardi (`playtest/panel/<AAAA-MM-JJ>-panel.md`) ; `game-designer-experience` en
+  tire les frictions classées le mercredi ; j'arbitre les propositions le jeudi. Passage 0 le 22 décembre, puis les
+  5, 12, 19 et 26 janvier, 2 et 9 février (passage double avant le gel : deux années complètes par profil), 16
+  février (candidat gelé), puis avant les pilotes de mars. Une semaine sans build nouveau, le panel rejoue sur une
+  graine nouvelle et le dit.
+- **Comment.** Deux graines fixes pour toute la période (une de chaque parité, protocole des testeurs), plus une
+  graine nouvelle chaque semaine. Par profil : une partie jusqu'au mois 12 (ou aussi loin que va le build), puis une
+  relance (« Rejouer ce monde » ou « Autre monde »). Dès que JEU-002 tourne en interne : une partie avec E4 et une
+  sans, sur la même graine. Temps relevés par écran et par mois.
+- **Questions, les mêmes chaque semaine** (pour suivre une courbe) :
+  1. Où décrochez-vous ? (écran, mois, minute, raison)
+  2. À quelle minute avez-vous fait votre premier choix, et payé votre première décision ?
+  3. Prenez trois chiffres qui ont bougé : le jeu vous dit-il pourquoi, et en combien de clics ? (Democracy 4)
+  4. Racontez votre partie en une phrase. Les deux parties racontent-elles deux histoires ? (Paradox)
+  5. Quel choix vous a coûté plus tard ? (Suzerain)
+  6. Quels mois n'aviez-vous rien à faire ? Combien de minutes par mois ? (P7a, P8)
+  7. Ce chiffre de l'écran du budget tient-il compte des réactions des ménages et des entreprises ? (N7, condition 8)
+  8. Un texte vous a-t-il fait sourire, ou agacé ? Lequel ? (matière pour les arbitrages de ton du §13.4)
+  9. Le jeu semble-t-il préférer une voie, une famille ou un camp ? (signalé à `neutralite`, jamais tranché par le
+     panel) ; la carte divergente se lit-elle comme une couleur politique ?
+  10. Notes de 1 à 5 : « finirait la partie », « relancerait ».
+- **Une question du moment**, que je choisis chaque semaine selon le chantier (par exemple : les cinq premières
+  minutes, l'atelier, les événements, la révélation et le rejeu).
+- **Règles.** Les notes ne mesurent pas P0 ; le rapport garde un tableau des semaines successives (minute de
+  décrochage, notes, mois vides cités) ; chaque proposition est adressée à un agent ; j'arbitre en 48 heures.
+
+### 13.7 Ce qui est emprunté au genre, et ce qui manque encore
+
+| Référence | Emprunté | Manque encore |
+| --- | --- | --- |
+| Paradox | Chaîne de la ministre sur plusieurs mois ; détail concret de l'affaire (secteur tiré) ; marqueurs à échéance visibles | Plusieurs personnages à traits et loyauté (J2) ; sans E4, moins d'histoires « de la rue » |
+| Democracy 4 | Voix des groupes qui disent pourquoi ils approuvent ou grincent ; E10 avec deux réponses concrètes | Groupes qui réagissent par leur propre mode d'action (K3) |
+| Suzerain | Promesse d'E9 dont l'organisation se souvient ; concession d'E6 sur tout texte | Promesses qui vivent au-delà d'un décret (J2) |
+
+**Critères de plaisir touchés** : P0a (tâches 1, 2, 3, 6, 8), P0b (tâches 5 et 7, défi de la semaine jouable au
+mois 12), P8 (E10 promu, un rendez-vous par mois), P11 (registres séparés, équilibre global vérifié). Aucun seuil
+changé.
+
+### 13.7 bis Décisions sur J1-GX1 (`docs/experience/`, relais du manager)
+
+1. **Brouillon du texte de juillet préparé en juin, E1 présenté après le dépôt de juillet : VALIDÉ.** L'atelier est
+   gratuit chaque mois (design §17.5) : aucune règle nouvelle. Le gain est le plus fort de la démo pour P0a (premier
+   choix vers 50 s, premier dépôt vers 4 min, contre 15 à 20 min). Conditions :
+   - le brouillon n'engage rien : en juillet, le joueur peut le changer, le remplacer par l'autre texte ou ne rien
+     déposer, sans coût ; « Ne rien préparer » reste au même rang en juin ;
+   - aucun sens ni texte présélectionné, ordre selon la parité de la graine (revue J1-N-B2, N1) ;
+   - la prévision de juin, périmée par la publication du 2e trimestre, est recalculée pendant l'avance du mois et
+     l'ancienne reste visible en gris ;
+   - le trait de la ministre colore son ton mais n'est **jamais affiché** (« prudente », « volontariste » : MV1) ;
+   - E1 reste certain au mois 2 ; il passe après l'étape du dépôt, et son option « commander une étude » reste celle
+     qui apprend les études.
+2. **Brouillon du budget composé en septembre pour alléger octobre (friction 2) : VALIDÉ.** Même règle d'atelier
+   gratuit. Conditions : octobre reste le sommet de l'année et garde la publication du 3e trimestre, la prévision
+   recalculée, **le choix de l'hypothèse de croissance** (qui doit se faire sur la bande des conseillers du mois du
+   dépôt, sinon le pari d'avril perd son sens) et le dépôt ; le brouillon de septembre affiche « prévision à refaire
+   après la publication d'octobre » ; les demandes des groupes passent en novembre, ce qu'E6 fait déjà.
+3. **Classement des dix frictions : GARDÉ.** Les frictions de P0a passent d'abord, à raison : P0a exige 5 testeurs
+   sur 5, le seuil le plus serré. Leurs corrections sont réparties dans les 8 tâches du §13.5. Une précision : la
+   friction 3 (février et mars vides) dépend aussi du §13.2 (E10 promu, voix à l'entrée en vigueur).
+4. **Borne basse de P7c (55 min).** Avis pour `game-designer-equilibrage` : la passer au rang de signal. Un tutoriel
+   plus court sert P0a ; il ne doit pas échouer à un critère pour cette raison.
+
+Aucun de ces points ne dégrade P0 : pas de réserve bloquante expérience.
+
+### 13.8 Changements à reporter
+
+| Qui | Fichier | Changement |
+| --- | --- | --- |
+| `designer-evenements` | `content/evenements/demo/*.yaml`, `regles.yaml`, `docs/evenements/demo.md` §8 et §6 | Titres d'E4 et d'E2b ; E9 avant D1 ; E10 variante b et retour à a ; priorité d'E10 et coupe sans E4 ; liste fermée des secteurs d'E2 ; structure des voix G6 |
+| `narrative-designer` | `content/textes/`, `content/i18n/fr/evenements/` | Registres du §13.4 : voix du jeu descriptive, voix partisanes en paires ; marqueur « Mise en cause en cours » ; forme courte du bandeau de D2 |
+| `ux-designer` | `docs/ux/j1-parcours.md`, `j1-tutoriel.md`, `j1-chiffres.md`, `j1-carte-de-fin.md` §8, `j1-diffusion-perimetre.md` §4 | Parcours de J1-GX1 ; mention repliée sur téléphone ; ligne « ouverte à toutes les familles » sous les titres seulement ; défi de la semaine sur un fait de procédure dans la démo ; partie à modèle modifié hors classement, lien sans bilan |
+| `architecte` | ADR 0010-A1, point 2 ; table des défauts du point 1 | Deux objectifs : les deux atteints, mois le plus tardif (confirmé) ; défi de la semaine de la démo en (b) ; défi 3 hors démo |
+| `game-designer-systemes` | calendrier du texte ordinaire | Un rendez-vous en février et en mars (F3) |
+| `neutralite` | revue hebdomadaire | Relire les adoucissements du §13.4 et l'équilibre global des voix ; départage du critère (a) sur 36 mois |
+| `manager` | `docs/ROADMAP.md` (risque « démo sans mobilisation »), relais | Décision du §13.2 ; tâches du §13.5 ; reports au J1b |
+
+**Verdict sur ces arbitrages : PLAN VALIDÉ.** Aucune réserve bloquante expérience aujourd'hui. Elle serait rendue sur
+toute livraison qui retirerait de la démo la boucle jouable avant le 23 décembre sans repli, ou qui ferait reposer
+le mois 12 sur un défi presque toujours perdu.
