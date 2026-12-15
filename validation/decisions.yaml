@@ -65,3 +65,15 @@ decisions:
     par: manager
     le: '2026-12-14'
     reference: validation/specifications/rendement-d-un-point.md
+  - episode: BIAIS-COMMUN
+    jalon: 1
+    decision: >-
+      Règle commune à tous les leviers (réserve R-F4 de la revue neutralite J1-N9) : quand un comportement
+      omis par la fiche (réponse des bases, des bénéfices déclarés, des émissions, du coût du capital…)
+      fait un écart de plus de 5 % de l'effet mécanique au bord du domaine du levier, dans un sens ou dans
+      l'autre, le levier porte un biais affiché, rédigé pour la hausse comme pour la baisse. L'écart est
+      chiffré par econometre à partir d'élasticités sourcées, avant l'exposition du levier. Le seuil de 5 %
+      est le même pour tous les leviers ; il ne change que pour tous à la fois.
+    par: manager
+    le: '2026-12-15'
+    reference: docs/neutralite/revue-c1-fis-j1.md (R-F4) ; params/jeu/perimetre/leviers.yaml

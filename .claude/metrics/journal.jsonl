@@ -128,3 +128,4 @@
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-DIF-1", "agent": "dev-interface", "version": "1", "modele": "opus", "domaine": "interface", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-14", "jalon": 1, "tache": "J1-OPS1", "agent": "devops", "version": "1", "modele": "sonnet", "domaine": "outillage", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-C1-R2", "agent": "eco-travail", "version": "1", "modele": "opus", "domaine": "travail", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-N9", "agent": "neutralite", "version": "1", "modele": "opus", "domaine": "neutralite", "essais": 1, "verdict": "approuve"}
