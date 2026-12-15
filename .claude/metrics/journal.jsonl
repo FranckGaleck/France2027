@@ -142,3 +142,4 @@
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-C1-A1", "agent": "architecte", "version": "1", "modele": "opus", "domaine": "architecture", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-C1-R3", "agent": "econometre", "version": "1", "modele": "opus", "domaine": "validation", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-Q2d", "agent": "qa", "version": "1", "modele": "opus", "domaine": "qualite", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-PJ0", "agent": "panel-joueurs", "version": "1", "modele": "opus", "domaine": "playtest", "essais": 1, "verdict": "approuve"}
