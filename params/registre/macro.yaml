@@ -606,10 +606,9 @@
   verifie_par: null
   verifie_le: null
   note: >-
-    Bornes −0,3 et −1 reprises de docs/spec/02-elasticites-et-sources.md (sources de la spec non ouvertes ; borne
-    haute : hypothese_de_jeu). Mésange p. 47 : −0,68 est calibrée (−0,58 estimée librement) ; e-mod.fr agrégé −0,30
-    (ofce-wp-2018-30-ducoudre-yol, p. 9). Tirage conditionné ε_bas ≥ ε_haut (TRA-001, R1). Transposition de
-    catégorie : élasticité par qualification appliquée par tranche de salaire (TRA-001).
+    Bornes −0,3 et −1 reprises de docs/spec/02-elasticites-et-sources.md (évaluations des allègements et du CICE ;
+    sources non ouvertes par eco-macro). Transposition de catégorie : élasticité par qualification appliquée par
+    tranche de salaire (TRA-001).
 - id: travail.cout.elasticite_emploi_hauts_salaires
   libelle: Élasticité (en valeur absolue) de l'emploi au coût réel du travail, salaires au-delà du seuil haut
   unite: sans_dimension
