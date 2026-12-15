@@ -29,6 +29,24 @@ Besoins entre agents à créer en tâches. Cocher en supprimant la ligne une foi
 - narrative-designer : textes des biais `benefices_fixes` et `emissions_fixes` (deux faces ; dire que l'effet sur les émissions n'est pas calculé) ; bandeau de D2 (R-P3) ; fragments de K1 symétriques (R-P4 : déclenchement par la seule prime, aucune mesure désignée, décrue rapportée comme la montée).
 - game-designer-equilibrage : robots, vérifier que « déficit » ne domine pas sur 12 mois ; si oui, corriger par l'information, les objectifs ou le seuil de K1, jamais par les β.
 
+### Suites de J1-N11, J1-C1-V1 et J1-EV3 (2026-12-15)
+- MAC-001 et TRA-001 en `revue` : attendent les avis architecte (J1-C1-A2 lancée) et eco-fiscalite (ajouté à FIS7). Puis passage en `validee` par le manager.
+- dev-moteur C1-4 : inscrire les seuils bas de TRA-001 à 0,9 et 1,8 SMIC (contrôle R2, n_bas = 33,4 %) dans la PR de C1-4, une seule régénération des références de déterminisme.
+- data-engineer : NOTE de B10 → message OK citant l'addendum ; filtre des champs d'étude (params.json reviendra à l'état d'avant pour question_etude).
+- verificateur-sources : 4 sources de doctrine M2 (keynes, lucas-sargent, crepon-desplatz, eurostat-sec-2010), `plf-2024-evaluations-prealables`, `plf-2025-evaluations-prealables`, Friedman 1957. Tant que non vérifiées : ni « monde choisi » ni classement d'école (R-M2) montrés aux joueurs extérieurs.
+- eco-travail et eco-macro : seuil bas de TRA-001 sous le SMIC (lecture de R2 et R3).
+- **Humain** : RDT-IR-G2 (variation de tous les taux) non évaluable ; l'ouvrir relève de l'humain. Ne le poser que si eco-fiscalite recommande G2.
+- directeur-jeu : place d'E11 et E12 dans la liste de coupe (proposition `e9, e8, e12, e11, e5`) ; écarts 16 à 20 de `docs/evenements/demo.md` §8 ; phrase de la lettre de démission de la ministre (N11) ; format des notes du panel.
+- narrative-designer (lot suivant) : marqueur `affaire_ouverte`, 7 fragments de secteur d'E2, libellés des deux leviers d'E10, titre d'E4 K3 selon `forme`, textes d'E11, d'E12 et des voix `voix.entree_en_vigueur` ; `ministre_genre` à passer par l'entité `ministre` ; aucune réplique pour un texte rejeté.
+- game-designer-systemes (avant le 18 janvier) : contrepartie d'E9 (piste 2, `jeu.evenements.engagement.reduction_ralliement`) et révision de l'hypothèse en mars au prix du mois.
+- dev-moteur EV-M1 (4 janvier) : B22 faits datés, `exige_perimetre`, 4 options au plus, deux paquets ; fait `levier.expose` ; B18 fait n° 10 `mesure.entree_en_vigueur`. EV-M4 : B16, B19, B21. B20 attend J1-C3. B23 en phase D.
+- devops (EV-S) : `docs/evenements/evenement.schema.json` (3 formes) vers `schemas/` ; contrôles 10 à 14 du §14 ; `voix/` exclu du constructeur ; remplacer le script provisoire de designer-evenements par `tools/check_evenements.py`.
+- architecte : schéma de `content/presse/journaux.yaml` et `presse_une.yaml` ; argument `personnage_genre` (N11) ; voix G6, fait n° 10, `points_signe` (posés dans J1-C1-A2).
+- dev-ux : légende de la bulle G6 (`parti`/`acteur`), choix du journal et de la variante (`presse_une.yaml`), `moment.hemicycle.titre.*`, crochet de rejeu (`parametre`, `quart`, `fin`).
+- dev-interface : 4 formes de seuil (`sens`, signe, `seuil` en valeur absolue) ; identifiants des rendez-vous à aligner sur l'agenda du moteur.
+- conformite : homonymies des 6 journaux (doute sur « Sillon Vert »), noms N10, ministre et successeurs, « Debout le Pays ».
+- neutralite (lot avant la démo v0) : N10 et N11 (équilibre global 89/89, noms de journaux, chapôs « 49.3 » et mise en cause, accusations génériques de la ligne de crise), E11, E12, voix G6, secteurs d'E2, faits datés, points du panel.
+
 ### Suites du passage 0 du panel (J1-PJ0, `playtest/panel/2026-12-15-passage-0.md`)
 - Décision du manager : la démo v0 suit le **parcours B** (§13.7 bis) ; relayé à dev-interface (B4b) et ux-designer (UX4).
 - Panel suivant : sur la démo v0 du 23 décembre (et non le 22), puis chaque semaine.
