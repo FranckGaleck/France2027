@@ -143,3 +143,5 @@
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-C1-R3", "agent": "econometre", "version": "1", "modele": "opus", "domaine": "validation", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-Q2d", "agent": "qa", "version": "1", "modele": "opus", "domaine": "qualite", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-PJ0", "agent": "panel-joueurs", "version": "1", "modele": "opus", "domaine": "playtest", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-N11", "agent": "narrative-designer", "version": "2", "modele": "sonnet", "domaine": "narration", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-C1-V1", "agent": "econometre", "version": "1", "modele": "opus", "domaine": "validation", "essais": 1, "verdict": "approuve"}
