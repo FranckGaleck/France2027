@@ -29,6 +29,16 @@ Besoins entre agents à créer en tâches. Cocher en supprimant la ligne une foi
 - narrative-designer : textes des biais `benefices_fixes` et `emissions_fixes` (deux faces ; dire que l'effet sur les émissions n'est pas calculé) ; bandeau de D2 (R-P3) ; fragments de K1 symétriques (R-P4 : déclenchement par la seule prime, aucune mesure désignée, décrue rapportée comme la montée).
 - game-designer-equilibrage : robots, vérifier que « déficit » ne domine pas sur 12 mois ; si oui, corriger par l'information, les objectifs ou le seuil de K1, jamais par les β.
 
+### Suites de J1-DX1 (2026-12-16) — fin du mois 12 intégrée
+- Décision du manager : journal de la « une » = `journaux[rang mod 6]` (commentaire de `presse_une.yaml`, blocs alternés) ; ux-designer aligne `docs/ux/j1-moments.md` §5.6.
+- dev-interface (lot suivant) : brancher `<Revelation>`, `<EcranFin>` (remplace `data-testid="fin"` de `JeuApp.tsx`), `unesNouvelles` + `<MomentUne>` après chaque avance, `<BulleGuide>` à la place de `jeu/ecrans/Bulle.tsx` ; état « plus tard » distinct de « vue » dans `Jeu` ; identifiants DOM stables des cibles des bulles ; réglage « moins d'animations » ; ranger `RevelationA7` et `FaitPublic` (`fin/types-attendus.ts`) dans `vue-a-venir.ts` ou le pont.
+- dev-moteur (A7, EV-M) : `revelation.parametres_determinants` et `erreurs_de_prevision` avec champs D9 ; `publications.depuis_lancement` ; `VueJoueur.faits` ; trait de la ministre ; `personnage` sur `carte.choix` ; `ecole` du monde ; D6 (temps 3 « pari d'avril »).
+- narrative-designer : fragments `fin_carte.yaml` (table §5.1 provisoire dans `web/src/fin/carte/faits.ts`) ; `textes.rejeu.aide.exemple` ; seuils des accroches de variation.
+- directeur-artistique : polices embarquées de la carte de fin.
+- devops : variables de build `VITE_F2027_ADRESSE_STEAM`, `VITE_F2027_DOMAINE`, `VITE_F2027_STUDIO` (https seulement) ; WebKit en CI pour `fin.spec.ts` ; contrôle « pas de repli de levier dans une construction publique ».
+- dev-perf : mesurer la vrille de la « une » et la chute du triangle sur les téléphones de référence (60 i/s mesurés en Chromium émulé, sans ralentissement du processeur).
+- Humain : nom du studio et domaine à fournir le moment venu (variables de build, aucun lien avec ses comptes).
+
 ### Point de départ de C1-4 (2026-12-16) — décisions du manager
 - FIN-001 `brouillon` : C1-4 code `EntreesFinances` avec un fournisseur « FIN-001 non branché » (taux apparents de départ, dépenses et transferts sur le sentier de référence). I5, I6, IS et effets macro des leviers fiscaux non testés tant que FIN-001 n'est pas `validee`. Confirmation demandée à eco-macro et eco-fiscalite.
 - **Tâche à proposer à l'humain** : FIN-001 et FIS-006 vers `validee` (eco-fiscalite : `domaine_validite` de β_d, exposer T^D2 et S^D3 ; econometre et verificateur-sources : lecture de Baldacci-Kumar p. 17 ; revues eco-travail et eco-macro pour FIS-006 ; relevés humains non bloquants selon SOURCES-FERMEES).
