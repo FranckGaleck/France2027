@@ -455,3 +455,174 @@ hypothese:
   centrale: null
   haute: null
   attente: null
+date:
+  trimestre:
+    t1: null
+    t2: null
+    t3: null
+    t4: null
+  trimestre_court:
+    t1: null
+    t2: null
+    t3: null
+    t4: null
+variable_publiee:
+  pib:
+    croissance_trimestrielle: null
+    croissance_annuelle: null
+  chomage:
+    taux: null
+  prix:
+    inflation: null
+  apu:
+    solde_part_pib: null
+    dette_part_pib: null
+  taux:
+    prime_de_risque: null
+revelation:
+  titre: null
+  titre_court: null
+  region_rejeu: null
+  rejouer_ce_monde: null
+  autre_monde: null
+  passer: null
+  passer_court: null
+  aide_plus: null
+  aide_moins: null
+  continuer: null
+  vers_fin: null
+  montrer: null
+  temps1:
+    titre: null
+    ecart: null
+    points: null
+    sans_points: null
+    attente: null
+    valeur: null
+    conseillers: null
+    conseillers_mediane: null
+    quart: null
+    suivant: null
+    methode: null
+    avis: null
+    legende:
+      avis: null
+      mediane: null
+      fourchette: null
+      valeur: null
+  temps2:
+    titre: null
+    colonne_prevision: null
+    colonne_prevu: null
+    colonne_publie: null
+    colonne_position: null
+    prevision: null
+    prevision_datee: null
+    prevu: null
+    lien: null
+    autres: null
+    autres_aide: null
+  graine: null
+  limite_lien: null
+  limite: null
+fin_demo:
+  titre_mois_12: null
+  titre_defaite: null
+  resume_mois_12: null
+  resume_defaite: null
+  rejouer_ce_monde: null
+  rejouer_ce_monde_detail: null
+  autre_monde: null
+  autre_monde_detail: null
+  voir_carte: null
+  relire_bilan: null
+  code_libelle: null
+  code_detail: null
+  code_copier: null
+  code_copie: null
+  sauvegarde_titre: null
+  sauvegarde_bouton: null
+  steam_titre: null
+  steam_texte: null
+  steam_bouton: null
+  steam_note: null
+  mentions: null
+  methode: null
+  copie_impossible: null
+  carte:
+    titre: null
+    format: null
+    carre: null
+    vertical: null
+    preparation: null
+    echec: null
+    telecharger: null
+    copier_image: null
+    partager: null
+    copier_texte: null
+    copier_description: null
+    telecharge: null
+    image_copiee: null
+    texte_copie: null
+    description_copiee: null
+    rien_envoye: null
+    lien_titre: null
+    lien_intro: null
+    lien_joindre: null
+    lien_contenu: null
+    lien_contenu_code: null
+    lien_copier: null
+    lien_copie: null
+    texte_a_coller: null
+    texte_a_coller_code: null
+  image:
+    contexte_mois_12: null
+    contexte_defaite: null
+    tete_bilan: null
+    non_publie: null
+    variation: null
+    rejouer: null
+    rejouer_code: null
+    mention: null
+    aucun_autre: null
+    avant_budget: null
+  indicateur:
+    croissance: null
+    croissance_unite: null
+    chomage: null
+    inflation: null
+    dette: null
+    dette_unite: null
+    pourcent: null
+  alt:
+    debut: null
+    debut_defaite: null
+    accroche: null
+    bilan: null
+    indicateur: null
+    indicateur_non_publie: null
+    plus: null
+    moins: null
+    sans_variation: null
+    evenements: null
+    evenement: null
+    code: null
+    mention: null
+    libelle_croissance: null
+    libelle_chomage: null
+    libelle_inflation: null
+    libelle_dette: null
+    unite_dette: null
+guide:
+  region: null
+  compris: null
+  plus_tard: null
+spectacle:
+  passer: null
+  passer_les_deux: null
+  continuer: null
+  revoir: null
+  revoir_aide: null
+  une:
+    titre: null
+    resume: null
