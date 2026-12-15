@@ -215,6 +215,22 @@ complets sont dans `rapport_calage.md`, section « Ensemble des graines 1 à 30 
    `Resultat.postes_complement` (§ 10) ; `population.ensemble` et la section « Ensemble des graines 1 à 30 »
    du rapport (livrable de la passe). Graine de construction 1 et plan de sondage inchangés.
 
+## Correction C-B10-b (J1-B10b) : codée, désactivée
+
+Marges 7 et 8 : foyers par tranche de quotient R / N du tableau DGFiP du taux marginal
+(`validation/donnees/taux_marginal_<millésime>.json`), tolérances 2 % (tranches 0, 11 et 30 %) et 5 % (41 et 45 %),
+selon `validation/preenregistrement/B10-sommet-ir.md` (§ 4) et la décision de l'humain du 2026-12-14. Non-résidents
+retirés au prorata, comme pour la marge 3. La tranche dépend de R = RFR − complément, donc du partage du complément,
+qui est résolu avec les poids calés. `construire` répète donc calage et partage jusqu'à un point fixe, ou jusqu'à un
+cycle d'un foyer au bord d'un seuil ; les écarts sont recontrôlés sur le classement final. Interrupteur :
+`plan.marges_tranches_quotient` dans `structure_a_priori.yaml`, à `false` : `menages.json` est inchangé au bit près.
+
+Verdict de la passe unique (`validation/diagnostics/B10b-correction-c-b10-b-2026-12-15.md`) : les marges sont tenues,
+mais les contrôles hors impôt C4 (parts du dernier centième 1,48 pour 1,73 publié) et C3 (dixièmes 8 et 9) échouent.
+IR-REC passe au vert (95,337 Md€), sans valeur de validation. RDT-IR-T5 reste en échec (69 M€ pour 99 à 189 M€) et
+IR-2020 n'est pas évaluable. Aucun taux du barème ne s'ouvre. L'adoption dans la reconstruction groupée relève de
+l'humain et du manager.
+
 ## Segments (J1-B0)
 
 Colonne `segment` de `menages.json` : 30 regroupements lisibles de foyers (spec 30, « Segments de
