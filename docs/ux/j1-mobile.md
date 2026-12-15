@@ -191,8 +191,15 @@ pris en charge (ADR 0007, point 4.2), sans le chemin « jouer ici ».
 
 ### 6.2 Contenu, dans l'ordre
 
-1. **Nom du jeu et promesse** en une phrase (à écrire par `narrative-designer` et `marketing` : « Gouvernez la
-   France pendant un an. Le monde est caché, chaque chiffre a sa source. »).
+0. **« Reprendre votre partie (⟨mois⟩) »**, en tête et en action principale, **si une sauvegarde existe dans ce
+   navigateur** (révision J1-UX4, passage 0 du panel) ; le reste de l'accueil suit, inchangé. Le mois est lu dans
+   la sauvegarde.
+1. **Nom du jeu et promesse** en une phrase (`accueil_mobile.promesse`, J1-N10 : « Gouvernez la France pendant un
+   an. Le monde est caché ; chaque chiffre dit d'où il vient : source publique ou hypothèse du jeu. »), puis
+   **ce que vous ferez**, en trois lignes courtes et concrètes (proposition J1-UX4, fragment
+   `accueil_mobile.deroule` à écrire par `narrative-designer` et `marketing`) : « Choisissez votre famille
+   politique. · Déposez votre premier texte en juillet ; vos 30 conseillers prévoient, le Parlement vote. · En mai,
+   découvrez ce que le monde cachait. »
 2. **Aperçu de deux cartes de fin**, étiquetées « Exemples tirés de deux parties de démonstration ». Ce sont de
    **vraies** cartes, images statiques du build, produites par le module de la carte à partir de deux parties
    jouées par des robots **sur la même graine, avec des mesures de sens opposés**. Pas de valeurs inventées ;
@@ -204,10 +211,31 @@ pris en charge (ADR 0007, point 4.2), sans le chemin « jouer ici ».
 4. **Sur une plateforme au verdict « tient »** : « Jouer sur ce téléphone », de même poids visuel, avec une ligne
    qui dit ce qui change (« budget en préréglages, carte en liste »). Sinon : lien discret « Essayer quand même »,
    avec la ligne « L'affichage n'est pas adapté à ce téléphone ».
-5. **Ce qu'il faut pour jouer** : « Sur ordinateur : un navigateur récent (Chrome, Edge, Firefox, Safari).
-   Environ 2 heures pour l'année, sauvegarde automatique. »
+5. **Ce qu'il faut pour jouer**, la sauvegarde d'abord (révision J1-UX4) : « Sauvegarde automatique : reprenez
+   quand vous voulez, dans le navigateur où vous jouez. Une année de jeu en plusieurs séances, environ 2 heures en
+   tout. Sur ordinateur : un navigateur récent (Chrome, Edge, Firefox, Safari). » La durée reste écrite : la
+   cacher serait tromper ; elle vient après la reprise et parle de séances.
 6. Lien vers la page Méthode et mentions (« jeu de simulation, partis et personnages fictifs »).
 7. Bloc A8 (Steam) seulement si la page existe, en bas, discret (`j1-diffusion-perimetre.md`, A8).
+
+### 6.2 bis Correction du passage 0 (J1-UX4)
+
+Constat du panel (`playtest/panel/2026-12-15-passage-0.md` §4.1, friction 10) : le profil venu de TikTok décroche
+vers 0:30, sur « environ 2 heures » et sur l'envoi du lien vers l'ordinateur en action principale (« deux heures,
+et pas maintenant »). Corrections proposées, maquette 28 refaite :
+
+| Friction | Correction | Qui écrit |
+| --- | --- | --- |
+| Promesse abstraite | Promesse de J1-N10, puis « ce que vous ferez » en trois lignes de faits du jeu | `narrative-designer`, `marketing` (`accueil_mobile.deroule`) |
+| « Environ 2 heures » lu comme une séance de deux heures | Sauvegarde et reprise d'abord ; « en plusieurs séances » ; durée totale ensuite, jamais retirée | `narrative-designer` (`accueil_mobile.prerequis`) |
+| Envoi vers l'ordinateur ressenti comme « pas maintenant » | Libellé tourné vers le joueur : « Garder le lien pour plus tard », aide « Ouvrez-le sur ordinateur quand vous avez un moment » ; même partage natif, aucune adresse collectée. Sur une plateforme « tient », « Jouer sur ce téléphone » garde le même poids | `narrative-designer` (`accueil_mobile.envoyer`, `.envoyer_aide`) |
+| Pas de « Reprendre » | « Reprendre votre partie » en tête quand une sauvegarde existe (écran titre de la maquette 01 sur ordinateur) | `dev-interface` |
+| Rien à voir avant de partir | Les deux cartes d'exemple restent, juste sous la promesse, agrandies au toucher | — |
+
+Limite dite : la sauvegarde reste dans le navigateur où l'on joue ; le lien envoyé n'emporte pas une partie
+commencée sur le téléphone. La ligne de la sauvegarde le dit (« dans le navigateur où vous jouez »).
+Mesure : `lien_ouvert` (`envoyer_lien_ordinateur`, `essayer_quand_meme`) et le temps passé sur `accueil_mobile`,
+à comparer au passage suivant du panel puis aux testeurs humains.
 
 ### 6.3 Arrivée par un lien de défi
 

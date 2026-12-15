@@ -690,7 +690,7 @@ seule voix par carte, tirée au poids, peut aligner trois outrances du même cô
    **À arbitrer** par `directeur-jeu`, avec l'avis de `neutralite` (les simplifications viennent de ses revues) ;
    proposition : déplié la première fois qu'un type de carte paraît dans la partie, replié ensuite.
 6. **Mention « mise en scène »** des voix (« Les réactions citées sont une mise en scène : elles ne changent aucun
-   chiffre ») : une seule fois par partie en entier, à la première carte qui porte des voix, puis en une ligne
+   chiffre ») : en entier à la première carte de chaque type qui porte des voix (passage 0 du panel), puis en une ligne
    courte « Voix mises en scène, sans effet ▸ ». Même proposition, même arbitrage.
 
 - **Au choix** (A5 de `retours-par-decision.md`) : la carte choisie se soulève, les autres s'estompent ; paiement
@@ -899,9 +899,9 @@ Autres agents.
 
 | Qui | Besoin |
 | --- | --- |
-| `neutralite` | Ordre des familles au lancement (ordre du fichier, ou alphabétique comme le propose J1-GX1) ; relecture des formes de la pastille « Cap » et de la ligne « sans rien changer : environ ⟨n⟩ mondes sur ⟨N⟩ » |
-| `narrative-designer` | Deux lignes de la ministre en juin (par trait, sans le mot du trait) ; libellés du brouillon (« Préparer pour juillet », « Ne rien préparer », « prix si le texte est déposé en juillet… ») ; dialogue du budget non déposé ; textes des bulles (questions et aides du script, une phrase chacune) ; formes de la pastille et du panneau du cap |
+| `neutralite` | Ordre des familles au lancement (ordre du fichier, ou alphabétique comme le propose J1-GX1) ; relecture des formes de la pastille « Cap » et de la ligne « sans rien changer : environ ⟨n⟩ mondes sur ⟨N⟩ » ; paires de voix (G6) sur l'ensemble du corpus et des unes ; phrase d'exemple de « mêmes chocs » ; décision sur le repli des simplifications (avec `directeur-jeu`) |
+| `narrative-designer` | Deux lignes de la ministre en juin (par trait, sans le mot du trait) ; libellés du brouillon (« Préparer pour juillet », « Ne rien préparer », « prix si le texte est déposé en juillet… ») ; dialogue du budget non déposé ; textes des bulles (questions et aides du script, une phrase chacune) ; formes de la pastille et du panneau du cap ; **voix d'événement en une ligne, 100 caractères au plus par voix**, en paires ; résumé d'une ligne de chaque simplification (`evenements.<id>.simplification_courte`) ; ligne repliée « Voix mises en scène, sans effet » ; libellés des marqueurs dans « Ce qui est en jeu » ; phrase d'exemple de « mêmes chocs » (`textes.rejeu.aide.exemple`) ; accueil mobile : `accueil_mobile.deroule` (trois lignes), `.prerequis` réordonné (sauvegarde d'abord), `.envoyer` (« Garder le lien pour plus tard ») et `.envoyer_aide`, avec `marketing` |
 | `game-designer-equilibrage` | Valeur de calage « sans rien changer : environ ⟨n⟩ mondes sur ⟨N⟩ » par objectif, dans `params/jeu/` ; borne basse de P7c |
-| `directeur-artistique` | Portrait de la ministre (et de sa successeure ou son successeur) ; forme de la bulle du guide et de la pastille « Cap » dans le thème |
+| `directeur-artistique` | Portrait de la ministre (et de sa successeure ou son successeur) ; forme de la bulle du guide et de la pastille « Cap » dans le thème ; pastille d'attribution des voix (une seule teinte pour tous) ; icône de marqueur à échéance (forme, sans couleur d'état) ; chute de la vraie valeur parmi les 30 points (triangle distinct des points, lisible en noir et blanc) |
 | `dev-perf` | Mesure du temps jusqu'à la 5e prévision depuis l'écran titre (A7, point 7, condition 4) |
 

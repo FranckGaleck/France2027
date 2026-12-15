@@ -10,7 +10,7 @@
 <div class="axe" aria-hidden="true"><span class="bd" style="left:40%;width:30%"></span><span class="md" style="left:55%"></span><span class="reel" style="left:30%"></span></div>
 <div class="ligne"><span></span><span class="bouton">Pourquoi ?</span></div></div>
 <div class="tuile-m"><div class="ligne"><b>Chômage</b><span class="etat provisoire">estimation provisoire</span></div><div class="v">7,5 %</div><div class="petit">bande 7,3 à 7,8</div></div>
-<div class="tuile-m"><div class="ligne"><b>Solde public 2027</b><span class="etat prevu">prévu</span></div><div class="v">−5,1 pts de PIB</div><div class="petit">bande −5,4 à −4,8</div></div>
+<div class="tuile-m"><div class="ligne"><b>Solde public 2027</b><span class="etat prevu">prévu</span></div><div class="v">−5,1 % du PIB</div><div class="petit">bande −5,4 à −4,8 % du PIB</div></div>
 <div class="carte-m petit"><b>Carnet</b> · Pourquoi la croissance est-elle hors de la bande ? <span class="secondaire">(toucher pour ouvrir)</span></div>
 </div><div class="bas"><div class="suivant">Mois suivant</div><nav><span class="actif">Mois</span><span class="">À décider<span class="pastille">2</span></span><span class="">Pays</span><span class="">Journal</span></nav></div></div></div><div class="col-tel"><div class="titre-tel">b. « À décider » : budget en préréglages</div><div class="tel"><div class="haut"><b>Octobre 2027</b><span class="res"><span title="Capital politique">CP 34</span><span title="Capacité">Cap. 9/14</span><span title="Ordre du jour">OdJ 2</span></span></div><div class="contenu">
 <div class="carte-m"><h2>Budget 2028 · préréglages <span class="repere">1</span></h2>
@@ -22,8 +22,9 @@
 <label>☐ Emploi public : +10 000</label><label>☐ Emploi public : −10 000</label>
 </div>
 <p class="petit" style="margin-top:6px">CSG +0,5 : <span class="chiffre">+5,2 Md€</span> en année pleine <span class="etat mecanique">effet mécanique, avant comportements</span></p>
+<p class="petit">Effet mécanique : ce que la mesure rapporte si personne ne change de comportement. La prévision du bandeau ajoute les réactions des ménages et des entreprises, pour tout le budget. <span class="repere">9</span></p>
 <p class="petit secondaire">Régler les leviers un à un : sur ordinateur.</p></div>
-<div class="cout" style="font-size:13px"><span class="terme"><b>Solde public 2028</b> <span class="chiffre">+1,4 Md€ (bande −0,2 à +3,0)</span> <span class="etat prevu">prévu</span></span>
+<div class="cout" style="font-size:13px"><span class="terme"><b>Effet du budget sur le solde 2028</b> <span class="chiffre">+1,4 Md€ (bande −0,2 à +3,0 Md€)</span> <span class="etat prevu">prévu</span></span>
 <span class="terme"><b>Capital politique</b> 14</span><span class="terme"><b>Capacité</b> 3 blocs</span><span class="terme attente">⋯ prévision : 30 sur 30</span></div>
 <div class="gros principal">Déposer le budget</div>
 </div><div class="bas"><div class="suivant inactif" aria-disabled="true">Mois suivant</div><div class="raison">Une décision attend : le budget 2028</div><nav><span class="">Mois</span><span class="actif">À décider<span class="pastille">2</span></span><span class="">Pays</span><span class="">Journal</span></nav></div></div></div><div class="col-tel"><div class="titre-tel">c. « À décider » : vote ou 49.3</div><div class="tel"><div class="haut"><b>Décembre 2027</b><span class="res"><span title="Capital politique">CP 34</span><span title="Capacité">Cap. 9/14</span><span title="Ordre du jour">OdJ 2</span></span></div><div class="contenu">
@@ -81,6 +82,6 @@
 </div></div></div></div>
 <div class="notes"><b>Repères</b><ol>
 <li>Préréglages générés à partir de la liste des leviers exposés (params/jeu/), deux par levier, même amplitude dans les deux sens, dans l'ordre de la liste ; libellés descriptifs. Effet mécanique avec son étiquette, prévision avec sa bande dans le bandeau.</li><li>Barre du haut compacte (valeurs seules, détail au toucher) ; « Mois suivant » fixe en bas, désactivé avec sa raison écrite quand une décision attend ; 4 onglets ; cibles de 44 px.</li><li>Bande toujours écrite en texte sous la valeur, même quand le petit axe ne tient pas.</li><li>Parlement : barre de sièges et décompte écrit avec sa bande ; tableau des voix au toucher (équivalent texte, L2).</li><li>Carte en liste : pastille de classe (avec motif si le mode « Motifs » est actif, palette.md §7), valeur écrite, état, phrase de non-significativité ; carte hexagonale réservée à l'ordinateur. Le rang du mois (5 sur 12) est dans l'onglet « Mois ».</li><li>Bilan : une carte par indicateur, projection à 3 ans avec bande ; projection à 10 ans calculée à la demande seulement (ADR 0010, point 1.5).</li><li>Fin : « Partager… » ouvre la feuille du système avec l'image et le texte (navigator.share avec fichier) ; « Rejouer » reste au-dessus.</li><li>Niveau M1 : J1b, sur chaque plateforme au verdict « tient » de J1-DIF-PERF (1er février) ; même build, profil mobile, K = 2 (ADR 0010, point 1).</li>
-</ol></div>
+<li>Révision J1-UX4 (passage 0 du panel) : une phrase relie l'effet mécanique et la prévision quand les deux sont dans le même bloc. Unités : le niveau du solde public est toujours en « % du PIB » (jamais « pts de PIB ») ; l'effet d'une mesure ou du budget est en Md€, sous le libellé « effet … sur le solde » ; l'unité est écrite à chaque valeur et à chaque bande. Règle à reporter dans j1-chiffres.md.</li></ol></div>
 </body>
 </html>

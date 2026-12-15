@@ -129,6 +129,12 @@ forme, même couleur, même texte au-dessus et au-dessous, quel que soit l'indic
 - Français : virgule décimale, espace fine insécable pour les milliers (`1 250`), signe moins U+2212.
 - Unité toujours écrite : `%`, `point(s)`, `points de PIB`, `Md€`, `€/an`, `milliers`. « Point » pour une
   différence de taux, « % » pour une variation relative.
+- **Solde public : une unité par grandeur** (révision J1-UX4, passage 0 du panel, qui a relevé % du PIB, Md€ et
+  « pts de PIB » pour « le solde ») : le **niveau** du solde ou de la dette s'écrit en « % du PIB » ; sa
+  **variation** en « point(s) de PIB » ; l'**effet** d'une mesure ou d'un texte en « Md€ », sous le libellé
+  « effet … sur le solde ». L'unité est écrite à la valeur et à chaque borne de la bande. Quand un effet mécanique et
+  une prévision sont dans le même bloc, une phrase les relie (« Effet mécanique : ce que la mesure rapporte si
+  personne ne change de comportement. La prévision ajoute les réactions des ménages et des entreprises. »).
 - Dates en clair : « 3e trimestre 2027 », « juillet 2027 » ; jamais « T3 » seul dans le jeu (permis dans les
   notes de maquette).
 - Chiffres en police à chasse fixe et chiffres tabulaires (`TYPOGRAPHIE.familleChiffres`) dans les tableaux.
