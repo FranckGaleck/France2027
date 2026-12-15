@@ -150,3 +150,4 @@
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-C1-3c", "agent": "data-engineer", "version": "1", "modele": "opus", "domaine": "donnees", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-C1-FIS7", "agent": "eco-fiscalite", "version": "1", "modele": "opus", "domaine": "fiscalite", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-15", "jalon": 1, "tache": "J1-C1-A2", "agent": "architecte", "version": "1", "modele": "opus", "domaine": "architecture", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-16", "jalon": 1, "tache": "J1-B4b", "agent": "dev-interface", "version": "2", "modele": "opus", "domaine": "interface", "essais": 1, "verdict": "approuve"}
