@@ -92,3 +92,41 @@ decisions:
     par: humain (sur recommandation du manager et de data-scientist)
     le: '2026-12-15'
     reference: validation/diagnostics/B10b-correction-c-b10-b-2026-12-15.md
+  - episode: RDT-IS
+    jalon: 1
+    decision: >-
+      RDT-IS déclaré non comparable et passé en `non_evaluable` (addendum A3 de
+      validation/specifications/rendement-d-un-point.md) : la référence est un coût de caisse 2022 sur une base
+      prévue en 2021 avec un contrefactuel non publié ; référence, transport, marge et fourchette restent écrits
+      et gelés. Il redevient évaluable par décision écrite avant calcul quand le RESF du PLF 2022 ou un chiffrage
+      officiel d'un point sera disponible. Selon l'ADR 0006 point 40, le levier IS n'est pas fermé pour autant :
+      sa valeur vient d'une assiette officielle vérifiée et ne contredit aucun chiffrage publié d'un point ;
+      « Pourquoi ce chiffre ? » l'explique, IS-2018-2022 reste le contrôle indépendant. Un contrôle
+      `non_evaluable` ne fait plus échouer la CI : il impose un biais affiché « non chiffré » (§ 5 relu avec le
+      point 40, mis en œuvre par devops dans check_exposition).
+    par: manager
+    le: '2026-12-15'
+    reference: validation/specifications/rendement-d-un-point.md (addendum A3)
+  - episode: EXPOSITION-A1
+    jalon: 1
+    decision: >-
+      Amendement A1 du protocole d'exposition (validation/preenregistrement/C1-exposition-leviers.md) accepté :
+      une élasticité non vérifiée donne un biais affiché « non chiffré » dans les deux sens ; un levier n'est
+      fermé que si l'effet total est faux d'un facteur 1,5 ou plus après correction du sommet (seuil provisoire,
+      relu par neutralite dans sa revue par lot). `impot_fortune` passe de `ferme_biais` à `ferme`, motif
+      « pas de fiche ».
+    par: manager
+    le: '2026-12-15'
+    reference: validation/preenregistrement/C1-exposition-leviers.md (A1) ; docs/adr/0006-reorientation-produit.md (point 40)
+  - episode: SOURCES-FERMEES
+    jalon: 1
+    decision: >-
+      Décision de l'humain du 2026-12-15 : les relevés des sites fermés aux agents (docs/sources/releves-humains.md)
+      sont faits par l'humain avant le gel du 15 février ; aucune tâche ne bloque dessus. Règle du manager pour
+      le passage en `validee` : un paramètre légal dont le texte de loi est `a_verifier` (site fermé) mais dont la
+      valeur est lue dans une source secondaire `verifiee` (DGFiP, BOFiP, Urssaf, IPP, rapport parlementaire)
+      prend le statut `source` en citant cette source secondaire ; la note garde le relevé humain à faire. Un
+      relevé humain contraire rouvre la fiche.
+    par: humain (relevés) et manager (règle de statut)
+    le: '2026-12-15'
+    reference: docs/sources/releves-humains.md
