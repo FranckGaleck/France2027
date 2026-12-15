@@ -1,0 +1,54 @@
+# Définitions des fragments de crises (K1) (ADR 0008, point 3.1 : sans texte).
+# Auteur : narrative-designer (version du prompt 2), tâche J1-N10, 2026-12-15. Textes : content/i18n/fr/textes/crises.yaml.
+# Champs ajoutés à l'ADR 0008, à confirmer par dev-moteur : `rang` (position du paragraphe : un fragment tiré par rang, parmi les
+# compatibles, au poids), `constantes` (entité fixe du fragment, fournie en emplacement avec son genre et son id : le nom reste
+# remplaçable), `registre`, `camp` et `nuance` (métadonnées de la revue d'équilibre : docs/narration/equilibre-j1.md ; sans effet moteur).
+# Conditions : variable -> liste de valeurs admises ; toutes les variables nommées doivent correspondre.
+# Variables à ajouter aux contextes (demandes à designer-evenements) : e6.famille, e8.previsions_k1, e9.demande_a, e9.demande_b,
+# e9.levier_decret, e9.partie_a, e9.partie_b ; emplacements e1.solde_prevu_bas/haut, e7/e8.bande_basse/haute ; type points_signe.
+format: france2027.fragments
+version_format: 1
+domaine: crises
+statut: proposition
+valide_par: null
+occasions:
+  crise.k1.corps:
+    variables: {sens: [hausse, baisse], terme_dominant: [dette, deficit, instabilite]}
+    emplacements: {prime: points, seuil: points, variation: points_signe, part_dette: points_signe, part_deficit: points_signe, part_instabilite: points_signe, sens: sens, terme_dominant: variable}
+fragments:
+  - id: k1.constat.a
+    occasion: crise.k1.corps
+    rang: 1
+    conditions: {sens: [hausse, baisse]}
+    emplacements: {prime: points, sens: variable, seuil: points, terme_dominant: variable, variation: points_signe}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: k1.constat.b
+    occasion: crise.k1.corps
+    rang: 1
+    conditions: {sens: [hausse, baisse]}
+    emplacements: {prime: points, sens: variable, seuil: points, terme_dominant: variable, variation: points_signe}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: k1.contributions
+    occasion: crise.k1.corps
+    rang: 2
+    conditions: {sens: [hausse, baisse]}
+    emplacements: {part_deficit: points_signe, part_dette: points_signe, part_instabilite: points_signe}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: k1.regle
+    occasion: crise.k1.corps
+    rang: 3
+    conditions: {sens: [hausse, baisse]}
+    emplacements: {sens: variable, seuil: points}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null

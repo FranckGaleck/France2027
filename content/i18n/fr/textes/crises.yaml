@@ -1,0 +1,11 @@
+# Textes fr des fragments de crises (K1) (ADR 0008, point 3 ; clé complète : textes.crises.<id>).
+# Auteur : narrative-designer (version du prompt 2), tâche J1-N10, 2026-12-15. Statut : proposition, à relire par neutralite (par lot).
+# Définitions (conditions, rangs, poids, emplacements typés) : content/textes/crises.yaml.
+# Aucun chiffre écrit à la main : tout nombre est un emplacement. Aucune personne réelle ; partis de content/i18n/fr/entites.yaml.
+# Un nom d'entité ne commence jamais une phrase (forme `defini` en minuscule) ; aucun verbe n'est accordé à une entité au pluriel.
+k1:
+  constat:
+    a: "La prime de risque est à {prime}, {sens, select, hausse {au-dessus} baisse {au-dessous} other {au niveau}} du seuil de {seuil}. Elle a varié de {variation} depuis le dernier relevé. Le terme qui pèse le plus dans cette variation est {terme_dominant, select, dette {le niveau de la dette} deficit {le déficit} instabilite {l'instabilité politique} other {un autre terme}}."
+    b: "Relevé de la prime de risque : {prime}, {sens, select, hausse {au-dessus} baisse {au-dessous} other {au niveau}} du seuil de {seuil}, soit {variation} depuis le dernier relevé. {terme_dominant, select, dette {Le niveau de la dette} deficit {Le déficit} instabilite {L'instabilité politique} other {Un autre terme}} est le terme qui pèse le plus dans cette variation."
+  contributions: "Contributions à la prime depuis le départ : dette, {part_dette} ; déficit, {part_deficit} ; instabilité politique, {part_instabilite}. Chacune peut aller dans un sens ou dans l'autre."
+  regle: "La crise de financement {sens, select, hausse {s'ouvre quand la prime dépasse} baisse {se termine quand la prime repasse sous} other {suit}} le seuil de {seuil}. Le seuil porte sur la seule prime de risque : il ne dépend ni de la nature des mesures adoptées, ni du camp qui gouverne."

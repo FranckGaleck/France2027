@@ -1,0 +1,7 @@
+# Textes fr de la carte d2 (ADR 0008, point 6 ; clés evenements.d2.*).
+# Auteur : narrative-designer (version du prompt 2), tâche J1-N10, 2026-12-15. Statut : proposition, à relire par neutralite (par lot).
+bandeau:
+  reference: "Référence de ce chiffre : le point d'indice suit les prix (convention du jeu ; la loi ne l'indexe pas)."
+  ecart: "{sens, select, baisse {Économie de {montant}} hausse {Coût de {montant}} other {Aucun écart}} par rapport à cette référence."
+pourquoi:
+  reference: "La loi n'indexe pas le point d'indice de la fonction publique. Pour chiffrer une option, le jeu la compare à une référence où le point d'indice suit les prix : c'est une hypothèse de jeu, et elle fixe le sens de la lecture. Avec cette référence, un gel se lit comme une économie, une revalorisation inférieure aux prix comme une économie plus faible, une revalorisation au rythme des prix comme un effet nul, et une revalorisation supérieure aux prix comme un coût. Avec une référence sans indexation, la lecture serait différente : un gel ne rapporterait rien et toute revalorisation coûterait. Les deux conventions se défendent ; le jeu en retient une et la dit à chaque fois que le chiffre paraît."

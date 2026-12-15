@@ -1,0 +1,9 @@
+# Textes fr de la carte e2 (ADR 0008, point 6 ; clés evenements.e2.*).
+# Auteur : narrative-designer (version du prompt 2), tâche J1-N10, 2026-12-15. Statut : proposition, à relire par neutralite (par lot).
+titre: "Mise en cause de {ministre, forme, de}"
+forme_courte: "{ministre_genre, select, f {Ministre mise en cause} other {Ministre mis en cause}}"
+options:
+  soutenir: "Soutenir {ministre_genre, select, f {la ministre} other {le ministre}}"
+  remplacer: "Annoncer le remplacement {ministre_genre, select, f {de la ministre} other {du ministre}}"
+  enquete: "Demander une enquête interne et décider dans un mois"
+simplification: "Simplification de jeu : cette mise en cause ne change que votre capital politique. Aucune règle du jeu ne modélise un effet sur l'opinion ni sur l'économie. Le sujet est tiré dans une liste fermée de conduites, avec la même probabilité pour tous les gouvernements, quelle que soit leur politique. Les réactions citées sont une mise en scène : elles ne changent aucun chiffre."

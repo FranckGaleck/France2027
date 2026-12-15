@@ -1,0 +1,5 @@
+# Textes fr de la carte e3 (ADR 0008, point 6 ; clés evenements.e3.*).
+# Auteur : narrative-designer (version du prompt 2), tâche J1-N10, 2026-12-15. Statut : proposition, à relire par neutralite (par lot).
+titre: "Départ de {ministre, forme, de}"
+options:
+  nommer: "Nommer {successeur} au ministère des Comptes publics"

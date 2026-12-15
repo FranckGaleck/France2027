@@ -1,0 +1,1006 @@
+# Définitions des fragments de événements de la démo « Budget 2028 » (ADR 0008, point 3.1 : sans texte).
+# Auteur : narrative-designer (version du prompt 2), tâche J1-N10, 2026-12-15. Textes : content/i18n/fr/textes/evenements.yaml.
+# Champs ajoutés à l'ADR 0008, à confirmer par dev-moteur : `rang` (position du paragraphe : un fragment tiré par rang, parmi les
+# compatibles, au poids), `constantes` (entité fixe du fragment, fournie en emplacement avec son genre et son id : le nom reste
+# remplaçable), `registre`, `camp` et `nuance` (métadonnées de la revue d'équilibre : docs/narration/equilibre-j1.md ; sans effet moteur).
+# Conditions : variable -> liste de valeurs admises ; toutes les variables nommées doivent correspondre.
+# Variables à ajouter aux contextes (demandes à designer-evenements) : e6.famille, e8.previsions_k1, e9.demande_a, e9.demande_b,
+# e9.levier_decret, e9.partie_a, e9.partie_b ; emplacements e1.solde_prevu_bas/haut, e7/e8.bande_basse/haute ; type points_signe.
+format: france2027.fragments
+version_format: 1
+domaine: evenements
+statut: proposition
+valide_par: null
+occasions:
+  evenement.e1.corps:
+    variables: {comparaison: [presente, absente], sens_ecart: [hausse, baisse, stable]}
+    emplacements: {solde_prevu: taux, solde_prevu_bas: taux, solde_prevu_haut: taux, trajectoire: taux, ecart: points, sens_ecart: sens}
+  evenement.e2.corps:
+    variables: {sujet: [conflit_interets, usage_fonds_publics, declaration_patrimoine_incomplete, cumul_fonctions], trait: [prudente, volontariste]}
+    emplacements: {ministre: entite:personnage}
+  evenement.e2b.corps:
+    variables: {sujet: [conflit_interets, usage_fonds_publics, declaration_patrimoine_incomplete, cumul_fonctions], trait: [prudente, volontariste]}
+    emplacements: {ministre: entite:personnage}
+  evenement.e2c.corps:
+    variables: {issue: [sans_suite, reprise], sujet: [conflit_interets, usage_fonds_publics, declaration_patrimoine_incomplete, cumul_fonctions], trait: [prudente, volontariste]}
+    emplacements: {ministre: entite:personnage}
+  evenement.e3.corps:
+    variables: {cause: [hypothese, affaire], trait: [prudente, volontariste], hypothese: [basse, centrale, haute], recommandee_aurait_echoue: [oui, non]}
+    emplacements: {ministre: entite:personnage, successeur: entite:personnage, seuil_final: taux, valeur_publiee: taux, canal_dominant: entite:indicateur}
+  evenement.e4.corps:
+    variables: {}
+    emplacements: {leviers: entites:levier, rejet_prevu: entier, seuil: entier, segments: entites:segment, mois_effet: mois}
+  evenement.e4_k3.corps:
+    variables: {forme: [greve, blocages_manifestations]}
+    emplacements: {base: entite:base, leviers: entites:levier, rejet_prevu: entier}
+  evenement.e5.corps:
+    variables: {position: [au_dessous, au_niveau, au_dessus]}
+    emplacements: {seuil_provisoire: taux}
+  evenement.e6.corps:
+    variables: {famille: [gauche_radicale, sociale_democratie, ecologistes, centre_liberal, droite, droite_nationale, souverainistes, divers]}
+    emplacements: {groupe: entite:parti, levier: entite:levier, valeur_actuelle: taux, valeur_demandee: taux}
+  evenement.e7.corps:
+    variables: {sens: [hausse, baisse]}
+    emplacements: {sens: sens, valeur: montant, bande_basse: montant, bande_haute: montant, ecart: montant, impot_principal: entite:levier}
+  evenement.e8.corps:
+    variables: {sens: [hausse, baisse], previsions_k1: [presentes, absentes]}
+    emplacements: {sens: sens, valeur: points, bande_basse: points, bande_haute: points, conseillers_k1: entier}
+  evenement.e9.corps:
+    variables: {decret: [d1]}
+    emplacements: {mois_decret: mois, partie_a: entite:institution, partie_b: entite:institution, demande_a: variable, demande_b: variable, levier_decret: entite:levier}
+  evenement.e10.corps:
+    variables: {sens: [hausse, baisse]}
+    emplacements: {sens: sens, territoire: entite:territoire, ecart: points}
+fragments:
+  - id: e1.constat.a
+    occasion: evenement.e1.corps
+    rang: 1
+    conditions: {comparaison: [presente]}
+    emplacements: {ecart: points, sens_ecart: variable, solde_prevu: taux, solde_prevu_bas: taux, solde_prevu_haut: taux, trajectoire: taux}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e1.constat.b
+    occasion: evenement.e1.corps
+    rang: 1
+    conditions: {comparaison: [presente]}
+    emplacements: {ecart: points, sens_ecart: variable, solde_prevu: taux, solde_prevu_bas: taux, solde_prevu_haut: taux, trajectoire: taux}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e1.constat.c
+    occasion: evenement.e1.corps
+    rang: 1
+    conditions: {comparaison: [absente]}
+    emplacements: {solde_prevu: taux, solde_prevu_bas: taux, solde_prevu_haut: taux}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e1.outils
+    occasion: evenement.e1.corps
+    rang: 2
+    conditions: {}
+    emplacements: {}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e1.reaction.gauche
+    occasion: evenement.e1.corps
+    rang: 3
+    conditions: {}
+    constantes: {parti: {genre_entite: parti, id: gauche_radicale}}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: gauche
+    nuance: "France Indignée"
+    statut: proposition
+    valide_par: null
+  - id: e1.reaction.droite
+    occasion: evenement.e1.corps
+    rang: 3
+    conditions: {}
+    constantes: {parti: {genre_entite: parti, id: droite}}
+    emplacements: {}
+    poids: 1
+    registre: outrance
+    camp: droite
+    nuance: "Constitutionnels"
+    statut: proposition
+    valide_par: null
+  - id: e1.reaction.think
+    occasion: evenement.e1.corps
+    rang: 3
+    conditions: {}
+    constantes: {acteur: {genre_entite: institution, id: centre_equilibres}}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: think_tanks
+    nuance: "équilibres budgétaires"
+    statut: proposition
+    valide_par: null
+  - id: e1.reaction.journal
+    occasion: evenement.e1.corps
+    rang: 3
+    conditions: {}
+    constantes: {acteur: {genre_entite: institution, id: journal_courrier}}
+    emplacements: {}
+    poids: 1
+    registre: outrance
+    camp: journaux
+    nuance: "presse économique"
+    statut: proposition
+    valide_par: null
+  - id: e2.intro.a
+    occasion: evenement.e2.corps
+    rang: 1
+    conditions: {}
+    emplacements: {ministre: entite:personnage}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e2.intro.b
+    occasion: evenement.e2.corps
+    rang: 1
+    conditions: {}
+    emplacements: {ministre: entite:personnage}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e2.conduite.conflit_interets
+    occasion: evenement.e2.corps
+    rang: 2
+    conditions: {sujet: [conflit_interets]}
+    emplacements: {ministre: entite:personnage}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e2.conduite.usage_fonds_publics
+    occasion: evenement.e2.corps
+    rang: 2
+    conditions: {sujet: [usage_fonds_publics]}
+    emplacements: {ministre: entite:personnage}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e2.conduite.declaration_patrimoine_incomplete
+    occasion: evenement.e2.corps
+    rang: 2
+    conditions: {sujet: [declaration_patrimoine_incomplete]}
+    emplacements: {ministre: entite:personnage}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e2.conduite.cumul_fonctions
+    occasion: evenement.e2.corps
+    rang: 2
+    conditions: {sujet: [cumul_fonctions]}
+    emplacements: {ministre: entite:personnage}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e2.trait.prudente
+    occasion: evenement.e2.corps
+    rang: 3
+    conditions: {trait: [prudente]}
+    emplacements: {ministre: entite:personnage}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e2.trait.volontariste
+    occasion: evenement.e2.corps
+    rang: 3
+    conditions: {trait: [volontariste]}
+    emplacements: {ministre: entite:personnage}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e2.presse.soir
+    occasion: evenement.e2.corps
+    rang: 4
+    conditions: {}
+    constantes: {acteur: {genre_entite: institution, id: journal_soir}}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: journaux
+    nuance: "presse du soir"
+    statut: proposition
+    valide_par: null
+  - id: e2.presse.echo
+    occasion: evenement.e2.corps
+    rang: 4
+    conditions: {}
+    constantes: {acteur: {genre_entite: institution, id: journal_echo}}
+    emplacements: {}
+    poids: 1
+    registre: outrance
+    camp: journaux
+    nuance: "presse de gauche"
+    statut: proposition
+    valide_par: null
+  - id: e2b.elements.conflit_interets
+    occasion: evenement.e2b.corps
+    rang: 1
+    conditions: {sujet: [conflit_interets]}
+    emplacements: {ministre: entite:personnage}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e2b.elements.usage_fonds_publics
+    occasion: evenement.e2b.corps
+    rang: 1
+    conditions: {sujet: [usage_fonds_publics]}
+    emplacements: {ministre: entite:personnage}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e2b.elements.declaration_patrimoine_incomplete
+    occasion: evenement.e2b.corps
+    rang: 1
+    conditions: {sujet: [declaration_patrimoine_incomplete]}
+    emplacements: {ministre: entite:personnage}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e2b.elements.cumul_fonctions
+    occasion: evenement.e2b.corps
+    rang: 1
+    conditions: {sujet: [cumul_fonctions]}
+    emplacements: {ministre: entite:personnage}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e2b.rappel
+    occasion: evenement.e2b.corps
+    rang: 2
+    conditions: {}
+    emplacements: {ministre: entite:personnage}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e2b.trait.prudente
+    occasion: evenement.e2b.corps
+    rang: 3
+    conditions: {trait: [prudente]}
+    emplacements: {ministre: entite:personnage}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e2b.trait.volontariste
+    occasion: evenement.e2b.corps
+    rang: 3
+    conditions: {trait: [volontariste]}
+    emplacements: {ministre: entite:personnage}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e2c.sans_suite.a
+    occasion: evenement.e2c.corps
+    rang: 1
+    conditions: {issue: [sans_suite]}
+    emplacements: {ministre: entite:personnage}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e2c.sans_suite.b
+    occasion: evenement.e2c.corps
+    rang: 1
+    conditions: {issue: [sans_suite]}
+    emplacements: {ministre: entite:personnage}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e2c.reprise.a
+    occasion: evenement.e2c.corps
+    rang: 1
+    conditions: {issue: [reprise]}
+    emplacements: {ministre: entite:personnage}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e2c.reprise.b
+    occasion: evenement.e2c.corps
+    rang: 1
+    conditions: {issue: [reprise]}
+    emplacements: {ministre: entite:personnage}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e3.lettre.affaire
+    occasion: evenement.e3.corps
+    rang: 1
+    conditions: {cause: [affaire]}
+    emplacements: {ministre: entite:personnage}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e3.lettre.hypothese.a
+    occasion: evenement.e3.corps
+    rang: 1
+    conditions: {cause: [hypothese]}
+    emplacements: {canal_dominant: entite:indicateur, hypothese: variable, ministre: entite:personnage, seuil_final: taux, valeur_publiee: taux}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e3.lettre.hypothese.b
+    occasion: evenement.e3.corps
+    rang: 1
+    conditions: {cause: [hypothese]}
+    emplacements: {canal_dominant: entite:indicateur, hypothese: variable, ministre: entite:personnage, seuil_final: taux, valeur_publiee: taux}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e3.reco.echouee
+    occasion: evenement.e3.corps
+    rang: 2
+    conditions: {cause: [hypothese], recommandee_aurait_echoue: [oui]}
+    emplacements: {ministre: entite:personnage}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e3.reco.tenue
+    occasion: evenement.e3.corps
+    rang: 2
+    conditions: {cause: [hypothese], recommandee_aurait_echoue: [non]}
+    emplacements: {ministre: entite:personnage}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e3.succession.prudente
+    occasion: evenement.e3.corps
+    rang: 3
+    conditions: {trait: [prudente]}
+    emplacements: {ministre: entite:personnage, successeur: entite:personnage}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e3.succession.volontariste
+    occasion: evenement.e3.corps
+    rang: 3
+    conditions: {trait: [volontariste]}
+    emplacements: {ministre: entite:personnage, successeur: entite:personnage}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e4.appel.a
+    occasion: evenement.e4.corps
+    rang: 1
+    conditions: {}
+    emplacements: {leviers: entites:levier, mois_effet: mois, rejet_prevu: entier, segments: entites:segment, seuil: entier}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e4.appel.b
+    occasion: evenement.e4.corps
+    rang: 1
+    conditions: {}
+    emplacements: {leviers: entites:levier, mois_effet: mois, rejet_prevu: entier, segments: entites:segment, seuil: entier}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e4.regle
+    occasion: evenement.e4.corps
+    rang: 2
+    conditions: {}
+    emplacements: {}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e4.reaction.syndicat
+    occasion: evenement.e4.corps
+    rang: 3
+    conditions: {}
+    constantes: {acteur: {genre_entite: institution, id: union_travailleurs}}
+    emplacements: {}
+    poids: 1
+    registre: outrance
+    camp: syndicats
+    nuance: "syndicat combatif"
+    statut: proposition
+    valide_par: null
+  - id: e4.reaction.patronat
+    occasion: evenement.e4.corps
+    rang: 3
+    conditions: {}
+    constantes: {acteur: {genre_entite: institution, id: union_patronale}}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: patronat
+    nuance: "grandes entreprises"
+    statut: proposition
+    valide_par: null
+  - id: e4.reaction.journal
+    occasion: evenement.e4.corps
+    rang: 3
+    conditions: {}
+    constantes: {acteur: {genre_entite: institution, id: journal_gazette}}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: journaux
+    nuance: "presse nationale-populaire"
+    statut: proposition
+    valide_par: null
+  - id: e4.reaction.centre
+    occasion: evenement.e4.corps
+    rang: 3
+    conditions: {}
+    constantes: {parti: {genre_entite: parti, id: centre_liberal}}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: centre
+    nuance: "Renouvellement"
+    statut: proposition
+    valide_par: null
+  - id: e4_k3.appel.greve
+    occasion: evenement.e4_k3.corps
+    rang: 1
+    conditions: {forme: [greve]}
+    emplacements: {base: entite:base, leviers: entites:levier}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e4_k3.appel.blocages
+    occasion: evenement.e4_k3.corps
+    rang: 1
+    conditions: {forme: [blocages_manifestations]}
+    emplacements: {base: entite:base, leviers: entites:levier}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e4_k3.regle
+    occasion: evenement.e4_k3.corps
+    rang: 2
+    conditions: {}
+    emplacements: {rejet_prevu: entier}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e4_k3.reaction.syndicat
+    occasion: evenement.e4_k3.corps
+    rang: 3
+    conditions: {}
+    constantes: {acteur: {genre_entite: institution, id: confederation_dialogue}}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: syndicats
+    nuance: "syndicat réformiste"
+    statut: proposition
+    valide_par: null
+  - id: e4_k3.reaction.patronat
+    occasion: evenement.e4_k3.corps
+    rang: 3
+    conditions: {}
+    constantes: {acteur: {genre_entite: institution, id: chambre_independants}}
+    emplacements: {}
+    poids: 1
+    registre: outrance
+    camp: patronat
+    nuance: "petites entreprises"
+    statut: proposition
+    valide_par: null
+  - id: e4_k3.reaction.think
+    occasion: evenement.e4_k3.corps
+    rang: 3
+    conditions: {}
+    constantes: {acteur: {genre_entite: institution, id: observatoire_demande}}
+    emplacements: {}
+    poids: 1
+    registre: outrance
+    camp: think_tanks
+    nuance: "demande"
+    statut: proposition
+    valide_par: null
+  - id: e4_k3.reaction.ecologistes
+    occasion: evenement.e4_k3.corps
+    rang: 3
+    conditions: {}
+    constantes: {parti: {genre_entite: parti, id: ecologistes}}
+    emplacements: {}
+    poids: 1
+    registre: outrance
+    camp: ecologistes
+    nuance: "Écologiques"
+    statut: proposition
+    valide_par: null
+  - id: e5.avis.a
+    occasion: evenement.e5.corps
+    rang: 1
+    conditions: {}
+    emplacements: {position: variable}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e5.avis.b
+    occasion: evenement.e5.corps
+    rang: 1
+    conditions: {}
+    emplacements: {position: variable}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e5.suite
+    occasion: evenement.e5.corps
+    rang: 2
+    conditions: {}
+    emplacements: {seuil_provisoire: taux}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e5.centrale
+    occasion: evenement.e5.corps
+    rang: 3
+    conditions: {}
+    emplacements: {}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e5.reaction.think
+    occasion: evenement.e5.corps
+    rang: 4
+    conditions: {}
+    constantes: {acteur: {genre_entite: institution, id: institut_offre}}
+    emplacements: {}
+    poids: 1
+    registre: outrance
+    camp: think_tanks
+    nuance: "offre"
+    statut: proposition
+    valide_par: null
+  - id: e5.reaction.centre
+    occasion: evenement.e5.corps
+    rang: 4
+    conditions: {}
+    constantes: {parti: {genre_entite: parti, id: centre_liberal}}
+    emplacements: {}
+    poids: 1
+    registre: outrance
+    camp: centre
+    nuance: "Renouvellement"
+    statut: proposition
+    valide_par: null
+  - id: e5.reaction.gauche
+    occasion: evenement.e5.corps
+    rang: 4
+    conditions: {}
+    constantes: {parti: {genre_entite: parti, id: sociale_democratie}}
+    emplacements: {}
+    poids: 1
+    registre: outrance
+    camp: gauche
+    nuance: "Sociétaires"
+    statut: proposition
+    valide_par: null
+  - id: e5.reaction.ecologistes
+    occasion: evenement.e5.corps
+    rang: 4
+    conditions: {}
+    constantes: {parti: {genre_entite: parti, id: ecologistes}}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: ecologistes
+    nuance: "Écologiques"
+    statut: proposition
+    valide_par: null
+  - id: e6.demande.a
+    occasion: evenement.e6.corps
+    rang: 1
+    conditions: {}
+    emplacements: {groupe: entite:parti, levier: entite:levier, valeur_actuelle: taux, valeur_demandee: taux}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e6.demande.b
+    occasion: evenement.e6.corps
+    rang: 1
+    conditions: {}
+    emplacements: {groupe: entite:parti, levier: entite:levier, valeur_actuelle: taux, valeur_demandee: taux}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e6.voix.gauche_radicale
+    occasion: evenement.e6.corps
+    rang: 2
+    conditions: {famille: [gauche_radicale]}
+    emplacements: {}
+    poids: 1
+    registre: outrance
+    camp: gauche
+    nuance: "France Indignée"
+    statut: proposition
+    valide_par: null
+  - id: e6.voix.sociale_democratie
+    occasion: evenement.e6.corps
+    rang: 2
+    conditions: {famille: [sociale_democratie]}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: gauche
+    nuance: "Sociétaires"
+    statut: proposition
+    valide_par: null
+  - id: e6.voix.ecologistes
+    occasion: evenement.e6.corps
+    rang: 2
+    conditions: {famille: [ecologistes]}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: ecologistes
+    nuance: "Écologiques"
+    statut: proposition
+    valide_par: null
+  - id: e6.voix.centre_liberal
+    occasion: evenement.e6.corps
+    rang: 2
+    conditions: {famille: [centre_liberal]}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: centre
+    nuance: "Renouvellement"
+    statut: proposition
+    valide_par: null
+  - id: e6.voix.droite
+    occasion: evenement.e6.corps
+    rang: 2
+    conditions: {famille: [droite]}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: droite
+    nuance: "Constitutionnels"
+    statut: proposition
+    valide_par: null
+  - id: e6.voix.droite_nationale
+    occasion: evenement.e6.corps
+    rang: 2
+    conditions: {famille: [droite_nationale]}
+    emplacements: {}
+    poids: 1
+    registre: outrance
+    camp: droite
+    nuance: "Rassemblement Hexagonal"
+    statut: proposition
+    valide_par: null
+  - id: e6.voix.souverainistes
+    occasion: evenement.e6.corps
+    rang: 2
+    conditions: {famille: [souverainistes]}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: droite
+    nuance: "Debout le Pays"
+    statut: proposition
+    valide_par: null
+  - id: e6.voix.divers
+    occasion: evenement.e6.corps
+    rang: 2
+    conditions: {famille: [divers]}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: divers
+    nuance: "Listes Variées"
+    statut: proposition
+    valide_par: null
+  - id: e6.suite
+    occasion: evenement.e6.corps
+    rang: 3
+    conditions: {}
+    emplacements: {}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e7.constat.a
+    occasion: evenement.e7.corps
+    rang: 1
+    conditions: {}
+    emplacements: {bande_basse: montant, bande_haute: montant, ecart: montant, sens: variable, valeur: montant}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e7.constat.b
+    occasion: evenement.e7.corps
+    rang: 1
+    conditions: {}
+    emplacements: {bande_basse: montant, bande_haute: montant, ecart: montant, sens: variable, valeur: montant}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e7.cause
+    occasion: evenement.e7.corps
+    rang: 2
+    conditions: {}
+    emplacements: {impot_principal: entite:levier}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e7.reaction.droite
+    occasion: evenement.e7.corps
+    rang: 3
+    conditions: {}
+    constantes: {parti: {genre_entite: parti, id: souverainistes}}
+    emplacements: {sens: variable}
+    poids: 1
+    registre: outrance
+    camp: droite
+    nuance: "Debout le Pays"
+    statut: proposition
+    valide_par: null
+  - id: e7.reaction.syndicat
+    occasion: evenement.e7.corps
+    rang: 3
+    conditions: {}
+    constantes: {acteur: {genre_entite: institution, id: confederation_dialogue}}
+    emplacements: {sens: variable}
+    poids: 1
+    registre: outrance
+    camp: syndicats
+    nuance: "syndicat réformiste"
+    statut: proposition
+    valide_par: null
+  - id: e7.reaction.think
+    occasion: evenement.e7.corps
+    rang: 3
+    conditions: {}
+    constantes: {acteur: {genre_entite: institution, id: laboratoire_transition}}
+    emplacements: {sens: variable}
+    poids: 1
+    registre: bonne_foi
+    camp: think_tanks
+    nuance: "transition"
+    statut: proposition
+    valide_par: null
+  - id: e7.reaction.journal
+    occasion: evenement.e7.corps
+    rang: 3
+    conditions: {}
+    constantes: {acteur: {genre_entite: institution, id: journal_soir}}
+    emplacements: {sens: variable}
+    poids: 1
+    registre: outrance
+    camp: journaux
+    nuance: "presse du soir"
+    statut: proposition
+    valide_par: null
+  - id: e8.perspective.a
+    occasion: evenement.e8.corps
+    rang: 1
+    conditions: {}
+    emplacements: {bande_basse: points, bande_haute: points, sens: variable, valeur: points}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e8.perspective.b
+    occasion: evenement.e8.corps
+    rang: 1
+    conditions: {}
+    emplacements: {bande_basse: points, bande_haute: points, sens: variable, valeur: points}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e8.conseillers
+    occasion: evenement.e8.corps
+    rang: 2
+    conditions: {previsions_k1: [presentes]}
+    emplacements: {conseillers_k1: entier}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e8.reaction.patronat
+    occasion: evenement.e8.corps
+    rang: 3
+    conditions: {}
+    constantes: {acteur: {genre_entite: institution, id: union_patronale}}
+    emplacements: {}
+    poids: 1
+    registre: outrance
+    camp: patronat
+    nuance: "grandes entreprises"
+    statut: proposition
+    valide_par: null
+  - id: e8.reaction.centre
+    occasion: evenement.e8.corps
+    rang: 3
+    conditions: {}
+    constantes: {parti: {genre_entite: parti, id: centre_liberal}}
+    emplacements: {}
+    poids: 1
+    registre: outrance
+    camp: centre
+    nuance: "Renouvellement"
+    statut: proposition
+    valide_par: null
+  - id: e8.reaction.ecologistes
+    occasion: evenement.e8.corps
+    rang: 3
+    conditions: {}
+    constantes: {parti: {genre_entite: parti, id: ecologistes}}
+    emplacements: {}
+    poids: 1
+    registre: outrance
+    camp: ecologistes
+    nuance: "Écologiques"
+    statut: proposition
+    valide_par: null
+  - id: e8.reaction.journal
+    occasion: evenement.e8.corps
+    rang: 3
+    conditions: {}
+    constantes: {acteur: {genre_entite: institution, id: journal_echo}}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: journaux
+    nuance: "presse de gauche"
+    statut: proposition
+    valide_par: null
+  - id: e9.demandes.a
+    occasion: evenement.e9.corps
+    rang: 1
+    conditions: {decret: [d1]}
+    emplacements: {demande_a: variable, demande_b: variable, levier_decret: entite:levier, mois_decret: mois, partie_a: entite:institution, partie_b: entite:institution}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e9.demandes.b
+    occasion: evenement.e9.corps
+    rang: 1
+    conditions: {decret: [d1]}
+    emplacements: {demande_a: variable, demande_b: variable, levier_decret: entite:levier, mois_decret: mois, partie_a: entite:institution, partie_b: entite:institution}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e9.engagement
+    occasion: evenement.e9.corps
+    rang: 2
+    conditions: {}
+    emplacements: {}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e10.constat.a
+    occasion: evenement.e10.corps
+    rang: 1
+    conditions: {}
+    emplacements: {ecart: points, sens: variable, territoire: entite:territoire}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e10.constat.b
+    occasion: evenement.e10.corps
+    rang: 1
+    conditions: {}
+    emplacements: {ecart: points, sens: variable, territoire: entite:territoire}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e10.scene.fermeture
+    occasion: evenement.e10.corps
+    rang: 2
+    conditions: {sens: [baisse]}
+    emplacements: {territoire: entite:territoire}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e10.scene.ouverture
+    occasion: evenement.e10.corps
+    rang: 2
+    conditions: {sens: [hausse]}
+    emplacements: {territoire: entite:territoire}
+    poids: 1
+    registre: factuel
+    statut: proposition
+    valide_par: null
+  - id: e10.reaction.syndicat
+    occasion: evenement.e10.corps
+    rang: 3
+    conditions: {}
+    constantes: {acteur: {genre_entite: institution, id: union_travailleurs}}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: syndicats
+    nuance: "syndicat combatif"
+    statut: proposition
+    valide_par: null
+  - id: e10.reaction.patronat
+    occasion: evenement.e10.corps
+    rang: 3
+    conditions: {}
+    constantes: {acteur: {genre_entite: institution, id: chambre_independants}}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: patronat
+    nuance: "petites entreprises"
+    statut: proposition
+    valide_par: null
+  - id: e10.reaction.gauche
+    occasion: evenement.e10.corps
+    rang: 3
+    conditions: {}
+    constantes: {parti: {genre_entite: parti, id: sociale_democratie}}
+    emplacements: {}
+    poids: 1
+    registre: outrance
+    camp: gauche
+    nuance: "Sociétaires"
+    statut: proposition
+    valide_par: null
+  - id: e10.reaction.droite
+    occasion: evenement.e10.corps
+    rang: 3
+    conditions: {}
+    constantes: {parti: {genre_entite: parti, id: droite_nationale}}
+    emplacements: {}
+    poids: 1
+    registre: bonne_foi
+    camp: droite
+    nuance: "Rassemblement Hexagonal"
+    statut: proposition
+    valide_par: null

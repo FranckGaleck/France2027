@@ -1,0 +1,137 @@
+e1:
+  constat:
+    a: null
+    b: null
+    c: null
+  outils: null
+  reaction:
+    gauche: null
+    droite: null
+    think: null
+    journal: null
+e2:
+  intro:
+    a: null
+    b: null
+  conduite:
+    conflit_interets: null
+    usage_fonds_publics: null
+    declaration_patrimoine_incomplete: null
+    cumul_fonctions: null
+  trait:
+    prudente: null
+    volontariste: null
+  presse:
+    soir: null
+    echo: null
+e2b:
+  elements:
+    conflit_interets: null
+    usage_fonds_publics: null
+    declaration_patrimoine_incomplete: null
+    cumul_fonctions: null
+  rappel: null
+  trait:
+    prudente: null
+    volontariste: null
+e2c:
+  sans_suite:
+    a: null
+    b: null
+  reprise:
+    a: null
+    b: null
+e3:
+  lettre:
+    affaire: null
+    hypothese:
+      a: null
+      b: null
+  reco:
+    echouee: null
+    tenue: null
+  succession:
+    prudente: null
+    volontariste: null
+e4:
+  appel:
+    a: null
+    b: null
+  regle: null
+  reaction:
+    syndicat: null
+    patronat: null
+    journal: null
+    centre: null
+e4_k3:
+  appel:
+    greve: null
+    blocages: null
+  regle: null
+  reaction:
+    syndicat: null
+    patronat: null
+    think: null
+    ecologistes: null
+e5:
+  avis:
+    a: null
+    b: null
+  suite: null
+  centrale: null
+  reaction:
+    think: null
+    centre: null
+    gauche: null
+    ecologistes: null
+e6:
+  demande:
+    a: null
+    b: null
+  voix:
+    gauche_radicale: null
+    sociale_democratie: null
+    ecologistes: null
+    centre_liberal: null
+    droite: null
+    droite_nationale: null
+    souverainistes: null
+    divers: null
+  suite: null
+e7:
+  constat:
+    a: null
+    b: null
+  cause: null
+  reaction:
+    droite: null
+    syndicat: null
+    think: null
+    journal: null
+e8:
+  perspective:
+    a: null
+    b: null
+  conseillers: null
+  reaction:
+    patronat: null
+    centre: null
+    ecologistes: null
+    journal: null
+e9:
+  demandes:
+    a: null
+    b: null
+  engagement: null
+e10:
+  constat:
+    a: null
+    b: null
+  scene:
+    fermeture: null
+    ouverture: null
+  reaction:
+    syndicat: null
+    patronat: null
+    gauche: null
+    droite: null

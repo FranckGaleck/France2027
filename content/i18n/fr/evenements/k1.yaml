@@ -1,0 +1,5 @@
+# Textes fr de la carte k1 (ADR 0008, point 6 ; clés evenements.k1.*).
+# Auteur : narrative-designer (version du prompt 2), tâche J1-N10, 2026-12-15. Statut : proposition, à relire par neutralite (par lot).
+titre:
+  hausse: "Prime de risque au-dessus du seuil"
+  baisse: "Prime de risque au-dessous du seuil"

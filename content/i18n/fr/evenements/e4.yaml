@@ -1,0 +1,8 @@
+# Textes fr de la carte e4 (ADR 0008, point 6 ; clés evenements.e4.*).
+# Auteur : narrative-designer (version du prompt 2), tâche J1-N10, 2026-12-15. Statut : proposition, à relire par neutralite (par lot).
+titre: "Mobilisation contre la mesure"
+options:
+  tenir: "Tenir la mesure et en payer le prix"
+  amender: "Amender la mesure par un texte"
+  suspendre: "Suspendre la mesure par un retrait"
+simplification: "Simplification de jeu : cette carte lit la perte moyenne de toute la population, non la capacité de chaque groupe à se mobiliser. Un groupe organisé qui perd beaucoup peut se mobiliser dans la réalité sous ce seuil : les agents publics face à un gel de leur rémunération, comme une profession à statut face à une hausse de ses cotisations. Un groupe qui perd beaucoup peut aussi réagir hors de la rue (campagne publique, départ) : cette forme ne le montre pas. La version complète, par groupe, attend ses données. La mobilisation n'a aucun effet sur la production, sur l'opinion ni sur la prime de risque : elle ne coûte que par vos options. Les réactions citées sont une mise en scène : elles ne changent aucun chiffre."

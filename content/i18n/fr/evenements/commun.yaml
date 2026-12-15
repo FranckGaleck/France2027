@@ -1,0 +1,9 @@
+# Textes fr de la carte commun (ADR 0008, point 6 ; clés evenements.commun.*).
+# Auteur : narrative-designer (version du prompt 2), tâche J1-N10, 2026-12-15. Statut : proposition, à relire par neutralite (par lot).
+recit: "Choix de récit : aucun chiffre ne change."
+couts_ordinaires: "Ouvre l'atelier : les coûts ordinaires du texte s'appliquent."
+repli: "Coût ramené à votre capital disponible : {cout, plural, one {# point} other {# points}}."
+affaire_close: "L'affaire est close."
+reponse_groupe: "{reponse, select, acceptee {Le groupe accepte votre contre-proposition.} refusee {Le groupe refuse votre contre-proposition.} other {Le groupe n'a pas encore répondu.}}"
+engagement_rappel: "Vous vous étiez engagé sur {option_engagee} ; le décret retient {option_decret}."
+option_absente_noeud: "Cette option n'est pas disponible : le nœud « {noeud} » n'est pas débloqué."

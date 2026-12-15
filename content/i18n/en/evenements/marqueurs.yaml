@@ -1,0 +1,16 @@
+affaire_ouverte:
+  libelle: null
+  echeance: null
+enquete_en_cours:
+  libelle: null
+  echeance: null
+depart_annonce:
+  libelle: null
+  echeance: null
+engagement_amendement:
+  libelle: null
+  echeance: null
+engagement:
+  libelle: null
+  echeance: null
+  echeance_avec_rupture: null
