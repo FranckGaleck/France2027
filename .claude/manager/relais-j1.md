@@ -29,6 +29,14 @@ Besoins entre agents à créer en tâches. Cocher en supprimant la ligne une foi
 - narrative-designer : textes des biais `benefices_fixes` et `emissions_fixes` (deux faces ; dire que l'effet sur les émissions n'est pas calculé) ; bandeau de D2 (R-P3) ; fragments de K1 symétriques (R-P4 : déclenchement par la seule prime, aucune mesure désignée, décrue rapportée comme la montée).
 - game-designer-equilibrage : robots, vérifier que « déficit » ne domine pas sur 12 mois ; si oui, corriger par l'information, les objectifs ou le seuil de K1, jamais par les β.
 
+### Suites du passage 0 du panel (J1-PJ0, `playtest/panel/2026-12-15-passage-0.md`)
+- Décision du manager : la démo v0 suit le **parcours B** (§13.7 bis) ; relayé à dev-interface (B4b) et ux-designer (UX4).
+- Panel suivant : sur la démo v0 du 23 décembre (et non le 22), puis chaque semaine.
+- neutralite (revue par lot de la semaine) : une seule voix tirée par carte alors que G6 parle de paires ; « Debout le Pays » à un mot d'un nom réel (aussi conformite) ; carte de rejet ambre et brun lisible comme une carte électorale ; écart de coût de ralliement par famille au lancement ; économie qui coûte plus de capital qu'une dépense (maquettes 13 et 21).
+- directeur-jeu : format des notes du panel (sur 10 ou de 1 à 5) ; réalisme de la démission d'avril ; titre d'E2b et E10 variante b à appliquer (designer-evenements EV3 et narrative N11).
+- Accueil mobile M0 : décrochage du profil TikTok à 0:30 (« environ 2 heures », envoi du lien) → ux-designer UX4 point 5.
+- dev-interface : barème et PFU grisés en octobre frustrent le profil Democracy 4 → afficher le levier IR global s'il ouvre (FIS7, RDT-IR-G).
+
 ### Suites de J1-GX1 (game-designer-experience, intégré 710c2ff, `docs/experience/`)
 - ux-designer (J1-UX4, après UX3) : écarts du §3 de `cinq-premieres-minutes.md` dans `docs/ux/` (lancement en deux écrans, juin raccourci, brouillon de juillet en juin, T2.2-T2.5 en octobre, bulles de première rencontre) ; maquettes pastille Cap + panneau, bande des 4 chiffres, « Ce qui est en jeu », révélation en temps successifs (maquette 20) ; octobre allégé. Attendre les arbitrages de directeur-jeu (J1-DJ5).
 - narrative-designer (J1-N11, après N10) : table de répartie G6 (voix contente / voix qui grince par fait signé) ; répliques de la ministre (accueil de juin, bandeau, dépôt, octobre, avril, révélation) ; crochet de rejeu ; libellés de clarté (« la démo s'arrête en mai 2028 », seuil négatif).
