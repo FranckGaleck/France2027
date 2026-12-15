@@ -1569,6 +1569,124 @@ distribution.
 * Contrôles : sommes des parts à 1, `Σ part_emploi × salaire_moyen_smic` = `salaire_moyen_smic` publié, chaque
   moyenne dans sa tranche, tranches contiguës.
 
+#### `macro.json` version 2 : ce que lit le moteur (J1-C1-4, `dev-moteur`, contrat figé pour `data-engineer`)
+
+`version_format` passe à **2**. Le moteur lit `macro.json` en 4e argument facultatif de `Donnees` (WASM : 4e
+argument de `chargerDonnees` ; Python : `macro=` nommé) ; sans lui, la partie n'a pas de cœur macro (comportement
+du J0 et des fixtures). Il refuse la version 1 (`DONNEES_INVALIDES`, « version_format 2 attendu »).
+
+**Blocs lus.** Le moteur lit `millesime`, `trimestre_depart`, `historique_initial`, `scenario_exogene`, `branches`,
+`segments`, `tranches_salaires.tranches` et le nouveau bloc **`coeur`**. Les autres blocs (`etat_depart` de la v1,
+`comptes_depart`, `raccords`, `coefficients`, `tableau_entrees_sorties`, `finances_publiques`, `sources`, `unites`)
+restent pour `make data-check` et l'affichage ; le moteur les ignore. Dans `coeur`, toute clé inconnue ou manquante
+est refusée. Nombres JSON simples (aucun `{valeur, nature}` dans `coeur`) : la nature et la méthode de chaque
+valeur vont dans `sources`, clé `champ: "coeur.<chemin>"`. Montants et volumes **trimestriels**, **non arrondis**
+(écrits avec 17 chiffres significatifs : le moteur vérifie I4 en `t0` à 10⁻⁹ près du PIB, ce qu'un arrondi à 10⁻⁸
+de `rho_cal` ne permet pas).
+
+```json
+{"coeur": {
+  "etat": {"pib_volume": [0, 0, 0, 0], "pib_valeur": [0, 0, 0, 0], "consommation": 0,
+           "investissement_menages": 0, "investissement_entreprises": 0, "exportations": 0, "importations": 0,
+           "prix_hors_taxes": [0, 0, 0, 1], "prix_consommation": [0, 0, 0, 1], "prix_etrangers": 1,
+           "salaire_moyen": [0, 0], "chomage_taux": [0, 0], "emploi_salarie_marchand": 0, "emploi_non_salarie": 0,
+           "emploi_public": [0, 0], "population_active": [0, 0], "achats_publics_volume": 0,
+           "investissement_public_volume": 0, "excedent_brut_exploitation": 0,
+           "patrimoine_financier_net": {"menages": 0, "entreprises": 0, "administrations": 0, "reste_du_monde": 0},
+           "dette_apu": 0, "solde_apu": [0, 0, 0, 0], "prime_de_risque": 0},
+  "ebe_precedent": 0,
+  "contenus": {"mu_c": 0, "mu_h": 0, "mu_i": 0, "mu_g": 0, "mu_gi": 0, "mu_x": 0},
+  "mu_p": 0, "part_revenus_distribues": 0, "rho_cal": 0,
+  "taux_epargne_depart": 0, "taux_epargne_reference": 0,
+  "calage": {"ecart_consommation_apu": 0, "ecart_investissement_apu": 0, "ecart_ebe": 0, "delta_cal": null,
+             "taux_employeur_publie": 0, "remuneration_publique_par_tete": 0, "part_salaire_brut_public": 0},
+  "finances": {"taux_salarie_marchand": 0, "taux_salarie_public": 0, "taux_tva": 0, "taux_accises": 0,
+               "impots_production": 0, "subventions": 0, "pensions": 0, "transferts": 0, "taux_apparent": 0,
+               "parts_detention": {"menages": 0, "entreprises": 0, "reste_du_monde": 0},
+               "capacite_financement_apu": 0}}}
+```
+
+**`coeur.etat`** : `EtatMacro` de MAC-001 en `t0 = trimestre_depart`, sans `trimestre` (c'est `trimestre_depart`)
+ni les deux champs que le moteur calcule (`revenu_disponible_pondere`, `log_taux_employeur_tranches`). Listes du
+plus ancien au plus récent ; listes de 4 : `t0 − 3` à `t0` ; listes de 2 : `t0 − 1` et `t0`.
+
+| Champ | Unité | Définition |
+| --- | --- | --- |
+| `pib_volume` | euros de `t0` | `Y`, volume chaîné ramené au niveau de `t0` |
+| `pib_valeur` | euros | PIB en valeur ; `pib_valeur[3] = pib_volume[3]` |
+| `consommation`, `investissement_menages`, `investissement_entreprises`, `exportations`, `importations` | euros de `t0` | `C` (P3 des ménages et ISBLSM), `I^h`, `I^f` (FBCF des SNF et SF, EI comprises hors logement), `X`, `M` en `t0` |
+| `prix_hors_taxes` | indice | déflateur de `Y^m`, 1 en `t0` |
+| `prix_consommation` | indice | déflateur de `C`, 1 en `t0` |
+| `prix_etrangers` | indice | déflateur des importations, 1 en `t0` |
+| `salaire_moyen` | euros par tête | `W` : salaire brut **trimestriel** par salarié des branches marchandes (D11 / emploi salarié marchand) |
+| `chomage_taux` | part | `U` |
+| `emploi_salarie_marchand`, `emploi_non_salarie` | personnes | `N^m`, `N^ns` en `t0` |
+| `emploi_public` | personnes | `N^pub` |
+| `population_active` | personnes | `PA = (N^m + N^pub + N^ns) / (1 − U)` en `t0` (I7) |
+| `achats_publics_volume`, `investissement_public_volume` | euros de `t0` | `G^ach` (P2 + D632 des APU), `G^inv` (P51 des APU) |
+| `excedent_brut_exploitation` | euros | `EBE_{t0}` des sociétés et EI (B2 + B3 de S11, S12 et S14A) |
+| `patrimoine_financier_net` | euros | patrimoines financiers nets en fin de `t0`, quatre secteurs (somme nulle à 10⁻⁹ du PIB près) |
+| `dette_apu` | euros | dette de Maastricht en fin de `t0` |
+| `solde_apu` | euros | capacité de financement des APU, `t0 − 3` à `t0` |
+| `prime_de_risque` | part | OAT − Bund à 10 ans, moyenne de `t0` |
+
+**Autres clés de `coeur`**
+
+* `ebe_precedent` (euros) : `EBE_{t0−1}`, même champ que `excedent_brut_exploitation` ; il fait `AUT_{t0} = α EBE_{t0−1}`.
+* `contenus` : `μ` de MAC-001, section 6, valeurs de `coefficients.contenus_importations` (`mu_g` : **sur la base
+  des achats publics `G^ach`**, base retenue par MAC-001 ; le `mu_G` de la v1, sur la dépense de consommation des
+  APU, est à convertir ou à faire trancher par `eco-macro`).
+* `mu_p` (part) : `μ_P` de MAC-001, section 1, part des consommations intermédiaires importées dans les coûts de la
+  production marchande (TES, même année que les contenus). **Absent de la v1.**
+* `part_revenus_distribues` : `α_AUT`, valeur de la v1. `rho_cal` : `ρ^cal` **recalculé à pleine précision**, tel
+  que `(C + I^h + I^f + G^cons + G^FBCF + X − M) / (1 − ρ^cal) = Y` en `t0`.
+* `taux_epargne_depart` (part) : `s̄_0`, taux d'épargne des ménages au départ (valeur de
+  `comptes_depart.taux_epargne_menages`). `taux_epargne_reference` (part) : `s̄^{2017}`, taux d'épargne de
+  l'ensemble des ménages dans la source des taux par cinquième de MAC-001 (même source que `s_q`). **Absent de la
+  v1** ; s'il relève de `params/` plutôt que des données, `econometre` le dit et le moteur le lira là.
+* `calage` (ADR 0003-A8, points 6 et 8 ; valeurs de `t0`, volumes = valeurs puisque les prix valent 1) :
+  * `remuneration_publique_par_tete` (euros par tête) : `w^pub_0` = D1 des APU / `N^pub` ;
+  * `part_salaire_brut_public` (part) : D11 / D1 des APU ;
+  * `ecart_consommation_apu` : P3 des APU − `w^pub_0 N^pub` − `G^ach` ;
+  * `ecart_investissement_apu` : FBCF des APU publiée dans l'identité du PIB − `G^inv` (0 si c'est la même) ;
+  * `taux_employeur_publie` (part) : `τ^pub`, cotisations employeurs (D12) des branches marchandes / masse
+    salariale brute marchande (`W N^m`) ;
+  * `ecart_ebe` : `EBE_{t0}` publié − [`pib_valeur − (D1 des APU + ecart_consommation_apu) − W N^m (1 + τ^pub) −
+    (impots_production − subventions)`] (le crédit sur salaires vaut 0 en `t0` tant que FIS-006 n'est pas branché) ;
+  * `delta_cal` : `δ^cal` de TRA-001, `null` tant que les barèmes de FIS-006 ne sont pas validés (le moteur le lit
+    comme 0 sans barèmes et refuse `null` avec barèmes).
+* `finances` (grandeurs du départ pour le fournisseur « FIN-001 non branché », montants **trimestriels**) :
+  * `taux_salarie_marchand`, `taux_salarie_public` (parts) : cotisations salariales et CSG sur salaires / salaires
+    bruts, marchands et publics ;
+  * `taux_tva` : TVA sur la consommation des ménages / consommation hors TVA ; `taux_accises` : accises
+    énergétiques / consommation hors taxes ;
+  * `impots_production` (D29 + D21 hors TVA, versés par les entreprises), `subventions` (D3 reçues) ;
+  * `pensions` (D62 des fonctions 10.2 et 10.3, `/ 4`), `transferts` (autres D62 et D63 aux ménages, `/ 4`) ;
+  * `taux_apparent` (part, annuel) : valeur de la v1 ;
+  * `parts_detention` : `coefficients.parts_detention_dette`, somme 1 ;
+  * `capacite_financement_apu` : B9 des APU en `t0` (égal à `etat.solde_apu[3]`).
+
+**Blocs existants lus par le moteur**
+
+* `scenario_exogene` : pour chaque trimestre, `demande_mondiale.croissance` et `prix_etrangers.croissance` (part
+  ou `null` de nature `sentier_reference` : le moteur prend `g_A/4 + g_PA,t` et `π^e` aux valeurs centrales),
+  `population_active` (personnes, jamais `null`), `taux_allemand_10_ans` (part), `retraites_effectifs.indice`
+  (`null` lu comme 1). Les autres identifiants sont ignorés. Au moins 52 trimestres.
+* `historique_initial` : les six variables de `V_C2` par identifiant ; un trimestre est `observe` si toutes ses
+  valeurs le sont. Le dernier point est `trimestre_depart`.
+* `branches` : `id`, `valeur_ajoutee_euros`, `emploi` ; le moteur en tire les parts (affichage seulement).
+* `segments` : ordre de `menages.json` ; le moteur lit `segment`, `parts_cinquiemes` (5 parts, somme 1) et la
+  nouvelle colonne **`part_transferts`** (part du segment dans `finances.transferts`, somme 1 sur les segments ;
+  **absente de la v1**). Les parts `ω^sal_s`, `ω^pen_s`, `ω^aut_s` ne sont pas dans `macro.json` : le moteur les
+  calcule sur la population (`salaires_declarant*`, `pensions_declarant*`, `autres_revenus_nets_euros`, colonne
+  `segment`, pondérées par `poids`, sommées dans l'ordre des foyers).
+* `tranches_salaires.tranches` : `borne_basse_smic`, `borne_haute_smic` (`null` pour la dernière),
+  `salaire_moyen_smic` (`r_k`), `part_emploi` (`n_k`), `part_masse_salariale` (`m_k`) ; sommes à 1 à 10⁻⁶ près.
+
+**Contrôles du moteur au chargement** (`DONNEES_INVALIDES`, message qui nomme la clé) : indices de prix égaux à 1
+en `t0` ; `pib_valeur[3] = pib_volume[3]` ; I7 en `t0` ; `rho_cal < 1` ; parts de tranches et de segments ; I4 en
+`t0` à 10⁻⁹ près ; historique qui finit à `trimestre_depart` ; scénario consécutif depuis `trimestre_depart + 1`.
+
 ### Sauvegarde, version de format 2
 
 Même enveloppe qu'au J0 (magique, `version_format` = 2, zlib de postcard). Le journal range des
