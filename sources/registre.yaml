@@ -1837,30 +1837,44 @@
   auteurs: Bardaji, Campagne, Khder, Lafféter, Simon (Insee) ; Dufernez, Elezaar, Leblanc, Masson, Partouche (DG Trésor)
   annee: 2017
 - id: insee-ip1815-epargne-quintiles-2017
-  titre: 'Les écarts de niveau de vie et de taux d''épargne entre ménages (Insee Première n° 1815, 17 septembre 2020)'
+  titre: 'Plus d''épargne chez les plus aisés, plus de dépenses contraintes chez les plus modestes (Insee Première n° 1815, 17 septembre 2020)'
   url: https://insee.fr/fr/statistiques/4764600
   type: rapport
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
   note: >-
-    Page lue par eco-macro le 2026-12-14 (tâche J1-C1a) au moyen d'un outil de lecture web qui résume la page :
-    relevé à confirmer sur la page elle-même. Figure 5 : taux d'épargne 2017 par quintile de niveau de vie (revenu
-    disponible brut par unité de consommation) 2,71 / 4,99 / 9,65 / 11,23 / 28,37 %, ensemble 15,92 % ; marge
-    d'erreur de plus de 1 % sur le revenu et la consommation. Titre à contrôler. Cité par MAC-001.
+    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : page HTML lue directement, sans outil de
+    résumé. Titre corrigé : le titre d'origine était inexact. Insee Première n° 1815, parue le 17/09/2020, par
+    Jérôme Accardo et Sylvain Billot. Figure 5, taux d'épargne des ménages selon le quintile de RDB par unité de
+    consommation, 2017 : 2,71 / 4,99 / 9,65 / 11,23 / 28,37 %, ensemble 15,92 %. Le texte donne 2,7 % et 28,4 %, et
+    précise que revenu et consommation sont estimés avec une marge d'erreur de plus de 1 %. Champ : France, ménages
+    ordinaires ; comptes nationaux en base 2014. Réserve : le taux du 1er quintile est instable d'une année à
+    l'autre dans la même figure (−0,61 en 2014, −1,61 en 2015, 3,32 en 2016, 2,71 en 2017). La valeur 2017 seule est
+    fragile pour un paramètre fixe. — Note d'origine : Page lue par eco-macro le 2026-12-14 (tâche J1-C1a) au moyen
+    d'un outil de lecture web qui résume la page : relevé à confirmer sur la page elle-même. Figure 5 : taux
+    d'épargne 2017 par quintile de niveau de vie (revenu disponible brut par unité de consommation) 2,71 / 4,99 /
+    9,65 / 11,23 / 28,37 %, ensemble 15,92 % ; marge d'erreur de plus de 1 % sur le revenu et la consommation. Titre
+    à contrôler. Cité par MAC-001.
   auteurs: Accardo, Billot (Insee)
   annee: 2020
 - id: insee-focus-338-epargne-2022
-  titre: Distribution du revenu, de la consommation et de l'épargne des ménages en 2022 (Insee Focus n° 338)
+  titre: Consommation et épargne par catégories de ménages en 2022 (Insee Focus n° 338, 5 novembre 2024)
   url: https://www.insee.fr/fr/statistiques/8272803
   type: rapport
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
   note: >-
-    Page lue par eco-macro le 2026-12-14 (outil de lecture web qui résume la page ; titre à contrôler). Taux
-    d'épargne nette 2022 par cinquième −29 / 0 / 6 / 10 / 27 %, ensemble 11 %. Concept différent de
-    insee-ip1815-epargne-quintiles-2017 (épargne nette) : recoupement seulement, non retenu. Cité par MAC-001.
+    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : page HTML lue directement. Titre corrigé : le
+    titre d'origine était inexact. Insee Focus n° 338, paru le 05/11/2024. Taux d'épargne nette (épargne nette
+    rapportée au revenu disponible net) en 2022, par cinquième de niveau de vie C1 à C5 : −29 / 0 / 6 / 10 / 27 %,
+    ensemble 11 %. Source : comptes nationaux distribués 2022, base 2020. Concept différent de
+    insee-ip1815-epargne-quintiles-2017 (net et non brut, niveau de vie et non RDB/UC) : l'usage comme simple
+    recoupement est justifié. — Note d'origine : Page lue par eco-macro le 2026-12-14 (outil de lecture web qui
+    résume la page ; titre à contrôler). Taux d'épargne nette 2022 par cinquième −29 / 0 / 6 / 10 / 27 %, ensemble
+    11 %. Concept différent de insee-ip1815-epargne-quintiles-2017 (épargne nette) : recoupement seulement, non
+    retenu. Cité par MAC-001.
   auteurs: André, Buresi (Insee)
   annee: 2024
 - id: cor-ra-2025-synthese
@@ -1885,17 +1899,24 @@
   auteurs: Conseil d'orientation des retraites
   annee: 2025
 - id: ofce-wp-2020-28-legarrec-touze
-  titre: Le multiplicateur de la dépense publique et l'investissement public (document de travail de l'OFCE n° 2020-28)
+  titre: 'Le multiplicateur d''investissement public : une revue de littérature (Sciences Po OFCE Working Paper n° 28/2020)'
   url: https://ofce.sciences-po.fr/pdf/dtravail/OFCEWP2020-28.pdf
   type: article
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
   note: >-
-    Ouvert par eco-macro le 2026-12-14, SHA-256 22aeb375613c18175d27a34c274d6968fde51a98bb5ea43eb791f9018f4fa481 ;
-    titre exact à contrôler. P. 3, résumé : multiplicateur moyen de la dépense publique de 0,8 dans la littérature,
-    de 1,3 à 2,5 en période de crise ; élasticité de la production au capital public de 0,01 à 0,5. Cité par
-    MAC-001 (domaine de validité, épisode des multiplicateurs proposé).
+    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : PDF rechargé, SHA-256 identique à celui
+    d'eco-macro, 29 pages. Titre corrigé : le titre d'origine était inexact ; Gilles Le Garrec et Vincent Touzé,
+    Sciences Po OFCE Working Paper n° 28/2020. Résumé (page 3 du PDF, sans numéro imprimé) : multiplicateur moyen
+    des dépenses publiques de 0,8 dans la littérature, valeurs de 1,3 à 2,5 à court terme en période de crise,
+    élasticité de la production au capital public de 0,01 à 0,5. P. 10 du PDF, tableau 1, d'après Gechert (2015) :
+    moyennes du multiplicateur de court terme de 0,55 à 1,05 selon la famille de modèles. Contexte : revue de
+    littérature multi-pays, pas une estimation française. — Note d'origine : Ouvert par eco-macro le 2026-12-14,
+    SHA-256 22aeb375613c18175d27a34c274d6968fde51a98bb5ea43eb791f9018f4fa481 ; titre exact à contrôler. P. 3, résumé
+    : multiplicateur moyen de la dépense publique de 0,8 dans la littérature, de 1,3 à 2,5 en période de crise ;
+    élasticité de la production au capital public de 0,01 à 0,5. Cité par MAC-001 (domaine de validité, épisode des
+    multiplicateurs proposé).
   auteurs: Le Garrec, Touzé (OFCE)
   annee: 2020
 - id: bce-irs-taux-long-terme-fr-de
@@ -2211,11 +2232,20 @@
   url: https://www.insee.fr/fr/statistiques/4648335
   type: donnees
   licence: Licence Ouverte Etalab 2.0
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14), page lue par l''outil de lecture web : paru le 15/09/2020 ; TF106 (csv, xlsx) ; nomenclature détaillée avec les postes 045
-    « Électricité, gaz et autres combustibles » et 0722 « Carburants et lubrifiants ». Découpage (déciles ou quintiles) et champ (France ou métropole) à confirmer par data-engineer à l''ouverture du fichier.'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : page HTML rechargée et lue directement, parue
+    le 15/09/2020, titre « Les dépenses des ménages en France en 2017 ». Elle propose TF106 (dépenses annuelles
+    moyennes selon le niveau de vie, csv et xlsx) et TF206 (structure des dépenses selon le niveau de vie). La
+    nomenclature contient 045 et 0722 (« Carburants et lubrifiants, antigel… »). Découpage DECUC : déciles 1 à 10 et
+    ensemble. Le fichier TF106 n'a pas été ouvert : aucune valeur n'y est citée. Même page que
+    insee-budget-famille-2017-tf206 : fusion proposée. — Note d'origine : Proposée par eco-fiscalite (tâche J1-C2a,
+    2026-12-14), page lue par l'outil de lecture web : paru le 15/09/2020 ; TF106 (csv, xlsx) ; nomenclature
+    détaillée avec les postes 045 « Électricité, gaz et autres combustibles » et 0722 « Carburants et lubrifiants ».
+    Découpage (déciles ou quintiles) et champ (France ou métropole) à confirmer par data-engineer à l'ouverture du
+    fichier.
   auteurs: Insee
   annee: 2020
 - id: labandeira-labeaga-lopez-otero-2017
@@ -2587,23 +2617,30 @@
   url: https://bdm.insee.fr/series/sdmx/data/CNT-2020-CSI?startPeriod=2009
   type: donnees
   licence: Licence Ouverte 2.0 (conditions générales de l'Insee, https://www.insee.fr/fr/information/2008466), à confirmer par conformite pour le service SDMX de la BDM
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
   auteurs: Insee
   annee: 2026
   note: >-
-    Fichiers du pipeline (source insee_bdm), téléchargés le 2026-12-14 par data-engineer (tâche J1-C1-3) : cnt_pib.xml
-    (https://bdm.insee.fr/series/sdmx/data/CNT-2020-PIB-EQB-RF?startPeriod=2009, 492 827 octets, empreinte du contenu
-    7f408cc030c7aad287f30ea3896a7adf1c3f02ef53680102ec35e2548988d8b4), cnt_secteurs.xml (CNT-2020-CSI, 2 365 056
-    octets, empreinte 2f07cc264d03aadc325b1080414298ae4a653bb86b17e88f6df07b0d674b9cb1), cnt_branches.xml (CNT-2020-CB,
-    4 296 058 octets, empreinte 5ffdaa80d7a4929e7a5078139b1412d5da5c30a14d701e3786ffc6f9ca3e0169). Le sha256 des
-    fichiers change à chaque requête (horodatage de l'en-tête SDMX) : l'empreinte du contenu (séries et observations)
-    est celle qui identifie la version. Dernier trimestre publié : 2026T3 (résultats détaillés). Relevés
-    (millions d'euros, CVS-CJO, 2026T3) : PIB en valeur 764 798 (idbank 011794859) ; capacités de financement S11 −95,
-    S12 −3 875, S13 −43 159, S14 41 561, S15 −317, S2 5 885 (somme nulle) ; recettes des APU 398 368, dépenses
-    441 527. Sert à macro.json (cœur macro, A4b point 15) et au paquet de validation de 2012. Page de présentation de la
-    BDM : https://www.insee.fr/fr/information/2868055. À vérifier par verificateur-sources ; licence du service à
+    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : flux CNT-2020-PIB-EQB-RF (492 827 octets) et
+    CNT-2020-CSI (2 365 056 octets) rechargés, de même taille que les fichiers de data-engineer ; dernier trimestre
+    2026-Q3. Valeurs 2026-Q3 en M€, CVS-CJO : PIB en valeur (idbank 011794859) 764 798. Capacités ou besoins de
+    financement : S11 −95 (011794757), S12 −3 875 (011794758), S13 −43 159 (011794759), S14 41 561 (011794760), S15
+    −317 (011794761), S2 5 885 (011794762) ; leur somme est nulle. Recettes des APU 398 368 (011794806), dépenses
+    441 527 (011794805). Le flux CNT-2020-CB n'a pas été rechargé : aucun relevé chiffré n'y est cité. — Note
+    d'origine : Fichiers du pipeline (source insee_bdm), téléchargés le 2026-12-14 par data-engineer (tâche J1-C1-3)
+    : cnt_pib.xml (https://bdm.insee.fr/series/sdmx/data/CNT-2020-PIB-EQB-RF?startPeriod=2009, 492 827 octets,
+    empreinte du contenu 7f408cc030c7aad287f30ea3896a7adf1c3f02ef53680102ec35e2548988d8b4), cnt_secteurs.xml
+    (CNT-2020-CSI, 2 365 056 octets, empreinte 2f07cc264d03aadc325b1080414298ae4a653bb86b17e88f6df07b0d674b9cb1),
+    cnt_branches.xml (CNT-2020-CB, 4 296 058 octets, empreinte
+    5ffdaa80d7a4929e7a5078139b1412d5da5c30a14d701e3786ffc6f9ca3e0169). Le sha256 des fichiers change à chaque
+    requête (horodatage de l'en-tête SDMX) : l'empreinte du contenu (séries et observations) est celle qui identifie
+    la version. Dernier trimestre publié : 2026T3 (résultats détaillés). Relevés (millions d'euros, CVS-CJO, 2026T3)
+    : PIB en valeur 764 798 (idbank 011794859) ; capacités de financement S11 −95, S12 −3 875, S13 −43 159, S14 41
+    561, S15 −317, S2 5 885 (somme nulle) ; recettes des APU 398 368, dépenses 441 527. Sert à macro.json (cœur
+    macro, A4b point 15) et au paquet de validation de 2012. Page de présentation de la BDM :
+    https://www.insee.fr/fr/information/2868055. À vérifier par verificateur-sources ; licence du service à
     confirmer par conformite.
 - id: insee-bdm-dette-trim-apu-2020
   titre: Dette trimestrielle des administrations publiques au sens de Maastricht (base 2020), flux SDMX DETTE-TRIM-APU-2020 de la BDM de l'Insee
@@ -2630,74 +2667,99 @@
   url: https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/001688527+011814630
   type: donnees
   licence: Licence Ouverte 2.0 (conditions générales de l'Insee, https://www.insee.fr/fr/information/2008466), à confirmer par conformite pour le service SDMX de la BDM
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
   auteurs: Insee
   annee: 2026
   note: >-
-    Fichiers du pipeline (source insee_bdm), téléchargés le 2026-12-14 par data-engineer (tâche J1-C1-3) :
-    chomage_ipc.xml (adresse ci-dessus, 61 088 octets, empreinte du contenu
+    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : chomage_ipc rechargé (61 088 octets, même
+    taille). Chômage BIT, ensemble, France hors Mayotte, CVS : 8,2 % en 2026-Q3 et 10,2 % en 2012-Q4. IPC base 2025,
+    ensemble des ménages, France : 103,46 en octobre 2026 ; le flux contient aussi novembre 2026 (102,72). Flux
+    TCRED-EMPLOI-SALARIE-TRIM rechargé (8 905 189 octets, même taille), dernier trimestre 2026-Q2. Il compte 1 473
+    séries d'emploi salarié en fin de trimestre par branche A17 : régions métropolitaines, Guadeloupe, Martinique,
+    Guyane et La Réunion, sans Mayotte. Il contient aussi des séries départementales marquées « Série arrêtée », à
+    écarter du pipeline. — Note d'origine : Fichiers du pipeline (source insee_bdm), téléchargés le 2026-12-14 par
+    data-engineer (tâche J1-C1-3) : chomage_ipc.xml (adresse ci-dessus, 61 088 octets, empreinte du contenu
     6fe90452f3e8937490872200649c2a7464975fe12b9a2a0ef5aef4c332f00fff) et emploi_regional.xml
     (https://bdm.insee.fr/series/sdmx/data/TCRED-EMPLOI-SALARIE-TRIM?startPeriod=2011, 8 905 189 octets, empreinte
-    3eac42aec5131d2c5c8ae5903e29b0c88da1da5fc4374cce4fad8cb51e237487). Relevés : chômage BIT, France hors Mayotte, CVS,
-    8,2 % en 2026T3 et 10,2 % en 2012T4 ; IPC base 2025, ensemble des ménages, France, 103,46 en octobre 2026 ; emploi
-    salarié en fin de trimestre par région (13 régions métropolitaines, Guadeloupe, Martinique, Guyane, La Réunion ;
-    Mayotte absente) et par branche A17. À vérifier par verificateur-sources.
+    3eac42aec5131d2c5c8ae5903e29b0c88da1da5fc4374cce4fad8cb51e237487). Relevés : chômage BIT, France hors Mayotte,
+    CVS, 8,2 % en 2026T3 et 10,2 % en 2012T4 ; IPC base 2025, ensemble des ménages, France, 103,46 en octobre 2026 ;
+    emploi salarié en fin de trimestre par région (13 régions métropolitaines, Guadeloupe, Martinique, Guyane, La
+    Réunion ; Mayotte absente) et par branche A17. À vérifier par verificateur-sources.
 - id: insee-cna-2020-patrimoine-t8200
   titre: Comptes nationaux annuels (base 2020), tableau 8.200, comptes de patrimoine des secteurs institutionnels en fin d'année (2025, et archive 1959-2019)
   url: https://www.insee.fr/fr/statistiques/fichier/8988859/T_8200_2025_fr.xlsx
   type: donnees
   licence: Licence Ouverte 2.0 (conditions générales de l'Insee, https://www.insee.fr/fr/information/2008466)
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
   auteurs: Insee
   annee: 2026
   note: >-
-    Fichiers du pipeline (source insee_comptes), page https://www.insee.fr/fr/statistiques/8988859 (« Comptes de
-    patrimoine en 2025 »), téléchargés le 2026-12-14 par data-engineer (tâche J1-C1-3) : T_8200_2025_fr.xlsx (14 897
-    octets, sha256 d289d4c8c46a7acb30c6b0980d7fc2044b691e182c8d7d28a8e40fd57eb61b13) et T_8200_1959_2019_fr.zip
+    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : T_8200_2025_fr.xlsx et T_8200_1959_2019_fr.zip
+    rechargés, SHA-256 identiques à ceux de data-engineer. Les styles du classeur sont illisibles par openpyxl :
+    lecture directe du XML. Fin 2025, lignes F (actifs et passifs financiers totaux), en Md€ : la différence actifs
+    − passifs vaut S11 −2 700,348 ; S12 −605,272 ; S13 −2 134,326 ; S14 5 242,551 ; S15 101,639 ; S2 95,756. Fin
+    2012 (membre T_8200_2012.xlsx) : S13 −1 383,534 ; S2 457,437, égal à son B90 puisque le reste du monde n'a pas
+    d'actifs non financiers. Conforme aux relevés. — Note d'origine : Fichiers du pipeline (source insee_comptes),
+    page https://www.insee.fr/fr/statistiques/8988859 (« Comptes de patrimoine en 2025 »), téléchargés le 2026-12-14
+    par data-engineer (tâche J1-C1-3) : T_8200_2025_fr.xlsx (14 897 octets, sha256
+    d289d4c8c46a7acb30c6b0980d7fc2044b691e182c8d7d28a8e40fd57eb61b13) et T_8200_1959_2019_fr.zip
     (https://www.insee.fr/fr/statistiques/fichier/8988859/T_8200_1959_2019_fr.zip, 770 570 octets, sha256
-    8a2ba41097266a0436c0d5c3b32d786f375d8c3181786d4536f8dfadc75b2a3d, membre T_8200_2012.xlsx). Lignes lues : F (total
-    des actifs financiers, total des passifs financiers) et B90, en milliards d'euros. Patrimoine financier net (actifs
-    − passifs) fin 2025 : S11 −2 700,348 ; S12 −605,272 ; S13 −2 134,326 ; S14 5 242,551 ; S15 101,639 ; S2 95,756. Fin
-    2012 : S13 −1 383,534 ; S2 457,437. À vérifier par verificateur-sources.
+    8a2ba41097266a0436c0d5c3b32d786f375d8c3181786d4536f8dfadc75b2a3d, membre T_8200_2012.xlsx). Lignes lues : F
+    (total des actifs financiers, total des passifs financiers) et B90, en milliards d'euros. Patrimoine financier
+    net (actifs − passifs) fin 2025 : S11 −2 700,348 ; S12 −605,272 ; S13 −2 134,326 ; S14 5 242,551 ; S15 101,639 ;
+    S2 95,756. Fin 2012 : S13 −1 383,534 ; S2 457,437. À vérifier par verificateur-sources.
 - id: insee-projection-population-active-2022
   titre: Projections de population active 2022-2070, figure 1 (population active observée et projetée en moyenne annuelle, scénario central), Insee
   url: https://www.insee.fr/fr/statistiques/fichier/6453758/ECRT2022_EC1.xlsx
   type: donnees
   licence: Licence Ouverte 2.0 (conditions générales de l'Insee, https://www.insee.fr/fr/information/2008466)
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
   auteurs: Insee
   annee: 2022
   note: >-
-    Fichier du pipeline (source insee_comptes), page https://www.insee.fr/fr/statistiques/6453758 (« Projections de
-    population active : le nombre d'actifs diminuerait à partir de 2040 »), téléchargé le 2026-12-14 par data-engineer
-    (tâche J1-C1-3), 46 083 octets, sha256 670e599b7724761622fb1150eb8c8df6a761ec16c4b5ba459b0749267bd1de01. Onglet
-    Figure_1, en milliers : population active simulée 30 123,6 en 2027, 30 193,6 en 2030, 30 460,7 en 2040. Exercice
-    antérieur à la réforme des retraites de 2023. Sert au scénario de population active de macro.json (rythme
-    seulement, raccordé au niveau de départ). À vérifier par verificateur-sources.
+    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : ECRT2022_EC1.xlsx rechargé, SHA-256 identique à
+    celui de data-engineer. Figure 1, population active en moyenne annuelle, en milliers, colonne « simulée » : 30
+    123,6 en 2027 ; 30 193,6 en 2030 ; 30 460,7 en 2040. Contexte : exercice de 2022, antérieur à la réforme des
+    retraites de 2023 ; l'usage en rythme seulement, raccordé au niveau de départ, est cohérent avec cette limite. —
+    Note d'origine : Fichier du pipeline (source insee_comptes), page https://www.insee.fr/fr/statistiques/6453758
+    (« Projections de population active : le nombre d'actifs diminuerait à partir de 2040 »), téléchargé le
+    2026-12-14 par data-engineer (tâche J1-C1-3), 46 083 octets, sha256
+    670e599b7724761622fb1150eb8c8df6a761ec16c4b5ba459b0749267bd1de01. Onglet Figure_1, en milliers : population
+    active simulée 30 123,6 en 2027, 30 193,6 en 2030, 30 460,7 en 2040. Exercice antérieur à la réforme des
+    retraites de 2023. Sert au scénario de population active de macro.json (rythme seulement, raccordé au niveau de
+    départ). À vérifier par verificateur-sources.
 - id: insee-budget-famille-2017-tf206
   titre: Enquête Budget de famille 2017, France hors Mayotte, tableau TF206, structure des dépenses selon le niveau de vie (coefficients budgétaires par décile)
   url: https://www.insee.fr/fr/statistiques/fichier/4648335/TF206.csv
   type: donnees
   licence: Licence Ouverte 2.0 (conditions générales de l'Insee, https://www.insee.fr/fr/information/2008466)
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
   auteurs: Insee
   annee: 2020
   note: >-
-    Fichier du pipeline (source insee_comptes), page https://www.insee.fr/fr/statistiques/4648335 (« Les dépenses des
-    ménages en France en 2017 »), téléchargé le 2026-12-14 par data-engineer (tâche J1-C1-3), 7 591 octets, sha256
+    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : TF206.csv rechargé, SHA-256 identique à celui
+    de data-engineer ; page parue le 15/09/2020. Coefficients budgétaires (%) par décile DECUC 1 à 10 et TOT. Poste
+    045 : 6,0 au 1er décile, 6,1, 5,9, 5,6, 5,4, 5,0, 5,0, 4,4, 4,3, puis 4,0 au 10e ; 4,9 pour l'ensemble. Poste
+    072 : 5,6 au 1er décile, 6,3, 6,3, 6,6, 7,2, 6,6, 6,5, 6,2, 6,2, puis 4,7 au 10e ; 6,1 pour l'ensemble. Contexte
+    : le poste 072 couvre toute l'utilisation des véhicules (pièces, entretien), au-delà des carburants (0722) ; et
+    le sous-poste 07221 range l'électricité avec les carburants. C'est donc bien un majorant, comme l'indique la
+    note d'origine. Le champ « France hors Mayotte » n'apparaît pas dans le texte de la page lu ici : à confirmer
+    dans la documentation. — Note d'origine : Fichier du pipeline (source insee_comptes), page
+    https://www.insee.fr/fr/statistiques/4648335 (« Les dépenses des ménages en France en 2017 »), téléchargé le
+    2026-12-14 par data-engineer (tâche J1-C1-3), 7 591 octets, sha256
     a90587abe7da57949b503bf2cda5ee2afc27870fd23461df5bafec0d7f05ce7a. Postes lus : 045 (électricité, gaz et autres
-    combustibles) et 072 (dépenses d'utilisation des véhicules personnels), par décile de niveau de vie (DECUC 1 à 10).
-    Relevés : 045 : 6,0 % au 1er décile, 4,0 % au 10e, 4,9 % pour l'ensemble ; 072 : 5,6 % au 1er décile, 4,7 % au 10e,
-    6,1 % pour l'ensemble. Sert à l'estimation (majorant) de la part de l'énergie fossile par segment, en attente de
-    FIN-001. À vérifier par verificateur-sources.
+    combustibles) et 072 (dépenses d'utilisation des véhicules personnels), par décile de niveau de vie (DECUC 1 à
+    10). Relevés : 045 : 6,0 % au 1er décile, 4,0 % au 10e, 4,9 % pour l'ensemble ; 072 : 5,6 % au 1er décile, 4,7 %
+    au 10e, 6,1 % pour l'ensemble. Sert à l'estimation (majorant) de la part de l'énergie fossile par segment, en
+    attente de FIN-001. À vérifier par verificateur-sources.
 - id: bce-irs-taux-longs-fr-de-2009
   titre: Taux d'intérêt à long terme harmonisés (critère de convergence, 10 ans), France et Allemagne, moyennes mensuelles depuis janvier 2009 (série IRS de la BCE), copie du pipeline
   url: https://data-api.ecb.europa.eu/service/data/IRS/M.FR.L.L40.CI.0000.EUR.N.Z?startPeriod=2009-01&format=csvdata
