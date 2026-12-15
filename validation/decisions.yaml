@@ -149,3 +149,18 @@ decisions:
     par: econometre (demandé par l'architecte, ADR 0003-A6 point 1 ; brief J1-C1-V1 du manager)
     le: '2026-12-15'
     reference: docs/adr/0003-architecture-moteur-j0.md (A6, point 1) ; validation/preenregistrement/C1-recalage-et-tirages.md (§ 3)
+  - episode: RDT-IR-G1
+    jalon: 1
+    decision: >-
+      Référence du contrôle RDT-IR-G1 (indexation des seuils du barème de l'IR, 1 point) confirmée avant tout calcul
+      du moteur : évaluation préalable de l'article 2 du PLF 2024, p. 18 (6,1 Md€ au titre des revenus de 2023 pour une
+      indexation de 4,8 %), fourchette 2024 de 1,08 à 1,55 Md€ par point. Motif : le § 2, point 3, de la spécification,
+      gelé le 2026-12-14 avant toute recherche, exige que la grandeur mesurée soit celle de la source ; le chiffrage du
+      PLF 2025 (3,7 Md€ pour 2 %), premier dans l'ordre d'A5.3, est une recette de l'année budgétaire 2025 (avis et
+      prélèvement à la source), pas l'effet annuel sur une année de revenus, défaut qui a rendu RDT-IS non comparable.
+      Il reste témoin, sans verdict. Le choix tient au texte des définitions, pas aux valeurs. RDT-IR-G2 (variation de
+      tous les taux) est `non_evaluable` : selon la décision de l'humain du 2026-12-15, le levier IR global n'ouvre que
+      si son contrôle passe ; ouvrir G2 sans contrôle relève de l'humain.
+    par: manager
+    le: '2026-12-15'
+    reference: validation/specifications/rendement-d-un-point.md (A5.3, A5.7) ; validation/decisions.yaml (IR-REC)
