@@ -13,6 +13,25 @@
 # Les identifiants de levier reprennent ceux de params/jeu/perimetre/demo.yaml.
 # Les épisodes proposés par les fiches (CSG-2018, TVA-2014, IS-2018-2022, CARBONE-2018-RENDEMENT) n'existent pas
 # encore dans validation/episodes/ : ils sont en commentaire, et « episode » vaut null jusqu'à leur création.
+#
+# Champs ajoutés (J1-C1-FIS7, réserve R-L1 de la revue de neutralité J1-N9), à porter dans
+# schemas/leviers.schema.json par data-engineer : etat (ouvert | ferme | ferme_biais | a_evaluer, comme demo.yaml) ;
+# motif (texte, obligatoire si etat vaut ferme) ; conditions (liste de textes, reprises de demo.yaml ou des revues) ;
+# parametre_propose (identifiant proposé par une fiche, pas encore inscrit au registre ; il n'entre pas dans la règle
+# « un paramètre légal dans un levier au plus » tant qu'il n'est pas dans parametres).
+#
+# RÈGLE COMMUNE À TOUS LES LEVIERS (décision BIAIS-COMMUN, validation/decisions.yaml ; réserve R-F4) :
+#   « Chaque fiche de levier chiffre, au bord de son domaine de validité, l'écart entre l'effet mécanique et l'effet
+#   avec le comportement omis, pris aux deux bornes de sa fourchette du registre, avec le facteur de transposition
+#   écrit. Si l'écart dépasse 5 % de l'effet mécanique (seuil de neutralité, hypothese_de_jeu), le levier porte un
+#   biais affiché, dans les deux sens, que son épisode de rendement soit vert ou non. » Une élasticité non vérifiée
+#   donne un biais affiché « non chiffré » (amendement A1.1). Le texte du biais est le même pour une hausse et une
+#   baisse.
+#
+# RÈGLE 4 DE D2 (revue de la phase A ; revue du périmètre, N1), pour tout levier présent ou à venir : la part de
+#   l'effet mécanique qui tombe sur le dernier décile de RFR par part est mesurée par econometre ; au-delà de la
+#   moitié, le levier est ferme_biais jusqu'à B10 (reconstruction C-B10-b), avec la clé levier.biais.sommet_ir.
+#   Tout passage de expose à true depuis ferme_biais est relu par la neutralité.
 - id: csg
   parametres:
     - fiscal.csg.taux.activite
@@ -23,8 +42,12 @@
     - fiscal.csg.taux.patrimoine_placements
   fiche: FIS-002
   episode: null          # proposé : CSG-2018 (FIS-002)
-  biais: null
+  biais: null            # levier.biais.sommet_ir si la mesure de la règle 4 de D2 place un réglage sous R1 (R-F2a) ; « non chiffré » pour le revenu déclaré (FIS-002, BIAIS-COMMUN)
   etiquette: effet_mecanique
+  etat: ferme
+  conditions:            # reprises de params/jeu/perimetre/demo.yaml (entrée csg)
+    - part de l'effet mécanique sur le dernier décile de RFR par part mesurée par econometre (D2, règle 4) ; au-delà de la moitié, le levier est ferme_biais jusqu'à B10
+    - si le levier règle à part la CSG sur les revenus du patrimoine, ce réglage suit R1 (ferme_biais jusqu'à B10, biais affiché), quel que soit l'état du reste du levier
   expose: false
 
 - id: tva_taux_normal
@@ -32,7 +55,7 @@
     - fiscal.tva.taux.normal
   fiche: FIS-003
   episode: null          # proposé : TVA-2014 (FIS-003)
-  biais: null
+  biais: null            # « non chiffré » tant que la répercussion n'est pas vérifiée (FIS-003, BIAIS-COMMUN) ; clé à créer par narrative-designer
   etiquette: effet_mecanique
   expose: false
 
@@ -41,8 +64,8 @@
     - fiscal.is.taux.normal
     - fiscal.is.taux.reduit_pme
   fiche: FIS-004
-  episode: null          # proposé : IS-2018-2022 (FIS-004)
-  biais: null
+  episode: null          # proposé : IS-2018-2022 (FIS-004) ; RDT-IS non_evaluable (décision du 2026-12-15) : biais « non chiffré »
+  biais: levier.biais.benefices_fixes   # R-F4 : écart de 17 à 39 % au bord du domaine (FIS-004) ; texte : « Les bénéfices déclarés, l'investissement et la distribution des bénéfices ne réagissent pas au taux dans cette version… »
   etiquette: effet_mecanique
   expose: false
 
@@ -69,8 +92,26 @@
     - fiscal.ir.bareme.tranche_5.taux
   fiche: FIS-001
   episode: IR-2020
-  biais: null            # condition R1 : exposé seulement avec IR-REC vert ou biais affiché
+  biais: levier.biais.sommet_ir   # texte chiffré tiré de data/jeu/B10-biais-sommet-ir.json (R-L1)
   etiquette: effet_mecanique
+  etat: ferme                     # taux par tranche fermés (C-B10-b non adopté, validation/decisions.yaml)
+  conditions:
+    - exposé seulement si IR-REC (reconstruction C-B10-b, ADR 0006 point 32) est vert, ou si B10 est affiché et testé dans les deux sens (R1 ; ADR 0004, point 6)
+    - le passage de expose à true est relu par la neutralité
+  expose: false
+
+- id: ir_global
+  parametres: []                  # aucun paramètre inscrit au registre à ce jour
+  parametre_propose: fiscal.ir.bareme.ecart_indexation   # forme A de FIS-007 (indexation des seuils), recommandée ; forme B (fiscal.ir.bareme.variation_taux) non retenue pour la démo
+  fiche: FIS-007
+  episode: null          # contrôle RDT-IR-G1 (PLF 2024, 1,08 à 1,55 Md€ par point) ; épisodes proposés INDEX-IR-2025, INDEX-IR-2023, GEL-IR-2012 (FIS-007)
+  biais: levier.biais.sommet_ir   # même clé que le barème tant que B10 n'est pas fait ; la part de l'effet au sommet (environ 10 % en forme A) est mesurée par econometre (règle 4 de D2)
+  etiquette: effet_mecanique
+  etat: a_evaluer
+  conditions:
+    - fiche FIS-007 validée et paramètre inscrit au registre par econometre ; forme retenue par le manager et l'architecte
+    - contrôle RDT-IR-G1 évalué (gelé avant tout calcul) ; RDT-IR-G2 (forme B) non évaluable sans décision de l'humain
+    - part de l'effet mécanique sur le dernier décile de RFR par part mesurée (D2, règle 4) ; F_tot mesuré (A1.2 du pré-enregistrement C1 : F_tot ≥ 1,5 ferme le levier)
   expose: false
 
 - id: indexation_baremes_prestations
@@ -101,7 +142,17 @@
   etiquette: effet_mecanique
   expose: false
 
+- id: impot_fortune
+  parametres: []
+  fiche: null
+  episode: null
+  biais: levier.biais.sommet_ir   # entre directement sous R1 (demo.yaml, N1, point 3)
+  etiquette: effet_mecanique
+  etat: ferme
+  motif: pas de fiche             # amendement A1 accepté (validation/decisions.yaml)
+  expose: false
+
 # Leviers de la démo sans paramètre légal inscrit à ce jour (fiche à écrire) : allegements_cotisations_patronales
-# (TRA-001), minima_sociaux (SOC-), retraites (RET-), impot_fortune (FIS-). Ils seront ajoutés avec leurs paramètres.
+# (TRA-001), minima_sociaux (SOC-), retraites (RET-). Ils seront ajoutés avec leurs paramètres.
 # Les facteurs fin.depense.{achats, pensions, transferts_actifs, autres}.facteur_volume n'appartiennent à aucun
 # levier de la démo.
