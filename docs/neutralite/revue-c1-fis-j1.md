@@ -37,7 +37,7 @@ d'un levier, pas son code :
 | FIN-001 | RÉSERVE | R-P1 domaine du solde ; R-P2 valeur `I_0` ; R-P3 base de référence de la rémunération publique ; R-P4 lecture de K1 ; R-P5 borne de l'IS |
 | Prime de risque (forme) | OK | aucune voie dominante par construction (section 3) |
 
-(Suite de la table : TRA-001, FIS-002 à FIS-005, registres et `leviers.yaml` dans la section 5.)
+Table complète, avec TRA-001, FIS-002 à FIS-005, les registres et `leviers.yaml` : section 8.
 
 ---
 
@@ -482,7 +482,7 @@ mêmes équations dans les deux sens.
   - La répercussion `φ` est la même que pour la TVA.
 - **Validité pour |Δc| ≤ 15 €/t : OK, l'asymétrie est justifiée.** Le domaine est symétrique autour de 44,6 €/t et
   sourcé par la plus grande variation observée (+14,1 €/t en 2018). Les bornes du levier ne sont pas symétriques
-  (0 et 100). Elles sont de définition et de jeu, et la fiche les sourcent (`c ≥ 0` ; cible de 2030 de la loi
+  (0 et 100). Elles sont de définition et de jeu, et la fiche les source (`c ≥ 0` ; cible de 2030 de la loi
   de 2015). Au-delà de 15 €/t dans un sens ou dans l'autre, la même mention s'affiche.
 - **Biais « émissions fixes » affiché même avec l'épisode vert : j'approuve la décision du manager.**
   CARBONE-2018-RENDEMENT ne valide que le rendement à assiette donnée, pas l'absence de réaction des émissions.
