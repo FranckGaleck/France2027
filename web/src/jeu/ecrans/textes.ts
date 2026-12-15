@@ -41,3 +41,9 @@ export function texteIndice(indice: number): string {
 export function rendre(x: Texte): string {
   return (t as (cle: CleInterface, args?: Readonly<Record<string, string | number>>) => string)(x.cle, x.args);
 }
+
+/** « octobre » (mois civil de 1 à 12, lu dans les paramètres ou dans la vue). */
+export function nomMois(mois: number): string {
+  const cle = MOIS[mois - 1];
+  return cle === undefined ? String(mois) : t(cle as "calendrier.mois.m1");
+}

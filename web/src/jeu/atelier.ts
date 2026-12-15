@@ -6,17 +6,20 @@
 //
 // - Chaque modification crée une version du brouillon ; une réponse d'une version dépassée est ignorée.
 // - La prévision part seule une seconde après la dernière modification, ou sur « Prévoir maintenant ».
-// - Un brouillon préparé n'engage rien ; il est gardé d'un mois à l'autre ; au mois suivant, sa prévision passe en
-//   « prévision d'un mois précédent » (gardée en gris) et elle est recalculée.
+// - Un brouillon préparé n'engage rien ; il est gardé d'un mois à l'autre. Au mois suivant, sa prévision devient la
+//   « prévision d'une version précédente » (objet du moteur gardé tel quel, en gris, avec sa date) et elle est refaite.
+// - « Déposer » n'est montré que dans le mois de dépôt du texte (paramètres du calendrier, repli D2/D5 de
+//   docs/ux/j1-parcours.md §8.1) ; le texte budgétaire demande en plus une hypothèse de croissance, sans présélection.
 // - « Déposer » n'est actif qu'avec le prix complet de la version affichée et, si l'ensemble des conseillers existe,
 //   sa prévision complète.
 
-import { batch, computed, signal } from "@preact/signals";
+import { batch, computed, signal, type Signal } from "@preact/signals";
 import type { CleInterface } from "../i18n/t";
 import type { Bornes, Changement, Lot, Prevision, Prix, Refus, VueJoueur } from "../moteur/client";
 import { ErreurMoteur } from "../moteur/client";
 import type { Brouillon } from "../moteur/session";
 import type { ProgressionMembre } from "../moteur/session";
+import { MOIS_DEPOT } from "./calendrier";
 import type { IdTexte } from "./leviers";
 import { natureTexte } from "./leviers";
 
@@ -71,6 +74,20 @@ const VIDE: BrouillonTexte = { changements: new Map(), prepare: false };
 export interface EtatDepot {
   readonly actif: boolean;
   readonly raison: CleInterface | null;
+  /** Fenêtre de dépôt fermée ce mois-ci : mois civil où elle s'ouvre (« Déposer » n'est pas montré). */
+  readonly moisOuverture?: number;
+  /** Prévision en cours : progression citée dans la raison (« 12 sur 30 »). */
+  readonly progression?: { readonly recus: number; readonly total: number };
+}
+
+/** Hypothèse de croissance du texte budgétaire (design §17.6) ; choisie sans présélection. */
+export type Hypothese = "basse" | "centrale" | "haute";
+export const HYPOTHESES: readonly Hypothese[] = ["basse", "centrale", "haute"];
+
+/** Prévision complète rendue un mois précédent, gardée telle quelle et affichée en gris. */
+export interface PrevisionPrecedente {
+  readonly prevision: Prevision;
+  readonly date: VueJoueur["date"];
 }
 
 export class Atelier {
@@ -90,6 +107,12 @@ export class Atelier {
   readonly depose = signal<Prix | null>(null);
   /** Vrai pendant l'avance du mois : les commandes vers le moteur sont suspendues. */
   readonly suspendu = signal(false);
+  /** Prévision du mois précédent (brouillon gardé d'un mois à l'autre), en gris. */
+  readonly previsionPrecedente = signal<PrevisionPrecedente | null>(null);
+  /** Mois civil de la vue (fenêtres de dépôt). */
+  readonly moisCivil: Signal<number>;
+  /** Hypothèse de croissance choisie (texte budgétaire) ; aucune par défaut. */
+  readonly hypothese = signal<Hypothese | null>(null);
 
   /** Dernières bornes lues, gardées affichées pendant le calcul d'une nouvelle version. */
   dernieresBornes: ReadonlyMap<string, Bornes> = new Map();
@@ -101,7 +124,19 @@ export class Atelier {
     /** Paramètres dont l'atelier affiche les bornes. */
     private readonly parametres: () => readonly string[],
     private readonly minuterie: Minuterie = MINUTERIE_NAVIGATEUR,
-  ) {}
+  ) {
+    this.moisCivil = signal(session.vue.date.mois);
+    this.dateVue = { ...session.vue.date };
+  }
+
+  /** Date de la vue sur laquelle la prévision affichée a été demandée (la session garde une vue qui change). */
+  private dateVue: VueJoueur["date"];
+
+  /** Fenêtre de dépôt du texte affiché ouverte ce mois-ci (paramètres du calendrier). */
+  readonly fenetreOuverte = computed(() => {
+    const id = this.texte.value;
+    return id !== null && MOIS_DEPOT[id] === this.moisCivil.value;
+  });
 
   /** Brouillon du texte affiché. */
   readonly courant = computed<BrouillonTexte>(() => {
@@ -130,9 +165,14 @@ export class Atelier {
   /** Choisit le texte affiché (`null` : ne rien préparer). */
   choisirTexte(id: IdTexte | null): void {
     if (id === this.texte.value) return;
-    this.texte.value = id;
-    this.refusDepot.value = null;
-    this.depose.value = null;
+    batch(() => {
+      this.texte.value = id;
+      this.refusDepot.value = null;
+      this.depose.value = null;
+      this.previsionPrecedente.value = null;
+      this.previsionPerimee.value = null;
+      this.prevision.value = { etat: "aucune" };
+    });
     this.relancer();
   }
 
@@ -184,14 +224,18 @@ export class Atelier {
   readonly depot = computed<EtatDepot>(() => {
     const v = this.version.value;
     if (this.suspendu.value) return { actif: false, raison: "atelier.raison.avance" };
-    if (this.texte.value === null || this.courant.value.changements.size === 0) return { actif: false, raison: "atelier.raison.vide" };
+    const texte = this.texte.value;
+    if (texte === null || this.courant.value.changements.size === 0) return { actif: false, raison: "atelier.raison.vide" };
+    if (!this.fenetreOuverte.value) return { actif: false, raison: "atelier.raison.fenetre", moisOuverture: MOIS_DEPOT[texte] };
     const r = this.reponse.value;
     if (r?.version === v && r.valeur.immediat.refus !== null) return { actif: false, raison: "atelier.raison.refus" };
     const p = this.prevision.value;
-    if (p.etat === "attente" || p.etat === "en_cours" || p.etat === "aucune") {
-      return { actif: false, raison: "atelier.raison.attente_prevision" };
+    if (p.etat === "en_cours") {
+      return { actif: false, raison: "atelier.raison.en_cours", progression: { recus: p.recus, total: p.total } };
     }
+    if (p.etat === "attente" || p.etat === "aucune") return { actif: false, raison: "atelier.raison.attente_prevision" };
     if (this.prixComplet.value?.version !== v) return { actif: false, raison: "atelier.raison.attente_prix" };
+    if (texte === "budget" && this.hypothese.value === null) return { actif: false, raison: "atelier.raison.hypothese" };
     return { actif: true, raison: null };
   });
 
@@ -213,6 +257,8 @@ export class Atelier {
         this.prixComplet.value = null;
         this.prevision.value = { etat: "aucune" };
         this.previsionPerimee.value = null;
+        this.previsionPrecedente.value = null;
+        if (texte === "budget") this.hypothese.value = null;
       });
     } catch (e) {
       if (e instanceof ErreurMoteur && e.refus !== null) this.refusDepot.value = e.refus;
@@ -225,9 +271,16 @@ export class Atelier {
    * gardée en gris, et le brouillon affiché est recalculé.
    */
   nouveauMois(session: SessionAtelier): void {
-    this.session = session;
     const p = this.prevision.value;
-    if (p.etat === "faite") this.previsionPerimee.value = p.prevision;
+    const faite = p.etat === "faite" ? p.prevision : this.previsionPerimee.value;
+    batch(() => {
+      if (faite !== null) this.previsionPrecedente.value = { prevision: faite, date: this.dateVue };
+      this.previsionPerimee.value = null;
+      this.prevision.value = { etat: "aucune" };
+      this.moisCivil.value = session.vue.date.mois;
+    });
+    this.session = session;
+    this.dateVue = { ...session.vue.date };
     this.relancer();
   }
 

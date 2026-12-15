@@ -22,8 +22,11 @@ export type Ecran = "tableau" | "atelier" | "carte";
 export type EtapeLancement = "famille" | "cap";
 export type ModeAvance = "mois_suivant" | "prochain_evenement";
 
-/** Bulles de première rencontre (parcours B) : une seule fois chacune. */
+/** Bulles de première rencontre (parcours B) : une seule fois chacune, une seule visible à la fois. */
 export type IdBulle = "tableau" | "bandeau" | "publication" | "brouillon";
+
+/** Ordre du script (docs/ux/j1-tutoriel.md §2) : la seconde bulle d'un écran attend la fermeture de la première. */
+export const ORDRE_BULLES: readonly IdBulle[] = ["tableau", "brouillon", "bandeau", "publication"];
 
 /** Message court affiché sous la barre (sauvegarde, refus, erreur). */
 export type Message =
@@ -66,6 +69,8 @@ export class Jeu {
   readonly guide = signal(true);
   readonly bullesVues = signal<ReadonlySet<IdBulle>>(new Set());
   readonly ecart = signal<EcartStatuQuo | null>(null);
+  /** « Ne rien déposer cette session » choisi ce mois-ci (session extraordinaire) ; remis à zéro à chaque mois. */
+  readonly rienDepose = signal(false);
   /** Réponse à `persist()` (ADR 0007, point 2.4) ; hors « accordé », le menu le dit. */
   readonly persistance = signal<"accorde" | "refuse" | "indisponible" | null>(null);
 
@@ -165,6 +170,7 @@ export class Jeu {
       this.avance.value = true;
       this.pauses.value = [];
       this.message.value = null;
+      this.rienDepose.value = false;
       if (this.atelier !== null) this.atelier.suspendu.value = true;
     });
     try {
@@ -253,6 +259,16 @@ export class Jeu {
   /** Une bulle de première rencontre est-elle à montrer ? */
   bulleAMontrer(id: IdBulle): boolean {
     return this.guide.value && !this.bullesVues.value.has(id);
+  }
+
+  /** La bulle à montrer parmi celles dont l'élément est à l'écran : la première du script pas encore vue. */
+  premiereBulle(presentes: readonly IdBulle[]): IdBulle | null {
+    return ORDRE_BULLES.find((id) => presentes.includes(id) && this.bulleAMontrer(id)) ?? null;
+  }
+
+  /** « Ne rien déposer cette session » : aucune commande au moteur ; le brouillon reste dans l'atelier. */
+  neRienDeposer(): void {
+    this.rienDepose.value = true;
   }
 
   bulleVue(id: IdBulle): void {

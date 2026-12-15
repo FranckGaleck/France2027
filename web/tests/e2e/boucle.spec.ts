@@ -36,7 +36,7 @@ async function chevauchements(page: Page, selecteur: string): Promise<string[]> 
   }, selecteur);
 }
 
-const BLOCS = ".barre > *, .nav, .zone, .tuile, .annee-chiffre, .pourquoi, .bulle, .pause-auto, .resume, .message, .menu";
+const BLOCS = ".barre > *, .nav, .zone, .tuile, .annee-chiffre, .carte-texte, .pourquoi, .bulle, .pause-auto, .resume, .message, .menu";
 
 test("titre, lancement en deux écrans, tableau de bord avec emplacements marqués", async ({ page }) => {
   await lancer(page);
@@ -65,29 +65,81 @@ test("« Pourquoi ce chiffre ? » sur chaque indicateur affiché, niveau 2 en un
   await expect(page.getByTestId("pourquoi")).toHaveCount(0);
 });
 
-test("atelier : effet mécanique étiqueté à la hausse et à la baisse, bandeau, dépôt", async ({ page }) => {
+test("juin : brouillon du texte de juillet, sans présélection ni dépôt ; effet mécanique étiqueté dans les deux sens", async ({ page }) => {
   await lancer(page);
-  await page.locator('[data-ecran="atelier"]').click();
-  await page.locator('[data-texte="juillet"]').click();
+  await expect(page.getByTestId("ministre")).toBeVisible();
+  await page.getByTestId("voir-textes").click();
+  // Deux cartes à deux sens au même rang, rien de présélectionné, « Ne rien préparer » au même rang.
+  const paire = page.getByTestId("paire-juillet");
+  await expect(paire.locator("[data-carte]")).toHaveCount(2);
+  await expect(paire.locator("[data-sens]")).toHaveCount(4);
+  await expect(page.locator('[data-texte="rien"]')).toBeVisible();
   await expect(page.getByTestId("etiquette-levier").first()).toBeVisible();
   const ligne = page.locator('[data-parametre="fiscal.ir.bareme.tranche_3.taux"]');
   for (const sens of ["Hausse d'un pas", "Baisse d'un pas", "Baisse d'un pas"]) {
     await ligne.getByRole("button", { name: sens }).click();
   }
-  // Une baisse d'un pas par rapport à la règle en vigueur.
   const effet = page.getByTestId("effet");
   await expect(effet.getByTestId("etiquette-mecanique")).toHaveCount(3);
   await expect(effet.getByTestId("etiquette-mecanique").first()).toHaveText("effet mécanique, avant comportements");
-  await expect(page.getByTestId("bandeau").getByTestId("etiquette-mecanique")).toHaveCount(1);
   await ligne.getByRole("button", { name: "Hausse d'un pas" }).click();
   await ligne.getByRole("button", { name: "Hausse d'un pas" }).click();
   await expect(effet.getByTestId("etiquette-mecanique")).toHaveCount(3);
-  // Déposer suit le prix complet ; sa raison est écrite tant qu'il est inactif.
-  await expect(page.getByTestId("deposer")).toBeEnabled({ timeout: 30_000 });
-  await expect(page.getByTestId("bandeau")).toHaveAttribute("data-complet", "true");
+  // Bandeau complet, prix d'un dépôt en juillet ; aucun bouton « Déposer » en juin, la raison le dit.
+  await expect(page.getByTestId("bandeau")).toHaveAttribute("data-complet", "true", { timeout: 30_000 });
+  await expect(page.getByTestId("mention-fenetre")).toBeVisible();
+  await expect(page.getByTestId("deposer")).toHaveCount(0);
+  await expect(page.getByTestId("raison-depot")).toContainText("juillet");
   expect(await chevauchements(page, BLOCS)).toEqual([]);
-  await page.getByTestId("deposer").click();
-  await expect(page.getByTestId("depose")).toBeVisible();
+  await page.getByTestId("preparer").click();
+  await expect(page.getByTestId("preparer")).toHaveText("Préparer pour juillet");
+});
+
+test("juillet : session extraordinaire, brouillon de juin en tête, dépôt, puis l'emplacement de E1", async ({ page }) => {
+  await lancer(page);
+  await page.getByTestId("voir-textes").click();
+  const ligne = page.locator('[data-parametre="fiscal.ir.bareme.tranche_3.taux"]');
+  await ligne.getByRole("button", { name: "Hausse d'un pas" }).click();
+  await expect(page.getByTestId("bandeau")).toHaveAttribute("data-complet", "true", { timeout: 30_000 });
+  await page.getByTestId("preparer").click();
+  await page.locator('[data-ecran="tableau"]').click();
+  await page.getByTestId("mois-suivant").click();
+  const session = page.getByTestId("session-juillet");
+  await expect(session).toBeVisible({ timeout: 30_000 });
+  await expect(session.getByRole("button", { name: "Ne rien déposer cette session" })).toBeVisible();
+  await expect(session.getByRole("button", { name: "Prendre l'autre texte" })).toBeVisible();
+  await expect(session.getByTestId("deposer")).toBeEnabled({ timeout: 30_000 });
+  expect(await chevauchements(page, BLOCS)).toEqual([]);
+  await session.getByTestId("deposer").click();
+  await expect(session.getByTestId("depose")).toBeVisible();
+  await expect(session.getByTestId("e1")).toBeVisible();
+});
+
+test("septembre : brouillon du budget ; octobre : dépôt après le choix d'une hypothèse, sans présélection", async ({ page }) => {
+  await lancer(page);
+  for (let i = 0; i < 3; i++) {
+    const date = await page.getByTestId("date").textContent();
+    await page.getByTestId("mois-suivant").click();
+    await expect(page.getByTestId("date")).not.toHaveText(date ?? "", { timeout: 30_000 });
+  }
+  await expect(page.getByTestId("date")).toContainText("septembre");
+  await page.locator('[data-ecran="atelier"]').click();
+  await page.locator('[data-texte="budget"]').click();
+  const ligne = page.locator('[data-parametre="fiscal.ir.bareme.tranche_4.taux"]');
+  await ligne.getByRole("button", { name: "Hausse d'un pas" }).click();
+  await expect(page.getByTestId("bandeau")).toHaveAttribute("data-complet", "true", { timeout: 30_000 });
+  await expect(page.getByTestId("deposer")).toHaveCount(0);
+  await expect(page.getByTestId("preparer")).toHaveText("Préparer pour octobre");
+  await page.getByTestId("preparer").click();
+  await page.getByTestId("mois-suivant").click();
+  await expect(page.getByTestId("date")).toContainText("octobre", { timeout: 30_000 });
+  const hypothese = page.getByTestId("hypothese");
+  await expect(hypothese.locator('[aria-checked="true"]')).toHaveCount(0);
+  await expect(page.getByTestId("raison-depot")).toContainText("hypothèse", { timeout: 30_000 });
+  await expect(page.getByTestId("deposer")).toBeDisabled();
+  await hypothese.locator('[data-hypothese="centrale"]').click();
+  await expect(page.getByTestId("deposer")).toBeEnabled();
+  expect(await chevauchements(page, BLOCS)).toEqual([]);
 });
 
 test("mois suivant, sauvegarde automatique, « Reprendre » après rechargement", async ({ page }) => {

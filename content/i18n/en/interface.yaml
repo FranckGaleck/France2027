@@ -127,6 +127,9 @@ barre:
   menu: null
   pourquoi: null
   fin_de_mois: null
+  cap_attente: null
+  cap_aide: null
+  prochain_attente: null
 nav:
   region: null
   tableau: null
@@ -152,6 +155,7 @@ pause_auto:
   publication: null
   publication_attente: null
   etude_rendue: null
+  session_extraordinaire: null
   voir: null
   continuer: null
 tableau:
@@ -261,10 +265,14 @@ atelier:
     degeneree: null
     sans_ensemble: null
     perimee: null
+    mois_precedent: null
+    voir_precedente: null
     erreur: null
     serie: null
     tirages: null
   preparer: null
+  preparer_pour: null
+  mention_fenetre: null
   prepare: null
   deposer: null
   raison:
@@ -273,6 +281,9 @@ atelier:
     attente_prix: null
     attente_prevision: null
     avance: null
+    fenetre: null
+    hypothese: null
+    en_cours: null
   depose: null
   rien_choisi: null
 pourquoi:
@@ -322,6 +333,7 @@ bulle:
   publication: null
   tableau: null
   brouillon: null
+  session: null
 fin:
   titre: null
   resume: null
@@ -412,3 +424,34 @@ moment:
     edition: null
     breves: null
     fait: null
+juin:
+  ministre: null
+  dossier: null
+  ministre_attente: null
+  voir_textes: null
+paire:
+  titre: null
+  resume: null
+  sous_titre: null
+  sens:
+    baisse: null
+    hausse: null
+  attente: null
+  rien: null
+  test: null
+juillet:
+  titre: null
+  sans_brouillon: null
+  deposer: null
+  modifier: null
+  autre: null
+  rien: null
+  rien_fait: null
+  e1: null
+hypothese:
+  titre: null
+  resume: null
+  basse: null
+  centrale: null
+  haute: null
+  attente: null

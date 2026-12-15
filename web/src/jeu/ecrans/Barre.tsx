@@ -1,5 +1,7 @@
-// Barre permanente (docs/ux/j1-parcours.md §2.1) : date, ressources (chacune avec « Pourquoi ce chiffre ? »), menu,
-// avance du temps. Pendant l'avance, la barre le dit et le contenu reste lisible ; les commandes sont suspendues.
+// Barre permanente (docs/ux/j1-parcours.md §2.1 et §4.15) : pastille « Cap », date et prochain rendez-vous,
+// ressources (chacune avec « Pourquoi ce chiffre ? »), menu, avance du temps. La pastille et le rendez-vous sont des
+// emplacements marqués tant que le moteur ne rend ni `objectifs` (D7) ni l'agenda ordonné (D5) : l'écran ne date rien.
+// Pendant l'avance, la barre le dit et le contenu reste lisible ; les commandes sont suspendues.
 
 import { t } from "../../i18n/t";
 import { regle } from "../chiffre";
@@ -15,9 +17,14 @@ export function Barre({ jeu }: { readonly jeu: Jeu }) {
   const r = vue.ressources;
   return (
     <header class="barre" aria-label={t("barre.region")}>
+      <div class="cap" data-testid="cap" title={t("barre.cap_aide")}>
+        <b>{t("objectif.cap")}</b>
+        <small class="emplacement">{t("barre.cap_attente")}</small>
+      </div>
       <div class="date">
         <b data-testid="date">{texteDate(vue.date)}</b>
         <small>{t("barre.mois", { n: vue.mois + 1 })}</small>
+        <small class="secondaire" data-testid="prochain">{t("barre.prochain_attente")}</small>
       </div>
       <div class="ressource">
         <span>{t("barre.capital")}</span>

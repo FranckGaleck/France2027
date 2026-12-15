@@ -74,6 +74,11 @@ describe("pauses automatiques", () => {
     const etudes = { en_cours: [], rendues: [{ question: "q", rang: 1, mois_rendu: 4, signal: [], precision: 0 }] };
     expect(pausesDuMois(vue([], { etudes }))).toEqual(["etude_rendue"]);
   });
+
+  it("session extraordinaire au mois civil du calendrier (juillet), avant la publication", () => {
+    const juillet = { annee: 2027, mois: 7 };
+    expect(pausesDuMois(vue([], { date: juillet, mois_de_resultats: true }))).toEqual(["session_extraordinaire", "publication"]);
+  });
 });
 
 describe("écriture des nombres", () => {

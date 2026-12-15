@@ -549,3 +549,50 @@ dl dd {
   border-left: 3px solid var(--accent);
   padding-left: 8px;
 }
+
+/* Parcours B : pastille « Cap », paire de juillet, session extraordinaire, ministre. */
+.barre .cap {
+  display: flex;
+  flex-direction: column;
+  max-width: 220px;
+  padding: 4px 8px;
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+}
+
+.barre .cap .emplacement {
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.grille2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.carte-texte {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--bordure-legere);
+  border-radius: 4px;
+}
+
+.carte-texte h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.session {
+  border: 2px solid var(--accent);
+}
+
+.session,
+.ministre {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

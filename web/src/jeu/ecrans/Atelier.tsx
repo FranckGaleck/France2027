@@ -1,12 +1,17 @@
-// Atelier de loi (maquettes 06 à 11, parcours B) : choix du texte à préparer (de même rang, « Ne rien préparer »
-// compris), leviers et étiquette discrète de chaque levier, réponse immédiate (règle avant et après, bornes, refus,
-// effet mécanique étiqueté), prévision des conseillers avec son attente lisible (F7), bandeau de coût, « Préparer
-// pour plus tard » et « Déposer », avec la raison écrite quand il est inactif. Tout vient du moteur.
+// Atelier de loi (maquettes 34, 06 à 11 et 21, parcours B) : choix du texte à préparer (de même rang, « Ne rien
+// préparer » compris), paire de juillet (deux cartes à deux sens, sans présélection), leviers et étiquette discrète de
+// chaque levier, réponse immédiate (règle avant et après, bornes, refus, effet mécanique étiqueté), prévision des
+// conseillers avec son attente lisible (F7) et celle du mois précédent en gris, bandeau de coût, « Préparer pour
+// ⟨mois⟩ » hors du mois de dépôt, « Déposer » dans ce mois (hypothèse de croissance du budget sans présélection),
+// avec la raison écrite quand il est inactif. Tout chiffre vient du moteur.
 
 import { t } from "../../i18n/t";
-import type { Bornes, Refus } from "../../moteur/client";
+import type { Bornes, Prevision as PrevisionMoteur, Refus } from "../../moteur/client";
 import { libelleParametre } from "../../i18n/parametres";
 import type { Atelier } from "../atelier";
+import { HYPOTHESES } from "../atelier";
+import { MOIS_DEPOT } from "../calendrier";
+import { PAIRE_JUILLET } from "../paire";
 import type { LevierAtelier } from "../leviers";
 import { leviersAtelier, TEXTES } from "../leviers";
 import { nombre, selonUnite } from "../format";
@@ -15,7 +20,7 @@ import { chiffreSerie, lignesEffet, serieDegeneree, termesBandeau } from "../vue
 import { Bulle } from "./Bulle";
 import { ValeurChiffre } from "./Chiffre";
 import { BoutonPourquoi } from "./Pourquoi";
-import { rendre, texteTrimestre } from "./textes";
+import { nomMois, rendre, texteDate, texteTrimestre } from "./textes";
 
 /** Facteur d'affichage d'une unité du registre (une part s'écrit en pour cent). */
 const facteur = (unite: string): number => (unite === "part" ? 100 : 1);
@@ -109,7 +114,7 @@ function Levier({ atelier, levier }: { readonly atelier: Atelier; readonly levie
   );
 }
 
-function TexteRefus({ refus }: { readonly refus: Refus }) {
+export function TexteRefus({ refus }: { readonly refus: Refus }) {
   if (refus.motif === "HORS_BORNE" && refus.admissible !== null && refus.parametre !== null) {
     const unite = refus.unite ?? "";
     return (
@@ -128,9 +133,10 @@ function TexteRefus({ refus }: { readonly refus: Refus }) {
   return <>{t("atelier.refus.generique", { motif: refus.motif })}</>;
 }
 
-function Prevision({ atelier }: { readonly atelier: Atelier }) {
+export function Prevision({ atelier }: { readonly atelier: Atelier }) {
   const p = atelier.prevision.value;
   const perimee = atelier.previsionPerimee.value;
+  const precedente = atelier.previsionPrecedente.value;
   return (
     <section class="zone prevision" aria-labelledby="t-prevision" data-testid="prevision" data-etat={p.etat}>
       <h2 id="t-prevision">{t("atelier.prevision.titre")}</h2>
@@ -167,11 +173,23 @@ function Prevision({ atelier }: { readonly atelier: Atelier }) {
           <TableauPrevision prevision={perimee} />
         </div>
       ) : null}
+      {precedente === null ? null : p.etat === "faite" ? (
+        <details class="perime" data-testid="prevision-precedente">
+          <summary>{t("atelier.prevision.voir_precedente", { mois: nomMois(precedente.date.mois) })}</summary>
+          <p>{t("atelier.prevision.mois_precedent", { date: texteDate(precedente.date) })}</p>
+          <TableauPrevision prevision={precedente.prevision} />
+        </details>
+      ) : (
+        <div class="perime" data-testid="prevision-precedente">
+          <p>{t("atelier.prevision.mois_precedent", { date: texteDate(precedente.date) })}</p>
+          <TableauPrevision prevision={precedente.prevision} />
+        </div>
+      )}
     </section>
   );
 }
 
-function TableauPrevision({ prevision }: { readonly prevision: import("../../moteur/client").Prevision }) {
+function TableauPrevision({ prevision }: { readonly prevision: PrevisionMoteur }) {
   return (
     <>
       {prevision.series.map((s) => (
@@ -201,6 +219,155 @@ function TableauPrevision({ prevision }: { readonly prevision: import("../../mot
   );
 }
 
+/** Bandeau de coût du texte affiché (partiel, puis complet) ; hors du mois de dépôt, le mois où ce prix serait payé. */
+export function BandeauCout({ jeu, atelier, bulle }: { readonly jeu: Jeu; readonly atelier: Atelier; readonly bulle: boolean }) {
+  const r = atelier.reponse.value;
+  const actuelle = r?.version === atelier.version.value ? r.valeur : null;
+  const prix =
+    atelier.prixComplet.value?.version === atelier.version.value ? atelier.prixComplet.value.valeur : (actuelle?.immediat.prix ?? null);
+  const texte = atelier.texte.value;
+  if (atelier.courant.value.changements.size === 0 || prix === null || texte === null) return null;
+  return (
+    <section class="zone bandeau" aria-labelledby="t-bandeau" data-testid="bandeau" data-complet={prix.complet}>
+      <h2 id="t-bandeau">
+        {t("atelier.bandeau.titre")} <BoutonPourquoi jeu={jeu} id="atelier:prix" />
+      </h2>
+      <dl>
+        {termesBandeau(prix, actuelle?.immediat ?? null).map((terme) => (
+          <div key={terme.libelle}>
+            <dt>{rendre({ cle: terme.libelle })}</dt>
+            <dd>
+              {terme.contenu.nature === "texte" ? (
+                rendre({ cle: terme.contenu.cle, args: terme.contenu.args })
+              ) : (
+                <ValeurChiffre chiffre={terme.contenu.chiffre} />
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {prix.complet && atelier.prevision.value.etat === "sans_ensemble" ? (
+        <p class="secondaire">{t("atelier.bandeau.complet_sans_ensemble")}</p>
+      ) : null}
+      {atelier.fenetreOuverte.value ? null : (
+        <p class="secondaire" data-testid="mention-fenetre">{t("atelier.mention_fenetre", { mois: nomMois(MOIS_DEPOT[texte]) })}</p>
+      )}
+      {bulle && prix.complet ? <Bulle jeu={jeu} id="bandeau" texte="bulle.bandeau" /> : null}
+    </section>
+  );
+}
+
+/** Raison écrite sous « Déposer » (ou à sa place hors du mois de dépôt). */
+function texteRaison(atelier: Atelier): string {
+  const d = atelier.depot.value;
+  if (d.raison === null) return "";
+  if (d.moisOuverture !== undefined) return t("atelier.raison.fenetre", { mois: nomMois(d.moisOuverture) });
+  if (d.progression !== undefined) return t("atelier.raison.en_cours", d.progression);
+  return rendre({ cle: d.raison });
+}
+
+/** « Déposer » (ou sa raison), avec le résultat du dépôt. `libelle` : texte du bouton. */
+export function ActionDepot({ atelier, libelle }: { readonly atelier: Atelier; readonly libelle: "atelier.deposer" | "juillet.deposer" }) {
+  const depot = atelier.depot.value;
+  return (
+    <>
+      {depot.moisOuverture === undefined ? (
+        <>
+          <button
+            type="button"
+            class="principal"
+            disabled={!depot.actif}
+            aria-describedby="raison-depot"
+            onClick={() => void atelier.deposer()}
+            data-testid="deposer"
+          >
+            {t(libelle)}
+          </button>
+          <span id="raison-depot" class="raison" data-testid="raison-depot">
+            {texteRaison(atelier)}
+          </span>
+        </>
+      ) : (
+        <span class="raison" data-testid="raison-depot">
+          {texteRaison(atelier)}
+        </span>
+      )}
+    </>
+  );
+}
+
+/** Suites d'un dépôt : refus du moteur, ou prix débité. */
+export function ResultatDepot({ atelier }: { readonly atelier: Atelier }) {
+  return (
+    <>
+      {atelier.refusDepot.value === null ? null : (
+        <p class="refus" role="alert">
+          <TexteRefus refus={atelier.refusDepot.value} />
+        </p>
+      )}
+      {atelier.depose.value === null ? null : (
+        <p class="succes" role="status" data-testid="depose">
+          {t("atelier.depose", { total: atelier.depose.value.capital_politique.total })}
+        </p>
+      )}
+    </>
+  );
+}
+
+/** Paire de juillet : deux cartes, deux sens au même rang chacune ; les lots attendent le moteur (D4). */
+function PaireJuillet() {
+  return (
+    <section class="zone" aria-labelledby="t-paire" data-testid="paire-juillet">
+      <h2 id="t-paire">{t("paire.titre")}</h2>
+      <p>{t("paire.resume")}</p>
+      <div class="grille2">
+        {PAIRE_JUILLET.cartes.map((c) => (
+          <div class="carte-texte" key={c.id} data-carte={c.id}>
+            <h3>{c.levier}</h3>
+            <p class="secondaire">{t("paire.sous_titre")}</p>
+            <div class="actions">
+              {PAIRE_JUILLET.sens.map((sens) => (
+                <button type="button" key={sens} disabled aria-describedby="paire-attente" data-sens={sens}>
+                  {t(sens === "hausse" ? "paire.sens.hausse" : "paire.sens.baisse")}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="attente" id="paire-attente">{t("paire.attente")}</p>
+    </section>
+  );
+}
+
+/** Hypothèse de croissance du budget, au mois du dépôt : trois options de même gabarit, aucune présélectionnée. */
+function HypotheseCroissance({ atelier }: { readonly atelier: Atelier }) {
+  const choisie = atelier.hypothese.value;
+  return (
+    <section class="zone" aria-labelledby="t-hypothese" data-testid="hypothese">
+      <h2 id="t-hypothese">{t("hypothese.titre")}</h2>
+      <p>{t("hypothese.resume")}</p>
+      <div class="actions" role="radiogroup" aria-labelledby="t-hypothese">
+        {HYPOTHESES.map((h) => (
+          <button
+            type="button"
+            role="radio"
+            key={h}
+            aria-checked={choisie === h}
+            data-hypothese={h}
+            onClick={() => {
+              atelier.hypothese.value = h;
+            }}
+          >
+            {t(`hypothese.${h}`)}
+          </button>
+        ))}
+      </div>
+      <p class="attente">{t("hypothese.attente")}</p>
+    </section>
+  );
+}
+
 export function AtelierEcran({ jeu }: { readonly jeu: Jeu }) {
   const atelier = jeu.atelier;
   const vue = jeu.vue.value;
@@ -212,9 +379,9 @@ export function AtelierEcran({ jeu }: { readonly jeu: Jeu }) {
   const refus = actuelle?.immediat.refus ?? null;
   const refusAffiche = refus !== null && refus.motif !== "LOT_VIDE" ? refus : null;
   const lignes = actuelle === null ? [] : lignesEffet(actuelle.immediat);
-  const prix = atelier.prixComplet.value?.version === atelier.version.value ? atelier.prixComplet.value.valeur : (actuelle?.immediat.prix ?? null);
-  const depot = atelier.depot.value;
   const vide = atelier.courant.value.changements.size === 0;
+  const ouverte = atelier.fenetreOuverte.value;
+  const calcul = atelier.prevision.value.etat === "en_cours";
   return (
     <div class="atelier" data-testid="atelier">
       <h1>{t("atelier.titre")}</h1>
@@ -238,15 +405,16 @@ export function AtelierEcran({ jeu }: { readonly jeu: Jeu }) {
             {t("atelier.rien")}
           </button>
         </div>
-        <p class="attente">{t("atelier.attente_textes")}</p>
       </section>
+
+      {texte === "juillet" ? <PaireJuillet /> : null}
 
       {texte === null ? (
         <p class="resume">{t("atelier.rien_choisi")}</p>
       ) : (
         <div class="atelier-corps">
           <section class="zone leviers" aria-labelledby="t-leviers">
-            <h2 id="t-leviers">{t("atelier.leviers")}</h2>
+            <h2 id="t-leviers">{texte === "juillet" ? t("paire.test") : t("atelier.leviers")}</h2>
             {leviers.some((l) => l.provisoire) ? <p class="attente">{t("atelier.leviers_provisoires")}</p> : null}
             {leviers.map((l) => (
               <Levier key={l.id} atelier={atelier} levier={l} />
@@ -281,61 +449,18 @@ export function AtelierEcran({ jeu }: { readonly jeu: Jeu }) {
 
             {vide ? null : <Prevision atelier={atelier} />}
 
-            {vide || prix === null ? null : (
-              <section class="zone bandeau" aria-labelledby="t-bandeau" data-testid="bandeau" data-complet={prix.complet}>
-                <h2 id="t-bandeau">
-                  {t("atelier.bandeau.titre")} <BoutonPourquoi jeu={jeu} id="atelier:prix" />
-                </h2>
-                <dl>
-                  {termesBandeau(prix, actuelle?.immediat ?? null).map((terme) => (
-                    <div key={terme.libelle}>
-                      <dt>{rendre({ cle: terme.libelle })}</dt>
-                      <dd>
-                        {terme.contenu.nature === "texte" ? (
-                          rendre({ cle: terme.contenu.cle, args: terme.contenu.args })
-                        ) : (
-                          <ValeurChiffre chiffre={terme.contenu.chiffre} />
-                        )}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-                {prix.complet && atelier.prevision.value.etat === "sans_ensemble" ? (
-                  <p class="secondaire">{t("atelier.bandeau.complet_sans_ensemble")}</p>
-                ) : null}
-                <Bulle jeu={jeu} id="bandeau" texte="bulle.bandeau" />
-              </section>
-            )}
+            <BandeauCout jeu={jeu} atelier={atelier} bulle={!calcul && jeu.premiereBulle(["bandeau"]) === "bandeau"} />
+
+            {texte === "budget" && ouverte && !vide ? <HypotheseCroissance atelier={atelier} /> : null}
 
             <div class="actions-atelier">
-              <button type="button" disabled={vide} onClick={() => { atelier.preparer(); }}>
-                {t("atelier.preparer")}
+              <button type="button" disabled={vide} onClick={() => { atelier.preparer(); }} data-testid="preparer">
+                {ouverte ? t("atelier.preparer") : t("atelier.preparer_pour", { mois: nomMois(MOIS_DEPOT[texte]) })}
               </button>
-              <button
-                type="button"
-                class="principal"
-                disabled={!depot.actif}
-                aria-describedby="raison-depot"
-                onClick={() => void atelier.deposer()}
-                data-testid="deposer"
-              >
-                {t("atelier.deposer")}
-              </button>
-              <span id="raison-depot" class="raison" data-testid="raison-depot">
-                {depot.raison === null ? "" : rendre({ cle: depot.raison })}
-              </span>
+              <ActionDepot atelier={atelier} libelle="atelier.deposer" />
             </div>
             {atelier.courant.value.prepare && !vide ? <p class="secondaire">{t("atelier.prepare")}</p> : null}
-            {atelier.refusDepot.value === null ? null : (
-              <p class="refus" role="alert">
-                <TexteRefus refus={atelier.refusDepot.value} />
-              </p>
-            )}
-            {atelier.depose.value === null ? null : (
-              <p class="succes" role="status" data-testid="depose">
-                {t("atelier.depose", { total: atelier.depose.value.capital_politique.total })}
-              </p>
-            )}
+            <ResultatDepot atelier={atelier} />
           </div>
         </div>
       )}
