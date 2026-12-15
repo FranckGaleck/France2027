@@ -33,6 +33,56 @@ parametres:
       sensibilite_instabilite: Effet de l'indice d'instabilité politique sur l'écart de taux OAT-Bund
       sensibilite_solde: Sensibilité de l'écart de taux OAT-Bund au déficit public (4 derniers trimestres)
   fiscal:
+    allegements:
+      bandeau_famille:
+        points: Réduction du taux employeur d'allocations familiales sous le seuil (« bandeau famille »), en points
+        seuil_smic: Seuil de rémunération du bandeau famille, en multiples du SMIC horaire brut de l'année
+      bandeau_maladie:
+        points: Réduction du taux employeur d'assurance maladie sous le seuil (« bandeau maladie »), en points
+        seuil_smic: Seuil de rémunération du bandeau maladie, en multiples du SMIC horaire brut de l'année
+      cice:
+        decalage_versement: Décalage entre l'année des rémunérations et l'imputation du crédit d'impôt (années)
+        plafond_smic: Plafond de rémunération du CICE, en multiples du SMIC horaire brut de l'année (crédit nul
+          au-delà, sur toute la rémunération)
+        taux: Taux du crédit d'impôt assis sur les salaires (CICE), en part de la rémunération brute éligible
+      reduction_generale:
+        coefficient_max:
+          moins_seuil_effectif: Coefficient maximal T de la réduction générale des cotisations patronales, employeurs
+            sous le seuil d'effectif
+          seuil_effectif_et_plus: Coefficient maximal T de la réduction générale des cotisations patronales, employeurs
+            au-dessus du seuil d'effectif
+        coefficient_min: 'Coefficient minimal de la réduction générale juste sous le point de sortie (0 : pas de
+          plancher)'
+        exposant: 'Exposant de la formule de la réduction générale (1 : dégressivité linéaire en rapport SMIC /
+          salaire)'
+        seuil_smic: Point de sortie de la réduction générale, en multiples du SMIC
+      seuil_effectif: Seuil d'effectif qui sépare les deux coefficients maximaux de la réduction générale et les
+        deux taux du FNAL
+    cotisations:
+      employeur:
+        ags: Cotisation patronale au régime de garantie des salaires (AGS), jusqu'à 4 plafonds
+        at_mp_taux_moyen: Taux moyen de la cotisation accidents du travail et maladies professionnelles, ensemble
+          des salariés
+        chomage: Contribution employeur d'assurance chômage (jusqu'à 4 plafonds de la sécurité sociale)
+        csa: Contribution solidarité autonomie, part employeur (sur la totalité du salaire)
+        famille: Taux employeur de droit commun de la cotisation d'allocations familiales (sur la totalité du salaire)
+        fnal:
+          moins_seuil_effectif: Contribution FNAL des employeurs sous le seuil d'effectif (part du salaire sous
+            le plafond)
+          seuil_effectif_et_plus: Contribution FNAL des employeurs au-dessus du seuil d'effectif (sur la totalité
+            du salaire)
+        maladie: Taux employeur de droit commun de la cotisation d'assurance maladie (sur la totalité du salaire)
+        retraite_complementaire:
+          tranche_1: 'Cotisations patronales de retraite complémentaire obligatoire sous le plafond (non-cadres ;
+            2024 : Agirc-Arrco et CEG)'
+          tranche_2: 'Cotisations patronales de retraite complémentaire obligatoire au-dessus du plafond (non-cadres ;
+            2024 : Agirc-Arrco et CEG, de 1 à 8 plafonds)'
+        vieillesse_deplafonnee: Taux employeur de la cotisation d'assurance vieillesse déplafonnée (sur la totalité
+          du salaire)
+        vieillesse_plafonnee: Taux employeur de la cotisation d'assurance vieillesse plafonnée (part du salaire
+          sous le plafond de la sécurité sociale)
+      plafond_securite_sociale:
+        en_smic: Plafond de la sécurité sociale exprimé en multiples du SMIC (borne des cotisations plafonnées)
     csg:
       pensions:
         exoneration:

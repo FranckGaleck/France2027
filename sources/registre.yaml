@@ -1996,6 +1996,11 @@
     les revenus d'activité de 9,2 % en 2024. p. 29 (PDF 31) : prélèvements sur les revenus du capital depuis 2018 =
     CRDS 0,5 %, CSG 9,2 %, prélèvement de solidarité 7,5 %. p. 57 (PDF 59) : recettes de CSG du régime général 128,2
     Md€ en 2024.
+    Relevés ajoutés par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), même PDF : p. 46 (PDF 48), § 1.6.1, tableau 1 (champ ASSO, droits constatés, Md€) : 2024, allègements généraux et modulations des taux 77,6 ; réduction générale
+    dégressive 39,4 ; famille des salariés 9,6 ; maladie 6 points des salariés 26,4 ; total des exonérations 88,9. p. 90 (PDF 92), indicateur 2.8, tableau 1 (législation au 1er janvier, non-cadre, AT-MP au taux moyen) : au SMIC en 2024,
+    régime général 1,66 % (toutes tailles), UNEDIC 0, AGIRC-ARRCO/CEG 0, autres 1,45 / 3,90 / 4,35 % ; au plafond, régime général 23,44 %, UNEDIC 4,05 %, AGIRC-ARRCO/CEG 6,01 %, autres 1,55 / 4,00 / 4,85 %.
+    p. 91 (PDF 93) : taux plafonné relevé de 0,25 point de 2012 à 2016, déplafonné de 0,3 point de 2013 à 2017, swap de 0,12 point vieillesse/AT-MP au 1er janvier 2024 ; taux moyen AT-MP de 2,12 % au 1er janvier
+    2024 ; Agirc-Arrco 4,72 % (6,01 % avec la CEG) ; AGS à 0,25 % depuis le 1er juillet 2024 ; chômage abaissé de 0,05 point au 1er mai 2025. p. 93 (PDF 95) : méthode (taux AT-MP moyen de 2,12 % en 2024 et 2025, CSA 0,3 %).
   auteurs: Direction de la sécurité sociale
   annee: 2025
 - id: service-public-f2971-csg-crds
@@ -3031,3 +3036,194 @@
     revenus des quasi-sociétés enregistrés au compte d'affectation des autres revenus primaires ; § 8.30 (p. 237)
     le compte de distribution secondaire du revenu enregistre les impôts courants sur le revenu et le patrimoine.
     Cité par MAC-001 (revenus distribués AUT calculés avant IS). À vérifier par verificateur-sources.
+- id: dss-chiffres-cles-2024-ed2025
+  titre: 'Direction de la sécurité sociale, « Les chiffres clés de la sécurité sociale 2024 », édition 2025'
+  url: https://solidarites.gouv.fr/sites/solidarite/files/2025-09/Chiffres-cles-DSS-2024-ed25.pdf
+  type: rapport
+  licence: 'Publication administrative (Licence Ouverte Etalab 2.0 présumée, à confirmer par conformite)'
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  auteurs: Direction de la sécurité sociale
+  annee: 2025
+  note: >-
+    Proposée par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15). PDF téléchargé et lu (405 Ko, sha256
+    c5b5aac40e8c3dd93b8c69c3d18774a56b42331273d9bebe5a2d7e57f2ef63f8 ; page du PDF = page imprimée). Relevés : p. 10,
+    tableau 4 « Les contributions légales des salariés et des employeurs à la sécurité sociale au 1er janvier 2025 » :
+    employeur maladie 7,00/13,00 % (taux réduit sous 2,25 SMIC en 2025), vieillesse sous plafond 8,55 %, déplafonnée
+    2,02 %, famille 3,45/5,25 % (taux réduit sous 3,3 SMIC en 2025), AT (en moyenne) 2,12 %, CSA 0,30 % ; p. 10, dernier
+    paragraphe : réduction famille de 1,8 point sous 1,6 SMIC en 2015, étendue à 3,5 SMIC le 1er avril 2016 ; p. 11,
+    dernier paragraphe : en 2024, seuils des taux réduits maladie et famille passés de 2,5 et 3,5 SMIC à 52 416 € et
+    73 382 €, puis 2,25 et 3,3 SMIC en 2025 ; vieillesse déplafonnée de 1,90 % à 2,02 % au 1er janvier 2024 (« swap » avec
+    l'AT-MP). Cité par FIS-006.
+- id: plfss-2026-annexe-4
+  titre: 'PLFSS pour 2026, annexe 4 « Présentation des mesures de réduction et d''exonération de cotisations et contributions sociales et de leur compensation »'
+  url: https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1088679/file/PLFSS2026-Annexe4-20251014-183718-59-11_avec%20couverture-2.pdf
+  type: rapport
+  licence: 'Document parlementaire public (réutilisation à confirmer par conformite)'
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  auteurs: Gouvernement (Direction de la sécurité sociale)
+  annee: 2025
+  note: >-
+    Proposée par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15). PDF téléchargé et lu (sha256
+    eef09fb110a8d9a9956500737f3784eaac4c5d840eac886e7728ed64ee5cb3d8 ; page imprimée = page du PDF − 1). Relevés : p. 21
+    (PDF 22), § 1.2 : réduction Fillon de 26 points au SMIC (loi du 17 janvier 2003), seuil 1,6 SMIC (LF 2005), 28,1 points
+    sous 20 salariés (LF 2007), annualisation en 2011, heures supplémentaires réintégrées par la LFSS 2012, « zéro
+    cotisation Urssaf » en 2015, bandeau maladie de 6 points sous 2,5 SMIC et extension aux retraites complémentaires et
+    au chômage en 2019 (LFSS 2018 art. 9), LFSS 2024 art. 20 (points de sortie maintenus à leur niveau du 31 décembre
+    2023), LFSS 2025 art. 18 (2,25 et 3,3 SMIC), réduction unique de 2026 (3 SMIC, minimum 2 %, convexité renforcée) ;
+    p. 23 (PDF 24), tableau 5 : structure de la masse salariale du secteur privé par taille d'entreprise en 2024 (0-9 :
+    12,0 % ; 10-19 : 6,7 % ; 20-49 : 10,1 % ; 50-99 : 7,5 % ; 100-249 : 10,5 % ; 250-499 : 7,8 % ; 500 et plus : 45,3 %),
+    source Urssaf, DSN 2024 ; réduction générale 2024 : 12,8 millions de salariés, 26,7 Md€ sur le champ ROBSS ; puces
+    sur les bandeaux (6 points sous 2,5 SMIC et 1,8 point sous 3,5 SMIC, seuils figés en 2024) ; p. 24 (PDF 25) : coût
+    des deux bandeaux 38,2 Md€ en 2024 (régimes spéciaux et non-salariés compris) ; p. 44 (PDF 45), tableau 13 (M€,
+    droits constatés, ROBSS) : 2024, réduction générale 26 681, famille 9 591, maladie 6 points 26 437, total des
+    allègements généraux et modulations 64 928. Cité par FIS-006.
+- id: ccss-rapport-juin-2013
+  titre: 'Commission des comptes de la sécurité sociale, « Les comptes de la sécurité sociale, résultats 2012, prévisions 2013 », rapport de juin 2013'
+  url: https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2013/RAPPORT/CCSS-RAPPORT-JUIN_2013.pdf
+  type: rapport
+  licence: 'Publication administrative (réutilisation à confirmer par conformite)'
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  auteurs: Commission des comptes de la sécurité sociale
+  annee: 2013
+  note: >-
+    Proposée par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15). PDF téléchargé et lu (sha256
+    b8efb813625df0579f04f0abf77565ca5c32c6f5316c113cd5613fdfd0515668 ; page imprimée = page du PDF − 1). Relevés : p. 65
+    (PDF 66) : plafond de la sécurité sociale de 36 372 € en 2012 ; p. 70 (PDF 71), § 3.4 : exonérations à vocation
+    générale de 22,3 Md€ en 2012, ciblées 5,4 Md€ ; réintégration des heures supplémentaires dans la réduction au
+    1er janvier 2012 (économie de l'ordre de 500 M€) ; note 1 : réduction majorée réservée aux employeurs de 19 salariés au
+    plus en 2012, de moins de 20 à partir de 2013 ; p. 71 (PDF 72), tableau 1 (M€ courants, champ régime général,
+    données Acoss et MSA) : allègement unique (loi Fillon) 19 966 en 2012 ; heures supplémentaires 2 367 ; total des
+    exonérations 27 765. Cité par FIS-006.
+- id: pqe-financement-plfss-2013
+  titre: 'PLFSS pour 2013, annexe 1, programme de qualité et d''efficience « Financement »'
+  url: https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/PLFSS/2013/ANNEXE_1/PLFSS-2013-ANNEXE_1-PQE-FINANCEMENT.pdf
+  type: rapport
+  licence: 'Publication administrative (réutilisation à confirmer par conformite)'
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  auteurs: Direction de la sécurité sociale
+  annee: 2012
+  note: >-
+    Proposée par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15). PDF téléchargé et lu (sha256
+    d84aef690ed3eb803c06bcea7e86893a43c3c844449089261063ebd8ed01b607 ; page imprimée = page du PDF − 2). Relevés :
+    p. 114 (PDF 116), indicateur 3-1, tableau : au SMIC en 2012, taux effectif employeur du régime général 4,48 % (20
+    salariés et plus) et 2,38 % (moins de 20) ; UNEDIC 4,00 % ; AGIRC/ARRCO/AGFF 5,70 % ; au plafond, régime général
+    30,48 % ; p. 115 (PDF 117) : exonération de 28,1 % au SMIC sous 20 salariés, 26 points au-delà ; plafond de 3 031 € par
+    mois en 2012 ; barème réglementaire de sécurité sociale de 30,48 % au 1er juillet 2012 ; taux moyen AT-MP de 2,38 % ;
+    indicateur calculé au 1er juillet. Cité par FIS-006.
+- id: insee-tef-2013-smic
+  titre: 'Insee, Tableaux de l''économie française, édition 2013, fiche 5.3 « Salaire minimum » (Smic)'
+  url: https://www.insee.fr/fr/statistiques/fichier/1374139/T13F053.pdf
+  type: donnees
+  licence: Licence Ouverte Etalab 2.0 (conditions de réutilisation de l'Insee)
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  auteurs: Insee
+  annee: 2013
+  note: >-
+    Proposée par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15). PDF téléchargé et lu (2 pages, sha256
+    9eb4e592d043812f194715c3ca23197a56219fcef4d04acca11c397e27126158). Relevés, 2e page, tableau « Montant brut du Smic
+    en euros » (source : ministère du Travail) : 2012 (au 1er janvier) 9,22 € de l'heure, 1 398,4 € par mois pour 151,67
+    heures ; 2012 (au 1er juillet) 9,40 €, 1 425,7 €. Cité par FIS-006.
+- id: insee-smic-1375188
+  titre: 'Insee, « Salaire minimum interprofessionnel de croissance (Smic) », données annuelles'
+  url: https://www.insee.fr/fr/statistiques/1375188
+  type: donnees
+  licence: Licence Ouverte Etalab 2.0 (conditions de réutilisation de l'Insee)
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  auteurs: Insee
+  annee: 2026
+  note: >-
+    Proposée par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), page lue par l'outil de lecture web (mise à jour du
+    03/12/2026). Relevés, tableau du Smic de France hors Mayotte : 2023, 11,52 €/h, 1 747,20 € par mois, JO du 27/04/2023,
+    effet au 01/05/2023 ; 2024, 11,65 €/h, 1 766,92 €, JO du 21/12/2023, effet au 01/01/2024 ; 2024, 11,88 €/h,
+    1 801,80 €, JO du 24/10/2024, effet au 01/11/2024. Le tableau ne remonte qu'à 2021. Cité par FIS-006.
+- id: ipp-baremes-prelevements-sociaux
+  titre: 'Institut des politiques publiques, Barèmes IPP, « Prélèvements sociaux » (tables par paramètre, avec références législatives)'
+  url: https://baremes.ipp.eu/parameters/prelevements-sociaux
+  type: donnees
+  licence: 'À confirmer par conformite (barèmes publiés en accès libre par l''IPP)'
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  auteurs: Institut des politiques publiques
+  note: >-
+    Proposée par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), tables lues par l'outil de lecture web le 2026-12-15 (rendu
+    aplati : l'attribution des valeurs aux colonnes est parfois déduite, signalée dans les pages citées). Tables lues
+    (suffixe de prelevements_sociaux.) : pss (2012 : 3 031 €/mois, arrêté du 30/12/2011 ; 2024 : 3 864 €, arrêté du
+    19/12/2023) ; reductions_cotisations_sociales.allegement_general (01/07/2007 : 26 % et 28,1 %, seuil 1,6 Smic ;
+    01/01/2024 : 32,34 % et 31,94 %, CSS art. D241-7 ; formule annualisée depuis 2011 ; seuil d'effectif de 20 à 50 au
+    01/01/2020) ; .alleg_gen (maladie 6 points sous 2,5 Smic depuis le 01/01/2019, LFSS 2018 art. 9 ; 2024 : « 2,5 Smic au
+    31 décembre 2023 », LFSS 2024 art. 20, décret 2023-1329 art. 1) ; .allegement_cotisation_allocations_familiales (1,8
+    point, 1,6 Smic en 2015, 3,5 Smic au 01/04/2016, « 3,5 Smic au 31 décembre 2023 » en 2024, 3,3 Smic en 2025) ; .cice
+    (4 % en 2013 et 6 % en 2014, loi 2012-1510 art. 66 ; 7 % en 2017, loi 2016-1917 ; 6 % en 2018 et abrogation au
+    01/01/2019, loi 2017-1837 art. 86 ; plafond 2,5 Smic) ; cotisations_securite_sociale_regime_general.mmid (12,8 % depuis
+    1998 ; 13 % et 7 % depuis 2019, CSS D242-3) ; .cnav (8,3 % et 1,6 % depuis 2006 ; 8,4 % au 01/11/2012, décret 2012-847 ;
+    8,55 % et 2,02 % au 01/01/2024, décret 2023-1329) ; .famille (5,4 % depuis 1991 ; 5,25 % et 3,45 % depuis 2015) ; .csa
+    (0,3 % depuis le 01/07/2004) ; autres_taxes_participations_assises_salaires.fnal (2011 : 0,1, 0,4 et 0,5 % ; 2020 : 0,1
+    et 0,5 %) ; cotisations_regime_assurance_chomage.chomage (4 % employeur depuis 2007) et .ags (0,3 % au 01/04/2011 ;
+    0,2 % au 01/01/2024) ; regimes_complementaires_retraite_secteur_prive.arrco (non-cadres 2012 : 4,5 % et 12 % employeur),
+    .agff (1,2 % et 1,3 %), .agirc_arrco (2019 : 4,72 % et 12,95 %), .ceg (1,29 % et 1,62 %). Source de seconde main : la
+    valeur légale se vérifie sur les textes cités. Cité par FIS-006.
+- id: css-art-l241-13
+  titre: 'Code de la sécurité sociale, article L241-13 (réduction générale des cotisations patronales), versions applicables en 2012 et en 2024'
+  url: https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006073189/
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  auteurs: République française
+  note: >-
+    Proposée par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15). Non ouvert : Légifrance refuse l'accès automatisé (HTTP
+    403 le 2026-12-15). Relevé à faire par un humain : champ des cotisations, seuil de 1,6 SMIC, mode de calcul annuel
+    (SMIC annuel sur les heures rémunérées), versions au 1er janvier 2012 et au 1er janvier 2024.
+- id: css-art-d241-7
+  titre: 'Code de la sécurité sociale, article D241-7 (formule et coefficient maximal T de la réduction générale), versions applicables en 2012 et en 2024'
+  url: https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006073189/
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  auteurs: République française
+  note: >-
+    Proposée par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15). Non ouvert (HTTP 403). Relevé à faire par un humain :
+    formule C = (T / 0,6) × (1,6 × SMIC annuel / rémunération annuelle brute − 1), valeurs de T (2012 : 0,281 et 0,260 ;
+    2024 : 0,3194 et 0,3234, rédaction issue du décret 2023-1329), arrondi à 4 décimales.
+- id: css-bandeaux-maladie-famille
+  titre: 'Code de la sécurité sociale, articles L241-2-1 (taux réduit de maladie) et L241-6-1 (taux réduit d''allocations familiales), et articles réglementaires des seuils, versions applicables en 2024'
+  url: https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006073189/
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  auteurs: République française
+  note: >-
+    Proposée par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15). Non ouvert (HTTP 403). Relevé à faire par un humain :
+    réduction de 6 points (maladie) et 1,8 point (famille), seuils de 2,5 et 3,5 SMIC « en vigueur au 31 décembre 2023 »
+    pour 2024 (LFSS 2024, loi 2023-1250, art. 20 ; décret 2023-1329 du 29/12/2023, art. 1 ; articles D241-1-2 ou D241-3-1 et
+    D241-3-2 selon les sources secondaires), sens de la borne (inférieur ou égal).
+- id: cgi-art-244-quater-c
+  titre: 'Code général des impôts, articles 244 quater C (crédit d''impôt pour la compétitivité et l''emploi) et 199 ter C (imputation), versions de 2013 à 2018'
+  url: https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006069577/
+  type: texte_legal
+  statut: a_verifier
+  verifie_par: null
+  verifie_le: null
+  auteurs: République française
+  note: >-
+    Proposée par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15). Non ouvert (HTTP 403). Relevé à faire par un humain : taux
+    de 4 % (rémunérations de 2013) et 6 % (2014), loi 2012-1510 du 29/12/2012 (LFR 2012), art. 66 ; 7 % (2017), loi
+    2016-1917 du 29/12/2016 (LF 2017), article à relever ; 6 % (2018) et abrogation au 1er janvier 2019, loi 2017-1837 du
+    30/12/2017 (LF 2018), art. 86 ; assiette des rémunérations « n'excédant pas deux fois et demie le salaire minimum »
+    calculé sur la durée légale augmentée des heures supplémentaires ; imputation sur l'impôt de l'année des
+    rémunérations (art. 199 ter C), restitution du reliquat.

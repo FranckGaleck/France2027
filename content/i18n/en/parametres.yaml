@@ -28,6 +28,44 @@ parametres:
       sensibilite_instabilite: null
       sensibilite_solde: null
   fiscal:
+    allegements:
+      bandeau_famille:
+        points: null
+        seuil_smic: null
+      bandeau_maladie:
+        points: null
+        seuil_smic: null
+      cice:
+        decalage_versement: null
+        plafond_smic: null
+        taux: null
+      reduction_generale:
+        coefficient_max:
+          moins_seuil_effectif: null
+          seuil_effectif_et_plus: null
+        coefficient_min: null
+        exposant: null
+        seuil_smic: null
+      seuil_effectif: null
+    cotisations:
+      employeur:
+        ags: null
+        at_mp_taux_moyen: null
+        chomage: null
+        csa: null
+        famille: null
+        fnal:
+          moins_seuil_effectif: null
+          seuil_effectif_et_plus: null
+        maladie: null
+        retraite_complementaire:
+          tranche_1: null
+          tranche_2: null
+        vieillesse_deplafonnee: null
+        vieillesse_plafonnee: null
+      plafond_securite_sociale:
+        en_smic: null
+        mensuel: null
     csg:
       pensions:
         exoneration:
@@ -283,3 +321,7 @@ parametres:
       elasticite_emploi_hauts_salaires: null
       seuil_bas_salaires: null
       seuil_hauts_salaires: null
+    duree_legale:
+      heures_mensuelles: null
+    smic:
+      horaire_brut: null

@@ -1,0 +1,670 @@
+# Barèmes légaux des cotisations employeurs, des allègements généraux et du CICE (fiche docs/mecanismes/FIS-006.md),
+# millésime 2024 (législation au 1er janvier 2024), lus par TRA-001 (taux par tranche de salaire).
+# Proposés par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15). Statut a_verifier : textes légaux non ouverts (Légifrance
+# refuse les agents), valeurs lues sur des sources ouvertes de seconde main ; relevés humains listés dans FIS-006.
+# Convention : tout seuil « en SMIC » est un multiple du SMIC horaire brut de l'année, rapporté au salaire horaire brut.
+# Même liste d'identifiants dans params/millesimes/2012/cotisations_employeurs.yaml (ADR 0005, règle 3).
+- id: fiscal.cotisations.plafond_securite_sociale.en_smic
+  libelle: Plafond de la sécurité sociale exprimé en multiples du SMIC (borne des cotisations plafonnées)
+  unite: sans_dimension
+  centrale: 2.1869
+  basse: 2.1869
+  haute: 2.1869
+  distribution: fixe
+  domaine_validite: 'Multiple du SMIC horaire brut de l''année (convention de FIS-006), strictement supérieur à 1 ; pas :
+    0,0001'
+  statut: a_verifier
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table « Plafond de la Sécurité sociale » (prelevements_sociaux.pss), ligne 01/01/2024 : 3 864 € par mois, arrêté
+      du 19/12/2023 (JO du 29/12/2023)'
+  - id: insee-smic-1375188
+    page: 'tableau « Smic », ligne 2024 : 11,65 €/h, 1 766,92 € par mois au 01/01/2024'
+  - id: repss-financement-placss-2024
+    page: 'p. 90 (PDF 92), finalité de l''indicateur 2.8 : plafond de 3 925 € par mois en 2025, « soit 2,2 Smic brut » (ordre
+      de grandeur)'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Valeur dérivée de deux montants
+    légaux, sans autre hypothèse : plafond mensuel 3 864 € / SMIC mensuel à temps plein du 1er janvier 2024 (11,65 € × 151,67
+    h = 1 766,92 €) = 2,18686, arrondi à 2,1869. Exprimée en multiples du SMIC parce que le moteur n''a pas de quantum pour
+    des euros non entiers (ADR 0003-A1 : le SMIC horaire 11,65 € serait refusé) et que la convention de FIS-006 place tous
+    les seuils en SMIC. Le moteur garde ce multiple constant (le plafond suit le salaire moyen, le SMIC aussi tant que D1
+    n''est pas codé ; FIS-006, Limites). Le SMIC passe à 11,88 € au 1er novembre 2024 : non représenté. Textes : arrêté du
+    19 décembre 2023 (plafond) et décret de revalorisation du SMIC publié au JO du 21/12/2023, à relever par un humain.'
+- id: fiscal.cotisations.employeur.maladie
+  libelle: Taux employeur de droit commun de la cotisation d'assurance maladie (sur la totalité du salaire)
+  unite: part
+  centrale: 0.13
+  basse: 0.13
+  haute: 0.13
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)'
+  statut: a_verifier
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: dss-chiffres-cles-2024-ed2025
+    page: 'p. 10, tableau 4 (législation au 1er janvier 2025, identique en 2024) : maladie 7,00 / 13,00 % côté employeur,
+      taux réduit sous le seuil'
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table mmid, ligne 01/01/2019 : 13 % (7 % sous 2,5 SMIC) ; CSS art. D242-3, LFSS 2018 art. 9'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Taux plein ; le taux réduit
+    (7 %) est porté par le bandeau maladie (fiscal.allegements.bandeau_maladie.*), non par ce paramètre. Texte légal non ouvert
+    (Légifrance refuse les agents : HTTP 403 le 2026-12-15) : CSS art. D242-3, à relever par un humain.'
+- id: fiscal.cotisations.employeur.vieillesse_plafonnee
+  libelle: Taux employeur de la cotisation d'assurance vieillesse plafonnée (part du salaire sous le plafond de la sécurité
+    sociale)
+  unite: part
+  centrale: 0.0855
+  basse: 0.0855
+  haute: 0.0855
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)'
+  statut: a_verifier
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: dss-chiffres-cles-2024-ed2025
+    page: 'p. 10, tableau 4 : vieillesse sous plafond 8,55 % employeur'
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table cnav, ligne 01/01/2024 : 8,55 % sous plafond, décret 2023-1329 art. 1'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Texte légal non ouvert (Légifrance
+    refuse les agents : HTTP 403 le 2026-12-15) : CSS art. D242-4, à relever par un humain.'
+- id: fiscal.cotisations.employeur.vieillesse_deplafonnee
+  libelle: Taux employeur de la cotisation d'assurance vieillesse déplafonnée (sur la totalité du salaire)
+  unite: part
+  centrale: 0.0202
+  basse: 0.0202
+  haute: 0.0202
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)'
+  statut: a_verifier
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: dss-chiffres-cles-2024-ed2025
+    page: 'p. 10, tableau 4 : déplafonnées 2,02 % employeur ; p. 11, dernier paragraphe : passage de 1,90 % à 2,02 % au 1er
+      janvier 2024'
+  - id: repss-financement-placss-2024
+    page: 'p. 91 (PDF 93), 2e puce : hausse de 0,12 point du taux déplafonné au 1er janvier 2024 (« swap » avec l''AT-MP)'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Texte légal non ouvert (Légifrance
+    refuse les agents : HTTP 403 le 2026-12-15) : CSS art. D242-4 et décret 2023-1329, art. 1, à relever par un humain.'
+- id: fiscal.cotisations.employeur.famille
+  libelle: Taux employeur de droit commun de la cotisation d'allocations familiales (sur la totalité du salaire)
+  unite: part
+  centrale: 0.0525
+  basse: 0.0525
+  haute: 0.0525
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)'
+  statut: a_verifier
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: dss-chiffres-cles-2024-ed2025
+    page: 'p. 10, tableau 4 : famille 3,45 / 5,25 % ; p. 10, dernier paragraphe : taux maintenu à 5,25 % au-delà du seuil'
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table famille, ligne 01/01/2015 : 5,25 % et 3,45 % ; loi 2014-892 (LFRSS 2014), art. 2'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Taux plein ; le taux réduit
+    (3,45 %) est porté par le bandeau famille. Texte légal non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15)
+    : CSS art. L241-6-1 et article réglementaire du taux (D241-3-1 ou voisin), à relever par un humain.'
+- id: fiscal.cotisations.employeur.csa
+  libelle: Contribution solidarité autonomie, part employeur (sur la totalité du salaire)
+  unite: part
+  centrale: 0.003
+  basse: 0.003
+  haute: 0.003
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)'
+  statut: a_verifier
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: dss-chiffres-cles-2024-ed2025
+    page: 'p. 10, tableau 4 : CSA 0,30 % employeur'
+  - id: repss-financement-placss-2024
+    page: 'p. 93 (PDF 95), précisions méthodologiques : contribution de solidarité pour l''autonomie (0,3 %)'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Texte légal non ouvert (Légifrance
+    refuse les agents : HTTP 403 le 2026-12-15) : CASF art. L14-10-4, à relever par un humain.'
+- id: fiscal.cotisations.employeur.at_mp_taux_moyen
+  libelle: Taux moyen de la cotisation accidents du travail et maladies professionnelles, ensemble des salariés
+  unite: part
+  centrale: 0.0212
+  basse: 0.0212
+  haute: 0.0212
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; taux moyen publié,
+    non un taux d''un employeur'
+  statut: a_verifier
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: repss-financement-placss-2024
+    page: 'p. 91 (PDF 93), 3e puce : taux moyen AT-MP de 2,12 % au 1er janvier 2024 ; p. 93 (PDF 95) : taux moyen calculé
+      sur l''ensemble des salariés, 2,12 % en 2024'
+  - id: dss-chiffres-cles-2024-ed2025
+    page: 'p. 10, tableau 4 : accidents du travail (en moyenne) 2,12 %'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Le taux AT-MP de chaque employeur
+    dépend de sa sinistralité ; la loi fixe les règles et des taux nets moyens par arrêté. La part mutualisée comprise dans
+    la réduction générale est 0,46 % en 2024 (FIS-006, coefficient T). Relevé humain : arrêté fixant les taux nets moyens
+    2024.'
+- id: fiscal.cotisations.employeur.fnal.moins_seuil_effectif
+  libelle: Contribution FNAL des employeurs sous le seuil d'effectif (part du salaire sous le plafond)
+  unite: part
+  centrale: 0.001
+  basse: 0.001
+  haute: 0.001
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)'
+  statut: a_verifier
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table fnal, ligne 01/01/2020 : 0,1 % (moins de 50 salariés, sous plafond) et 0,5 % ; loi PACTE art. 11, CCH L813-5'
+  - id: repss-financement-placss-2024
+    page: 'p. 90 (PDF 92), tableau 1 : taux effectifs par taille ; écart de 0,40 point entre moins et plus de 50 salariés
+      au plafond (FNAL)'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Seuil d''effectif : fiscal.allegements.seuil_effectif
+    (50 en 2024). Texte légal non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15) : CCH art. L813-5 et CSS
+    art. L834-1, à relever par un humain.'
+- id: fiscal.cotisations.employeur.fnal.seuil_effectif_et_plus
+  libelle: Contribution FNAL des employeurs au-dessus du seuil d'effectif (sur la totalité du salaire)
+  unite: part
+  centrale: 0.005
+  basse: 0.005
+  haute: 0.005
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)'
+  statut: a_verifier
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table fnal, ligne 01/01/2020 : 0,5 % sur la totalité (50 salariés et plus)'
+  - id: repss-financement-placss-2024
+    page: p. 90 (PDF 92), tableau 1 (écart de 0,40 point entre les tailles)
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Texte légal non ouvert (Légifrance
+    refuse les agents : HTTP 403 le 2026-12-15) : CCH art. L813-5, à relever par un humain.'
+- id: fiscal.cotisations.employeur.chomage
+  libelle: Contribution employeur d'assurance chômage (jusqu'à 4 plafonds de la sécurité sociale)
+  unite: part
+  centrale: 0.0405
+  basse: 0.0405
+  haute: 0.0405
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)'
+  statut: a_verifier
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: repss-financement-placss-2024
+    page: 'p. 90 (PDF 92), tableau 1, ligne « UNEDIC » : 4,05 % au plafond en 2024 ; p. 91 (PDF 93), dernière puce'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Abaissé à 4,00 % au 1er mai
+    2025 (REPSS p. 91) : hors millésime. Texte : convention d''assurance chômage et arrêté d''agrément, à relever par un humain.'
+- id: fiscal.cotisations.employeur.ags
+  libelle: Cotisation patronale au régime de garantie des salaires (AGS), jusqu'à 4 plafonds
+  unite: part
+  centrale: 0.002
+  basse: 0.002
+  haute: 0.002
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)'
+  statut: a_verifier
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table ags, ligne 01/01/2024 : 0,2 % (conseil d''administration de l''AGS du 27/11/2023)'
+  - id: repss-financement-placss-2024
+    page: 'p. 91 (PDF 93), avant-dernière puce : taux réhaussé deux fois en 2024, 0,25 % depuis le 1er juillet 2024'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Valeur au 1er janvier 2024
+    (convention de législation au 1er janvier, celle du tableau de la REPSS) ; 0,25 % à partir du 1er juillet 2024 : non représenté.
+    Fixé par le conseil d''administration de l''AGS, non par la loi.'
+- id: fiscal.cotisations.employeur.retraite_complementaire.tranche_1
+  libelle: 'Cotisations patronales de retraite complémentaire obligatoire sous le plafond (non-cadres ; 2024 : Agirc-Arrco
+    et CEG)'
+  unite: part
+  centrale: 0.0601
+  basse: 0.0601
+  haute: 0.0601
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)'
+  statut: a_verifier
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: repss-financement-placss-2024
+    page: 'p. 90 (PDF 92), tableau 1, ligne « AGIRC-ARRCO / CEG » : 6,01 % ; p. 91 (PDF 93), 1re puce des autres cotisations
+      : 4,72 %, 6,01 % avec la contribution d''équilibre général'
+  - id: ipp-baremes-prelevements-sociaux
+    page: tables agirc_arrco (4,72 % sous 1 PSS) et ceg (1,29 % en tranche 1), ligne 01/01/2019, ANI du 17/11/2017 art. 35
+      et 37
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Somme de deux taux d'accords
+    nationaux interprofessionnels (4,72 + 1,29) ; ce ne sont pas des taux de la loi, mais ils sont obligatoires et entrent
+    dans la réduction générale.
+- id: fiscal.cotisations.employeur.retraite_complementaire.tranche_2
+  libelle: 'Cotisations patronales de retraite complémentaire obligatoire au-dessus du plafond (non-cadres ; 2024 : Agirc-Arrco
+    et CEG, de 1 à 8 plafonds)'
+  unite: part
+  centrale: 0.1457
+  basse: 0.1457
+  haute: 0.1457
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)'
+  statut: a_verifier
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: tables agirc_arrco (12,95 % entre 1 et 8 PSS) et ceg (1,62 % en tranche 2), ligne 01/01/2019, ANI du 17/11/2017
+      art. 35 et 37
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Somme 12,95 + 1,62. La CET
+    (0,21 % employeur sur la totalité, pour les salaires au-dessus du plafond) est omise (FIS-006, Limites).
+- id: fiscal.allegements.seuil_effectif
+  libelle: Seuil d'effectif qui sépare les deux coefficients maximaux de la réduction générale et les deux taux du FNAL
+  unite: entier
+  centrale: 50
+  basse: 50
+  haute: 50
+  distribution: fixe
+  domaine_validite: Entier positif (salariés)
+  statut: a_verifier
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table allegement_general, note : « Avec la loi PACTE, le seuil est passé de 20 à 50 salariés au 1er janvier 2020
+      »'
+  - id: repss-financement-placss-2024
+    page: 'p. 90 (PDF 92), tableau 1 : colonnes « < 11 », « 11 à 49 », « >= 50 salariés »'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Le moteur n''a pas de dimension
+    « taille d''entreprise » : les deux barèmes sont pondérés par la part de la masse salariale des entreprises au-dessus
+    du seuil (donnée de macro.json, FIS-006). Texte légal non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15)
+    : loi 2019-486 (PACTE), art. 11, à relever par un humain.'
+- id: fiscal.allegements.reduction_generale.coefficient_max.moins_seuil_effectif
+  libelle: Coefficient maximal T de la réduction générale des cotisations patronales, employeurs sous le seuil d'effectif
+  unite: part
+  centrale: 0.3194
+  basse: 0.3194
+  haute: 0.3194
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)'
+  statut: a_verifier
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table allegement_general, ligne 01/01/2024 : 31,94 % (moins de 50 salariés), CSS art. D241-7, JO du 30/12/2023'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Somme des taux compris dans
+    la réduction : maladie 7 + vieillesse 8,55 + 2,02 + famille 3,45 + AT-MP mutualisé 0,46 + CSA 0,30 + retraite complémentaire
+    6,01 + chômage 4,05 + FNAL (0,10 ou 0,50) = 31,94 ou 32,34 %. Valeurs du 1er janvier au 30 avril 2025 inchangées. Texte
+    légal non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15) : CSS art. L241-13 et D241-7 ; décret 2023-1329
+    du 29/12/2023, art. 1, à relever par un humain.'
+- id: fiscal.allegements.reduction_generale.coefficient_max.seuil_effectif_et_plus
+  libelle: Coefficient maximal T de la réduction générale des cotisations patronales, employeurs au-dessus du seuil d'effectif
+  unite: part
+  centrale: 0.3234
+  basse: 0.3234
+  haute: 0.3234
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)'
+  statut: a_verifier
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table allegement_general, ligne 01/01/2024 : 32,34 % (50 salariés et plus), CSS art. D241-7, JO du 30/12/2023'
+  - id: repss-financement-placss-2024
+    page: 'p. 90 (PDF 92), tableau 1 : taux effectif du régime général au SMIC de 1,66 % en 2024, soit le taux AT-MP moyen
+      (2,12 %) moins la part mutualisée comprise dans T (0,46 %)'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Somme des taux compris dans
+    la réduction : maladie 7 + vieillesse 8,55 + 2,02 + famille 3,45 + AT-MP mutualisé 0,46 + CSA 0,30 + retraite complémentaire
+    6,01 + chômage 4,05 + FNAL (0,10 ou 0,50) = 31,94 ou 32,34 %. Valeurs du 1er janvier au 30 avril 2025 inchangées. Texte
+    légal non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15) : CSS art. L241-13 et D241-7 ; décret 2023-1329
+    du 29/12/2023, art. 1, à relever par un humain.'
+- id: fiscal.allegements.reduction_generale.seuil_smic
+  libelle: Point de sortie de la réduction générale, en multiples du SMIC
+  unite: sans_dimension
+  centrale: 1.6
+  basse: 1.6
+  haute: 1.6
+  distribution: fixe
+  domaine_validite: 'Multiple du SMIC horaire brut de l''année (convention de FIS-006), dans [0, 10] ; pas : 0,0001 ; strictement
+    supérieur à 1'
+  statut: a_verifier
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table allegement_general, ligne 01/01/2024 : « 1,6 Smic annuels »'
+  - id: plfss-2026-annexe-4
+    page: 'p. 23 (PDF 24), 1re puce : réduction générale dégressive jusqu''à 1,6 SMIC, applicable depuis 2005'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Convention des seuils : multiples
+    du SMIC horaire brut de l''année, rapportés au salaire horaire brut (FIS-006, section « Convention SMIC »). Le texte compare
+    la rémunération annuelle au SMIC annuel calculé sur les heures rémunérées : le rapport est celui des salaires horaires.
+    3 SMIC à partir de 2026 (réduction générale dégressive unique, PLFSS 2026 annexe 4, p. 21) : hors millésime. Texte légal
+    non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15) : CSS art. L241-13, III, à relever par un humain.'
+- id: fiscal.allegements.reduction_generale.exposant
+  libelle: 'Exposant de la formule de la réduction générale (1 : dégressivité linéaire en rapport SMIC / salaire)'
+  unite: sans_dimension
+  centrale: 1.0
+  basse: 1.0
+  haute: 1.0
+  distribution: fixe
+  domaine_validite: 'Nombre strictement positif ; pas : 0,01 ; valeur légale 1 en 2012 et 2024'
+  statut: a_verifier
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table allegement_general, formule depuis le 01/01/2011 : Réduction = Salaire brut annuel × Réduction maximale /
+      (Plafond − 1) × (Plafond × Smic annuel / Salaire brut annuel − 1)'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Forme générale de FIS-006
+    : C(r) = Tmin + (T − Tmin) × [(ρ/r − 1)/(ρ − 1)]^exposant. L''exposant vaut 1 jusqu''en 2025 ; il vaut 1,75 dans la réduction
+    unique de 2026 (« convexité renforcée », PLFSS 2026 annexe 4, p. 21 ; valeur à relever sur le décret) : le paramètre existe
+    pour que le levier puisse représenter cette forme.'
+- id: fiscal.allegements.reduction_generale.coefficient_min
+  libelle: 'Coefficient minimal de la réduction générale juste sous le point de sortie (0 : pas de plancher)'
+  unite: part
+  centrale: 0.0
+  basse: 0.0
+  haute: 0.0
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; inférieur aux coefficients
+    maximaux'
+  statut: a_verifier
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: table allegement_general, formule de 2011 à 2025 sans terme minimal
+  - id: plfss-2026-annexe-4
+    page: 'p. 21 (PDF 22) : seuil minimal d''exonération fixé à 2 % à partir de 2026 seulement'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Aucun plancher en 2024 (valeur
+    0 : absence du terme dans la loi). 2 % dans la réduction unique de 2026 (hors millésime).'
+- id: fiscal.allegements.bandeau_maladie.points
+  libelle: Réduction du taux employeur d'assurance maladie sous le seuil (« bandeau maladie »), en points
+  unite: part
+  centrale: 0.06
+  basse: 0.06
+  haute: 0.06
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; inférieur ou égal au
+    taux plein de maladie'
+  statut: a_verifier
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: plfss-2026-annexe-4
+    page: 'p. 23 (PDF 24), dernière puce : réduction de 6 points sur les rémunérations inférieures ou égales à 2,5 SMIC, seuil
+      figé en 2024 à son niveau du 31 décembre 2023'
+  - id: dss-chiffres-cles-2024-ed2025
+    page: 'p. 10, tableau 4 : maladie 7,00 / 13,00 %'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Texte légal non ouvert (Légifrance
+    refuse les agents : HTTP 403 le 2026-12-15) : CSS art. L241-2-1 et article réglementaire du seuil (D241-1-2 selon IPP)
+    ; LFSS 2024 (loi 2023-1250), art. 20 ; décret 2023-1329, art. 1, à relever par un humain.'
+- id: fiscal.allegements.bandeau_maladie.seuil_smic
+  libelle: Seuil de rémunération du bandeau maladie, en multiples du SMIC horaire brut de l'année
+  unite: sans_dimension
+  centrale: 2.4721
+  basse: 2.4721
+  haute: 2.4721
+  distribution: fixe
+  domaine_validite: 'Multiple du SMIC horaire brut de l''année (convention de FIS-006), dans [0, 10] ; pas : 0,0001 ; valeur
+    0 = dispositif inexistant'
+  statut: a_verifier
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: dss-chiffres-cles-2024-ed2025
+    page: 'p. 11, dernier paragraphe : en 2024, seuils passés de 2,5 SMIC à des montants en euros, 52 416 € pour la maladie'
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table alleg_gen, ligne 01/01/2024 : note « 2,5 Smic au 31 décembre 2023 »'
+  - id: insee-smic-1375188
+    page: tableau « Smic », lignes 2023 (11,52 € au 01/05/2023) et 2024 (11,65 € au 01/01/2024)
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Convention des seuils : multiples
+    du SMIC horaire brut de l''année, rapportés au salaire horaire brut (FIS-006, section « Convention SMIC »). Calcul : la
+    loi de 2024 fige le seuil à 2,5 SMIC du 31 décembre 2023 (11,52 €/h), soit 52 416 € par an pour un temps plein ; rapporté
+    au SMIC du 1er janvier 2024 : 2,5 × 11,52 / 11,65 = 2,47210 (arrondi à 2,4721). Le moteur garde ce multiple constant (simplification
+    : la loi est en euros, le gel dure un an ; FIS-006, Limites). Bornes : le salaire est éligible s''il est inférieur ou
+    égal au seuil. 2,25 SMIC à partir de 2025 (hors millésime). Texte légal non ouvert (Légifrance refuse les agents : HTTP
+    403 le 2026-12-15) : article réglementaire du seuil, décret 2023-1329, art. 1, à relever par un humain.'
+- id: fiscal.allegements.bandeau_famille.points
+  libelle: Réduction du taux employeur d'allocations familiales sous le seuil (« bandeau famille »), en points
+  unite: part
+  centrale: 0.018
+  basse: 0.018
+  haute: 0.018
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; inférieur ou égal au
+    taux plein de famille'
+  statut: a_verifier
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: plfss-2026-annexe-4
+    page: 'p. 23 (PDF 24), 2e puce : réduction de 1,8 point sur les rémunérations inférieures ou égales à 3,5 SMIC, seuil
+      figé en 2024'
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table allegement_cotisation_allocations_familiales, ligne 01/01/2024 : 1,8 point'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Texte légal non ouvert (Légifrance
+    refuse les agents : HTTP 403 le 2026-12-15) : CSS art. L241-6-1 et D241-3-2 ; décret 2023-1329, art. 1, à relever par
+    un humain.'
+- id: fiscal.allegements.bandeau_famille.seuil_smic
+  libelle: Seuil de rémunération du bandeau famille, en multiples du SMIC horaire brut de l'année
+  unite: sans_dimension
+  centrale: 3.4609
+  basse: 3.4609
+  haute: 3.4609
+  distribution: fixe
+  domaine_validite: 'Multiple du SMIC horaire brut de l''année (convention de FIS-006), dans [0, 10] ; pas : 0,0001 ; valeur
+    0 = dispositif inexistant'
+  statut: a_verifier
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: dss-chiffres-cles-2024-ed2025
+    page: 'p. 11, dernier paragraphe : seuil famille de 73 382 € en 2024'
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table allegement_cotisation_allocations_familiales, ligne 01/01/2024 : « 3,5 Smic au 31 décembre 2023 »'
+  - id: insee-smic-1375188
+    page: tableau « Smic », lignes 2023 (11,52 €) et 2024 (11,65 €)
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Convention des seuils : multiples
+    du SMIC horaire brut de l''année, rapportés au salaire horaire brut (FIS-006, section « Convention SMIC »). Calcul : 3,5
+    × 11,52 / 11,65 = 3,46094 (arrondi à 3,4609) ; même convention et même simplification que le bandeau maladie. 3,3 SMIC
+    à partir de 2025 (hors millésime). Texte légal non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15) : CSS
+    art. D241-3-2 ; décret 2023-1329, art. 1, à relever par un humain.'
+- id: fiscal.allegements.cice.taux
+  libelle: Taux du crédit d'impôt assis sur les salaires (CICE), en part de la rémunération brute éligible
+  unite: part
+  centrale: 0.0
+  basse: 0.0
+  haute: 0.0
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)'
+  statut: a_verifier
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table cice, ligne 01/01/2019 : abrogation et remplacement par un allègement de cotisations (loi 2017-1837, LF 2018,
+      art. 86)'
+  - id: bdf-bulletin-231-6
+    page: 'p. 3, encadré 1, 1er paragraphe : 4 % puis 6 % (2014), 7 % (2017), 6 % (2018)'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Dispositif abrogé pour les
+    rémunérations versées à partir du 1er janvier 2019 : 0 en 2024. Historique (rémunérations de l''année) : 4 % en 2013,
+    6 % de 2014 à 2016, 7 % en 2017, 6 % en 2018 (FIS-006, tableau du CICE). Texte légal non ouvert (Légifrance refuse les
+    agents : HTTP 403 le 2026-12-15) : CGI art. 244 quater C, versions successives, à relever par un humain.'
+- id: fiscal.allegements.cice.plafond_smic
+  libelle: Plafond de rémunération du CICE, en multiples du SMIC horaire brut de l'année (crédit nul au-delà, sur toute la
+    rémunération)
+  unite: sans_dimension
+  centrale: 2.5
+  basse: 2.5
+  haute: 2.5
+  distribution: fixe
+  domaine_validite: 'Multiple du SMIC horaire brut de l''année (convention de FIS-006), dans [0, 10] ; pas : 0,0001 ; valeur
+    0 = dispositif inexistant'
+  statut: a_verifier
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table cice, ligne 01/01/2018 : plafond 2,5 Smic (dernier texte avant l''abrogation)'
+  - id: bdf-bulletin-231-6
+    page: 'p. 3, encadré 1, 1er paragraphe : rémunérations « inférieures à 2,5 SMIC »'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Convention des seuils : multiples
+    du SMIC horaire brut de l''année, rapportés au salaire horaire brut (FIS-006, section « Convention SMIC »). Le texte retient
+    les rémunérations « n''excédant pas » 2,5 SMIC calculé pour un an sur la durée légale augmentée des heures supplémentaires
+    : rapport des salaires horaires, éligible si inférieur ou égal (à confirmer par le relevé humain). Dispositif abrogé en
+    2024 : plafond du dernier texte conservé, sans effet tant que le taux est nul.'
+- id: fiscal.allegements.cice.decalage_versement
+  libelle: Décalage entre l'année des rémunérations et l'imputation du crédit d'impôt (années)
+  unite: annees
+  centrale: 1
+  basse: 1
+  haute: 1
+  distribution: fixe
+  domaine_validite: Entier positif ou nul
+  statut: a_verifier
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: bdf-bulletin-231-6
+    page: 'p. 3, encadré 1, 1er paragraphe : crédit versé en A+1 sur les rémunérations de l''année A'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Lu par FIN-001 pour la trésorerie
+    seulement (FIS-006, section FIN-001). Imputation sur l''impôt de l''année A payé en A+1, restitution différée de 3 ans
+    pour le reliquat, immédiate pour les PME : non représenté. Texte légal non ouvert (Légifrance refuse les agents : HTTP
+    403 le 2026-12-15) : CGI art. 199 ter C, à relever par un humain.'

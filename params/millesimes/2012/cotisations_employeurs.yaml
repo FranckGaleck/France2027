@@ -1,0 +1,626 @@
+# Barèmes légaux des cotisations employeurs, des allègements généraux et du CICE (fiche docs/mecanismes/FIS-006.md),
+# millésime 2012 (législation au 1er janvier 2012), pour le paquet de validation 2012 (épisode CICE ; ADR 0005, point 2).
+# Mêmes identifiants que params/registre/cotisations_employeurs.yaml ; un dispositif qui n'existe pas en 2012 vaut 0.
+# Proposés par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15). Statut a_verifier ; relevés humains listés dans FIS-006.
+# Convention : tout seuil « en SMIC » est un multiple du SMIC horaire brut de l'année, rapporté au salaire horaire brut.
+- id: fiscal.cotisations.plafond_securite_sociale.en_smic
+  libelle: Plafond de la sécurité sociale exprimé en multiples du SMIC (borne des cotisations plafonnées)
+  unite: sans_dimension
+  centrale: 2.1675
+  basse: 2.1675
+  haute: 2.1675
+  distribution: fixe
+  domaine_validite: 'Multiple du SMIC horaire brut de l''année (convention de FIS-006), strictement supérieur à 1 ; pas :
+    0,0001'
+  statut: a_verifier
+  nature: legal
+  millesime: 2012
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table « Plafond de la Sécurité sociale », ligne 01/01/2012 : 3 031 € par mois, arrêté du 30/12/2011 (JO du 31/12/2011)'
+  - id: pqe-financement-plfss-2013
+    page: 'p. 115 (PDF 117) : plafond fixé à 3 031 € bruts par mois en 2012'
+  - id: insee-tef-2013-smic
+    page: 'fiche 5.3, 2e page, ligne « 2012 (au 1er janvier) » : 9,22 €/h, 1 398,4 € par mois pour 151,67 heures'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Valeur dérivée : 3 031 € /
+    (9,22 € × 151,67 h = 1 398,37 €) = 2,16753, arrondi à 2,1675. Le SMIC passe à 9,40 € au 1er juillet 2012 : non représenté.
+    Textes : arrêté du 30 décembre 2011 (plafond) et décret de revalorisation du SMIC de décembre 2011, à relever par un humain.'
+- id: fiscal.cotisations.employeur.maladie
+  libelle: Taux employeur de droit commun de la cotisation d'assurance maladie (sur la totalité du salaire)
+  unite: part
+  centrale: 0.128
+  basse: 0.128
+  haute: 0.128
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)'
+  statut: a_verifier
+  nature: legal
+  millesime: 2012
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table mmid, ligne 01/01/1998 (en vigueur en 2012) : 12,8 %, décret 97-1249 du 29/12/1997'
+  - id: pqe-financement-plfss-2013
+    page: 'p. 115 (PDF 117), construction de l''indicateur : barème réglementaire de sécurité sociale de 30,48 % au 1er juillet
+      2012 (= 12,8 + 8,3 + 1,6 + 5,4 + 2,38 AT-MP)'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Texte légal non ouvert (Légifrance
+    refuse les agents : HTTP 403 le 2026-12-15) : CSS art. D242-3 (version 2012), à relever par un humain.'
+- id: fiscal.cotisations.employeur.vieillesse_plafonnee
+  libelle: Taux employeur de la cotisation d'assurance vieillesse plafonnée (part du salaire sous le plafond de la sécurité
+    sociale)
+  unite: part
+  centrale: 0.083
+  basse: 0.083
+  haute: 0.083
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)'
+  statut: a_verifier
+  nature: legal
+  millesime: 2012
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table cnav, ligne 01/01/2006 : 8,3 % sous plafond, décret 2005-1657 ; ligne 01/11/2012 : 8,4 %, décret 2012-847
+      art. 5'
+  - id: pqe-financement-plfss-2013
+    page: 'p. 115 (PDF 117) : barème de 30,48 % au 1er juillet 2012 (8,3 % de vieillesse plafonnée)'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Valeur du 1er janvier au 31
+    octobre 2012 ; 8,40 % à partir du 1er novembre 2012 (décret 2012-847, art. 5) : le paquet 2012 garde 8,30 % (un seul millésime
+    ; départ de l''épisode CICE en janvier 2013, où le taux est 8,40 % : écart de 0,1 point sur les deux scénarios, sans effet
+    sur l''écart variante moins référence). Texte légal non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15)
+    : CSS art. D242-4 (version 2012), à relever par un humain.'
+- id: fiscal.cotisations.employeur.vieillesse_deplafonnee
+  libelle: Taux employeur de la cotisation d'assurance vieillesse déplafonnée (sur la totalité du salaire)
+  unite: part
+  centrale: 0.016
+  basse: 0.016
+  haute: 0.016
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)'
+  statut: a_verifier
+  nature: legal
+  millesime: 2012
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table cnav, ligne 01/01/2006 (en vigueur en 2012) : 1,6 % sur la totalité'
+  - id: pqe-financement-plfss-2013
+    page: 'p. 115 (PDF 117) : barème de 30,48 % au 1er juillet 2012 (1,6 % de vieillesse déplafonnée)'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Texte légal non ouvert (Légifrance
+    refuse les agents : HTTP 403 le 2026-12-15) : CSS art. D242-4 (version 2012), à relever par un humain.'
+- id: fiscal.cotisations.employeur.famille
+  libelle: Taux employeur de droit commun de la cotisation d'allocations familiales (sur la totalité du salaire)
+  unite: part
+  centrale: 0.054
+  basse: 0.054
+  haute: 0.054
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)'
+  statut: a_verifier
+  nature: legal
+  millesime: 2012
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table famille, ligne 01/02/1991 (en vigueur en 2012) : 5,4 % sur tout salaire, décret 91-91'
+  - id: pqe-financement-plfss-2013
+    page: 'p. 115 (PDF 117) : barème de 30,48 % au 1er juillet 2012 (5,4 % de famille)'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. La baisse de la cotisation
+    famille prévue par la LFR du 14 mars 2012 (« TVA sociale ») a été abrogée avant son entrée en vigueur (LFR du 16 août
+    2012) : à confirmer par le relevé humain. Texte légal non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15)
+    : texte du taux de 5,4 % (décret 91-91), à relever par un humain.'
+- id: fiscal.cotisations.employeur.csa
+  libelle: Contribution solidarité autonomie, part employeur (sur la totalité du salaire)
+  unite: part
+  centrale: 0.003
+  basse: 0.003
+  haute: 0.003
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)'
+  statut: a_verifier
+  nature: legal
+  millesime: 2012
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table csa, ligne 01/07/2004 (seule ligne, sans changement ultérieur) : 0,3 % sur tout salaire, loi 2004-626 du
+      26/06/2004, art. 11'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. La source PQE classe la CSA
+    dans les « autres cotisations » en 2012 (p. 115). Texte légal non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15)
+    : CASF art. L14-10-4 (version 2012), à relever par un humain.'
+- id: fiscal.cotisations.employeur.at_mp_taux_moyen
+  libelle: Taux moyen de la cotisation accidents du travail et maladies professionnelles, ensemble des salariés
+  unite: part
+  centrale: 0.0238
+  basse: 0.0238
+  haute: 0.0238
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; taux moyen publié,
+    non un taux d''un employeur'
+  statut: a_verifier
+  nature: legal
+  millesime: 2012
+  sources:
+  - id: pqe-financement-plfss-2013
+    page: 'p. 115 (PDF 117), précisions méthodologiques : taux moyen calculé sur l''ensemble des salariés, égal à 2,38 %'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Relevé humain : arrêté fixant
+    les taux nets moyens 2012.'
+- id: fiscal.cotisations.employeur.fnal.moins_seuil_effectif
+  libelle: Contribution FNAL des employeurs sous le seuil d'effectif (part du salaire sous le plafond)
+  unite: part
+  centrale: 0.001
+  basse: 0.001
+  haute: 0.001
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)'
+  statut: a_verifier
+  nature: legal
+  millesime: 2012
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table fnal, ligne 01/01/2011 (en vigueur en 2012) : 0,1 %, 0,4 % et 0,5 % (moins de 20 salariés : 0,1 % sous plafond),
+      LF 2011 art. 209'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Seuil d''effectif : 20 salariés
+    en 2012. Texte légal non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15) : CSS art. L834-1 (version 2012),
+    à relever par un humain.'
+- id: fiscal.cotisations.employeur.fnal.seuil_effectif_et_plus
+  libelle: Contribution FNAL des employeurs au-dessus du seuil d'effectif (sur la totalité du salaire)
+  unite: part
+  centrale: 0.005
+  basse: 0.005
+  haute: 0.005
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)'
+  statut: a_verifier
+  nature: legal
+  millesime: 2012
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table fnal, ligne 01/01/2011 (en vigueur en 2012) : 0,1 %, 0,4 % et 0,5 % ; lecture : 0,5 % jusqu''au plafond pour
+      20 salariés et plus'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Ambiguïté de la source au-dessus
+    du plafond (0,1 % plafonné + 0,4 % déplafonné, ou 0,5 % sur la totalité) : 0,5 % retenu sur la totalité ; l''écart (0,1
+    point au-dessus du plafond) n''affecte que les salaires au-delà de 2,17 SMIC, hors de la réduction générale. Texte légal
+    non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15) : CSS art. L834-1 (version 2012), à relever par un
+    humain.'
+- id: fiscal.cotisations.employeur.chomage
+  libelle: Contribution employeur d'assurance chômage (jusqu'à 4 plafonds de la sécurité sociale)
+  unite: part
+  centrale: 0.04
+  basse: 0.04
+  haute: 0.04
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)'
+  statut: a_verifier
+  nature: legal
+  millesime: 2012
+  sources:
+  - id: pqe-financement-plfss-2013
+    page: 'p. 114 (PDF 116), tableau de l''indicateur 3-1, ligne « UNEDIC » : 4,00 % en 2012'
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table chomage, ligne 01/01/2007 : 4 % employeur, tranches A et B'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Texte : convention d''assurance
+    chômage du 18/01/2006 et suivantes, à relever par un humain.'
+- id: fiscal.cotisations.employeur.ags
+  libelle: Cotisation patronale au régime de garantie des salaires (AGS), jusqu'à 4 plafonds
+  unite: part
+  centrale: 0.003
+  basse: 0.003
+  haute: 0.003
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)'
+  statut: a_verifier
+  nature: legal
+  millesime: 2012
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table ags, ligne 01/04/2011 (en vigueur en 2012) : 0,3 %'
+  - id: pqe-financement-plfss-2013
+    page: 'p. 114 (PDF 116), commentaire : baisse de 0,1 point au 1er avril 2011 du taux du fonds de garantie des salaires'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Fixé par le conseil d'administration
+    de l'AGS (28/03/2011).
+- id: fiscal.cotisations.employeur.retraite_complementaire.tranche_1
+  libelle: 'Cotisations patronales de retraite complémentaire obligatoire sous le plafond (non-cadres ; 2024 : Agirc-Arrco
+    et CEG)'
+  unite: part
+  centrale: 0.057
+  basse: 0.057
+  haute: 0.057
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)'
+  statut: a_verifier
+  nature: legal
+  millesime: 2012
+  sources:
+  - id: pqe-financement-plfss-2013
+    page: 'p. 114 (PDF 116), tableau de l''indicateur 3-1, ligne « AGIRC / ARRCO / AGFF » : 5,70 % au SMIC en 2012'
+  - id: ipp-baremes-prelevements-sociaux
+    page: tables arrco (4,5 % employeur non-cadre en tranche 1, ligne 01/01/2005) et agff (1,2 % en tranche 1, ligne 01/04/2001)
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Somme ARRCO (4,5 %) et AGFF
+    (1,2 %), non-cadres. Accords ARRCO du 25/04/1996 et Arrco-Agirc du 10/02/2001 ; hors du champ de la réduction générale
+    en 2012.
+- id: fiscal.cotisations.employeur.retraite_complementaire.tranche_2
+  libelle: 'Cotisations patronales de retraite complémentaire obligatoire au-dessus du plafond (non-cadres ; 2024 : Agirc-Arrco
+    et CEG, de 1 à 8 plafonds)'
+  unite: part
+  centrale: 0.133
+  basse: 0.133
+  haute: 0.133
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)'
+  statut: a_verifier
+  nature: legal
+  millesime: 2012
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: tables arrco (12 % employeur non-cadre en tranche 2, de 1 à 3 PSS, ligne 01/01/2005) et agff (1,3 % en tranche 2,
+      ligne 01/04/2001)
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Somme ARRCO (12 %) et AGFF
+    (1,3 %), non-cadres, de 1 à 3 plafonds ; au-delà de 3 plafonds (6,5 SMIC), le taux ARRCO s''arrête : non représenté (tranche
+    ouverte de TRA-001).'
+- id: fiscal.allegements.seuil_effectif
+  libelle: Seuil d'effectif qui sépare les deux coefficients maximaux de la réduction générale et les deux taux du FNAL
+  unite: entier
+  centrale: 20
+  basse: 20
+  haute: 20
+  distribution: fixe
+  domaine_validite: Entier positif (salariés)
+  statut: a_verifier
+  nature: legal
+  millesime: 2012
+  sources:
+  - id: pqe-financement-plfss-2013
+    page: 'p. 115 (PDF 117), 1re puce : réduction « majorée » de 28,1 % pour les entreprises de moins de 20 salariés'
+  - id: ccss-rapport-juin-2013
+    page: 'p. 70 (PDF 71), note 1 : en 2012, employeurs de 19 salariés au plus ; moins de 20 à partir de 2013'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. En 2012, le bénéfice majoré
+    vise les employeurs de « 19 salariés au plus » (effectif moyen) ; 20 retenu comme seuil.
+- id: fiscal.allegements.reduction_generale.coefficient_max.moins_seuil_effectif
+  libelle: Coefficient maximal T de la réduction générale des cotisations patronales, employeurs sous le seuil d'effectif
+  unite: part
+  centrale: 0.281
+  basse: 0.281
+  haute: 0.281
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)'
+  statut: a_verifier
+  nature: legal
+  millesime: 2012
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table allegement_general, ligne 01/07/2007 (en vigueur en 2012) : 28,1 % (moins de 20 salariés), loi 2006-1666
+      art. 41-V'
+  - id: pqe-financement-plfss-2013
+    page: 'p. 114-115 (PDF 116-117) : exonération de 28,1 % au SMIC sous 20 salariés, de 26 points au-delà ; taux effectif
+      du régime général au SMIC de 2,38 % et 4,48 %'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. En 2012, T couvre maladie
+    12,8 + vieillesse 8,3 + 1,6 + famille 5,4 = 28,1 % ; AT-MP, FNAL, CSA, chômage et retraite complémentaire sont hors du
+    champ. Texte légal non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15) : CSS art. L241-13 et D241-7 (versions
+    2012), à relever par un humain.'
+- id: fiscal.allegements.reduction_generale.coefficient_max.seuil_effectif_et_plus
+  libelle: Coefficient maximal T de la réduction générale des cotisations patronales, employeurs au-dessus du seuil d'effectif
+  unite: part
+  centrale: 0.26
+  basse: 0.26
+  haute: 0.26
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)'
+  statut: a_verifier
+  nature: legal
+  millesime: 2012
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table allegement_general, ligne 01/07/2007 (en vigueur en 2012) : 26 % (20 salariés et plus)'
+  - id: pqe-financement-plfss-2013
+    page: 'p. 114-115 (PDF 116-117) : exonération de 28,1 % au SMIC sous 20 salariés, de 26 points au-delà ; taux effectif
+      du régime général au SMIC de 2,38 % et 4,48 %'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. En 2012, T couvre maladie
+    12,8 + vieillesse 8,3 + 1,6 + famille 5,4 = 28,1 % ; AT-MP, FNAL, CSA, chômage et retraite complémentaire sont hors du
+    champ. Texte légal non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15) : CSS art. L241-13 et D241-7 (versions
+    2012), à relever par un humain.'
+- id: fiscal.allegements.reduction_generale.seuil_smic
+  libelle: Point de sortie de la réduction générale, en multiples du SMIC
+  unite: sans_dimension
+  centrale: 1.6
+  basse: 1.6
+  haute: 1.6
+  distribution: fixe
+  domaine_validite: 'Multiple du SMIC horaire brut de l''année (convention de FIS-006), dans [0, 10] ; pas : 0,0001 ; strictement
+    supérieur à 1'
+  statut: a_verifier
+  nature: legal
+  millesime: 2012
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table allegement_general, ligne 01/07/2007 : « 1,6 Smic annuels »'
+  - id: pqe-financement-plfss-2013
+    page: 'p. 115 (PDF 117) : mesures dégressives jusqu''à 1,6 SMIC'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Convention des seuils : multiples
+    du SMIC horaire brut de l''année, rapportés au salaire horaire brut (FIS-006, section « Convention SMIC »). Texte légal
+    non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15) : CSS art. L241-13 (version 2012), à relever par un
+    humain.'
+- id: fiscal.allegements.reduction_generale.exposant
+  libelle: 'Exposant de la formule de la réduction générale (1 : dégressivité linéaire en rapport SMIC / salaire)'
+  unite: sans_dimension
+  centrale: 1.0
+  basse: 1.0
+  haute: 1.0
+  distribution: fixe
+  domaine_validite: 'Nombre strictement positif ; pas : 0,01 ; valeur légale 1 en 2012 et 2024'
+  statut: a_verifier
+  nature: legal
+  millesime: 2012
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: table allegement_general, même formule (annualisée depuis 2011)
+  - id: plfss-2026-annexe-4
+    page: 'p. 21 (PDF 22) : taux annualisé à compter de 2011'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Même forme qu'en 2024.
+- id: fiscal.allegements.reduction_generale.coefficient_min
+  libelle: 'Coefficient minimal de la réduction générale juste sous le point de sortie (0 : pas de plancher)'
+  unite: part
+  centrale: 0.0
+  basse: 0.0
+  haute: 0.0
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; inférieur aux coefficients
+    maximaux'
+  statut: a_verifier
+  nature: legal
+  millesime: 2012
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: table allegement_general, formule sans terme minimal
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Aucun plancher en 2012.
+- id: fiscal.allegements.bandeau_maladie.points
+  libelle: Réduction du taux employeur d'assurance maladie sous le seuil (« bandeau maladie »), en points
+  unite: part
+  centrale: 0.0
+  basse: 0.0
+  haute: 0.0
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; inférieur ou égal au
+    taux plein de maladie'
+  statut: a_verifier
+  nature: legal
+  millesime: 2012
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table alleg_gen, ligne 01/01/2019 : création de la réduction de 6 points (CSS art. L241-2-1, LFSS 2018 art. 9)
+      ; aucune ligne avant 2019'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Dispositif inexistant en 2012
+    (créé au 1er janvier 2019 en remplacement du CICE) : valeur 0.'
+- id: fiscal.allegements.bandeau_maladie.seuil_smic
+  libelle: Seuil de rémunération du bandeau maladie, en multiples du SMIC horaire brut de l'année
+  unite: sans_dimension
+  centrale: 0.0
+  basse: 0.0
+  haute: 0.0
+  distribution: fixe
+  domaine_validite: 'Multiple du SMIC horaire brut de l''année (convention de FIS-006), dans [0, 10] ; pas : 0,0001 ; valeur
+    0 = dispositif inexistant'
+  statut: a_verifier
+  nature: legal
+  millesime: 2012
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table alleg_gen : aucune ligne de bandeau maladie avant le 01/01/2019'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Dispositif inexistant en 2012
+    : seuil 0 (aucun salaire éligible), cohérent avec un nombre de points nul.'
+- id: fiscal.allegements.bandeau_famille.points
+  libelle: Réduction du taux employeur d'allocations familiales sous le seuil (« bandeau famille »), en points
+  unite: part
+  centrale: 0.0
+  basse: 0.0
+  haute: 0.0
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; inférieur ou égal au
+    taux plein de famille'
+  statut: a_verifier
+  nature: legal
+  millesime: 2012
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table allegement_cotisation_allocations_familiales : première ligne au 01/01/2015 (1,6 SMIC), aucune avant'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Dispositif inexistant en 2012
+    (créé au 1er janvier 2015, pacte de responsabilité) : valeur 0.'
+- id: fiscal.allegements.bandeau_famille.seuil_smic
+  libelle: Seuil de rémunération du bandeau famille, en multiples du SMIC horaire brut de l'année
+  unite: sans_dimension
+  centrale: 0.0
+  basse: 0.0
+  haute: 0.0
+  distribution: fixe
+  domaine_validite: 'Multiple du SMIC horaire brut de l''année (convention de FIS-006), dans [0, 10] ; pas : 0,0001 ; valeur
+    0 = dispositif inexistant'
+  statut: a_verifier
+  nature: legal
+  millesime: 2012
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table allegement_cotisation_allocations_familiales : aucune ligne avant le 01/01/2015'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Dispositif inexistant en 2012
+    : seuil 0.'
+- id: fiscal.allegements.cice.taux
+  libelle: Taux du crédit d'impôt assis sur les salaires (CICE), en part de la rémunération brute éligible
+  unite: part
+  centrale: 0.0
+  basse: 0.0
+  haute: 0.0
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)'
+  statut: a_verifier
+  nature: legal
+  millesime: 2012
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table cice : première ligne au 01/01/2013 (4 %), loi 2012-1510 du 29/12/2012 (LFR 2012), art. 66'
+  - id: bdf-bulletin-231-6
+    page: 'p. 3, encadré 1, 1er paragraphe : CICE instauré le 1er janvier 2013'
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Taux applicable aux rémunérations
+    de 2012 : 0 (le crédit porte sur les rémunérations versées à partir du 1er janvier 2013). Le script de l''épisode CICE
+    le porte à 4 % en 2013 et 6 % en 2014 (validation/episodes/CICE.yaml). Texte légal non ouvert (Légifrance refuse les agents
+    : HTTP 403 le 2026-12-15) : CGI art. 244 quater C (version issue de la LFR 2012, art. 66), à relever par un humain.'
+- id: fiscal.allegements.cice.plafond_smic
+  libelle: Plafond de rémunération du CICE, en multiples du SMIC horaire brut de l'année (crédit nul au-delà, sur toute la
+    rémunération)
+  unite: sans_dimension
+  centrale: 2.5
+  basse: 2.5
+  haute: 2.5
+  distribution: fixe
+  domaine_validite: 'Multiple du SMIC horaire brut de l''année (convention de FIS-006), dans [0, 10] ; pas : 0,0001 ; valeur
+    0 = dispositif inexistant'
+  statut: a_verifier
+  nature: legal
+  millesime: 2012
+  sources:
+  - id: ipp-baremes-prelevements-sociaux
+    page: 'table cice, ligne 01/01/2013 : plafond 2,5 Smic, loi 2012-1510, art. 66 (votée le 29/12/2012, en vigueur au départ
+      du paquet)'
+  - id: bdf-bulletin-231-6
+    page: p. 3, encadré 1, 1er paragraphe
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Convention des seuils : multiples
+    du SMIC horaire brut de l''année, rapportés au salaire horaire brut (FIS-006, section « Convention SMIC »). Plafond de
+    la loi votée le 29 décembre 2012, en vigueur au départ du paquet (janvier 2013) ; sans effet tant que le taux est nul.'
+- id: fiscal.allegements.cice.decalage_versement
+  libelle: Décalage entre l'année des rémunérations et l'imputation du crédit d'impôt (années)
+  unite: annees
+  centrale: 1
+  basse: 1
+  haute: 1
+  distribution: fixe
+  domaine_validite: Entier positif ou nul
+  statut: a_verifier
+  nature: legal
+  millesime: 2012
+  sources:
+  - id: bdf-bulletin-231-6
+    page: p. 3, encadré 1, 1er paragraphe
+  mecanismes:
+  - FIS-006
+  - TRA-001
+  verifie_par: null
+  verifie_le: null
+  note: Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Même règle qu'en 2024.
