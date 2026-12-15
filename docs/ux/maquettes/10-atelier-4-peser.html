@@ -2,19 +2,20 @@
 <html lang="fr">
 <head><meta charset="utf-8"><title>10 Atelier de loi, étape 4 « Peser » — maquette J1</title><link rel="stylesheet" href="maquettes.css"></head>
 <body>
-<div class="maquette"><span>Maquette basse fidélité · J1-A5 · 10 Atelier de loi, étape 4 « Peser » : gagnants et perdants par segment, avis</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
+<div class="maquette"><span>Maquette basse fidélité · J1-UX4 (révise J1-A5) · 10 Atelier de loi, étape 4 « Peser » : gagnants et perdants par segment, avis</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
 <header class="barre" aria-label="Situation et avance du temps">
-  <div class="date">Octobre 2027 <small>Mois 5 sur 12 · budget et résultats</small></div>
+  <button class="cap"><span>Cap</span><b>Dette publique contenue</b><span>en cours · mesuré en mai 2030</span></button>
+  <div class="date">Octobre 2027 <small>Mois 5 sur 12</small><span class="rdv">prochain : dépôt du budget (ce mois)</span></div>
   <div class="ressource">Capital politique<b class="chiffre">47 / 100</b></div>
   <div class="ressource">Capacité administrative<span class="blocs"><i class="prep"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
   <div class="ressource">Ordre du jour<b>Budget : place réservée</b></div>
   <div class="ressource">Popularité<b class="chiffre">44 % <span class="secondaire">± 3</span></b><span>projection du modèle</span></div>
   <div class="avancer"><button>Mois suivant</button><button class="principal">Jusqu'au prochain événement ▸</button></div>
 </header>
-<nav class="nav" aria-label="Écrans"><a>Tableau de bord</a><a>Carte</a><a class="actif" aria-current="page">Atelier de loi</a><a>Parlement</a><a>Arbres</a><a>Journal</a><a>Agenda</a></nav>
-<main class="page">
+<nav class="nav" aria-label="Écrans"><a>Tableau de bord</a><a>Carte</a><a class="actif" aria-current="page">Atelier de loi</a><a>Parlement</a><a>Arbres</a><a>Journal</a><a>Agenda</a><a>Guide</a></nav>
+<main class="page sans-carnet">
   <div class="zone">
-    <h1>Texte budgétaire 2028 <span class="secondaire" style="font-size:13px;font-weight:400">· version 2 · prévue</span></h1>
+    <h1>Texte budgétaire 2028 <span class="secondaire" style="font-size:13px;font-weight:400">· brouillon de septembre · prévu en octobre · étape facultative</span></h1>
     <div class="etapes" role="tablist"><span role="tab">1. Partir de la base <span class="ok">✓</span></span><span role="tab">2. Composer <span class="ok">✓</span></span><span role="tab">3. Prévoir <span class="ok">✓</span></span><span class="actif" role="tab" aria-selected="true">4. Peser</span><span role="tab">5. Déposer</span></div>
     <p><b>Gagnants et perdants</b> · <span class="secondaire">Avis</span> &nbsp;|&nbsp; Vue : <b>par segment</b> · <span class="note-r1">par décile : en cours de validation dans cette version</span> <span class="repere">1</span></p>
     <p class="secondaire">Variation du revenu disponible par ménage du segment, en euros par an, par rapport à la base. Trié par perte à 1 an. Aucun nouveau calcul : résultats de l'étape 3.</p>
@@ -41,18 +42,12 @@
         <p class="secondaire">Mêmes chiffres, trois grilles de lecture. Ordre alphabétique des noms fictifs.</p></section>
     </div>
   </div>
-  <aside class="carnet" aria-labelledby="t-carnet">
-    <h2 id="t-carnet">Carnet · Budget 2028</h2>
-    <p class="question">Qui paie cette mesure ?</p>
-    <p class="secondaire">Triez par perte à 1 an, puis ouvrez la ligne d'un segment.</p>
-    <ol><li class="fait">Le trimestre publié… ?</li><li class="fait">Quels leviers… ?</li><li class="fait">Combien ce budget vous coûtera-t-il… ?</li><li>Qui paie cette mesure ?</li><li>Les centres d'études lisent-ils ces chiffres de la même façon ?</li><li>Êtes-vous prêt à payer… ?</li><li>Combien de voix… ?</li></ol>
-    <div class="actions"><button>Passer cette question</button><button>Masquer le carnet</button></div>
-  </aside>
 </main>
 <div class="notes"><b>Repères</b><ol>
 <li>Tableau par segment (la trentaine de segments du rejet prévu), seul écran du tutoriel ; vue par décile et calque par région grisés avec la mention du §11.4 tant que la condition s'applique. Tri par n'importe quelle colonne, au clavier.</li>
 <li>Cascade d'un segment : clic ou Entrée sur la ligne. Mêmes conventions que « Pourquoi ce chiffre ? ».</li>
 <li>Avis : fragments de <code>content/textes/</code> ; noms fictifs ; l’ordre d’affichage ne désigne aucun avis « principal » : ordre alphabétique des noms fictifs, même mise en forme pour tous (à valider par neutralite).</li>
+<li>Révision J1-UX4 : étape facultative en octobre (GX-F2) ; aucune bulle n'y pousse. T5.4 s'affiche seulement si le joueur ouvre le tableau, à sa première rencontre (mois 5 à 7).</li>
 </ol></div>
 </body>
 </html>

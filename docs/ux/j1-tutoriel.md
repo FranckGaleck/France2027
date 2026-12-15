@@ -1,56 +1,102 @@
 # Script du tutoriel « Budget 2028 » (mois 1 à 7, juin à décembre 2027)
 
-- Auteur : `ux-designer` (version du prompt 1), tâche J1-A5
-- Date : 2026-12-14
+- Auteur : `ux-designer` (version du prompt 1), tâche J1-A5 ; révision J1-UX4 du 2026-12-15 (bulles de première
+  rencontre, juin raccourci, T2.2 à T2.5 en octobre, brouillon du budget en septembre)
+- Date : 2026-12-14, révisé le 2026-12-15
 - Statut : proposition ; textes à externaliser (proposition : `content/tutoriel/budget-2028.yaml`), relus par
   `narrative-designer` et `neutralite`
 - Sources internes : `docs/spec/design.md` révision 3 avec l'amendement A6b (§2, §4, §6.4, §8, §11, §12.1,
   §13), `docs/adr/0004-consignes-j1.md`
-- Documents liés : `j1-parcours.md` (écrans et télémétrie), `j1-chiffres.md`, `maquettes/`
+- Documents liés : `j1-parcours.md` (écrans et télémétrie ; §0 et §5 pour la révision), `j1-chiffres.md`,
+  `maquettes/` ; décisions du directeur de jeu sur J1-GX1 (`j1-perimetre-demo.md` §13.7 bis)
 
 ## 1. Principes
 
 1. **Le vrai jeu, la vraie graine** : aucune règle n'est assouplie, aucun chiffre n'est arrangé (design.md
    §11.2). Le tutoriel ne produit aucun effet dans le moteur.
-2. **Des questions, pas des consignes.** Chaque étape pose une question ouverte. Une ligne d'aide facultative
-   dit où chercher, jamais quoi décider. « Où regarder ? » met en évidence l'élément visé, à la demande
-   seulement.
+2. **Des questions, pas des consignes, dans des bulles de première rencontre** (révision J1-UX4). Chaque étape
+   pose une question ouverte, dans une bulle ancrée à l'élément qu'elle concerne, **la première fois que le joueur
+   le rencontre**, une seule fois. Une ligne d'aide facultative dit où chercher, jamais quoi décider. « Où
+   regarder ? » (dans la liste du guide) met en évidence l'élément visé, à la demande seulement.
 3. **Aucune réponse suggérée.** Aucune question ne recommande un levier, un sens de réglage, un nœud, une
    option de décret ou un vote. Les choix du joueur ne sont jamais commentés (« bon choix », « attention »).
-4. **Jamais bloquant.** Toute action reste possible ; une question se résout par un événement observé ou par
-   « Passer cette question ». Le carnet se masque.
+4. **Jamais bloquant.** Toute action reste possible ; une bulle se ferme par « Compris », « Plus tard » ou Échap,
+   ou d'elle-même quand l'événement de sa colonne « Fermeture » arrive. Le guide se coupe dans les options et le
+   menu.
 5. **Indépendant de R1** (design.md §11.4, point 4) : aucune question, aucune aide, aucun exemple et aucune
    pause ne cite le barème de l'impôt sur le revenu, le prélèvement forfaitaire unique, le régime des
    impatriés, ni une vue de gagnants et perdants par décile ou par région. Le script fonctionne à l'identique
    que ces éléments soient grisés ou ouverts (B10 livré). Contrôle au §5.
-6. **Indépendant de la paire de juillet** (§11.5, non choisie) : les questions de juillet ne nomment aucun des
-   deux textes ; seule la question T2.5 (financement par la dette) dépend d'une propriété commune aux deux par
-   construction.
-7. **Temps** : 59 à 74 minutes visées pour les sept mois (P7c : médiane entre 55 et 85).
+6. **Indépendant de la paire de juillet** : aucune bulle ne nomme l'un des deux textes ni l'un des deux sens.
+   T2.5, désormais posée en octobre sur le budget, prend la forme générique « Comment ce budget est-il financé, et
+   où le verrez-vous ? ».
+7. **Temps** : 41 à 56 minutes visées pour les sept mois, lancement non compris (révision J1-UX4 ; P7c : médiane
+   entre 55 et 85, borne basse proposée au rang de signal, `j1-parcours.md` §3.2).
+8. **Les cinq premières minutes ne sont jamais interrompues par plus d'une bulle à la fois** ; en juin, deux
+   bulles au plus (T1.3 et T1.5).
 
-## 2. Règles du carnet
+## 2. Règles du guide : bulles de première rencontre (révision J1-UX4, remplace le carnet)
 
-| Situation | Comportement |
-| --- | --- |
-| Début de mois | Le carnet affiche la première question non résolue du mois et la liste du mois |
-| Question résolue | Par l'événement de la colonne « Condition de passage » ; la suivante s'affiche, annoncée une fois au lecteur d'écran |
-| « Passer cette question » | Marquée passée ; jamais reposée, sauf report explicite |
-| Le joueur fait une autre question du mois d'abord | Elle est cochée quand son événement arrive ; l'ordre est une suggestion |
-| Rappel R-É (études) | Une seule fois dans tout le tutoriel, au mois 4 ou au mois 6 (§3) |
-| Le joueur quitte le mois avec des questions ouvertes | Elles tombent, sauf celles marquées **Report** (reposées au mois indiqué, une seule fois) |
-| « Jusqu'au prochain événement » saute des mois du tutoriel | Les questions des mois sautés tombent, sauf reports ; le carnet du mois d'arrivée commence par une ligne : « Vous avez avancé jusqu'à ⟨mois⟩. » |
-| Carnet masqué | Les questions continuent de se résoudre en arrière-plan ; une pastille sur le bouton du carnet signale une nouvelle question, sans son |
-| Fin du tutoriel | Écran « À vous » (T7.5), puis le carnet disparaît définitivement |
+Forme commune : `j1-parcours.md` §5 (une bulle à la fois, ancrée à l'élément, « Compris » ou « Plus tard », liste
+du guide consultable, jamais bloquante, jamais pendant un moment spectaculaire ni pendant un calcul).
 
-Télémétrie : le carnet n'émet aucun événement du §13.1 ; proposition facultative `tuto_question`
-(`j1-parcours.md` §6.1).
+**Table maîtresse.** Chaque étape du script (§3) devient une bulle. Le texte de l'étape (question, aide) est celui
+de la bulle ; « Appris » reste l'intention ; la colonne « Condition » du script devient la **fermeture
+automatique** de la bulle. Une bulle s'affiche à la première rencontre de son ancre **dans sa fenêtre de mois**,
+jamais avant ; si l'ancre n'est pas rencontrée dans la fenêtre, la bulle reste « à venir » dans la liste du guide,
+sans être reposée.
+
+| Bulle | Ancre (élément visé) | Première rencontre qui la déclenche | Fenêtre |
+| --- | --- | --- | --- |
+| T1.3 | Terme « capital politique » du bandeau | Premier bandeau complet (brouillon de juin) | Mois 1 à 2 |
+| T1.5 | Ligne épinglée de l'agenda | Premier épinglage (« Juillet : déposer ⟨texte⟩ ») | Mois 1 à 2 |
+| T1.2 | Libellé d'état de la tuile | Première tuile publiée (juillet) ; à défaut, premier libellé « provisoire » ou « prévu » ouvert | Mois 2 à 3 |
+| T1.1 | Bloc « Ce qui a changé » | Premier « Ce qui a changé » non vide (juillet) | Mois 2 à 3 |
+| T2.6 | Bandeau complet du texte de juillet, au-dessus de « Déposer » | Pause « Session extraordinaire ouverte » | Mois 2 |
+| T2.7 | Décompte prévu de l'hémicycle | Premier décompte prévu affiché (après le dépôt, ou à l'ouverture du Parlement) | Mois 2 à 3 |
+| T1.4 | Sélecteur de calque de la carte | Premier calque ouvert en août (variante V7 : tableau du rejet par segment) | Mois 3 |
+| T3.1 | Curseur temporel du calque « ce qui a bougé » | Première ouverture du calque « ce qui a bougé » | Mois 3 |
+| T3.2 | Bouton « Études » | Premier affichage des arbres ou du niveau 2 de « Pourquoi ? » ; à défaut, E1 option « étude » | Mois 2 à 3 |
+| T3.3 | « Jusqu'au prochain événement » | Premier mois sans décision attendue (août) | Mois 3 |
+| T4.1 | Étape « Composer » du texte budgétaire | Première ouverture du brouillon du budget (septembre, ou E1 option « brouillon ») | Mois 2 à 4 |
+| T4.2 | Capacité dans la barre | Premier bandeau qui occupe de la capacité, ou ouverture du détail | Mois 4 |
+| T4.3 | Nœud sélectionné dans les arbres | Premier nœud sélectionné | Mois 4 |
+| R-É | Bouton « Études » | Septembre (ou novembre), si aucune étude n'est lancée | Mois 4 ou 6 |
+| T5.1 | « Pourquoi ? » d'une tuile hors bande | Pause de publication d'octobre | Mois 5 |
+| T2.2 | Étape 1 « Base » du budget | Première ouverture de la base en octobre (recalculée après la publication) | Mois 5 |
+| T2.3 | Étiquette « effet mécanique, avant comportements » | Premier affichage en octobre de l'effet mécanique du brouillon | Mois 5 |
+| T2.4 | Les 30 points, puis la bande | Prévision du brouillon recalculée en octobre (les 30 points tombent) | Mois 5 |
+| T2.5 | Lignes solde et dette de la prévision | Première prévision complète du budget en octobre | Mois 5 |
+| T5.3 | Terme « rejet prévu » du bandeau | Premier bandeau complet du budget en octobre | Mois 5 |
+| T5.H | Choix de l'hypothèse de croissance | Étape « Déposer » du budget | Mois 5 |
+| T5.7 | Bouton « Déposer le budget » et son bandeau | Étape « Déposer » après le choix de l'hypothèse | Mois 5 |
+| T5.4 | Tableau « Gagnants et perdants » | Première ouverture (facultative : aucune bulle n'y pousse) | Mois 5 à 7 |
+| T5.8 | Décompte prévu du budget | Première ouverture du Parlement après le dépôt | Mois 5 à 6 |
+| T6.1 | Première demande d'un groupe | Pause E6 ou demande affichée | Mois 6 |
+| T6.2 | Carte de décret | Pause `decret` | Mois 6 |
+| T6.3 | Détail de la popularité ou calque | Premier « Ce qui a changé » de novembre | Mois 6 |
+| T7.1 à T7.5 | Inchangées (vote ou 49.3, Conseil constitutionnel, D1, nœud prêt, « À vous ») | Leur écran | Mois 7 |
+
+**Retirées de la liste** : T2.1 (le choix du texte se fait en juin, sans question : la ministre et les deux cartes
+suffisent) et T5.2 (sa première moitié passe en T4.1, sa seconde est T2.3). T5.5 et T5.6 restent dans la liste du
+guide comme notions consultables, sans bulle automatique (octobre allégé, GX-F2).
+
+**Règles qui disparaissent** : « Passer cette question » (remplacé par « Plus tard »), les reports d'un mois à
+l'autre (une bulle attend sa première rencontre dans sa fenêtre), la ligne « Vous avez avancé jusqu'à ⟨mois⟩ »
+(le guide ne tient plus de liste du mois). **Règle qui reste** : le rappel R-É une fois au plus ; aucune bulle
+après « À vous ».
 
 ## 3. Le script
 
 Format de chaque étape : **Question** (texte affiché) · *Aide* (ligne facultative) · Action attendue ·
 Ce qui est appris · Condition de passage · Si le joueur fait autre chose.
 
-### Mois 1 — juin 2027 (creux, 6 à 8 min)
+### Mois 1 — juin 2027 (court, 2 à 4 min ; révision J1-UX4)
+
+> **Révision J1-UX4.** Juin n'a plus de liste de questions : la carte s'allume, la ministre ouvre le premier
+> dossier, le joueur prépare le brouillon du texte de juillet (`j1-parcours.md` §4.1 bis). Seules T1.3 et T1.5
+> peuvent s'afficher en juin ; T1.1 et T1.2 passent en juillet, T1.4 en août (table du §2). Le texte des étapes
+> ci-dessous est celui des bulles.
 
 **T1.1** — **Question** : « Où en est le pays le jour de votre arrivée ? »
 *Aide* : « Chaque tuile du tableau de bord s'ouvre. »
@@ -94,7 +140,12 @@ Ce qui est appris · Condition de passage · Si le joueur fait autre chose.
 
 Sortie : « Mois suivant » ou « Jusqu'au prochain événement » (les deux mènent à juillet).
 
-### Mois 2 — juillet 2027 (résultats et texte, 12 à 15 min)
+### Mois 2 — juillet 2027 (résultats et dépôt, 3 à 5 min ; révision J1-UX4)
+
+> **Révision J1-UX4.** Juillet garde le dépôt du brouillon (T2.6), le décompte (T2.7) et E1 après le dépôt. T2.1
+> est retirée ; **T2.2 à T2.5 passent en octobre**, sur le budget (variante V1, devenue la règle). Leur texte
+> ci-dessous reste valable, avec « ce budget » à la place de « ce texte » ; T2.5 prend la forme générique
+> « Comment ce budget est-il financé, et où le verrez-vous ? ».
 
 La publication du 2e trimestre s'affiche sans pause (trimestre presque entièrement antérieur à l'arrivée du
 joueur, design.md §11.1). Pause `etape_parlementaire` : ouverture possible de la session extraordinaire.
@@ -193,10 +244,16 @@ incertain ? Une étude peut resserrer sa fourchette. »
 - Action : « Jusqu'au prochain événement ».
 - Appris : les pauses automatiques ; les réglables ; un mois creux peut durer moins d'une minute.
 - Condition : `mois_quitte` (mode `prochain_evenement` ou `mois_suivant`).
-- Autre chose : s'il choisit « Mois suivant », le carnet de septembre commence par « L'autre bouton avance
+- Autre chose : s'il choisit « Mois suivant », une bulle s'ancre au second bouton en septembre : « L'autre bouton avance
   jusqu'à la prochaine pause automatique ; elles se règlent dans le menu. »
 
-### Mois 4 — septembre 2027 (budget, cadrage, 6 à 8 min)
+### Mois 4 — septembre 2027 (budget, cadrage et brouillon, 8 à 10 min)
+
+> **Révision J1-UX4 (GX-F2).** La ministre présente la base ; le joueur compose le **brouillon du budget** (atelier
+> gratuit), avec la mention « prévision à refaire après la publication d'octobre ». T4.1 devient : « Le budget 2028
+> part de la France « à règles inchangées ». Que voulez-vous y changer ? » ; aide : « Le brouillon ne coûte rien et
+> ne vous engage à rien ; il sera déposé en octobre. » Condition (fermeture) : une modification de levier dans le
+> brouillon, ou sortie de l'atelier.
 
 **T4.1** — **Question** : « Le budget 2028 part de la France « à règles inchangées ». Qu'est-ce qui vous y
 paraît prioritaire ? »
@@ -225,7 +282,7 @@ prêt ? »
 - Autre chose : rien n'est reposé (P10 se mesure sur l'année, le tutoriel ne pousse pas à débloquer).
 
 **R-É** (rappel d'étude, **une fois au plus**) — affiché seulement si aucune étude n'a été lancée depuis le
-mois 3. Il apparaît **en septembre** (mois 4, après T4.3) ; si septembre a été sauté ou le carnet masqué tout le
+mois 3. Il apparaît **en septembre** (mois 4, après T4.3) ; si septembre a été sauté ou le guide coupé tout le
 mois, **en novembre** (mois 6, après T6.3) ; jamais en octobre (mois le plus dense) ni après novembre (au-delà,
 sans C1, le résultat tomberait après les mois 8 à 12, design.md §11.2).
 **Question** : « Une étude lancée ce mois-ci rendrait son résultat en ⟨mois calculé : mars 2028 en septembre,
@@ -235,7 +292,21 @@ mai 2028 en novembre⟩. Une question de vos conseillers mérite-t-elle une étu
   le choix.
 - Autre chose : même règle qu'en T3.2 : ni lancement automatique, ni question choisie à la place du joueur.
 
-### Mois 5 — octobre 2027 (budget et résultats, 18 à 20 min)
+### Mois 5 — octobre 2027 (budget et résultats, 10 à 13 min ; révision J1-UX4)
+
+> **Révision J1-UX4 (GX-F2).** Octobre garde la publication (T5.1), la prévision du brouillon recalculée (bulles
+> T2.2 à T2.5, puis T5.3), l'**hypothèse de croissance** (nouvelle bulle T5.H ci-dessous) et le dépôt (T5.7).
+> T5.2 est retirée (voir §2) ; T5.4 n'a plus de bulle automatique ; T5.5 et T5.6 restent consultables ; T5.8 se
+> lit quand le joueur ouvre le Parlement, les demandes venant en novembre.
+>
+> **T5.H** — **Question** : « Quelle croissance défendez-vous devant le Parlement ? »
+> *Aide* : « Vos conseillers donnent la chance de chaque hypothèse ; elle sera jugée en avril. »
+> - Action : choisir basse, centrale ou haute à l'étape « Déposer » (aucune présélection).
+> - Appris : l'hypothèse se lit sur la bande des conseillers du mois ; gain moyen nul ; jugée en avril sur un seuil
+>   recalculé avec la législation en vigueur (design §17.6).
+> - Fermeture : choix d'une hypothèse, ou sortie de l'étape.
+> - Neutralité : la bulle ne cite aucune hypothèse ; la recommandation de la ministre est un texte du jeu, pas du
+>   guide.
 
 Arrivée : pause `publication` du 3e trimestre 2027 en tête du tableau de bord.
 
@@ -307,11 +378,11 @@ de l'année ? »
 - Condition : `ecran` (`parlement`) après le dépôt.
 - Autre chose : passée.
 
-Sortie : version de test, question P4 (dialogue hors carnet) puis `mois_quitte`(5).
+Sortie : version de test, question P4 (dialogue hors du guide) puis `mois_quitte`(5).
 
 ### Mois 6 — novembre 2027 (budget, 6 à 8 min)
 
-Reports possibles en tête : T5.1.
+Révision J1-UX4 : T5.8 (décompte du budget) s'affiche ici si le joueur n'a pas ouvert le Parlement en octobre ; T6.1 porte les demandes des groupes (E6).
 
 **T6.1** — **Question** : « Les groupes ont des demandes : lesquelles acceptez-vous, et à quel prix ? »
 *Aide* : « Une concession coûte dans le budget ; un ralliement sans concession coûte du capital politique. »
@@ -327,7 +398,7 @@ Reports possibles en tête : T5.1.
 - Appris : un décret a un effet immédiat calculé par le moteur ; chaque option a son bandeau.
 - Condition : `action_validee` (`decret`), quelle que soit l'option.
 - Autre chose : la carte de décret suspend l'avance tant qu'elle n'est pas tranchée (règle du jeu, pas du
-  tutoriel) ; s'il ferme la carte, le carnet garde la question.
+  tutoriel) ; s'il ferme la carte, la bulle reste dans la liste du guide.
 
 **T6.3** — **Question** : « Comment l'opinion a-t-elle réagi à l'annonce du budget ? »
 *Aide* : « La popularité, le rejet par segment et le calque « ce qui a bougé » répondent chacun à leur façon. »
@@ -381,12 +452,12 @@ avoir changé d'ici mai ? »
 
 | Variante | Déclencheur | Adaptation |
 | --- | --- | --- |
-| V1 | Aucun texte en juillet | T2.2 à T2.6 marquées « Report : octobre » ; T5.2 et T5.3 portent les notions (effet mécanique, prévision) ; T2.5 tombe ; T2.7 reste |
-| V2 | Texte budgétaire non déposé en octobre | Le dialogue de confirmation du jeu (règle à fixer, `j1-parcours.md` §8, question 2) s'affiche ; le carnet de novembre ne pose pas T6.1 et commence par « Le texte budgétaire n'est pas déposé : ⟨conséquence selon la règle⟩ » ; T6.2 et T6.3 restent |
+| V1 | Aucun texte en juillet | Révision J1-UX4 : c'est désormais le cas général pour T2.2 à T2.5 (octobre) ; sans dépôt, T2.6 ne s'affiche pas et T2.7 attend le premier décompte prévu |
+| V2 | Texte budgétaire non déposé en octobre | Le dialogue de confirmation du jeu s'affiche (loi spéciale au 1er janvier, aucune hypothèse jugée : `j1-parcours.md` §3.3, point 4) ; T5.H, T5.7, T5.8 et T6.1 ne s'affichent pas ; T6.2 et T6.3 restent |
 | V3 | Censure adoptée en décembre | T7.2 tombe ; « À vous » garde sa structure et ajoute les conséquences (règle de design.md §12.2 : capital politique au plancher, pas de texte le mois suivant) ; même dernière question |
 | V4 | Condition §11.4 levée (B10 livré) | Aucun changement : aucune étape ne cite les éléments concernés |
 | V5 | Capital politique insuffisant pour une action visée par une question | La question reste ; le bandeau dit ce qui manque et la prochaine date ; la condition de passage accepte l'affichage du bandeau |
-| V6 | Crise pendant le tutoriel (K2 tirée de la graine) | Pas de question propre ; la crise suit les règles du jeu (pause `crise`, présentée après l'étape budgétaire du mois) ; le carnet ajoute une ligne : « Une crise est en cours ; elle a son propre compte à rebours. » |
+| V6 | Crise pendant le tutoriel (K2 tirée de la graine) | Pas de question propre ; la crise suit les règles du jeu (pause `crise`, présentée après l'étape budgétaire du mois) ; une bulle s'ancre à la crise : « Une crise est en cours ; elle a son propre compte à rebours. » |
 | V7 | Variante « sans vue régionale » demandée par `neutralite` | T1.4 et T3.1 prennent leur variante (rejet par segment) |
 | V8 | Étude lancée en août | R-É n'apparaît jamais ; la pause « étude rendue » de février 2028 appartient à la part non guidée (aucune question) |
 | V9 | Étude lancée en décembre (indice 6) | Rendue à l'indice 12 : pas de pause ; affichée au bilan, écran 2, « rendue à l'ouverture du bilan » (design.md §11.3) |
@@ -395,7 +466,7 @@ avoir changé d'ici mai ? »
 
 ### 5.1 Indépendance de R1 (§11.4, point 4)
 
-Termes absents de toutes les questions, aides et lignes du carnet ci-dessus (contrôle à refaire sur
+Termes absents de toutes les questions, aides et bulles du guide ci-dessus (contrôle à refaire sur
 `content/tutoriel/` par une recherche automatique, proposée comme test pour B4 ou la phase D) :
 « barème », « impôt sur le revenu », « prélèvement forfaitaire », « PFU », « impatriés », « décile »,
 « gagnants et perdants par région ». Les seules mentions de leviers dans ce script sont génériques
@@ -417,8 +488,8 @@ juillet (allègements de cotisations, investissement public).
 | --- | --- |
 | Trois ressources | T1.3 (capital politique), T2.1 et T2.7 (temps parlementaire), T4.2 (capacité) |
 | États d'un chiffre, bande | T1.2, T2.4, T5.1 |
-| Effet mécanique (R2) | T2.3, T5.2 |
-| Atelier par étapes et bandeau | T2.2 à T2.6, T5.2 à T5.7 |
+| Effet mécanique (R2) | T2.3 (octobre) ; vu sans bulle dès juin |
+| Atelier par étapes et bandeau | T1.3 (juin), T2.6 (juillet), T4.1 (septembre), T2.2 à T2.5, T5.3, T5.H, T5.7 (octobre) |
 | Pourquoi ce chiffre ? | T2.5, T5.1, T5.3 |
 | Gagnants et perdants par segment | T5.4 |
 | Carte et calque « ce qui a bougé » | T1.4, T3.1, T6.3 |
@@ -432,14 +503,14 @@ juillet (allègements de cotisations, investissement public).
 
 | Mois | Questions (obligatoires + facultatives) | Durée visée |
 | --- | --- | --- |
-| 1 juin | 5 | 6 à 8 min |
-| 2 juillet | 7 | 12 à 15 min |
+| 1 juin | 2 bulles au plus (T1.3, T1.5) | 2 à 4 min |
+| 2 juillet | T1.2, T1.1, T2.6, T2.7 (+ T3.2 si E1 « étude ») | 3 à 5 min |
 | 3 août | 3 | 3 à 5 min |
-| 4 septembre | 3 (+ R-É) | 6 à 8 min |
-| 5 octobre | 6 + 2 | 18 à 20 min |
-| 6 novembre | 3 (+ R-É si septembre sauté) | 6 à 8 min |
+| 4 septembre | 3 (+ R-É) ; brouillon du budget | 8 à 10 min |
+| 5 octobre | T5.1, T2.2 à T2.5, T5.3, T5.H, T5.7 (+ T5.4, T5.8 si rencontrées) | 10 à 13 min |
+| 6 novembre | 3 (+ T5.8, + R-É si septembre sauté) | 7 à 9 min |
 | 7 décembre | 4 (+ T7.4 si nœud prêt) | 8 à 10 min |
-| **Total** | | **59 à 74 min** |
+| **Total** | | **41 à 56 min** (révision J1-UX4 ; borne basse de P7c au rang de signal, à décider) |
 
-Si les pilotes dépassent P7b en octobre, retirer d'abord T5.5 et T5.6 (facultatives), puis déplacer T5.8 en
-novembre.
+Si les pilotes dépassent encore P7b en octobre, déplacer T2.2 et T2.5 en novembre (lecture de la prévision du
+texte déposé), puis T5.3.

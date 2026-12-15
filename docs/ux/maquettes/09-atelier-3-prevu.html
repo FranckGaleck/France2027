@@ -2,19 +2,20 @@
 <html lang="fr">
 <head><meta charset="utf-8"><title>09 Atelier de loi, étape 3 « Prévoir », prévision complète — maquette J1</title><link rel="stylesheet" href="maquettes.css"></head>
 <body>
-<div class="maquette"><span>Maquette basse fidélité · J1-A5 · 09 Atelier de loi, étape 3 « Prévoir » : prévision complète</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
+<div class="maquette"><span>Maquette basse fidélité · J1-UX4 (révise J1-A5) · 09 Atelier de loi, étape 3 « Prévoir » : prévision complète (octobre), bulle T2.4</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
 <header class="barre" aria-label="Situation et avance du temps">
-  <div class="date">Octobre 2027 <small>Mois 5 sur 12 · budget et résultats</small></div>
+  <button class="cap"><span>Cap</span><b>Dette publique contenue</b><span>en cours · mesuré en mai 2030</span></button>
+  <div class="date">Octobre 2027 <small>Mois 5 sur 12</small><span class="rdv">prochain : dépôt du budget (ce mois)</span></div>
   <div class="ressource">Capital politique<b class="chiffre">47 / 100</b></div>
   <div class="ressource">Capacité administrative<span class="blocs"><i class="prep"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
   <div class="ressource">Ordre du jour<b>Budget : place réservée</b></div>
   <div class="ressource">Popularité<b class="chiffre">44 % <span class="secondaire">± 3</span></b><span>projection du modèle</span></div>
   <div class="avancer"><button>Mois suivant</button><button class="principal">Jusqu'au prochain événement ▸</button></div>
 </header>
-<nav class="nav" aria-label="Écrans"><a>Tableau de bord</a><a>Carte</a><a class="actif" aria-current="page">Atelier de loi</a><a>Parlement</a><a>Arbres</a><a>Journal</a><a>Agenda</a></nav>
-<main class="page">
+<nav class="nav" aria-label="Écrans"><a>Tableau de bord</a><a>Carte</a><a class="actif" aria-current="page">Atelier de loi</a><a>Parlement</a><a>Arbres</a><a>Journal</a><a>Agenda</a><a>Guide</a></nav>
+<main class="page sans-carnet">
   <div class="zone">
-    <h1>Texte budgétaire 2028 <span class="secondaire" style="font-size:13px;font-weight:400">· version 2 · prévue</span></h1>
+    <h1>Texte budgétaire 2028 <span class="secondaire" style="font-size:13px;font-weight:400">· brouillon de septembre · prévu en octobre</span></h1>
     <div class="etapes" role="tablist"><span role="tab">1. Partir de la base <span class="ok">✓</span></span><span role="tab">2. Composer <span class="ok">✓</span></span><span class="actif" role="tab" aria-selected="true">3. Prévoir <span class="ok">✓</span></span><span role="tab">4. Peser</span><span role="tab">5. Déposer</span></div>
     <div class="resume">Prévision complète : 30 conseillers sur 30. Effet du texte par rapport à la base, médiane et bande où tombent 8 prévisions sur 10. <span class="etat prevu">prévu</span></div>
     <table>
@@ -26,6 +27,7 @@
         <tr><th scope="row">Prix à la consommation, %</th><td class="n">+0,2 <span class="secondaire">(+0,1 à +0,3)</span></td><td class="n">+0,2 <span class="secondaire">(+0,1 à +0,3)</span></td><td class="n"><span class="etat encours">en calcul</span></td><td><button>Pourquoi ?</button></td></tr>
       </tbody>
     </table>
+    <div class="bulle" role="note" style="margin:8px 0"><div class="entete">Guide · première rencontre</div><p class="q">Et une fois que les ménages et les entreprises auront réagi ?</p><p class="secondaire">Chaque point était un de vos 30 conseillers ; la bande est l'endroit où tombent 8 prévisions sur 10.</p><div class="actions"><button>Compris</button><button>Plus tard</button></div></div>
     <p class="secondaire">La bande du solde à 1 an contient zéro : une hausse comme une baisse du solde sont possibles selon le monde. <span class="repere">1</span></p>
     <h2 style="margin-top:10px">Solde public à 1 an, par canal <span class="repere">2</span></h2>
     <div class="cascade" role="table" aria-label="Solde public à 1 an, contributions par canal, Md€">
@@ -41,21 +43,15 @@
       <span class="terme"><b>Ordre du jour</b> place réservée au budget, jusqu'en décembre</span>
       <span class="terme"><b>Solde public à 1 an</b> +1,4 Md€ (bande −0,2 à +3,0)</span>
     </div>
-    <p style="margin-top:8px"><button>Comparer avec la version 1</button> <button>Peser : gagnants et perdants ›</button> <span class="repere">4</span></p>
+    <p style="margin-top:8px"><button>Voir la prévision de septembre</button> <button>Peser : gagnants et perdants (facultatif) ›</button> <button class="principal">Déposer ›</button> <span class="repere">4</span></p>
   </div>
-  <aside class="carnet" aria-labelledby="t-carnet">
-    <h2 id="t-carnet">Carnet · Budget 2028</h2>
-    <p class="question">Combien ce budget vous coûtera-t-il en crédit politique ? D'où vient ce coût ?</p>
-    <p class="secondaire">Chaque terme du bandeau s'ouvre sur son « Pourquoi ? ».</p>
-    <ol><li class="fait">Le trimestre publié… ?</li><li class="fait">Quels leviers voulez-vous changer… ?</li><li>Combien ce budget vous coûtera-t-il… ?</li><li>Qui paie cette mesure ?</li><li>Les centres d'études… ?</li><li>Êtes-vous prêt à payer… ?</li><li>Combien de voix… ?</li></ol>
-    <div class="actions"><button>Passer cette question</button><button>Masquer le carnet</button></div>
-  </aside>
 </main>
 <div class="notes"><b>Repères</b><ol>
 <li>Mention factuelle quand la bande contient zéro (j1-chiffres.md §4). Rien n'est mis en couleur selon le sens.</li>
 <li>Cascade par canal : l'effet mécanique (sans bande, étiqueté) puis les canaux prévus (avec bande). La somme des médianes n'est pas la médiane de la somme : la ligne totale vient de la prévision, pas d'une addition.</li>
 <li>Bandeau complet : le coût affiché est le coût payé au dépôt. Télémétrie : <code>bandeau_affiche</code> (action <code>deposer_texte</code>, <code>empreinte_lot</code>, <code>ressources_manquantes</code>), et avec lui <code>cout_affiche</code> (capital politique, capacité, places, tels qu'affichés).</li>
 <li>10 ans : en arrière-plan, ne bloque jamais le dépôt. « Comparer » met côte à côte les deux dernières versions prévues.</li>
+<li>Révision J1-UX4 : bulle T2.4 à la première prévision complète d'octobre ; T2.5 (« Comment ce budget est-il financé, et où le verrez-vous ? ») s'ancre ensuite aux lignes solde et dette, quand celle-ci est fermée (une bulle à la fois). « Peser » est facultatif en octobre ; la prévision de septembre reste consultable en gris.</li>
 </ol></div>
 </body>
 </html>

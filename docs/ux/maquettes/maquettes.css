@@ -166,3 +166,27 @@ tr.grise td { color: var(--texte-2); }
 /* Les colonnes de grille peuvent rétrécir ; les termes du bandeau passent à la ligne dans les cartes étroites. */
 .page > *, .grille2 > *, .grille3 > * { min-width: 0; }
 .cout .terme { white-space: normal; }
+
+/* ---------- Révision J1-UX4 : pastille « Cap », prochain rendez-vous, bulles du guide, ministre, brouillon ---------- */
+/* Pastille « Cap » : nom de l'objectif et état, sans couleur selon le sens ni barre d'avancement. */
+.cap { display: inline-flex; flex-direction: column; border: 1px solid var(--bordure); border-radius: 14px; padding: 3px 10px; font-size: 12px; color: var(--texte-2); background: var(--surface); position: relative; min-width: 150px; }
+.cap b { color: var(--texte); font-size: 13px; }
+.cap .point { position: absolute; top: -3px; right: -3px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); }
+.barre .date .rdv { display: block; font-weight: 400; color: var(--texte); font-size: 12.5px; }
+/* Bulle du guide : ancrée à l'élément (flèche), contour en tirets sur l'élément visé, jamais modale. */
+.bulle { position: relative; background: var(--surface); border: 2px solid var(--accent); border-radius: 6px; padding: 8px 10px; max-width: 360px; font-size: 13px; box-shadow: 0 2px 6px rgba(20,24,29,.18); }
+.bulle::before { content: ""; position: absolute; top: -9px; left: 22px; border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 9px solid var(--accent); }
+.bulle.gauche::before { top: 12px; left: -9px; border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-right: 9px solid var(--accent); border-left: none; }
+.bulle .q { font-weight: 700; margin-bottom: 2px; }
+.bulle .entete { font-size: 11px; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.bulle .actions { display: flex; gap: 6px; margin-top: 6px; }
+.bulle .actions button { font-size: 12px; padding: 3px 8px; }
+.vise { outline: 2px dashed var(--accent); outline-offset: 3px; }
+/* Personnage (ministre) : portrait générique, nom, réplique entre guillemets. */
+.perso { display: flex; gap: 10px; align-items: flex-start; }
+.portrait { width: 56px; height: 56px; border-radius: 50%; background: var(--bordure-legere); border: 1px solid var(--bordure); flex: none; display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--texte-2); text-align: center; }
+.replique { border-left: 3px solid var(--bordure); padding-left: 8px; font-style: italic; }
+/* Gris d'une prévision d'une version précédente (contraste 8:1, jamais le gris des contrôles inactifs). */
+.ancienne { color: var(--texte-2); font-style: italic; }
+.sens { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0; }
+.sens > .choix { text-align: center; }

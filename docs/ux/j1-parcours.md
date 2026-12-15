@@ -1,8 +1,13 @@
 # Parcours du J1 : la première année (mois 1 à 12)
 
-- Auteur : `ux-designer` (version du prompt 1), tâche J1-A5
-- Date : 2026-12-14
-- Statut : proposition, entrée de B4 (`dev-interface`) et de la phase D (écran de lancement, tutoriel, bilan)
+- Auteur : `ux-designer` (version du prompt 1), tâche J1-A5 ; révision J1-UX4 du 2026-12-15 (§0)
+- Date : 2026-12-14, révisé le 2026-12-15
+- Statut : proposition, entrée de B4 et de B4b (`dev-interface`) et de la phase D (écran de lancement, tutoriel,
+  bilan). La révision J1-UX4 reporte les décisions du directeur de jeu sur J1-GX1 (`j1-perimetre-demo.md` §13.7 bis)
+  et les registres de voix du §13.4
+- Entrées de la révision : `docs/experience/` (J1-GX1 : `cinq-premieres-minutes.md`, `frictions.md`,
+  `clarte-objectif.md`, `retours-par-decision.md`, `rythme-annee.md`), `j1-perimetre-demo.md` §11.4, §13.4, §13.7 bis,
+  ADR 0003-A7 (données publiées pour la clarté de l'objectif et la révélation), `design.md` §17.5 et §17.6
 - Sources internes : `docs/spec/design.md` révision 3 avec l'amendement A6b (b7d5f42 : §2, §8, §11.1 à §13.1),
   `51-carte-et-interface.md`,
   `10-vision-et-jouabilite.md`, `docs/adr/0004-consignes-j1.md`, `docs/neutralite/revue-fin-j0.md`,
@@ -15,6 +20,31 @@ Les textes de jeu définitifs (titres du journal, avis, phrases des cascades) so
 `content/textes/` (`narrative-designer`) ; les libellés d'interface cités ici sont des propositions.
 
 ---
+
+## 0. Révision J1-UX4 : ce qui change (2026-12-15)
+
+**Règle de lecture des numéros de friction.** Dans cette révision, « GX-F*n* » désigne la friction de rang *n* de
+`docs/experience/frictions.md` (J1-GX1) ; « F*n* » seul désigne la table du §7 de ce document (J1-A5).
+
+| # | Changement | Où | Décision |
+| --- | --- | --- | --- |
+| 1 | **Lancement en deux écrans** (famille, puis cap), graine et guide repliés sous « Options » : environ 1 min 40 au lieu de 3 à 5 min | §4.1, maquette 01 | §13.7 bis ; GX-F1 |
+| 2 | **Juin raccourci** (2 à 4 min) : la ministre en deux lignes, puis le **brouillon du texte de juillet** ; plus de questions de lecture en liste | §4.1 bis, maquettes 02 et 34 | §13.7 bis, point 1 ; GX-F1 |
+| 3 | **Brouillon de juin** : deux textes à deux sens, sans présélection, ordre selon la parité de la graine ; « Ne rien préparer » au même rang ; il n'engage rien | §4.1 bis, maquette 34 | §13.7 bis, point 1 |
+| 4 | **Prévision recalculée** en juillet pendant l'avance ; celle de juin reste visible en gris | §4.5, maquette 21 | §13.7 bis, point 1 |
+| 5 | **Trait de la ministre jamais affiché** : il colore ses fragments, aucun mot « prudente » ou « volontariste » à l'écran | §4.1 bis, §4.16 | MV1, §13.7 bis |
+| 6 | **E1 après le dépôt** de juillet (carte d'événement) | §4.5, maquette 37 | §13.7 bis, point 1 |
+| 7 | **T2.2 à T2.5 passent en octobre** ; juillet ne garde que le dépôt, le Parlement et E1 | §3.2, `j1-tutoriel.md` | §13.7 bis ; variante V1 |
+| 8 | **Bulles de première rencontre** au lieu du carnet ; le carnet devient une liste consultable (« Guide ») | §5, `j1-tutoriel.md` §2 | J1-GX1 ; GX-F1, GX-F8 |
+| 9 | **Brouillon du budget en septembre** ; octobre garde publication, prévision recalculée, **hypothèse de croissance** et dépôt ; demandes des groupes en novembre | §3.2, §4.6, §4.8 | §13.7 bis, point 2 ; GX-F2 |
+| 10 | Pastille « Cap », panneau du cap, 4 chiffres de l'année, prochain rendez-vous, « Ce qui est en jeu » | §4.15, maquettes 35 et 36 | GX-F5, GX-F9 |
+| 11 | Carte d'événement, marqueurs à échéance, fil des voix (deux registres) | §4.16, maquettes 37 à 39 | §13.2, §13.4 |
+| 12 | Révélation en temps successifs, crochet de rejeu, boutons de rejeu en tête | §4.14, maquettes 20 et 40 | GX-F4 ; ADR 0003-A7, point 6 |
+
+**Règle commune, rappelée pour toute la révision** : aucun chiffre n'est calculé par l'interface. Chaque champ
+affiché vient de `VueJoueur`, d'une `Prevision`, d'un `Prix` ou de la révélation, selon l'ADR 0003-A7 ; l'interface
+choisit quoi afficher, elle ne soustrait, ne classe et ne date rien. Les besoins de données qui manquent encore sont
+au §8.
 
 ## 1. Ce que le parcours doit produire
 
@@ -34,32 +64,39 @@ demande**. Chaque écran a une ligne « résumé » ; tout le reste se replie.
 ### 2.1 Cadre permanent
 
 ```
-┌ Barre : date (mois n sur 12, sorte du mois) │ Capital politique │ Capacité │ Ordre du jour │ Popularité │ Menu │ Mois suivant │ Jusqu'au prochain événement ┐
-├ Navigation : Tableau de bord · Carte · Atelier de loi · Parlement · Arbres · Journal · Agenda ┤
-│ Contenu de l'écran (résumé en une ligne, puis détail)                         │ Carnet du tutoriel (mois 1 à 7) │
-└───────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────┘
+┌ Barre : Cap │ date · mois n sur 12 · prochain : ⟨rendez-vous⟩ │ Capital politique │ Capacité │ Ordre du jour │ Popularité │ Menu │ Mois suivant │ Jusqu'au prochain événement ┐
+├ Navigation : Tableau de bord · Carte · Atelier de loi · Parlement · Arbres · Journal · Agenda · Guide ┤
+│ Contenu de l'écran (résumé en une ligne, puis détail) ; au plus une bulle du guide, ancrée à l'élément visé           │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 - **Barre** : toujours visible ; chaque ressource s'ouvre sur son détail (stock, plafond, gains et
   dépenses du mois, « Pourquoi ce chiffre ? »). La capacité est un rang de 10 à 16 blocs étiquetés (mesure
   qui occupe, date de libération), plein = occupé, hachuré = en préparation, vide = libre (design.md §6.2).
+- **Pastille « Cap »** à gauche de la date, et **prochain rendez-vous** après la date (révision J1-UX4, §4.15) :
+  « Octobre 2027 · mois 5 sur 12 · prochain : dépôt du budget ». Les deux restent visibles sur tous les écrans du
+  jeu, bilan excepté.
 - **Menu** (non dessiné dans les maquettes) : Pause, Sauvegarder et quitter, Réglages (pauses automatiques,
   accessibilité, prévision automatique ou sur demande), Glossaire, À propos de cette version (liste des
   éléments en cours de validation, §11.4).
 - **Navigation** : sept écrans au J1. « Gagnants et perdants » et « Avis » s'ouvrent depuis l'atelier
   (étape 4) et depuis le Parlement ; « Pourquoi ce chiffre ? » s'ouvre depuis n'importe quel chiffre.
-- **Carnet du tutoriel** : panneau à droite, mois 1 à 7 seulement, repliable, jamais modal (§5).
+- **Guide** (révision J1-UX4, remplace le carnet en panneau) : des **bulles de première rencontre**, ancrées à
+  l'élément, une seule fois chacune, mois 1 à 7 ; la liste des notions déjà rencontrées reste consultable depuis la
+  navigation (« Guide ») et depuis le menu. Jamais modal, aucune colonne réservée : l'écran garde toute sa largeur
+  (§5).
 
 ### 2.2 Inventaire des écrans et maquettes
 
 | # | Écran | Maquette | Nom de télémétrie `ecran.nom` |
 | --- | --- | --- | --- |
-| 1 | Lancement (indice 0) | `01-lancement.html` | `lancement` |
-| 2 | Tableau de bord, mois creux | `02-tableau-de-bord.html` | `tableau_de_bord` |
+| 1 | Lancement en deux écrans (indice 0) : famille, puis cap | `01-lancement.html` (révisée J1-UX4) | `lancement.famille`, `lancement.cap` |
+| 2 | Tableau de bord, juin : la ministre et le premier dossier | `02-tableau-de-bord.html` (révisée J1-UX4) | `tableau_de_bord` |
+| 2 bis | Juin : brouillon du texte de juillet (atelier réduit à « Composer ») | `34-juin-brouillon-juillet.html` (nouvelle) | `atelier.brouillon_juillet` |
 | 3 | Tableau de bord, mois de résultats et pause automatique | `03-mois-de-resultats-pause.html` | `tableau_de_bord` (+ `pause_auto`) |
 | 4 | Pourquoi ce chiffre ? (3 niveaux) | `04-pourquoi-ce-chiffre.html` | `pourquoi` |
 | 5 | Carte, calque « ce qui a bougé ce mois-ci » | `05-carte-ce-qui-a-bouge.html` | `carte` |
-| 6 | Juillet : session extraordinaire et paire de textes | `21-juillet-session-extraordinaire.html` | `atelier.choix_texte` |
+| 6 | Juillet : session extraordinaire, dépôt du brouillon | `21-juillet-session-extraordinaire.html` (révisée J1-UX4) | `atelier.session_juillet` |
 | 7 | Atelier, étape 1 « Partir de la base » | `06-atelier-1-base.html` | `atelier.base` |
 | 8 | Atelier, étape 2 « Composer » | `07-atelier-2-composer.html` | `atelier.composer` |
 | 9 | Atelier, étape 3 « Prévoir », en cours | `08-atelier-3-prevision-en-cours.html` | `atelier.prevoir` |
@@ -74,11 +111,18 @@ demande**. Chaque écran a une ligne « résumé » ; tout le reste se replie.
 | 18 | Bilan : objectifs et année | `17-bilan-objectifs-annee.html` | `bilan.objectifs`, `bilan.annee` |
 | 19 | Bilan : choix de la suite | `18-bilan-choix-suite.html` | `bilan.suite` |
 | 20 | Bilan : écart à la France tendancielle | `19-bilan-ecart-tendanciel.html` | `bilan.ecart` |
-| 21 | Révélation du monde caché | `20-revelation.html` | `revelation` |
+| 21 | Révélation du monde caché, en temps successifs | `20-revelation.html` (refaite J1-UX4) ; téléphone : `40-mobile-revelation.html` | `revelation` |
 | 22 | Pause « étude rendue » et panneau des études | `22-etude-rendue.html` | `tableau_de_bord` (+ `pause_auto`), `etudes` |
+| 23 | Pastille « Cap » et panneau du cap ; 4 chiffres de l'année ; prochain rendez-vous ; « Ce qui est en jeu » | `35-cap-et-enjeux.html` ; téléphone : `36-mobile-cap-et-enjeux.html` | `cap` (panneau) ; le reste dans `tableau_de_bord` |
+| 24 | Carte d'événement (E1 après le dépôt, E2 et ses marqueurs) | `37-carte-evenement.html` ; téléphone : `39-mobile-evenement-voix.html` | `evenement` (+ `pause_auto` motif `evenement`) |
+| 25 | « Ce qui a changé » et fil des voix | `38-fil-des-voix.html` ; téléphone : `39-mobile-evenement-voix.html` | `tableau_de_bord`, `journal` |
 
 Écrans sans maquette propre, décrits ici : Journal et Agenda (listes simples, `journal`, `agenda`),
-écran de pause et questionnaires (`pause`, `questionnaire`), réglages (`reglages`).
+écran de pause et questionnaires (`pause`, `questionnaire`), réglages (`reglages`), liste du guide (`guide`).
+
+**Captures de la révision J1-UX4** : Playwright ne démarre pas dans l'environnement de l'auteur. Les captures PNG
+des maquettes 01, 02, 20, 21, 28 et 34 à 40 sont à régénérer par `node docs/ux/maquettes/rendre-captures.mjs` sur
+une machine où il tourne ; les captures « avant » restent celles du dépôt (commit 2f50627).
 
 Captures : `maquettes/captures/NN-nom.png` (1280 px de large), régénérées par
 `node docs/ux/maquettes/rendre-captures.mjs`.
@@ -89,14 +133,15 @@ Captures : `maquettes/captures/NN-nom.png` (1280 px de large), régénérées pa
 
 ```
 session_debut
-  └ Lancement (indice 0) ── famille, objectifs, graine, tutoriel ──▶ Commencer
+  └ Écran titre (« Nouvelle partie », « Reprendre ») ; la Partie est créée et les prévisions se préparent
+      └ Lancement 1 « Votre famille » (choix 1, ≤ 50 s) ──▶ Lancement 2 « Votre cap » (choix 2, ≤ 1 min 40) ──▶ Commencer
       │
-      ├ M1 juin (creux, guidé) ─────────── tableau de bord · carte · agenda
-      ├ M2 juillet (résultats + texte) ── publication sans arrêt · choix d'un texte · atelier 1→5 · session extraordinaire
-      ├ M3 août (creux) ───────────────── calque « ce qui a bougé » · études (question, lancement libre) · « Jusqu'au prochain événement »
-      ├ M4 septembre (budget, cadrage) ── atelier : base · capacité · arbres : 1er nœud · (rappel d’étude)
-      ├ M5 octobre (budget + résultats) ─ pause publication · Pourquoi ? · atelier 2→5 · gagnants et perdants · avis · dépôt · Parlement · [P4]
-      ├ M6 novembre (budget) ──────────── demandes des groupes · carte de décret · opinion
+      ├ M1 juin (court, guidé) ─────────── carte qui s'allume · la ministre (2 lignes) · brouillon du texte de juillet (choix 3) · « Mois suivant »
+      ├ M2 juillet (résultats + texte) ── publication sans arrêt · pause session extraordinaire · dépôt du brouillon (prévision recalculée) · ralliement ou 49.3 · E1
+      ├ M3 août (creux) ───────────────── hémicycle (résultat du vote) · calque « ce qui a bougé » · études · « Jusqu'au prochain événement »
+      ├ M4 septembre (budget, cadrage) ── base présentée par la ministre · brouillon du budget · capacité · arbres : 1er nœud · (rappel d'étude)
+      ├ M5 octobre (budget + résultats) ─ pause publication · Pourquoi ? · prévision du brouillon recalculée · hypothèse de croissance · dépôt · [P4]
+      ├ M6 novembre (budget) ──────────── demandes des groupes · décompte · carte de décret · opinion
       ├ M7 décembre (budget) ──────────── vote ou 49.3 · Conseil constitutionnel · SMIC (D1) · « À vous » ── mois_quitte(7) ── [Q-A]
       │
       ├ M8 janvier (résultats, non guidé) ─ publication T4 2027 · texte ordinaire · [P4]
@@ -113,13 +158,13 @@ Entre crochets : éléments de la seule version de test.
 
 | Mois | Entrée du mois (premier écran) | Pauses automatiques attendues | Écrans du mois | Sortie | Durée visée |
 | --- | --- | --- | --- | --- | --- |
-| 0 | Lancement | — | Lancement | « Commencer en juin 2027 » | 3 à 5 min |
-| 1 juin | Tableau de bord (situation de départ) | — | Tableau de bord, détail d'une ressource, carte (calque politique), agenda | « Mois suivant » | 6 à 8 min |
-| 2 juillet | Tableau de bord : publication du 2e trimestre **sans pause** (design.md §11.1) | `etape_parlementaire` (ouverture de la session extraordinaire) | Choix du texte, atelier 1 à 5, Parlement (vote selon le calendrier de la session) | « Mois suivant » | 12 à 15 min |
-| 3 août | Tableau de bord | — | Carte, calque « ce qui a bougé » ; panneau des études (introduites par une question, design.md §11.2) | « Jusqu'au prochain événement » (atterrit en septembre) | 3 à 5 min |
-| 4 septembre | Tableau de bord, agenda « saison budgétaire » | `etape_parlementaire` (cadrage budgétaire) | Atelier, base ; détail de la capacité ; arbres ; rappel d’étude (une fois, si aucune n’est lancée) | « Mois suivant » | 6 à 8 min |
-| 5 octobre | **Pause** publication du 3e trimestre | `publication` | Pourquoi ce chiffre ?, atelier 2 à 5, gagnants et perdants, avis, Parlement | [P4] puis « Mois suivant » | 18 à 20 min (P7b : médiane ≤ 20) |
-| 6 novembre | Tableau de bord | `etape_parlementaire`, `decret` | Parlement (demandes), carte de décret, carte (opinion) | « Mois suivant » | 6 à 8 min |
+| 0 | Écran titre, puis lancement en deux écrans | — | Famille ; cap (graine et guide sous « Options ») | « Commencer en juin 2027 » | environ 1 min 40 |
+| 1 juin | Tableau de bord : la carte s'allume, puis la ministre (deux lignes, « votre premier dossier : la session de juillet ») | — | Atelier réduit à « Composer » sur la paire de juillet ; bandeau partiel puis complet ; agenda épinglé | « Mois suivant » (seule action mise en avant après « Préparer pour juillet ») | 2 à 4 min |
+| 2 juillet | Tableau de bord : publication du 2e trimestre **sans pause** (design.md §11.1), puis pause « Session extraordinaire ouverte », brouillon en tête | `etape_parlementaire` (session extraordinaire) puis `evenement` (E1, après le dépôt) | Dépôt du brouillon (prévision recalculée, celle de juin en gris) ; décompte prévu, ralliement ou 49.3 ; carte E1 | « Mois suivant » | 3 à 5 min |
+| 3 août | Tableau de bord : le résultat du vote ouvre le mois (hémicycle, 3 s) | `etape_parlementaire` (issue du texte) | Carte, calque « ce qui a bougé » ; panneau des études (introduites par une question, design.md §11.2) | « Jusqu'au prochain événement » (atterrit en septembre) | 3 à 5 min |
+| 4 septembre | Tableau de bord ; la ministre présente la base du budget | `etape_parlementaire` (cadrage budgétaire) | Atelier du budget : base, puis **brouillon** (gratuit) avec « prévision à refaire après la publication d'octobre » ; détail de la capacité ; arbres ; rappel d'étude (une fois, si aucune n'est lancée) | « Mois suivant » | 8 à 10 min |
+| 5 octobre | **Pause** publication du 3e trimestre | `publication` | Pourquoi ce chiffre ? ; brouillon de septembre avec sa prévision **recalculée** ; T2.2 à T2.5 en bulles ; **hypothèse de croissance** à l'étape « Déposer » ; dépôt ; gagnants et perdants, avis et comparaison **facultatifs** ; Parlement en lecture (décompte prévu) | [P4] puis « Mois suivant » | 10 à 13 min (P7b : médiane ≤ 20) |
+| 6 novembre | Tableau de bord | `etape_parlementaire`, `evenement` (E5, E6), `decret` | Parlement : **demandes des groupes** (E6), décompte ; carte de décret ; carte (opinion) | « Mois suivant » | 7 à 9 min |
 | 7 décembre | Tableau de bord | `etape_parlementaire` (vote), `decret` (SMIC), `noeud_pret` (si nœud de septembre) | Parlement (vote ou 49.3), Conseil constitutionnel, décret D1, « À vous » | « Passer en janvier 2028 » puis [Q-A] | 8 à 10 min |
 | 8 janvier | **Pause** publication du 4e trimestre 2027 | `publication`, `fin_mise_en_oeuvre` éventuelle | Libre : tableau de bord, Pourquoi ?, atelier (texte ordinaire) | [P4] puis avance | 4 à 8 min |
 | 9 février | Tableau de bord, ou pause « étude rendue » (étude lancée en août) | `etude_rendue`, selon événements (décret, nœud prêt, étape du texte) | Libre | avance | 1 à 5 min |
@@ -128,8 +173,12 @@ Entre crochets : éléments de la seule version de test.
 | 12 mai | Tableau de bord | selon événements ; `etude_rendue` si étude lancée en novembre | Libre | « Mois suivant » ouvre le bilan | 1 à 5 min |
 | Bilan | Bilan, écran 1 | — | Objectifs, année, suite, écart, [Q-B], révélation, [Q-C] | « Rejouer ce monde », « Nouvelle partie » ou fermeture | 11 à 17 min hors questionnaires |
 
-Total visé : tutoriel 59 à 74 min (P7c : médiane entre 55 et 85), mois 8 à 12 entre 20 et 50 min (P7d),
-première année 80 à 130 min (P7e).
+Total visé (révision J1-UX4) : tutoriel **43 à 58 min** (lancement compris), mois 8 à 12 entre 20 et 50 min
+(P7d), première année 75 à 125 min (P7e). **Risque connu** : la borne basse de P7c (55 min) peut tomber. Le
+directeur de jeu recommande d'en faire un signal (§13.7 bis, point 4) ; décision à `game-designer-equilibrage`.
+Jalons des cinq premières minutes (`cinq-premieres-minutes.md`) : premier choix ≤ 50 s, cap ≤ 1 min 40, première
+conséquence calculée ≤ 3 min (premier `bandeau_affiche`), première décision payée ≤ 5 min (première
+`action_validee`), premier vote vers 5 min 30.
 
 ### 3.3 Règles de passage d'un mois à l'autre
 
@@ -147,37 +196,111 @@ première année 80 à 130 min (P7e).
    lecteur d'écran au début et à la fin.
 4. **Décision en attente** : une carte de décret ou un vote du mois suspend l'avance tant qu'elle n'est pas
    tranchée (la carte reste dans l'agenda). Un texte non déposé n'empêche pas d'avancer ; un dialogue de
-   confirmation dit ce qui se passe alors (règle de jeu à fixer : voir §8, question 2).
+   confirmation dit ce qui se passe alors. **Règle connue depuis la révision 3 du design** (§12, §17.6 ;
+   `j1-revue-institutions.md`, lignes 4a à 4d) : sans budget déposé en octobre, aucun texte budgétaire n'est voté ;
+   au 1er janvier, la loi spéciale reconduit les impôts et les dépenses de l'État, sans mesure nouvelle ni
+   indexation, et aucune hypothèse de croissance n'est jugée en avril. Texte du dialogue (proposition, à écrire par
+   `narrative-designer`) : « Vous n'avez pas déposé de budget. Au 1er janvier, la loi spéciale reconduira les impôts
+   et les dépenses de l'État ; la Sécurité sociale continue sous la législation en vigueur. Aucune hypothèse de
+   croissance ne sera jugée en avril. » Boutons de même rang : « Revenir à l'atelier » et « Passer en
+   ⟨mois⟩ sans déposer ». Le dialogue ne s'affiche qu'en octobre (dernier mois de dépôt), et pour le texte de
+   juillet quand le joueur quitte juillet sans avoir choisi, avec la phrase « Le brouillon reste dans l'atelier. »
+   (aucune règle nouvelle : ce que devient le brouillon ensuite suit le calendrier des textes du design).
 5. **Fin de mois** : résumé en une ligne dans la barre (« capital politique +2 (popularité 44 %) »),
    repris en tête du journal.
 6. **Quitter le mois 12** ouvre le bilan d'étape : `mois_quitte`(12) puis `bilan_ouvert`.
+7. **Brouillons** (révision J1-UX4). Un brouillon est un lot composé et non déposé ; il n'engage rien et ne
+   coûte rien (design §17.5). Il garde sa dernière prévision : quand le mois avance, le cache du moteur est vidé et
+   la prévision est refaite pendant l'avance (ADR 0003-A7, point 7) ; tant qu'elle n'est pas complète, l'ancienne
+   reste affichée **en gris**, avec l'état « prévision d'une version précédente » et sa date. L'hôte garde
+   l'ancien objet `Prevision` tel quel ; il ne le recalcule ni ne l'ajuste. Où le brouillon est rangé (sauvegarde de
+   l'hôte ou état du moteur) : à décider par `architecte` (§8).
 
 ## 4. Les écrans
 
 Chaque fiche : but et résumé en une ligne ; contenu ; états et interactions ; chiffres (renvoi à
 `j1-chiffres.md` §6) ; télémétrie ; accessibilité (renvoi à `j1-accessibilite.md`).
 
-### 4.1 Lancement (maquette 01)
+### 4.1 Lancement en deux écrans (maquette 01, révisée J1-UX4)
 
-- **But** : choisir sa famille et ses objectifs en sachant ce que le choix change, et rien d'autre.
-- **Résumé** : « Nouvelle partie : vous gouvernez à partir de juin 2027. Choisissez votre famille politique et
-  vos objectifs ; aucun arbre de doctrines n'est fermé par ces choix. »
-- **Famille** : les sept familles de `content/partis.yaml`, dans l'ordre du fichier, même gabarit, même
-  pastille de parti fictif (une seule teinte, palette.md §4). Chaque carte : nom de la famille, nom du parti
-  fictif, sièges du groupe de soutien, **coût moyen de ralliement d'un groupe et son écart à la moyenne des
-  familles** (design.md §6.1), avec une explication commune et « Pourquoi ce chiffre ? » (modèle du
-  politologue, Assemblée de départ identique pour toutes les familles). Formulation neutre : ni « facile »
-  ni « difficile ».
-- **Objectifs** : liste commune (10-vision), ordre alphabétique, seuils de `params/jeu/` affichés, un ou
-  plusieurs. « Être réélu » mentionné comme indisponible au J1 (pas de présidentielle). L'indicateur
-  d'inégalités suit la règle §11.4 point 6 si `data-scientist` le juge sensible au biais du sommet.
-- **Monde** : campagne, graine affichée, copiable, saisissable.
-- **Tutoriel** : case cochée par défaut (version de test : imposée).
-- **Version de test** : note sur les éléments en cours de validation, avec lien vers la liste.
-- **Validation** : « Commencer en juin 2027 » actif dès qu'une famille et un objectif sont choisis ; un
-  message dit ce qui manque sinon.
+- **But** : choisir sa famille, puis son cap, en sachant ce que chaque choix change, et rien d'autre. Premier
+  choix avant 50 s, cap clair avant 1 min 40 (GX-F1).
+- **Écran titre** (avant le lancement) : nom du jeu, promesse en une phrase, carte hexagonale en teintes neutres ;
+  « Nouvelle partie », et « Reprendre » s'il existe une sauvegarde. **Dès cet écran**, l'hôte crée la `Partie` (la
+  graine est connue) et lance `previsions_a_preparer` : base `Ans3`, puis les quatre lots de la paire de juillet
+  (ADR 0003-A7, point 7). Les choix du lancement ne périment pas ces prévisions (clé de cache par
+  `empreinte_contexte`).
+- **Écran 1, « Votre famille »** (`ecran` = `lancement.famille`).
+  - Hémicycle de départ en gris en haut, le même pour toutes les familles. Les sept familles de
+    `content/partis.yaml`, **dans l'ordre du fichier** (J1-GX1 propose l'ordre alphabétique : changement d'ordre à
+    faire valider par `neutralite`, §8), même gabarit, même pastille de parti fictif (une seule teinte,
+    palette.md §4).
+  - Carte courte, quatre lignes : famille, parti fictif, sièges du groupe de soutien, **écart au coût moyen de
+    ralliement** sur une ligne (design.md §6.1), avec « Pourquoi ce chiffre ? ». Formulation neutre : ni
+    « facile » ni « difficile ».
+  - **Survol ou focus** d'une carte : les sièges du groupe s'allument sur l'hémicycle (contour, 150 ms), en
+    couleur d'accent, la même pour toutes les familles.
+  - **Choix** (clic, Entrée ou Espace) : les sièges passent en accent (400 ms ; immédiat avec moins
+    d'animations), puis une ligne du moteur : « ⟨n⟩ sièges · il manque ⟨m⟩ voix pour la majorité · au moins ⟨k⟩
+    groupes à rallier ». Les trois nombres viennent du modèle des groupes (POL-003), jamais d'une soustraction de
+    l'écran (§8). Bouton « Continuer » ; retour possible.
+- **Écran 2, « Votre cap »** (`ecran` = `lancement.cap`).
+  - Objectifs de la démo dans l'ordre alphabétique, un par ligne : indicateur publié, sens, seuil, échéance
+    « mesuré en mai 2030 », et la part de mondes où l'objectif est atteint sans rien changer (« sans rien
+    changer : environ ⟨1 monde sur 5⟩ », valeur de calage de `params/jeu/`, `hypothese_de_jeu`, la même pour
+    toutes les familles). Seuls les objectifs dont l'indicateur est publié par le moteur existent dans la démo
+    (ADR 0003-A7, point 3) ; « Être réélu » est mentionné comme indisponible.
+  - **Un objectif par défaut dans le parcours le plus court** ; un lien discret « Ajouter un second objectif »
+    ouvre le second choix (§13.3, point 1). Aucun objectif présélectionné.
+  - Règle du gain en une ligne : « Un objectif : 10 points de capital politique s'il est atteint. Deux objectifs :
+    5 chacun. » (valeurs de `params/jeu/ressources.yaml`).
+  - Phrase de fin de démo : « La démo s'arrête en mai 2028 : vous y verrez où vos conseillers placent votre cap. »
+  - **« Options »**, replié : graine (affichée, copiable, saisissable), guide (coché par défaut ; version de test :
+    imposé, la case est remplacée par la phrase « Le guide est actif dans cette version de test »), note de la
+    version de test avec lien vers la liste des éléments en cours de validation.
+  - **Validation** : « Commencer en juin 2027 » actif dès qu'un objectif est choisi ; sinon la raison est écrite
+    sous le bouton (« Choisissez un objectif »).
+- **Ce qui ne change pas** : aucun arbre n'est fermé par ces choix ; la ligne « ouverte à toutes les familles »
+  est sous le titre de chaque arbre et sur l'écran 1 (§13.4, N3).
 - **Télémétrie** : `session_debut` (ouverture de l'application en configuration de test), `ecran`
-  (`lancement`). Le lancement n'est pas une action de jeu : pas de `bandeau_affiche`.
+  (`lancement.famille`, puis `lancement.cap`). Le lancement n'est pas une action de jeu : pas de
+  `bandeau_affiche`.
+
+### 4.1 bis Juin : la ministre et le brouillon du texte de juillet (maquettes 02 et 34, nouvelles en J1-UX4)
+
+- **But** : faire le premier choix de jeu avant 2 min 40 et voir son prix calculé par le moteur avant 3 min, sans
+  rien engager (§13.7 bis, point 1 ; GX-F1).
+- **Enchaînement** (`cinq-premieres-minutes.md` §1) :
+  1. La barre apparaît avec la pastille **Cap** et « Juin 2027 · mois 1 sur 12 · prochain : session de juillet »
+     (§4.15).
+  2. **La carte s'allume** (2 s, interruptible ; image finale directe avec moins d'animations) : popularité par
+     région à l'indice 0, puis la légende (`j1-moments.md`, moment « carte »).
+  3. **La ministre des Comptes publics** : portrait, nom, deux lignes au plus (« votre premier dossier : la
+     session de juillet ; deux textes sont prêts »). Son **trait n'est jamais affiché** : il ne choisit que la
+     variante de ses fragments (MV1). Bouton « Voir les deux textes ».
+  4. **Atelier réduit à l'étape « Composer »** sur la paire de juillet (maquette 34) : deux cartes, une par texte,
+     **chacune avec ses deux sens au même rang** (« hausse de ⟨E⟩ », « baisse de ⟨E⟩ ») ; ordre des cartes et des
+     sens selon la parité de la graine (`content/textes_prepares/juillet_2027.yaml`, règle U3 et N2) ; rien de
+     présélectionné. **« Ne rien préparer »** au même rang, sous les deux cartes, même gabarit de bouton.
+  5. **Choix 3** (un texte et un sens). Tout de suite (≤ 0,1 s) : effet mécanique étiqueté, ligne de solde
+     (« hausse du déficit de ⟨E⟩ » ou « baisse du déficit de ⟨E⟩ », lue dans le fichier de la paire), bandeau
+     partiel. Puis les 30 points des conseillers tombent sur l'axe du solde au rythme réel du calcul (souvent
+     déjà en cache : ils tombent alors en 300 ms) ; au 30e, médiane, bande, coût en capital politique, décompte
+     prévu sur l'hémicycle réduit. La bulle du guide T1.3 (capital politique) s'ancre au terme « capital
+     politique » du bandeau complet (§5). La ministre réagit en une ligne (fragment choisi par la règle de
+     répartie G6, sans adjectif sur le choix).
+  6. **« Préparer pour juillet »** range le brouillon ; l'agenda épingle « Juillet : déposer ⟨intitulé⟩ » (bulle
+     T1.5 à l'épinglage). Le bouton « Mois suivant » devient la seule action mise en avant.
+- **Le brouillon n'engage rien** : en juillet, le joueur peut le déposer, le modifier, prendre l'autre texte ou
+  ne rien déposer, sans coût. « Ne rien préparer » range un brouillon vide ; juillet propose alors les deux
+  textes comme en juin.
+- **Bandeau en juin** : le bandeau complet porte le prix **tel qu'il serait payé en juillet** (session
+  extraordinaire, coût de base du texte, rejet prévu), avec la mention « prix si le texte est déposé en juillet ;
+  la prévision sera refaite après la publication du 2e trimestre ». Aucun bouton de dépôt en juin.
+- **Télémétrie** : `ecran` (`atelier.brouillon_juillet`) ; `bandeau_affiche` pour chaque lot dont le bandeau
+  complet s'affiche (c'est le premier, cible ≤ 3 min) ; aucune `action_validee` (préparer un brouillon n'est pas
+  une commande du moteur). Proposition à `game-designer-equilibrage` : un événement `brouillon_prepare`
+  (`t`, `empreinte_lot`) pour suivre le jalon « premier choix », sans critère attaché.
 
 ### 4.2 Tableau de bord (maquettes 02 et 03)
 
@@ -189,6 +312,19 @@ Chaque fiche : but et résumé en une ligne ; contenu ; états et interactions ;
 - **Tuiles** (6 indicateurs de JEU-001 : croissance, chômage, inflation, solde public, dette, prime de
   risque) : nom, période, valeur, état (publié, provisoire, prévu), bande, sens de variation, repère hors
   bande symétrique, bouton « Pourquoi ? ».
+- **Repère hors bande d'un chiffre publié** (ancienne friction F5, levée par l'ADR 0003-A7, point 2) : la bande de
+  référence est celle que les conseillers prévoyaient pour ce trimestre, rangée par le moteur à la publication
+  (`publications.publiees[].prevu` : médiane, bas, haut ; un trimestre révisé garde la bande de sa première
+  publication). Le libellé lit `position` (`dans`, `au_dessus`, `au_dessous`) : « dans la bande prévue », « hors de
+  la bande prévue, au-dessus », « hors de la bande prévue, au-dessous ». La tuile écrit « prévu : ⟨médiane⟩ (bande
+  ⟨bas⟩ à ⟨haut⟩) » sous la valeur publiée. `prevu` nul (trimestre sans projection) : aucune ligne, aucun repère.
+- **Ordre des blocs (révision J1-UX4)** : résumé ; pause éventuelle ; « Ce qui a changé » (avec le fil des voix,
+  §4.16) ; « Ce qui est en jeu » (§4.15) ; « L'année en 4 chiffres », repliée sauf la première fois après une
+  publication (§4.15) ; tuiles ; agenda et journal.
+- **Une mention de prudence par écran** (`j1-perimetre-demo.md` §11.4 ; GX-F8) : en pied de la zone des tuiles,
+  toujours à la même place, une ligne qui nomme la réserve dominante de l'écran et renvoie à « Pourquoi ce
+  chiffre ? ». Les états des chiffres gardent leur pictogramme et leur libellé ; ils ne s'empilent pas avec des
+  étiquettes de prudence.
 - **Agenda** sur trois mois (le mois et les deux suivants) ; **Journal** : trois titres (fragments), chacun
   s'ouvre sur le chiffre qu'il cite.
 - **Pause automatique** : bandeau non modal en tête (« Pause : publication du 3e trimestre 2027 »), boutons
@@ -227,18 +363,34 @@ Chaque fiche : but et résumé en une ligne ; contenu ; états et interactions ;
 - **Condition §11.4** : le calque « Gagnants et perdants » par région est grisé avec la mention descriptive.
 - **Télémétrie** : `ecran` (`carte`), `pourquoi_ouvert` (origine `carte`).
 
-### 4.5 Juillet : session extraordinaire et choix d'un texte (maquette 21)
+### 4.5 Juillet : session extraordinaire, dépôt du brouillon, puis E1 (maquettes 21 et 37, révisées J1-UX4)
 
-- **But** : premier passage par l'atelier, sur un texte court, avec un choix d'orientation libre.
-- **Contenu** : deux cartes de même gabarit, **emplacements réservés** (paire non choisie, design.md §11.5 ;
-  `game-designer-systemes` et `neutralite`). Chaque carte a son bandeau complet dès l'affichage (les deux
-  textes sont prévus pendant l'avance du mois, comme une carte de décret) : session extraordinaire (5),
-  coût de base du texte (4), rejet prévu, capacité, place, solde à 1 an avec bande.
-- **Ordre des deux cartes** : fixé une fois pour toutes par `neutralite` (par exemple ordre alphabétique de
-  l'intitulé).
-- **« Ne rien déposer cette session »** : choix de même rang.
-- **Télémétrie** : `ecran` (`atelier.choix_texte`), `bandeau_affiche` par texte ouvert, `action_validee`
-  (`session_extraordinaire`, puis `deposer_texte`).
+- **But** : payer sa première décision avant 5 min, en sachant combien (P5), puis voir le monde répondre.
+- **Entrée** : la publication du 2e trimestre passe sans pause (design.md §11.1) ; la bulle T1.2 (états d'un
+  chiffre) s'ancre à la première tuile publiée, et T1.1 au premier « Ce qui a changé » (§5). Puis la pause
+  `etape_parlementaire` « Session extraordinaire ouverte » s'affiche en tête, **avec le brouillon de juin
+  en premier**.
+- **Le brouillon** : son bandeau est **recalculé pendant l'avance du mois** (cache vidé au passage en juillet,
+  ADR 0003-A7, point 7, condition 3). Tant que le calcul n'est pas fini, la prévision de juin reste visible
+  **en gris**, état « prévision d'une version précédente (juin 2027) » ; « Déposer » reste désactivé avec sa raison
+  écrite (« la prévision de juillet est en cours : 12 sur 30 »). Quand la nouvelle est complète, l'ancienne se
+  replie sous « Voir la prévision de juin », toujours en gris : le joueur peut comparer, l'écran ne calcule aucun
+  écart entre les deux.
+- **Choix de même rang**, sous le bandeau : « Déposer ce texte » (bouton principal, sous son bandeau complet),
+  « Modifier le brouillon » (atelier complet, étapes 1 à 5), « Prendre l'autre texte » (sa carte, avec ses deux
+  sens, sans présélection, bandeau complet : ses lots sont aussi préparés), « Ne rien déposer cette session ».
+  Brouillon vide (« Ne rien préparer » en juin) : les deux cartes de juin, à deux sens, dans le même ordre.
+- **Paiement** (A4 de `retours-par-decision.md`) : le terme « capital politique » du bandeau rejoint la jauge, qui
+  baisse du prix rangé par le moteur ; la place de la session se remplit ; l'hémicycle montre le décompte prévu et
+  sa bande, avec « Rallier un groupe » et « 49.3 » si le décompte prévu est sous la majorité (jamais imposés).
+- **E1, après le dépôt** (ou après « Ne rien déposer ») : carte d'événement « Rapport de la Cour des comptes »,
+  trois options gratuites (étude, brouillon du budget, prendre acte), §4.16 et maquette 37. E1 reste certain au
+  mois 2 ; il ne s'affiche jamais avant l'étape du dépôt (§13.7 bis, point 1).
+- **Ordre des textes et des sens** : parité de la graine, comme en juin ; « Ne rien déposer cette session » de
+  même rang.
+- **Télémétrie** : `ecran` (`atelier.session_juillet`), `pause_auto` (`etape_parlementaire`, puis `evenement`),
+  `bandeau_affiche` par lot affiché complet, `action_validee` (`session_extraordinaire`, puis `deposer_texte`), puis
+  `action_validee` (`evenement`) pour E1.
 
 ### 4.6 Atelier de loi par étapes (maquettes 06 à 11)
 
@@ -267,6 +419,24 @@ version (une fois par `empreinte_lot`) ; `action_validee` (`deposer_texte`) au d
 pas `bandeau_affiche` (il ne porte pas le coût complet) ; la variante « ressource manquante » l'émet, avec
 `ressources_manquantes` non vide.
 
+**Brouillon du budget en septembre, dépôt en octobre (révision J1-UX4 ; §13.7 bis, point 2 ; GX-F2).**
+
+| Mois | Ce que fait l'atelier du texte budgétaire | Ce qui reste pour le mois suivant |
+| --- | --- | --- |
+| Septembre | La ministre présente la base (étape 1, calculée pendant l'avance). Le joueur compose son **brouillon** (étapes 2 et 3, gratuites) ; la prévision part comme ailleurs. Le bandeau complet porte la mention « prévision à refaire après la publication d'octobre ». Aucun bouton « Déposer » (le dépôt est ouvert en octobre) | Le brouillon, épinglé dans l'agenda d'octobre (« Octobre : déposer le budget 2028 ») |
+| Octobre | La pause de publication ouvre le mois. Le brouillon revient **avec sa prévision recalculée** pendant l'avance (celle de septembre en gris tant que la nouvelle n'est pas complète, §3.3 point 7). Les bulles T2.2 à T2.5 s'ancrent à leur élément (§5). À l'étape « Déposer » : **hypothèse de croissance** (basse, centrale, haute ; aucune présélection ; design §17.6), choisie sur la bande des conseillers **de ce mois**, puis dépôt | Le dépôt et l'hypothèse entrent dans « Ce qui est en jeu » avec « jugée en avril » (§4.15). Les demandes des groupes arrivent en novembre (E6) |
+
+- **Étape « Déposer » en octobre** : sous le contenu du texte, le choix de l'hypothèse en trois options de même
+  gabarit, dans l'ordre basse, centrale, haute (ordre de la règle, pas de recommandation de l'interface). Chaque
+  option : seuil **provisoire** (quantile de la croissance du 1er trimestre 2028 prévue par les conseillers,
+  calculé par le moteur), chance de réussite selon les conseillers (« 1 chance sur 4 »), gain si tenue et perte
+  sinon, gain moyen « 0 selon vos conseillers », la phrase « Seuil ajusté des mesures adoptées d'ici avril » et,
+  sur une ligne séparée, la recommandation de la ministre (« La ministre recommande l'hypothèse ⟨basse⟩ »), sans
+  le mot de son trait. « Déposer » reste désactivé tant qu'aucune hypothèse n'est choisie, avec la raison écrite.
+- **Facultatifs en octobre** : « Peser » (gagnants et perdants, avis) et « Comparer » restent ouverts, sans bulle
+  du guide qui y pousse (anciennes T5.5 et T5.6) ; le Parlement d'octobre se lit (décompte prévu, bande), les
+  demandes viennent en novembre.
+
 ### 4.7 Gagnants et perdants, avis (maquette 10)
 
 - **Tableau par segment** (la trentaine de segments du rejet prévu) : colonnes jour d'après (mécanique,
@@ -287,7 +457,8 @@ pas `bandeau_affiche` (il ne porte pas le coût complet) ; la variante « ressou
 - **Procédure** : étapes de `rules/institutions/` en fil horizontal.
 - **Décompte prévu** avec bande ; hémicycle en double du tableau ; groupes désignés par leur parti fictif,
   sans teinte propre.
-- **Demandes des groupes** : chaque demande est une modification de levier, avec son effet prévu (solde,
+- **Demandes des groupes** (en **novembre** pour le budget, révision J1-UX4 ; en octobre, le Parlement montre le
+  seul décompte prévu) : chaque demande est une modification de levier, avec son effet prévu (solde,
   voix, bande) et son bandeau au focus ; « Accepter » relance la prévision du texte avant la mise à jour du
   décompte ; « Rallier sans concession » coûte du capital politique.
 - **Voie du 49.3** : affichée dès que le décompte prévu reste sous la majorité, avec son coût et le risque
@@ -348,10 +519,10 @@ pas `bandeau_affiche` (il ne porte pas le coût complet) ; la variante « ressou
 - Fin de décembre 2027, après la promulgation (ou après la censure, avec la même structure). Contenu de
   design.md §11.3 : agenda de janvier à mai, places libres, ressources, nœuds en préparation et date, mesures
   en vigueur au 1er janvier, études en cours et date de résultat.
-- Dernière question : « Que voulez-vous avoir changé d'ici mai ? » ; note facultative, gardée dans le carnet,
+- Dernière question : « Que voulez-vous avoir changé d'ici mai ? » ; note facultative, gardée dans la liste du guide,
   jamais lue par le jeu.
 - « Passer en janvier 2028 » = `mois_quitte`(7) ; version de test : Q-A (`questionnaire_debut`,
-  `questionnaire_fin`, nom `Q-A`), puis `mois_affiche`(8). Le carnet disparaît ; plus aucune question ni mise
+  `questionnaire_fin`, nom `Q-A`), puis `mois_affiche`(8). Les bulles du guide s'arrêtent ; plus aucune question ni mise
   en évidence.
 
 ### 4.13 Mois non guidés (mois 8 à 12)
@@ -395,20 +566,33 @@ Ordre de design.md §12.1, avec retour arrière possible entre les écrans 1 à 
 et `questionnaire_fin` (Q-B, Q-C), `revelation_ouverte`, `rejouer` (`ce_monde` ou `autre_monde`),
 `session_fin`.
 
-## 5. Le carnet du tutoriel (forme)
+## 5. Le guide : bulles de première rencontre (révision J1-UX4, remplace le carnet en panneau)
 
-Le script est dans `j1-tutoriel.md`. Forme commune :
+Le script est dans `j1-tutoriel.md` (§2 et §3). Forme commune :
 
-- Panneau à droite, titre « Carnet · Budget 2028 », une **question** en gros, une ligne d'aide facultative,
-  la liste des questions du mois (faites ✓, en cours, à venir).
-- Boutons : « Où regarder ? » (met en évidence, sur demande seulement, l'élément visé par un contour en
-  tirets ; jamais d'animation), « Passer cette question », « Masquer le carnet » (et le rouvrir depuis la
-  barre).
-- Le carnet n'empêche **aucune** action et n'ajoute aucune règle ; il ne coche une question que sur un
-  événement observé (écran ouvert, action validée…) ou sur « Passer ».
-- Région `aria-live="polite"` : la nouvelle question est annoncée une fois, au changement.
-- Textes : chaînes externalisées. Proposition : `content/tutoriel/budget-2028.yaml` (schéma à créer par
+- **Une bulle par notion, une seule fois**, à la **première rencontre** de l'élément visé (premier bandeau
+  complet, première tuile publiée, premier « Ce qui a changé », premier calque d'août, premier épinglage de
+  l'agenda…). Elle est ancrée à l'élément (flèche vers lui, contour en tirets de l'élément, sans animation), se
+  place sans le masquer, et ne recouvre jamais un bouton d'action ni un bandeau de coût.
+- **Contenu** : la question du script en gras (une phrase), une ligne d'aide facultative, deux boutons :
+  « Compris » (ferme la bulle) et « Plus tard » (la range dans la liste du guide, sans la reposer). Aucune bulle
+  ne contient de consigne, de levier, de sens ni d'option recommandée (`j1-tutoriel.md` §1).
+- **Au plus une bulle visible à la fois.** Si deux notions sont rencontrées sur le même écran, la seconde attend
+  la fermeture de la première (file dans l'ordre du script). Une bulle n'apparaît jamais pendant un moment
+  spectaculaire, une pause « décision en attente » à son ouverture, ni pendant le calcul d'une prévision.
+- **Jamais bloquante** : aucune action n'est désactivée par une bulle ; cliquer ailleurs la laisse ouverte, mais
+  l'action se fait. Échap la ferme (comme « Plus tard »).
+- **Liste du guide** (onglet « Guide » et menu) : toutes les notions rencontrées, dans l'ordre de rencontre,
+  chacune rouvrable avec « Où regarder ? » (contour en tirets sur l'élément, sur demande seulement), et les
+  notions à venir du mois en gris. Le guide se coupe dans « Options » (lancement) et dans le menu.
+- **Mois 1 à 7 seulement** : après « À vous », plus aucune bulle ; la liste reste consultable.
+- **Accessibilité** : la bulle est une région `role="note"` reliée à l'élément par `aria-describedby` ; le focus
+  ne s'y déplace pas d'office ; elle est annoncée une fois (`aria-live="polite"`). Raccourci « G » pour ouvrir
+  la liste du guide (à vérifier contre les raccourcis des lecteurs d'écran, `j1-accessibilite.md`).
+- **Textes** : chaînes externalisées. Proposition : `content/tutoriel/budget-2028.yaml` (schéma à créer par
   `architecte`), relu par `narrative-designer` et `neutralite`.
+- **Télémétrie** : la proposition `tuto_question` devient `guide_bulle` (`t`, `id`, `etat` ∈ {`affichee`,
+  `comprise`, `plus_tard`}), facultative, sans critère attaché (décision de `game-designer-equilibrage`).
 
 ## 6. Télémétrie : points d'accroche de tout ce que mesure le §13.1
 
@@ -451,7 +635,7 @@ jamais « tentée »).
 | Durée active | Tous, plafonnés à 180 s ; hors `pause_*` et `questionnaire_*` | Global |
 | Durée d'un mois, mois sautés | `mois_affiche`, `mois_quitte` | Barre (§3.3) |
 | P1, P2, P6, P11, P12 | `questionnaire_*` (Q-B, Q-C) ; `rejouer` | Bilan (§4.14) |
-| P3 autonomie, blocages | `bilan_ouvert` ; `aide_observateur` (`aide` compte, `incident_technique` à part) ; `ecran` + `action_validee` (300 s sur un même écran) ; feuille d'observation | Raccourci de l'observateur ; carnet absent après le mois 7 |
+| P3 autonomie, blocages | `bilan_ouvert` ; `aide_observateur` (`aide` compte, `incident_technique` à part) ; `ecran` + `action_validee` (300 s sur un même écran) ; feuille d'observation | Raccourci de l'observateur ; aucune bulle du guide après le mois 7 |
 | P4 lisibilité des causes | `question_p4` (mois 5, 8, 11) ; chemins de `pourquoi_ouvert` | Dialogue P4 ; « Pourquoi ? » à 1 clic de chaque tuile |
 | P5 coût visible | `bandeau_affiche` puis `action_validee` de même `empreinte_lot` ; P5c : `cout_affiche` de même `empreinte_lot` comparé à la variation des ressources du journal rejoué | Bandeau au-dessus de chaque bouton d'action ; mêmes valeurs à l'écran et dans `cout_affiche` |
 | P7 rythme | `session_debut`, `mois_affiche`, `mois_quitte`(7), `bilan_ouvert` | Barre, « À vous », bilan |
@@ -472,17 +656,34 @@ chaque chiffre a son état. Pas encore de test avec des joueurs : les deux pilot
 
 | # | Friction | Gravité | Correction proposée |
 | --- | --- | --- | --- |
-| F1 | Octobre concentre neuf questions et tout l'atelier : risque sur P7b (médiane ≤ 20 min) | Haute | Questions « avis » et « comparer » facultatives ; Parlement d'octobre réduit à la lecture du décompte, les demandes en novembre |
-| F2 | Trois états proches (publié, provisoire, prévu) sur la même tuile selon le mois | Moyenne | Icône + libellé + glossaire ; question T1.2 du tutoriel ; à vérifier avec les pilotes |
-| F3 | Différence entre effet mécanique et prévision mal comprise | Moyenne | Questions T2.3 et T2.4 en juillet, reprises en octobre ; infobulle R2 |
+| F1 | Octobre concentre neuf questions et tout l'atelier : risque sur P7b (médiane ≤ 20 min) | Haute | **Appliquée en J1-UX4** (GX-F2) : brouillon du budget en septembre ; « avis » et « comparer » facultatifs ; Parlement d'octobre en lecture, demandes en novembre (§4.6, §4.8) |
+| F2 | Trois états proches (publié, provisoire, prévu) sur la même tuile selon le mois | Moyenne | Icône + libellé + glossaire ; bulle T1.2 à la première publication (J1-UX4, GX-F8) ; à vérifier avec les pilotes |
+| F3 | Différence entre effet mécanique et prévision mal comprise | Moyenne | Bulles T2.3 et T2.4 en octobre (J1-UX4) ; en juin, les 30 points tombent avant d'être nommés ; infobulle R2 |
 | F4 | Prévision automatique après 1 s : relances répétées pour qui saisit lentement | Moyenne (accessibilité) | Réglage « sur demande » (§4.6) |
-| F5 | « Hors bande » d'un chiffre publié : quelle prévision de référence ? | Moyenne | Règle proposée dans `j1-chiffres.md` §4.4, à confirmer dans JEU-001 |
+| F5 | « Hors bande » d'un chiffre publié : quelle prévision de référence ? | Levée par l'ADR 0003-A7, point 2 | Bande rangée par le moteur à la publication (`prevu`, `position`) ; libellés au §4.2 |
 | F6 | Barre chargée à 1280 px : la popularité et l'ordre du jour passent sur deux lignes | Basse | Forme compacte (valeur seule, détail au survol ou focus) sous 1366 px |
 | F7 | La question P4 du mois 5 tombe dans le mois où le tutoriel apprend « Pourquoi ? » | Basse | Acceptable (le tutoriel apprend l'outil, pas la réponse) ; à signaler dans l'analyse de P4 |
-| F8 | Conséquence d'un budget non déposé inconnue | Haute | Règle de jeu à fixer (§8, question 2) avant le dialogue de confirmation |
+| F8 | Conséquence d'un budget non déposé inconnue | Levée (design §12, §17.6 ; revue institutions 4a à 4d) | Loi spéciale au 1er janvier, aucune hypothèse jugée ; dialogue de confirmation au §3.3, point 4 |
 | F9 | Études rendues après le bilan (délai de 12 mois) | Levée par A6b | Délai 6 mois (3 avec C1), étude introduite en août, rappel unique, étude rendue à l'indice 12 montrée au bilan |
 | F11 | Une étude lancée en décembre est rendue « à l'ouverture du bilan » : le joueur la découvre au milieu du bilan, sans pause | Basse | Ligne en tête de l'écran 2 du bilan (« 1 étude rendue à l'ouverture du bilan ») et date affichée dès le lancement (« résultat à l'ouverture du bilan de mai ») |
 | F10 | Le choix « Continuer » peut se lire comme une pénalité (moins d'information) | Basse | Texte qui donne la raison (« une information qu'aucun gouvernement n'a ») ; même forme des deux boutons |
+
+### 7.1 Frictions de J1-GX1 corrigées par la révision J1-UX4
+
+Parcours testés (révision) : écran titre → famille → cap → juin (carte, ministre, brouillon) → juillet (dépôt,
+E1) → août (vote) → septembre (brouillon du budget) → octobre (publication, hypothèse, dépôt) → novembre
+(demandes) → avril (pari jugé) → bilan → révélation → rejeu ; en lecture des maquettes révisées, au clavier seul,
+en comptant les clics jusqu'au premier choix et jusqu'au premier bandeau complet, et en vérifiant que chaque
+chiffre de prévision a sa bande. Toujours aucun test avec des joueurs : premier passage du panel le 22 décembre
+(§13.6), sur les maquettes.
+
+| GX | Friction (`frictions.md`) | Correction dans ce parcours | Où | Vérification |
+| --- | --- | --- | --- | --- |
+| GX-F1 | Rien à décider pendant 10 à 13 min | Lancement en deux écrans ; brouillon de juillet en juin ; bulles au lieu du carnet. Clics comptés sur les maquettes : choix 1 au 2e clic, choix 2 au 4e, choix 3 au 7e (« Nouvelle partie », famille, « Continuer », objectif, « Commencer », « Voir les deux textes », un sens) ; premier bandeau complet sans clic de plus | §4.1, §4.1 bis, §5 ; maquettes 01, 02, 34 | Premier `bandeau_affiche` ≤ 3 min, première `action_validee` ≤ 5 min, en médiane (panel, pilotes) |
+| GX-F2 | Octobre écrase | Brouillon du budget en septembre ; octobre garde publication, prévision recalculée, hypothèse et dépôt ; avis et comparaison facultatifs ; demandes en novembre ; T2.2 à T2.5 en bulles, sans liste à cocher | §3.2, §4.6, §4.8 ; `j1-tutoriel.md` | P7b ; aucun abandon en octobre chez les pilotes |
+| GX-F5 | Le cap reste flou | Pastille « Cap », panneau du cap avec projection des conseillers à mai 2030 (médiane et bande), 4 chiffres de l'année, prochain rendez-vous, « Ce qui est en jeu » | §4.15 ; maquettes 35, 36 | Panel aux mois 3, 7, 10 : « Que cherchez-vous ? Où en êtes-vous ? Qu'est-ce qui vient ? » |
+| GX-F8 | Trop d'états et d'étiquettes | Une mention de prudence par écran (§11.4) ; chaque notion expliquée à sa première rencontre, une bulle à la fois ; en juin, les 30 conseillers tombent comme 30 points avant d'être nommés (bulle T2.4 en octobre) | §4.2, §5 ; maquette 34 | Panel : différence entre prévu et publié (P4a) |
+| GX-F9 | Pari d'avril et départ de la ministre arbitraires | Hypothèse épinglée dans « Ce qui est en jeu » avec sa chance selon les conseillers et « jugée en avril » ; rappel dans l'agenda de mars ; en avril, seuil provisoire et seuil final côte à côte, avec le canal qui explique l'écart | §4.15 ; maquette 35 | Q-B5 (P6) ; panel : « la démission était-elle juste ? » |
 
 ## 8. Questions et besoins
 
@@ -490,9 +691,9 @@ chaque chiffre a son état. Pas encore de test avec des joueurs : les deux pilot
    perdants ; les questions du tutoriel sur la carte (rejet et popularité par région) en sont-elles exclues ?
    Variante prête si non : les questions T1.4 et T3.1 renvoient au rejet **par segment** (tableau) au lieu de
    la carte (`j1-tutoriel.md`).
-2. `game-designer-systemes` et `institutions-fr` : que se passe-t-il si le texte budgétaire n'est pas déposé
-   en octobre, ou s'il tombe par une censure en décembre (budget 2028 = base tendancielle ?) ; date du vote du
-   texte de juillet (dans le mois ou à la rentrée) ; décret de novembre ; seuils des objectifs de lancement.
+2. `game-designer-systemes` et `institutions-fr` : ~~budget non déposé ou censuré~~ (réglé : loi spéciale,
+   §3.3) ; date du vote du texte de juillet (le parcours suppose le résultat au début d'août,
+   `cinq-premieres-minutes.md`) ; décret de novembre ; seuils des objectifs de lancement.
 3. `politologue` : calcul de « l'écart de coût de ralliement moyen » du lancement (sur quels textes de
    référence ?) ; marge des sondages du jeu affichée avec la popularité.
 4. `econometre` : prévision de référence d'une valeur publiée ; pas propres des indicateurs ; précision des
@@ -501,12 +702,42 @@ chaque chiffre a son état. Pas encore de test avec des joueurs : les deux pilot
    d'A4a ; désignation par le moteur de l'indicateur de P4 ; demande de révélation.
 6. `game-designer-equilibrage` : reprendre les valeurs énumérées du §6.1 dans `playtest/criteres.yaml` ;
    exclure la durée de `question_p4` de la durée active ; décider de `tuto_question` ; confirmer les touches
-   de l'observateur pour `aide_observateur`.
+   de l'observateur pour `aide_observateur` ; `tuto_question` devient `guide_bulle` (§5) ; borne basse de P7c au
+   rang de signal (§3.2) ; événement facultatif `brouillon_prepare` (§4.1 bis).
 7. `directeur-jeu` : réglage « prévision sur demande » (écart au « part seule » du §6.4.2, désactivé par
    défaut) ; emploi du mot « manqué » au bilan (seulement si le seuil ne peut plus être atteint d'ici la fin).
 8. `data-scientist` : sensibilité de l'indicateur d'inégalités au biais du sommet (objectif de lancement,
    bilan).
 9. `narrative-designer` : fragments des titres du journal, des phrases de cascade (« canal dominant ») et des
-   avis ; relecture des textes du carnet.
+   avis ; relecture des textes des bulles du guide.
 10. `dev-interface` (B4) : composant unique de chiffre typé par état (`j1-chiffres.md` §1) ; tests de
     l'étiquette mécanique à la hausse et à la baisse ; bandeau au-dessus de chaque bouton d'action.
+
+### 8.1 Besoins ajoutés par la révision J1-UX4 (relais du manager)
+
+Données du moteur. Règle : l'interface ne calcule rien (ADR 0003-A7) ; chaque ligne ci-dessous est un champ qui
+manque aujourd'hui, ou un champ d'A7 dont la tâche n'est pas encore faite.
+
+| # | Qui | Besoin | Écran | Repli tant qu'il manque |
+| --- | --- | --- | --- | --- |
+| D1 | `architecte`, `dev-moteur` | Ligne de lancement de la famille : sièges du groupe, voix manquantes pour la majorité, nombre minimal de groupes à rallier (POL-003), lue sans soustraction de l'écran | Lancement, écran 1 | Sièges seuls, sans la ligne |
+| D2 | `architecte` | `prix` d'un dépôt évalué en juin pour la session de juillet (le prix qui serait payé au prochain créneau, `complet` après la prévision), ou un état « possible à partir de ⟨mois⟩ » sur le `Prix` | Juin, brouillon | Termes séparés (session, texte, rejet prévu), sans total |
+| D3 | `architecte` | Où vit un brouillon (sauvegarde de l'hôte ou état du moteur) ; l'hôte garde l'ancien objet `Prevision` pour l'affichage en gris | Juin, juillet, septembre, octobre | Brouillon perdu au rechargement |
+| D4 | `dev-moteur` (C1-4) | `textes_prepares` et les quatre lots préparés dès l'écran titre (A7, point 7) | Juin | Prévision lancée au clic sur un sens (2 s) |
+| D5 | `architecte`, `dev-moteur` | **Agenda ordonné** dans `VueJoueur` : échéances datées (publications, sessions, décrets, marqueurs, engagements, études, nœuds, hypothèse) triées par le moteur, pour « prochain rendez-vous » et « Ce qui est en jeu » (l'écran ne trie pas) | Barre, tableau de bord | Agenda tiré de `params/jeu/calendrier.yaml` dans son ordre de fichier |
+| D6 | `architecte`, `dev-moteur` | Hypothèse de croissance dans `VueJoueur` : niveau, seuil provisoire, chance selon les conseillers, mois de jugement, puis seuil final et valeur publiée en avril ; recommandation de la ministre (sans son trait) | Octobre, « Ce qui est en jeu », avril, bilan | Aucun : l'hypothèse n'existe pas sans ces champs |
+| D7 | `dev-moteur` (section 21) | `VueJoueur.objectifs` enrichis et `Prevision.objectifs` (A7, point 3) | Pastille et panneau du cap | Pastille avec le nom et « en cours » seulement |
+| D8 | `dev-moteur` (C1-4) | `publications.depuis_lancement` et `pib.croissance_annuelle` (A7, point 1) | 4 chiffres de l'année | Bande masquée |
+| D9 | `dev-moteur` (révélation) | `erreurs_de_prevision`, `parametres_determinants` (A7, point 6), **plus** pour chaque paramètre déterminant : les 30 valeurs des conseillers (`membres`), les bornes de leur fourchette (`bas`, `haut`, quantiles de JEU-001) et l'unité ; dans chaque erreur de prévision, la `position` de la publication (repris de `publiees`) | Révélation | Axe sans les 30 points (fourchette et vraie valeur seulement), si `bas` et `haut` existent |
+| D10 | `dev-moteur`, `institutions-fr` | Résultat du vote du texte de juillet public au premier écran d'août (fait `texte.issue`, A5), pour l'hémicycle qui ouvre le mois | Août | Résultat lu dans le journal du mois |
+
+Autres agents.
+
+| Qui | Besoin |
+| --- | --- |
+| `neutralite` | Ordre des familles au lancement (ordre du fichier, ou alphabétique comme le propose J1-GX1) ; relecture des formes de la pastille « Cap » et de la ligne « sans rien changer : environ ⟨n⟩ mondes sur ⟨N⟩ » |
+| `narrative-designer` | Deux lignes de la ministre en juin (par trait, sans le mot du trait) ; libellés du brouillon (« Préparer pour juillet », « Ne rien préparer », « prix si le texte est déposé en juillet… ») ; dialogue du budget non déposé ; textes des bulles (questions et aides du script, une phrase chacune) ; formes de la pastille et du panneau du cap |
+| `game-designer-equilibrage` | Valeur de calage « sans rien changer : environ ⟨n⟩ mondes sur ⟨N⟩ » par objectif, dans `params/jeu/` ; borne basse de P7c |
+| `directeur-artistique` | Portrait de la ministre (et de sa successeure ou son successeur) ; forme de la bulle du guide et de la pastille « Cap » dans le thème |
+| `dev-perf` | Mesure du temps jusqu'à la 5e prévision depuis l'écran titre (A7, point 7, condition 4) |
+

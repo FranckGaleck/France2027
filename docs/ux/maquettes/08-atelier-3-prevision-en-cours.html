@@ -2,21 +2,23 @@
 <html lang="fr">
 <head><meta charset="utf-8"><title>08 Atelier de loi, étape 3 « Prévoir », en cours — maquette J1</title><link rel="stylesheet" href="maquettes.css"></head>
 <body>
-<div class="maquette"><span>Maquette basse fidélité · J1-A5 · 08 Atelier de loi, étape 3 « Prévoir » : prévision en cours (12 tirages sur 30)</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
+<div class="maquette"><span>Maquette basse fidélité · J1-UX4 (révise J1-A5) · 08 Atelier de loi, étape 3 « Prévoir » : octobre, la prévision du brouillon de septembre est refaite (12 tirages sur 30)</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
 <header class="barre" aria-label="Situation et avance du temps">
-  <div class="date">Octobre 2027 <small>Mois 5 sur 12 · budget et résultats</small></div>
+  <button class="cap"><span>Cap</span><b>Dette publique contenue</b><span>en cours · mesuré en mai 2030</span></button>
+  <div class="date">Octobre 2027 <small>Mois 5 sur 12</small><span class="rdv">prochain : dépôt du budget (ce mois)</span></div>
   <div class="ressource">Capital politique<b class="chiffre">47 / 100</b></div>
   <div class="ressource">Capacité administrative<span class="blocs"><i class="prep"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
   <div class="ressource">Ordre du jour<b>Budget : place réservée</b></div>
   <div class="ressource">Popularité<b class="chiffre">44 % <span class="secondaire">± 3</span></b><span>projection du modèle</span></div>
   <div class="avancer"><button>Mois suivant</button><button class="principal">Jusqu'au prochain événement ▸</button></div>
 </header>
-<nav class="nav" aria-label="Écrans"><a>Tableau de bord</a><a>Carte</a><a class="actif" aria-current="page">Atelier de loi</a><a>Parlement</a><a>Arbres</a><a>Journal</a><a>Agenda</a></nav>
+<nav class="nav" aria-label="Écrans"><a>Tableau de bord</a><a>Carte</a><a class="actif" aria-current="page">Atelier de loi</a><a>Parlement</a><a>Arbres</a><a>Journal</a><a>Agenda</a><a>Guide</a></nav>
 <main class="page sans-carnet">
   <div class="zone" aria-busy="true">
-    <h1>Texte budgétaire 2028 <span class="secondaire" style="font-size:13px;font-weight:400">· version 2 · 2 leviers modifiés</span></h1>
+    <h1>Texte budgétaire 2028 <span class="secondaire" style="font-size:13px;font-weight:400">· brouillon de septembre · prévision refaite après la publication d'octobre</span></h1>
     <div class="etapes" role="tablist"><span role="tab">1. Partir de la base <span class="ok">✓</span></span><span role="tab">2. Composer <span class="ok">✓</span></span><span class="actif" role="tab" aria-selected="true">3. Prévoir</span><span role="tab">4. Peser</span><span role="tab" aria-disabled="true">5. Déposer</span></div>
     <div class="resume" role="status">Vos 30 conseillers calculent ce texte : <b class="chiffre">12 sur 30</b>. Les médianes, les bandes et le coût en capital politique apparaîtront ensemble au 30e tirage. <span class="repere">1</span></div>
+    <p class="ancienne">Prévision de septembre (version précédente) : solde public à 1 an +1,2 Md€ (bande −0,4 à +2,8) <span class="etat perime">prévision d'une version précédente, septembre 2027</span> <span class="repere">4</span></p>
     <div style="height:10px;border:1px solid var(--bordure);margin:4px 0 12px" aria-hidden="true"><div style="width:40%;height:100%;background:var(--accent)"></div></div>
     <table>
       <thead><tr><th scope="col">Effet du texte par rapport à la base</th><th scope="col" style="width:55%">Tirages terminés (un point par conseiller) <span class="repere">2</span></th><th class="n" scope="col">Médiane et bande</th></tr></thead>
@@ -40,6 +42,7 @@
 <li>Premier retour en 0,3 s au plus, prévision complète en 2 s visés (défaut au-delà de 5 s). Lecteur d'écran : annonce au début et à la fin seulement, pas à chaque tirage.</li>
 <li>Chaque tirage terminé est un point sur l'axe ; aucune médiane ni bande avant le 30e (§6.4.1). Le trait vertical marque zéro. Version tableau : « 12 tirages terminés, de −0,6 à +1,0 ».</li>
 <li>Péremption : toute modification relance ; une version déjà prévue ce mois-ci revient sans attente.</li>
+<li>Révision J1-UX4 : en octobre, le cache est vidé par l'avance du mois ; la prévision du brouillon est refaite pendant l'avance, et celle de septembre reste visible en gris, telle que le moteur l'a rendue (l'écran ne calcule aucun écart entre les deux). Les 30 points tombent : c'est la première rencontre qui déclenche la bulle T2.4 à la fin du calcul (jamais pendant).</li>
 </ol></div>
 </body>
 </html>

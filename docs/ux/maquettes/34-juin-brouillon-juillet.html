@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>34 Juin, brouillon du texte de juillet — maquette J1</title><link rel="stylesheet" href="maquettes.css">
+<style>
+.ecran { border: 2px solid var(--bordure); border-radius: 6px; margin: 12px; background: var(--fond); }
+.ecran > .titre-ecran { background: var(--texte); color: var(--surface); font-size: 12px; padding: 3px 10px; }
+.texte-carte h2 { font-size: 15px; }
+.sens .choix { padding: 10px 8px; font-size: 14px; }
+</style></head>
+<body>
+<div class="maquette"><span>Maquette basse fidélité · J1-UX4 · 34 Juin 2027 (mois 1) : brouillon du texte de juillet, atelier réduit à « Composer » (choix 3, première conséquence calculée)</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
+
+<div class="ecran">
+<div class="titre-ecran">État a · après « Voir les deux textes » (≈ 2:05) : rien n'est présélectionné · ecran = atelier.brouillon_juillet</div>
+<header class="barre" aria-label="Situation et avance du temps">
+  <button class="cap"><span>Cap</span><b>Dette publique contenue</b><span>en cours · mesuré en mai 2030</span></button>
+  <div class="date">Juin 2027 <small>Mois 1 sur 12</small><span class="rdv">prochain : session de juillet</span></div>
+  <div class="ressource">Capital politique<b class="chiffre">60 / 100</b></div>
+  <div class="ressource">Capacité administrative<span class="blocs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div class="ressource">Ordre du jour<b>Hors session</b><span>juillet : session extraordinaire</span></div>
+  <div class="avancer"><button>Mois suivant ▸</button></div>
+</header>
+<main class="page sans-carnet">
+  <div class="zone pile">
+    <h1>Texte de juillet : votre brouillon <span class="repere">1</span></h1>
+    <p>Deux textes sont prêts pour la session extraordinaire. Choisissez un texte et un sens : le brouillon ne coûte rien et ne vous engage à rien ; vous pourrez le changer en juillet.</p>
+    <div class="grille2">
+      <div class="choix texte-carte"><h2>Investissement public</h2>
+        <p class="petit secondaire">Loi de finances rectificative · un levier · enveloppe de ⟨E⟩ par an, en effet mécanique avant comportements</p>
+        <div class="sens" role="radiogroup" aria-label="Sens, investissement public"><div class="choix" role="radio" aria-checked="false">Baisse de ⟨E⟩ par an</div><div class="choix" role="radio" aria-checked="false">Hausse de ⟨E⟩ par an</div></div></div>
+      <div class="choix texte-carte"><h2>Allègements de cotisations patronales près du SMIC</h2>
+        <p class="petit secondaire">Loi de finances rectificative · un levier · enveloppe de ⟨E⟩ par an, en effet mécanique avant comportements</p>
+        <div class="sens" role="radiogroup" aria-label="Sens, allègements"><div class="choix" role="radio" aria-checked="false">Baisse de ⟨E⟩ par an</div><div class="choix" role="radio" aria-checked="false">Hausse de ⟨E⟩ par an</div></div></div>
+    </div>
+    <p style="text-align:center"><button>Ne rien préparer</button> <span class="repere">2</span></p>
+  </div>
+</main>
+</div>
+
+<div class="ecran">
+<div class="titre-ecran">État b · un sens choisi (≈ 2:35) : effet immédiat, puis les 30 points tombent (12 sur 30)</div>
+<main class="page sans-carnet">
+  <div class="zone pile" aria-busy="true">
+    <h2>Brouillon : « Investissement public : hausse de ⟨E⟩ par an »</h2>
+    <p>Règle avant → après : investissement public de l'État, <span class="chiffre">⟨I⟩</span> → <span class="chiffre">⟨I + E⟩</span> par an. <b>Hausse du déficit de ⟨E⟩</b> par an <span class="etat mecanique">effet mécanique, avant comportements</span> <span class="repere">3</span></p>
+    <table><thead><tr><th scope="col">Solde public à 1 an, par rapport à la base</th><th scope="col" style="width:60%">Vos 30 conseillers (un point par conseiller)</th><th class="n" scope="col">Médiane et bande</th></tr></thead>
+    <tbody><tr><th scope="row">Md€</th><td><div class="axe" aria-hidden="true"><span class="zero" style="left:70%"></span><span class="pt" style="left:30%"></span><span class="pt" style="left:34%"></span><span class="pt" style="left:36%"></span><span class="pt" style="left:38%"></span><span class="pt" style="left:40%"></span><span class="pt" style="left:41%"></span><span class="pt" style="left:43%"></span><span class="pt" style="left:45%"></span><span class="pt" style="left:47%"></span><span class="pt" style="left:50%"></span><span class="pt" style="left:53%"></span><span class="pt" style="left:57%"></span></div></td><td class="n"><span class="etat encours">au 30e point</span></td></tr></tbody></table>
+    <div class="cout" role="region" aria-label="Bandeau de coût partiel">
+      <span class="terme"><b>Capital politique</b> 5 (session) + 4 (texte) + rejet prévu : <span class="attente">en cours (12 sur 30)</span></span>
+      <span class="terme"><b>Capacité</b> 0 point</span>
+      <span class="terme"><b>Ordre du jour</b> la place de la session de juillet</span>
+    </div>
+    <p class="secondaire petit">Aucune bulle pendant le calcul. Les 30 points ne sont pas encore nommés « conseillers » par le guide : la bulle T2.4 viendra en octobre.</p>
+  </div>
+</main>
+</div>
+
+<div class="ecran">
+<div class="titre-ecran">État c · prévision complète (≈ 2:50) : premier bandeau complet, bulle T1.3, réplique de la ministre</div>
+<main class="page sans-carnet">
+  <div class="zone pile">
+    <h2>Brouillon : « Investissement public : hausse de ⟨E⟩ par an »</h2>
+    <table><thead><tr><th scope="col">Solde public à 1 an, par rapport à la base</th><th scope="col" style="width:60%">Vos 30 conseillers</th><th class="n" scope="col">Médiane et bande</th></tr></thead>
+    <tbody><tr><th scope="row">Md€</th><td><div class="axe" aria-hidden="true"><span class="zero" style="left:70%"></span><span class="bd" style="left:33%;width:24%"></span><span class="md" style="left:44%"></span></div></td><td class="n">−⟨a⟩ <span class="secondaire">(−⟨b⟩ à −⟨c⟩)</span> <span class="etat prevu">prévu</span></td></tr>
+    <tr><th scope="row">Dette à 3 ans, points de PIB</th><td><div class="axe" aria-hidden="true"><span class="zero" style="left:30%"></span><span class="bd" style="left:38%;width:30%"></span><span class="md" style="left:52%"></span></div></td><td class="n">+⟨d⟩ <span class="secondaire">(+⟨e⟩ à +⟨f⟩)</span> <span class="etat prevu">prévu</span></td></tr></tbody></table>
+    <div class="cout vise" role="region" aria-label="Bandeau de coût complet">
+      <span class="terme"><b>Capital politique</b> 13 = 5 (session) + 4 (texte) + 4 (rejet prévu)</span>
+      <span class="terme"><b>Capacité</b> 0 point</span>
+      <span class="terme"><b>Ordre du jour</b> la place de la session de juillet</span>
+      <span class="terme"><b>Décompte prévu</b> 271 voix (bande 258 à 284) · majorité 289</span>
+    </div>
+    <p class="secondaire petit">Prix si le texte est déposé en juillet ; la prévision sera refaite après la publication du 2e trimestre. <span class="repere">4</span></p>
+    <div class="grille2">
+      <div class="bulle" role="note"><div class="entete">Guide · première rencontre</div>
+        <p class="q">Combien de crédit politique avez-vous, et qu'est-ce qui le fera bouger ?</p>
+        <p class="secondaire">Le bandeau, au-dessus du bouton, est ce que vous paierez ; le capital est dans la barre du haut.</p>
+        <div class="actions"><button>Compris</button><button>Plus tard</button></div></div>
+      <div class="perso"><div class="portrait">portrait</div><p class="replique">« ⟨Réplique de la ministre, une ligne, choisie par la règle de répartie ; aucun adjectif sur votre choix⟩ »</p></div>
+    </div>
+    <p style="display:flex;gap:8px;justify-content:flex-end"><button>Changer de sens ou de texte</button><button>Ne rien préparer</button><button class="principal">Préparer pour juillet</button> <span class="repere">5</span></p>
+  </div>
+</main>
+</div>
+
+<div class="notes"><b>Repères</b><ol>
+<li>Atelier réduit à l'étape « Composer » sur la paire de <code>content/textes_prepares/juillet_2027.yaml</code>. Ordre des cartes et des sens : parité de la graine (U3, N2) ; la maquette montre l'ordre d'une graine paire. Aucun sens ni texte présélectionné.</li>
+<li>« Ne rien préparer » : même rang que les quatre sens, sous les cartes. Juillet propose alors les deux textes comme ici.</li>
+<li>Immédiat (≤ 0,1 s) : règle avant et après, ligne de solde lue dans le fichier de la paire (« hausse du déficit » ou « baisse du déficit »), étiquette R2. Les lots sont préparés depuis l'écran titre : souvent, les 30 points tombent en 300 ms. Sinon, au rythme réel du calcul, sans fausse progression.</li>
+<li>Le prix d'un dépôt en juillet calculé en juin demande un champ du moteur (j1-parcours.md §8.1, D2). Tant qu'il manque : termes séparés, sans total. Chaque prévision a sa bande ; le décompte prévu aussi.</li>
+<li>« Préparer pour juillet » range le brouillon (aucune commande au moteur, aucun coût) et épingle l'agenda (maquette 02). Télémétrie : <code>bandeau_affiche</code> au bandeau complet (cible ≤ 3 min) ; pas d'<code>action_validee</code>.</li>
+</ol></div>
+</body>
+</html>
