@@ -1,0 +1,109 @@
+id: MULT-VARIANTES
+titre: Multiplicateurs du cœur macro réduit comparés aux variantes publiées de Mésange (et d'e-mod.fr quand elles seront extraites)
+reforme: >-
+  Chocs analytiques permanents de 1 point de PIB ex ante au 1er trimestre de l'année de départ du paquet, non
+  financés, à taux d'intérêt réels et change constants, sans règle budgétaire (définition des variantes de Mésange,
+  insee-g2017-04-mesange, p. 100) : (a) hausse de l'investissement public ; (b) hausse de la dépense publique
+  composite (8 % investissement, 25 % rémunérations dont moitié emploi et moitié salaire par tête, 9 % prestations
+  en nature, 12 % consommations intermédiaires, 46 % prestations en espèces, p. 105) ; (c) hausse de la TVA ;
+  (d) baisse de la CSG ; (e) baisse de l'IR ; (f) hausse de 1 % de la demande mondiale. La variante « baisse des
+  cotisations employeurs » (p. 107) est exclue : sa ligne des prix sert au recalage de λ_P
+  (validation/preenregistrement/C1-recalage-et-tirages.md, § 1).
+annee_depart: 2024
+grandeur: >-
+  Écart du PIB en volume au compte de référence, en % (moyenne annuelle), à 1, 2 et 3 ans, pour chacune des
+  variantes (a) à (f)
+definition: >-
+  Pour chaque variante : écart, en % du niveau de référence, du PIB en volume de MAC-001 entre le contexte avec la
+  variante et le même contexte sans elle (chemin d'A4b, point 24 : contexte_programme, même graine, mêmes
+  ChocMembre, écart membre par membre, en niveaux), moyennes annuelles des trimestres 1-4, 5-8 et 9-12. Paquet du
+  jeu (millésime 2024), scénario exogène central, indice d'instabilité nul. Taille du choc : 1 % du PIB en valeur
+  de l'année de base, ex ante (avant tout bouclage), calculée sur les bases du trimestre de base ; la variation de
+  taux ou de montant qui en résulte est écrite dans le rapport. Même définition que Mésange (écart au compte central
+  en %, moyenne annuelle). Hors champ : effets d'offre du capital public, canal des taux (absents de MAC-001 comme
+  des variantes de Mésange).
+millesime: 2024
+cible:
+  statut: a_extraire
+  unite: '% du PIB en volume (écart au compte de référence)'
+  texte: >-
+    Valeurs de Mésange relevées par eco-macro dans MAC-001 (à confirmer par verificateur-sources sur
+    insee-g2017-04-mesange avant le premier calcul ; une valeur corrigée remplace celle-ci, la règle restant celle-ci) :
+    (a) 1,31 ; 1,38 ; 1,22 (p. 102) ; (b) 0,78 ; 1,06 ; 1,03 (p. 105) ; (c) −0,32 ; −0,66 ; −0,72 (p. 112) ;
+    (d) 0,41 ; 0,84 ; 0,90 (p. 115) ; (e) 0,41 ; 0,83 ; 0,88 (p. 117) ; (f) 0,27 ; 0,32 ; 0,31 (p. 125), à 1, 2 et
+    3 ans. Fourchette de chaque case (variante × horizon), fixée le 2026-12-15 avant tout calcul : [0,7 v ; 1,3 v]
+    (bornes ordonnées pour v < 0) si |v| ≥ 0,2 ; si |v| < 0,2, même signe que v ou |médiane| < 0,1. Quand les
+    variantes d'e-mod.fr (OFCE) seront extraites avec page ou tableau : [min(0,7 v_M ; v_O) ; max(1,3 v_M ; v_O)]
+    (bornes ordonnées), v_M Mésange et v_O OFCE. Verdict d'une case : règle de 60-validation.md (médiane dans la
+    fourchette et intervalle à 80 % qui la recoupe). Verdict de l'épisode « réussi » si les 12 cases à 1 et 2 ans
+    sont réussies et au moins 5 des 6 cases à 3 ans ; sinon « échec », avec la liste des cases.
+usage: validation
+jalon: 1
+bloquant_des: J1-C2
+sources:
+- id: insee-g2017-04-mesange
+  page: p. 100 (définition des variantes), p. 102 (investissement public), p. 105 (dépense composite), p. 112 (TVA), p. 115 (CSG), p. 117 (IR), p. 125 (demande mondiale) ; pagination imprimée, page du PDF = page imprimée + 1
+temoins:
+- id: emploi_mesange_investissement
+  grandeur: Écart d'emploi salarié marchand, variante (a), en milliers, à 1, 2 et 3 ans
+  source:
+    id: insee-g2017-04-mesange
+    page: p. 102, ligne de l'emploi salarié marchand
+  note: >-
+    Valeurs relevées par eco-macro : 92 ; 198 ; 201. Rapporté avec la même fourchette [0,7 v ; 1,3 v], sans entrer
+    dans le verdict : l'emploi de MAC-001 répond avec un trimestre de retard (résolution explicite) et le témoin
+    sert à lire ce retard.
+- id: emploi_mesange_composite
+  grandeur: Écart d'emploi salarié marchand, variante (b), en milliers, à 1, 2 et 3 ans
+  source:
+    id: insee-g2017-04-mesange
+    page: p. 105, ligne de l'emploi salarié marchand
+  note: >-
+    Valeurs relevées par eco-macro : 33 ; 94 ; 107. Même lecture que le témoin précédent.
+- id: emploi_mesange_tva
+  grandeur: Écart d'emploi salarié marchand, variante (c), en milliers, à 1, 2 et 3 ans
+  source:
+    id: insee-g2017-04-mesange
+    page: p. 112, ligne de l'emploi salarié marchand
+  note: >-
+    Valeurs relevées par eco-macro : −32 ; −118 ; −153. Même lecture.
+- id: multiplicateur_depense_an1
+  grandeur: >-
+    Multiplicateur de la dépense publique la première année, variante (b) : écart de PIB en volume à 1 an, en % pour
+    1 point de PIB
+  source:
+    id: ofce-wp-2020-28-legarrec-touze
+    page: résumé, p. 3 (multiplicateur moyen de la dépense publique de 0,8 dans la littérature)
+  cible:
+    basse: 0.5
+    haute: 1.5
+    unite: sans_dimension
+  note: >-
+    Reprend la fourchette de macro.multiplicateur.depense.an1 (params/registre/elasticites_initiales.yaml, 0,5 à 1,5,
+    docs/spec/02-elasticites-et-sources.md), reclassé en témoin le 2026-12-15 (avis d'econometre, J1-C1-R1) : aucune
+    équation ne le lit, le multiplicateur résulte des comportements tirés. Le paramètre sort de P à la PR de C1-4
+    (P change déjà à cette PR ; le retirer avant décalerait les tirages et les références de J1-Q2 sans gain). La
+    révélation de fin de partie affiche le multiplicateur implicite du monde caché, calculé par la variante (b) avec
+    les paramètres du monde caché (proposition de MAC-001).
+gele_le: '2026-12-15'
+mecanismes:
+- MAC-001
+- TRA-001
+- FIN-001
+- FIS-002
+- FIS-003
+note: >-
+  Créé le 2026-12-15 par econometre (J1-C1-R1), sans aucun calcul du modèle, sur proposition d'eco-macro (MAC-001,
+  « Épisode des multiplicateurs »). Usage validation : les coefficients de MAC-001 viennent des équations de Mésange
+  (tableaux d'élasticités), pas de ses variantes, sauf la ligne des prix de la variante « cotisations employeurs »,
+  exclue. Le test mesure donc si la réduction à 4 secteurs garde les propriétés du modèle complet : validation
+  interne, pas une preuve sur la réalité ; seule la partie OFCE, à extraire (rapport de l'OFCE de 2016
+  « Investissement public, capital public et croissance », partie « Variantes à partir de modèles
+  macroéconomiques », à inscrire au registre des sources), sera indépendante. Tolérance de ± 30 % : la reproduction
+  équation par équation de MAC-001 tient à 5 % près (calcul refait par econometre) ; l'écart restant attendu vient de
+  l'agrégation (4 secteurs, un prix intérieur, retards d'un trimestre), et ± 30 % détecte une erreur de structure
+  (par exemple un multiplicateur composite de 0,5 au lieu de 0,78) sans rejeter la réduction déclarée. Bloquant à
+  J1-C2 : les leviers du budget de la démo affichent leurs effets sur le PIB et le chômage, qui passent par ces
+  multiplicateurs. Les valeurs de Mésange sont aussi la source de la plupart des paramètres : préalable,
+  verificateur-sources confirme les pages avant le calcul. Doublon de source à résoudre : insee-g2017-04-mesange et
+  mesange-2017 désignent le même document.
