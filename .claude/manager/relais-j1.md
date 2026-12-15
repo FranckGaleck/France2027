@@ -29,6 +29,14 @@ Besoins entre agents à créer en tâches. Cocher en supprimant la ligne une foi
 - narrative-designer : textes des biais `benefices_fixes` et `emissions_fixes` (deux faces ; dire que l'effet sur les émissions n'est pas calculé) ; bandeau de D2 (R-P3) ; fragments de K1 symétriques (R-P4 : déclenchement par la seule prime, aucune mesure désignée, décrue rapportée comme la montée).
 - game-designer-equilibrage : robots, vérifier que « déficit » ne domine pas sur 12 mois ; si oui, corriger par l'information, les objectifs ou le seuil de K1, jamais par les β.
 
+### Suites de J1-C1-M3 (2026-12-16) — MAC-001 et TRA-001 `validee`
+- dev-moteur C1-4 : à lancer. Liste de M3 (ordre des calculs, `A` hors état, κ dans `Donnees`, `EtatMacro`, `EurosParTete`, `AUT` sur `EBE_{t−1}`, EBE par τ^cot + CICE_t et flux D.39, écarts de calage en données, tests du point 10, barèmes sous FIS-006 fusionnables seulement si FIS-006 `validee`, sinon c^TRA ≡ 0, seuils lus dans les paramètres).
+- data-engineer P3 (avant ou pendant C1-4) : valeurs t0−1 (salaire moyen, chômage, emploi public, population active, EBE), t0 des nouveaux champs (achats et investissement publics en volume, EBE S11+S12+S14A), période des flux dans `unites`, écarts E^cons, E^inv, E^EBE, δ^cal (τ^pub = D121/D11, 30,08 %), w^pub_0 et b^pub, μ_G sur base achats (≈ 0,242), normalisation exacte m_k, table des tranches 2012, contrôle I4 en t0 dans `make data-check`.
+- eco-fiscalite : exposer T^D2_t et S^D3_t séparément dans FIN-001.
+- neutralite et eco-fiscalite (avis, lot hebdomadaire) : choix w^pub_0 = rémunération par tête (effet comptable d'un emploi public × 1,51 par rapport au salaire brut ; écart de calage des APU de +31 à −1,3 Md€).
+- verificateur-sources : paragraphe et page du SEC 2010 sur la production non marchande évaluée au coût.
+- econometre : grille de sensibilité CICE recentrée sur 0,9 ; tolérance du contrôle de masse ; `fix(params)` des seuils dans la PR de C1-4 ; inscrire l'ensemble `jeu.conseillers.*` dans params.json (absent).
+
 ### Suites de J1-B4b (2026-12-16) — boucle jouable v0 intégrée
 - Décisions du manager :
   1. Repli de l'atelier sur le barème de l'IR (tranche de test, biais `sommet_ir` affiché, `provisoire: true`) **admis pour la démo interne v0 seulement**. Interdit dans tout paquet public : il disparaît quand le moteur expose `leviers` (C1-4, levier IR global FIS-007). devops : contrôle qui refuse le repli dans une construction publique.
