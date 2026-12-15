@@ -17,6 +17,12 @@
   cas d'écart : une seule machine sert les événements et les décrets (les « cartes », section 19 `cartes`), la
   commande est `ChoisirOption { carte, occurrence, option }`, chaque carte porte `categorie` et `statu_quo`, les
   capacités sont déclarées dans `regles.yaml`.
+- **Mise à jour J1-EV3 (2026-12-15)** : arbitrages du directeur de jeu (J1-DJ5, annexe `j1-perimetre-demo.md` §13) et
+  demandes de `narrative-designer` (J1-N10). Ajouts : fait `levier.expose` (§4.2) ; **faits datés** relus au mois de
+  leur déclenchement pour une carte reportée (§6.1) ; option `exige_perimetre` et jusqu'à 6 options dans le fichier
+  (§3) ; capacités `regle.revision_hypothese`, `publication.solde_annuel` et champ `capacites_demo_interne` (§4.3) ;
+  sources nouvelles (§5) ; catégorie `crise` et occasion `crise.<id>.corps` (§11.4) ; **un catalogue par carte**
+  (§11.4) ; **voix G6** à l'entrée en vigueur d'une mesure, sans choix ni effet (§17) ; besoins B16 à B23 (§13).
 
 ## 1. Objet et règles
 
@@ -76,7 +82,7 @@ Un fichier par événement, `content/evenements/<ensemble>/<id>_<nom>.yaml`, val
 | `issues` | `cle_tirage`, `liste` d'issues avec leur probabilité (paramètre ou `complement`) | Issue tirée au déclenchement ; les options filtrent par `si_issue` (§8.2) |
 | `contexte` | Liste `{nom, type, source, genre_entite?, valeurs?, cle_tirage?}` | Grandeurs copiées dans l'instance au déclenchement (§5) ; servent aux textes et aux options |
 | `textes` | `titre`, `corps.occasion`, `corps.variables`, `emplacements`, `simplification_de_jeu?` | Clés et occasions seulement (§11.4) |
-| `options` | 1 à 4 options | §7 |
+| `options` | 1 à 4 options disponibles à la fois ; jusqu'à 6 dans le fichier quand des variantes s'excluent par `disponible_si` (E10, variantes b et a) | §7 |
 | `ordre_options` | `fixe` ou `parite_graine` | §7.5 |
 | `symetrie` | `type`, `miroir?`, `justification` | Règle 3 |
 | `emprunt_au_genre` | Phrase | Référence Paradox, Democracy 4 ou Suzerain |
@@ -91,6 +97,7 @@ Une option :
 | `cle_ordre` | Clé ASCII pour `parite_graine` |
 | `si_issue` | Issues pour lesquelles l'option existe |
 | `disponible_si` | Condition (§4) : l'option est **absente**, pas grisée, si elle est fausse (pas de faux choix) |
+| `exige_perimetre` | Capacité, déclarée `facultatif` par la carte, sans laquelle l'option est absente de la partie (J1-EV3 : révision de l'hypothèse en E12) |
 | `cout` | `{}`, `{capital_politique: <param>}`, `{capital_politique: {fonction, plafond}}`, `{ordinaire: true}` |
 | `repli` | Option de repli (§7.3) |
 | `effets` | Liste ordonnée d'effets du vocabulaire fermé (§7.4) |
@@ -141,6 +148,14 @@ un objet par mesure, texte, publication ou décret qui le rend vrai). Les combin
 | `evenement.survenu`, `evenement.option_choisie` | `evenement`, `option` | Historique des événements de la partie | Section `evenements` |
 | `decret.ouvert` | `decret` | Le décret existe dans le périmètre de la partie | `reglages` (périmètre) |
 | `noeud.debloque` | `noeud` | Nœud débloqué | `arbres` |
+| `levier.expose` | `levier` | Le levier est exposé dans le périmètre de la partie (champ `expose` de `params/jeu/perimetre/leviers.yaml`). Statique, lu à la création, comme une capacité ; sert aux variantes d'options (E10) | périmètre (J1-EV3) |
+
+**Faits datés** (J1-EV3). `calendrier.mois_resultats`, `calendrier.premiere_publication` et `publication.hors_bande` sont
+vrais au mois d'une publication seulement. Pour une carte **reportée** (§6.1, point 3a), ils sont relus **au mois de
+son déclenchement** : la publication qui l'a déclenchée reste la sienne. Les autres faits (état de la ministre,
+textes, marqueurs, calendrier par indice) sont relus au mois courant. Sans cette règle, une carte de conjoncture
+reportée tomberait toujours, puisque le mois suivant n'est pas un mois de résultats : E7, E8 et E10 ne pourraient
+jamais glisser vers février, mars ou mai, les mois creux de la friction 3.
 
 **Ce que le vocabulaire ne contient pas, et ne contiendra pas sans revue de `neutralite`** : la famille du
 joueur, la voie, l'arbre d'origine d'un instrument, le sens d'une mesure ou d'un levier, le monde caché, toute
@@ -158,7 +173,14 @@ famille. Une carte dont une exigence n'est pas déclarée n'existe pas dans la p
 `affichage.rejet_prevu` (R montrable : réserve P1-d de POL-001 levée ; exigée par e4, revue J1-N8, EV1),
 `ralliement.positions_groupes`, `parlement.amendement`, `decret.d1`, `decret.d2`, `noeud.c7`,
 `carte.emploi_par_territoire`, `publication.recettes_publiques`, `publication.prime_de_risque`,
-`prevision.risque_k1`, `atelier.retrait`.
+`prevision.risque_k1`, `atelier.retrait`, et depuis J1-EV3 `regle.revision_hypothese` (révision de l'hypothèse en
+mars au prix du mois, si la fiche `JEU-` de l'hypothèse la définit) et `publication.solde_annuel` (solde public de
+l'année close et sa bande, E11).
+
+**Démo interne** (J1-DJ5, §13.2, point 2). `regles.yaml` porte aussi `capacites_demo_interne` : capacités **ajoutées**
+pour le seul paquet de la démo interne (aujourd'hui `affichage.rejet_prevu` et `fiche.jeu_mobilisation_scenarisee`,
+pour E4 scénarisée avec la mention « réserve P1 »). Le constructeur (`data-engineer`) produit deux paquets ; le
+paquet public n'en contient jamais aucune tant que ni K3 ni la levée de P1-d ne sont acquises au 15 février 2027.
 
 Une capacité `facultatif` absente retire seulement les options, contextes ou branches qui en dépendent.
 
@@ -178,17 +200,23 @@ schéma) ; chacune est une lecture publique. Les principales :
 
 | Source | Valeur |
 | --- | --- |
-| `prevision.solde_public.mediane`, `.bande` | Solde public prévu de l'année, base de référence (conseillers) |
+| `prevision.solde_public.mediane`, `.bande_basse`, `.bande_haute` | Solde public prévu de l'année, base de référence (conseillers) ; bornes en deux valeurs (J1-EV3, demande de `narrative-designer`) |
 | `scenario.trajectoire_solde`, `ecart.trajectoire_solde` | Trajectoire de référence du scénario, et l'écart |
-| `publication.valeur`, `.bande`, `.ecart`, `.sens`, `.indicateur`, `.territoire`, `.composante_principale` | Publication hors bande, bande affichée avant, écart au bord, sens, territoire le plus écarté (écart normalisé en valeur absolue, design §17.4), composante de la cascade qui pèse le plus en valeur absolue |
+| `publication.valeur`, `.bande_basse`, `.bande_haute`, `.ecart`, `.sens`, `.indicateur`, `.territoire`, `.composante_principale` | Publication hors bande, bande affichée avant, écart au bord, sens, territoire le plus écarté (écart normalisé en valeur absolue, design §17.4), composante de la cascade qui pèse le plus en valeur absolue |
 | `mesure.leviers`, `.rejet_prevu_points`, `.segments_au_dessus_de_la_moyenne`, `.mois_entree_en_vigueur` | La mesure en cause ; R converti comme dans le bandeau ; segments dont la perte perçue moyenne dépasse R (règle sans paramètre : « ceux qui perdent plus que la moyenne ») |
 | `mesure.leviers_biais_affiche` | Leviers de la mesure exposés avec un biais affiché (`demo.levier.biais_affiche`, condition R1) : la carte d'E4 montre la ligne du biais, comme le bandeau du dépôt (revue J1-N8, EV4) |
 | `seuil.mobilisation_points` | `jeu.evenements.mobilisation.seuil_rejet_prevu` converti dans l'échelle de la mesure (texte ou décret) |
 | `k3.base`, `k3.forme`, `k3.mesure_principale` | Base qui appelle, forme liée à la base, mesure en vigueur dont l'impulsion publique sur la base est la plus forte |
 | `ministre.*`, `hypothese.*` | État public de la règle §17.6 ; successeur tiré dans la réserve commune |
+| `groupe.famille` | Famille du groupe tiré par `groupe.le_plus_distant` (attribut fixe du groupe, `content/partis.yaml` et bloc `divers`) ; jamais la famille du joueur ; sert aux seuls fragments (E6, J1-EV3) |
 | `groupe.le_plus_distant`, `concession.*` | Groupe rallié le plus distant du texte ; égalité : tirage indexé uniforme parmi les groupes à égalité, triés par id ASCII (clé `e6/groupe`, revue J1-N8, EV8) ; levier et valeurs (POL-003) |
 | `origine.<nom>` | Valeur `<nom>` du contexte de l'instance d'origine d'une suite, copiée sans nouveau tirage (A5, point 6) : `e2b` et `e2c` reprennent `origine.sujet` |
-| `decret.id`, `decret.mois`, `negociation.parties`, `negociation.options` | Décret visé et parties déclarées avec lui |
+| `decret.id`, `decret.mois`, `decret.levier` | Décret visé, son mois, le levier qu'il règle |
+| `negociation.partie_a`, `.partie_b`, `.demande_a`, `.demande_b` | Parties déclarées avec le décret, dans l'ordre de déclaration (pas un camp), et leurs demandes (énumération fermée, sourcée) ; une entrée par partie (J1-EV3, demande de `narrative-designer`) |
+| `annee.solde_public.valeur`, `.bande_basse`, `.bande_haute`, `.position`, `.composante_principale`, `.trajectoire`, `.ecart_trajectoire` | Solde public de l'année close, à partir des quatre trimestres publiés ; bande des conseillers pour l'année, affichée avant la publication du 4e trimestre ; position (au-dessus, dans, au-dessous) ; composante principale de la cascade publique ; trajectoire de référence et écart (E11) |
+| `hypothese.chance_depot`, `.recommandation`, `.mois_resolution` | Chance de réussite selon les conseillers au dépôt (1 − q) ; recommandation `suivie`, `ecartee` ou `sans_objet` (personne en poste qui n'a pas recommandé) ; mois de résolution (E12) |
+| `publication.croissance.derniere_position` | Position de la dernière croissance trimestrielle publiée par rapport à la bande affichée avant sa publication (E12) |
+| `perimetre.prevision_risque_k1` | `presentes` si la capacité `prevision.risque_k1` est déclarée, `absentes` sinon ; immédiate (E8) |
 | `tirage.enumeration`, `tirage.issue` | Valeur tirée uniformément dans `valeurs`, ou issue tirée (§10) |
 | `prevision.k1_conseillers` | Nombre de membres qui prévoient une tension sur la dette (fiche `FIN-` de K1) |
 
@@ -211,8 +239,8 @@ Nouvelle étape de `pas_mensuel` (A4a, point 8), après l'opinion et les ressour
    de `contexte_prevision`. Elle ne lit jamais les sections 7 (`monde_cache`) et 10 (`economie`). Point de revue
    unique, comme A4a, point 4.
 3. **Candidats**, dans cet ordre de constitution (l'ordre d'affichage vient au point 4) :
-   - a. les **reportés** du mois précédent dont la condition tient encore (relue sur `vue` ; **pas de nouveau
-     tirage**) ; les autres tombent ;
+   - a. les **reportés** du mois précédent dont la condition tient encore (relue sur `vue`, les **faits datés** au
+     mois du déclenchement, §4.2 ; **pas de nouveau tirage**) ; les autres tombent ;
    - b. les **suites échues** : délai atteint, ou tirage du mois réussi dans une fenêtre ouverte, et condition de
      la suite vraie ;
    - c. les **déclenchements** : chaque événement présent dans la partie, non bloqué par `occurrences` ni par
@@ -230,8 +258,9 @@ Un reporté passe devant les déclenchements nouveaux : un événement attend au
 
 ### 6.2 Priorités de la démo
 
-`e4, e4_k3, e2, e2b, e2c, e3, e1, e6, e7, e5, e8, e9, e10` (`content/evenements/demo/regles.yaml`). C'est l'ordre
-du cadrage ; les nœuds d'une chaîne prennent le rang de leur racine. Les décrets, crises et pauses de calendrier
+`e4, e4_k3, e2, e2b, e2c, e3, e1, e6, e7, e5, e10, e8, e9, e11, e12` (`content/evenements/demo/regles.yaml`). C'est
+l'ordre du cadrage, avec E10 en priorité 2 (J1-DJ5, §13.2) et les rendez-vous de repli E11 et E12 en dernier ; les
+nœuds d'une chaîne prennent le rang de leur racine. Les décrets, crises et pauses de calendrier
 ne comptent pas dans le plafond.
 
 ### 6.3 Un choix par événement, avant d'avancer
@@ -358,7 +387,7 @@ pas minimal sur un seul paramètre ne suffit plus. Le bandeau d'un texte en pré
 
 Affichage (`dev-interface`) : un panneau « Affaires et engagements en cours », sous le tableau de bord. Chaque
 marqueur y figure avec son libellé, sa date de fin et, s'il y a lieu, ce qui se passe à l'échéance avec son coût.
-Le marqueur `affaire_ouverte` affiche aussi la probabilité mensuelle de nouveaux éléments : le risque est
+Le marqueur `affaire_ouverte` (« Mise en cause en cours ») affiche aussi la probabilité mensuelle d'une nouvelle mise en cause : le risque est
 lisible, comme le reste.
 
 ### 9.2 Engagements
@@ -367,8 +396,9 @@ Un engagement est un marqueur lié à un décret : `{decret, option_engagee, ech
 Au décret, le prix de chaque option de la carte inclut, pour toute option **différente** de l'option engagée, le
 coût de rupture (`jeu.evenements.engagement.cout_rupture`), si la capacité `regle.contrepartie_engagement` est
 présente. Le bandeau du décret le montre : « Rompre l'engagement pris en ⟨mois⟩ : ⟨n⟩ ». Tenir l'engagement ne
-rapporte rien de plus que l'option elle-même. Sans contrepartie validée, l'engagement est mémorisé et cité par les
-fragments du décret, sans coût : sinon s'engager serait toujours dominé.
+rapporte rien de plus que l'option elle-même, sinon la contrepartie. **J1-EV3 (J1-DJ5, §13.1)** : E9 exige désormais
+`regle.contrepartie_engagement` ; sans contrepartie validée avant le 18 janvier 2027, E9 n'existe pas dans la partie
+(pas de version « choix de récit »). Le coût de rupture s'applique donc toujours quand un engagement existe.
 
 ## 10. Tirages
 
@@ -386,6 +416,7 @@ d'affichage visé (k+1).
 | Suite dans une fenêtre | `cle_tirage` de la suite (`e2b`) | 1re uniforme |
 | Issue | `e2c/issue` | 1re uniforme, comparée aux probabilités cumulées dans l'ordre de `liste` |
 | Énumération (sujet) | `e2/sujet` | Entier borné `(x × n) >> 64` sur le 1er mot |
+| Énumération (secteur, J1-EV3) | `e2/secteur` | Idem ; tiré à chaque occurrence d'E2, cité seulement pour le sujet `conflit_interets` |
 | Successeur | `e3/successeur` | Entier borné sur la réserve commune triée par id |
 | Réponse à une contre-proposition | `e6/reponse`, suffixé par le moteur | 1re uniforme |
 
@@ -446,16 +477,34 @@ Le fichier d'événement ne porte aucun texte. Les clés :
 
 | Clé | Contenu | Où |
 | --- | --- | --- |
-| `evenements.<e>.titre` | Titre | `content/i18n/fr/evenements/demo.yaml` |
-| `evenements.<e>.options.<o>` | Libellé de l'option | idem |
-| `evenements.<e>.simplification` | Phrase « simplification de jeu » de « Pourquoi ce chiffre ? » | idem |
-| `evenements.marqueurs.<m>.libelle`, `.echeance` | Panneau des affaires et engagements | idem |
-| `evenements.commun.*` | Mentions communes : « choix de récit », « coûts ordinaires de l'atelier », coût de repli, option absente faute de nœud | idem |
-| occasion `evenement.<e>.corps` | Corps : fragments à conditions sur les `variables` du contexte, tirés par `choisir_fragments` | définitions dans `content/textes/evenements.yaml`, textes dans `content/i18n/fr/textes/evenements.yaml` |
+| `evenements.<e>.titre` | Titre | `content/i18n/<langue>/evenements/<e>.yaml`, clé `titre` |
+| `evenements.<e>.options.<o>` | Libellé de l'option | idem, clé `options.<o>` |
+| `evenements.<e>.simplification` | Phrase « simplification de jeu » de « Pourquoi ce chiffre ? » | idem, clé `simplification` |
+| `evenements.marqueurs.<m>.libelle`, `.echeance` | Panneau des affaires et engagements | `content/i18n/<langue>/evenements/marqueurs.yaml` |
+| `evenements.commun.*` | Mentions communes : « choix de récit », « coûts ordinaires de l'atelier », coût de repli, option absente faute de nœud, rappel d'engagement | `content/i18n/<langue>/evenements/commun.yaml` |
+| occasion `evenement.<e>.corps` | Corps : fragments à conditions sur les `variables` du contexte, tirés par `choisir_fragments` | définitions dans `content/textes/evenements.yaml`, textes dans `content/i18n/<langue>/textes/evenements.yaml` |
+| occasion `crise.<k>.corps` | Corps d'une crise (K1) : même règle, produite par `occasions_texte` depuis la section 20, ou par une carte de catégorie `crise` | `content/textes/crises.yaml`, `content/i18n/<langue>/textes/crises.yaml` |
+| occasion `voix.<regle>` | Les deux voix G6 d'une entrée en vigueur (§17) | `content/textes/` (fichier de `narrative-designer`, J1-N11) |
+
+**Nommage des catalogues : un fichier par carte (tranché en J1-EV3).** La clé `evenements.<e>.titre` vit dans
+`content/i18n/<langue>/evenements/<e>.yaml`, sous la clé `titre` : le chemin du fichier donne les deux premiers
+segments de la clé. C'est la forme qu'a retenue `narrative-designer` (J1-N10), et c'est exactement le point 1.1
+d'ADR 0008 (`evenements/<domaine>.yaml`), le domaine étant l'id de la carte. Les mentions partagées vivent dans
+`commun.yaml` et `marqueurs.yaml` ; une carte de décret ou de crise suit la même règle (`d2.yaml`, `k1.yaml`).
+Raisons : une carte se relit seule (revue de `neutralite` par carte, parité `fr`/`en` par carte), un ajout ne
+touche qu'un fichier, et aucun id de carte ne peut valoir `commun` ni `marqueurs` (motif `^[ek][0-9]`). L'ancienne
+mention « `evenements/demo.yaml` » de ce document et de `demo.md` est remplacée.
 
 Les emplacements d'un message sont ceux de `textes.emplacements`, avec le type déclaré dans `contexte`. Le corps
 passe par les fragments (ADR 0008, point 3.2), donc par `occasions_texte`, qui ne lit que la vue publique : une
 instance affichée produit l'occasion `evenement.<e>.corps` avec ses variables.
+
+**Occasion `crise.k1.corps` (demande de `narrative-designer`).** Le motif du schéma n'acceptait que
+`evenement.<id>.corps`. Tranché : K1 n'est pas un événement à choix de la démo (A5, point 1 : les crises gardent leur
+section 20), et son corps est produit par `occasions_texte` depuis la section des crises, sous le préfixe `crise.`.
+Le schéma accepte désormais `crise.<id>.corps` pour une carte de catégorie `crise` (ajoutée en fin, sans amendement,
+A5 point 1), id en `k`, si la décision de K1 (texte rectificatif, règle d'affectation, attendre) devient une carte
+au J1b. Son contexte (besoin B23) est calculé par le moteur, sur la cascade publique.
 
 ## 12. Aveuglement, neutralité et tests
 
@@ -480,6 +529,8 @@ Tests à écrire (`dev-moteur` pour le moteur, `qa` pour le banc) :
 | Coût affiché = coût payé | Pour chaque option de chaque événement : `prix` à l'affichage = débit du pas |
 | Option toujours possible | Pour chaque événement et chaque issue : une option gratuite ou de repli est disponible, même à capital nul |
 | Rejeu | `rejouer(journal)` = partie ; sauvegarde pendant une carte en attente, rechargement identique |
+| Faits datés (J1-EV3) | Une carte de conjoncture déclenchée en janvier et reportée garde sa publication : elle s'affiche en février si la file le permet, avec le même contexte ; une carte reportée dont un fait d'état est devenu faux tombe |
+| Variantes d'options (J1-EV3) | E10 : avec les deux leviers exposés, les options `investissement_public` et `allegements_cotisations` sont présentes et `preparer_mesure_nationale` absente ; avec un seul, l'inverse ; ordre des deux leviers échangé entre une graine paire et une graine impaire |
 | Tirages | Vecteurs figés pour `Cle::Evenement` ; ajouter un événement ne change aucun tirage existant |
 | Couverture | Chaque événement de la démo peut apparaître (état scripté), chaque option peut être choisie, chaque clé de texte existe en `fr` |
 
@@ -509,11 +560,20 @@ absent, sans JEU-002 » (EV1, condition 3). On publie l'écart, sans rééquilib
 | B13 | R de la mesure **amendée** par un texte en préparation ou déposé, recalculé par POL-001 (médiane des conseillers, état du dépôt), pour la règle « reculer » et son bandeau (revue J1-N8, EV3) | E4, E4 K3 | S, avec B4 |
 | B14 | Source `mesure.leviers_biais_affiche` : leviers de la mesure exposés avec un biais affiché, lus dans le périmètre (revue J1-N8, EV4) | E4, E4 K3 | XS |
 | B15 | Source `origine.<nom>` (A5, point 6) et départage indexé `e6/groupe` (revue J1-N8, EV8) | E2b, E2c, E6 | XS |
+| B16 | **Solde de l'année close** (capacité `publication.solde_annuel`) : solde public de l'année à partir des quatre trimestres publiés ; bande des conseillers pour l'année, rangée au moment de la publication du 4e trimestre (comme le signal `indicateur_hors_bande` de B5) ; position ; composante principale de la cascade publique ; trajectoire de référence de l'année et écart | E11 | S, avec B5 |
+| B17 | Sources de l'hypothèse pour E12 : `hypothese.chance_depot` (1 − q, déjà au bandeau), `.recommandation` (`suivie`, `ecartee`, `sans_objet`), `.mois_resolution` ; `publication.croissance.derniere_position` (signal de B5) | E12 | XS, dans la tâche §17.6 |
+| B18 | **Fait public daté n° 10 `mesure.entree_en_vigueur`** dans `VueJoueur.faits` (ajout en fin de la liste d'A5, point 8, relu par `neutralite`) : `objet` = id stable de la mesure ; valeurs `nature`, `leviers`. Un fait par mesure qui entre en vigueur ce mois (texte, décret signé, retrait) | Voix G6 (§17), carte de fin | XS (`architecte` pour la liste, `dev-moteur`) |
+| B19 | Garder avec chaque mesure, comme R (B4), l'**effet mécanique tel qu'affiché** au dépôt ou sur la carte du décret : sens de l'effet sur le solde (`ameliore`, `degrade`, `inchange`), segment au plus fort gain et segment à la plus forte perte mécaniques (ou aucun) ; jamais un montant dans les voix | Voix G6 | S, avec B4 |
+| B20 | **Occasions des voix** : `occasions_texte` produit `voix.entree_en_vigueur` pour chaque fait B18 du mois, avec le contexte du §17 ; sélection par variation de distance (POL-003, ou demandes déclarées d'un décret) ; égalité par tirage du flux des textes (ADR 0008, point 3.2) ; `occasionsVoix(mois)` (WASM) et `occasions_voix(mois)` (Python) pour reconstruire le fil d'un mois passé après rechargement | Voix G6, fil des voix | S ; cas « mesure » après J1-C3 (positions) |
+| B21 | Petites lectures : fait `levier.expose` dans `vue_evenements` (statique) ; sources `groupe.famille`, `perimetre.prevision_risque_k1`, `decret.levier`, `negociation.partie_a`, `.partie_b`, `.demande_a`, `.demande_b`, bornes séparées `*.bande_basse` et `*.bande_haute` | E1, E6, E7, E8, E9, E10 | XS |
+| B22 | **Faits datés** relus au mois du déclenchement pour une carte reportée (§4.2, §6.1 point 3a) ; chargeur : `exige_perimetre` d'une option (capacité absente → option absente), au plus 4 options disponibles à la fois (contrôlé pour chaque combinaison de capacités et de faits statiques) ; deux paquets, public et interne (`capacites_demo_interne`) | Socle, E10, E12 ; démo interne | XS, dans EV-M1 et EV-D |
+| B23 | **Contexte de `crise.k1.corps`** : `sens` (`hausse` à l'ouverture, `baisse` à la clôture), `prime`, `seuil`, `variation` (prime publiée moins la précédente publiée), `part_dette`, `part_deficit`, `part_instabilite` (contributions des trois termes de la prime de FIN-001 à la variation, par la **cascade publique**, jamais avec les sensibilités du monde caché), `terme_dominant` (plus grande contribution en valeur absolue ; égalité : tirage du flux des textes) | K1 | S, phase D |
 
 ## 14. Schéma et contrôles (`devops`)
 
-Le schéma proposé (`docs/evenements/evenement.schema.json`) valide les deux formes de fichier. Il est vérifié sur
-les quatorze fichiers de la démo. Ce qu'il impose : vocabulaire fermé des faits, des sources, des effets et des
+Le schéma proposé (`docs/evenements/evenement.schema.json`) valide les trois formes de fichier : carte, règles d'un
+ensemble, règle de voix G6 (J1-EV3). Il est vérifié sur les seize fichiers de `content/evenements/demo/` et sur
+`content/evenements/voix/g6_entree_en_vigueur.yaml`. Ce qu'il impose : vocabulaire fermé des faits, des sources, des effets et des
 capacités ; `sens: les_deux` ; valeurs par identifiants `jeu.*` ; option gratuite ou de repli ; délai minimal
 pour un événement répétable ; probabilité et clé pour un tirage ; clés de texte au format d'ADR 0008.
 
@@ -528,10 +588,25 @@ issue, capacités déclarées) :
 6. chaque emplacement et chaque variable du corps sont déclarés dans `contexte` ;
 7. par issue, au moins une option gratuite ou de repli ;
 8. les probabilités d'issues somment à 1 avec le complément ;
-9. quand les catalogues existent : chaque clé a son texte `fr` (ADR 0008, 7.1).
+9. quand les catalogues existent : chaque clé a son texte `fr` (ADR 0008, 7.1), dans le fichier de la carte
+   (`content/i18n/fr/evenements/<id>.yaml`, §11.4) ;
+10. (J1-EV3) le préfixe de l'occasion suit la catégorie : `evenement.<id>.corps` pour `evenement` et `decret`,
+    `crise.<id>.corps` pour `crise` ;
+11. (J1-EV3) `exige_perimetre` d'une option figure dans `entree.facultatif` de la carte ;
+12. (J1-EV3) au plus 4 options disponibles à la fois, pour chaque combinaison des capacités déclarées et des faits
+    statiques (`levier.expose`) ;
+13. (J1-EV3) `capacites_demo_interne` et `capacites` sont disjointes ; l'union passe les contrôles d'A5 ;
+14. (J1-EV3) fichiers de voix (`content/evenements/voix/`) : aucun emplacement numérique (le schéma le refuse),
+    sources de la liste fermée du §17, occasion `voix.<regle>` déclarée dans `content/textes/`.
 
-Un script de vérification équivalent a servi à valider cette livraison et celle de J1-EV2, avec les contrôles
-d'A5 (`statu_quo`, clés uniques, `origine.<nom>` seulement dans une suite, capacités) : 0 erreur.
+`devops` (EV-S) : le schéma n'est pas encore dans `schemas/` au 2026-12-15. La version à placer est celle de ce
+dossier, avec les ajouts de J1-EV3 (troisième forme `voix`, catégorie `crise`, `exige_perimetre`, `levier.expose`,
+`capacites_demo_interne`, sources nouvelles). Le constructeur ne lit comme ensemble qu'un dossier qui contient un
+`regles.yaml` : `content/evenements/voix/` n'est pas un ensemble et n'entre pas dans `evenements.json`.
+
+Un script de vérification équivalent a servi à valider cette livraison et celles de J1-EV2 et J1-EV3, avec les
+contrôles d'A5 (`statu_quo`, clés uniques, `origine.<nom>` seulement dans une suite, capacités) et ceux de J1-EV3
+(10, 11, 13 ; aucun nombre ; paramètres existants) : 0 erreur.
 
 ## 15. Coût et découpage en tâches
 
@@ -557,6 +632,17 @@ Socle : **M à L, une fois** (cadrage, §11.2), soit 6 à 8 jours-agent pour `de
 | EV-Q | `qa` | Banc : symétrie, indépendance par famille, couverture des événements et des options | S | EV-M4 |
 | EV-N | `narrative-designer` | Textes des clés et fragments des occasions (`docs/evenements/demo.md`, §7) | M | ADR 0008, tâche 1 |
 
+**Ajouts de J1-EV3, rattachés aux tâches existantes** (aucune tâche nouvelle sur le chemin critique) :
+- EV-M1 (4 au 8 janvier) : B22 (faits datés, `exige_perimetre`, au plus 4 options disponibles, deux paquets) et le
+  fait statique `levier.expose` de B21 ;
+- EV-M3 : rien de nouveau (toutes les options ajoutées sont gratuites) ; si la contrepartie d'E9 est validée, le
+  coût de rupture entre dans le prix du décret comme prévu ;
+- EV-M4 : B16 et `publication.croissance.derniere_position` (avec B5), B19 (avec B4), sources de B21 ;
+- tâche §17.6 : B17 ; EV-M6 : `groupe.famille` ; EV-M7 : sources de négociation d'E9 et `decret.levier` ;
+- J1-I18N-3 et EV-M1 : B18 (fait n° 10) ; B20 (voix) après J1-C3 pour le cas « mesure » ;
+- phase D (K1) : B23 ;
+- EV-D (`data-engineer`) : paquet public et paquet interne ; `content/evenements/voix/` hors de `evenements.json`.
+
 ### 15.2 Ordre et coupe-circuit
 
 Le chemin critique : EV-A → EV-D → EV-M1 → EV-M3 → EV-I. Pour tenir le **18 janvier 2027**, EV-A et EV-S doivent
@@ -581,3 +667,89 @@ fait avec EV-D, après la décision de `game-designer-equilibrage` sur les valeu
    (`EVENEMENT_EN_ATTENTE`) ; aucun report d'un choix, aucun choix par défaut.
 4. **Suspendre par décret ?** Le retrait passe par un texte (place, calendrier). `institutions-fr` dit si une
    suspension d'application peut passer par décret ou par un texte court.
+5. **Voix G6 : servies avec les fragments ou avec le paquet ?** Proposition (§17) : avec les fragments, hors
+   empreinte, puisqu'elles ne changent aucun état. À confirmer par `architecte` (ADR 0008, point 3.2).
+6. **Type `points_signe`** demandé par `narrative-designer` pour K1 (`variation`, `part_*`). Une valeur `points`
+   porte déjà son signe ; seul l'affichage d'un « + » explicite manque. À trancher par `architecte` (ADR 0008,
+   point 3.3) ; à défaut, `narrative-designer` écrit la valeur absolue avec un `select` sur `sens`.
+
+## 17. Voix G6 à l'entrée en vigueur d'une mesure (J1-EV3)
+
+**Décision du directeur de jeu** (J1-DJ5, §13.2, point 5) : à l'entrée en vigueur d'une mesure, deux réactions de
+personnages partisans, une qui grince et une qui s'en félicite, choisies par la même règle pour tous ; elles lisent
+seulement ce qui est déjà affiché, jamais le rejet prévu, ne portent aucun nombre et vont dans « Ce qui a changé »
+et au journal, pas dans le plafond d'un événement à choix par mois. Structure :
+`content/evenements/voix/g6_entree_en_vigueur.yaml` (définition `voix` du schéma).
+
+### 17.1 Ce que ce n'est pas
+
+Une voix n'est pas une carte : ni pause, ni choix, ni prix, ni effet, ni place dans le plafond. Elle ne change aucun
+état. Elle n'entre donc pas dans `evenements.json` ni dans l'empreinte du paquet ; elle est servie avec les fragments
+(ADR 0008, point 3.2 : un texte corrigé n'invalide aucune sauvegarde), par `occasions_texte`, lecture publique.
+
+### 17.2 Déclencheur
+
+Le fait public daté `mesure.entree_en_vigueur` (besoin B18) : un par mesure qui entre en vigueur ce mois, qu'il
+s'agisse d'un texte de loi (budgétaire, de juillet, ordinaire, rectificatif), d'un décret signé ou d'un retrait. Une
+paire de voix par mesure ; jamais de pause.
+
+### 17.3 Qui parle : la règle de répartie
+
+| Cas | Condition | Candidats | Position d'un candidat |
+| --- | --- | --- | --- |
+| `decret_negocie` | Décret dont les parties et leurs demandes sont déclarées et sourcées (`content/decrets/`) : D1 (organisations de salariés et d'employeurs), D2 seulement quand `politologue` aura sourcé ses parties | Les parties du décret (mêmes qu'E9) | Sa demande déclarée |
+| `mesure` | Tout le reste | Tous les groupes de l'Assemblée, groupe du joueur et bloc `divers` compris | Sa position POL-003 (phase C) |
+
+Pour chaque candidat *c*, sur les seuls leviers de la mesure : **δ(c) = d(c, après) − d(c, avant)**, où *d* est la
+distance de POL-003 entre la position et les valeurs des leviers (celle du ralliement), ou l'écart entre la demande
+déclarée et la valeur retenue. La **voix qui s'en félicite** est le candidat de δ minimal ; la **voix qui grince**,
+celui de δ maximal. Égalité : tirage indexé uniforme parmi les candidats à égalité, triés par id (même règle qu'E6,
+revue J1-N8, EV8), sur le flux des textes d'ADR 0008 (clé `(textes, mois, « voix.entree_en_vigueur/<objet> », rang)`,
+rang 0 pour la voix qui s'en félicite, 1 pour l'autre), hors des quatre flux de l'état. **Contraste** : `net` si
+δ minimal < 0 < δ maximal, `faible` sinon (les deux voix parlent alors en registre réservé). Un seul candidat : pas de
+paire.
+
+Symétrie : une hausse et une baisse de même ampleur échangent les rôles entre candidats selon leurs positions, jamais
+selon le sens ; aucun camp n'a un rôle par construction ; aucune table « mesure → camp ».
+
+### 17.4 Ce que les voix lisent, et ce qu'elles ne lisent jamais
+
+| Variable ou emplacement | Source | Type |
+| --- | --- | --- |
+| `cas`, `contraste` | règle du §17.3 | variable |
+| `voix_pour`, `voix_contre` | règle du §17.3 | entité (`parti` ou `institution`) |
+| `leviers`, `nature` | la mesure | entités `levier` ; variable |
+| `sens_solde` | effet mécanique sur le solde **tel qu'affiché** au dépôt (B19) | variable `ameliore`, `degrade`, `inchange` |
+| `gagnants`, `perdants`, `segment_gagnant`, `segment_perdant` | effet mécanique par segment tel qu'affiché (B19) | variable ; entité `segment` |
+
+Jamais : le rejet prévu ou un substitut (part de perdants comme seuil, coût en capital) ; la famille du joueur, la
+voie ; le sens comme condition de qui parle ; le monde caché ; un nombre. Le schéma refuse tout emplacement de type
+`montant`, `taux`, `points`, `entier` ou `duree` dans une voix.
+
+### 17.5 Fil des voix (avec `ux-designer`, J1-UX4)
+
+- Une entrée par fait `mesure.entree_en_vigueur`, dans « Ce qui a changé » du mois où le fait devient public, puis au
+  journal ; ordre des entrées d'un mois : celui de `VueJoueur.faits`.
+- L'entrée cite la mesure (leviers), puis les deux voix, dans l'ordre fixe « s'en félicite », « grince », au même
+  rang visuel ; bulle non modale de 4 s près du nom ou du portrait (G6) ; aucune couleur selon la voix ou le sens (G2) ;
+  texte dans le DOM dès t = 0 (G3).
+- Le fil se recalcule depuis `VueJoueur.faits`, les positions publiques et la graine (`occasionsVoix(mois)`, B20) :
+  une sauvegarde rechargée montre les mêmes voix.
+
+### 17.6 Écriture (`narrative-designer`, J1-N11)
+
+Deux fragments par occasion (rang 1 : la voix qui s'en félicite ; rang 2 : celle qui grince), une ligne chacun, entre
+guillemets et attribués (registre partisan, J1-DJ5 §13.4). « Grève » et « manifestation » seulement comme **appel**
+d'une organisation fictive (« ⟨organisation⟩ appelle à manifester »), jamais comme un fait constaté. Un fragment par
+candidat possible et par rôle, de même longueur ; chaque mot chargé d'un camp a son pendant dans le corpus
+(équilibre global, `neutralite`). Aucun nombre.
+
+### 17.7 Tests (`dev-moteur`, `qa`)
+
+| Test | Propriété |
+| --- | --- |
+| Symétrie | Une mesure et son opposée de même ampleur : mêmes candidats, rôles échangés selon les positions, même contraste |
+| Aveuglement | Les voix ne changent pas quand le monde caché est remplacé, à publications égales ; elles ne lisent pas le rejet prévu (test textuel) |
+| Neutralité de jeu | Aucune voix ne change l'état : empreinte d'état identique avec et sans fragments de voix |
+| Rejeu | Même graine, mêmes faits : mêmes voix, après rechargement compris |
+| Couverture | Chaque candidat peut tenir chaque rôle (état scripté) ; chaque clé a son texte `fr` |
