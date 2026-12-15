@@ -3,7 +3,7 @@
 Besoins entre agents à créer en tâches. Cocher en supprimant la ligne une fois la tâche lancée.
 
 ## Chemin critique C1 (cœur macro) et barème
-- Revues avant `validee` de MAC-001, TRA-001, FIN-001, FIS-002 à 005 : eco-travail (R2) FAIT, neutralite (N9) FAIT ; en cours : econometre (J1-C1-R1), verificateur-sources (VS4), eco-macro (J1-C1-M2, réserves R-M et R-T), eco-fiscalite (J1-C1-FIS6, barèmes a(r) et c(r), bloquant pour C1-4). Puis architecte (champs `etat_depart` figés avec eco-macro et eco-fiscalite, `ExogenesTrimestre`).
+- Revues avant `validee` de MAC-001, TRA-001, FIN-001, FIS-002 à 005 : eco-travail (R2) FAIT, neutralite (N9) FAIT ; FAIT : econometre (J1-C1-R1), verificateur-sources (VS4) ; en cours : econometre (J1-C1-R3, statuts et RDT-IS), eco-macro (J1-C1-M2, réserves R-M et R-T), eco-fiscalite (J1-C1-FIS6, barèmes a(r) et c(r), bloquant pour C1-4). Puis architecte (champs `etat_depart` figés avec eco-macro et eco-fiscalite, `ExogenesTrimestre`).
 - data-engineer C1-3b : μ_k (entrées-sorties), revenus distribués, détention de la dette ; recettes_observees, assiettes_legales, depenses[θ][k], chômage, APUL, retraités, part taux normal ; tranches de salaire (jeu et 2012) ; champs `question_etude` et `localisation_c2` au schéma des fiches ; `B10-biais-sommet-ir.json` dans `data/jeu/`.
 - dev-moteur C1-4 : MAC/TRA/FIN + `pib.croissance_annuelle` (ADR 0010-A1 point 8) ; retirer le repli `avec_parametres_jeu`, constantes v2 et contrôle SHA256SUMS en Rust ; READMEs du moteur.
 - econometre C1-5 (CICE) ; C-B10-b (calage foyers par tranche) avec data-scientist en phase C, avant le 15 janvier pour la décision, reconstruction groupée.
@@ -16,6 +16,12 @@ Besoins entre agents à créer en tâches. Cocher en supprimant la ligne une foi
 - Au passage en `validee` : `neutralite: favorable_avec_reserves` dans les `revues` des 7 fiches, renvoyant à la revue.
 - narrative-designer : textes des biais `benefices_fixes` et `emissions_fixes` (deux faces ; dire que l'effet sur les émissions n'est pas calculé) ; bandeau de D2 (R-P3) ; fragments de K1 symétriques (R-P4 : déclenchement par la seule prime, aucune mesure désignée, décrue rapportée comme la montée).
 - game-designer-equilibrage : robots, vérifier que « déficit » ne domine pas sur 12 mois ; si oui, corriger par l'information, les objectifs ou le seuil de K1, jamais par les β.
+
+### Suites de J1-VS4 (verificateur-sources)
+- Fusions de sources, **après** la fin de data-engineer J1-C1-3b (elles touchent le pipeline) et selon l'avis d'econometre (J1-C1-R3) : `mesange-2017` → `insee-g2017-04-mesange` ; `bce-irs-taux-long-terme-fr-de` → `bce-irs-taux-longs-fr-de-2009` ; `repss-financement-placss-2024` → `dss-repss-financement-placss-2024` (garder l'id cité par les fichiers gelés) ; `insee-impots-categorie-2025` dans `insee-comptes-apu-2025` ; `insee-bdf-2017-depenses` + `insee-budget-famille-2017-tf206` en une entrée de page. Ne pas fusionner les deux séries de dette (annuelle et trimestrielle).
+- eco-fiscalite : millésime des seuils d'exonération de la CSG des pensions (seuils de 2026 sous `millesime: 2024`) ; calcul écrit de `part_menages` = 0,66 ; périmètres 41 % (SDES, GES) et 58 % (CGDD, CO2) de l'assiette carbone.
+- data-engineer : écarter les séries départementales « arrêtées » du flux d'emploi ; confirmer le champ de TF206 (« hors Mayotte »).
+- Relevés humains : `docs/sources/releves-humains.md`.
 
 ## Événements (coupe-circuit 18 janvier)
 - EV-S devops : schéma A5, `check_evenements.py`, contrôles textuels (`api::cartes`, `statu_quo` absent de `web/src/`), ids de `base`.
