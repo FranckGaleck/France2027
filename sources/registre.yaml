@@ -1994,13 +1994,26 @@
   url: https://www.service-public.gouv.fr/particuliers/vosdroits/F2971
   type: autre
   licence: Licence Ouverte Etalab 2.0
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14), page lue par l''outil de lecture web (« Vérifié le 01 décembre 2026 », DILA). Taux : salaires 9,2 % (déductible 6,8 %), assiette 98,25 % du brut
-    jusqu''à 192 240 € ; allocations chômage 6,2 % (réduit 3,8 %) ; indemnités journalières 6,2 % ; pensions 0 / 3,8 % / 6,6 % / 8,3 % (déductible 0 / 3,8 / 4,2 / 5,9 %). Seuils de RFR 2024 (taux de
-    2026) pour les pensions, 1 part : exonération jusqu''à 13 048 € ; 2 parts : jusqu''à 20 016 €. Références citées : CSS art. L136-1 à L136-5 et L136-8 ; CGI art. 154 quinquies ; BOI-RSA-BASE-30-30.
-    Source de seconde main (synthèse administrative) : la valeur légale se vérifie sur le CSS (css-art-l136-8).'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : page HTML rechargée et lue directement («
+    Vérifié le 01 décembre 2026 », DILA). Salaires : CSG 9,2 %, dont 6,8 % déductible, CRDS 0,5 %, assiette de 98,25
+    % du brut jusqu'à 192 240 €. Allocations chômage et indemnités journalières : 6,2 % (3,8 % déductible). Pensions
+    de retraite : 0 / 3,8 / 6,6 / 8,3 %, avec une part déductible de 0 / 3,8 / 4,2 / 5,9 %. Seuils de RFR 2024 (avis
+    de 2025) pour les taux de 2026 : 13 048 € pour 1 part, 16 532 € pour 1,5 part, 20 016 € pour 2 parts ; mêmes
+    seuils pour l'exonération des pensions et des allocations chômage. Réserve de millésime pour eco-fiscalite : les
+    seuils lus sont ceux de 2026 (RFR 2024), alors que fiscal.csg.pensions.exoneration.* porte millesime: 2024. Si
+    le millésime désigne l'année d'application, les seuils de 2024 (RFR 2022) diffèrent et restent à relever. Source
+    de seconde main : la valeur légale se lit dans le CSS (css-art-l136-8). — Note d'origine : Proposée par
+    eco-fiscalite (tâche J1-C2a, 2026-12-14), page lue par l'outil de lecture web (« Vérifié le 01 décembre 2026 »,
+    DILA). Taux : salaires 9,2 % (déductible 6,8 %), assiette 98,25 % du brut jusqu'à 192 240 € ; allocations
+    chômage 6,2 % (réduit 3,8 %) ; indemnités journalières 6,2 % ; pensions 0 / 3,8 % / 6,6 % / 8,3 % (déductible 0
+    / 3,8 / 4,2 / 5,9 %). Seuils de RFR 2024 (taux de 2026) pour les pensions, 1 part : exonération jusqu'à 13 048 €
+    ; 2 parts : jusqu'à 20 016 €. Références citées : CSS art. L136-1 à L136-5 et L136-8 ; CGI art. 154 quinquies ;
+    BOI-RSA-BASE-30-30. Source de seconde main (synthèse administrative) : la valeur légale se vérifie sur le CSS
+    (css-art-l136-8).
   auteurs: Direction de l'information légale et administrative
   annee: 2026
 - id: css-art-l136-8
@@ -2010,8 +2023,17 @@
   statut: a_verifier
   verifie_par: null
   verifie_le: null
-  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14). Non ouvert : Légifrance refuse l''accès automatisé ; aucun identifiant LEGIARTI n''est relevé. Relevé à faire par un humain : taux du I (1° activité,
-    2° patrimoine et placements), du II (remplacement) et du III (pensions, seuils de RFR), versions en vigueur au 1er janvier 2024 et au 1er janvier 2026 (modification par l''article 12 de la LFSS pour 2026).'
+  note: >-
+    Non ouvert par verificateur-sources le 2026-12-15 (tâche J1-VS4) : Légifrance refuse l'accès automatisé ; rien
+    n'a été contourné. Statut maintenu à a_verifier. À RELEVER PAR UN HUMAIN sur Légifrance, article L136-8 du CSS,
+    dans les versions en vigueur au 1er janvier 2024 et au 1er janvier 2026, en notant l'identifiant LEGIARTI de
+    chacune : taux du I, 1° (activité, 9,2 % attendu) et 2° (patrimoine et placements, 9,2 % en 2024, 10,6 % en 2026
+    attendu) ; taux du II (remplacement : 6,2 % pour le chômage et les indemnités, 8,3 % pour les pensions) ; taux
+    du III (3,8 %, 6,6 %, seuils de RFR) ; liste du IV (revenus restés à 9,2 % en 2026). — Note d'origine : Proposée
+    par eco-fiscalite (tâche J1-C2a, 2026-12-14). Non ouvert : Légifrance refuse l'accès automatisé ; aucun
+    identifiant LEGIARTI n'est relevé. Relevé à faire par un humain : taux du I (1° activité, 2° patrimoine et
+    placements), du II (remplacement) et du III (pensions, seuils de RFR), versions en vigueur au 1er janvier 2024
+    et au 1er janvier 2026 (modification par l'article 12 de la LFSS pour 2026).
   auteurs: République française
 - id: lfss-2026-art-12
   titre: 'Loi de financement de la sécurité sociale pour 2026, article 12 (CSG sur les revenus du patrimoine et les produits de placement portée de 9,2 % à 10,6 %)'
@@ -2029,13 +2051,24 @@
   url: https://www.impots.gouv.fr/dgfip-statistiques-la-tva-economique-augmente-de-11-en-2024
   type: donnees
   licence: Licence Ouverte Etalab 2.0
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14). PDF (SHA-256 16e34932647e399304450655ea8ba6029166b0fa7be3e8d1f32ffe93ac9eb62a) et classeur (SHA-256
-    454b74964e8c736b74eedd59ad94f3ba5e9eef1b3596c80a5dfe8cdff42bad8f) téléchargés et lus. p. 1, tableau 1 : TVA économique totale 2024 = 209 Md€ ; TVA collectée 938, déductible hors reports 735 Md€.
-    p. 3, tableau 3 « Évolution des bases de TVA par taux » (chiffre d''affaires taxable, brut) : taux normal 20 % 3 988 Md€ (71,4 %) ; 10 % 312 ; 5,5 % 848 ; 2,1 % 126 ; produits pétroliers
-    France continentale 20 % 72 ; importations taux normal 20 % 145 Md€. Taux légaux lisibles dans le tableau 3 : 20 %, 10 %, 5,5 %, 2,1 %.'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : PDF et classeur rechargés depuis la page de la
+    DGFiP, SHA-256 identiques à ceux d'eco-fiscalite. Le premier téléchargement du PDF a été interrompu par une
+    erreur de protocole ; le second, en HTTP/1.1, est complet. P. 1, tableau 1 : TVA économique totale 2024 de 209
+    Md€ (+1,1 %) ; dispositif ordinaire : TVA collectée 938, déductible hors reports 735 Md€. P. 3, tableau 3 (bases
+    par taux, chiffre d'affaires taxable en Md€) : 20 % 3 988 (71,4 %) ; 10 % 312 ; 5,5 % 848 ; 2,1 % 126 ; produits
+    pétroliers France continentale à 20 % 72 ; importations au taux normal à 20 % 145. Taux lisibles : 20 %, 10 %,
+    5,5 %, 2,1 %, et 8,5 % et 2,1 % dans les DOM. Contexte : la DGFiP publie les taux comme libellés de tableau ; la
+    source primaire des taux est le CGI (cgi-art-278). — Note d'origine : Proposée par eco-fiscalite (tâche J1-C2a,
+    2026-12-14). PDF (SHA-256 16e34932647e399304450655ea8ba6029166b0fa7be3e8d1f32ffe93ac9eb62a) et classeur (SHA-256
+    454b74964e8c736b74eedd59ad94f3ba5e9eef1b3596c80a5dfe8cdff42bad8f) téléchargés et lus. p. 1, tableau 1 : TVA
+    économique totale 2024 = 209 Md€ ; TVA collectée 938, déductible hors reports 735 Md€. p. 3, tableau 3 «
+    Évolution des bases de TVA par taux » (chiffre d'affaires taxable, brut) : taux normal 20 % 3 988 Md€ (71,4 %) ;
+    10 % 312 ; 5,5 % 848 ; 2,1 % 126 ; produits pétroliers France continentale 20 % 72 ; importations taux normal 20
+    % 145 Md€. Taux légaux lisibles dans le tableau 3 : 20 %, 10 %, 5,5 %, 2,1 %.
   auteurs: DGFiP
   annee: 2025
 - id: igf-2025-e-067-03-tva
@@ -2094,11 +2127,17 @@
   titre: 'BOFiP, BOI-TVA-LIQ-20 « TVA - Liquidation - Taux normal » (taux de 20 %, CGI art. 278)'
   url: https://bofip.impots.gouv.fr/doctrine/BOI-TVA-LIQ-20
   type: texte_legal
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14) d''après une recherche web : « Il est fixé à 20 % pour la France métropolitaine et la Corse (CGI, art. 278) » (version BOI-TVA-LIQ-20-20140919).
-    Version en vigueur en 2024 et paragraphe à relever par verificateur-sources.'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : page rechargée. L'adresse redirige vers
+    BOI-TVA-LIQ-20-20140919, version publiée le 19/09/2014 et toujours servie, donc applicable en 2024. § 1 : « Il
+    est fixé à 20 % pour la France métropolitaine et la Corse » (CGI, art. 278). Le même document donne 0,833 comme
+    coefficient de passage du TTC au HT à 20 %. Paragraphe à citer : § 1 de BOI-TVA-LIQ-20-20140919. — Note
+    d'origine : Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14) d'après une recherche web : « Il est fixé à 20
+    % pour la France métropolitaine et la Corse (CGI, art. 278) » (version BOI-TVA-LIQ-20-20140919). Version en
+    vigueur en 2024 et paragraphe à relever par verificateur-sources.
   auteurs: DGFiP
 - id: cgi-art-278
   titre: 'Code général des impôts, article 278 (taux normal de la TVA), et articles 278-0 bis et 279 (taux réduits), versions applicables en 2024'
@@ -2107,8 +2146,15 @@
   statut: a_verifier
   verifie_par: null
   verifie_le: null
-  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14). Non ouvert : Légifrance refuse l''accès automatisé. Relevé à faire par un humain : art. 278 (20 %), 279 (10 %), 278-0 bis (5,5 %), versions
-    en vigueur au 1er janvier 2024.'
+  note: >-
+    Non ouvert par verificateur-sources le 2026-12-15 (tâche J1-VS4) : Légifrance refuse l'accès automatisé ; rien
+    n'a été contourné. Le taux de 20 % est confirmé, dans le même contexte, par la doctrine officielle
+    (bofip-boi-tva-liq-20, § 1) et par dgfip-statistiques-37-tva-2024 ; le texte du code reste à relever. Statut
+    maintenu à a_verifier. À RELEVER PAR UN HUMAIN : CGI art. 278 (20 %), art. 279 (10 %), art. 278-0 bis (5,5 %) et
+    art. 281 quater et suivants (2,1 %), versions en vigueur au 1er janvier 2024, avec leurs identifiants LEGIARTI.
+    — Note d'origine : Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14). Non ouvert : Légifrance refuse l'accès
+    automatisé. Relevé à faire par un humain : art. 278 (20 %), 279 (10 %), 278-0 bis (5,5 %), versions en vigueur
+    au 1er janvier 2024.
   auteurs: République française
 - id: directive-2006-112-ce
   titre: 'Directive 2006/112/CE du Conseil du 28 novembre 2006 relative au système commun de TVA, article 97 (taux normal d''au moins 15 %)'
@@ -2117,8 +2163,14 @@
   statut: a_verifier
   verifie_par: null
   verifie_le: null
-  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14) pour la borne basse du levier TVA (taux normal ≥ 15 %). Texte non ouvert ; version consolidée et article à relever par verificateur-sources
-    (et institutions-ue).'
+  note: >-
+    Non ouverte par verificateur-sources le 2026-12-15 (tâche J1-VS4) : EUR-Lex renvoie aux agents une réponse vide
+    (HTTP 202 sans contenu, page de contrôle anti-robot) ; rien n'a été contourné. Statut maintenu à a_verifier. À
+    RELEVER PAR UN HUMAIN sur EUR-Lex, dans la version consolidée en vigueur en 2024 (au-delà des modifications de
+    la directive (UE) 2022/542) : (1) l'article 97, taux normal d'au moins 15 % ; (2) l'article 98 et l'annexe III,
+    taux réduits d'au moins 5 % ; (3) la date de la version consolidée et son identifiant CELEX. — Note d'origine :
+    Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14) pour la borne basse du levier TVA (taux normal ≥ 15 %).
+    Texte non ouvert ; version consolidée et article à relever par verificateur-sources (et institutions-ue).
   auteurs: Conseil de l'Union européenne
   annee: 2006
 - id: dgfip-statistiques-39-is-2024
@@ -2126,14 +2178,26 @@
   url: https://www.impots.gouv.fr/dgfip-statistiques-limpot-sur-le-benefice-2024-des-entreprises
   type: donnees
   licence: Licence Ouverte Etalab 2.0
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14). PDF (SHA-256 8b474509c70e1fc36035380d5adc25bcec54cf9fc535697c79494a6348252859) et classeur (SHA-256
-    9637d62fc2f33c36bad5999025e8b077799ab23d5e6630039d1e0f3c4ab82308) téléchargés et lus ; auteurs Arnal, Catala, Letourneux. p. 2 : taux normal de 25 % depuis 2022 ; taux réduit de 15 % jusqu''à
-    42 500 € de bénéfice (CA < 10 M€, capital détenu à 75 % au moins par des personnes physiques) ; IS brut 2024 = 69 Md€. p. 3 : contribution sociale 3,3 % de l''IS brut après abattement de 763 000 €
-    (hors étude) ; IS net provisoire 2024 = 62,6 Md€ ; base des autres taux réduits (plus-values, brevets) 56 Md€, hors étude. Classeur, feuille « Graphique 2 », colonne 2024 : bénéfice imposable à
-    25 % = 253,53 Md€ ; à 15 % = 30,12 Md€ ; déficits −111,91 Md€ ; taux moyen 24,26 %. Données provisoires (N+9 mois, extrapolées, encadré 1).'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Vérifiée par verificateur-sources le 2026-12-15 (tâche J1-VS4) : PDF et classeur rechargés, SHA-256 identiques à
+    ceux d'eco-fiscalite. P. 1-2 : IS brut 2024 de 69 Md€ ; taux normal de 25 % depuis 2022 ; taux réduit de 15 %
+    jusqu'à 42 500 € de bénéfice pour les entreprises sous un seuil de chiffre d'affaires dont le capital est détenu
+    à 75 % au moins par des personnes physiques. P. 3 : contribution sociale de 3,3 % de l'IS brut après un
+    abattement de 763 000 € ; IS net provisoire 2024 de 62,6 Md€ (données au 30 juin 2025) ; base des autres taux
+    réduits estimée à 56 Md€, hors champ. Classeur, troisième feuille (graphique 2), colonne 2024 : bénéfice
+    imposable à 25 % 253,53 Md€ ; à 15 % 30,12 ; déficits −111,91 ; taux moyen 24,26 %. Données provisoires. — Note
+    d'origine : Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14). PDF (SHA-256
+    8b474509c70e1fc36035380d5adc25bcec54cf9fc535697c79494a6348252859) et classeur (SHA-256
+    9637d62fc2f33c36bad5999025e8b077799ab23d5e6630039d1e0f3c4ab82308) téléchargés et lus ; auteurs Arnal, Catala,
+    Letourneux. p. 2 : taux normal de 25 % depuis 2022 ; taux réduit de 15 % jusqu'à 42 500 € de bénéfice (CA < 10
+    M€, capital détenu à 75 % au moins par des personnes physiques) ; IS brut 2024 = 69 Md€. p. 3 : contribution
+    sociale 3,3 % de l'IS brut après abattement de 763 000 € (hors étude) ; IS net provisoire 2024 = 62,6 Md€ ; base
+    des autres taux réduits (plus-values, brevets) 56 Md€, hors étude. Classeur, feuille « Graphique 2 », colonne
+    2024 : bénéfice imposable à 25 % = 253,53 Md€ ; à 15 % = 30,12 Md€ ; déficits −111,91 Md€ ; taux moyen 24,26 %.
+    Données provisoires (N+9 mois, extrapolées, encadré 1).
   auteurs: DGFiP
   annee: 2025
 - id: cgi-art-219
@@ -2143,8 +2207,18 @@
   statut: a_verifier
   verifie_par: null
   verifie_le: null
-  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14). Non ouvert : Légifrance refuse l''accès automatisé. Relevé à faire par un humain : art. 219, I (25 %) et I-b (15 % jusqu''à 42 500 €),
-    art. 235 ter ZC (3,3 %, abattement de 763 000 €), versions en vigueur pour les exercices 2024 ; contribution exceptionnelle sur les bénéfices des grandes entreprises (LFI 2025) pour la variante 2025.'
+  note: >-
+    Non ouvert par verificateur-sources le 2026-12-15 (tâche J1-VS4) : Légifrance refuse l'accès automatisé ; rien
+    n'a été contourné. Les taux de 25 % et 15 % (jusqu'à 42 500 €), ainsi que la contribution de 3,3 % après un
+    abattement de 763 000 €, sont confirmés par dgfip-statistiques-39-is-2024 (p. 2-3) ; le texte du code reste à
+    relever. Statut maintenu à a_verifier. À RELEVER PAR UN HUMAIN : CGI art. 219, I, premier alinéa (25 %) et I-b
+    (15 %, seuil de 42 500 €, conditions de chiffre d'affaires et de capital) ; art. 235 ter ZC (3,3 %, 763 000 €),
+    versions applicables aux exercices 2024 ; article de la LFI 2025 qui crée la contribution exceptionnelle sur les
+    bénéfices des grandes entreprises (taux, seuils, exercices visés). — Note d'origine : Proposée par eco-fiscalite
+    (tâche J1-C2a, 2026-12-14). Non ouvert : Légifrance refuse l'accès automatisé. Relevé à faire par un humain :
+    art. 219, I (25 %) et I-b (15 % jusqu'à 42 500 €), art. 235 ter ZC (3,3 %, abattement de 763 000 €), versions en
+    vigueur pour les exercices 2024 ; contribution exceptionnelle sur les bénéfices des grandes entreprises (LFI
+    2025) pour la variante 2025.
   auteurs: République française
 - id: directive-ue-2022-2523
   titre: 'Directive (UE) 2022/2523 du Conseil du 14 décembre 2022 visant à assurer un niveau minimum d''imposition mondial pour les groupes (Pilier 2), taux minimum effectif de 15 %'
@@ -2153,19 +2227,36 @@
   statut: a_verifier
   verifie_par: null
   verifie_le: null
-  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14) pour le domaine de validité du levier IS (au-dessous de 15 %, l''impôt complémentaire reprend l''écart pour les groupes d''au moins
-    750 M€ de chiffre d''affaires). Texte non ouvert ; article à relever par verificateur-sources (et eco-europe).'
+  note: >-
+    Non ouverte par verificateur-sources le 2026-12-15 (tâche J1-VS4) : EUR-Lex renvoie aux agents une réponse vide
+    ; l'outil de lecture web n'obtient pas non plus le texte ; rien n'a été contourné. Statut maintenu à a_verifier.
+    À RELEVER PAR UN HUMAIN : (1) l'article qui fixe le taux minimum effectif de 15 % (art. 3, définition, et art.
+    27, calcul de l'impôt complémentaire, à confirmer) ; (2) l'article 2, seuil de 750 M€ de chiffre d'affaires
+    consolidé sur au moins deux des quatre derniers exercices ; (3) la date d'application en France (exercices
+    ouverts à compter du 31 décembre 2023, à confirmer, avec l'article de la LFI 2024 qui la transpose). — Note
+    d'origine : Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14) pour le domaine de validité du levier IS
+    (au-dessous de 15 %, l'impôt complémentaire reprend l'écart pour les groupes d'au moins 750 M€ de chiffre
+    d'affaires). Texte non ouvert ; article à relever par verificateur-sources (et eco-europe).
   auteurs: Conseil de l'Union européenne
   annee: 2022
 - id: insee-dt-2025-18-is
   titre: 'Arnal, Di Nallo, Martin, « La réforme du taux statutaire de l''impôt sur les sociétés », Insee, document de travail n° 2025-18, septembre 2025'
   url: https://www.insee.fr/fr/statistiques/8635773
   type: article
-  statut: a_verifier
-  verifie_par: null
-  verifie_le: null
-  note: 'Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14) comme source de l''épisode proposé IS-2018-2022 et du contrôle de rendement indépendant de l''IS. Seul le résumé a été lu (taux normal de
-    33 1/3 % à 25 % entre 2016 et 2022 ; taux implicite brut des entreprises marchandes de 20,7 % en 2016 à 17,5 % en 2022). Coût budgétaire et tableaux à relever par econometre dans le PDF.'
+  statut: verifiee
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Vérifiée pour le résumé seulement par verificateur-sources le 2026-12-15 (tâche J1-VS4) : page de présentation
+    lue directement, parue le 02/09/2025. Auteurs : Olivier Arnal (DGFiP), Ugo Di Nallo et Jean-Philippe Martin
+    (Insee). Le résumé indique la baisse du taux normal de 33 1/3 % à 25 % entre 2016 et 2022, et un taux implicite
+    brut de 20,7 % en 2016 puis 17,5 % en 2022. Champ : entreprises marchandes, hors secteurs financier et agricole,
+    hors effets des réformes du CICE et de la CET. Le PDF (DT2025-18.pdf) n'a pas été ouvert : aucun coût budgétaire
+    ni tableau n'est vérifié. Toute valeur tirée du PDF demandera une nouvelle vérification. — Note d'origine :
+    Proposée par eco-fiscalite (tâche J1-C2a, 2026-12-14) comme source de l'épisode proposé IS-2018-2022 et du
+    contrôle de rendement indépendant de l'IS. Seul le résumé a été lu (taux normal de 33 1/3 % à 25 % entre 2016 et
+    2022 ; taux implicite brut des entreprises marchandes de 20,7 % en 2016 à 17,5 % en 2022). Coût budgétaire et
+    tableaux à relever par econometre dans le PDF.
   auteurs: Arnal, Di Nallo, Martin
   annee: 2025
 - id: i4ce-point-climat-56-2018
