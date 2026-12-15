@@ -10,7 +10,7 @@
   distribution: fixe
   domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; taux_reduit_pme ≤ taux_normal
     ; domaine de l''effet mécanique [0,15 ; 0,3333] (FIS-004)'
-  statut: a_verifier
+  statut: source
   nature: legal
   millesime: 2024
   sources:
@@ -18,11 +18,14 @@
     page: 'p. 2 : « Depuis 2022, le taux normal d''IS est de 25 % »'
   mecanismes:
   - FIS-004
-  verifie_par: null
-  verifie_le: null
-  note: 'Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-004. Texte légal non ouvert (Légifrance refuse les
-    agents) : CGI art. 219, I (cgi-art-219), à relever par un humain ; la valeur est lue ici sur une source administrative
-    de seconde main.'
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-004. Texte légal non ouvert (Légifrance refuse
+    les agents) : CGI art. 219, I (cgi-art-219), à relever par un humain ; la valeur est lue ici sur une source
+    administrative de seconde main. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par
+    verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Source statistique de la DGFiP ;
+    le texte légal (cgi-art-219) reste à relever par un humain et sera ajouté aux sources dès sa vérification.
 - id: fiscal.is.taux.reduit_pme
   libelle: Taux réduit de l'impôt sur les sociétés des PME
   unite: part
@@ -31,7 +34,7 @@
   haute: 0.15
   distribution: fixe
   domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; taux_reduit_pme ≤ taux_normal'
-  statut: a_verifier
+  statut: source
   nature: legal
   millesime: 2024
   sources:
@@ -40,11 +43,15 @@
       physiques)'
   mecanismes:
   - FIS-004
-  verifie_par: null
-  verifie_le: null
-  note: 'Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-004. Pas un levier au J1 : sert à la contrainte d''ordre
-    et au calcul de la base. Texte légal non ouvert (Légifrance refuse les agents) : CGI art. 219, I-b (cgi-art-219), à relever
-    par un humain ; la valeur est lue ici sur une source administrative de seconde main.'
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-004. Pas un levier au J1 : sert à la contrainte
+    d'ordre et au calcul de la base. Texte légal non ouvert (Légifrance refuse les agents) : CGI art. 219, I-b
+    (cgi-art-219), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main.
+    Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15
+    (J1-VS4), valeur retrouvée à la page citée. Source statistique de la DGFiP ; le texte légal (cgi-art-219) reste
+    à relever par un humain et sera ajouté aux sources dès sa vérification.
 - id: fiscal.is.taux_reduit_pme.plafond_benefice
   libelle: Plafond de bénéfice imposé au taux réduit de l'IS des PME
   unite: euros
@@ -53,7 +60,7 @@
   haute: 42500
   distribution: fixe
   domaine_validite: 'Euros entiers ≥ 0 ; pas : euro (ADR 0003-A1)'
-  statut: a_verifier
+  statut: source
   nature: legal
   millesime: 2024
   sources:
@@ -61,9 +68,13 @@
     page: 'p. 2 : fraction des bénéfices jusqu''à 42 500 €'
   mecanismes:
   - FIS-004
-  verifie_par: null
-  verifie_le: null
-  note: 'Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-004. Pas un levier au J1 : la base au taux réduit
-    (macro.json) est celle de ce plafond ; le modifier demanderait la distribution des bénéfices par entreprise, absente au
-    J1. Texte légal non ouvert (Légifrance refuse les agents) : CGI art. 219, I-b (cgi-art-219), à relever par un humain ;
-    la valeur est lue ici sur une source administrative de seconde main.'
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-004. Pas un levier au J1 : la base au taux
+    réduit (macro.json) est celle de ce plafond ; le modifier demanderait la distribution des bénéfices par
+    entreprise, absente au J1. Texte légal non ouvert (Légifrance refuse les agents) : CGI art. 219, I-b
+    (cgi-art-219), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main.
+    Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15
+    (J1-VS4), valeur retrouvée à la page citée. Source statistique de la DGFiP ; le texte légal (cgi-art-219) reste
+    à relever par un humain et sera ajouté aux sources dès sa vérification.

@@ -334,7 +334,7 @@ parametres:
         an1: Multiplicateur de dépense publique, première année, France
     prix:
       repercussion_taxes_produits: Répercussion des taxes sur les produits (TVA, accises, carbone) dans le prix
-        à la consommation
+        à la consommation (convention comptable de Mésange)
       tension_demande: Effet transitoire de la croissance de l'écart de production sur le prix hors taxes
       vitesse_ajustement: Vitesse trimestrielle d'ajustement du prix hors taxes vers son prix cible (coûts salariaux
         et importés)

@@ -56,7 +56,7 @@
    "haute": 0.479,
    "distribution": "fixe",
    "domaine_validite": "Part dans [0, 1] ; part_apuc + part_asso ≤ 1, le reste va aux APUL",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "monde",
    "sources": [
     {
@@ -67,9 +67,9 @@
    "mecanismes": [
     "FIN-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Réglage (part de comptes). (97 + 4) / 211 = 0,479. Les fractions affectées sont fixées en part de la TVA nette : une variation de taux se répartit dans les mêmes proportions (hypothèse).",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Réglage (part de comptes). (97 + 4) / 211 = 0,479. Les fractions affectées sont fixées en part de la TVA nette : une variation de taux se répartit dans les mêmes proportions (hypothèse). Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Les parts se rapportent au total budgétaire affecté de 211 Md€ (p. 1), pas aux 207,8 Md€ de la comptabilité nationale : cohérent pour une part (verificateur-sources).",
    "fichier": "registre/finances_publiques.yaml"
   },
   {
@@ -81,7 +81,7 @@
    "haute": 0.275,
    "distribution": "fixe",
    "domaine_validite": "Part dans [0, 1] ; part_apuc + part_asso ≤ 1",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "monde",
    "sources": [
     {
@@ -92,9 +92,9 @@
    "mecanismes": [
     "FIN-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Réglage (part de comptes). 58 / 211 = 0,275 ; APUL : 52 / 211 = 0,246 par différence.",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Réglage (part de comptes). 58 / 211 = 0,275 ; APUL : 52 / 211 = 0,246 par différence. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Même dénominateur de 211 Md€ (p. 1).",
    "fichier": "registre/finances_publiques.yaml"
   },
   {
@@ -106,7 +106,7 @@
    "haute": 1,
    "distribution": "fixe",
    "domaine_validite": "Réel ≥ 0 ; pas : 0,001 ; 1 = volume de l'état de départ ; bornes du levier et validité dans FIN-001",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "legal",
    "millesime": 2024,
    "sources": [
@@ -118,9 +118,9 @@
    "mecanismes": [
     "FIN-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Normalisation : la dépense nominale du type est le montant de départ de macro.json × ce facteur × l'indice de prix (FIN-001, section Dépense typée). Montant 2025 de référence : 353,6 Md€. Millésime 2024, celui du paquet (ADR 0003, D1 et D8 ; ADR 0005) : le facteur, neutre à 1, multiplie les montants de départ du paquet ; le passage aux montants de 2027 et la législation de départ relèvent du scénario de macro.json (B3b), pas d'un millésime légal différent (J1-C2b, 2026-12-14). Indexation (A4b, point 22) : aucune, car l'indexation sur les prix est dans l'équation.",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Normalisation : la dépense nominale du type est le montant de départ de macro.json × ce facteur × l'indice de prix (FIN-001, section Dépense typée). Montant 2025 de référence : 353,6 Md€. Millésime 2024, celui du paquet (ADR 0003, D1 et D8 ; ADR 0005) : le facteur, neutre à 1, multiplie les montants de départ du paquet ; le passage aux montants de 2027 et la législation de départ relèvent du scénario de macro.json (B3b), pas d'un millésime légal différent (J1-C2b, 2026-12-14). Indexation (A4b, point 22) : aucune, car l'indexation sur les prix est dans l'équation. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. La valeur 1 est une normalisation (volume de l'état de départ) ; la source porte le montant de référence.",
    "fichier": "registre/finances_publiques.yaml"
   },
   {
@@ -132,7 +132,7 @@
    "haute": 1,
    "distribution": "fixe",
    "domaine_validite": "Réel ≥ 0 ; pas : 0,001 ; 1 = volume de l'état de départ ; bornes du levier et validité dans FIN-001",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "legal",
    "millesime": 2024,
    "sources": [
@@ -144,9 +144,9 @@
    "mecanismes": [
     "FIN-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Normalisation : la dépense nominale du type est le montant de départ de macro.json × ce facteur × l'indice de prix (FIN-001, section Dépense typée). Montant 2025 de référence : 206,1 Md€. Millésime 2024, celui du paquet (ADR 0003, D1 et D8 ; ADR 0005) : le facteur, neutre à 1, multiplie les montants de départ du paquet ; le passage aux montants de 2027 et la législation de départ relèvent du scénario de macro.json (B3b), pas d'un millésime légal différent (J1-C2b, 2026-12-14). Indexation (A4b, point 22) : aucune, car l'indexation sur les prix est dans l'équation.",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Normalisation : la dépense nominale du type est le montant de départ de macro.json × ce facteur × l'indice de prix (FIN-001, section Dépense typée). Montant 2025 de référence : 206,1 Md€. Millésime 2024, celui du paquet (ADR 0003, D1 et D8 ; ADR 0005) : le facteur, neutre à 1, multiplie les montants de départ du paquet ; le passage aux montants de 2027 et la législation de départ relèvent du scénario de macro.json (B3b), pas d'un millésime légal différent (J1-C2b, 2026-12-14). Indexation (A4b, point 22) : aucune, car l'indexation sur les prix est dans l'équation. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. La valeur 1 est une normalisation (volume de l'état de départ) ; la source porte le montant de référence.",
    "fichier": "registre/finances_publiques.yaml"
   },
   {
@@ -158,7 +158,7 @@
    "haute": 1,
    "distribution": "fixe",
    "domaine_validite": "Réel ≥ 0 ; pas : 0,001 ; 1 = volume de l'état de départ ; bornes du levier et validité dans FIN-001",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "legal",
    "millesime": 2024,
    "sources": [
@@ -170,9 +170,9 @@
    "mecanismes": [
     "FIN-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Normalisation : la dépense nominale du type est le montant de départ de macro.json × ce facteur × l'indice de prix (FIN-001, section Dépense typée). Montant 2025 de référence : 137,7 Md€. Millésime 2024, celui du paquet (ADR 0003, D1 et D8 ; ADR 0005) : le facteur, neutre à 1, multiplie les montants de départ du paquet ; le passage aux montants de 2027 et la législation de départ relèvent du scénario de macro.json (B3b), pas d'un millésime légal différent (J1-C2b, 2026-12-14). Indexation (A4b, point 22) : aucune, car l'indexation sur les prix est dans l'équation.",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Normalisation : la dépense nominale du type est le montant de départ de macro.json × ce facteur × l'indice de prix (FIN-001, section Dépense typée). Montant 2025 de référence : 137,7 Md€. Millésime 2024, celui du paquet (ADR 0003, D1 et D8 ; ADR 0005) : le facteur, neutre à 1, multiplie les montants de départ du paquet ; le passage aux montants de 2027 et la législation de départ relèvent du scénario de macro.json (B3b), pas d'un millésime légal différent (J1-C2b, 2026-12-14). Indexation (A4b, point 22) : aucune, car l'indexation sur les prix est dans l'équation. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. La valeur 1 est une normalisation (volume de l'état de départ) ; la source porte le montant de référence.",
    "fichier": "registre/finances_publiques.yaml"
   },
   {
@@ -184,21 +184,25 @@
    "haute": 1,
    "distribution": "fixe",
    "domaine_validite": "Réel ≥ 0 ; pas : 0,001 ; 1 = volume de l'état de départ ; bornes du levier et validité dans FIN-001",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "legal",
    "millesime": 2024,
    "sources": [
     {
      "id": "insee-comptes-apu-2025",
-     "page": "t_3201_fr.xlsx, APU (S13), colonne 2025 : D62 580,9 Md€, dont fonctions 10.2 et 10.3 = 374,7 + 41,1 (insee-depenses-fonction-2025, t_3301)"
+     "page": "t_3201_fr.xlsx, APU (S13), colonne 2025 : D62 580,9 Md€"
+    },
+    {
+     "id": "insee-depenses-fonction-2025",
+     "page": "t_3301_fr.xlsx, lignes D62, colonne 2025 : GF1002 Vieillesse 374,7 + GF1003 Survivants 41,1 Md€"
     }
    ],
    "mecanismes": [
     "FIN-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Normalisation : la dépense nominale du type est le montant de départ de macro.json × ce facteur × l'indice de prix (FIN-001, section Dépense typée). Montant 2025 de référence : 415,9 Md€. Millésime 2024, celui du paquet (ADR 0003, D1 et D8 ; ADR 0005) : le facteur, neutre à 1, multiplie les montants de départ du paquet ; le passage aux montants de 2027 et la législation de départ relèvent du scénario de macro.json (B3b), pas d'un millésime légal différent (J1-C2b, 2026-12-14). Indexation (A4b, point 22) : aucune, car l'indexation sur les prix est dans l'équation.",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Normalisation : la dépense nominale du type est le montant de départ de macro.json × ce facteur × l'indice de prix (FIN-001, section Dépense typée). Montant 2025 de référence : 415,9 Md€. Millésime 2024, celui du paquet (ADR 0003, D1 et D8 ; ADR 0005) : le facteur, neutre à 1, multiplie les montants de départ du paquet ; le passage aux montants de 2027 et la législation de départ relèvent du scénario de macro.json (B3b), pas d'un millésime légal différent (J1-C2b, 2026-12-14). Indexation (A4b, point 22) : aucune, car l'indexation sur les prix est dans l'équation. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. La valeur 1 est une normalisation (volume de l'état de départ) ; la source porte le montant de référence.",
    "fichier": "registre/finances_publiques.yaml"
   },
   {
@@ -210,7 +214,7 @@
    "haute": 1,
    "distribution": "fixe",
    "domaine_validite": "Réel ≥ 0 ; pas : 0,001 ; 1 = volume de l'état de départ ; bornes du levier et validité dans FIN-001",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "legal",
    "millesime": 2024,
    "sources": [
@@ -222,9 +226,9 @@
    "mecanismes": [
     "FIN-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Normalisation : la dépense nominale du type est le montant de départ de macro.json × ce facteur × l'indice de prix (FIN-001, section Dépense typée). Montant 2025 de référence : 370,0 Md€. Millésime 2024, celui du paquet (ADR 0003, D1 et D8 ; ADR 0005) : le facteur, neutre à 1, multiplie les montants de départ du paquet ; le passage aux montants de 2027 et la législation de départ relèvent du scénario de macro.json (B3b), pas d'un millésime légal différent (J1-C2b, 2026-12-14). Indexation (A4b, point 22) : aucune, car l'indexation sur les prix est dans l'équation.",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Normalisation : la dépense nominale du type est le montant de départ de macro.json × ce facteur × l'indice de prix (FIN-001, section Dépense typée). Montant 2025 de référence : 370,0 Md€. Millésime 2024, celui du paquet (ADR 0003, D1 et D8 ; ADR 0005) : le facteur, neutre à 1, multiplie les montants de départ du paquet ; le passage aux montants de 2027 et la législation de départ relèvent du scénario de macro.json (B3b), pas d'un millésime légal différent (J1-C2b, 2026-12-14). Indexation (A4b, point 22) : aucune, car l'indexation sur les prix est dans l'équation. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. La valeur 1 est une normalisation (volume de l'état de départ) ; la source porte le montant de référence.",
    "fichier": "registre/finances_publiques.yaml"
   },
   {
@@ -236,21 +240,25 @@
    "haute": 1,
    "distribution": "fixe",
    "domaine_validite": "Réel ≥ 0 ; pas : 0,001 ; 1 = volume de l'état de départ ; bornes du levier et validité dans FIN-001",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "legal",
    "millesime": 2024,
    "sources": [
     {
      "id": "insee-comptes-apu-2025",
      "page": "t_3201_fr.xlsx, APU (S13), colonne 2025 : D62 580,9 − pensions 415,9 Md€"
+    },
+    {
+     "id": "insee-depenses-fonction-2025",
+     "page": "t_3301_fr.xlsx, lignes D62, colonne 2025 : GF1002 374,7 et GF1003 41,1 Md€ (pensions retranchées)"
     }
    ],
    "mecanismes": [
     "FIN-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Normalisation : la dépense nominale du type est le montant de départ de macro.json × ce facteur × l'indice de prix (FIN-001, section Dépense typée). Montant 2025 de référence : 165,0 Md€. Millésime 2024, celui du paquet (ADR 0003, D1 et D8 ; ADR 0005) : le facteur, neutre à 1, multiplie les montants de départ du paquet ; le passage aux montants de 2027 et la législation de départ relèvent du scénario de macro.json (B3b), pas d'un millésime légal différent (J1-C2b, 2026-12-14). Indexation (A4b, point 22) : aucune, car l'indexation sur les prix est dans l'équation.",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Normalisation : la dépense nominale du type est le montant de départ de macro.json × ce facteur × l'indice de prix (FIN-001, section Dépense typée). Montant 2025 de référence : 165,0 Md€. Millésime 2024, celui du paquet (ADR 0003, D1 et D8 ; ADR 0005) : le facteur, neutre à 1, multiplie les montants de départ du paquet ; le passage aux montants de 2027 et la législation de départ relèvent du scénario de macro.json (B3b), pas d'un millésime légal différent (J1-C2b, 2026-12-14). Indexation (A4b, point 22) : aucune, car l'indexation sur les prix est dans l'équation. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. La valeur 1 est une normalisation (volume de l'état de départ) ; la source porte le montant de référence.",
    "fichier": "registre/finances_publiques.yaml"
   },
   {
@@ -287,7 +295,7 @@
    "haute": 0.06,
    "distribution": "triangulaire",
    "domaine_validite": "Dette entre 60 % et 150 % du PIB, hors crise de liquidité ; 0,03 = 3 points de base par point de PIB de dette",
-   "statut": "a_verifier",
+   "statut": "hypothese_de_jeu",
    "nature": "monde",
    "sources": [
     {
@@ -298,9 +306,9 @@
    "mecanismes": [
     "FIN-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Paramètre de P (étudiable). Fourchette de la spécification 02-elasticites-et-sources (1 à 6 points de base, ligne « Sensibilité de l'écart de taux à la dette »), centrale à 3. Élasticité estimée sur les taux à 10 ans de 31 pays (1980-2008), appliquée à l'écart France-Allemagne avec un facteur de transposition de 1 : hypothèse de jeu, explicite dans FIN-001.",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Paramètre de P (étudiable). Fourchette de la spécification 02-elasticites-et-sources (1 à 6 points de base, ligne « Sensibilité de l'écart de taux à la dette »), centrale à 3. Élasticité estimée sur les taux à 10 ans de 31 pays (1980-2008), appliquée à l'écart France-Allemagne avec un facteur de transposition de 1 : hypothèse de jeu, explicite dans FIN-001. Statut hypothese_de_jeu le 2026-12-15 (econometre, J1-C1-R3) : centrale de 3 points de base dans la fourchette publiée (p. 16 : 3 à 5 ; p. 17 : 2 à 4 par cohérence avec l'élasticité au déficit, 3 à 4 en simulation ; source vérifiée) ; bornes 1 et 6 de la spécification 02, non lues dans la source ; la source estime le niveau des taux nominaux ou réels à 10 ans d'un panel de 31 pays avancés et émergents, pas l'écart avec l'Allemagne : le facteur de transposition de 1 est une hypothèse (verificateur-sources, J1-VS4).",
    "fichier": "registre/finances_publiques.yaml"
   },
   {
@@ -343,9 +351,9 @@
    "mecanismes": [
     "FIN-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Paramètre de P (étudiable). Haute : estimation directe (17 pb). Basse : 0, lecture où le déficit n'agit que par la dette, déjà comptée par fin.prime.sensibilite_dette. Centrale à 5 : choix de jeu pour limiter le double compte. Facteur de transposition de 1 (hypothèse).",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Paramètre de P (étudiable). Haute : estimation directe (17 pb). Basse : 0, lecture où le déficit n'agit que par la dette, déjà comptée par fin.prime.sensibilite_dette. Centrale à 5 : choix de jeu pour limiter le double compte. Facteur de transposition de 1 (hypothèse). Sources vérifiées le 2026-12-15 (J1-VS4). Règle conditionnelle de la revue J1-C1-R1 (§ 3) : la vérification n'établit pas que le coefficient du déficit (p. 13, tableau 2, colonne 1, dette initiale en contrôle) et l'élasticité à la dette retenue pour fin.prime.sensibilite_dette (p. 16-17) viennent d'une même spécification ; le mode reste 0,05. Les +14 et +6 points de base de la p. 17 (et non p. 7) portent sur le niveau des taux quand le déficit initial dépasse 2 % du PIB et la dette initiale 60 % : ils n'entrent pas dans la pente (econometre, J1-C1-R3).",
    "fichier": "registre/finances_publiques.yaml"
   },
   {
@@ -1169,7 +1177,7 @@
    ],
    "verifie_par": null,
    "verifie_le": null,
-   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Valeur déduite de deux lignes du tableau ; la règle « un quart de part = moitié de la majoration » est à vérifier sur le CSS. Texte légal non ouvert (Légifrance refuse les agents) : CSS art. L136-8, III (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main.",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Valeur déduite de deux lignes du tableau ; la règle « un quart de part = moitié de la majoration » est à vérifier sur le CSS. Texte légal non ouvert (Légifrance refuse les agents) : CSS art. L136-8, III (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main. Reste a_verifier (econometre, J1-C1-R3) : la source est vérifiée, mais la valeur lue est le seuil de RFR 2024 applicable aux taux de 2026 ; avec millesime 2024 lu comme année d'application de la législation de départ (comme les taux de CSG du même fichier), le seuil applicable en 2024 (RFR 2022) diffère et reste à relever (réserve de millésime de verificateur-sources, J1-VS4). eco-fiscalite tranche la lecture du millésime.",
    "fichier": "registre/fiscalite_csg.yaml"
   },
   {
@@ -1195,7 +1203,7 @@
    ],
    "verifie_par": null,
    "verifie_le": null,
-   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Seuil appliqué au RFR de l'année N (ici 2024) pour les pensions versées en N + 2 ; il est apparié au RFR 2024 de la population. Métropole seulement (les seuils outre-mer diffèrent : simplification de FIS-002). Texte légal non ouvert (Légifrance refuse les agents) : CSS art. L136-8, III (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main.",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Seuil appliqué au RFR de l'année N (ici 2024) pour les pensions versées en N + 2 ; il est apparié au RFR 2024 de la population. Métropole seulement (les seuils outre-mer diffèrent : simplification de FIS-002). Texte légal non ouvert (Légifrance refuse les agents) : CSS art. L136-8, III (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main. Reste a_verifier (econometre, J1-C1-R3) : la source est vérifiée, mais la valeur lue est le seuil de RFR 2024 applicable aux taux de 2026 ; avec millesime 2024 lu comme année d'application de la législation de départ (comme les taux de CSG du même fichier), le seuil applicable en 2024 (RFR 2022) diffère et reste à relever (réserve de millésime de verificateur-sources, J1-VS4). eco-fiscalite tranche la lecture du millésime.",
    "fichier": "registre/fiscalite_csg.yaml"
   },
   {
@@ -1207,7 +1215,7 @@
    "haute": 0.092,
    "distribution": "fixe",
    "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; contraintes de FIS-002 (section Domaine de validité)",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "legal",
    "millesime": 2024,
    "sources": [
@@ -1223,9 +1231,9 @@
    "mecanismes": [
     "FIS-002"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Texte légal non ouvert (Légifrance refuse les agents) : CSS art. L136-8, I, 1° (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main.",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Texte légal non ouvert (Légifrance refuse les agents) : CSS art. L136-8, I, 1° (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
    "fichier": "registre/fiscalite_csg.yaml"
   },
   {
@@ -1237,7 +1245,7 @@
    "haute": 0.092,
    "distribution": "fixe",
    "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "legal",
    "millesime": 2024,
    "sources": [
@@ -1249,9 +1257,9 @@
    "mecanismes": [
     "FIS-002"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Millésime 2024 : 9,2 %. Variante 2026 : 10,6 % pour la plupart des revenus (LFSS pour 2026, art. 12 ; lfss-2026-art-12, non ouverte). Texte légal non ouvert (Légifrance refuse les agents) : CSS art. L136-8, I, 2° (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main.",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Millésime 2024 : 9,2 %. Variante 2026 : 10,6 % pour la plupart des revenus (LFSS pour 2026, art. 12 ; lfss-2026-art-12, non ouverte). Texte légal non ouvert (Légifrance refuse les agents) : CSS art. L136-8, I, 2° (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
    "fichier": "registre/fiscalite_csg.yaml"
   },
   {
@@ -1263,7 +1271,7 @@
    "haute": 0.062,
    "distribution": "fixe",
    "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "legal",
    "millesime": 2024,
    "sources": [
@@ -1275,9 +1283,9 @@
    "mecanismes": [
     "FIS-002"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Au J1, les allocations chômage ne sont pas une colonne de la population (déclarées avec les salaires) : ce taux ne sert qu'à l'affichage et au déplacement uniforme du levier « remplacement ». Texte légal non ouvert (Légifrance refuse les agents) : CSS art. L136-8, II (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main.",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Au J1, les allocations chômage ne sont pas une colonne de la population (déclarées avec les salaires) : ce taux ne sert qu'à l'affichage et au déplacement uniforme du levier « remplacement ». Texte légal non ouvert (Légifrance refuse les agents) : CSS art. L136-8, II (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
    "fichier": "registre/fiscalite_csg.yaml"
   },
   {
@@ -1289,7 +1297,7 @@
    "haute": 0.066,
    "distribution": "fixe",
    "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; pension_reduit ≤ pension_median ≤ pension_normal",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "legal",
    "millesime": 2024,
    "sources": [
@@ -1301,9 +1309,9 @@
    "mecanismes": [
     "FIS-002"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Texte légal non ouvert (Légifrance refuse les agents) : CSS art. L136-8, II et III (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main.",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Texte légal non ouvert (Légifrance refuse les agents) : CSS art. L136-8, II et III (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
    "fichier": "registre/fiscalite_csg.yaml"
   },
   {
@@ -1315,7 +1323,7 @@
    "haute": 0.083,
    "distribution": "fixe",
    "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; pension_reduit ≤ pension_median ≤ pension_normal",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "legal",
    "millesime": 2024,
    "sources": [
@@ -1327,9 +1335,9 @@
    "mecanismes": [
     "FIS-002"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Texte légal non ouvert (Légifrance refuse les agents) : CSS art. L136-8, II et III (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main.",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Texte légal non ouvert (Légifrance refuse les agents) : CSS art. L136-8, II et III (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
    "fichier": "registre/fiscalite_csg.yaml"
   },
   {
@@ -1341,7 +1349,7 @@
    "haute": 0.038,
    "distribution": "fixe",
    "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; pension_reduit ≤ pension_median ≤ pension_normal",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "legal",
    "millesime": 2024,
    "sources": [
@@ -1353,9 +1361,9 @@
    "mecanismes": [
     "FIS-002"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Texte légal non ouvert (Légifrance refuse les agents) : CSS art. L136-8, III (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main.",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Texte légal non ouvert (Légifrance refuse les agents) : CSS art. L136-8, III (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
    "fichier": "registre/fiscalite_csg.yaml"
   },
   {
@@ -1367,7 +1375,7 @@
    "haute": 0.69,
    "distribution": "fixe",
    "domaine_validite": "Part dans [0, 1] ; structure de 2018 appliquée à la base ; hors domaine si les exonérations des entreprises changent",
-   "statut": "a_verifier",
+   "statut": "hypothese_de_jeu",
    "nature": "monde",
    "sources": [
     {
@@ -1378,9 +1386,9 @@
    "mecanismes": [
     "FIS-005"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-005. Part de comptes (reglages), distribution fixe. Déduite : émissions totales 200 / 0,63 ≈ 317 Mt ; ménages 0,385 × 317 ≈ 122 Mt ; centrale = 122 / (0,58 × 317 ≈ 184 Mt) ≈ 0,66 ; haute = 122 / 178 Mt (assiette au taux plein, 25 × 317 / 44,6) ≈ 0,69 ; basse 0,60 : hypothèse (une partie des émissions des ménages hors composante carbone, et hausse de la part des entreprises depuis la fin du gazole non routier). Données 2018, métropole.",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-005. Part de comptes (reglages), distribution fixe. Déduite : émissions totales 200 / 0,63 ≈ 317 Mt ; ménages 0,385 × 317 ≈ 122 Mt ; centrale = 122 / (0,58 × 317 ≈ 184 Mt) ≈ 0,66 ; haute = 122 / 178 Mt (assiette au taux plein, 25 × 317 / 44,6) ≈ 0,69 ; basse 0,60 : hypothèse (une partie des émissions des ménages hors composante carbone, et hausse de la part des entreprises depuis la fin du gazole non routier). Données 2018, métropole. Statut hypothese_de_jeu le 2026-12-15 (econometre, J1-C1-R3) : centrale et borne haute dérivées, par le calcul écrit ci-dessus, de valeurs lues p. 3 à 5 de la source vérifiée ; borne basse 0,60 de jeu. Ce sont des parts d'émissions de 2018, pas de recettes.",
    "fichier": "registre/fiscalite_energie.yaml"
   },
   {
@@ -2462,7 +2470,7 @@
    "haute": 0.25,
    "distribution": "fixe",
    "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; taux_reduit_pme ≤ taux_normal ; domaine de l'effet mécanique [0,15 ; 0,3333] (FIS-004)",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "legal",
    "millesime": 2024,
    "sources": [
@@ -2474,9 +2482,9 @@
    "mecanismes": [
     "FIS-004"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-004. Texte légal non ouvert (Légifrance refuse les agents) : CGI art. 219, I (cgi-art-219), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main.",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-004. Texte légal non ouvert (Légifrance refuse les agents) : CGI art. 219, I (cgi-art-219), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Source statistique de la DGFiP ; le texte légal (cgi-art-219) reste à relever par un humain et sera ajouté aux sources dès sa vérification.",
    "fichier": "registre/fiscalite_is.yaml"
   },
   {
@@ -2488,7 +2496,7 @@
    "haute": 0.15,
    "distribution": "fixe",
    "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; taux_reduit_pme ≤ taux_normal",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "legal",
    "millesime": 2024,
    "sources": [
@@ -2500,9 +2508,9 @@
    "mecanismes": [
     "FIS-004"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-004. Pas un levier au J1 : sert à la contrainte d'ordre et au calcul de la base. Texte légal non ouvert (Légifrance refuse les agents) : CGI art. 219, I-b (cgi-art-219), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main.",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-004. Pas un levier au J1 : sert à la contrainte d'ordre et au calcul de la base. Texte légal non ouvert (Légifrance refuse les agents) : CGI art. 219, I-b (cgi-art-219), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Source statistique de la DGFiP ; le texte légal (cgi-art-219) reste à relever par un humain et sera ajouté aux sources dès sa vérification.",
    "fichier": "registre/fiscalite_is.yaml"
   },
   {
@@ -2514,7 +2522,7 @@
    "haute": 42500,
    "distribution": "fixe",
    "domaine_validite": "Euros entiers ≥ 0 ; pas : euro (ADR 0003-A1)",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "legal",
    "millesime": 2024,
    "sources": [
@@ -2526,9 +2534,9 @@
    "mecanismes": [
     "FIS-004"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-004. Pas un levier au J1 : la base au taux réduit (macro.json) est celle de ce plafond ; le modifier demanderait la distribution des bénéfices par entreprise, absente au J1. Texte légal non ouvert (Légifrance refuse les agents) : CGI art. 219, I-b (cgi-art-219), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main.",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-004. Pas un levier au J1 : la base au taux réduit (macro.json) est celle de ce plafond ; le modifier demanderait la distribution des bénéfices par entreprise, absente au J1. Texte légal non ouvert (Légifrance refuse les agents) : CGI art. 219, I-b (cgi-art-219), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Source statistique de la DGFiP ; le texte légal (cgi-art-219) reste à relever par un humain et sera ajouté aux sources dès sa vérification.",
    "fichier": "registre/fiscalite_is.yaml"
   },
   {
@@ -2540,7 +2548,7 @@
    "haute": 0.15,
    "distribution": "fixe",
    "domaine_validite": "Part dans [0, 1] ; part_menages + part_apu ≤ 1",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "monde",
    "sources": [
     {
@@ -2551,9 +2559,9 @@
    "mecanismes": [
     "FIS-003"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-003. Sert à FIN-001 : la TVA payée par les administrations sur leurs propres achats est un flux interne aux comptes publics. Fourchette ± 1 point : hypothèse (une seule année, 2022), à resserrer par econometre avec le Trésor-Éco n° 371.",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-003. Sert à FIN-001 : la TVA payée par les administrations sur leurs propres achats est un flux interne aux comptes publics. Fourchette ± 1 point : hypothèse (une seule année, 2022), à resserrer par econometre avec le Trésor-Éco n° 371. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Ventilation de 2022, tous taux confondus ; la part propre au taux normal reste à relever dans le Trésor-Éco n° 371.",
    "fichier": "registre/fiscalite_tva.yaml"
   },
   {
@@ -2565,7 +2573,7 @@
    "haute": 0.65,
    "distribution": "fixe",
    "domaine_validite": "Part dans [0, 1] ; part_menages + part_apu ≤ 1 ; valeur de 2022 appliquée à la base ; hors domaine si la structure de la demande change fortement",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "monde",
    "sources": [
     {
@@ -2576,9 +2584,9 @@
    "mecanismes": [
     "FIS-003"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-003. Part de comptes (reglages, A4b point 14), distribution fixe : la fourchette documente l'incertitude, elle n'est pas tirée. Centrale = ménages au sens large (65 %) ; basse = consommation finale seule (56 %), si l'on retient que l'investissement des ménages (logement neuf) n'est pas une charge de consommation ; haute = centrale (la source ne permet pas d'aller au-delà).",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-003. Part de comptes (reglages, A4b point 14), distribution fixe : la fourchette documente l'incertitude, elle n'est pas tirée. Centrale = ménages au sens large (65 %) ; basse = consommation finale seule (56 %), si l'on retient que l'investissement des ménages (logement neuf) n'est pas une charge de consommation ; haute = centrale (la source ne permet pas d'aller au-delà). Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Ventilation de 2022 (TVA nette théorique de 212,3 Md€), reprise par l'IGF du Trésor-Éco n° 371.",
    "fichier": "registre/fiscalite_tva.yaml"
   },
   {
@@ -2590,7 +2598,7 @@
    "haute": 0.1,
    "distribution": "fixe",
    "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; taux_reduit ≤ taux_intermediaire ≤ taux_normal",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "legal",
    "millesime": 2024,
    "sources": [
@@ -2602,9 +2610,9 @@
    "mecanismes": [
     "FIS-003"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-003. Pas un levier au J1 : sert à la contrainte d'ordre des taux. Texte légal non ouvert (Légifrance refuse les agents) : CGI art. 279 (cgi-art-278), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main.",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-003. Pas un levier au J1 : sert à la contrainte d'ordre des taux. Texte légal non ouvert (Légifrance refuse les agents) : CGI art. 279 (cgi-art-278), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
    "fichier": "registre/fiscalite_tva.yaml"
   },
   {
@@ -2616,7 +2624,7 @@
    "haute": 0.2,
    "distribution": "fixe",
    "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; borne légale basse 0,15 (directive 2006/112/CE, art. 97) ; taux_normal ≥ taux_intermediaire",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "legal",
    "millesime": 2024,
    "sources": [
@@ -2626,15 +2634,15 @@
     },
     {
      "id": "bofip-boi-tva-liq-20",
-     "page": "titre 2, taux normal (CGI art. 278) ; version et paragraphe à relever"
+     "page": "§ 1 de BOI-TVA-LIQ-20-20140919 (version publiée le 19/09/2014, toujours servie en 2024) : 20 % en France métropolitaine et en Corse (CGI, art. 278)"
     }
    ],
    "mecanismes": [
     "FIS-003"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-003. Texte légal non ouvert (Légifrance refuse les agents) : CGI art. 278 (cgi-art-278), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main.",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-003. Texte légal non ouvert (Légifrance refuse les agents) : CGI art. 278 (cgi-art-278), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Le texte légal (cgi-art-278) reste à relever par un humain et sera ajouté aux sources dès sa vérification.",
    "fichier": "registre/fiscalite_tva.yaml"
   },
   {
@@ -2646,7 +2654,7 @@
    "haute": 0.055,
    "distribution": "fixe",
    "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; taux_reduit ≤ taux_intermediaire ≤ taux_normal",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "legal",
    "millesime": 2024,
    "sources": [
@@ -2658,9 +2666,9 @@
    "mecanismes": [
     "FIS-003"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-003. Pas un levier au J1 : sert à la contrainte d'ordre des taux. Texte légal non ouvert (Légifrance refuse les agents) : CGI art. 278-0 bis (cgi-art-278), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main.",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-003. Pas un levier au J1 : sert à la contrainte d'ordre des taux. Texte légal non ouvert (Légifrance refuse les agents) : CGI art. 278-0 bis (cgi-art-278), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
    "fichier": "registre/fiscalite_tva.yaml"
   },
   {
@@ -3688,7 +3696,7 @@
    "haute": 0.004,
    "distribution": "fixe",
    "domaine_validite": "Choc i.i.d. gaussien, trimestriel",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "monde",
    "sources": [
     {
@@ -3699,8 +3707,9 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Écart-type du résidu de l'équation de consommation, appliqué au logarithme de la consommation : même variable, pas de transposition.",
    "fichier": "registre/macro.yaml"
   },
   {
@@ -3712,7 +3721,7 @@
    "haute": 0.0065,
    "distribution": "fixe",
    "domaine_validite": "Choc i.i.d. gaussien, trimestriel ; énergie exclue (K2 hors démo)",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "monde",
    "sources": [
     {
@@ -3723,8 +3732,9 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Écart-type du résidu de l'équation des prix d'importation (biens agricoles et manufacturés), appliqué aux prix importés hors énergie : même variable.",
    "fichier": "registre/macro.yaml"
   },
   {
@@ -3736,7 +3746,7 @@
    "haute": 0.001,
    "distribution": "fixe",
    "domaine_validite": "Choc i.i.d. gaussien, trimestriel",
-   "statut": "a_verifier",
+   "statut": "hypothese_de_jeu",
    "nature": "monde",
    "sources": [
     {
@@ -3747,9 +3757,9 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Lecture du résidu de l'équation d'emploi comme choc de productivité apparente, à confirmer par econometre.",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Lecture du résidu de l'équation d'emploi comme choc de productivité apparente, à confirmer par econometre. Statut hypothese_de_jeu le 2026-12-15 (econometre, J1-C1-R3) : lire l'écart-type du résidu de l'équation d'emploi (p. 40, 0,1 %) comme celui d'un choc de productivité permanent en niveau est une interprétation, pas une valeur publiée (revue J1-C1-R1 ; réserve 2 de verificateur-sources, J1-VS4). Valeur inchangée.",
    "fichier": "registre/macro.yaml"
   },
   {
@@ -3761,7 +3771,7 @@
    "haute": 0.0072,
    "distribution": "triangulaire",
    "domaine_validite": "Variations du chômage de moins de 2 points par an ; effet transitoire (nul à long terme)",
-   "statut": "a_verifier",
+   "statut": "hypothese_de_jeu",
    "nature": "monde",
    "ecoles": {
     "nouvelle_synthese": "centrale"
@@ -3775,9 +3785,9 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Centrale sourcée ; bornes ± 50 % (hypothese_de_jeu), faute d'intervalle publié.",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Centrale sourcée ; bornes ± 50 % (hypothese_de_jeu), faute d'intervalle publié. Statut hypothese_de_jeu le 2026-12-15 (econometre, J1-C1-R3) : centrale lue p. 33 de la source vérifiée ; bornes ± 50 % de jeu, faute d'intervalle publié (revue J1-C1-R1, § 8, MAC-001 point 3).",
    "fichier": "registre/macro.yaml"
   },
   {
@@ -3789,7 +3799,7 @@
    "haute": 0.11,
    "distribution": "fixe",
    "domaine_validite": "Variations du revenu disponible réel de quelques pour cent en un trimestre",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "monde",
    "sources": [
     {
@@ -3800,8 +3810,9 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
    "fichier": "registre/macro.yaml"
   },
   {
@@ -3813,7 +3824,7 @@
    "haute": 0.0271,
    "distribution": "fixe",
    "domaine_validite": "Cible de long terme de la consommation par segment (MAC-001, section 4) ; dixièmes fiscaux assimilés aux cinquièmes de niveau de vie",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "monde",
    "sources": [
     {
@@ -3824,9 +3835,9 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "L'Insee signale une marge d'erreur de plus de 1 % sur le revenu et la consommation (même publication).",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "L'Insee signale une marge d'erreur de plus de 1 % sur le revenu et la consommation (même publication). Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Réserve de verificateur-sources : le taux du premier cinquième est instable d'une année à l'autre dans la même figure (−0,61 en 2014, −1,61 en 2015, 3,32 en 2016, 2,71 en 2017) ; la valeur de 2017 seule est fragile pour un paramètre fixe (limite écrite dans MAC-001).",
    "fichier": "registre/macro.yaml"
   },
   {
@@ -3838,7 +3849,7 @@
    "haute": 0.0499,
    "distribution": "fixe",
    "domaine_validite": "Comme macro.conso.taux_epargne.quintile_1",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "monde",
    "sources": [
     {
@@ -3849,8 +3860,9 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
    "fichier": "registre/macro.yaml"
   },
   {
@@ -3862,7 +3874,7 @@
    "haute": 0.0965,
    "distribution": "fixe",
    "domaine_validite": "Comme macro.conso.taux_epargne.quintile_1",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "monde",
    "sources": [
     {
@@ -3873,8 +3885,9 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
    "fichier": "registre/macro.yaml"
   },
   {
@@ -3886,7 +3899,7 @@
    "haute": 0.1123,
    "distribution": "fixe",
    "domaine_validite": "Comme macro.conso.taux_epargne.quintile_1",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "monde",
    "sources": [
     {
@@ -3897,8 +3910,9 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
    "fichier": "registre/macro.yaml"
   },
   {
@@ -3910,7 +3924,7 @@
    "haute": 0.2837,
    "distribution": "fixe",
    "domaine_validite": "Comme macro.conso.taux_epargne.quintile_1",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "monde",
    "sources": [
     {
@@ -3925,8 +3939,9 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
    "fichier": "registre/macro.yaml"
   },
   {
@@ -3938,7 +3953,7 @@
    "haute": 0.53,
    "distribution": "triangulaire",
    "domaine_validite": "Équation à correction d'erreur de MAC-001, section 4 ; trimestriel",
-   "statut": "a_verifier",
+   "statut": "hypothese_de_jeu",
    "nature": "monde",
    "ecoles": {
     "keynesienne": "haute",
@@ -3953,9 +3968,9 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Centrale dérivée (avec une élasticité d'impact de 0,11, elle donne 0,46, 0,89 et 1,00 à 1, 2 et 5 ans). Les bornes sont des valeurs publiées de deux versions du modèle, pas un intervalle de confiance.",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Centrale dérivée (avec une élasticité d'impact de 0,11, elle donne 0,46, 0,89 et 1,00 à 1, 2 et 5 ans). Les bornes sont des valeurs publiées de deux versions du modèle, pas un intervalle de confiance. Statut hypothese_de_jeu le 2026-12-15 (econometre, J1-C1-R3) : centrale dérivée par calage (convention de l'en-tête : un coefficient fixé par le seul calage est hypothese_de_jeu ; calage refait par econometre, revue J1-C1-R1, § 1) ; bornes lues p. 31 et p. 33 de la source vérifiée.",
    "fichier": "registre/macro.yaml"
   },
   {
@@ -3967,7 +3982,7 @@
    "haute": 0.15,
    "distribution": "fixe",
    "domaine_validite": "MAC-001, section 3 (retard d'un trimestre imposé par la résolution explicite)",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "monde",
    "sources": [
     {
@@ -3978,8 +3993,9 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
    "fichier": "registre/macro.yaml"
   },
   {
@@ -3991,7 +4007,7 @@
    "haute": 0.35,
    "distribution": "triangulaire",
    "domaine_validite": "MAC-001, section 3 ; trimestriel",
-   "statut": "a_verifier",
+   "statut": "hypothese_de_jeu",
    "nature": "monde",
    "sources": [
     {
@@ -4002,9 +4018,9 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Bornes hypothese_de_jeu (aucun intervalle publié sur le profil de l'emploi).",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Bornes hypothese_de_jeu (aucun intervalle publié sur le profil de l'emploi). Statut hypothese_de_jeu le 2026-12-15 (econometre, J1-C1-R3) : centrale dérivée par calage, bornes de jeu ; les cibles du calage sont lues p. 47 de la source vérifiée.",
    "fichier": "registre/macro.yaml"
   },
   {
@@ -4016,7 +4032,7 @@
    "haute": 0.73,
    "distribution": "fixe",
    "domaine_validite": "MAC-001, section 6",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "monde",
    "sources": [
     {
@@ -4027,8 +4043,9 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
    "fichier": "registre/macro.yaml"
   },
   {
@@ -4040,7 +4057,7 @@
    "haute": 0.81,
    "distribution": "triangulaire",
    "domaine_validite": "Variations de compétitivité-prix de quelques pour cent ; change constant",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "monde",
    "ecoles": {
     "nouvelle_synthese": "centrale"
@@ -4054,8 +4071,9 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Centrale (p. 78) et bornes (p. 77 : 0,6 dans Mésange 2010 ; 0,81 pour les services) lues ; les bornes sont des valeurs publiées, pas un intervalle de confiance.",
    "fichier": "registre/macro.yaml"
   },
   {
@@ -4067,7 +4085,7 @@
    "haute": 0.25,
    "distribution": "triangulaire",
    "domaine_validite": "MAC-001, section 6",
-   "statut": "a_verifier",
+   "statut": "hypothese_de_jeu",
    "nature": "monde",
    "sources": [
     {
@@ -4078,9 +4096,9 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Bornes hypothese_de_jeu.",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Bornes hypothese_de_jeu. Statut hypothese_de_jeu le 2026-12-15 (econometre, J1-C1-R3) : centrale dérivée par calage, bornes de jeu ; les cibles du calage sont lues p. 78 de la source vérifiée.",
    "fichier": "registre/macro.yaml"
   },
   {
@@ -4092,7 +4110,7 @@
    "haute": 1.17,
    "distribution": "fixe",
    "domaine_validite": "MAC-001, section 6",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "monde",
    "sources": [
     {
@@ -4103,8 +4121,9 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
    "fichier": "registre/macro.yaml"
   },
   {
@@ -4116,7 +4135,7 @@
    "haute": 0.44,
    "distribution": "triangulaire",
    "domaine_validite": "Variations de compétitivité-prix de quelques pour cent ; change constant",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "monde",
    "sources": [
     {
@@ -4127,8 +4146,9 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Centrale (p. 84) et bornes (p. 83 : 0,29 services, 0,44 biens) lues.",
    "fichier": "registre/macro.yaml"
   },
   {
@@ -4140,7 +4160,7 @@
    "haute": 0.2,
    "distribution": "triangulaire",
    "domaine_validite": "MAC-001, section 6",
-   "statut": "a_verifier",
+   "statut": "hypothese_de_jeu",
    "nature": "monde",
    "sources": [
     {
@@ -4151,9 +4171,9 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "La forme réduite donne environ 1,15 la première année contre 1,25 dans Mésange : la fuite par les importations est un peu sous-estimée à 1 an (déclaré dans MAC-001). Bornes hypothese_de_jeu. Préréglage d'école retiré le 2026-12-15 (econometre, J1-C1-R1 ; neutralité R-M1) : avec une élasticité d'impact de 1,17 (> 1), un rappel lent prolonge la surréaction des importations et augmente la fuite (réponse moyenne 1,16 ; 1,13 ; 1,07 à 1, 2 et 5 ans pour 0,05, contre 1,13 ; 1,05 ; 1,00 pour 0,20) : « keynésienne : basse » allait contre la thèse qu'il portait, et aucune thèse publiée d'une école ne porte sur cette vitesse.",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "La forme réduite donne environ 1,15 la première année contre 1,25 dans Mésange : la fuite par les importations est un peu sous-estimée à 1 an (déclaré dans MAC-001). Bornes hypothese_de_jeu. Préréglage d'école retiré le 2026-12-15 (econometre, J1-C1-R1 ; neutralité R-M1) : avec une élasticité d'impact de 1,17 (> 1), un rappel lent prolonge la surréaction des importations et augmente la fuite (réponse moyenne 1,16 ; 1,13 ; 1,07 à 1, 2 et 5 ans pour 0,05, contre 1,13 ; 1,05 ; 1,00 pour 0,20) : « keynésienne : basse » allait contre la thèse qu'il portait, et aucune thèse publiée d'une école ne porte sur cette vitesse. Statut hypothese_de_jeu le 2026-12-15 (econometre, J1-C1-R3) : centrale dérivée par calage, bornes de jeu ; les cibles du calage sont lues p. 84 de la source vérifiée.",
    "fichier": "registre/macro.yaml"
   },
   {
@@ -4176,8 +4196,8 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
    "fichier": "registre/macro.yaml"
   },
   {
@@ -4200,8 +4220,8 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
    "note": "Coefficient d'une équation réduite (retard d'un trimestre), dérivé pour reproduire 1,77 ; 2,00 ; 1,34 à 1, 2 et 5 ans ; l'impact du trimestre même est nul. Calage, pas une estimation.",
    "fichier": "registre/macro.yaml"
   },
@@ -4225,8 +4245,8 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
    "note": "Centrale dérivée avec l'accélérateur ; bornes de jeu.",
    "fichier": "registre/macro.yaml"
   },
@@ -4242,25 +4262,26 @@
    "statut": "a_verifier",
    "sources": [
     {
-     "id": "mesange-2017"
+     "id": "mesange-2017",
+     "page": "p. 102 (variante « investissement public » : effet sur le PIB de 1,31 la première année) ; p. 105 (variante « dépense publique » générique : 0,78 la première année) ; pages imprimées du document de travail Insee G2017/04, même étude que la page de la DG Trésor"
     }
    ],
    "verifie_par": null,
    "verifie_le": null,
-   "note": "Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.",
+   "note": "Valeur de départ de la spec. Pages relevées par verificateur-sources le 2026-12-15 (J1-VS4) dans insee-g2017-04-mesange (vérifiée), même étude que mesange-2017 (fusion proposée, acceptée par econometre, à faire par data-engineer avec le pipeline). La centrale 1,0 n'est pas une valeur publiée : elle est entre les deux variantes (0,78 et 1,31), qui sont dans la fourchette [0,5 ; 1,5]. Statut a_verifier tant que la référence reste mesange-2017 ; après la fusion, hypothese_de_jeu (centrale non lue). Paramètre non lu par le moteur, témoin de MULT-VARIANTES ; il sort de P à la PR de C1-4 (revue J1-C1-R1, § 1).",
    "nature": "monde",
    "fichier": "registre/elasticites_initiales.yaml"
   },
   {
    "id": "macro.prix.repercussion_taxes_produits",
-   "libelle": "Répercussion des taxes sur les produits (TVA, accises, carbone) dans le prix à la consommation",
+   "libelle": "Répercussion des taxes sur les produits (TVA, accises, carbone) dans le prix à la consommation (convention comptable de Mésange)",
    "unite": "part",
    "centrale": 1.0,
    "basse": 1.0,
    "haute": 1.0,
    "distribution": "fixe",
    "domaine_validite": "Même valeur pour une hausse et pour une baisse ; toute asymétrie relève de la fiche TVA (eco-fiscalite), sourcée et relue par neutralite",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "monde",
    "sources": [
     {
@@ -4271,8 +4292,9 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Convention comptable du modèle Mésange, pas une mesure de l'incidence : p. 113, répercussion de la TVA « instantanée et intégrale » ; p. 73, prix de demande comptables (réserve 1 de verificateur-sources, J1-VS4). Statut source le 2026-12-15 (econometre, J1-C1-R3) : la source vérifiée porte cette convention à la page citée, et le paramètre ne prétend pas mesurer davantage. « Pourquoi ce chiffre ? » doit le dire : « convention du modèle de l'Insee et de la DG Trésor ». Une répercussion partielle sur les prix est un comportement omis du levier TVA, affiché comme biais dans les deux sens (validation/preenregistrement/C1-exposition-leviers.md, § 2.4), pas une valeur de ce paramètre.",
    "fichier": "registre/macro.yaml"
   },
   {
@@ -4284,7 +4306,7 @@
    "haute": 0.1,
    "distribution": "triangulaire",
    "domaine_validite": "MAC-001, section 1 ; effet nul à long terme par construction",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "monde",
    "sources": [
     {
@@ -4295,9 +4317,9 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Les bornes sont les valeurs du tableau à l'impact et à 2 ans, pas un intervalle de confiance.",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Les bornes sont les valeurs du tableau à l'impact et à 2 ans, pas un intervalle de confiance. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
    "fichier": "registre/macro.yaml"
   },
   {
@@ -4324,8 +4346,8 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
    "note": "Calage approché hors modèle assemblé ; à refaire par econometre sur le moteur. Cette ligne de la variante sert au calage et sort donc de l'épisode des multiplicateurs proposé.",
    "fichier": "registre/macro.yaml"
   },
@@ -4338,7 +4360,7 @@
    "haute": 0.01,
    "distribution": "triangulaire",
    "domaine_validite": "Horizon de 3 à 13 ans ; productivité horaire assimilée à la productivité par tête",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "monde",
    "sources": [
     {
@@ -4353,8 +4375,9 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Centrale et bornes lues (COR, p. 12 : hypothèses conventionnelles de projection de la productivité horaire, pas des estimations).",
    "fichier": "registre/macro.yaml"
   },
   {
@@ -4366,7 +4389,7 @@
    "haute": 0.15,
    "distribution": "fixe",
    "domaine_validite": "MAC-001, section 2",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "monde",
    "sources": [
     {
@@ -4377,8 +4400,9 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. 0,15 est la moyenne des deux valeurs lues p. 64 (0,14 qualifiés, 0,16 non qualifiés).",
    "fichier": "registre/macro.yaml"
   },
   {
@@ -4401,8 +4425,8 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
    "note": "Donne 0,60 à 1 an et 0,84 à 2 ans, contre 1,08 dans Mésange (dépassement non reproduit, déclaré).",
    "fichier": "registre/macro.yaml"
   },
@@ -4415,7 +4439,7 @@
    "haute": 0.023,
    "distribution": "triangulaire",
    "domaine_validite": "Chômage de 5 à 12 % ; MAC-001, section 2",
-   "statut": "a_verifier",
+   "statut": "source",
    "nature": "monde",
    "ecoles": {
     "keynesienne": "basse",
@@ -4430,8 +4454,9 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
    "fichier": "registre/macro.yaml"
   },
   {
@@ -4458,8 +4483,8 @@
    "mecanismes": [
     "MAC-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
    "note": "Centrale dérivée (0,30 ; 0,59 ; 0,92 du long terme à 1, 2 et 5 ans) ; bornes de jeu.",
    "fichier": "registre/macro.yaml"
   },
@@ -5114,7 +5139,7 @@
    "haute": 1.0,
    "distribution": "triangulaire",
    "domaine_validite": "Salaires de 1 à 1,6 SMIC ; variations du taux employeur de quelques points",
-   "statut": "a_verifier",
+   "statut": "hypothese_de_jeu",
    "nature": "monde",
    "ecoles": {
     "offre": "haute",
@@ -5129,9 +5154,9 @@
    "mecanismes": [
     "TRA-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "−0,68 calibré pour reproduire l'agrégat (estimé librement −0,58, Mésange p. 47) ; e-mod.fr retient −0,30 en agrégé (ofce-wp-2018-30-ducoudre-yol, p. 9) ; tirage conditionné ε_bas ≥ ε_haut ; borne haute 1,0 hypothese_de_jeu. Transposition de catégorie : élasticité par qualification appliquée par tranche de salaire (TRA-001).",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "−0,68 calibré pour reproduire l'agrégat (estimé librement −0,58, Mésange p. 47) ; e-mod.fr retient −0,30 en agrégé (ofce-wp-2018-30-ducoudre-yol, p. 9) ; tirage conditionné ε_bas ≥ ε_haut ; borne haute 1,0 hypothese_de_jeu. Transposition de catégorie : élasticité par qualification appliquée par tranche de salaire (TRA-001). Statut hypothese_de_jeu le 2026-12-15 (econometre, J1-C1-R3) : centrale lue p. 47 de la source vérifiée (calibrée dans Mésange ; −0,58 estimée librement) ; borne basse 0,30 d'e-mod.fr (ofce-wp-2018-30-ducoudre-yol, p. 9, cité en note) ; borne haute 1,0 de jeu.",
    "fichier": "registre/macro.yaml"
   },
   {
@@ -5143,7 +5168,7 @@
    "haute": 0.5,
    "distribution": "triangulaire",
    "domaine_validite": "Salaires au-delà de 2,5 SMIC",
-   "statut": "a_verifier",
+   "statut": "hypothese_de_jeu",
    "nature": "monde",
    "ecoles": {
     "keynesienne": "basse"
@@ -5157,9 +5182,9 @@
    "mecanismes": [
     "TRA-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Bornes ± 50 % environ (hypothese_de_jeu). Tirage conditionné ε_bas ≥ ε_haut avec travail.cout.elasticite_emploi_bas_salaires (rejet des tirages contraires, règle de validation/preenregistrement/C1-recalage-et-tirages.md, § 3) : rejet de 1,7 % des paires, lois marginales presque inchangées (moyennes 0,665 et 0,325 contre 0,660 et 0,327 sans condition).",
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Bornes ± 50 % environ (hypothese_de_jeu). Tirage conditionné ε_bas ≥ ε_haut avec travail.cout.elasticite_emploi_bas_salaires (rejet des tirages contraires, règle de validation/preenregistrement/C1-recalage-et-tirages.md, § 3) : rejet de 1,7 % des paires, lois marginales presque inchangées (moyennes 0,665 et 0,325 contre 0,660 et 0,327 sans condition). Statut hypothese_de_jeu le 2026-12-15 (econometre, J1-C1-R3) : centrale lue p. 47 de la source vérifiée ; bornes ± 50 % de jeu.",
    "fichier": "registre/macro.yaml"
   },
   {
@@ -5202,8 +5227,8 @@
    "mecanismes": [
     "TRA-001"
    ],
-   "verifie_par": null,
-   "verifie_le": null,
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
    "note": "Plafond d'assiette du CICE retenu comme borne des « hauts salaires » ; choix de jeu.",
    "fichier": "registre/macro.yaml"
   }

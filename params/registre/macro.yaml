@@ -28,15 +28,18 @@
   haute: 0.11
   distribution: fixe
   domaine_validite: Variations du revenu disponible réel de quelques pour cent en un trimestre
-  statut: a_verifier
+  statut: source
   nature: monde
   sources:
   - id: insee-g2017-04-mesange
     page: p. 33, tableau des élasticités de la consommation, ligne « revenu disponible réel », colonne t
   mecanismes:
   - MAC-001
-  verifie_par: null
-  verifie_le: null
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15
+    (J1-VS4), valeur retrouvée à la page citée.
 - id: macro.conso.vitesse_ajustement
   libelle: Vitesse trimestrielle de rappel de la consommation vers sa cible de long terme
   unite: sans_dimension
@@ -45,7 +48,7 @@
   haute: 0.53
   distribution: triangulaire
   domaine_validite: Équation à correction d'erreur de MAC-001, section 4 ; trimestriel
-  statut: a_verifier
+  statut: hypothese_de_jeu
   nature: monde
   ecoles:
     keynesienne: haute
@@ -57,11 +60,14 @@
       estimé −0,16 : borne basse) ; p. 33 (Mésange 2010 : 0,6 en moyenne la première année : borne haute, 0,53)
   mecanismes:
   - MAC-001
-  verifie_par: null
-  verifie_le: null
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
   note: >-
     Centrale dérivée (avec une élasticité d'impact de 0,11, elle donne 0,46, 0,89 et 1,00 à 1, 2 et 5 ans). Les
-    bornes sont des valeurs publiées de deux versions du modèle, pas un intervalle de confiance.
+    bornes sont des valeurs publiées de deux versions du modèle, pas un intervalle de confiance. Statut
+    hypothese_de_jeu le 2026-12-15 (econometre, J1-C1-R3) : centrale dérivée par calage (convention de l'en-tête :
+    un coefficient fixé par le seul calage est hypothese_de_jeu ; calage refait par econometre, revue J1-C1-R1, § 1)
+    ; bornes lues p. 31 et p. 33 de la source vérifiée.
 - id: macro.conso.effet_chomage_impact
   libelle: Baisse de la consommation par point de hausse du chômage, trimestre même (épargne de précaution)
   unite: par_point
@@ -70,7 +76,7 @@
   haute: 0.0072
   distribution: triangulaire
   domaine_validite: Variations du chômage de moins de 2 points par an ; effet transitoire (nul à long terme)
-  statut: a_verifier
+  statut: hypothese_de_jeu
   nature: monde
   ecoles:
     nouvelle_synthese: centrale
@@ -79,9 +85,12 @@
     page: p. 33, tableau des élasticités de la consommation, ligne « taux de chômage (+1 point) » (−0,48 ; −0,38 ; −0,18 ; −0,02 ; 0)
   mecanismes:
   - MAC-001
-  verifie_par: null
-  verifie_le: null
-  note: Centrale sourcée ; bornes ± 50 % (hypothese_de_jeu), faute d'intervalle publié.
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Centrale sourcée ; bornes ± 50 % (hypothese_de_jeu), faute d'intervalle publié. Statut hypothese_de_jeu le
+    2026-12-15 (econometre, J1-C1-R3) : centrale lue p. 33 de la source vérifiée ; bornes ± 50 % de jeu, faute
+    d'intervalle publié (revue J1-C1-R1, § 8, MAC-001 point 3).
 - id: macro.conso.taux_epargne.quintile_1
   libelle: Taux d'épargne du premier cinquième de niveau de vie (2017), avant recentrage sur le taux agrégé de départ
   unite: part
@@ -90,16 +99,21 @@
   haute: 0.0271
   distribution: fixe
   domaine_validite: Cible de long terme de la consommation par segment (MAC-001, section 4) ; dixièmes fiscaux assimilés aux cinquièmes de niveau de vie
-  statut: a_verifier
+  statut: source
   nature: monde
   sources:
   - id: insee-ip1815-epargne-quintiles-2017
     page: figure 5 (taux d'épargne par quintile de niveau de vie, 2017)
   mecanismes:
   - MAC-001
-  verifie_par: null
-  verifie_le: null
-  note: L'Insee signale une marge d'erreur de plus de 1 % sur le revenu et la consommation (même publication).
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    L'Insee signale une marge d'erreur de plus de 1 % sur le revenu et la consommation (même publication). Statut
+    source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4),
+    valeur retrouvée à la page citée. Réserve de verificateur-sources : le taux du premier cinquième est instable
+    d'une année à l'autre dans la même figure (−0,61 en 2014, −1,61 en 2015, 3,32 en 2016, 2,71 en 2017) ; la valeur
+    de 2017 seule est fragile pour un paramètre fixe (limite écrite dans MAC-001).
 - id: macro.conso.taux_epargne.quintile_2
   libelle: Taux d'épargne du deuxième cinquième de niveau de vie (2017), avant recentrage
   unite: part
@@ -108,15 +122,18 @@
   haute: 0.0499
   distribution: fixe
   domaine_validite: Comme macro.conso.taux_epargne.quintile_1
-  statut: a_verifier
+  statut: source
   nature: monde
   sources:
   - id: insee-ip1815-epargne-quintiles-2017
     page: figure 5
   mecanismes:
   - MAC-001
-  verifie_par: null
-  verifie_le: null
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15
+    (J1-VS4), valeur retrouvée à la page citée.
 - id: macro.conso.taux_epargne.quintile_3
   libelle: Taux d'épargne du troisième cinquième de niveau de vie (2017), avant recentrage
   unite: part
@@ -125,15 +142,18 @@
   haute: 0.0965
   distribution: fixe
   domaine_validite: Comme macro.conso.taux_epargne.quintile_1
-  statut: a_verifier
+  statut: source
   nature: monde
   sources:
   - id: insee-ip1815-epargne-quintiles-2017
     page: figure 5
   mecanismes:
   - MAC-001
-  verifie_par: null
-  verifie_le: null
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15
+    (J1-VS4), valeur retrouvée à la page citée.
 - id: macro.conso.taux_epargne.quintile_4
   libelle: Taux d'épargne du quatrième cinquième de niveau de vie (2017), avant recentrage
   unite: part
@@ -142,15 +162,18 @@
   haute: 0.1123
   distribution: fixe
   domaine_validite: Comme macro.conso.taux_epargne.quintile_1
-  statut: a_verifier
+  statut: source
   nature: monde
   sources:
   - id: insee-ip1815-epargne-quintiles-2017
     page: figure 5
   mecanismes:
   - MAC-001
-  verifie_par: null
-  verifie_le: null
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15
+    (J1-VS4), valeur retrouvée à la page citée.
 - id: macro.conso.taux_epargne.quintile_5
   libelle: Taux d'épargne du cinquième cinquième de niveau de vie (2017), avant recentrage
   unite: part
@@ -159,7 +182,7 @@
   haute: 0.2837
   distribution: fixe
   domaine_validite: Comme macro.conso.taux_epargne.quintile_1
-  statut: a_verifier
+  statut: source
   nature: monde
   sources:
   - id: insee-ip1815-epargne-quintiles-2017
@@ -168,8 +191,11 @@
     page: recoupement seulement (taux d'épargne nette 2022 par cinquième, concept différent, non retenu)
   mecanismes:
   - MAC-001
-  verifie_par: null
-  verifie_le: null
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15
+    (J1-VS4), valeur retrouvée à la page citée.
 
 # --- MAC-001 : emploi et productivité ---
 - id: macro.emploi.elasticite_va_retardee
@@ -180,15 +206,18 @@
   haute: 0.15
   distribution: fixe
   domaine_validite: MAC-001, section 3 (retard d'un trimestre imposé par la résolution explicite)
-  statut: a_verifier
+  statut: source
   nature: monde
   sources:
   - id: insee-g2017-04-mesange
     page: p. 47, tableaux des élasticités de l'emploi qualifié (0,15) et non qualifié (0,17) à la valeur ajoutée, colonne t
   mecanismes:
   - MAC-001
-  verifie_par: null
-  verifie_le: null
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15
+    (J1-VS4), valeur retrouvée à la page citée.
 - id: macro.emploi.vitesse_ajustement
   libelle: Vitesse trimestrielle de rappel de l'emploi salarié marchand vers sa cible
   unite: sans_dimension
@@ -197,16 +226,19 @@
   haute: 0.35
   distribution: triangulaire
   domaine_validite: MAC-001, section 3 ; trimestriel
-  statut: a_verifier
+  statut: hypothese_de_jeu
   nature: monde
   sources:
   - id: insee-g2017-04-mesange
     page: p. 47 (0,40 et 0,42 à 1 an, 0,88 et 0,92 à 2 ans) ; centrale dérivée
   mecanismes:
   - MAC-001
-  verifie_par: null
-  verifie_le: null
-  note: Bornes hypothese_de_jeu (aucun intervalle publié sur le profil de l'emploi).
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Bornes hypothese_de_jeu (aucun intervalle publié sur le profil de l'emploi). Statut hypothese_de_jeu le
+    2026-12-15 (econometre, J1-C1-R3) : centrale dérivée par calage, bornes de jeu ; les cibles du calage sont lues
+    p. 47 de la source vérifiée.
 - id: macro.productivite.croissance_tendancielle
   libelle: Croissance annuelle tendancielle de la productivité du travail
   unite: part
@@ -215,7 +247,7 @@
   haute: 0.010
   distribution: triangulaire
   domaine_validite: Horizon de 3 à 13 ans ; productivité horaire assimilée à la productivité par tête
-  statut: a_verifier
+  statut: source
   nature: monde
   sources:
   - id: cor-ra-2025-synthese
@@ -224,8 +256,12 @@
     page: p. 101 (efficience de 1,2 % par an sur 1991-2014 dans le compte central ; hors fourchette retenue)
   mecanismes:
   - MAC-001
-  verifie_par: null
-  verifie_le: null
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15
+    (J1-VS4), valeur retrouvée à la page citée. Centrale et bornes lues (COR, p. 12 : hypothèses conventionnelles de
+    projection de la productivité horaire, pas des estimations).
 
 # --- MAC-001 : investissement ---
 - id: macro.investissement.accelerateur
@@ -243,8 +279,8 @@
     page: p. 44, tableau des élasticités de l'investissement des SNFEI à la valeur ajoutée (1,19 ; 1,79 ; 2,00 ; 1,36 ; 1)
   mecanismes:
   - MAC-001
-  verifie_par: null
-  verifie_le: null
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
   note: >-
     Coefficient d'une équation réduite (retard d'un trimestre), dérivé pour reproduire 1,77 ; 2,00 ; 1,34 à 1, 2 et
     5 ans ; l'impact du trimestre même est nul. Calage, pas une estimation.
@@ -263,8 +299,8 @@
     page: p. 44 (même tableau)
   mecanismes:
   - MAC-001
-  verifie_par: null
-  verifie_le: null
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
   note: Centrale dérivée avec l'accélérateur ; bornes de jeu.
 
 # --- MAC-001 : commerce extérieur ---
@@ -276,15 +312,18 @@
   haute: 0.73
   distribution: fixe
   domaine_validite: MAC-001, section 6
-  statut: a_verifier
+  statut: source
   nature: monde
   sources:
   - id: insee-g2017-04-mesange
     page: p. 78, tableau des élasticités des exportations, ligne « demande mondiale », colonne t
   mecanismes:
   - MAC-001
-  verifie_par: null
-  verifie_le: null
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15
+    (J1-VS4), valeur retrouvée à la page citée.
 - id: macro.exportations.vitesse_ajustement
   libelle: Vitesse trimestrielle de rappel des exportations vers leur cible
   unite: sans_dimension
@@ -293,16 +332,18 @@
   haute: 0.25
   distribution: triangulaire
   domaine_validite: MAC-001, section 6
-  statut: a_verifier
+  statut: hypothese_de_jeu
   nature: monde
   sources:
   - id: insee-g2017-04-mesange
     page: p. 78 (0,80 à 1 an, 0,87 à 2 ans, 0,96 à 5 ans) ; centrale dérivée
   mecanismes:
   - MAC-001
-  verifie_par: null
-  verifie_le: null
-  note: Bornes hypothese_de_jeu.
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Bornes hypothese_de_jeu. Statut hypothese_de_jeu le 2026-12-15 (econometre, J1-C1-R3) : centrale dérivée par
+    calage, bornes de jeu ; les cibles du calage sont lues p. 78 de la source vérifiée.
 - id: macro.exportations.elasticite_prix
   libelle: Élasticité de long terme des exportations à la compétitivité-prix
   unite: sans_dimension
@@ -311,7 +352,7 @@
   haute: 0.81
   distribution: triangulaire
   domaine_validite: Variations de compétitivité-prix de quelques pour cent ; change constant
-  statut: a_verifier
+  statut: source
   nature: monde
   ecoles:
     nouvelle_synthese: centrale
@@ -320,8 +361,12 @@
     page: p. 78 (0,73 à long terme) ; p. 77 (0,77 biens, 0,81 services ; 0,6 dans Mésange 2010)
   mecanismes:
   - MAC-001
-  verifie_par: null
-  verifie_le: null
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15
+    (J1-VS4), valeur retrouvée à la page citée. Centrale (p. 78) et bornes (p. 77 : 0,6 dans Mésange 2010 ; 0,81
+    pour les services) lues ; les bornes sont des valeurs publiées, pas un intervalle de confiance.
 - id: macro.importations.elasticite_demande_impact
   libelle: Élasticité des importations à la demande pondérée par les contenus importés, trimestre même
   unite: sans_dimension
@@ -330,15 +375,18 @@
   haute: 1.17
   distribution: fixe
   domaine_validite: MAC-001, section 6
-  statut: a_verifier
+  statut: source
   nature: monde
   sources:
   - id: insee-g2017-04-mesange
     page: p. 84, tableau des élasticités des importations, ligne « demande », colonne t
   mecanismes:
   - MAC-001
-  verifie_par: null
-  verifie_le: null
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15
+    (J1-VS4), valeur retrouvée à la page citée.
 - id: macro.importations.vitesse_ajustement
   libelle: Vitesse trimestrielle de rappel des importations vers leur cible
   unite: sans_dimension
@@ -347,22 +395,24 @@
   haute: 0.20
   distribution: triangulaire
   domaine_validite: MAC-001, section 6
-  statut: a_verifier
+  statut: hypothese_de_jeu
   nature: monde
   sources:
   - id: insee-g2017-04-mesange
     page: p. 84 (1,25 à 1 an, 1,18 à 2 ans, 1,04 à 5 ans) ; centrale dérivée
   mecanismes:
   - MAC-001
-  verifie_par: null
-  verifie_le: null
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
   note: >-
     La forme réduite donne environ 1,15 la première année contre 1,25 dans Mésange : la fuite par les importations
     est un peu sous-estimée à 1 an (déclaré dans MAC-001). Bornes hypothese_de_jeu. Préréglage d'école retiré le
     2026-12-15 (econometre, J1-C1-R1 ; neutralité R-M1) : avec une élasticité d'impact de 1,17 (> 1), un rappel lent
-    prolonge la surréaction des importations et augmente la fuite (réponse moyenne 1,16 ; 1,13 ; 1,07 à 1, 2 et 5 ans
-    pour 0,05, contre 1,13 ; 1,05 ; 1,00 pour 0,20) : « keynésienne : basse » allait contre la thèse qu'il portait,
-    et aucune thèse publiée d'une école ne porte sur cette vitesse.
+    prolonge la surréaction des importations et augmente la fuite (réponse moyenne 1,16 ; 1,13 ; 1,07 à 1, 2 et 5
+    ans pour 0,05, contre 1,13 ; 1,05 ; 1,00 pour 0,20) : « keynésienne : basse » allait contre la thèse qu'il
+    portait, et aucune thèse publiée d'une école ne porte sur cette vitesse. Statut hypothese_de_jeu le 2026-12-15
+    (econometre, J1-C1-R3) : centrale dérivée par calage, bornes de jeu ; les cibles du calage sont lues p. 84 de la
+    source vérifiée.
 - id: macro.importations.elasticite_prix
   libelle: Élasticité de long terme des importations à la compétitivité-prix
   unite: sans_dimension
@@ -371,15 +421,18 @@
   haute: 0.44
   distribution: triangulaire
   domaine_validite: Variations de compétitivité-prix de quelques pour cent ; change constant
-  statut: a_verifier
+  statut: source
   nature: monde
   sources:
   - id: insee-g2017-04-mesange
     page: p. 84 (−0,35 à long terme) ; p. 83 (0,44 biens, 0,29 services, 0 énergie)
   mecanismes:
   - MAC-001
-  verifie_par: null
-  verifie_le: null
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15
+    (J1-VS4), valeur retrouvée à la page citée. Centrale (p. 84) et bornes (p. 83 : 0,29 services, 0,44 biens) lues.
 
 # --- MAC-001 : prix ---
 - id: macro.prix.vitesse_ajustement
@@ -402,8 +455,8 @@
       ex ante ; prix à la consommation −0,36 ; −0,70 ; −0,87 ; −1,09 à 1, 2, 3 et 5 ans)
   mecanismes:
   - MAC-001
-  verifie_par: null
-  verifie_le: null
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
   note: >-
     Calage approché hors modèle assemblé ; à refaire par econometre sur le moteur. Cette ligne de la variante sert
     au calage et sort donc de l'épisode des multiplicateurs proposé.
@@ -415,33 +468,44 @@
   haute: 0.10
   distribution: triangulaire
   domaine_validite: MAC-001, section 1 ; effet nul à long terme par construction
-  statut: a_verifier
+  statut: source
   nature: monde
   sources:
   - id: insee-g2017-04-mesange
     page: p. 71, élasticités du prix de production à la demande (0,03 ; 0,08 ; 0,10 ; 0,06 ; 0)
   mecanismes:
   - MAC-001
-  verifie_par: null
-  verifie_le: null
-  note: Les bornes sont les valeurs du tableau à l'impact et à 2 ans, pas un intervalle de confiance.
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Les bornes sont les valeurs du tableau à l'impact et à 2 ans, pas un intervalle de confiance. Statut source le
+    2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur
+    retrouvée à la page citée.
 - id: macro.prix.repercussion_taxes_produits
-  libelle: Répercussion des taxes sur les produits (TVA, accises, carbone) dans le prix à la consommation
+  libelle: Répercussion des taxes sur les produits (TVA, accises, carbone) dans le prix à la consommation (convention comptable de Mésange)
   unite: part
   centrale: 1.0
   basse: 1.0
   haute: 1.0
   distribution: fixe
   domaine_validite: Même valeur pour une hausse et pour une baisse ; toute asymétrie relève de la fiche TVA (eco-fiscalite), sourcée et relue par neutralite
-  statut: a_verifier
+  statut: source
   nature: monde
   sources:
   - id: insee-g2017-04-mesange
     page: p. 113 (répercussion de la TVA sur les prix « instantanée et intégrale ») ; p. 73 (prix de demande comptable)
   mecanismes:
   - MAC-001
-  verifie_par: null
-  verifie_le: null
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Convention comptable du modèle Mésange, pas une mesure de l'incidence : p. 113, répercussion de la TVA «
+    instantanée et intégrale » ; p. 73, prix de demande comptables (réserve 1 de verificateur-sources, J1-VS4).
+    Statut source le 2026-12-15 (econometre, J1-C1-R3) : la source vérifiée porte cette convention à la page citée,
+    et le paramètre ne prétend pas mesurer davantage. « Pourquoi ce chiffre ? » doit le dire : « convention du
+    modèle de l'Insee et de la DG Trésor ». Une répercussion partielle sur les prix est un comportement omis du
+    levier TVA, affiché comme biais dans les deux sens (validation/preenregistrement/C1-exposition-leviers.md, §
+    2.4), pas une valeur de ce paramètre.
 
 # --- MAC-001 : salaires et inflation ---
 - id: macro.salaires.indexation_prix_impact
@@ -452,15 +516,19 @@
   haute: 0.15
   distribution: fixe
   domaine_validite: MAC-001, section 2
-  statut: a_verifier
+  statut: source
   nature: monde
   sources:
   - id: insee-g2017-04-mesange
     page: p. 64, tableaux des élasticités du salaire aux prix (0,14 qualifiés, 0,16 non qualifiés), colonne t
   mecanismes:
   - MAC-001
-  verifie_par: null
-  verifie_le: null
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15
+    (J1-VS4), valeur retrouvée à la page citée. 0,15 est la moyenne des deux valeurs lues p. 64 (0,14 qualifiés,
+    0,16 non qualifiés).
 - id: macro.salaires.indexation_prix_retardee
   libelle: Indexation du salaire moyen sur les prix à la consommation du trimestre précédent
   unite: sans_dimension
@@ -476,8 +544,8 @@
     page: p. 64 (0,59 et 0,70 à 1 an) ; dérivé
   mecanismes:
   - MAC-001
-  verifie_par: null
-  verifie_le: null
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
   note: Donne 0,60 à 1 an et 0,84 à 2 ans, contre 1,08 dans Mésange (dépassement non reproduit, déclaré).
 - id: macro.salaires.vitesse_ajustement
   libelle: Vitesse trimestrielle de rappel du salaire moyen vers son niveau de long terme (courbe WS)
@@ -497,8 +565,8 @@
     page: p. 64, ligne « taux de chômage (+1 point) » (−0,61 ; −1,09 ; −1,83 ; −1,98 à 1, 2, 5 ans et long terme, qualifiés)
   mecanismes:
   - MAC-001
-  verifie_par: null
-  verifie_le: null
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
   note: Centrale dérivée (0,30 ; 0,59 ; 0,92 du long terme à 1, 2 et 5 ans) ; bornes de jeu.
 - id: macro.salaires.semi_elasticite_chomage
   libelle: Semi-élasticité de long terme du salaire au taux de chômage (logarithme du salaire par point de chômage)
@@ -508,7 +576,7 @@
   haute: 0.023
   distribution: triangulaire
   domaine_validite: Chômage de 5 à 12 % ; MAC-001, section 2
-  statut: a_verifier
+  statut: source
   nature: monde
   ecoles:
     keynesienne: basse
@@ -518,8 +586,11 @@
     page: p. 62-63 (−0,020 qualifiés, −0,015 non qualifiés, −0,018 agrégé ; −0,023 dans Mésange 2010)
   mecanismes:
   - MAC-001
-  verifie_par: null
-  verifie_le: null
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15
+    (J1-VS4), valeur retrouvée à la page citée.
 - id: macro.inflation.ancrage_annuel
   libelle: Inflation annuelle du sentier de référence (prix et salaires nominaux)
   unite: part
@@ -535,8 +606,8 @@
     page: 'p. 101 (compte central : prix à 2,0 % par an, cible de la BCE)'
   mecanismes:
   - MAC-001
-  verifie_par: null
-  verifie_le: null
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
 
 # --- MAC-001 : chocs i.i.d. (A4b, point 16) ---
 - id: macro.chocs.demande.ecart_type
@@ -547,15 +618,19 @@
   haute: 0.004
   distribution: fixe
   domaine_validite: Choc i.i.d. gaussien, trimestriel
-  statut: a_verifier
+  statut: source
   nature: monde
   sources:
   - id: insee-g2017-04-mesange
     page: p. 31 (écart-type des résidus de l'équation de consommation, 0,4 %)
   mecanismes:
   - MAC-001
-  verifie_par: null
-  verifie_le: null
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15
+    (J1-VS4), valeur retrouvée à la page citée. Écart-type du résidu de l'équation de consommation, appliqué au
+    logarithme de la consommation : même variable, pas de transposition.
 - id: macro.chocs.productivite.ecart_type
   libelle: Écart-type du choc trimestriel de productivité (macro.productivite), permanent en niveau
   unite: part
@@ -564,16 +639,20 @@
   haute: 0.001
   distribution: fixe
   domaine_validite: Choc i.i.d. gaussien, trimestriel
-  statut: a_verifier
+  statut: hypothese_de_jeu
   nature: monde
   sources:
   - id: insee-g2017-04-mesange
     page: p. 40 (écart-type des résidus de l'équation d'emploi, 0,1 %)
   mecanismes:
   - MAC-001
-  verifie_par: null
-  verifie_le: null
-  note: Lecture du résidu de l'équation d'emploi comme choc de productivité apparente, à confirmer par econometre.
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Lecture du résidu de l'équation d'emploi comme choc de productivité apparente, à confirmer par econometre.
+    Statut hypothese_de_jeu le 2026-12-15 (econometre, J1-C1-R3) : lire l'écart-type du résidu de l'équation
+    d'emploi (p. 40, 0,1 %) comme celui d'un choc de productivité permanent en niveau est une interprétation, pas
+    une valeur publiée (revue J1-C1-R1 ; réserve 2 de verificateur-sources, J1-VS4). Valeur inchangée.
 - id: macro.chocs.prix_importes.ecart_type
   libelle: Écart-type du choc trimestriel de prix étrangers (macro.prix_importes), en logarithme
   unite: part
@@ -582,15 +661,19 @@
   haute: 0.0065
   distribution: fixe
   domaine_validite: Choc i.i.d. gaussien, trimestriel ; énergie exclue (K2 hors démo)
-  statut: a_verifier
+  statut: source
   nature: monde
   sources:
   - id: insee-g2017-04-mesange
     page: p. 88 (écart-type des résidus de l'équation des prix d'importation de biens agricoles et manufacturés, 0,65 %)
   mecanismes:
   - MAC-001
-  verifie_par: null
-  verifie_le: null
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15
+    (J1-VS4), valeur retrouvée à la page citée. Écart-type du résidu de l'équation des prix d'importation (biens
+    agricoles et manufacturés), appliqué aux prix importés hors énergie : même variable.
 
 # --- TRA-001 : coût du travail et emploi ---
 - id: travail.cout.elasticite_emploi_bas_salaires
@@ -601,7 +684,7 @@
   haute: 1.00
   distribution: triangulaire
   domaine_validite: Salaires de 1 à 1,6 SMIC ; variations du taux employeur de quelques points
-  statut: a_verifier
+  statut: hypothese_de_jeu
   nature: monde
   ecoles:
     offre: haute
@@ -611,13 +694,15 @@
     page: p. 47 (élasticité de long terme de l'emploi non qualifié à son coût, −0,68)
   mecanismes:
   - TRA-001
-  verifie_par: null
-  verifie_le: null
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
   note: >-
     −0,68 calibré pour reproduire l'agrégat (estimé librement −0,58, Mésange p. 47) ; e-mod.fr retient −0,30 en
     agrégé (ofce-wp-2018-30-ducoudre-yol, p. 9) ; tirage conditionné ε_bas ≥ ε_haut ; borne haute 1,0
     hypothese_de_jeu. Transposition de catégorie : élasticité par qualification appliquée par tranche de salaire
-    (TRA-001).
+    (TRA-001). Statut hypothese_de_jeu le 2026-12-15 (econometre, J1-C1-R3) : centrale lue p. 47 de la source
+    vérifiée (calibrée dans Mésange ; −0,58 estimée librement) ; borne basse 0,30 d'e-mod.fr
+    (ofce-wp-2018-30-ducoudre-yol, p. 9, cité en note) ; borne haute 1,0 de jeu.
 - id: travail.cout.elasticite_emploi_hauts_salaires
   libelle: Élasticité (en valeur absolue) de l'emploi au coût réel du travail, salaires au-delà du seuil haut
   unite: sans_dimension
@@ -626,7 +711,7 @@
   haute: 0.50
   distribution: triangulaire
   domaine_validite: Salaires au-delà de 2,5 SMIC
-  statut: a_verifier
+  statut: hypothese_de_jeu
   nature: monde
   ecoles:
     keynesienne: basse
@@ -635,13 +720,14 @@
     page: p. 47 (élasticité de long terme de l'emploi qualifié à son coût, −0,33)
   mecanismes:
   - TRA-001
-  verifie_par: null
-  verifie_le: null
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
   note: >-
     Bornes ± 50 % environ (hypothese_de_jeu). Tirage conditionné ε_bas ≥ ε_haut avec
     travail.cout.elasticite_emploi_bas_salaires (rejet des tirages contraires, règle de
     validation/preenregistrement/C1-recalage-et-tirages.md, § 3) : rejet de 1,7 % des paires, lois marginales
-    presque inchangées (moyennes 0,665 et 0,325 contre 0,660 et 0,327 sans condition).
+    presque inchangées (moyennes 0,665 et 0,325 contre 0,660 et 0,327 sans condition). Statut hypothese_de_jeu le
+    2026-12-15 (econometre, J1-C1-R3) : centrale lue p. 47 de la source vérifiée ; bornes ± 50 % de jeu.
 - id: travail.cout.seuil_bas_salaires
   libelle: Salaire (en multiples du SMIC) jusqu'auquel s'applique l'élasticité des bas salaires
   unite: sans_dimension
@@ -673,6 +759,6 @@
     page: p. 4, introduction, 1er paragraphe (plafond d'assiette du CICE à 2,5 SMIC)
   mecanismes:
   - TRA-001
-  verifie_par: null
-  verifie_le: null
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
   note: Plafond d'assiette du CICE retenu comme borne des « hauts salaires » ; choix de jeu.

@@ -11,7 +11,7 @@
   distribution: fixe
   domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; contraintes de FIS-002
     (section Domaine de validité)'
-  statut: a_verifier
+  statut: source
   nature: legal
   millesime: 2024
   sources:
@@ -21,11 +21,13 @@
     page: 'p. 24 (PDF 26) : taux de 9,2 % sur les revenus d''activité en 2024'
   mecanismes:
   - FIS-002
-  verifie_par: null
-  verifie_le: null
-  note: 'Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Texte légal non ouvert (Légifrance refuse les
-    agents) : CSS art. L136-8, I, 1° (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une source administrative
-    de seconde main.'
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Texte légal non ouvert (Légifrance refuse
+    les agents) : CSS art. L136-8, I, 1° (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une
+    source administrative de seconde main. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par
+    verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.
 - id: fiscal.csg.taux.remplacement.pension_normal
   libelle: Taux normal de la CSG sur les pensions de retraite et d'invalidité
   unite: part
@@ -35,7 +37,7 @@
   distribution: fixe
   domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; pension_reduit ≤ pension_median
     ≤ pension_normal'
-  statut: a_verifier
+  statut: source
   nature: legal
   millesime: 2024
   sources:
@@ -43,11 +45,13 @@
     page: tableau des pensions, taux normal (8,3 %, dont 5,9 % déductible)
   mecanismes:
   - FIS-002
-  verifie_par: null
-  verifie_le: null
-  note: 'Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Texte légal non ouvert (Légifrance refuse les
-    agents) : CSS art. L136-8, II et III (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une source
-    administrative de seconde main.'
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Texte légal non ouvert (Légifrance refuse
+    les agents) : CSS art. L136-8, II et III (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur
+    une source administrative de seconde main. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée
+    par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.
 - id: fiscal.csg.taux.remplacement.pension_median
   libelle: Taux médian de la CSG sur les pensions de retraite et d'invalidité
   unite: part
@@ -57,7 +61,7 @@
   distribution: fixe
   domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; pension_reduit ≤ pension_median
     ≤ pension_normal'
-  statut: a_verifier
+  statut: source
   nature: legal
   millesime: 2024
   sources:
@@ -65,11 +69,13 @@
     page: tableau des pensions, taux médian (6,6 %, dont 4,2 % déductible)
   mecanismes:
   - FIS-002
-  verifie_par: null
-  verifie_le: null
-  note: 'Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Texte légal non ouvert (Légifrance refuse les
-    agents) : CSS art. L136-8, II et III (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une source
-    administrative de seconde main.'
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Texte légal non ouvert (Légifrance refuse
+    les agents) : CSS art. L136-8, II et III (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur
+    une source administrative de seconde main. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée
+    par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.
 - id: fiscal.csg.taux.remplacement.pension_reduit
   libelle: Taux réduit de la CSG sur les pensions de retraite et d'invalidité
   unite: part
@@ -79,7 +85,7 @@
   distribution: fixe
   domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; pension_reduit ≤ pension_median
     ≤ pension_normal'
-  statut: a_verifier
+  statut: source
   nature: legal
   millesime: 2024
   sources:
@@ -87,11 +93,13 @@
     page: tableau des pensions, taux réduit (3,8 %, entièrement déductible)
   mecanismes:
   - FIS-002
-  verifie_par: null
-  verifie_le: null
-  note: 'Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Texte légal non ouvert (Légifrance refuse les
-    agents) : CSS art. L136-8, III (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une source administrative
-    de seconde main.'
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Texte légal non ouvert (Légifrance refuse
+    les agents) : CSS art. L136-8, III (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une
+    source administrative de seconde main. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par
+    verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.
 - id: fiscal.csg.taux.remplacement.chomage
   libelle: Taux normal de la CSG sur les allocations chômage et les indemnités journalières
   unite: part
@@ -100,7 +108,7 @@
   haute: 0.062
   distribution: fixe
   domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)'
-  statut: a_verifier
+  statut: source
   nature: legal
   millesime: 2024
   sources:
@@ -108,12 +116,15 @@
     page: tableaux « Allocations chômage » (taux normal 6,2 %) et « Indemnités journalières » (6,2 %)
   mecanismes:
   - FIS-002
-  verifie_par: null
-  verifie_le: null
-  note: 'Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Au J1, les allocations chômage ne sont pas une
-    colonne de la population (déclarées avec les salaires) : ce taux ne sert qu''à l''affichage et au déplacement uniforme
-    du levier « remplacement ». Texte légal non ouvert (Légifrance refuse les agents) : CSS art. L136-8, II (css-art-l136-8),
-    à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main.'
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Au J1, les allocations chômage ne sont pas
+    une colonne de la population (déclarées avec les salaires) : ce taux ne sert qu'à l'affichage et au déplacement
+    uniforme du levier « remplacement ». Texte légal non ouvert (Légifrance refuse les agents) : CSS art. L136-8, II
+    (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main.
+    Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15
+    (J1-VS4), valeur retrouvée à la page citée.
 - id: fiscal.csg.taux.patrimoine_placements
   libelle: Taux de la CSG sur les revenus du patrimoine et les produits de placement
   unite: part
@@ -122,7 +133,7 @@
   haute: 0.092
   distribution: fixe
   domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)'
-  statut: a_verifier
+  statut: source
   nature: legal
   millesime: 2024
   sources:
@@ -130,12 +141,14 @@
     page: 'p. 29 (PDF 31) : depuis 2018, CRDS 0,5 %, CSG 9,2 % et prélèvement de solidarité 7,5 % sur les revenus du capital'
   mecanismes:
   - FIS-002
-  verifie_par: null
-  verifie_le: null
-  note: 'Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Millésime 2024 : 9,2 %. Variante 2026 : 10,6
-    % pour la plupart des revenus (LFSS pour 2026, art. 12 ; lfss-2026-art-12, non ouverte). Texte légal non ouvert (Légifrance
-    refuse les agents) : CSS art. L136-8, I, 2° (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une
-    source administrative de seconde main.'
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Millésime 2024 : 9,2 %. Variante 2026 :
+    10,6 % pour la plupart des revenus (LFSS pour 2026, art. 12 ; lfss-2026-art-12, non ouverte). Texte légal non
+    ouvert (Légifrance refuse les agents) : CSS art. L136-8, I, 2° (css-art-l136-8), à relever par un humain ; la
+    valeur est lue ici sur une source administrative de seconde main. Statut source le 2026-12-15 (econometre,
+    J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.
 - id: fiscal.csg.pensions.exoneration.seuil_rfr_une_part
   libelle: Seuil de revenu fiscal de référence d'exonération de CSG sur les pensions, pour 1 part (métropole)
   unite: euros
@@ -154,10 +167,16 @@
   - FIS-002
   verifie_par: null
   verifie_le: null
-  note: 'Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Seuil appliqué au RFR de l''année N (ici 2024)
-    pour les pensions versées en N + 2 ; il est apparié au RFR 2024 de la population. Métropole seulement (les seuils outre-mer
-    diffèrent : simplification de FIS-002). Texte légal non ouvert (Légifrance refuse les agents) : CSS art. L136-8, III (css-art-l136-8),
-    à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main.'
+  note: >-
+    Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Seuil appliqué au RFR de l'année N (ici
+    2024) pour les pensions versées en N + 2 ; il est apparié au RFR 2024 de la population. Métropole seulement (les
+    seuils outre-mer diffèrent : simplification de FIS-002). Texte légal non ouvert (Légifrance refuse les agents) :
+    CSS art. L136-8, III (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une source
+    administrative de seconde main. Reste a_verifier (econometre, J1-C1-R3) : la source est vérifiée, mais la valeur
+    lue est le seuil de RFR 2024 applicable aux taux de 2026 ; avec millesime 2024 lu comme année d'application de
+    la législation de départ (comme les taux de CSG du même fichier), le seuil applicable en 2024 (RFR 2022) diffère
+    et reste à relever (réserve de millésime de verificateur-sources, J1-VS4). eco-fiscalite tranche la lecture du
+    millésime.
 - id: fiscal.csg.pensions.exoneration.majoration_demi_part
   libelle: Majoration du seuil d'exonération de CSG sur les pensions par demi-part supplémentaire (métropole)
   unite: euros
@@ -176,7 +195,12 @@
   - FIS-002
   verifie_par: null
   verifie_le: null
-  note: 'Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Valeur déduite de deux lignes du tableau ; la
-    règle « un quart de part = moitié de la majoration » est à vérifier sur le CSS. Texte légal non ouvert (Légifrance refuse
-    les agents) : CSS art. L136-8, III (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une source administrative
-    de seconde main.'
+  note: >-
+    Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Valeur déduite de deux lignes du tableau ;
+    la règle « un quart de part = moitié de la majoration » est à vérifier sur le CSS. Texte légal non ouvert
+    (Légifrance refuse les agents) : CSS art. L136-8, III (css-art-l136-8), à relever par un humain ; la valeur est
+    lue ici sur une source administrative de seconde main. Reste a_verifier (econometre, J1-C1-R3) : la source est
+    vérifiée, mais la valeur lue est le seuil de RFR 2024 applicable aux taux de 2026 ; avec millesime 2024 lu comme
+    année d'application de la législation de départ (comme les taux de CSG du même fichier), le seuil applicable en
+    2024 (RFR 2022) diffère et reste à relever (réserve de millésime de verificateur-sources, J1-VS4). eco-fiscalite
+    tranche la lecture du millésime.
