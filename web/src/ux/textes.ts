@@ -25,6 +25,8 @@ export interface TextesJeu {
   parametre(id: string): string;
   /** Nom d'une entité (`institutions`, `personnages`…), par identifiant. */
   entite(id: string): string;
+  /** Genre grammatical d'une entité (`m`, `f`), pour l'argument dérivé `<x>_genre` (ADR 0008, point 4.3). */
+  genre(id: string): string;
 }
 
 // ------------------------------------------------------------------------------------------------------------
@@ -149,11 +151,11 @@ export function lireParametres(texte: string): ReadonlyMap<string, string> {
   return sortie;
 }
 
-/** Noms des entités (`id: {nom: "…", …}`) de `entites.yaml`. */
-export function lireNomsEntites(texte: string): ReadonlyMap<string, string> {
-  const sortie = new Map<string, string>();
-  for (const m of texte.matchAll(/^ {2}([a-z0-9_]+): \{nom: "([^"]+)"/gm)) {
-    if (m[1] !== undefined && m[2] !== undefined) sortie.set(m[1], m[2]);
+/** Noms et genres des entités (`id: {nom: "…", genre: x, …}`) de `entites.yaml`. */
+export function lireNomsEntites(texte: string): ReadonlyMap<string, { readonly nom: string; readonly genre: string }> {
+  const sortie = new Map<string, { nom: string; genre: string }>();
+  for (const m of texte.matchAll(/^ {2}([a-z0-9_]+): \{nom: "([^"]+)"(?:, genre: ([a-z]+))?/gm)) {
+    if (m[1] !== undefined && m[2] !== undefined) sortie.set(m[1], { nom: m[2], genre: m[3] ?? "m" });
   }
   return sortie;
 }
@@ -184,7 +186,8 @@ export function textesProvisoires(): TextesJeu {
     },
     existe: (cle) => fragments.has(cle),
     parametre: (id) => parametres.get(`parametres.${id}`) ?? id,
-    entite: (id) => entites.get(id) ?? id,
+    entite: (id) => entites.get(id)?.nom ?? id,
+    genre: (id) => entites.get(id)?.genre ?? "m",
   };
   return textesFr;
 }

@@ -22,7 +22,7 @@ describe("rendu provisoire des fragments", () => {
     expect(p.get("parametres.a.b")).toBe("Début suite");
     expect(p.get("parametres.a.c")).toBe("Seul");
     const e = lireNomsEntites('x:\n  journal_echo: {nom: "Écho", genre: m}\n');
-    expect(e.get("journal_echo")).toBe("Écho");
+    expect(e.get("journal_echo")).toEqual({ nom: "Écho", genre: "m" });
   });
 
   it("rend les fragments réels du crochet, de la une et de la clôture", () => {
@@ -34,6 +34,7 @@ describe("rendu provisoire des fragments", () => {
     expect(tx.existe("textes.presse_une.budget_49_3.echo.a.titre")).toBe(true);
     expect(tx.fragment("textes.voix_ministre.cloture.terme.prudente")).toMatch(/^Les comptes sont clos/);
     expect(tx.entite("journal_echo")).toBe("Écho du Peuple");
+    expect(tx.genre("vantrenne")).toBe("f");
     expect(tx.parametre("macro.multiplicateur.depense.an1")).toBe("Multiplicateur de dépense publique, première année, France");
   });
 
