@@ -2,7 +2,8 @@
 
 Contrat : ADR 0003 D15 et docs/DATA_CONTRACTS.md. Une entrée par paramètre, avec tous les champs du
 YAML, `nature` toujours explicite (`monde` si absente), `fichier` (chemin du YAML relatif à params/),
-triée par `id`. Clé racine `contraintes_tirage` : params/ecoles/contraintes.yaml réduit (ADR 0003-A6, point 1).
+triée par `id`. Clés racines `contraintes_tirage` (params/ecoles/contraintes.yaml réduit, ADR 0003-A6, point 1) et
+`textes_prepares` (content/textes_prepares/*.yaml réduits, ADR 0003-A7, point 7).
 `pipeline check` échoue si le fichier n'est pas à jour avec les YAML.
 """
 
@@ -71,7 +72,37 @@ def construire() -> dict:
         "version_format": 1,
         "parametres": entrees,
         "contraintes_tirage": contraintes_tirage({e["id"]: e for e in entrees}),
+        "textes_prepares": textes_prepares({e["id"]: e for e in entrees}),
     }
+
+
+def textes_prepares(parametres: dict[str, dict]) -> list[dict]:
+    """content/textes_prepares/*.yaml réduits à {id, cle_ordre, parametre, delta}, triés par id (ADR 0003-A7,
+    point 7 ; schéma `textes_prepares.schema.json`).
+
+    Seuls les textes dont `parametre` (un paramètre légal) et `delta` (un nombre) sont fixés entrent : la paire de
+    juillet 2027 attend l'enveloppe E et les paramètres de TRA-001 et MAC-001 (`parametres: a_fixer_par_la_fiche`),
+    la liste est donc vide aujourd'hui."""
+    dossier = paths.CONTENU / "textes_prepares"
+    sortie = []
+    for chemin in sorted(dossier.glob("*.yaml")) if dossier.exists() else []:
+        contenu = yaml.safe_load(chemin.read_text(encoding="utf-8")) or {}
+        for t in contenu.get("textes") or []:
+            if not isinstance(t.get("parametre"), str) or isinstance(t.get("delta"), bool):
+                continue
+            if not isinstance(t.get("delta"), (int, float)):
+                continue
+            p = parametres.get(t["parametre"])
+            if p is None or p["nature"] != "legal":
+                raise ValueError(f"{chemin.name} : {t.get('id')} : {t['parametre']} n'est pas un paramètre légal")
+            sortie.append({k: t[k] for k in ("id", "cle_ordre", "parametre", "delta")})
+    schema = json.loads((paths.ROOT / "schemas" / "textes_prepares.schema.json").read_text(encoding="utf-8"))
+    erreurs = [err.message for err in Draft202012Validator(schema).iter_errors(sortie)]
+    if erreurs:
+        raise ValueError(f"textes_prepares invalides : {erreurs}")
+    if len({t["id"] for t in sortie}) != len(sortie):
+        raise ValueError("textes_prepares : identifiant en double")
+    return sorted(sortie, key=lambda t: t["id"])
 
 
 def contraintes_tirage(parametres: dict[str, dict]) -> list[dict]:

@@ -32,6 +32,7 @@ def params_tmp(tmp_path, monkeypatch):
         (tmp_path / "params" / d).mkdir(parents=True)
     monkeypatch.setattr(paths, "PARAMS", tmp_path / "params")
     monkeypatch.setattr(paths, "MECANISMES", tmp_path / "mecanismes")
+    monkeypatch.setattr(paths, "CONTENU", tmp_path / "content")
     return tmp_path / "params"
 
 
@@ -160,6 +161,27 @@ def test_params_filtre_des_champs_d_etude(params_tmp, dossiers):
         params.construire()
 
 
+def test_params_textes_prepares(params_tmp):
+    """ADR 0003-A7, point 7 : textes dont le paramètre et l'écart sont fixés, réduits à {id, cle_ordre, parametre,
+    delta} ; les autres (paire de juillet 2027 aujourd'hui) n'entrent pas."""
+    legal = {**PARAM, "id": "a.legal.taux", "nature": "legal", "distribution": "fixe", "basse": 0.2, "haute": 0.2}
+    ecrire(params_tmp / "registre" / "a.yaml", [PARAM, legal])
+    assert params.construire()["textes_prepares"] == []
+    pret = {"id": "t_b", "cle_ordre": "b", "parametre": "a.legal.taux", "delta": 0.01, "intitule": "…"}
+    attente = {"id": "t_a", "cle_ordre": "a", "parametres": "a_fixer_par_la_fiche"}
+    (params_tmp.parent / "content" / "textes_prepares").mkdir(parents=True)
+    fichier = params_tmp.parent / "content" / "textes_prepares" / "juillet.yaml"
+    ecrire(fichier, {"statut": "proposition", "textes": [pret, attente]})
+    assert params.construire()["textes_prepares"] == [{k: pret[k] for k in ("id", "cle_ordre", "parametre", "delta")}]
+    for mauvais, motif in (
+        ({"parametre": "fiscal.exemple.taux"}, "pas un paramètre légal"),
+        ({"delta": -0.01}, "invalides"),
+    ):
+        ecrire(fichier, {"textes": [{**pret, **mauvais}]})
+        with pytest.raises(ValueError, match=motif):
+            params.construire()
+
+
 def test_params_contraintes_tirage(params_tmp):
     """ADR 0003-A6, point 1 : {id, a, relation, b} recopiés sous contraintes_tirage, triés par id."""
     haut = {**PARAM, "id": "travail.x.haut", "centrale": 0.15, "basse": 0.1, "haute": 0.2}
@@ -178,7 +200,7 @@ def test_params_contraintes_tirage(params_tmp):
     }
     ecrire(params_tmp / "ecoles" / "contraintes.yaml", [{**contrainte, "id": "x.r2"}, contrainte])
     d = params.construire()
-    assert list(d) == ["format", "version_format", "parametres", "contraintes_tirage"]
+    assert list(d) == ["format", "version_format", "parametres", "contraintes_tirage", "textes_prepares"]
     assert [c["id"] for c in d["contraintes_tirage"]] == ["x.r1", "x.r2"]
     assert d["contraintes_tirage"][0] == {k: contrainte[k] for k in ("id", "a", "relation", "b")}
     for mauvais, motif in (({"relation": "egal"}, "invalide"), ({"b": "fiscal.absent"}, "pas un paramètre de P")):

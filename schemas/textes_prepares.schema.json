@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Textes préparés de params.json",
+  "description": "Clé racine textes_prepares de params.json (ADR 0003-A7, point 7) : un texte de la paire de juillet par entrée, recopié de content/textes_prepares/juillet_2027.yaml par le constructeur params dès que son paramètre et son écart sont fixés (TRA-001, MAC-001, game-designer-systemes) ; liste vide avant. Le moteur forme les lots « en vigueur ± delta », ramenés au pas, et les expose dans VueJoueur.textes_prepares dans l'ordre d'affichage (règle de parité sur cle_ordre). Les sources de delta restent dans le YAML.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "cle_ordre", "parametre", "delta"],
+    "additionalProperties": false,
+    "properties": {
+      "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+      "cle_ordre": {"description": "Clé ASCII de l'ordre d'affichage, sans collation locale.", "type": "string", "pattern": "^[a-z0-9_]+$"},
+      "parametre": {"description": "Paramètre légal de params.json que le texte fait varier.", "type": "string", "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)+$"},
+      "delta": {"description": "Écart, dans l'unité du paramètre, dont l'effet mécanique au départ égale l'enveloppe E ; strictement positif, appliqué en hausse et en baisse.", "type": "number", "exclusiveMinimum": 0}
+    }
+  }
+}

@@ -5305,5 +5305,6 @@
    "relation": "superieur_ou_egal",
    "b": "travail.cout.elasticite_emploi_hauts_salaires"
   }
- ]
+ ],
+ "textes_prepares": []
 }

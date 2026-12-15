@@ -323,6 +323,14 @@ passer `r.salaires_exoneres` de la même graine. `construire(1, e).octets()` ég
   les contraintes ≥ 0,5 sous les lois marginales et `C = I` (quadrature de Simpson exacte sur les lois
   triangulaires et uniformes ; TRA-001 R1 : 0,983), fiche existante qui liste `a` et `b`, sources au registre. Le
   moteur lit la clé à partir de C1-4 ; avant, il l'ignore et ne la hache pas.
+* Clé racine **`textes_prepares`** (ADR 0003-A7, point 7), après `contraintes_tirage` : les textes de
+  `content/textes_prepares/*.yaml` dont le paramètre et l'écart sont fixés, réduits à
+  `{id, cle_ordre, parametre, delta}` (schéma `schemas/textes_prepares.schema.json`), triés par `id`. `parametre`
+  est un paramètre légal du paquet ; `delta` (> 0, dans l'unité du paramètre, sourcé dans le YAML) est l'écart dont
+  l'effet mécanique au départ égale l'enveloppe `E`. Le moteur forme les lots « en vigueur ± delta », ramenés au
+  pas, et les range par la règle de parité sur `cle_ordre`. **Liste vide** tant que la paire de juillet 2027
+  attend `E` et ses paramètres (TRA-001, MAC-001 ; `parametres: a_fixer_par_la_fiche`) ; le schéma du YAML lui-même
+  sera fixé alors avec `game-designer-systemes`.
 
 ### Paquets de validation par millésime (`validation/paquets/<a>/`, ADR 0005 et amendement A1)
 

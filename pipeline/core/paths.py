@@ -13,6 +13,7 @@ CACHE = DATA / "cache"  # téléchargements bruts, un dossier par source, avec m
 INTERIM = DATA / "interim"  # intermédiaires Parquet, un dossier par source (non versionné)
 JEU = DATA / "jeu"  # fichiers lus par le jeu (versionnés)
 PARAMS = ROOT / "params"
+CONTENU = ROOT / "content"
 MECANISMES = ROOT / "docs" / "mecanismes"  # fiches : leur statut décide des champs d'étude recopiés (ADR 0003-A6)
 REGISTRE_SOURCES = ROOT / "sources" / "registre.yaml"
 NOMENCLATURES = ROOT / "pipeline" / "nomenclatures"
