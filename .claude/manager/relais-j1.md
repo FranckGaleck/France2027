@@ -29,6 +29,12 @@ Besoins entre agents à créer en tâches. Cocher en supprimant la ligne une foi
 - narrative-designer : textes des biais `benefices_fixes` et `emissions_fixes` (deux faces ; dire que l'effet sur les émissions n'est pas calculé) ; bandeau de D2 (R-P3) ; fragments de K1 symétriques (R-P4 : déclenchement par la seule prime, aucune mesure désignée, décrue rapportée comme la montée).
 - game-designer-equilibrage : robots, vérifier que « déficit » ne domine pas sur 12 mois ; si oui, corriger par l'information, les objectifs ou le seuil de K1, jamais par les β.
 
+### Point de départ de C1-4 (2026-12-16) — décisions du manager
+- FIN-001 `brouillon` : C1-4 code `EntreesFinances` avec un fournisseur « FIN-001 non branché » (taux apparents de départ, dépenses et transferts sur le sentier de référence). I5, I6, IS et effets macro des leviers fiscaux non testés tant que FIN-001 n'est pas `validee`. Confirmation demandée à eco-macro et eco-fiscalite.
+- **Tâche à proposer à l'humain** : FIN-001 et FIS-006 vers `validee` (eco-fiscalite : `domaine_validite` de β_d, exposer T^D2 et S^D3 ; econometre et verificateur-sources : lecture de Baldacci-Kumar p. 17 ; revues eco-travail et eco-macro pour FIS-006 ; relevés humains non bloquants selon SOURCES-FERMEES).
+- eco-macro : préciser dans MAC-001 que le « sentier exact » ne tient qu'avec N^pub = 0 et E^cons = E^inv = 0 (Y^nm croît à g_PA, pas g*).
+- data-engineer : recopier `leviers.yaml` dans `params.json` (clé `leviers` absente), avec `etat`, `motif`, `conditions`, `parametre_propose`.
+
 ### Suites de J1-C1-M3 (2026-12-16) — MAC-001 et TRA-001 `validee`
 - dev-moteur C1-4 : à lancer. Liste de M3 (ordre des calculs, `A` hors état, κ dans `Donnees`, `EtatMacro`, `EurosParTete`, `AUT` sur `EBE_{t−1}`, EBE par τ^cot + CICE_t et flux D.39, écarts de calage en données, tests du point 10, barèmes sous FIS-006 fusionnables seulement si FIS-006 `validee`, sinon c^TRA ≡ 0, seuils lus dans les paramètres).
 - data-engineer P3 (avant ou pendant C1-4) : valeurs t0−1 (salaire moyen, chômage, emploi public, population active, EBE), t0 des nouveaux champs (achats et investissement publics en volume, EBE S11+S12+S14A), période des flux dans `unites`, écarts E^cons, E^inv, E^EBE, δ^cal (τ^pub = D121/D11, 30,08 %), w^pub_0 et b^pub, μ_G sur base achats (≈ 0,242), normalisation exacte m_k, table des tranches 2012, contrôle I4 en t0 dans `make data-check`.
