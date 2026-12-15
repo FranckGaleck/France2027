@@ -129,3 +129,7 @@ Raisons :
 ## Historique
 
 - 2026-12-15 : création (econometre, J1-C1-R1), avant tout calcul.
+- 2026-12-15 : § 3, la phrase du « sous-flux propre à la paire » est remplacée par la règle de l'ADR 0003-A6, point 1
+  (retrait du vecteur entier, clés indexées par essai) ; décision écrite `TIRAGE-CONDITIONNE` de
+  `validation/decisions.yaml`, avec la raison pour laquelle la mesure (1,7 % de rejets, moyennes 0,665 et 0,325) reste
+  valable. Le texte du § 3 n'est pas réécrit (econometre, J1-C1-V1).

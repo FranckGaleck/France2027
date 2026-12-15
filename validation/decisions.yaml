@@ -130,3 +130,22 @@ decisions:
     par: humain (relevés) et manager (règle de statut)
     le: '2026-12-15'
     reference: docs/sources/releves-humains.md
+  - episode: TIRAGE-CONDITIONNE
+    jalon: 1
+    decision: >-
+      La règle de l'ADR 0003-A6, point 1, remplace la phrase du § 3 de validation/preenregistrement/C1-recalage-et-tirages.md
+      sur le « sous-flux propre à la paire » : quand un tirage viole une contrainte de params/ecoles/contraintes.yaml
+      (au J1, ε_bas ≥ ε_haut de TRA-001), on retire le vecteur entier des paramètres de P, pas la seule paire, avec des
+      clés indexées par essai (EpsilonEssai, MembreEssai), 64 essais au plus, puis repli sur les centrales. La mesure de
+      ce § 3 reste valable sans nouveau calcul : avec C = I, les composantes latentes sont indépendantes ; l'événement
+      rejeté (ε_bas < ε_haut) ne dépend que de la paire ; la loi conditionnelle du vecteur est donc le produit de la loi
+      conditionnelle de la paire et des lois marginales des autres paramètres, qu'on retire la paire ou le vecteur. Le
+      taux de rejet est P(ε_bas < ε_haut) sous les deux lois triangulaires du registre (1,7 % ; 1,68 % par quadrature) et
+      les moyennes conditionnelles de la paire (0,665 et 0,325) sont inchangées ; la loi des autres paramètres l'est
+      aussi. Si C corrèle un jour la paire à d'autres paramètres, le retrait du vecteur est le conditionnement exact ;
+      le taux de rejet ne change que si C corrèle directement ε_bas et ε_haut, et il est alors recalculé par le contrôle
+      d'acceptation de make check (au moins 0,5). Effet sur la loi au J1 : aucun. Écart déclaré : un membre retiré de
+      l'hypercube latin n'est plus stratifié (1,7 % des membres).
+    par: econometre (demandé par l'architecte, ADR 0003-A6 point 1 ; brief J1-C1-V1 du manager)
+    le: '2026-12-15'
+    reference: docs/adr/0003-architecture-moteur-j0.md (A6, point 1) ; validation/preenregistrement/C1-recalage-et-tirages.md (§ 3)
