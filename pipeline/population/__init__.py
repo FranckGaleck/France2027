@@ -31,6 +31,7 @@ RAPPORT_SEGMENTS = ICI / "rapport_segments.md"
 FORMAT = "france2027.menages"
 GRAINE_JEU = 1
 TAILLE_MAX = 1_500_000
+ITERATIONS_PARTAGE_MAX = 20  # calages successifs au plus (marges 7 et 8) ; 2 à 4 en pratique
 METHODE = (
     "Population synthétique calée : pipeline/population/README.md (méthode), "
     "pipeline/population/rapport_calage.md (écarts aux marges d'IR-REC), docs/DATA_CONTRACTS.md (contrat)."
@@ -86,10 +87,16 @@ class Entrees:
         territoires = json.loads(Path(territoires_json or tj).read_text(encoding="utf-8"))["territoires"]
         struct = structure or yaml.safe_load(STRUCTURE.read_text(encoding="utf-8"))
         m = marges.charger(Path(donnees or dd), Path(episode or ep), territoires, struct)
+        leg = Legislation.depuis_fichier(Path(params_json or pj))
+        if m.tranches_quotient is not None and list(leg.seuils[1:]) != m.tranches_quotient.seuils:
+            raise ValueError(
+                f"seuils du barème de params.json {leg.seuils[1:]} différents de ceux de "
+                f"{m.tranches_quotient.source} {m.tranches_quotient.seuils} : marges 7 et 8 (C-B10-b) inapplicables"
+            )
         return cls(
             marges=m,
             structure=struct,
-            legislation=Legislation.depuis_fichier(Path(params_json or pj)),
+            legislation=leg,
             territoires=territoires,
             postes=controles.postes_complement(Path(donnees or dd), struct, m),
             publies=controles.dixiemes_publies(Path(donnees or dd)),
@@ -144,14 +151,34 @@ def construire(graine: int, entrees: Entrees | None = None) -> Resultat:
     strates = construction.plan_de_sondage(e.marges, plan)
     tir = construction.tirer(gen, e.marges, strates, e.structure, e.legislation, e.postes)
     # Complément réparti avec les poids de sondage, calage, puis taux des postes résolus avec les poids calés.
-    # Le partage du complément ne change aucune colonne de calage (salaires d'IRCOM, pensions, parts, RFR égal
-    # à sa cible) : un seul calage.
+    # Le partage du complément ne change aucune colonne des marges 1 à 6 (salaires d'IRCOM, pensions, parts, RFR
+    # égal à sa cible) : sans les marges 7 et 8, un seul calage.
     construction.repartir(tir, tir.d, e.postes, e.structure, e.legislation)
     contr, fusions = construction.contraintes(e.marges, tir, e.marges.tolerances, int(plan["seuil_fusion"]))
+    tq = e.marges.tranches_quotient
+    k_cale = None if tq is None else construction.tranches_quotient(tir.r_imposable, tir.quarts, tq.seuils)
     essais: list[dict] = []
     res = _caler(tir.d, contr, plan, graine, essais)
     w = np.maximum(np.round(res.poids, 2), 0.01)
     taux = construction.repartir(tir, w, e.postes, e.structure, e.legislation)
+    # Marges 7 et 8 (C-B10-b) : la tranche de quotient dépend de R = RFR − complément, donc du partage du
+    # complément, résolu avec les poids calés. Si ce partage fait changer un foyer de tranche, on recale (toujours
+    # depuis les poids de sondage) sur les tranches recalculées, jusqu'à ce que le partage ne déplace plus aucun
+    # foyer : toutes les marges sont alors tenues par les poids finaux. Point fixe, sans aléa ; sans les marges 7
+    # et 8, une seule itération (aucune colonne de calage ne dépend du partage).
+    if tq is not None:
+        for _ in range(ITERATIONS_PARTAGE_MAX):
+            k = construction.tranches_quotient(tir.r_imposable, tir.quarts, tq.seuils)
+            essais[-1]["foyers_changes_de_tranche"] = int(np.count_nonzero(k != k_cale))
+            if np.array_equal(k, k_cale):
+                break
+            contr, fusions = construction.contraintes(e.marges, tir, e.marges.tolerances, int(plan["seuil_fusion"]))
+            k_cale = k
+            res = _caler(tir.d, contr, plan, graine, essais)
+            w = np.maximum(np.round(res.poids, 2), 0.01)
+            taux = construction.repartir(tir, w, e.postes, e.structure, e.legislation)
+        else:
+            raise RuntimeError(f"graine {graine} : partage du complément et marges 7 et 8 sans point fixe : {essais}")
     if not np.array_equal(tir.rfr, tir.rfr_cible):
         raise RuntimeError(f"graine {graine} : RFR recalculé différent de sa cible après le partage du complément")
     for k, v in taux.items():
@@ -385,6 +412,8 @@ NOMS_MARGES = {
     4: "salaires_territoire",
     5: "pensions_territoire",
     6: "parts_par_dixieme_rfr_par_part",
+    7: "foyers_tranche_quotient (C-B10-b, tranches 0, 11 et 30 %)",
+    8: "foyers_tranche_quotient (C-B10-b, tranches 41 et 45 %)",
 }
 
 
@@ -748,7 +777,7 @@ def ecarts_document(doc: dict, e: Entrees, salaires_exoneres: list[int] | None =
     """
     c = _colonnes_numpy(doc)
     leg = e.legislation
-    _, rfr = revenus(
+    r_imp, rfr = revenus(
         c["salaires_declarant1_euros"],
         c["salaires_declarant2_euros"],
         c["pensions_declarant1_euros"],
@@ -782,6 +811,7 @@ def ecarts_document(doc: dict, e: Entrees, salaires_exoneres: list[int] | None =
         rfr_cible=rfr,
     )
     tir.rfr = rfr
+    tir.r_imposable = r_imp
     tir.quarts = parts_en_quarts(c["sit"], c["nb_enfants_charge"], c["t"], c["l"], leg)
     if salaires_exoneres is not None:
         tir.salaires_ircom = (

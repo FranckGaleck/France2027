@@ -20,8 +20,8 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from .fiscal import CELIBATAIRE, DIVORCE, MARIE, VEUF, Legislation, parts_en_quarts, revenus
-from .marges import Marges
+from .fiscal import CELIBATAIRE, DIVORCE, MARIE, VEUF, Legislation, parts_en_quarts, revenus, tranche_marginale
+from .marges import MARGES_TRANCHES_QUOTIENT, Marges
 
 NB_TRANCHES = 8
 TOP = 7  # rang de la tranche « plus de 100 000 € »
@@ -255,6 +255,9 @@ class Tirage:
     zone: np.ndarray
     rfr_cible: np.ndarray
     rfr: np.ndarray = field(default_factory=lambda: np.zeros(0))
+    # Revenu imposable R de FIS-001 (équations 1 à 6), recalculé avec le RFR : il classe les foyers par tranche
+    # de quotient R / N (marges 7 et 8, C-B10-b). Il dépend du partage du complément (R = RFR − complément).
+    r_imposable: np.ndarray = field(default_factory=lambda: np.zeros(0))
     quarts: np.ndarray = field(default_factory=lambda: np.zeros(0))
     resolus: dict = field(default_factory=dict)
     # Salaires au sens d'IRCOM (imposables + S1, S2, S4, S5 déclarés) : colonne de la marge 4.
@@ -648,7 +651,7 @@ def repartir(tir: Tirage, poids: np.ndarray, postes: list, structure: dict, leg:
     tir.s1, tir.s2 = s1, s2
     tir.x = np.where(nul, 0, np.where(ajoute, bas, haut))
     tir.complement = comp
-    tir.rfr = revenus(s1, s2, tir.p1, tir.p2, tir.x, zero, tir.nb65, comp, leg)[1]
+    tir.r_imposable, tir.rfr = revenus(s1, s2, tir.p1, tir.p2, tir.x, zero, tir.nb65, comp, leg)
     tir.ajustements_marches = (int(np.count_nonzero(retire)), int(np.count_nonzero(ajoute)))
     tir.postes = montants
     tir.salaires_exoneres = exo
@@ -660,7 +663,7 @@ def repartir(tir: Tirage, poids: np.ndarray, postes: list, structure: dict, leg:
 
 @dataclass
 class Contrainte:
-    marge: int  # 1 à 6
+    marge: int  # 1 à 6 (IR-REC), 7 et 8 (C-B10-b)
     libelle: str
     cible: float
     colonne: np.ndarray
@@ -747,8 +750,22 @@ def contraintes(m: Marges, tir: Tirage, tolerances: dict, seuil_fusion: int) -> 
     for dd, pbar in sorted(m.parts_moyennes.items()):
         dedans = (dix == dd).astype(np.float64)
         res.append(Contrainte(6, f"dixième {dd}", 0.0, dedans * (parts - pbar), tolerances[6], pbar, dedans))
+    # Marges 7 et 8 (C-B10-b) : foyers par tranche de quotient R / N, seuils du tableau du taux marginal.
+    tq = m.tranches_quotient
+    if tq is not None:
+        k = tranches_quotient(tir.r_imposable, tir.quarts, tq.seuils)
+        for marge in sorted(MARGES_TRANCHES_QUOTIENT):
+            for kk in MARGES_TRANCHES_QUOTIENT[marge]:
+                dedans = (k == kk).astype(np.float64)
+                cible = tq.cibles[kk - 1]
+                res.append(Contrainte(marge, f"tranche de quotient {kk}", cible, dedans, tolerances[marge], cible))
     assert all(len(c.colonne) == n for c in res)
     return res, fusions
+
+
+def tranches_quotient(r: np.ndarray, quarts: np.ndarray, seuils: list[int]) -> np.ndarray:
+    """Tranche de quotient (1 à 5) : sortie `tranche_marginale` de FIS-001, seuil σ_1 = 0 implicite."""
+    return tranche_marginale(r, quarts, (0, *seuils))
 
 
 def dixiemes(rfr: np.ndarray, quarts: np.ndarray, bornes: list[int]) -> np.ndarray:

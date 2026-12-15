@@ -415,3 +415,63 @@ def test_moteur_charge_la_population(pop1):
     assert moteur.Partie(pop1.octets(), params, territoires, 2).empreinte_donnees() == empreinte
     versionne = (jeu / "menages.json").read_bytes()
     assert moteur.Partie(versionne, params, territoires, 1).empreinte_donnees() == empreinte
+
+
+# ------------------------------------------------------------------- correction C-B10-b (marges 7 et 8)
+
+
+def test_tranche_marginale_suit_la_regle_entiere_du_moteur():
+    from pipeline.population.fiscal import tranche_marginale
+
+    # Barème jouet du test `bareme` de fis001.rs : seuils 0, 100, 200.
+    seuils = (0, 100, 200)
+    r = np.array([10, 100, 101, 201, 300, 300])
+    quarts = np.array([0, 4, 4, 4, 8, 6])
+    assert tranche_marginale(r, quarts, seuils).tolist() == [3, 1, 2, 3, 2, 2]  # 4 × 300 = 6 × 200 : pas au-delà
+    assert LEG.seuils == (0, 11497, 29315, 83823, 180294)
+
+
+def test_marges_tranches_quotient_ramenees_aux_residents(entrees):
+    from pipeline.population import marges
+
+    tq = marges.charger_tranches_quotient(RACINE / "validation/donnees", 2024, 41_337_236)
+    assert tq.publies == [13_132_148.0, 20_930_797.0, 6_868_031.0, 434_112.0, 61_476.0]
+    assert tq.seuils == list(LEG.seuils[1:])
+    assert sum(tq.cibles) == pytest.approx(41_337_236, rel=1e-12)
+    assert all(c / p == pytest.approx(41_337_236 / 41_426_564) for c, p in zip(tq.cibles, tq.publies, strict=True))
+    # Désactivée dans la structure versionnée tant que la reconstruction groupée n'a pas eu lieu.
+    assert entrees.marges.tranches_quotient is None
+
+
+@pytest.fixture(scope="module")
+def entrees_c_b10_b():
+    struct = copy.deepcopy(population.Entrees.charger().structure)
+    struct["plan"]["marges_tranches_quotient"] = True
+    return population.Entrees.charger(structure=struct)
+
+
+def test_c_b10_b_tient_toutes_les_marges_et_le_moteur_le_confirme(entrees_c_b10_b):
+    e = entrees_c_b10_b
+    assert e.marges.tolerances[7] == 0.02 and e.marges.tolerances[8] == 0.05
+    r = population.construire(1, e)
+    for k, m in r.rapport["par_marge"].items():
+        assert abs(m["max"]) <= e.marges.tolerances[k], (k, m)
+    assert set(r.rapport["par_marge"]) == {1, 2, 3, 4, 5, 6, 7, 8}
+    ec = population.ecarts_document(r.document, e, r.salaires_exoneres)
+    assert set(ec) == set(range(1, 9)) and all(ec[k] <= e.marges.tolerances[k] for k in ec)
+    assert "foyers_changes_de_tranche" in r.rapport["essais"][-1]
+    assert r.rapport["essais"][-1]["foyers_changes_de_tranche"] == 0
+    try:
+        moteur = importlib.import_module("france2027_moteur")
+    except ImportError:
+        if os.environ.get("F2027_EXIGER_MOTEUR") == "1":
+            raise
+        pytest.skip("module france2027_moteur non construit (make py)")
+    jeu = RACINE / "data/jeu"
+    partie = moteur.Partie(r.octets(), (jeu / "params.json").read_bytes(), (jeu / "territoires.json").read_bytes(), 1)
+    s = json.loads(partie.sorties_foyers())
+    w = np.array(s["poids"])
+    tm = np.array(s["tranche_marginale"])
+    tq = e.marges.tranches_quotient
+    for k in range(1, 6):
+        assert float(w[tm == k].sum()) == pytest.approx(tq.cibles[k - 1], rel=1e-4), k
