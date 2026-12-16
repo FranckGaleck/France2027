@@ -163,6 +163,14 @@ impl Partie {
         self.interne.previsions_a_preparer_json()
     }
 
+    /// Base de référence indexée (JSON `Lot`, A4b, point 22) : le lot que dépose le robot statu quo.
+    fn base_de_reference(&mut self, py: Python<'_>) -> PyResult<String> {
+        self.interne
+            .base_de_reference()
+            .map(|l| l.vers_json())
+            .map_err(|e| erreur(py, e))
+    }
+
     /// Prévision en cache (JSON) ou `None`.
     fn prevision_en_cache(
         &self,
@@ -372,6 +380,28 @@ fn prevoir_membre<'py>(
     Ok(PyBytes::new(py, &o))
 }
 
+/// Contexte de prévision de l'état de création avec un programme daté (validation, A4b, point 24) : octets.
+/// `programme_json` : `[{"mois_effet": n, "changements": [{"id", "valeur"}]}]`.
+#[cfg(feature = "acces-test")]
+#[pyfunction]
+#[pyo3(signature = (menages, params, territoires, graine, programme_json, macro_json = None))]
+fn contexte_programme<'py>(
+    py: Python<'py>,
+    menages: &[u8],
+    params: &[u8],
+    territoires: &[u8],
+    graine: &Bound<'_, PyAny>,
+    programme_json: &str,
+    macro_json: Option<&[u8]>,
+) -> PyResult<Bound<'py, PyBytes>> {
+    let d = donnees(py, menages, params, territoires, macro_json)?;
+    let g = lire_graine(py, graine)?;
+    let o = f27_api::validation::contexte_programme_json(&d, g, programme_json)
+        .and_then(|c| c.octets())
+        .map_err(|e| erreur(py, e))?;
+    Ok(PyBytes::new(py, &o))
+}
+
 /// Résumé JSON d'un résultat de membre.
 #[pyfunction]
 fn resume_membre(py: Python<'_>, octets: &[u8]) -> PyResult<String> {
@@ -397,5 +427,7 @@ fn france2027_moteur(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(prevoir_membre, m)?)?;
     m.add_function(wrap_pyfunction!(resume_membre, m)?)?;
     m.add_function(wrap_pyfunction!(version_moteur, m)?)?;
+    #[cfg(feature = "acces-test")]
+    m.add_function(wrap_pyfunction!(contexte_programme, m)?)?;
     Ok(())
 }

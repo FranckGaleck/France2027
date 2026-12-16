@@ -33,6 +33,8 @@ pub mod partie;
 pub mod prix;
 pub mod reel;
 pub mod sauvegarde;
+#[cfg(feature = "acces-test")]
+pub mod validation;
 pub mod vue;
 
 /// Branchement de FIS-001 sur l'état (déplacé dans `f27_econ::microsimulation` ; chemin du J0 conservé).

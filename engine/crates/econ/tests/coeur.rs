@@ -631,9 +631,21 @@ fn monde(graine: u64) -> ParametresCoeur {
 /// valeur non finie, chômage dans [2 % ; 20 %], écart de production dans ± 8 %.
 #[test]
 fn stabilite_vingt_mondes() {
+    stabilite(20);
+}
+
+/// La même propriété sur 1 000 mondes (`cargo test --release -- --ignored stabilite_mille_mondes`), pour la
+/// suite de validation.
+#[test]
+#[ignore]
+fn stabilite_mille_mondes() {
+    stabilite(1000);
+}
+
+fn stabilite(nb_mondes: u64) {
     let f = fixture(1.0, 0.0);
     let d = donnees(&f, Some(&BaremeTest));
-    for graine in 0..20u64 {
+    for graine in 0..nb_mondes {
         let p = monde(graine);
         let g = Graine::depuis_u64(1_000 + graine).unwrap();
         let chocs = |k: usize| {

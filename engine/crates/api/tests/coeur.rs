@@ -219,3 +219,342 @@ fn aveuglement_du_coeur() {
     assert_eq!(a.etat().publications.ecarts, b.etat().publications.ecarts);
     assert_ne!(a.etat().publications.publiees, b.etat().publications.publiees);
 }
+
+/// Stabilité sur le paquet de jeu (fixture v2) : 50 graines, 36 mois, mondes tirés dans les lois du registre
+/// (`cargo test --release -- --ignored stabilite_paquet`).
+#[test]
+#[ignore]
+fn stabilite_paquet() {
+    let mut extremes = (f64::MAX, f64::MIN, f64::MAX, f64::MIN);
+    for graine in 0..50u64 {
+        let mut p = Partie::creer(donnees(), Graine::depuis_u64(graine).unwrap()).unwrap();
+        for _ in 0..36 {
+            p.avancer_mois().unwrap();
+        }
+        for x in &p.etat().publications.publiees {
+            let v = x.y1.as_ref().unwrap().valeur.valeur();
+            match x.variable.as_str() {
+                "chomage.taux" => {
+                    extremes.0 = extremes.0.min(v);
+                    extremes.1 = extremes.1.max(v);
+                    assert!((0.02..0.2).contains(&v), "graine {graine} : chômage {v}");
+                }
+                "pib.croissance_trimestrielle" => {
+                    extremes.2 = extremes.2.min(v);
+                    extremes.3 = extremes.3.max(v);
+                    assert!(v.abs() < 0.05, "graine {graine} : croissance {v}");
+                }
+                _ => assert!(v.is_finite()),
+            }
+        }
+    }
+    eprintln!(
+        "chômage dans [{:.4} ; {:.4}], croissance trimestrielle dans [{:.4} ; {:.4}]",
+        extremes.0, extremes.1, extremes.2, extremes.3
+    );
+}
+
+/// Paquet à 4 membres où les seuils 2 et 3 du barème sont indexés « prix » (champ `indexation`, A4b, point 22).
+fn donnees_indexees() -> Donnees {
+    let params = commun::avec_parametres_jeu(
+        PARAMS,
+        &[
+            ("jeu.conseillers.nb_membres", "entier", 4.0),
+            ("jeu.conseillers.quantile_bas", "part", 0.1),
+            ("jeu.conseillers.quantile_haut", "part", 0.9),
+        ],
+    );
+    let mut v: serde_json::Value = serde_json::from_slice(&params).unwrap();
+    for p in v["parametres"].as_array_mut().unwrap() {
+        if [
+            "fiscal.ir.bareme.tranche_2.seuil",
+            "fiscal.ir.bareme.tranche_3.seuil",
+        ]
+        .contains(&p["id"].as_str().unwrap())
+        {
+            p["indexation"] = "prix".into();
+        }
+    }
+    Donnees::depuis_octets_paquet(
+        MENAGES,
+        &serde_json::to_vec(&v).unwrap(),
+        TERRITOIRES,
+        Some(MACRO_V2),
+    )
+    .unwrap()
+}
+
+/// Base de référence indexée (A4b, point 22) : seuls les paramètres indexés « prix » bougent, du facteur `1 + π̂`
+/// (médiane de l'inflation de référence), ramenés à l'euro ; fonction pure de l'état ; vide sans paramètre indexé.
+#[test]
+fn base_de_reference_indexee() {
+    let mut p = Partie::creer(donnees_indexees(), Graine::depuis_u64(3).unwrap()).unwrap();
+    let lot = p.base_de_reference().unwrap();
+    assert_eq!(lot.nature, f27_api::NatureLot::TexteBudgetaire);
+    let ids: Vec<&str> = lot.changements.iter().map(|c| c.id.as_str()).collect();
+    assert_eq!(
+        ids,
+        [
+            "fiscal.ir.bareme.tranche_2.seuil",
+            "fiscal.ir.bareme.tranche_3.seuil"
+        ]
+    );
+    let prevision = p.prevoir(&f27_api::Lot::base(), f27_api::Horizon::Ans3).unwrap();
+    let inflation = prevision
+        .series
+        .iter()
+        .find(|s| s.variable == "prix.inflation")
+        .unwrap();
+    let pi = inflation
+        .points
+        .iter()
+        .find(|x| x.trimestre.annee == 2028 && x.trimestre.trimestre == 4)
+        .unwrap()
+        .reference
+        .mediane;
+    assert!(pi > 0.0 && pi < 0.05, "{pi}");
+    let base = p
+        .etat()
+        .legislation
+        .valeur("fiscal.ir.bareme.tranche_2.seuil")
+        .unwrap()
+        .brute();
+    assert!((lot.changements[0].valeur - base * (1.0 + pi)).abs() <= 0.5);
+    assert_eq!(lot.changements[0].valeur, lot.changements[0].valeur.trunc());
+    // Fonction pure : même résultat au second appel et sur une autre partie de même graine.
+    assert_eq!(p.base_de_reference().unwrap(), lot);
+    let mut q = Partie::creer(donnees_indexees(), Graine::depuis_u64(3).unwrap()).unwrap();
+    assert_eq!(q.base_de_reference().unwrap(), lot);
+    // Sans paramètre indexé : lot vide.
+    let mut r = Partie::creer(donnees_ensemble(), Graine::depuis_u64(3).unwrap()).unwrap();
+    assert!(r.base_de_reference().unwrap().changements.is_empty());
+}
+
+/// Chemin de la validation (A4b, point 24) : contexte de l'état de création, programme daté dans `base_connue` ;
+/// programme vide = contexte du jeu ; un programme à effet futur ne change pas les trimestres antérieurs.
+#[test]
+fn contexte_programme_de_validation() {
+    use f27_api::validation::contexte_programme_json;
+    let d = donnees_ensemble();
+    let g = Graine::depuis_u64(3).unwrap();
+    let vide = contexte_programme_json(&d, g, "[]").unwrap();
+    let mut p = Partie::creer(d.clone(), g).unwrap();
+    assert_eq!(vide.octets().unwrap(), p.contexte_prevision().unwrap());
+    let programme =
+        r#"[{"mois_effet": 8, "changements": [{"id": "fiscal.ir.bareme.tranche_2.taux", "valeur": 0.14}]}]"#;
+    let avec = contexte_programme_json(&d, g, programme).unwrap();
+    let base = f27_api::Lot::base();
+    for m in 1..=4u16 {
+        let a = f27_api::prevoir_membre(&avec, m, &base, f27_api::Horizon::Ans3).unwrap();
+        let s = f27_api::prevoir_membre(&vide, m, &base, f27_api::Horizon::Ans3).unwrap();
+        let pib = |r: &f27_api::ResultatMembre| {
+            r.series
+                .iter()
+                .find(|x| x.variable == "pib.croissance_trimestrielle")
+                .unwrap()
+                .valeurs
+                .clone()
+        };
+        let (pa, ps) = (pib(&a), pib(&s));
+        // Mois 8 = janvier 2028 : 2027T2 à T4 identiques (nombres aléatoires communs), écart dès 2028T1.
+        assert_eq!(a.trimestres[3].annee, 2028);
+        assert_eq!(pa[..3], ps[..3], "membre {m}");
+        assert_ne!(pa[3], ps[3], "membre {m}");
+    }
+    assert!(contexte_programme_json(&d, g, "{").is_err());
+}
+
+/// Symétrie (A4b, point 25) : pour chaque paramètre légal du paquet, `+δ` et `−δ` passent par le même code et
+/// la réponse de premier ordre est opposée (`|e⁺ + e⁻| ≤ 15 % · max |e|`, plus un plancher de 1e-6, relatif
+/// ou absolu, pour les marches de la microsimulation), sur chaque
+/// variable publiée et sur les recettes de l'IR, au dernier trimestre de `Ans3`, pour deux membres. `δ` : 0,5 point
+/// pour une part, 1 % pour un montant ou un coefficient, une unité pour un entier ou une année. Un paramètre
+/// dont l'un des deux sens est refusé par une borne de domaine est sauté (la borne vaut dans les deux sens).
+/// Paramètres en euros ou sans dimension (seuils, plafonds, coefficients) : signe opposé seulement, la réponse
+/// de la microsimulation y étant en marches.
+#[test]
+fn symetrie_premier_ordre() {
+    let d = donnees_ensemble();
+    let mut p = Partie::creer(d.clone(), Graine::depuis_u64(13).unwrap()).unwrap();
+    let ctx = f27_api::ContextePrevision::depuis_octets(&p.contexte_prevision().unwrap()).unwrap();
+    let legaux: Vec<_> = d
+        .parametres()
+        .iter()
+        .filter(|x| x.nature == f27_api::parametres::Nature::Legal)
+        .map(|x| (x.id.clone(), x.centrale.unite()))
+        .collect();
+    let derniere = |r: &f27_api::ResultatMembre| -> Vec<f64> {
+        r.series.iter().map(|s| *s.valeurs.last().unwrap()).collect()
+    };
+    let references: Vec<_> = [1u16, 2]
+        .iter()
+        .map(|&m| f27_api::prevoir_membre(&ctx, m, &f27_api::Lot::base(), f27_api::Horizon::Ans3).unwrap())
+        .collect();
+    let noms: Vec<String> = references[0].series.iter().map(|x| x.variable.clone()).collect();
+    let bases: Vec<Vec<f64>> = references.iter().map(derniere).collect();
+    let mut testes = 0;
+    let mut sautes = Vec::new();
+    let mut ecarts: Vec<String> = Vec::new();
+    for (id, unite) in legaux {
+        let v = p.etat().legislation.valeur(&id).unwrap().brute();
+        // Sans pas de la loi (sans dimension, années) : `bornes` ne s'applique pas, domaine de l'unité seulement.
+        let bornes = p.bornes(&id, &f27_api::Lot::base()).ok();
+        let brut = match unite {
+            f27_api::parametres::Unite::Part => 0.005_f64.min(v / 2.0),
+            f27_api::parametres::Unite::Entier | f27_api::parametres::Unite::Annees => 1.0,
+            _ => (v * 0.01).abs(),
+        };
+        // Écart ramené au pas de la loi (au moins un pas).
+        let delta = match bornes.as_ref().and_then(|b| b.quantum) {
+            Some(q) => f27_core::arrondi::Arrondi::EuroLePlusProche.appliquer(brut / q).max(1.0) * q,
+            None => brut,
+        };
+        let lot = |x: f64| f27_api::Lot {
+            nature: f27_api::NatureLot::TexteOrdinaire,
+            changements: vec![f27_conseil::Changement {
+                id: id.clone(),
+                valeur: x,
+            }],
+        };
+        let (haut, bas) = (lot(v + delta), lot(v - delta));
+        let dans_bornes = bornes
+            .as_ref()
+            .is_none_or(|b| b.min <= v - delta && v + delta <= b.max);
+        if delta <= 0.0 || !dans_bornes || v - delta < 0.0 {
+            sautes.push(id.clone());
+            continue;
+        }
+        testes += 1;
+        for m in [1u16, 2] {
+            let base = &bases[usize::from(m) - 1];
+            let h = derniere(&f27_api::prevoir_membre(&ctx, m, &haut, f27_api::Horizon::Ans3).unwrap());
+            let b = derniere(&f27_api::prevoir_membre(&ctx, m, &bas, f27_api::Horizon::Ans3).unwrap());
+            for j in 0..base.len() {
+                let (eh, eb) = (h[j] - base[j], b[j] - base[j]);
+                let echelle = eh.abs().max(eb.abs());
+                // Plancher : marches de la microsimulation (5 000 foyers, euros entiers), 1e-6 relatif ou absolu.
+                let plancher = 1e-6 * base[j].abs().max(1.0);
+                // Seuils, montants et coefficients : la population est discrète (des foyers franchissent le
+                // seuil), la réponse est en marches ; seul le signe opposé est exigé (non-linéarité de FIS-001).
+                // Non-linéarité déclarée : minimum et plafond de l'abattement de 10 % sur les pensions (FIS-001,
+                // CGI art. 158 5-a) ; une hausse du taux fait passer plus de foyers au plafond qu'une baisse n'en
+                // fait sortir. Sur les recettes de l'IR seulement ; les variables macro restent à 15 %.
+                let declaree = id == "fiscal.ir.abattement_pensions.taux"
+                    && noms[j] == f27_conseil::prevision::VARIABLE_RECETTES_IR;
+                let continu = unite == f27_api::parametres::Unite::Part && !declaree;
+                let symetrique = if continu {
+                    (eh + eb).abs() <= 0.15 * echelle + plancher
+                } else {
+                    eh * eb <= plancher * plancher
+                };
+                if !symetrique {
+                    ecarts.push(format!("{id} m{m} s{j} : {eh:e} / {eb:e}"));
+                }
+            }
+        }
+    }
+    eprintln!("symétrie : {testes} paramètres testés, sautés : {sautes:?}");
+    assert!(ecarts.is_empty(), "{}", ecarts.join("\n"));
+    assert!(testes > 0);
+}
+
+/// Invariants (A4b, point 25) : `trimestre` vérifie `I2` à `I7` à chaque appel et rend une erreur sinon. Le réel
+/// et les 30 membres (bandes prévues de chaque trimestre, prévisions `Ans3` et `Ans10` d'une mesure) tournent
+/// sans erreur sur 36 mois et 20 graines, avec une mesure à la hausse (graines paires) et à la baisse (impaires).
+/// Long en profil de test : `cargo test --release -- --ignored invariants_reel_et_membres`.
+#[test]
+#[ignore]
+fn invariants_reel_et_membres() {
+    let params = commun::avec_parametres_jeu(
+        PARAMS,
+        &[
+            ("jeu.conseillers.nb_membres", "entier", 30.0),
+            ("jeu.conseillers.quantile_bas", "part", 0.1),
+            ("jeu.conseillers.quantile_haut", "part", 0.9),
+        ],
+    );
+    let d = Donnees::depuis_octets_paquet(MENAGES, &params, TERRITOIRES, Some(MACRO_V2)).unwrap();
+    for graine in 0..20u64 {
+        let mut p = Partie::creer(d.clone(), Graine::depuis_u64(graine).unwrap()).unwrap();
+        let v = p
+            .etat()
+            .legislation
+            .valeur("fiscal.ir.bareme.tranche_2.taux")
+            .unwrap()
+            .brute();
+        let sens = if graine % 2 == 0 { 1.0 } else { -1.0 };
+        let lot = f27_api::Lot {
+            nature: f27_api::NatureLot::TexteOrdinaire,
+            changements: vec![f27_conseil::Changement {
+                id: "fiscal.ir.bareme.tranche_2.taux".to_owned(),
+                valeur: v + sens * 0.01,
+            }],
+        };
+        for h in [f27_api::Horizon::Ans3, f27_api::Horizon::Ans10] {
+            p.prevoir(&lot, h).unwrap();
+        }
+        p.appliquer(f27_api::Commande::Deposer { lot }).unwrap();
+        for _ in 0..36 {
+            p.avancer_mois().unwrap();
+        }
+        assert_eq!(
+            p.etat().publications.ecarts.len(),
+            12 * VARIABLES_PUBLIEES.len(),
+            "graine {graine}"
+        );
+    }
+}
+
+/// Parallèle = séquentiel avec les séries macro (A4b, point 25) : un fil par membre, dans le désordre, chacun avec
+/// sa copie des octets du contexte, après un trimestre réel ; même `Prevision` au bit près que `prevoir`.
+#[test]
+fn parallele_egal_sequentiel_avec_coeur() {
+    use f27_api::{ContextePrevision, Horizon, Lot, prevoir_membre};
+    let mut p = Partie::creer(donnees_ensemble(), Graine::depuis_u64(21).unwrap()).unwrap();
+    p.avancer_mois().unwrap();
+    let octets_ctx = p.contexte_prevision().unwrap();
+    let nb = ContextePrevision::depuis_octets(&octets_ctx)
+        .unwrap()
+        .nb_membres() as u16;
+    let v = p
+        .etat()
+        .legislation
+        .valeur("fiscal.ir.bareme.tranche_2.taux")
+        .unwrap()
+        .brute();
+    let lot = Lot {
+        nature: f27_api::NatureLot::TexteOrdinaire,
+        changements: vec![f27_conseil::Changement {
+            id: "fiscal.ir.bareme.tranche_2.taux".to_owned(),
+            valeur: v + 0.01,
+        }],
+    };
+    let h = Horizon::Ans3;
+    let en_fils = |lot: &Lot| -> Vec<Vec<u8>> {
+        let fils: Vec<_> = (1..=nb)
+            .rev()
+            .map(|m| {
+                let (ctx, lot) = (octets_ctx.clone(), lot.clone());
+                std::thread::spawn(move || {
+                    let c = ContextePrevision::depuis_octets(&ctx).unwrap();
+                    (m, prevoir_membre(&c, m, &lot, h).unwrap().octets().unwrap())
+                })
+            })
+            .collect();
+        let mut r: Vec<(u16, Vec<u8>)> = fils.into_iter().map(|f| f.join().unwrap()).collect();
+        r.sort_by_key(|(m, _)| *m);
+        r.into_iter().map(|(_, o)| o).collect()
+    };
+    let mut parallele = p.clone();
+    parallele
+        .integrer_prevision(&Lot::base(), h, &en_fils(&Lot::base()))
+        .unwrap();
+    let a = parallele.integrer_prevision(&lot, h, &en_fils(&lot)).unwrap();
+    let b = p.clone().prevoir(&lot, h).unwrap();
+    assert!(
+        b.series
+            .iter()
+            .any(|s| s.variable == "pib.croissance_trimestrielle")
+    );
+    assert_eq!(a.octets().unwrap(), b.octets().unwrap());
+}

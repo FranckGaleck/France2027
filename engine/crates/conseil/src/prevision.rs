@@ -243,9 +243,24 @@ pub fn prevoir_membre(
             if let Some(coeur) = &d.coeur {
                 let population = PopulationCoeur::depuis(&d.population, &d.territoires)
                     .map_err(|e| ErreurMoteur::donnees("menages.json", e))?;
-                let projection = projeter(ctx, coeur, &population, m, &trimestres, &|_| {
-                    Ok([legislation.clone(), legislation.clone(), legislation.clone()])
-                })?;
+                // Législation de chaque mois : en vigueur, plus les lois adoptées connues à leur date d'effet
+                // (`base_connue` : programme daté de la validation, A4b, point 24), puis le lot.
+                let par_mois = |t: TrimestreCivil| -> Result<[TableParametres; 3], ErreurMoteur> {
+                    let k = |j: i64| -> Result<TableParametres, ErreurMoteur> {
+                        let mut l = d.legislation.clone();
+                        for a in &d.base_connue {
+                            if i64::from(a.mois_effet.valeur()) <= j {
+                                for v in &a.changements {
+                                    l.fixer(&v.id, v.valeur)?;
+                                }
+                            }
+                        }
+                        lot.appliquer_a(&l)
+                    };
+                    let [a, b, c] = crate::projection::mois_de_jeu(ctx, t);
+                    Ok([k(a)?, k(b)?, k(c)?])
+                };
+                let projection = projeter(ctx, coeur, &population, m, &trimestres, &par_mois)?;
                 for (j, id) in VARIABLES_PUBLIEES.iter().enumerate() {
                     macro_series.push(SerieMembre {
                         variable: (*id).to_owned(),

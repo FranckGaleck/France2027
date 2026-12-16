@@ -146,6 +146,15 @@ impl Partie {
         self.interne.previsions_a_preparer_json()
     }
 
+    /// Base de référence indexée (JSON `Lot`, A4b, point 22) ; calcule la prévision de base `Ans3` si besoin.
+    #[wasm_bindgen(js_name = baseDeReference)]
+    pub fn base_de_reference(&mut self) -> Result<String, JsError> {
+        self.interne
+            .base_de_reference()
+            .map(|l| l.vers_json())
+            .map_err(erreur)
+    }
+
     /// Prévision en cache (JSON `Prevision`) ou `undefined`.
     #[wasm_bindgen(js_name = previsionEnCache)]
     pub fn prevision_en_cache(

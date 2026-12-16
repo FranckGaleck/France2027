@@ -53,6 +53,16 @@ pub fn loi_jointe(donnees: &Donnees) -> LoiJointe {
 
 /// Contexte de prévision de l'état (A4a, point 9).
 pub fn contexte_prevision(etat: &Etat, donnees: &Donnees) -> Result<ContextePrevision, ErreurMoteur> {
+    // Aucune loi adoptée avec date d'effet future tant que la procédure (B3b) n'existe pas.
+    contexte_avec_base_connue(etat, donnees, Vec::new())
+}
+
+/// Contexte de prévision avec les lois adoptées connues `base_connue` (validation, A4b, point 24).
+pub(crate) fn contexte_avec_base_connue(
+    etat: &Etat,
+    donnees: &Donnees,
+    base_connue: Vec<f27_conseil::contexte::ApplicationConnue>,
+) -> Result<ContextePrevision, ErreurMoteur> {
     let lois = lois_marginales(donnees);
     let theta_membres = etat
         .conseillers
@@ -73,8 +83,7 @@ pub fn contexte_prevision(etat: &Etat, donnees: &Donnees) -> Result<ContextePrev
         calendrier: etat.calendrier,
         legislation: etat.legislation.clone(),
         historique: etat.historique.clone(),
-        // Aucune loi adoptée avec date d'effet future tant que la procédure (B3b) n'existe pas.
-        base_connue: Vec::new(),
+        base_connue,
         reglages: etat.reglages.clone(),
         territoires: donnees.territoires().to_vec(),
         population: etat.population.clone(),

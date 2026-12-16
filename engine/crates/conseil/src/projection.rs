@@ -171,15 +171,17 @@ pub fn legislations_du_trimestre(
     ctx: &ContextePrevision,
     t: TrimestreCivil,
 ) -> Result<[TableParametres; 3], ErreurMoteur> {
+    let [a, b, c] = mois_de_jeu(ctx, t);
+    let l = |j: i64| crate::prevision::legislation_au_mois(ctx, j.max(0));
+    Ok([l(a)?, l(b)?, l(c)?])
+}
+
+/// Numéros de mois de jeu des trois mois de `t` (1 = mois de départ ; ≤ 0 : avant le départ).
+pub fn mois_de_jeu(ctx: &ContextePrevision, t: TrimestreCivil) -> [i64; 3] {
     let depart = ctx.donnees().calendrier.depart;
-    let mois = |rang: u8| -> Result<TableParametres, ErreurMoteur> {
-        let m = 3 * (t.trimestre - 1) + 1 + rang;
-        let j = (i64::from(t.annee) * 12 + i64::from(m))
-            - (i64::from(depart.annee) * 12 + i64::from(depart.mois))
-            + 1;
-        crate::prevision::legislation_au_mois(ctx, j.max(0))
-    };
-    Ok([mois(0)?, mois(1)?, mois(2)?])
+    let debut = i64::from(t.annee) * 12 + 3 * (i64::from(t.trimestre) - 1) + 1;
+    let zero = i64::from(depart.annee) * 12 + i64::from(depart.mois) - 1;
+    [debut - zero, debut + 1 - zero, debut + 2 - zero]
 }
 
 /// Bande prévue par les conseillers pour `t` (A7, point 2 ; A4a, point 8, étape 5) : chaque membre projette `t`

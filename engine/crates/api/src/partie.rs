@@ -8,11 +8,14 @@
 use std::collections::BTreeMap;
 
 use f27_conseil::prevision::{agreger, membres_sequentiels};
-use f27_conseil::{ContextePrevision, Horizon, Lot, NatureLot, Prevision, ResultatMembre};
+use f27_conseil::{Changement, ContextePrevision, Horizon, Lot, NatureLot, Prevision, ResultatMembre};
+use f27_core::arrondi::Arrondi;
 use f27_core::calendrier::{INDICE_BILAN, INDICE_FIN};
+use f27_core::canonique;
 use f27_core::empreinte::{CONTEXTE_PRIX, empreinte_de};
 use f27_core::unites::Mois;
 use f27_core::{Empreinte, ErreurMoteur, Graine, MotifRefus, Refus};
+use f27_econ::parametres::{Indexation, Nature, quantum};
 use serde_json::json;
 
 use crate::agregats::{self, AgregatNational, AgregatTerritoire, SortiesFoyers};
@@ -473,6 +476,75 @@ impl Partie {
         let p = agreger(&ctx, lot, horizon, &variantes, &references)?;
         self.previsions.insert(cle, p.clone());
         Ok(p)
+    }
+
+    /// Base de référence indexée (A4b, point 22) : fonction pure de l'état et de la prévision de base `Ans3`. Chaque
+    /// paramètre légal indexé « prix » est multiplié par `1 + π̂`, puis ramené à son pas. `π̂` est la médiane, sur
+    /// les membres, de `prix.inflation` (glissement annuel) au 4e trimestre de l'année civile du texte budgétaire,
+    /// dans la **référence** de la prévision de base (législation constante, sans circularité). Année du texte :
+    /// celle qui suit le prochain mois de dépôt (`jeu.calendrier.texte_budgetaire_mois_depot`, mois joué compris) ;
+    /// sans ce réglage, l'année qui suit le mois joué. Au-delà de l'horizon : dernier trimestre prévu. Lot de
+    /// nature `TexteBudgetaire`, vide sans cœur ou sans paramètre indexé.
+    pub fn base_de_reference(&mut self) -> Result<Lot, ErreurMoteur> {
+        let indexes: Vec<_> = self
+            .donnees
+            .parametres()
+            .iter()
+            .filter(|p| p.nature == Nature::Legal && p.indexation == Indexation::Prix)
+            .map(|p| p.id.clone())
+            .collect();
+        let mut lot = Lot {
+            nature: NatureLot::TexteBudgetaire,
+            changements: Vec::new(),
+        };
+        if indexes.is_empty() || self.donnees.coeur().is_none() {
+            return Ok(lot);
+        }
+        let k = self.etat.mois.valeur();
+        let joue = self.etat.calendrier.mois_de_l_indice(k);
+        let annee_texte = match self.etat.reglages.entier(MOIS_DEPOT_BUDGETAIRE) {
+            Ok(m) if i64::from(joue.mois) > m.valeur() => joue.annee + 2,
+            _ => joue.annee + 1,
+        };
+        let base = self.prevoir(&Lot::base(), Horizon::Ans3)?;
+        let serie = base
+            .series
+            .iter()
+            .find(|s| s.variable == "prix.inflation")
+            .ok_or_else(|| ErreurMoteur::PrevisionIncoherente {
+                detail: "base de référence : série prix.inflation absente de la prévision".to_owned(),
+            })?;
+        let point = serie
+            .points
+            .iter()
+            .rev()
+            .find(|p| {
+                p.trimestre.annee < annee_texte
+                    || (p.trimestre.annee == annee_texte && p.trimestre.trimestre == 4)
+            })
+            .or(serie.points.last())
+            .ok_or_else(|| ErreurMoteur::PrevisionIncoherente {
+                detail: "base de référence : prévision vide".to_owned(),
+            })?;
+        let pi = point.reference.mediane;
+        for id in indexes {
+            let v = self
+                .etat
+                .legislation
+                .valeur(&id)
+                .ok_or_else(|| ErreurMoteur::PrevisionIncoherente {
+                    detail: format!("base de référence : {id} absent de la législation"),
+                })?;
+            let brut = v.brute() * (1.0 + pi);
+            let valeur = match quantum(v.unite()) {
+                Some(q) => canonique(Arrondi::EuroLePlusProche.appliquer(brut * q as f64) as i64, q),
+                None => brut,
+            };
+            if valeur != v.brute() {
+                lot.changements.push(Changement { id, valeur });
+            }
+        }
+        Ok(lot)
     }
 
     // ---------------------------------------------------------------------------------- lectures réelles
