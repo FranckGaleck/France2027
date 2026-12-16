@@ -1165,7 +1165,9 @@ WASM : message `REFUS: ` suivi de ce JSON ; Python : attribut `refus` (un `dict`
     leviers exposés : un levier fermé en est absent ;
   * `"banc": false`, qui vaut `true` si le journal contient une commande `FixerParametreLegal`.
 * **Livré par J1-C1-4** (A4b, point 19 ; A7, points 1, 2 et 7), clés en fin :
-  * `"leviers"` : `[]` si `params.json` n'a pas la clé `leviers` (aucun filtre, comportement du J0) ;
+  * `"leviers"` : `[{"id", "parametres", "etiquette"}]`, leviers exposés seulement (un levier fermé est absent ;
+    `[]` : tous fermés) ; `null` si `params.json` n'a pas la clé `leviers` (aucune liste, aucun filtre, comportement
+    du J0) ;
   * `"banc"` : booléen ;
   * `"textes_prepares"` : `[{"texte": "<id>", "sens": "baisse" | "hausse", "lot": {…Lot, nature
     "TexteRectificatif"}}]`, dans l'ordre d'affichage (textes par `cle_ordre`, puis sens, croissants pour une graine
@@ -1178,7 +1180,8 @@ WASM : message `REFUS: ` suivi de ce JSON ; Python : attribut `refus` (un `dict`
     les législations publiques des trois mois. Elle est rangée en fin de la section 11
     (`ecarts: Vec<(variable, trimestre, BandePrevue)>`, avec `etat_publie_depart` juste avant). `null` sans membre ni
     quantiles de bande ;
-  * `publications.depuis_lancement` : un élément par variable publiée, dans l'ordre de `VariablesPubliees`,
+  * `publications.depuis_lancement` : un élément par variable publiée qui a un historique initial (`[]` sans
+    `macro.json`), dans l'ordre de `VariablesPubliees`,
     `{"id", "unite": "part", "reference": {"valeur", "trimestre"}, "derniere": {"valeur", "trimestre",
     "mois_publication"} | null, "variation": … | null}` (forme d'A7, point 1).
 * `previsionsAPreparer` (A7, point 7) : base `Ans3`, puis, aux indices 0 et 1, les lots de `textes_prepares` dans

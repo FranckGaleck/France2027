@@ -32,8 +32,8 @@ const REPLI_TRANCHE_B: readonly LevierAtelier[] = [
 ];
 
 export function leviersAtelier(vue: VueEtendue): readonly LevierAtelier[] {
-  const leviers: readonly LevierExpose[] | undefined = vue.leviers;
-  if (leviers === undefined) return REPLI_TRANCHE_B.filter((l) => l.parametres.every((p) => vue.legislation.some((x) => x.id === p)));
+  const leviers: readonly LevierExpose[] | null = vue.leviers ?? null;
+  if (leviers === null) return REPLI_TRANCHE_B.filter((l) => l.parametres.every((p) => vue.legislation.some((x) => x.id === p)));
   return leviers.map((l) => ({
     id: l.id,
     parametres: l.parametres,

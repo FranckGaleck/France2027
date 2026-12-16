@@ -19,9 +19,12 @@ const vue = {
   ressources: { capital_politique: 0, capacite_administrative: 0, places_ordre_du_jour: 0 },
   parlement: { textes: [] },
   etudes: { en_cours: [], rendues: [] },
-  publications: { historique_initial: [], publiees: [], provisoires: [] },
+  publications: { historique_initial: [], publiees: [], provisoires: [], depuis_lancement: [] },
   conseillers: { membres: 0, revision: 0 },
   agregat_national: { foyers_synthetiques: 5000, foyers_representes: 41e6, revenu_apres_ir_median_euros: 1, ir_droits_simples_total_euros: 1 },
+  leviers: null,
+  banc: false,
+  textes_prepares: [],
 } satisfies VueJoueur;
 
 describe("« Pourquoi ce chiffre ? »", () => {

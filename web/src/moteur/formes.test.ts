@@ -105,7 +105,7 @@ const PREVISION = {
   series: true,
 } as const satisfies Cles<Prevision>;
 const SERIE = { variable: true, unite: true, nature: true, points: true } as const satisfies Cles<SeriePrevision>;
-const POINT = { trimestre: true, mediane: true, bas: true, haut: true } as const satisfies Cles<PointPrevision>;
+const POINT = { trimestre: true, mediane: true, bas: true, haut: true, reference: true } as const satisfies Cles<PointPrevision>;
 const TRIMESTRE = { annee: true, trimestre: true } as const satisfies Cles<TrimestreCivil>;
 const DATE = { annee: true, mois: true } as const satisfies Cles<DateMois>;
 const RESUME = { m: true, empreinte_contexte: true, empreinte_lot: true, horizon: true } as const satisfies Cles<ResumeMembre>;
@@ -126,6 +126,9 @@ const VUE = {
   publications: true,
   conseillers: true,
   agregat_national: true,
+  leviers: true,
+  banc: true,
+  textes_prepares: true,
 } as const satisfies Cles<VueJoueur>;
 const LEGISLATION = { id: true, unite: true, valeur: true } as const satisfies Cles<VueJoueur["legislation"][number]>;
 const RESSOURCES = {
@@ -135,7 +138,7 @@ const RESSOURCES = {
 } as const satisfies Cles<VueJoueur["ressources"]>;
 const TEXTE = { numero: true, lot: true, etape: true, depose_a: true } as const satisfies Cles<TexteParlement>;
 const ETUDES = { en_cours: true, rendues: true } as const satisfies Cles<VueJoueur["etudes"]>;
-const PUBLICATIONS = { historique_initial: true, publiees: true, provisoires: true } as const satisfies Cles<
+const PUBLICATIONS = { historique_initial: true, publiees: true, provisoires: true, depuis_lancement: true } as const satisfies Cles<
   VueJoueur["publications"]
 >;
 const CONSEILLERS = { membres: true, revision: true } as const satisfies Cles<VueJoueur["conseillers"]>;

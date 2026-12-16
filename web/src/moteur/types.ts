@@ -290,6 +290,8 @@ export interface PointPrevision {
   readonly mediane: number;
   readonly bas: number;
   readonly haut: number;
+  /** Niveaux de la référence par membre (A4b, point 24) : médiane et quantiles. */
+  readonly reference: { readonly mediane: number; readonly bas: number; readonly haut: number };
 }
 
 export interface SeriePrevision {
@@ -370,6 +372,33 @@ export interface Publication {
   readonly y2: Millesime | null;
 }
 
+/** Publication de la partie, avec la bande que les conseillers prévoyaient et la position du publié en vigueur
+ * (ADR 0003-A7, point 2 ; `null` sans bande). */
+export interface PublicationPubliee extends Publication {
+  readonly prevu: { readonly mediane: number; readonly bas: number; readonly haut: number } | null;
+  readonly position: "dans" | "au_dessus" | "au_dessous" | null;
+}
+
+/** Variation « depuis le lancement » (ADR 0003-A7, point 1). */
+export interface VariationDepuisLancement {
+  readonly id: string;
+  readonly unite: string;
+  readonly reference: { readonly valeur: number; readonly trimestre: TrimestreCivil };
+  readonly derniere: {
+    readonly valeur: number;
+    readonly trimestre: TrimestreCivil;
+    readonly mois_publication: number;
+  } | null;
+  readonly variation: number | null;
+}
+
+/** Lot préparé (ADR 0003-A7, point 7) : un sens d'un texte préparé, « en vigueur ± delta ». */
+export interface LotPrepare {
+  readonly texte: string;
+  readonly sens: "baisse" | "hausse";
+  readonly lot: Lot;
+}
+
 /** Estimation provisoire affichée au `n`-ième mois du trimestre. */
 export interface EstimationProvisoire {
   readonly variable: string;
@@ -394,11 +423,23 @@ export interface VueJoueur {
   readonly etudes: { readonly en_cours: readonly EtudeEnCours[]; readonly rendues: readonly EtudeRendue[] };
   readonly publications: {
     readonly historique_initial: readonly Publication[];
-    readonly publiees: readonly Publication[];
+    readonly publiees: readonly PublicationPubliee[];
     readonly provisoires: readonly EstimationProvisoire[];
+    readonly depuis_lancement: readonly VariationDepuisLancement[];
   };
   readonly conseillers: { readonly membres: number; readonly revision: number };
   readonly agregat_national: AgregatNational;
+  /** Leviers exposés (A4b, point 19) ; `null` si le paquet n'a pas de clé `leviers` (aucune liste, aucun filtre). */
+  readonly leviers:
+    | readonly {
+        readonly id: string;
+        readonly parametres: readonly string[];
+        readonly etiquette: "valide" | "calibre_non_valide" | "effet_mecanique" | "simplification_de_jeu";
+      }[]
+    | null;
+  /** Le journal contient une commande `FixerParametreLegal` (partie de banc). */
+  readonly banc: boolean;
+  readonly textes_prepares: readonly LotPrepare[];
 }
 
 /** Révélation du monde caché (après `Terminer` seulement). */

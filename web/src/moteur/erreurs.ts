@@ -26,6 +26,8 @@ export const CODES_MOTEUR = [
   "PARTIE_EN_COURS",
   "PREVISION_INCOHERENTE",
   "CALCUL_NUMERIQUE",
+  /** Invariant comptable du cœur macro violé (J1-C1-4) : `{invariant, trimestre, ecart}`. */
+  "INVARIANT_COMPTABLE",
 ] as const;
 
 /** Codes propres au pont. */

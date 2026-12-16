@@ -62,7 +62,11 @@ fn sans_cle_leviers_aucun_filtre() {
     })
     .unwrap();
     let v = vue(&p);
-    assert_eq!(v["leviers"], serde_json::json!([]));
+    assert_eq!(
+        v["leviers"],
+        Value::Null,
+        "clé absente : aucune liste, aucun filtre"
+    );
     assert_eq!(v["banc"], false);
 }
 

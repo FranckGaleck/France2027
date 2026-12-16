@@ -23,7 +23,12 @@ function vue(publiees: Publication[] = [], extra: Partial<VueJoueur> = {}): VueJ
     ressources: { capital_politique: 60, capacite_administrative: 0, places_ordre_du_jour: 0 },
     parlement: { textes: [] },
     etudes: { en_cours: [], rendues: [] },
-    publications: { historique_initial: [], publiees, provisoires: [] },
+    publications: {
+      historique_initial: [],
+      publiees: publiees.map((p) => ({ ...p, prevu: null, position: null })),
+      provisoires: [],
+      depuis_lancement: [],
+    },
     conseillers: { membres: 30, revision: 0 },
     agregat_national: {
       foyers_synthetiques: 5000,
@@ -31,6 +36,9 @@ function vue(publiees: Publication[] = [], extra: Partial<VueJoueur> = {}): VueJ
       revenu_apres_ir_median_euros: 24_734,
       ir_droits_simples_total_euros: null,
     },
+    leviers: null,
+    banc: false,
+    textes_prepares: [],
     ...extra,
   };
 }

@@ -150,11 +150,13 @@ pub fn lots_prepares(etat: &Etat, donnees: &Donnees) -> Result<Vec<LotPrepare>, 
     Ok(sortie)
 }
 
-/// Variation « depuis le lancement » (A7, point 1) : pour chaque variable publiée, référence (dernière valeur de
+/// Variation « depuis le lancement » (A7, point 1) : pour chaque variable publiée qui a un historique initial
+/// (aucune sans `macro.json`), référence (dernière valeur de
 /// l'historique initial), dernière valeur publiée en vigueur (`y⁽²⁾` sinon `y⁽¹⁾`) et leur différence.
 fn depuis_lancement(p: &Publications) -> Vec<serde_json::Value> {
     VARIABLES_PUBLIEES
         .iter()
+        .filter(|id| p.historique_initial.iter().any(|x| x.variable == **id))
         .map(|id| {
             let reference = p
                 .historique_initial
@@ -247,14 +249,14 @@ pub fn vue_joueur_json(
         })
         .collect();
     let occupe = |v: &[crate::etat::Occupation]| -> i64 { v.iter().map(|o| o.points).sum() };
-    // A4b, point 19 : seuls les leviers exposés ; un levier fermé est absent.
-    let leviers: Vec<serde_json::Value> = donnees
-        .leviers()
-        .unwrap_or_default()
-        .iter()
-        .filter(|l| l.expose)
-        .map(|l| json!({"id": l.id, "parametres": l.parametres, "etiquette": l.etiquette}))
-        .collect();
+    // A4b, point 19 : seuls les leviers exposés ; un levier fermé est absent. Sans clé `leviers` dans le paquet :
+    // `null` (aucune liste, aucun filtre, comportement du J0) ; `[]` : tous les leviers sont fermés.
+    let leviers: Option<Vec<serde_json::Value>> = donnees.leviers().map(|l| {
+        l.iter()
+            .filter(|l| l.expose)
+            .map(|l| json!({"id": l.id, "parametres": l.parametres, "etiquette": l.etiquette}))
+            .collect()
+    });
     let textes_prepares: Vec<serde_json::Value> = lots_prepares(etat, donnees)
         .unwrap_or_default()
         .iter()

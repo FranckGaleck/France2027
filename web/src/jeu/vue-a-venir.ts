@@ -48,14 +48,15 @@ export interface LevierExpose {
 }
 
 /** Vue du joueur avec les champs à venir, tous facultatifs. */
-export type VueEtendue = Omit<VueJoueur, "publications"> & {
+export type VueEtendue = Omit<VueJoueur, "publications" | "leviers"> & {
   readonly publications: {
     readonly historique_initial: readonly PublicationEtendue[];
     readonly publiees: readonly PublicationEtendue[];
     readonly provisoires: VueJoueur["publications"]["provisoires"];
     readonly depuis_lancement?: readonly DepuisLancement[];
   };
-  readonly leviers?: readonly LevierExpose[];
+  /** `null` ou absent : le paquet n'a pas de liste de leviers (comportement du J0). */
+  readonly leviers?: readonly LevierExpose[] | null;
 };
 
 /** Lecture de la vue avec ses champs à venir (aucune copie, aucune transformation). */
