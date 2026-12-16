@@ -85,30 +85,6 @@
   verifie_par: null
   verifie_le: null
   note: Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.
-- id: macro.multiplicateur.depense.an1
-  libelle: Multiplicateur de dépense publique, première année, France
-  unite: sans_dimension
-  centrale: 1.0
-  basse: 0.5
-  haute: 1.5
-  distribution: triangulaire
-  domaine_validite: pas de taux plancher, écart de production modéré
-  statut: a_verifier
-  sources:
-  - id: insee-g2017-04-mesange
-    page: >-
-      p. 102 (variante « investissement public » : effet sur le PIB de 1,31 la première année) ; p. 105 (variante
-      « dépense publique » générique : 0,78 la première année) ; pages imprimées du document de travail Insee
-      G2017/04, même étude que la page de la DG Trésor
-  verifie_par: null
-  verifie_le: null
-  note: >-
-    Valeur de départ de la spec. Pages relevées par verificateur-sources le 2026-12-15 (J1-VS4) dans
-    insee-g2017-04-mesange (vérifiée), même étude que mesange-2017 (fusion proposée, acceptée par econometre, à
-    faire par data-engineer avec le pipeline). La centrale 1,0 n'est pas une valeur publiée : elle est entre les deux
-    variantes (0,78 et 1,31), qui sont dans la fourchette [0,5 ; 1,5]. Statut a_verifier tant que la référence reste
-    mesange-2017 ; après la fusion, hypothese_de_jeu (centrale non lue). Paramètre non lu par le moteur, témoin de
-    MULT-VARIANTES ; il sort de P à la PR de C1-4 (revue J1-C1-R1, § 1).
 - id: logement.offre.elasticite_prix
   libelle: Élasticité-prix de l'offre de logements, moyenne France
   unite: sans_dimension

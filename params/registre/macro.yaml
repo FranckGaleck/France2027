@@ -781,34 +781,52 @@
 - id: travail.cout.seuil_bas_salaires
   libelle: Salaire (en multiples du SMIC) jusqu'auquel s'applique l'élasticité des bas salaires
   unite: sans_dimension
-  centrale: 1.6
-  basse: 1.6
-  haute: 1.6
+  centrale: 0.9
+  basse: 0.9
+  haute: 0.9
   distribution: fixe
-  domaine_validite: TRA-001, interpolation entre les deux élasticités
+  domaine_validite: TRA-001, interpolation entre les deux élasticités ; strictement inférieur à travail.cout.seuil_hauts_salaires
   statut: hypothese_de_jeu
   nature: monde
-  sources: []
+  sources:
+  - id: insee-g2017-04-mesange
+    page: p. 46-47 (part de l'emploi non qualifié, 31 %, cible du contrôle R2 ; fourchette de jeu ± 5 points)
   mecanismes:
   - TRA-001
   verifie_par: null
   verifie_le: null
-  note: Domaine « salaires de 1 à 1,6 SMIC » de docs/spec/02-elasticites-et-sources.md ; aucune correspondance publiée qualification-salaire.
+  note: >-
+    Seuil fixé par la règle 3 du contrôle R2 (validation/preenregistrement/C1-recalage-et-tirages.md, § 2 ;
+    calcul dans validation/diagnostics/C1-revue-econometre-2026-12-15.md, § 11.3) : translation de −0,70 des
+    seuils 1,6 et 2,5, écart de 0,9 conservé, plus petite translation par pas de 0,05 SMIC qui ramène n_bas dans
+    [26 % ; 36 %]. Avec 0,9 et 1,8 sur la table des tranches de 2023 (data/jeu/macro.json, tranches_salaires),
+    n_bas = 33,4 % et Σ n_k ε_k = 0,447 au monde central (recalculé le 2026-12-16), contre 71,1 % et 0,579
+    avec 1,6 et 2,5. C'est un calage sur une part d'emploi publiée, pas sur la cible d'un épisode. Inscrit
+    dans la PR de C1-4, avant la régénération des références (ADR 0003-A8, point 9). Aucune tranche du paquet
+    n'est sous 0,9 (r_0 = 0,969) : ε_bas est l'ancre de l'interpolation. Historique : 1,6 jusqu'au
+    2026-12-16 (domaine « salaires de 1 à 1,6 SMIC » de docs/spec/02-elasticites-et-sources.md). La page
+    citée est celle du protocole, dans une source vérifiée ; le relevé du 31 % reste à confirmer par
+    verificateur-sources.
 - id: travail.cout.seuil_hauts_salaires
   libelle: Salaire (en multiples du SMIC) au-delà duquel s'applique l'élasticité des hauts salaires
   unite: sans_dimension
-  centrale: 2.5
-  basse: 2.5
-  haute: 2.5
+  centrale: 1.8
+  basse: 1.8
+  haute: 1.8
   distribution: fixe
-  domaine_validite: TRA-001, interpolation entre les deux élasticités
+  domaine_validite: TRA-001, interpolation entre les deux élasticités ; strictement supérieur à travail.cout.seuil_bas_salaires
   statut: hypothese_de_jeu
   nature: monde
   sources:
-  - id: tepp-2020-cice-rapport-vi
-    page: p. 4, introduction, 1er paragraphe (plafond d'assiette du CICE à 2,5 SMIC)
+  - id: insee-g2017-04-mesange
+    page: p. 46-47 (part de l'emploi non qualifié, 31 %, cible du contrôle R2 ; fourchette de jeu ± 5 points)
   mecanismes:
   - TRA-001
-  verifie_par: verificateur-sources
-  verifie_le: '2026-12-15'
-  note: Plafond d'assiette du CICE retenu comme borne des « hauts salaires » ; choix de jeu.
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    Même contrôle R2 que travail.cout.seuil_bas_salaires (validation/diagnostics/C1-revue-econometre-2026-12-15.md,
+    § 11.3) : translation de −0,70 conservant l'écart ρ_haut − ρ_bas = 0,9 ; n_bas = 33,4 %. Inscrit dans la PR
+    de C1-4 (ADR 0003-A8, point 9). Historique : 2,5 jusqu'au 2026-12-16, justifié par le plafond d'assiette du
+    CICE (tepp-2020-cice-rapport-vi, p. 4, introduction, 1er paragraphe, vérifié par verificateur-sources le
+    2026-12-15) ; cette source ne justifie plus la valeur 1,8 et sort de la liste des sources.

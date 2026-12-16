@@ -103,6 +103,7 @@ parametres:
         incidence:
           part_menages: Part des émissions taxées à la composante carbone qui proviennent des ménages (logement
             et carburants)
+        taux: Composante carbone des accises sur les énergies fossiles (niveau implicite des tarifs en vigueur)
     ir:
       abattement_age:
         montant_1: Abattement des personnes âgées, montant plein par personne éligible
@@ -194,6 +195,8 @@ parametres:
         de jeu 12)
       depart_annee: Année civile du mois de jeu 1 (départ de la partie, lendemain de la présidentielle fictive)
       depart_mois: Mois civil du mois de jeu 1 (1 = janvier ; 6 = juin)
+      indice_bilan: Indice du moteur où s'ouvre le bilan d'étape (début du mois de jeu 13, après la première année)
+      indice_fin: Indice du moteur où s'arrête la partie interne et celle des robots (après le mois de jeu 36)
       mois_session_extraordinaire: Mois civil où le joueur peut ouvrir une session extraordinaire (une place à l'ordre
         du jour)
       texte_budgetaire_mois_depot: Mois civil du dépôt du texte budgétaire annuel (seul mois où il peut être déposé)
@@ -252,6 +255,10 @@ parametres:
       rejet_prevu_plafond_decret: Plafond de la composante de rejet prévu d'une option de décret
       rejet_prevu_plafond_texte: Plafond de la composante de rejet prévu d'un texte (tout texte, toute mesure, tout
         sens)
+    conseillers:
+      nb_membres: Nombre de membres de l'ensemble des conseillers (mondes plausibles simulés pour chaque prévision)
+      quantile_bas: Quantile bas de la bande de prévision des conseillers (borne basse de l'intervalle affiché)
+      quantile_haut: Quantile haut de la bande de prévision des conseillers (borne haute de l'intervalle affiché)
     etudes:
       delai_base_mois: Délai de rendu d'une étude d'évaluation sans le nœud C1 (mois entre le lancement et le rendu)
       delai_c1_mois: Délai de rendu d'une étude d'évaluation avec le nœud C1 (mois entre le lancement et le rendu)
@@ -278,6 +285,11 @@ parametres:
       session_ordinaire: Places pour les textes ordinaires en navette en même temps pendant la session ordinaire
         (octobre à juin)
       texte_budgetaire: Place réservée au texte budgétaire, hors des places ordinaires, du dépôt à l'adoption
+    publication:
+      delai_trimestres: Délai de publication d'un trimestre (trimestres entre la fin du trimestre et sa première
+        publication)
+      revisions_actives: Révisions des publications actives (1) ou non (0) ; sans révision, la première publication
+        est définitive
     revelation:
       ecole:
         covariance_u_eps_bas_eps_haut: Covariance des positions u de ε_bas et ε_haut sous le tirage conditionné
@@ -329,9 +341,6 @@ parametres:
       accelerateur: Coefficient d'accélérateur de l'investissement des entreprises (croissance de la valeur ajoutée
         du trimestre précédent)
       vitesse_ajustement: Vitesse trimestrielle de rappel du rapport investissement sur valeur ajoutée
-    multiplicateur:
-      depense:
-        an1: Multiplicateur de dépense publique, première année, France
     prix:
       repercussion_taxes_produits: Répercussion des taxes sur les produits (TVA, accises, carbone) dans le prix
         à la consommation (convention comptable de Mésange)

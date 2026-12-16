@@ -39,6 +39,37 @@
     Juin 2027 : mois 1 ; juillet 2027 (mois 2) est la première session extraordinaire ; le bilan d'étape s'ouvre
     à l'indice 12 (début de juin 2028) ; la partie du J1 s'arrête à l'indice 36.
 
+- id: jeu.calendrier.indice_bilan
+  libelle: Indice du moteur où s'ouvre le bilan d'étape (début du mois de jeu 13, après la première année)
+  unite: entier
+  centrale: 12
+  basse: 12
+  haute: 12
+  distribution: fixe
+  domaine_validite: Entier ; 0 < indice_bilan ≤ jeu.calendrier.indice_fin (contrôle du moteur, ADR 0003-A4b, point 5)
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    Inscrit par econometre (tâche J1-C1-P5, 2026-12-16), valeur de la table de JEU-001 (A4b) ; règle du calendrier, comme les autres entrées de ce fichier. Remplace la constante
+    INDICE_BILAN de f27-core (docs/DATA_CONTRACTS.md, « Ajouts d'A4b »). design.md §11.1 et §12.1 ; égal à
+    jeu.calendrier.demo_indice_fin.
+
+- id: jeu.calendrier.indice_fin
+  libelle: Indice du moteur où s'arrête la partie interne et celle des robots (après le mois de jeu 36)
+  unite: entier
+  centrale: 36
+  basse: 36
+  haute: 36
+  distribution: fixe
+  domaine_validite: Entier ≥ jeu.calendrier.indice_bilan (contrôle du moteur, ADR 0003-A4b, point 5)
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    Inscrit par econometre (tâche J1-C1-P5, 2026-12-16), valeur de la table de JEU-001 (A4b) ; règle du calendrier, comme les autres entrées de ce fichier. Remplace la constante INDICE_FIN
+    de f27-core (docs/DATA_CONTRACTS.md, « Ajouts d'A4b »). Durée de la partie du J1 (design.md §11.1).
+
 - id: jeu.calendrier.mois_session_extraordinaire
   libelle: Mois civil où le joueur peut ouvrir une session extraordinaire (une place à l'ordre du jour)
   unite: entier

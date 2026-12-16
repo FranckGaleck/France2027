@@ -1,37 +1,42 @@
 # Paramètres du levier carbone/énergie (fiche docs/mecanismes/FIS-005.md).
 # Proposés par eco-fiscalite (tâche J1-C2a, 2026-12-14). Statut a_verifier.
 #
-# Le taux légal fiscal.energie.carbone.taux est dans l'unité euros_par_tonne_co2 (ADR 0003-A4b, point 20), qui
-# n'est pas encore dans schemas/parametre.schema.json : l'entrée est écrite en commentaire ci-dessous pour ne pas
-# casser make check. Elle est à décommenter par econometre dès que l'unité est ajoutée au schéma (architecte, devops).
-#
-# - id: fiscal.energie.carbone.taux
-#   libelle: Composante carbone des accises sur les énergies fossiles (niveau implicite des tarifs en vigueur)
-#   unite: euros_par_tonne_co2
-#   centrale: 44.6
-#   basse: 44.6
-#   haute: 44.6
-#   distribution: fixe
-#   domaine_validite: 'Euros par tonne de CO2, ≥ 0 ; pas : 0,1 €/tCO2 ; bornes du levier [0 ; 100] (FIS-005)'
-#   statut: a_verifier
-#   nature: legal
-#   millesime: 2024
-#   sources:
-#   - id: mte-guide-fiscalite-energies-2024
-#     page: 'p. 7 : composante carbone informelle de 44,6 €/tCO2 en 2018, tarifs gelés depuis'
-#   - id: mte-guide-fiscalite-energies-2026
-#     page: 'p. 8 : même historique et gel'
-#   - id: i4ce-point-climat-56-2018
-#     page: 'p. 1 : 44,6 EUR/tCO2 en 2018'
-#   mecanismes:
-#   - FIS-005
-#   verifie_par: null
-#   verifie_le: null
-#   note: 'Depuis la recodification (CIBS, 2022), la composante carbone n''est plus écrite dans la loi : 44,6 €/tCO2
-#     est le niveau implicite des tarifs gelés depuis 2018. Le levier ajoute (c − 44,6) × facteur d''émission au tarif
-#     de chaque énergie fossile.'
-#
-# Les entrées actives :
+# Le taux légal fiscal.energie.carbone.taux, dans l'unité euros_par_tonne_co2 (ADR 0003-A4b, point 20 ; A6, point 3),
+# a été décommenté par econometre dans la PR de C1-4 (tâche J1-C1-P5, 2026-12-16), avec indexation: aucune et le
+# statut tiré du registre des sources (trois sources vérifiées le 2026-12-15).
+
+- id: fiscal.energie.carbone.taux
+  libelle: Composante carbone des accises sur les énergies fossiles (niveau implicite des tarifs en vigueur)
+  unite: euros_par_tonne_co2
+  centrale: 44.6
+  basse: 44.6
+  haute: 44.6
+  distribution: fixe
+  domaine_validite: 'Euros par tonne de CO2, ≥ 0 ; pas légal : 0,01 €/tCO2 (ADR 0003-A6, point 3) ; bornes du levier [0 ; 100] (FIS-005)'
+  statut: source
+  nature: legal
+  indexation: aucune
+  millesime: 2024
+  sources:
+  - id: mte-guide-fiscalite-energies-2024
+    page: 'p. 7 : composante carbone informelle de 44,6 €/tCO2 en 2018, tarifs gelés depuis'
+  - id: mte-guide-fiscalite-energies-2026
+    page: 'p. 8-9 : même historique et gel'
+  - id: i4ce-point-climat-56-2018
+    page: 'p. 1 : 44,6 EUR/tCO2 en 2018'
+  mecanismes:
+  - FIS-005
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Depuis la recodification (CIBS, 2022), la composante carbone n'est plus écrite dans la loi : 44,6 €/tCO2 est le
+    niveau implicite des tarifs gelés depuis 2018. Le levier ajoute (c − 44,6) × facteur d'émission au tarif de
+    chaque énergie fossile. Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), en commentaire jusqu'à la PR de
+    C1-4. Statut source le 2026-12-16 (econometre, J1-C1-P5) : la valeur est lue aux pages citées des trois
+    sources, vérifiées par verificateur-sources le 2026-12-15 (J1-VS4), qui recommande de citer le guide de 2026
+    (p. 8-9) plutôt que la copie tierce du guide de 2024.
+
+# Autres entrées :
 - id: fiscal.energie.carbone.incidence.part_menages
   libelle: Part des émissions taxées à la composante carbone qui proviennent des ménages (logement et carburants)
   unite: part

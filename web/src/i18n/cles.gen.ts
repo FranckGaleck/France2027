@@ -453,6 +453,7 @@ export interface ArgsCles {
   readonly "parametres.fiscal.csg.taux.remplacement.pension_normal": Record<string, never>;
   readonly "parametres.fiscal.csg.taux.remplacement.pension_reduit": Record<string, never>;
   readonly "parametres.fiscal.energie.carbone.incidence.part_menages": Record<string, never>;
+  readonly "parametres.fiscal.energie.carbone.taux": Record<string, never>;
   readonly "parametres.fiscal.ir.abattement_age.montant_1": Record<string, never>;
   readonly "parametres.fiscal.ir.abattement_age.montant_2": Record<string, never>;
   readonly "parametres.fiscal.ir.abattement_age.seuil_1": Record<string, never>;
@@ -507,6 +508,8 @@ export interface ArgsCles {
   readonly "parametres.jeu.calendrier.demo_indice_fin": Record<string, never>;
   readonly "parametres.jeu.calendrier.depart_annee": Record<string, never>;
   readonly "parametres.jeu.calendrier.depart_mois": Record<string, never>;
+  readonly "parametres.jeu.calendrier.indice_bilan": Record<string, never>;
+  readonly "parametres.jeu.calendrier.indice_fin": Record<string, never>;
   readonly "parametres.jeu.calendrier.mois_session_extraordinaire": Record<string, never>;
   readonly "parametres.jeu.calendrier.texte_budgetaire_mois_depot": Record<string, never>;
   readonly "parametres.jeu.calendrier.texte_budgetaire_mois_vote": Record<string, never>;
@@ -544,6 +547,9 @@ export interface ArgsCles {
   readonly "parametres.jeu.capital_politique.ralliement_plafond": Record<string, never>;
   readonly "parametres.jeu.capital_politique.rejet_prevu_plafond_decret": Record<string, never>;
   readonly "parametres.jeu.capital_politique.rejet_prevu_plafond_texte": Record<string, never>;
+  readonly "parametres.jeu.conseillers.nb_membres": Record<string, never>;
+  readonly "parametres.jeu.conseillers.quantile_bas": Record<string, never>;
+  readonly "parametres.jeu.conseillers.quantile_haut": Record<string, never>;
   readonly "parametres.jeu.etudes.delai_base_mois": Record<string, never>;
   readonly "parametres.jeu.etudes.delai_c1_mois": Record<string, never>;
   readonly "parametres.jeu.objectifs.nombre_max": Record<string, never>;
@@ -558,6 +564,8 @@ export interface ArgsCles {
   readonly "parametres.jeu.places_ordre_du_jour.session_extraordinaire": Record<string, never>;
   readonly "parametres.jeu.places_ordre_du_jour.session_ordinaire": Record<string, never>;
   readonly "parametres.jeu.places_ordre_du_jour.texte_budgetaire": Record<string, never>;
+  readonly "parametres.jeu.publication.delai_trimestres": Record<string, never>;
+  readonly "parametres.jeu.publication.revisions_actives": Record<string, never>;
   readonly "parametres.jeu.revelation.ecole.covariance_u_eps_bas_eps_haut": Record<string, never>;
   readonly "parametres.jeu.revelation.ecole.seuil": Record<string, never>;
   readonly "parametres.logement.aides.capture_loyers": Record<string, never>;
@@ -585,7 +593,6 @@ export interface ArgsCles {
   readonly "parametres.macro.inflation.ancrage_annuel": Record<string, never>;
   readonly "parametres.macro.investissement.accelerateur": Record<string, never>;
   readonly "parametres.macro.investissement.vitesse_ajustement": Record<string, never>;
-  readonly "parametres.macro.multiplicateur.depense.an1": Record<string, never>;
   readonly "parametres.macro.prix.repercussion_taxes_produits": Record<string, never>;
   readonly "parametres.macro.prix.tension_demande": Record<string, never>;
   readonly "parametres.macro.prix.vitesse_ajustement": Record<string, never>;

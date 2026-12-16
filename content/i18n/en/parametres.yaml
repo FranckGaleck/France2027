@@ -82,6 +82,7 @@ parametres:
       carbone:
         incidence:
           part_menages: null
+        taux: null
     ir:
       abattement_age:
         montant_1: null
@@ -162,6 +163,8 @@ parametres:
       demo_indice_fin: null
       depart_annee: null
       depart_mois: null
+      indice_bilan: null
+      indice_fin: null
       mois_session_extraordinaire: null
       texte_budgetaire_mois_depot: null
       texte_budgetaire_mois_vote: null
@@ -201,6 +204,10 @@ parametres:
       ralliement_plafond: null
       rejet_prevu_plafond_decret: null
       rejet_prevu_plafond_texte: null
+    conseillers:
+      nb_membres: null
+      quantile_bas: null
+      quantile_haut: null
     etudes:
       delai_base_mois: null
       delai_c1_mois: null
@@ -219,6 +226,9 @@ parametres:
       session_extraordinaire: null
       session_ordinaire: null
       texte_budgetaire: null
+    publication:
+      delai_trimestres: null
+      revisions_actives: null
     revelation:
       ecole:
         covariance_u_eps_bas_eps_haut: null
@@ -264,9 +274,6 @@ parametres:
     investissement:
       accelerateur: null
       vitesse_ajustement: null
-    multiplicateur:
-      depense:
-        an1: null
     prix:
       repercussion_taxes_produits: null
       tension_demande: null
