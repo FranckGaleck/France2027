@@ -12,6 +12,9 @@
 //   docs/ux/j1-parcours.md §8.1) ; le texte budgétaire demande en plus une hypothèse de croissance, sans présélection.
 // - « Déposer » n'est actif qu'avec le prix complet de la version affichée et, si l'ensemble des conseillers existe,
 //   sa prévision complète.
+// - Le moteur peut refuser le prix d'un texte (par exemple le texte budgétaire hors de son mois de dépôt,
+//   `HORS_CALENDRIER`) : c'est un refus du prix, pas un échec de la prévision, qui reste affichée. Hors du mois de
+//   dépôt, l'écran dit que le prix sera chiffré au mois d'ouverture (F7 : aucun écran figé).
 
 import { batch, computed, signal, type Signal } from "@preact/signals";
 import type { CleInterface } from "../i18n/t";
@@ -101,6 +104,8 @@ export class Atelier {
   readonly prevision = signal<EtatPrevision>({ etat: "aucune" });
   /** Dernière prévision complète d'une version ou d'un mois précédent, gardée en gris. */
   readonly previsionPerimee = signal<Prevision | null>(null);
+  /** Refus du prix complet de la version affichée (le moteur ne chiffre pas ce dépôt ce mois-ci). */
+  readonly refusPrix = signal<Versionne<Refus> | null>(null);
   /** Refus du dépôt (ressource manquante, calendrier…). */
   readonly refusDepot = signal<Refus | null>(null);
   /** Prix du dernier dépôt accepté. */
@@ -136,6 +141,17 @@ export class Atelier {
   readonly fenetreOuverte = computed(() => {
     const id = this.texte.value;
     return id !== null && MOIS_DEPOT[id] === this.moisCivil.value;
+  });
+
+  /**
+   * Prix complet refusé par le calendrier du moteur alors que la fenêtre de dépôt du texte affiché est fermée : le
+   * prix sera chiffré au mois d'ouverture (mois civil). `null` sinon.
+   */
+  readonly prixEnAttente = computed<{ readonly mois: number } | null>(() => {
+    const r = this.refusPrix.value;
+    const texte = this.texte.value;
+    if (r?.version !== this.version.value || texte === null || this.fenetreOuverte.value) return null;
+    return r.valeur.motif === "HORS_CALENDRIER" ? { mois: MOIS_DEPOT[texte] } : null;
   });
 
   /** Brouillon du texte affiché. */
@@ -234,6 +250,7 @@ export class Atelier {
       return { actif: false, raison: "atelier.raison.en_cours", progression: { recus: p.recus, total: p.total } };
     }
     if (p.etat === "attente" || p.etat === "aucune") return { actif: false, raison: "atelier.raison.attente_prevision" };
+    if (this.refusPrix.value?.version === v) return { actif: false, raison: "atelier.raison.prix_refuse" };
     if (this.prixComplet.value?.version !== v) return { actif: false, raison: "atelier.raison.attente_prix" };
     if (texte === "budget" && this.hypothese.value === null) return { actif: false, raison: "atelier.raison.hypothese" };
     return { actif: true, raison: null };
@@ -255,6 +272,7 @@ export class Atelier {
         this.version.value += 1;
         this.reponse.value = null;
         this.prixComplet.value = null;
+        this.refusPrix.value = null;
         this.prevision.value = { etat: "aucune" };
         this.previsionPerimee.value = null;
         this.previsionPrecedente.value = null;
@@ -302,6 +320,7 @@ export class Atelier {
       if (p.etat === "faite") this.previsionPerimee.value = p.prevision;
       this.version.value = version;
       this.prixComplet.value = null;
+      this.refusPrix.value = null;
       this.erreurReponse.value = null;
       this.prevision.value = { etat: "aucune" };
     });
@@ -332,6 +351,21 @@ export class Atelier {
     }, DELAI_PREVISION_MS);
   }
 
+  /** Prix complet de la version ; un refus du moteur est rangé à part (la prévision faite reste affichée). */
+  private async demanderPrix(lot: Lot, version: number): Promise<void> {
+    let prix: Prix;
+    try {
+      prix = await this.session.prix(lot);
+    } catch (e) {
+      if (e instanceof ErreurMoteur && e.refus !== null) {
+        if (version === this.version.value) this.refusPrix.value = { version, valeur: e.refus };
+        return;
+      }
+      throw e;
+    }
+    if (version === this.version.value) this.prixComplet.value = { version, valeur: prix };
+  }
+
   private async lancerPrevision(version: number): Promise<void> {
     const lot = this.lot();
     if (lot === null || version !== this.version.value || lot.changements.length === 0) return;
@@ -355,8 +389,7 @@ export class Atelier {
           this.previsionPerimee.value = null;
         });
       }
-      const prix = await this.session.prix(lot);
-      if (version === this.version.value) this.prixComplet.value = { version, valeur: prix };
+      await this.demanderPrix(lot, version);
     } catch (e) {
       if (e instanceof ErreurMoteur && e.code === "PREVISION_ANNULEE") return;
       if (version === this.version.value) {

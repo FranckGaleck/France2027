@@ -127,15 +127,25 @@ test("septembre : brouillon du budget ; octobre : dépôt après le choix d'une 
   await page.locator('[data-texte="budget"]').click();
   const ligne = page.locator('[data-parametre="fiscal.ir.bareme.tranche_4.taux"]');
   await ligne.getByRole("button", { name: "Hausse d'un pas" }).click();
-  await expect(page.getByTestId("bandeau")).toHaveAttribute("data-complet", "true", { timeout: 30_000 });
+  // Le moteur ne chiffre le texte budgétaire qu'en octobre (refus HORS_CALENDRIER du prix) : la prévision reste
+  // affichée et le bandeau dit quand le coût complet sera connu (F7, aucun écran figé).
+  await expect(page.getByTestId("prevision")).toHaveAttribute("data-etat", "faite", { timeout: 30_000 });
+  await expect(page.getByTestId("bandeau")).toHaveAttribute("data-prix", "attente_fenetre");
+  await expect(page.getByTestId("bandeau")).toHaveAttribute("data-complet", "false");
+  await expect(page.getByTestId("prix-attente")).toContainText("octobre");
   await expect(page.getByTestId("deposer")).toHaveCount(0);
+  await expect(page.getByTestId("raison-depot")).toContainText("octobre");
   await expect(page.getByTestId("preparer")).toHaveText("Préparer pour octobre");
+  expect(await chevauchements(page, BLOCS)).toEqual([]);
   await page.getByTestId("preparer").click();
   await page.getByTestId("mois-suivant").click();
   await expect(page.getByTestId("date")).toContainText("octobre", { timeout: 30_000 });
   const hypothese = page.getByTestId("hypothese");
   await expect(hypothese.locator('[aria-checked="true"]')).toHaveCount(0);
   await expect(page.getByTestId("raison-depot")).toContainText("hypothèse", { timeout: 30_000 });
+  // Octobre : le moteur chiffre le prix complet du budget.
+  await expect(page.getByTestId("bandeau")).toHaveAttribute("data-complet", "true");
+  await expect(page.getByTestId("prix-attente")).toHaveCount(0);
   await expect(page.getByTestId("deposer")).toBeDisabled();
   await hypothese.locator('[data-hypothese="centrale"]').click();
   await expect(page.getByTestId("deposer")).toBeEnabled();

@@ -34,16 +34,19 @@ export interface TermeBandeau {
 
 /**
  * Termes du bandeau. `prix` : le prix complet du moteur (`complet: true`) s'il est connu pour la version affichée,
- * sinon le prix immédiat (partiel). Le capital politique n'apparaît en total qu'avec le prix complet.
+ * sinon le prix immédiat (partiel). Le capital politique n'apparaît en total qu'avec le prix complet. `attente` : le
+ * moteur ne chiffre le prix complet qu'au mois de dépôt (nom du mois), écrit à la place de « après la prévision ».
  */
-export function termesBandeau(prix: Prix, immediat: Immediat | null): TermeBandeau[] {
+export function termesBandeau(prix: Prix, immediat: Immediat | null, attente: { readonly mois: string } | null = null): TermeBandeau[] {
   const capital: ContenuTerme = prix.complet
     ? {
         nature: "texte",
         cle: "atelier.bandeau.capital_complet",
         args: { total: prix.capital_politique.total, rejet: prix.capital_politique.rejet_prevu ?? 0 },
       }
-    : { nature: "texte", cle: "atelier.bandeau.capital_partiel", args: { base: prix.capital_politique.base } };
+    : attente !== null
+      ? { nature: "texte", cle: "atelier.bandeau.capital_attente", args: { base: prix.capital_politique.base, mois: attente.mois } }
+      : { nature: "texte", cle: "atelier.bandeau.capital_partiel", args: { base: prix.capital_politique.base } };
   const termes: TermeBandeau[] = [
     { libelle: "atelier.bandeau.capital", contenu: capital },
     {

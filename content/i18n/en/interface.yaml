@@ -250,11 +250,13 @@ atelier:
     capital: null
     capital_partiel: null
     capital_complet: null
+    capital_attente: null
     capacite: null
     capacite_valeur: null
     places: null
     places_valeur: null
     solde: null
+    prix_attente: null
     complet_sans_ensemble: null
   prevision:
     titre: null
@@ -279,6 +281,7 @@ atelier:
     vide: null
     refus: null
     attente_prix: null
+    prix_refuse: null
     attente_prevision: null
     avance: null
     fenetre: null

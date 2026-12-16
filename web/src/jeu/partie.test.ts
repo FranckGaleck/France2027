@@ -6,7 +6,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { creerHoteDeTest, type HoteDeTest } from "../hote/doublure";
 import type { DonneesBrutes } from "../moteur/client";
 import type { ModuleMoteur } from "../moteur/executeur";
-import { chargerModule, clientMoteur, FIXTURES, FIXTURES_ENSEMBLE, groupeEnMemoire, moteurConstruit } from "../moteur/outils-test";
+import { avecParametresJeu, chargerModule, clientMoteur, FIXTURES, FIXTURES_ENSEMBLE, groupeEnMemoire, moteurConstruit } from "../moteur/outils-test";
 import { SessionPartie, type Ouverture } from "../moteur/session";
 import type { Minuterie } from "./atelier";
 import { ETIQUETTE_MECANIQUE } from "./chiffre";
@@ -231,6 +231,41 @@ describe.runIf(moteurConstruit)("boucle jouable sur le moteur réel", () => {
     expect(a.depot.value.actif).toBe(true);
     await a.deposer();
     expect(a.hypothese.value).toBeNull();
+  });
+
+  it("septembre, mois de dépôt du budget au paquet : le prix attend octobre (refus du moteur), la prévision reste faite ; octobre : prix complet et dépôt", async () => {
+    const minuterie = minuterieManuelle();
+    // Paquet qui porte le mois de dépôt du texte budgétaire : le moteur refuse alors `prix` hors de ce mois.
+    const donnees = { ...FIXTURES_ENSEMBLE, params: avecParametresJeu(FIXTURES_ENSEMBLE.params, [["jeu.calendrier.texte_budgetaire_mois_depot", "entier", 10]]) };
+    const j = jeu(donnees, creerHoteDeTest(), minuterie);
+    await j.nouvellePartie();
+    await j.commencer();
+    const a = j.atelier;
+    if (a === null) throw new Error("atelier absent");
+    for (let i = 0; i < 3; i++) await j.passerMois("mois_suivant");
+    expect(j.vue.value?.date).toEqual({ annee: 2027, mois: 9 });
+    a.choisirTexte("budget");
+    const id = "fiscal.ir.bareme.tranche_4.taux";
+    a.modifier(id, (a.valeur(id) ?? 0) + 0.01);
+    await attendre(() => a.prevision.value.etat === "attente");
+    minuterie.toutLancer();
+    await attendre(() => a.prixEnAttente.value !== null);
+    // La prévision n'est pas perdue : seul le prix attend le mois de dépôt, et l'écran le dit.
+    expect(a.prevision.value.etat).toBe("faite");
+    expect(a.prixComplet.value).toBeNull();
+    expect(a.prixEnAttente.value).toEqual({ mois: 10 });
+    expect(a.depot.value).toEqual({ actif: false, raison: "atelier.raison.fenetre", moisOuverture: 10 });
+    a.preparer();
+    await j.passerMois("mois_suivant");
+    expect(a.prixEnAttente.value).toBeNull();
+    await attendre(() => a.prevision.value.etat === "attente");
+    minuterie.toutLancer();
+    await attendre(() => a.depot.value.raison === "atelier.raison.hypothese");
+    expect(a.prixComplet.value?.valeur.complet).toBe(true);
+    a.hypothese.value = "centrale";
+    expect(a.depot.value.actif).toBe(true);
+    await a.deposer();
+    expect(a.depose.value?.complet).toBe(true);
   });
 
   it("une modification relance : la réponse d'une version dépassée est ignorée", async () => {

@@ -35,11 +35,13 @@ export interface ArgsCles {
   readonly "atelier.bandeau.capacite": Record<string, never>;
   readonly "atelier.bandeau.capacite_valeur": { readonly n: Valeur };
   readonly "atelier.bandeau.capital": Record<string, never>;
+  readonly "atelier.bandeau.capital_attente": { readonly base: Valeur; readonly mois: Valeur };
   readonly "atelier.bandeau.capital_complet": { readonly rejet: Valeur; readonly total: Valeur };
   readonly "atelier.bandeau.capital_partiel": { readonly base: Valeur };
   readonly "atelier.bandeau.complet_sans_ensemble": Record<string, never>;
   readonly "atelier.bandeau.places": Record<string, never>;
   readonly "atelier.bandeau.places_valeur": { readonly n: Valeur };
+  readonly "atelier.bandeau.prix_attente": { readonly mois: Valeur };
   readonly "atelier.bandeau.recul_mesure": { readonly rejet_prevu_apres: number; readonly seuil: number };
   readonly "atelier.bandeau.seuil_mobilisation": { readonly cout_tenir: number; readonly rejet_prevu: number; readonly seuil: number };
   readonly "atelier.bandeau.solde": Record<string, never>;
@@ -85,6 +87,7 @@ export interface ArgsCles {
   readonly "atelier.raison.en_cours": { readonly recus: Valeur; readonly total: Valeur };
   readonly "atelier.raison.fenetre": { readonly mois: Valeur };
   readonly "atelier.raison.hypothese": Record<string, never>;
+  readonly "atelier.raison.prix_refuse": Record<string, never>;
   readonly "atelier.raison.refus": Record<string, never>;
   readonly "atelier.raison.vide": Record<string, never>;
   readonly "atelier.refus.generique": { readonly motif: Valeur };

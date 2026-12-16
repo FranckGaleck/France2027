@@ -227,13 +227,22 @@ export function BandeauCout({ jeu, atelier, bulle }: { readonly jeu: Jeu; readon
     atelier.prixComplet.value?.version === atelier.version.value ? atelier.prixComplet.value.valeur : (actuelle?.immediat.prix ?? null);
   const texte = atelier.texte.value;
   if (atelier.courant.value.changements.size === 0 || prix === null || texte === null) return null;
+  // Prix refusé par le moteur : hors du mois de dépôt, il sera chiffré au mois d'ouverture ; sinon, le motif.
+  const attente = atelier.prixEnAttente.value;
+  const refus = attente === null && atelier.refusPrix.value?.version === atelier.version.value ? atelier.refusPrix.value.valeur : null;
   return (
-    <section class="zone bandeau" aria-labelledby="t-bandeau" data-testid="bandeau" data-complet={prix.complet}>
+    <section
+      class="zone bandeau"
+      aria-labelledby="t-bandeau"
+      data-testid="bandeau"
+      data-complet={prix.complet}
+      data-prix={prix.complet ? "complet" : attente !== null ? "attente_fenetre" : refus !== null ? "refuse" : "partiel"}
+    >
       <h2 id="t-bandeau">
         {t("atelier.bandeau.titre")} <BoutonPourquoi jeu={jeu} id="atelier:prix" />
       </h2>
       <dl>
-        {termesBandeau(prix, actuelle?.immediat ?? null).map((terme) => (
+        {termesBandeau(prix, actuelle?.immediat ?? null, attente === null ? null : { mois: nomMois(attente.mois) }).map((terme) => (
           <div key={terme.libelle}>
             <dt>{rendre({ cle: terme.libelle })}</dt>
             <dd>
@@ -249,8 +258,15 @@ export function BandeauCout({ jeu, atelier, bulle }: { readonly jeu: Jeu; readon
       {prix.complet && atelier.prevision.value.etat === "sans_ensemble" ? (
         <p class="secondaire">{t("atelier.bandeau.complet_sans_ensemble")}</p>
       ) : null}
-      {atelier.fenetreOuverte.value ? null : (
+      {attente !== null ? (
+        <p class="secondaire" role="status" data-testid="prix-attente">{t("atelier.bandeau.prix_attente", { mois: nomMois(attente.mois) })}</p>
+      ) : atelier.fenetreOuverte.value ? null : (
         <p class="secondaire" data-testid="mention-fenetre">{t("atelier.mention_fenetre", { mois: nomMois(MOIS_DEPOT[texte]) })}</p>
+      )}
+      {refus === null ? null : (
+        <p class="refus" role="alert" data-testid="refus-prix">
+          <TexteRefus refus={refus} />
+        </p>
       )}
       {bulle && prix.complet ? <Bulle jeu={jeu} id="bandeau" texte="bulle.bandeau" /> : null}
     </section>
