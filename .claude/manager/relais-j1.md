@@ -39,6 +39,10 @@ Besoins entre agents à créer en tâches. Cocher en supprimant la ligne une foi
 - Décisions : flottants de calage sans arrondi (repr f64 la plus courte, contrôle de relecture) ; `mu_G_achats` ≈ 0,242 converti par data-engineer selon M3 ; `taux_epargne_reference` (s̄^2017) dans `macro.json` avec sa source (econometre peut contester).
 - Manques v1 pour data-engineer : `mu_p`, `taux_epargne_reference`, `part_transferts`.
 
+### C1-4, point « publication et prévision » (2026-12-16, commits 9828b17, 6b96191, 2ea803f chez dev-moteur)
+- `macro.json` v2 en 4e argument facultatif (wasm 5e, py `macro_json=`), v1 refusée ; T^dir par FIS-001 ; trimestre réel au 3e mois ; prévisions Ans3 et Ans10 sur les 7 variables avec `reference {mediane, bas, haut}`. Fixture `engine/tests/fixtures/macro_v2.json` (valeurs de fixture, pas le fichier du jeu).
+- **Bloquant pour les vraies données — eco-macro** : sur la fixture, `ecart_ebe` = −187 Md€ par trimestre. L'EBE de MAC-001 (S11 + S12 + EI) n'est pas « PIB − rémunérations − impôts nets » (cette identité couvre toute l'économie, dont APU, ménages hors EI et loyers imputés, ISBLSM). Revoir la définition de E^EBE et de l'invariant I4 avant que data-engineer la calcule.
+
 ### Suites de J1-DX1 (2026-12-16) — fin du mois 12 intégrée
 - Décision du manager : journal de la « une » = `journaux[rang mod 6]` (commentaire de `presse_une.yaml`, blocs alternés) ; ux-designer aligne `docs/ux/j1-moments.md` §5.6.
 - dev-interface (lot suivant) : brancher `<Revelation>`, `<EcranFin>` (remplace `data-testid="fin"` de `JeuApp.tsx`), `unesNouvelles` + `<MomentUne>` après chaque avance, `<BulleGuide>` à la place de `jeu/ecrans/Bulle.tsx` ; état « plus tard » distinct de « vue » dans `Jeu` ; identifiants DOM stables des cibles des bulles ; réglage « moins d'animations » ; ranger `RevelationA7` et `FaitPublic` (`fin/types-attendus.ts`) dans `vue-a-venir.ts` ou le pont.
