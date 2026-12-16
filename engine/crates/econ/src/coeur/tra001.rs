@@ -1,7 +1,7 @@
 //! TRA-001 : taux de cotisations employeurs par tranche de salaire, coût du travail et terme `c^TRA` de la cible
 //! d'emploi de MAC-001.
 //!
-//! Les barèmes `τ^brut(r)`, `a(r)` et `c(r)` sont ceux de FIS-006 : leur code porte `#[mecanisme("FIS-006")]` et ne
+//! Les barèmes `τ^brut(r)`, `a(r)` et `c(r)` sont ceux de FIS-006 : leur code portera l'annotation de FIS-006 et ne
 //! fusionne que si FIS-006 est `validee` (ADR 0003-A8). **FIS-006 n'est pas `validee`** : aucun barème n'est codé
 //! dans le moteur. Les formules de TRA-001 prennent les barèmes par le trait [`BaremesEmployeur`] ; sans barème
 //! (`None`), TRA-001 n'est **pas branché** : `τ_{k,m} = τ^pub_{t0}` pour toutes les tranches, `τ^emp = τ^cot =
