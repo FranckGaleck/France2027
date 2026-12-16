@@ -158,3 +158,4 @@
 {"type": "defaut", "date": "2026-12-16", "jalon": 1, "tache": "J1-DX1", "agent": "dev-ux", "defaut": "fin.spec.ts:98 (chromium, stable) et fin.spec.ts:85 (webkit, intermittent) rouges en CI depuis ec6325f ; tests Playwright non joués en CI avant approbation", "trouve_par": "manager (CI)"}
 {"type": "defaut", "date": "2026-12-16", "jalon": 1, "tache": "J1-C1-4", "agent": "dev-moteur", "defaut": "boucle.spec.ts:118 rouge dans les 3 navigateurs après intégration (bandeau du budget de septembre jamais complet) ; e2e non joués avant approbation", "trouve_par": "manager (CI)"}
 {"type": "tache", "date": "2026-12-16", "jalon": 1, "tache": "J1-DX1", "agent": "dev-ux", "version": "1", "modele": "opus", "domaine": "ux", "essais": 2, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-16", "jalon": 1, "tache": "J1-B4c", "agent": "dev-interface", "version": "2", "modele": "opus", "domaine": "interface", "essais": 1, "verdict": "approuve"}
