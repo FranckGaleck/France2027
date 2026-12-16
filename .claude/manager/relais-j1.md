@@ -39,6 +39,14 @@ Besoins entre agents à créer en tâches. Cocher en supprimant la ligne une foi
 - Décisions : flottants de calage sans arrondi (repr f64 la plus courte, contrôle de relecture) ; `mu_G_achats` ≈ 0,242 converti par data-engineer selon M3 ; `taux_epargne_reference` (s̄^2017) dans `macro.json` avec sa source (econometre peut contester).
 - Manques v1 pour data-engineer : `mu_p`, `taux_epargne_reference`, `part_transferts`.
 
+### J1-B4c (2026-12-16) — correction de la boucle après C1-4
+- Cause : refus `HORS_CALENDRIER` du prix du budget en septembre écrasait la prévision ; l'interface range maintenant le refus à part (« chiffré en octobre »).
+- dev-moteur (non bloquant) : lecture `prixAuMois(commande, mois_de_depot)` si directeur-jeu veut le prix dès septembre (maquette « Prix si le texte est déposé en {mois} ») ; `date_possible` du refus `calendrier.texte_budgetaire` (aujourd'hui `null`) ; `depuis_lancement[].reference` peut être `null` côté Rust alors que le contrat le dit non nul.
+- directeur-jeu : prix du budget en septembre ou « chiffré en octobre » ?
+- dev-interface (plus tard) : brancher `macro.json` dans le pont (`DonneesBrutes`, `executeur.ts`, `donnees.ts`) quand la v2 du jeu existe.
+- dev-ux : importer `DepuisLancement` et `PositionPublie` depuis `moteur/types` dans `fin/types-attendus.ts`, puis retirer le ré-export de `vue-a-venir.ts`.
+- **Méthode du manager** : `make e2e` en local (Chromium avec les bibliothèques extraites) avant d'approuver une tâche qui touche web/ ; CI suivie après chaque push.
+
 ### J1-C1-4 intégré (2026-12-16) — cœur macro MAC-001 et TRA-001
 - Références régénérées une fois (partie_j0, banc_j0, sauvegarde v2, vecteurs d'alea) ; version_format 2 ; make test, lint et valider verts sur l'arbre intégré (IR-REC couvert par décision).
 - Décision confirmée : `vue_joueur.leviers` = `null` quand la clé est absente (repli de l'atelier gardé pour la démo interne), `[]` = tous fermés.
