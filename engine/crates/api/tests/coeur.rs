@@ -158,3 +158,64 @@ fn prevision_macro_par_membre() {
     let apres = p.prevoir(&Lot::base(), Horizon::Ans3).unwrap();
     assert_eq!(apres.series[1].points[0].trimestre.trimestre, 3);
 }
+
+/// Variation « depuis le lancement » et bande prévue de chaque publication (A7, points 1 et 2).
+#[test]
+fn depuis_lancement_et_bande_prevue() {
+    let mut p = Partie::creer(donnees_ensemble(), Graine::depuis_u64(5).unwrap()).unwrap();
+    let v: serde_json::Value = serde_json::from_str(&p.vue_joueur().unwrap()).unwrap();
+    let dl = v["publications"]["depuis_lancement"].as_array().unwrap();
+    assert_eq!(dl.len(), VARIABLES_PUBLIEES.len());
+    assert!(
+        dl.iter()
+            .all(|x| x["derniere"].is_null() && x["variation"].is_null())
+    );
+    assert_eq!(
+        dl[0]["reference"]["trimestre"],
+        serde_json::json!({"annee": 2027, "trimestre": 1})
+    );
+    // Le premier mois (juin) clôt 2027T2 : publication, bande prévue par les 4 membres, position.
+    p.avancer_mois().unwrap();
+    let v: serde_json::Value = serde_json::from_str(&p.vue_joueur().unwrap()).unwrap();
+    for x in v["publications"]["depuis_lancement"].as_array().unwrap() {
+        let r = x["reference"]["valeur"].as_f64().unwrap();
+        let d = x["derniere"]["valeur"].as_f64().unwrap();
+        assert_eq!(x["variation"].as_f64().unwrap(), d - r);
+        assert_eq!(x["derniere"]["mois_publication"], 1);
+    }
+    for x in v["publications"]["publiees"].as_array().unwrap() {
+        let b = &x["prevu"];
+        assert!(b["bas"].as_f64().unwrap() <= b["mediane"].as_f64().unwrap());
+        assert!(b["mediane"].as_f64().unwrap() <= b["haut"].as_f64().unwrap());
+        let pos = x["position"].as_str().unwrap();
+        assert!(["dans", "au_dessus", "au_dessous"].contains(&pos), "{pos}");
+    }
+    assert_eq!(p.etat().publications.ecarts.len(), VARIABLES_PUBLIEES.len());
+}
+
+/// Aveuglement étendu au cœur (A4a, point 4 ; A8, point 1) : à l'indice 0, changer le monde caché (dont les
+/// paramètres du cœur) ne change ni le contexte, ni la prévision macro des membres, ni la vue du joueur. Après le
+/// premier trimestre réel, seules les publications (et ce qui en découle) peuvent différer.
+#[test]
+fn aveuglement_du_coeur() {
+    let mut a = Partie::creer(donnees_ensemble(), Graine::depuis_u64(9).unwrap()).unwrap();
+    let mut b = Partie::creer(donnees_ensemble(), Graine::depuis_u64(9).unwrap()).unwrap();
+    let mc: serde_json::Value = serde_json::from_str(&a.acces_test_monde_cache()).unwrap();
+    let z: Vec<f64> = mc["z"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|x| x.as_f64().unwrap() + 1.5)
+        .collect();
+    b.acces_test_remplacer_monde_cache(&z).unwrap();
+    assert_eq!(a.empreinte_contexte().unwrap(), b.empreinte_contexte().unwrap());
+    let pa = a.prevoir(&f27_api::Lot::base(), f27_api::Horizon::Ans3).unwrap();
+    let pb = b.prevoir(&f27_api::Lot::base(), f27_api::Horizon::Ans3).unwrap();
+    assert_eq!(pa.octets().unwrap(), pb.octets().unwrap());
+    assert_eq!(a.vue_joueur().unwrap(), b.vue_joueur().unwrap());
+    a.avancer_mois().unwrap();
+    b.avancer_mois().unwrap();
+    // Les bandes prévues sont calculées avant la publication : elles ne dépendent pas du monde caché.
+    assert_eq!(a.etat().publications.ecarts, b.etat().publications.ecarts);
+    assert_ne!(a.etat().publications.publiees, b.etat().publications.publiees);
+}

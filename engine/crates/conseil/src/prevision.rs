@@ -188,7 +188,7 @@ pub fn recettes_ir(ctx: &ContextePrevision, legislation: &TableParametres) -> Re
 
 /// Législation en vigueur au mois de jeu `j` (1 = départ ; `j ≤ 0` : avant le départ, législation initiale),
 /// d'après l'historique public.
-fn legislation_au_mois(ctx: &ContextePrevision, j: i64) -> Result<TableParametres, ErreurMoteur> {
+pub fn legislation_au_mois(ctx: &ContextePrevision, j: i64) -> Result<TableParametres, ErreurMoteur> {
     let d = ctx.donnees();
     let mut l = d.legislation.clone();
     for v in &d.historique.initiale {
@@ -244,7 +244,7 @@ pub fn prevoir_membre(
                 let population = PopulationCoeur::depuis(&d.population, &d.territoires)
                     .map_err(|e| ErreurMoteur::donnees("menages.json", e))?;
                 let projection = projeter(ctx, coeur, &population, m, &trimestres, &|_| {
-                    Ok(legislation.clone())
+                    Ok([legislation.clone(), legislation.clone(), legislation.clone()])
                 })?;
                 for (j, id) in VARIABLES_PUBLIEES.iter().enumerate() {
                     macro_series.push(SerieMembre {

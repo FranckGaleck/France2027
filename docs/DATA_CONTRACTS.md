@@ -1164,6 +1164,29 @@ WASM : message `REFUS: ` suivi de ce JSON ; Python : attribut `refus` (un `dict`
   * `"leviers": [{"id": "…", "parametres": ["…"], "etiquette": "effet_mecanique"}]`, qui liste les **seuls**
     leviers exposés : un levier fermé en est absent ;
   * `"banc": false`, qui vaut `true` si le journal contient une commande `FixerParametreLegal`.
+* **Livré par J1-C1-4** (A4b, point 19 ; A7, points 1, 2 et 7), clés en fin :
+  * `"leviers"` : `[]` si `params.json` n'a pas la clé `leviers` (aucun filtre, comportement du J0) ;
+  * `"banc"` : booléen ;
+  * `"textes_prepares"` : `[{"texte": "<id>", "sens": "baisse" | "hausse", "lot": {…Lot, nature
+    "TexteRectificatif"}}]`, dans l'ordre d'affichage (textes par `cle_ordre`, puis sens, croissants pour une graine
+    paire, décroissants pour une graine impaire). Valeur du lot : en vigueur ± `delta`, ramenée au pas de la loi
+    (euro le plus proche du pas). `[]` sans texte préparé ;
+  * `publications.publiees[]` reçoit en fin `"prevu": {"mediane", "bas", "haut"} | null` et
+    `"position": "dans" | "au_dessus" | "au_dessous" | null`, qui compare la valeur en vigueur (`y⁽²⁾` sinon
+    `y⁽¹⁾`) à la bande, bornes incluses dans `dans`. La bande est calculée au 3e mois du trimestre, **avant** la
+    publication et le recalage, sur la projection du trimestre par chaque membre depuis l'état publié de départ, avec
+    les législations publiques des trois mois. Elle est rangée en fin de la section 11
+    (`ecarts: Vec<(variable, trimestre, BandePrevue)>`, avec `etat_publie_depart` juste avant). `null` sans membre ni
+    quantiles de bande ;
+  * `publications.depuis_lancement` : un élément par variable publiée, dans l'ordre de `VariablesPubliees`,
+    `{"id", "unite": "part", "reference": {"valeur", "trimestre"}, "derniere": {"valeur", "trimestre",
+    "mois_publication"} | null, "variation": … | null}` (forme d'A7, point 1).
+* `previsionsAPreparer` (A7, point 7) : base `Ans3`, puis, aux indices 0 et 1, les lots de `textes_prepares` dans
+  l'ordre d'affichage (horizon `Ans3`), puis base `Ans10`. La clé du cache des prévisions est
+  `(empreinte_contexte, empreinte_lot, horizon)`. Le cache est vidé à chaque `avancerMois` et à chaque `charger`.
+* Refus du dépôt : un lot de nature `TexteBudgetaire` déposé hors du mois civil
+  `jeu.calendrier.texte_budgetaire_mois_depot` est refusé `HORS_CALENDRIER`, avec la contrainte
+  `calendrier.texte_budgetaire`. Sans ce réglage, aucune contrainte.
 * **Ajouts d'A5** (point 8) : `"cartes": {…}` et `"faits": […]`, forme dans « Socle des cartes » ci-dessous.
 * **Ajout de l'ADR 0010-A1** (point 5) : `"objectifs"`, état des objectifs de lancement.
   * Un élément par objectif déclaré au lancement, dans l'ordre de déclaration. La liste est vide tant que la

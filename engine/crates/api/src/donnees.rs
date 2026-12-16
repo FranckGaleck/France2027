@@ -37,6 +37,11 @@ struct Contenu {
     // hachée d'un tel paquet ne change pas ; `Contenu` n'est jamais relu).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     coeur: Option<DonneesMacro>,
+    // Ajouts de C1-4 (A4b, point 19 ; A7, point 7), absents de la forme hachée quand le paquet ne les a pas.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    leviers: Option<Vec<Levier>>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    textes_prepares: Vec<TextePrepare>,
 }
 
 /// Paquet de données immuable et son empreinte.
@@ -64,7 +69,12 @@ impl Donnees {
     ) -> Result<Donnees, ErreurMoteur> {
         let territoires = lire_territoires(territoires)?;
         let (millesime, graine_population, population) = lire_menages(menages, &territoires)?;
-        let (parametres, contraintes) = lire_params(params, millesime)?;
+        let ParamsLus {
+            parametres,
+            contraintes,
+            leviers,
+            textes_prepares,
+        } = lire_params(params, millesime)?;
         verifier_mecanismes(&parametres, &population, &territoires)?;
         let (coeur, population_coeur) = match macro_json {
             None => (None, None),
@@ -94,6 +104,8 @@ impl Donnees {
             population,
             contraintes,
             coeur,
+            leviers,
+            textes_prepares,
         };
         let empreinte = empreinte_de(CONTEXTE_PAQUET, &contenu)?;
         Ok(Donnees {
@@ -131,6 +143,26 @@ impl Donnees {
     /// Contraintes entre paramètres tirés (A6, point 1), triées par identifiant.
     pub fn contraintes(&self) -> &[Contrainte] {
         &self.contenu.contraintes
+    }
+
+    /// Leviers du paquet (`None` : clé absente, aucun filtre).
+    pub fn leviers(&self) -> Option<&[Levier]> {
+        self.contenu.leviers.as_deref()
+    }
+
+    /// Paramètres légaux que le joueur peut déplacer : ceux des leviers exposés (`None` : clé absente, tous).
+    pub fn parametres_ouverts(&self) -> Option<Vec<String>> {
+        self.contenu.leviers.as_ref().map(|ls| {
+            ls.iter()
+                .filter(|l| l.expose)
+                .flat_map(|l| l.parametres.iter().cloned())
+                .collect()
+        })
+    }
+
+    /// Textes préparés (A7, point 7), triés par `id`.
+    pub fn textes_prepares(&self) -> &[TextePrepare] {
+        &self.contenu.textes_prepares
     }
 
     /// Données résolues du cœur macro (`None` : paquet sans `macro.json`).
@@ -241,6 +273,51 @@ struct ParamsJson {
     parametres: Vec<ParametreJson>,
     #[serde(default)]
     contraintes_tirage: Vec<ContrainteJson>,
+    /// Leviers exposés (A4b, point 19) ; absente : aucun filtre (comportement du J0).
+    #[serde(default)]
+    leviers: Option<Vec<Levier>>,
+    /// Textes préparés (A7, point 7).
+    #[serde(default)]
+    textes_prepares: Vec<TextePrepare>,
+}
+
+/// Étiquettes d'un levier (A4b, point 19), liste fermée.
+pub const ETIQUETTES_LEVIER: [&str; 4] = [
+    "valide",
+    "calibre_non_valide",
+    "effet_mecanique",
+    "simplification_de_jeu",
+];
+
+/// Levier du joueur (`params/jeu/leviers.yaml`, A4b, point 19).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Levier {
+    pub id: String,
+    pub parametres: Vec<String>,
+    pub fiche: String,
+    pub episode: Option<String>,
+    pub biais: Option<String>,
+    pub etiquette: String,
+    pub expose: bool,
+}
+
+/// Texte préparé (A7, point 7) : le moteur forme les lots « en vigueur ± delta ».
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct TextePrepare {
+    pub id: String,
+    pub cle_ordre: String,
+    pub parametre: String,
+    pub delta: f64,
+}
+
+/// Contenu de `params.json` lu par le moteur.
+struct ParamsLus {
+    parametres: Vec<Parametre>,
+    contraintes: Vec<Contrainte>,
+    leviers: Option<Vec<Levier>>,
+    textes_prepares: Vec<TextePrepare>,
 }
 
 #[derive(Deserialize)]
@@ -292,10 +369,7 @@ fn question_valide(q: &str) -> bool {
             .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || *c == b'_')
 }
 
-fn lire_params(
-    octets: &[u8],
-    millesime_paquet: u16,
-) -> Result<(Vec<Parametre>, Vec<Contrainte>), ErreurMoteur> {
+fn lire_params(octets: &[u8], millesime_paquet: u16) -> Result<ParamsLus, ErreurMoteur> {
     let p: ParamsJson = json(PARAMS, octets)?;
     verifier_entete(PARAMS, &p.format, "france2027.params", p.version_format)?;
     let mut sortie: Vec<Parametre> = Vec::with_capacity(p.parametres.len());
@@ -415,7 +489,66 @@ fn lire_params(
         });
     }
     let contraintes = lire_contraintes(p.contraintes_tirage, &sortie)?;
-    Ok((sortie, contraintes))
+    if let Some(leviers) = &p.leviers {
+        verifier_leviers(leviers, &sortie)?;
+    }
+    verifier_textes_prepares(&p.textes_prepares, &sortie)?;
+    Ok(ParamsLus {
+        parametres: sortie,
+        contraintes,
+        leviers: p.leviers,
+        textes_prepares: p.textes_prepares,
+    })
+}
+
+fn est_legal(parametres: &[Parametre], id: &str) -> bool {
+    parametres.iter().any(|p| p.id == id && p.nature == Nature::Legal)
+}
+
+/// `leviers` (A4b, point 19) : identifiants uniques, étiquette connue, paramètres légaux du paquet, un paramètre
+/// dans un levier au plus.
+fn verifier_leviers(leviers: &[Levier], parametres: &[Parametre]) -> Result<(), ErreurMoteur> {
+    let mut vus: Vec<&str> = Vec::new();
+    for (i, l) in leviers.iter().enumerate() {
+        let err = |detail: String| ErreurMoteur::donnees(PARAMS, format!("leviers, {} : {detail}", l.id));
+        if leviers[..i].iter().any(|x| x.id == l.id) {
+            return Err(err("identifiant en double".to_owned()));
+        }
+        if !ETIQUETTES_LEVIER.contains(&l.etiquette.as_str()) {
+            return Err(err(format!("étiquette « {} » inconnue", l.etiquette)));
+        }
+        for id in &l.parametres {
+            if !est_legal(parametres, id) {
+                return Err(err(format!("{id} n'est pas un paramètre légal du paquet")));
+            }
+            if vus.contains(&id.as_str()) {
+                return Err(err(format!("{id} appartient déjà à un autre levier")));
+            }
+            vus.push(id);
+        }
+    }
+    Ok(())
+}
+
+/// `textes_prepares` (A7, point 7) : triés par `id`, paramètre légal, `delta > 0`.
+fn verifier_textes_prepares(textes: &[TextePrepare], parametres: &[Parametre]) -> Result<(), ErreurMoteur> {
+    for (i, t) in textes.iter().enumerate() {
+        let err =
+            |detail: String| ErreurMoteur::donnees(PARAMS, format!("textes_prepares, {} : {detail}", t.id));
+        if i > 0 && textes[i - 1].id >= t.id {
+            return Err(err("textes non triés par id ou en double".to_owned()));
+        }
+        if !est_legal(parametres, &t.parametre) {
+            return Err(err(format!(
+                "{} n'est pas un paramètre légal du paquet",
+                t.parametre
+            )));
+        }
+        if t.delta.is_nan() || t.delta <= 0.0 {
+            return Err(err("delta doit être strictement positif".to_owned()));
+        }
+    }
+    Ok(())
 }
 
 /// `contraintes_tirage` (A6, point 1) : triées par `id`, relation connue, `a ≠ b` dans `P` et de même unité,

@@ -91,14 +91,14 @@ pub fn croissance_publiee(p: &Publications, s: TrimestreCivil) -> Option<Ratio> 
 }
 
 /// Projette les variables publiées du membre `m` sur `trimestres` (consécutifs, le premier suit le dernier
-/// trimestre publié), la législation de chaque trimestre étant donnée par `legislation(t)`.
+/// trimestre publié), les législations des trois mois de chaque trimestre étant données par `legislations(t)`.
 pub fn projeter(
     ctx: &ContextePrevision,
     d: &DonneesMacro,
     population: &PopulationCoeur,
     m: u16,
     trimestres: &[TrimestreCivil],
-    legislation: &dyn Fn(TrimestreCivil) -> Result<TableParametres, ErreurMoteur>,
+    legislations: &dyn Fn(TrimestreCivil) -> Result<[TableParametres; 3], ErreurMoteur>,
 ) -> Result<Vec<VariablesPubliees>, ErreurMoteur> {
     let c = ctx.donnees();
     let (t_pub, depart) = c
@@ -144,10 +144,10 @@ pub fn projeter(
     for &t in trimestres {
         let ch = chocs_membre(ctx, m, t, &p);
         ln_a = [ln_a[1], ln_a[2], productivite_suivante(&p, ln_a[2], &ch)];
-        let l = legislation(t)?;
+        let l = legislations(t)?;
         let e = EntreesTrimestre {
             t,
-            legislations: [&l, &l, &l],
+            legislations: [&l[0], &l[1], &l[2]],
             instabilite: [Ratio::ZERO; 3],
         };
         let (suivant, comptes) = trimestre(&p, &etat, &e, &ch, ln_a, &cadre)?;
@@ -163,4 +163,67 @@ pub fn projeter(
         etat = suivant;
     }
     Ok(sortie)
+}
+
+/// Législations publiques des trois mois de `t` (historique législatif ; mois antérieurs au départ : législation
+/// initiale).
+pub fn legislations_du_trimestre(
+    ctx: &ContextePrevision,
+    t: TrimestreCivil,
+) -> Result<[TableParametres; 3], ErreurMoteur> {
+    let depart = ctx.donnees().calendrier.depart;
+    let mois = |rang: u8| -> Result<TableParametres, ErreurMoteur> {
+        let m = 3 * (t.trimestre - 1) + 1 + rang;
+        let j = (i64::from(t.annee) * 12 + i64::from(m))
+            - (i64::from(depart.annee) * 12 + i64::from(depart.mois))
+            + 1;
+        crate::prevision::legislation_au_mois(ctx, j.max(0))
+    };
+    Ok([mois(0)?, mois(1)?, mois(2)?])
+}
+
+/// Bande prévue par les conseillers pour `t` (A7, point 2 ; A4a, point 8, étape 5) : chaque membre projette `t`
+/// depuis l'état publié de départ avec les législations des trois mois ; médiane et quantiles `q_b`, `q_h` des
+/// sept variables publiées. `None` sans cœur, sans membre ou sans quantiles de bande dans les réglages.
+pub fn bandes_prevues(
+    ctx: &ContextePrevision,
+    t: TrimestreCivil,
+) -> Result<Option<Vec<crate::sections::BandePrevue>>, ErreurMoteur> {
+    let c = ctx.donnees();
+    let nb = ctx.nb_membres();
+    let (Some(d), true) = (&c.coeur, nb > 0) else {
+        return Ok(None);
+    };
+    let q = |id: &str| c.reglages.taux(id).ok().map(|x| x.valeur());
+    let (Some(q_b), Some(q_h)) = (
+        q(crate::prevision::QUANTILE_BAS),
+        q(crate::prevision::QUANTILE_HAUT),
+    ) else {
+        return Ok(None);
+    };
+    let population = PopulationCoeur::depuis(&c.population, &c.territoires)
+        .map_err(|e| ErreurMoteur::donnees("menages.json", e))?;
+    let l = legislations_du_trimestre(ctx, t)?;
+    let mut projections = Vec::with_capacity(nb);
+    for m in 1..=nb as u16 {
+        let v = projeter(ctx, d, &population, m, &[t], &|_| Ok(l.clone()))?;
+        projections.push(v[0].clone());
+    }
+    let nb_var = projections[0].valeurs.len();
+    (0..nb_var)
+        .map(|j| {
+            let x: Vec<f64> = projections.iter().map(|p| p.valeurs[j].valeur()).collect();
+            let quantile = |p: f64| {
+                f27_core::stats::quantile_type7(&x, p)
+                    .ok_or_else(|| incoherente("quantile impossible"))
+                    .and_then(Ratio::nouveau)
+            };
+            Ok(crate::sections::BandePrevue {
+                mediane: quantile(0.5)?,
+                bas: quantile(q_b)?,
+                haut: quantile(q_h)?,
+            })
+        })
+        .collect::<Result<Vec<_>, _>>()
+        .map(Some)
 }

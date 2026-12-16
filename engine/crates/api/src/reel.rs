@@ -311,6 +311,7 @@ pub(crate) fn publications_initiales(donnees: &Donnees) -> Result<Publications, 
         publiees: Vec::new(),
         provisoires: Vec::new(),
         etat_publie_depart: Some((d.t0, d.etat_depart.clone())),
+        ecarts: Vec::new(),
     })
 }
 

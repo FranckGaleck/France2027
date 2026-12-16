@@ -15,7 +15,14 @@ use f27_core::{CleConseillers, ErreurMoteur};
 use f27_econ::parametres::{Distribution, Nature};
 use serde_json::json;
 
-use crate::donnees::Donnees;
+use f27_conseil::sections::Publications;
+use f27_conseil::{Changement, Lot, NatureLot};
+use f27_core::arrondi::Arrondi;
+use f27_core::canonique;
+use f27_econ::coeur::variables::{UNITE_VARIABLES, VARIABLES_PUBLIEES};
+use f27_econ::parametres::quantum;
+
+use crate::donnees::{Donnees, TextePrepare};
 use crate::etat::{EtapeTexte, Etat};
 
 /// Lois marginales des paramètres incertains (`nature: monde`, distribution non `fixe`), triées par
@@ -81,8 +88,133 @@ pub fn contexte_prevision(etat: &Etat, donnees: &Donnees) -> Result<ContextePrev
     })
 }
 
-/// Vue du joueur (JSON, `docs/DATA_CONTRACTS.md`) : seule entrée des robots.
-pub fn vue_joueur_json(etat: &Etat, agregat_national: serde_json::Value, terminee: bool) -> String {
+/// Lot préparé (A7, point 7) : un sens (`baisse` ou `hausse`) d'un texte préparé.
+#[derive(Clone, Debug, PartialEq)]
+pub struct LotPrepare {
+    pub texte: String,
+    pub sens: &'static str,
+    pub lot: Lot,
+}
+
+/// Lots préparés « en vigueur ± delta », ramenés au pas de la loi, dans l'ordre d'affichage : textes par
+/// `cle_ordre` et sens (`baisse`, `hausse`) croissants pour une graine paire, décroissants pour une graine
+/// impaire (règle de parité de `content/textes_prepares/`). Mêmes règles dans les deux sens.
+pub fn lots_prepares(etat: &Etat, donnees: &Donnees) -> Result<Vec<LotPrepare>, ErreurMoteur> {
+    let mut textes: Vec<&TextePrepare> = donnees.textes_prepares().iter().collect();
+    textes.sort_by(|a, b| a.cle_ordre.as_bytes().cmp(b.cle_ordre.as_bytes()));
+    let mut sens = ["baisse", "hausse"];
+    if etat.graine.valeur() % 2 == 1 {
+        textes.reverse();
+        sens.reverse();
+    }
+    let mut sortie = Vec::with_capacity(2 * textes.len());
+    for t in textes {
+        let v = etat.legislation.valeur(&t.parametre).ok_or_else(|| {
+            ErreurMoteur::donnees(
+                "params.json",
+                format!("textes_prepares : {} absent de la législation", t.parametre),
+            )
+        })?;
+        for s in sens {
+            let brut = if s == "hausse" {
+                v.brute() + t.delta
+            } else {
+                v.brute() - t.delta
+            };
+            let valeur = match quantum(v.unite()) {
+                Some(q) => canonique(Arrondi::EuroLePlusProche.appliquer(brut * q as f64) as i64, q),
+                None => brut,
+            };
+            sortie.push(LotPrepare {
+                texte: t.id.clone(),
+                sens: s,
+                lot: Lot {
+                    nature: NatureLot::TexteRectificatif,
+                    changements: vec![Changement {
+                        id: t.parametre.clone(),
+                        valeur,
+                    }],
+                },
+            });
+        }
+    }
+    Ok(sortie)
+}
+
+/// Variation « depuis le lancement » (A7, point 1) : pour chaque variable publiée, référence (dernière valeur de
+/// l'historique initial), dernière valeur publiée en vigueur (`y⁽²⁾` sinon `y⁽¹⁾`) et leur différence.
+fn depuis_lancement(p: &Publications) -> Vec<serde_json::Value> {
+    VARIABLES_PUBLIEES
+        .iter()
+        .map(|id| {
+            let reference = p
+                .historique_initial
+                .iter()
+                .filter(|x| x.variable == *id)
+                .max_by_key(|x| x.trimestre)
+                .and_then(|x| x.y2.as_ref().or(x.y1.as_ref()).map(|m| (x.trimestre, m.valeur.valeur())));
+            let derniere = p
+                .publiees
+                .iter()
+                .filter(|x| x.variable == *id)
+                .max_by_key(|x| x.trimestre)
+                .and_then(|x| x.y2.as_ref().or(x.y1.as_ref()).map(|m| (x.trimestre, m.valeur.valeur(), m.publie_a)));
+            let variation = match (reference, derniere) {
+                (Some((_, r)), Some((_, d, _))) => Some(d - r),
+                _ => None,
+            };
+            json!({
+                "id": id,
+                "unite": UNITE_VARIABLES,
+                "reference": reference.map(|(t, v)| json!({"valeur": v, "trimestre": {"annee": t.annee, "trimestre": t.trimestre}})),
+                "derniere": derniere.map(|(t, v, m)| json!({"valeur": v, "trimestre": {"annee": t.annee, "trimestre": t.trimestre}, "mois_publication": m.valeur()})),
+                "variation": variation,
+            })
+        })
+        .collect()
+}
+
+/// Publications de la partie, chacune avec la bande prévue (`prevu`) et la position du publié en vigueur
+/// (A7, point 2 ; bornes incluses dans `dans`).
+fn publiees(p: &Publications) -> Vec<serde_json::Value> {
+    p.publiees
+        .iter()
+        .map(|x| {
+            let mut v = serde_json::to_value(x).unwrap_or_default();
+            let bande = p
+                .ecarts
+                .iter()
+                .find(|(id, t, _)| *id == x.variable && *t == x.trimestre);
+            let valeur = x.y2.as_ref().or(x.y1.as_ref()).map(|m| m.valeur.valeur());
+            let (prevu, position) = match (bande, valeur) {
+                (Some((_, _, b)), Some(y)) => (
+                    json!({"mediane": b.mediane.valeur(), "bas": b.bas.valeur(), "haut": b.haut.valeur()}),
+                    json!(if y > b.haut.valeur() {
+                        "au_dessus"
+                    } else if y < b.bas.valeur() {
+                        "au_dessous"
+                    } else {
+                        "dans"
+                    }),
+                ),
+                _ => (serde_json::Value::Null, serde_json::Value::Null),
+            };
+            v["prevu"] = prevu;
+            v["position"] = position;
+            v
+        })
+        .collect()
+}
+
+/// Vue du joueur (JSON, `docs/DATA_CONTRACTS.md`) : seule entrée des robots. `banc` : le journal contient une
+/// commande `FixerParametreLegal` (A4b, point 19).
+pub fn vue_joueur_json(
+    etat: &Etat,
+    donnees: &Donnees,
+    agregat_national: serde_json::Value,
+    terminee: bool,
+    banc: bool,
+) -> String {
     let k = etat.mois.valeur();
     let d = etat.calendrier.mois_de_l_indice(k);
     let t = etat.calendrier.trimestre_de_l_indice(k);
@@ -106,6 +238,19 @@ pub fn vue_joueur_json(etat: &Etat, agregat_national: serde_json::Value, termine
         })
         .collect();
     let occupe = |v: &[crate::etat::Occupation]| -> i64 { v.iter().map(|o| o.points).sum() };
+    // A4b, point 19 : seuls les leviers exposés ; un levier fermé est absent.
+    let leviers: Vec<serde_json::Value> = donnees
+        .leviers()
+        .unwrap_or_default()
+        .iter()
+        .filter(|l| l.expose)
+        .map(|l| json!({"id": l.id, "parametres": l.parametres, "etiquette": l.etiquette}))
+        .collect();
+    let textes_prepares: Vec<serde_json::Value> = lots_prepares(etat, donnees)
+        .unwrap_or_default()
+        .iter()
+        .map(|l| json!({"texte": l.texte, "sens": l.sens, "lot": serde_json::to_value(&l.lot).unwrap_or_default()}))
+        .collect();
     json!({
         "mois": k,
         "date": {"annee": d.annee, "mois": d.mois},
@@ -134,20 +279,29 @@ pub fn vue_joueur_json(etat: &Etat, agregat_national: serde_json::Value, termine
         },
         "publications": {
             "historique_initial": serde_json::to_value(&etat.publications.historique_initial).unwrap_or_default(),
-            "publiees": serde_json::to_value(&etat.publications.publiees).unwrap_or_default(),
+            "publiees": publiees(&etat.publications),
             "provisoires": serde_json::to_value(&etat.publications.provisoires).unwrap_or_default(),
+            "depuis_lancement": depuis_lancement(&etat.publications),
         },
         "conseillers": {"membres": etat.conseillers.nb_membres(), "revision": etat.conseillers.revision},
         "agregat_national": agregat_national,
+        "leviers": leviers,
+        "banc": banc,
+        "textes_prepares": textes_prepares,
     })
     .to_string()
 }
 
-/// Prévisions à préparer, dans l'ordre (A4a, point 9) : base `Ans3`, options des cartes de décret affichées
-/// et demandes de groupe (phase D, aucune en B3a), puis base `Ans10`.
-pub fn previsions_a_preparer(_etat: &Etat) -> Vec<(f27_conseil::Lot, Horizon)> {
-    vec![
-        (f27_conseil::Lot::base(), Horizon::Ans3),
-        (f27_conseil::Lot::base(), Horizon::Ans10),
-    ]
+/// Prévisions à préparer, dans l'ordre (A4a, point 9 ; A7, point 7) : base `Ans3`, puis aux indices 0 et 1 les
+/// lots préparés (ordre d'affichage), options des cartes de décret affichées et demandes de groupe (phase D),
+/// puis base `Ans10`.
+pub fn previsions_a_preparer(etat: &Etat, donnees: &Donnees) -> Vec<(Lot, Horizon)> {
+    let mut v = vec![(Lot::base(), Horizon::Ans3)];
+    if etat.mois.valeur() <= 1 {
+        for l in lots_prepares(etat, donnees).unwrap_or_default() {
+            v.push((l.lot, Horizon::Ans3));
+        }
+    }
+    v.push((Lot::base(), Horizon::Ans10));
+    v
 }

@@ -41,6 +41,18 @@ pub struct Publications {
     /// Ajout de C1-4 (A4b, points 12 et 14), en fin : état publié de départ des conseillers, celui du dernier
     /// trimestre publié (à l'indice 0 : `macro.json`). `None` sans cœur macro. Jamais montré au joueur.
     pub etat_publie_depart: Option<(TrimestreCivil, EtatMacro)>,
+    /// Ajout de C1-4 (A7, point 2), en fin : bande que les conseillers prévoyaient pour chaque variable publiée,
+    /// rangée à sa première publication (un trimestre révisé garde cette bande).
+    pub ecarts: Vec<(String, TrimestreCivil, BandePrevue)>,
+}
+
+/// Bande prévue par les conseillers pour une variable et un trimestre : médiane et quantiles `q_b`, `q_h` sur
+/// les projections des membres (A7, point 2).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct BandePrevue {
+    pub mediane: Ratio,
+    pub bas: Ratio,
+    pub haut: Ratio,
 }
 
 /// Section 12 : loi latente des conseillers et membres de l'ensemble (A4a, point 6). Réels latents en

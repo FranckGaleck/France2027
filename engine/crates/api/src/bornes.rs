@@ -38,6 +38,23 @@ pub struct Bornes {
 pub(crate) struct Connus<'a> {
     pub reglages: &'a TableParametres,
     pub monde: &'a [String],
+    /// Paramètres légaux des leviers exposés (A4b, point 19) ; `None` : clé `leviers` absente, aucun filtre.
+    pub ouverts: Option<Vec<String>>,
+}
+
+/// Refus d'un paramètre légal hors des leviers exposés (A4b, point 19) : même texte dans les deux sens.
+fn refus_levier_ferme(connus: &Connus<'_>, id: &str) -> Option<Refus> {
+    let ouverts = connus.ouverts.as_ref()?;
+    if ouverts.iter().any(|x| x == id) {
+        return None;
+    }
+    let mut r = refus_parametre(
+        MotifRefus::ParametreNonModifiable,
+        id,
+        format!("le paramètre {id} n'appartient à aucun levier ouvert"),
+    );
+    r.contrainte = Some("levier.ferme".to_owned());
+    Some(r)
 }
 
 impl Connus<'_> {
@@ -79,6 +96,9 @@ fn evaluer(base: &TableParametres, connus: &Connus<'_>, lot: &Lot) -> Result<(),
                 )
             });
         };
+        if let Some(r) = refus_levier_ferme(connus, &c.id) {
+            return Err(r);
+        }
         let unite = v.unite();
         let mut r = refus_parametre(MotifRefus::HorsBorne, &c.id, String::new());
         r.valeur_demandee = Some(c.valeur);
@@ -210,6 +230,9 @@ pub(crate) fn bornes(
         };
         return Err(ErreurMoteur::refus(r));
     };
+    if let Some(r) = refus_levier_ferme(connus, id) {
+        return Err(ErreurMoteur::refus(r));
+    }
     let unite = v.unite();
     let q = quantum(unite).ok_or_else(|| ErreurMoteur::CommandeInvalide {
         detail: format!("le paramètre {id} n'a pas de pas de la loi"),

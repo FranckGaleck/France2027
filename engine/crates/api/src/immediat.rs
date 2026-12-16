@@ -52,9 +52,12 @@ pub(crate) fn immediat_json(
     prix: &Prix,
 ) -> Result<String, ErreurMoteur> {
     let lot = lot.canonique(base)?;
+    // Les leviers fermés sont refusés au dépôt et par `bornes` (A4b, point 19) ; l'effet immédiat d'un brouillon
+    // reste calculable, comme sa prévision.
     let connus = Connus {
         reglages: &etat.reglages,
         monde: &etat.conseillers.ids,
+        ouverts: None,
     };
     let regles: Vec<serde_json::Value> = lot
         .changements

@@ -3,9 +3,10 @@
 
 use f27_conseil::contexte::ValeurLegale;
 use f27_conseil::ensemble::conseillers_initiaux;
-use f27_core::calendrier::{Calendrier, INDICE_FIN, MoisCivil};
+use f27_core::calendrier::{Calendrier, INDICE_FIN, MoisCivil, rang_dans_trimestre, trimestre_de};
 use f27_core::unites::Mois;
 use f27_core::{CleConseillers, ErreurMoteur, FluxAleatoires, Graine, MotifRefus, Refus};
+use f27_econ::coeur::variables::VARIABLES_PUBLIEES;
 use f27_econ::parametres::Distribution;
 
 use crate::commande::{Commande, CommandeValidee};
@@ -203,7 +204,29 @@ pub fn pas_mensuel(
     // 4. Mois réel : sorties de FIS-001 pour la législation du mois.
     suivant.sorties = calculer_sorties(&suivant, donnees)?;
     // 5 à 7. Trimestre réel, publication et recalage de l'état publié (MAC-001, TRA-001 ; A4a, point 8).
+    // Étape 5 (côté conseillers) : avant la publication et le recalage, chaque membre projette le trimestre qui
+    // se clôt depuis l'état publié de départ ; la bande est rangée à la publication (A7, point 2).
+    let mois_simule = suivant.calendrier.mois_de_l_indice(k.valeur());
+    let bandes = if donnees.coeur().is_some() && rang_dans_trimestre(mois_simule) == 3 {
+        let ctx = crate::vue::contexte_prevision(&suivant, donnees)?;
+        f27_conseil::projection::bandes_prevues(&ctx, trimestre_de(mois_simule))?
+    } else {
+        None
+    };
     reel::pas_reel(&mut suivant, donnees)?;
+    if let Some(bandes) = bandes {
+        let t = trimestre_de(mois_simule);
+        for (id, b) in VARIABLES_PUBLIEES.iter().zip(bandes) {
+            if !suivant
+                .publications
+                .ecarts
+                .iter()
+                .any(|(v, tt, _)| v == id && *tt == t)
+            {
+                suivant.publications.ecarts.push(((*id).to_owned(), t, b));
+            }
+        }
+    }
     // 7 à 11. Recalage, apprentissage C2, études rendues, retirage, estimations provisoires : JEU-001
     // (brouillon), sans effet en B3a.
     // 12. Opinion (`POL-`), puis ressources du mois : libération des occupations échues.

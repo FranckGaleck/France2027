@@ -36,9 +36,15 @@ pub struct Partie {
     empreintes: Vec<Empreinte>,
     terminee: bool,
     contexte: Option<ContextePrevision>,
-    references: BTreeMap<Horizon, Vec<ResultatMembre>>,
-    previsions: BTreeMap<(Empreinte, Horizon), Prevision>,
+    /// Références par `(empreinte_contexte, horizon)` et prévisions par `(empreinte_contexte, empreinte_lot,
+    /// horizon)` (A7, point 7) : une commande qui ne change aucune section copiée dans le contexte ne les périme
+    /// pas. Vidées à chaque `avancer_mois` et à chaque `charger`.
+    references: BTreeMap<(Empreinte, Horizon), Vec<ResultatMembre>>,
+    previsions: BTreeMap<(Empreinte, Empreinte, Horizon), Prevision>,
 }
+
+/// Mois civil de dépôt du texte budgétaire (paramètre de jeu du calendrier).
+pub const MOIS_DEPOT_BUDGETAIRE: &str = "jeu.calendrier.texte_budgetaire_mois_depot";
 
 fn refus(motif: MotifRefus, contrainte: &str, detail: impl Into<String>) -> ErreurMoteur {
     let mut r = Refus::nouveau(motif, detail);
@@ -90,6 +96,7 @@ impl Partie {
         Connus {
             reglages: &self.etat.reglages,
             monde: &self.etat.conseillers.ids,
+            ouverts: self.donnees.parametres_ouverts(),
         }
     }
 
@@ -125,6 +132,25 @@ impl Partie {
                     return Err(ErreurMoteur::CommandeInvalide {
                         detail: format!("un lot de nature {:?} ne se dépose pas", lot.nature),
                     });
+                }
+                // Le texte budgétaire se dépose au mois fixé par le calendrier (règle du moteur, mois lu dans
+                // `jeu.calendrier.texte_budgetaire_mois_depot` ; sans ce réglage, aucune contrainte).
+                if lot.nature == NatureLot::TexteBudgetaire
+                    && let Ok(m) = self.etat.reglages.entier(MOIS_DEPOT_BUDGETAIRE)
+                {
+                    let mois = self.etat.calendrier.mois_de_l_indice(k);
+                    if i64::from(mois.mois) != m.valeur() {
+                        let mut r = Refus::nouveau(
+                            MotifRefus::HorsCalendrier,
+                            format!(
+                                "le texte budgétaire se dépose au mois {} ; mois joué : {}",
+                                m.valeur(),
+                                mois.mois
+                            ),
+                        );
+                        r.contrainte = Some("calendrier.texte_budgetaire".to_owned());
+                        return Err(ErreurMoteur::refus(r));
+                    }
                 }
                 let base = self.legislation_projetee(en_attente)?;
                 let lot = lot.canonique(&base)?;
@@ -322,7 +348,17 @@ impl Partie {
     /// Vue du joueur (JSON) : seule entrée des robots.
     pub fn vue_joueur(&self) -> Result<String, ErreurMoteur> {
         let national = serde_json::from_str(&self.agregat_national_json()?).unwrap_or_default();
-        Ok(vue::vue_joueur_json(&self.etat, national, self.terminee))
+        let banc = self
+            .journal
+            .iter()
+            .any(|(_, c)| matches!(c.commande, Commande::FixerParametreLegal { .. }));
+        Ok(vue::vue_joueur_json(
+            &self.etat,
+            &self.donnees,
+            national,
+            self.terminee,
+            banc,
+        ))
     }
 
     fn contexte(&mut self) -> Result<&ContextePrevision, ErreurMoteur> {
@@ -346,7 +382,7 @@ impl Partie {
 
     /// Prévisions à préparer, dans l'ordre (A4a, point 9).
     pub fn previsions_a_preparer(&self) -> Vec<(Lot, Horizon)> {
-        vue::previsions_a_preparer(&self.etat)
+        vue::previsions_a_preparer(&self.etat, &self.donnees)
     }
 
     /// Prévisions à préparer en JSON (`[{"lot": …, "horizon": "Ans3"}, …]`).
@@ -359,14 +395,22 @@ impl Partie {
         serde_json::to_string(&v).unwrap_or_default()
     }
 
-    fn cle_prevision(&self, lot: &Lot, horizon: Horizon) -> Result<(Empreinte, Horizon), ErreurMoteur> {
+    fn cle_prevision(
+        &self,
+        contexte: Empreinte,
+        lot: &Lot,
+        horizon: Horizon,
+    ) -> Result<(Empreinte, Empreinte, Horizon), ErreurMoteur> {
         let lot = lot.canonique(&self.etat.legislation)?;
-        Ok((lot.empreinte()?, horizon))
+        Ok((contexte, lot.empreinte()?, horizon))
     }
 
-    /// Prévision en cache, ou `None`.
+    /// Prévision en cache, ou `None` (aucun contexte calculé : rien en cache).
     pub fn prevision_en_cache(&self, lot: &Lot, horizon: Horizon) -> Result<Option<Prevision>, ErreurMoteur> {
-        let cle = self.cle_prevision(lot, horizon)?;
+        let Some(ctx) = &self.contexte else {
+            return Ok(None);
+        };
+        let cle = self.cle_prevision(ctx.empreinte(), lot, horizon)?;
         Ok(self.previsions.get(&cle).cloned())
     }
 
@@ -383,13 +427,14 @@ impl Partie {
             .iter()
             .map(|o| ResultatMembre::depuis_octets(o))
             .collect::<Result<_, _>>()?;
-        let cle = self.cle_prevision(lot, horizon)?;
+        let ctx = self.contexte()?.clone();
+        let cle = self.cle_prevision(ctx.empreinte(), lot, horizon)?;
         let est_base = lot.nature == NatureLot::Base && lot.changements.is_empty();
         let references = if est_base {
             resultats.clone()
         } else {
             self.references
-                .get(&horizon)
+                .get(&(ctx.empreinte(), horizon))
                 .cloned()
                 .ok_or_else(|| ErreurMoteur::PrevisionIncoherente {
                     detail: format!(
@@ -398,10 +443,9 @@ impl Partie {
                     ),
                 })?
         };
-        let ctx = self.contexte()?.clone();
         let p = agreger(&ctx, lot, horizon, &resultats, &references)?;
         if est_base {
-            self.references.insert(horizon, resultats);
+            self.references.insert((ctx.empreinte(), horizon), resultats);
         }
         self.previsions.insert(cle, p.clone());
         Ok(p)
@@ -409,16 +453,17 @@ impl Partie {
 
     /// Prévision séquentielle (Python, robots, repli) ; remplit les mêmes mémorisations.
     pub fn prevoir(&mut self, lot: &Lot, horizon: Horizon) -> Result<Prevision, ErreurMoteur> {
-        let cle = self.cle_prevision(lot, horizon)?;
+        let ctx = self.contexte()?.clone();
+        let cle = self.cle_prevision(ctx.empreinte(), lot, horizon)?;
         if let Some(p) = self.previsions.get(&cle) {
             return Ok(p.clone());
         }
-        let ctx = self.contexte()?.clone();
-        let references = match self.references.get(&horizon) {
+        let cle_ref = (ctx.empreinte(), horizon);
+        let references = match self.references.get(&cle_ref) {
             Some(r) => r.clone(),
             None => {
                 let (r, _) = membres_sequentiels(&ctx, &Lot::base(), horizon)?;
-                self.references.insert(horizon, r.clone());
+                self.references.insert(cle_ref, r.clone());
                 r
             }
         };
