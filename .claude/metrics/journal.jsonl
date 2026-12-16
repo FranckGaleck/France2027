@@ -154,3 +154,4 @@
 {"type": "tache", "date": "2026-12-16", "jalon": 1, "tache": "J1-C1-M3", "agent": "eco-macro", "version": "1", "modele": "opus", "domaine": "macro", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-16", "jalon": 1, "tache": "J1-DX1", "agent": "dev-ux", "version": "1", "modele": "opus", "domaine": "ux", "essais": 1, "verdict": "approuve"}
 {"type": "tache", "date": "2026-12-16", "jalon": 1, "tache": "J1-C1-P5", "agent": "econometre", "version": "1", "modele": "opus", "domaine": "parametres", "essais": 1, "verdict": "approuve"}
+{"type": "tache", "date": "2026-12-16", "jalon": 1, "tache": "J1-C1-4", "agent": "dev-moteur", "version": "1", "modele": "opus", "domaine": "moteur", "essais": 1, "verdict": "approuve"}
