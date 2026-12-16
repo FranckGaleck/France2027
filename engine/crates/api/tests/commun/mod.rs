@@ -64,6 +64,21 @@ pub fn avec_parametres_jeu(params: &[u8], extra: &[(&str, &str, f64)]) -> Vec<u8
     octets(&v)
 }
 
+/// Comme [`avec_parametres_jeu`], mais remplace aussi la valeur des paramètres déjà présents (tests qui fixent
+/// un ensemble réduit ou un calendrier propre sur le paquet de jeu).
+#[allow(dead_code)]
+pub fn avec_valeurs_jeu(params: &[u8], extra: &[(&str, &str, f64)]) -> Vec<u8> {
+    let mut v = json(&avec_parametres_jeu(params, extra));
+    for p in v["parametres"].as_array_mut().unwrap() {
+        if let Some((_, _, x)) = extra.iter().find(|(id, _, _)| p["id"] == *id) {
+            for champ in ["centrale", "basse", "haute"] {
+                p[champ] = serde_json::json!(x);
+            }
+        }
+    }
+    octets(&v)
+}
+
 /// Calendrier de repli (params/jeu/calendrier.yaml) pour les paquets qui ne l'ont pas encore.
 pub const CALENDRIER: &[(&str, &str, f64)] = &[
     ("jeu.calendrier.depart_annee", "entier", 2027.0),

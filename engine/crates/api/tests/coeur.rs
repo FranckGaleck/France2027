@@ -101,7 +101,7 @@ fn donnees_ensemble() -> Donnees {
     static PAQUET: OnceLock<Donnees> = OnceLock::new();
     PAQUET
         .get_or_init(|| {
-            let params = commun::avec_parametres_jeu(
+            let params = commun::avec_valeurs_jeu(
                 PARAMS,
                 &[
                     ("jeu.conseillers.nb_membres", "entier", 4.0),
@@ -256,7 +256,7 @@ fn stabilite_paquet() {
 
 /// Paquet à 4 membres où les seuils 2 et 3 du barème sont indexés « prix » (champ `indexation`, A4b, point 22).
 fn donnees_indexees() -> Donnees {
-    let params = commun::avec_parametres_jeu(
+    let params = commun::avec_valeurs_jeu(
         PARAMS,
         &[
             ("jeu.conseillers.nb_membres", "entier", 4.0),
@@ -470,7 +470,7 @@ fn symetrie_premier_ordre() {
 #[test]
 #[ignore]
 fn invariants_reel_et_membres() {
-    let params = commun::avec_parametres_jeu(
+    let params = commun::avec_valeurs_jeu(
         PARAMS,
         &[
             ("jeu.conseillers.nb_membres", "entier", 30.0),

@@ -358,6 +358,8 @@ mod tests {
     /// Vecteurs figés des clés d'essai (A6, point 6).
     const VECTEUR_EPSILON_ESSAI: u64 = 3_548_474_542_182_503_879;
     const VECTEUR_MEMBRE_ESSAI: u64 = 5_343_005_384_709_780_797;
+    const VECTEUR_CHOC: u64 = 2_130_058_551_308_901_734;
+    const VECTEUR_CHOC_MEMBRE: u64 = 14_703_672_052_990_600_097;
 
     use super::*;
 
@@ -561,6 +563,46 @@ mod tests {
             !Cle::EpsilonEssai {
                 essai: 1,
                 parametre: "a".into()
+            }
+            .est_des_conseillers()
+        );
+    }
+
+    #[test]
+    fn vecteurs_des_chocs() {
+        // Premiers tirages figés des clés de chocs du cœur (A4b, point 16) : graine 2027, chocs réels (flux
+        // `chocs`) et chocs du membre 1 (flux `ensemble`, clé des conseillers), 2027T2, choc de demande.
+        let g = Graine::depuis_u64(2027).unwrap();
+        let t = crate::calendrier::TrimestreCivil {
+            annee: 2027,
+            trimestre: 2,
+        };
+        let reel = tirage_indexe(
+            g,
+            crate::flux::CHOCS,
+            &Cle::Choc {
+                t,
+                type_choc: "macro.demande".into(),
+            },
+        )
+        .suivant_u64();
+        let k = CleConseillers::depuis_graine(g);
+        let membre = tirage_conseillers(
+            &k,
+            crate::flux::ENSEMBLE,
+            &Cle::ChocMembre {
+                m: 1,
+                t,
+                type_choc: "macro.demande".into(),
+            },
+        )
+        .suivant_u64();
+        assert_eq!((reel, membre), (VECTEUR_CHOC, VECTEUR_CHOC_MEMBRE));
+        assert!(
+            Cle::ChocMembre {
+                m: 1,
+                t,
+                type_choc: "x".into()
             }
             .est_des_conseillers()
         );
