@@ -406,7 +406,12 @@ fn symetrie_premier_ordre() {
         };
         // Écart ramené au pas de la loi (au moins un pas).
         let delta = match bornes.as_ref().and_then(|b| b.quantum) {
-            Some(q) => f27_core::arrondi::Arrondi::EuroLePlusProche.appliquer(brut / q).max(1.0) * q,
+            Some(q) => {
+                f27_core::arrondi::Arrondi::EuroLePlusProche
+                    .appliquer(brut / q)
+                    .max(1.0)
+                    * q
+            }
             None => brut,
         };
         let lot = |x: f64| f27_api::Lot {

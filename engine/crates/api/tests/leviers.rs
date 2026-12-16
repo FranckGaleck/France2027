@@ -258,3 +258,47 @@ fn cle_de_cache_par_contexte() {
             .is_none()
     );
 }
+
+/// Indices du calendrier en paramètres (A4b, point 5) : lus dans `jeu.calendrier.indice_bilan` et `indice_fin`,
+/// contrôle `0 < indice_bilan ≤ indice_fin` à la création ; absents, 12 et 36 (écart toléré jusqu'à leur
+/// inscription).
+#[test]
+fn indices_du_calendrier_en_parametres() {
+    let d = donnees_avec(
+        None,
+        None,
+        &[
+            ("jeu.calendrier.indice_bilan", "entier", 2.0),
+            ("jeu.calendrier.indice_fin", "entier", 4.0),
+        ],
+    );
+    let mut p = Partie::creer(d, Graine::depuis_u64(3).unwrap()).unwrap();
+    p.avancer_mois().unwrap();
+    assert_eq!(
+        refus(p.appliquer(Commande::Terminer).unwrap_err()).code_motif(),
+        "HORS_CALENDRIER"
+    );
+    for _ in 0..3 {
+        p.avancer_mois().unwrap();
+    }
+    assert_eq!(
+        refus(p.avancer_mois().unwrap_err()).contrainte.as_deref(),
+        Some("calendrier.fin")
+    );
+    p.appliquer(Commande::Terminer).unwrap();
+
+    let v = json(&avec_parametres_jeu(
+        &avec_parametres_jeu(PARAMS, CONSEILLERS),
+        &[
+            ("jeu.calendrier.indice_bilan", "entier", 5.0),
+            ("jeu.calendrier.indice_fin", "entier", 4.0),
+        ],
+    ));
+    let d = Donnees::depuis_octets(MENAGES, &octets(&v), TERRITOIRES).unwrap();
+    assert_eq!(
+        Partie::creer(d, Graine::depuis_u64(3).unwrap())
+            .unwrap_err()
+            .code(),
+        "DONNEES_INVALIDES"
+    );
+}

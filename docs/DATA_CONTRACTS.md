@@ -1184,6 +1184,9 @@ WASM : message `REFUS: ` suivi de ce JSON ; Python : attribut `refus` (un `dict`
 * `previsionsAPreparer` (A7, point 7) : base `Ans3`, puis, aux indices 0 et 1, les lots de `textes_prepares` dans
   l'ordre d'affichage (horizon `Ans3`), puis base `Ans10`. La clé du cache des prévisions est
   `(empreinte_contexte, empreinte_lot, horizon)`. Le cache est vidé à chaque `avancerMois` et à chaque `charger`.
+* Indices du calendrier (A4b, point 5) : `jeu.calendrier.indice_bilan` et `jeu.calendrier.indice_fin` (unité
+  `entier`) sont lus quand le paquet les porte, avec le contrôle `0 < indice_bilan ≤ indice_fin` à la création
+  (`DONNEES_INVALIDES` sinon). Absents : 12 et 36, écart toléré jusqu'à leur inscription dans `params/jeu/`.
 * Refus du dépôt : un lot de nature `TexteBudgetaire` déposé hors du mois civil
   `jeu.calendrier.texte_budgetaire_mois_depot` est refusé `HORS_CALENDRIER`, avec la contrainte
   `calendrier.texte_budgetaire`. Sans ce réglage, aucune contrainte.

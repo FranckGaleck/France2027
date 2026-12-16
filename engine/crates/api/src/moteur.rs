@@ -3,7 +3,9 @@
 
 use f27_conseil::contexte::ValeurLegale;
 use f27_conseil::ensemble::conseillers_initiaux;
-use f27_core::calendrier::{Calendrier, INDICE_FIN, MoisCivil, rang_dans_trimestre, trimestre_de};
+use f27_core::calendrier::{
+    Calendrier, INDICE_BILAN, INDICE_FIN, MoisCivil, rang_dans_trimestre, trimestre_de,
+};
 use f27_core::unites::Mois;
 use f27_core::{CleConseillers, ErreurMoteur, FluxAleatoires, Graine, MotifRefus, Refus};
 use f27_econ::coeur::variables::VARIABLES_PUBLIEES;
@@ -28,6 +30,33 @@ pub const DEPART_MOIS: &str = "jeu.calendrier.depart_mois";
 pub const NB_MEMBRES: &str = "jeu.conseillers.nb_membres";
 /// Délai de publication en trimestres : 1 et seulement 1 au J1 (A4a, point 1).
 pub const DELAI_TRIMESTRES: &str = "jeu.publication.delai_trimestres";
+
+/// Indice du bilan (A4b, point 5).
+pub const INDICE_BILAN_ID: &str = "jeu.calendrier.indice_bilan";
+/// Indice de fin (A4b, point 5).
+pub const INDICE_FIN_ID: &str = "jeu.calendrier.indice_fin";
+
+/// Indices du bilan et de la fin (A4b, point 5) : lus dans `jeu.calendrier.indice_bilan` et `indice_fin` quand le
+/// paquet les porte, avec le contrôle `0 < indice_bilan ≤ indice_fin` ; sinon, écart toléré jusqu'à leur
+/// inscription dans `params/jeu/` (point 5) : valeurs de `f27_core::calendrier` (12 et 36).
+pub fn indices_calendrier(reglages: &TableParametres) -> Result<(u32, u32), ErreurMoteur> {
+    let lire = |id: &str, defaut: u32| -> Result<i64, ErreurMoteur> {
+        match reglages.entier(id) {
+            Ok(v) => Ok(v.valeur()),
+            Err(ErreurMoteur::ParametreInconnu { .. }) => Ok(i64::from(defaut)),
+            Err(e) => Err(e),
+        }
+    };
+    let bilan = lire(INDICE_BILAN_ID, INDICE_BILAN)?;
+    let fin = lire(INDICE_FIN_ID, INDICE_FIN)?;
+    if bilan <= 0 || bilan > fin || fin > i64::from(u32::MAX) {
+        return Err(ErreurMoteur::donnees(
+            "params.json",
+            format!("indices du calendrier : 0 < indice_bilan ({bilan}) ≤ indice_fin ({fin}) attendu"),
+        ));
+    }
+    Ok((bilan as u32, fin as u32))
+}
 
 fn requis(reglages: &TableParametres, id: &str) -> Result<i64, ErreurMoteur> {
     match reglages.entier(id) {
@@ -69,6 +98,7 @@ pub fn etat_initial(donnees: &Donnees, graine: Graine) -> Result<Etat, ErreurMot
     let legislation = TableParametres::nouvelle(legislation);
     let reglages = TableParametres::nouvelle(reglages);
     let calendrier = calendrier(&reglages)?;
+    indices_calendrier(&reglages)?;
     if let Ok(d) = reglages.entier(DELAI_TRIMESTRES)
         && d.valeur() != 1
     {
@@ -141,10 +171,11 @@ pub fn pas_mensuel(
     if commandes.iter().any(|c| c.commande == Commande::Terminer) {
         return Err(ErreurMoteur::PartieTerminee);
     }
-    if etat.mois.valeur() >= INDICE_FIN {
+    let (_, indice_fin) = indices_calendrier(&etat.reglages)?;
+    if etat.mois.valeur() >= indice_fin {
         let mut r = Refus::nouveau(
             MotifRefus::HorsCalendrier,
-            format!("indice de fin ({INDICE_FIN}) atteint : le mois suivant n'est pas simulé"),
+            format!("indice de fin ({indice_fin}) atteint : le mois suivant n'est pas simulé"),
         );
         r.contrainte = Some("calendrier.fin".to_owned());
         return Err(ErreurMoteur::refus(r));

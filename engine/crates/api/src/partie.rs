@@ -10,7 +10,6 @@ use std::collections::BTreeMap;
 use f27_conseil::prevision::{agreger, membres_sequentiels};
 use f27_conseil::{Changement, ContextePrevision, Horizon, Lot, NatureLot, Prevision, ResultatMembre};
 use f27_core::arrondi::Arrondi;
-use f27_core::calendrier::{INDICE_BILAN, INDICE_FIN};
 use f27_core::canonique;
 use f27_core::empreinte::{CONTEXTE_PRIX, empreinte_de};
 use f27_core::unites::Mois;
@@ -114,12 +113,13 @@ impl Partie {
             ));
         }
         let k = self.etat.mois.valeur();
+        let (indice_bilan, indice_fin) = crate::moteur::indices_calendrier(&self.etat.reglages)?;
         // A4b, point 9 : à l'indice de fin, seul `Terminer` est accepté (le mois suivant n'est jamais simulé).
-        if k >= INDICE_FIN && *commande != Commande::Terminer {
+        if k >= indice_fin && *commande != Commande::Terminer {
             return Err(refus(
                 MotifRefus::HorsCalendrier,
                 "calendrier.fin",
-                format!("indice de fin ({INDICE_FIN}) atteint : seul Terminer est accepté"),
+                format!("indice de fin ({indice_fin}) atteint : seul Terminer est accepté"),
             ));
         }
         match commande {
@@ -182,12 +182,12 @@ impl Partie {
                 Err(ErreurMoteur::refus(r))
             }
             Commande::Terminer => {
-                if k != INDICE_BILAN && k != INDICE_FIN {
+                if k != indice_bilan && k != indice_fin {
                     return Err(refus(
                         MotifRefus::HorsCalendrier,
                         "calendrier.terminer",
                         format!(
-                            "Terminer n'est accepté qu'aux indices {INDICE_BILAN} et {INDICE_FIN} (indice {k})"
+                            "Terminer n'est accepté qu'aux indices {indice_bilan} et {indice_fin} (indice {k})"
                         ),
                     ));
                 }
