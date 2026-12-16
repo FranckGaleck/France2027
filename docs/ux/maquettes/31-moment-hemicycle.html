@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>31 Moment : hémicycle animé au vote d'un texte — maquette J1</title><link rel="stylesheet" href="maquettes.css"><link rel="stylesheet" href="diffusion.css"><link rel="stylesheet" href="moments.css"></head>
+<body class="large">
+<div class="maquette"><span>Maquette basse fidélité · J1-UX3 · 31 Moment spectaculaire : hémicycle animé (vote d'un texte, motion de censure)</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
+<div class="page-m">
+<h1>Hémicycle animé, 3 secondes</h1>
+<p class="resume-m">Au vote d'un texte ou d'une motion de censure, les sièges prennent groupe après groupe la position votée, puis le décompte et l'issue s'affichent. Tout vient du fait <code>texte.issue</code> ou <code>censure.vote</code> et du scrutin publié par le moteur : l'interface ne calcule aucun résultat. Règles : <code>docs/ux/j1-moments.md</code> §3.</p>
+
+<h2>Dans le jeu, sur ordinateur <span class="repere">1</span></h2>
+<div class="dans-jeu" aria-label="Le moment par-dessus l'écran Parlement assombri">
+  <div class="jeu"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="voile"></div>
+  <div class="scene"><img src="captures/31-hemicycle-169-3.0s.svg" alt="Hémicycle à l'arrivée : texte adopté, 287 pour, 268 contre, 19 abstentions, majorité requise 278"></div>
+  <div class="commandes"><button class="principal">Continuer</button><button>Revoir</button><span class="aide">Entrée, Échap, ou un clic n'importe où : continuer. Le moment se revoit depuis le Journal.</span></div>
+</div>
+
+<h2>Images clés, ordinateur 16:9 (scène de 1 920 × 1 080) <span class="repere">2</span></h2>
+<div class="planche">
+  <figure><img src="captures/31-hemicycle-169-0.0s.svg" alt="Départ : sièges vides, titre du scrutin"><figcaption><b>0 s</b> départ : sièges vides en gris clair, titre du scrutin et date. Ni décompte, ni issue.</figcaption></figure>
+  <figure><img src="captures/31-hemicycle-169-1.2s.svg" alt="Les quatre premiers groupes ont pris leur position"><figcaption><b>1,2 s</b> les groupes prennent leur position dans l'ordre de l'hémicycle, de gauche à droite, sans jamais repasser sur un siège.</figcaption></figure>
+  <figure><img src="captures/31-hemicycle-169-2.2s.svg" alt="Tous les groupes en place, décompte qui apparaît"><figcaption><b>2,2 s</b> tous les sièges sont posés ; le décompte apparaît d'un coup (pas de compteur qui défile), la barre se remplit en 0,3 s.</figcaption></figure>
+  <figure><img src="captures/31-hemicycle-169-3.0s.svg" alt="Arrivée : texte adopté à 19 voix d'écart"><figcaption><b>3 s</b> arrivée : l'issue, même style pour « adopté » et « rejeté ». État final, et état affiché d'emblée avec moins d'animations.</figcaption></figure>
+  <figure><img src="captures/31-hemicycle-169-limites.svg" alt="Motion de censure adoptée, contenus les plus longs permis"><figcaption><b>limites</b> motion de censure, contenus les plus longs permis (titre de 48 caractères, sigles de 4, issue la plus longue de la liste fermée) : seul « pour la motion » est un vote ; base : les 577 sièges.</figcaption></figure>
+</div>
+
+<h2>Téléphone (portrait, scène 9:16 = format vertical de diffusion) <span class="repere">3</span></h2>
+<div class="telephones">
+  <div class="col-tel"><div class="titre-tel">a. Vote du budget, arrivée</div><div class="tel">
+    <div class="haut-m"><span>Vote en séance</span><span class="btn">Passer ▸</span></div>
+    <div class="scene-tel"><img src="captures/31-hemicycle-916-3.0s.svg" alt="Hémicycle vertical, texte adopté"></div>
+    <div class="bas-m"><div class="suivant">Continuer</div><p>Un toucher n'importe où continue aussi. Revoir : onglet Journal.</p></div>
+  </div></div>
+  <div class="col-tel"><div class="titre-tel">b. Motion de censure, contenus les plus longs</div><div class="tel">
+    <div class="haut-m"><span>Vote en séance</span><span class="btn">Passer ▸</span></div>
+    <div class="scene-tel"><img src="captures/31-hemicycle-916-limites.svg" alt="Hémicycle vertical, motion de censure adoptée"></div>
+    <div class="bas-m"><div class="suivant">Continuer</div><p>Un toucher n'importe où continue aussi. Revoir : onglet Journal.</p></div>
+  </div></div>
+  <div class="zone" style="width:420px;align-self:stretch"><h3>Règles du format mobile</h3><ul class="petit" style="padding-left:16px;margin:0">
+    <li>La scène verticale (1 080 × 1 920) est dessinée à la largeur de l'écran : une capture vidéo de l'écran du téléphone donne directement le clip vertical, dans les zones sûres de <code>j1-carte-de-fin.md</code> §7.1.</li>
+    <li>Barre du haut (« Passer ») et bas (« Continuer ») hors de la scène, dans <code>env(safe-area-inset-*)</code> ; cibles de 44 px.</li>
+    <li>À cette taille, un siège mesure environ 6 px : les formes (● ○ ⊙) restent distinctes mais <b>le texte porte l'information</b> (décompte, majorité, issue). Le tableau des voix par groupe reste dans l'onglet « À décider » puis « Journal ».</li>
+    <li>Paysage : la scène 16:9 de l'ordinateur, à la largeur de l'écran.</li>
+  </ul></div>
+</div>
+
+<h2>Chronologie (3,0 s) <span class="repere">4</span></h2>
+<table class="chrono">
+  <thead><tr><th scope="col">Temps</th><th scope="col">Ce qui bouge</th><th scope="col">Moins d'animations</th></tr></thead>
+  <tbody>
+    <tr><td class="t">0 → 0,25 s</td><td>Voile sur le jeu (opacité 0 → 55 %), scène en fondu. Titre, date, sièges vides, légende des formes.</td><td rowspan="4">Tout l'état d'arrivée d'un coup, sans fondu ni mise à l'échelle. Même texte annoncé au lecteur d'écran.</td></tr>
+    <tr><td class="t">0,25 → 2,10 s</td><td>Groupe <i>g</i> (ordre de l'hémicycle, donnée de contenu) commence à 0,25 + 0,25 × <i>g</i> s ; ses sièges se posent en 0,35 s, de gauche à droite, pour, abstention, contre, ne prend pas part. Un siège change une fois, directement vers sa forme finale.</td></tr>
+    <tr><td class="t">2,10 → 2,40 s</td><td>Décompte affiché en valeurs finales ; barre de 0 à sa longueur ; repère de la majorité requise fixe dès l'apparition.</td></tr>
+    <tr><td class="t">2,40 → 2,65 s → 3,0 s</td><td>Issue : opacité 0 → 1, échelle 1,06 → 1. Puis tenue jusqu'à 3 s ; la scène reste ensuite jusqu'à « Continuer » (aucune fermeture automatique).</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="notes"><b>Repères</b><ol>
+<li>Le moment se joue après l'avance du mois, avant l'écran Parlement, jamais pendant une saisie. Focus sur « Continuer » ; <code>role="dialog"</code> nommé par le titre du scrutin ; la scène est <code>aria-hidden</code>, un texte équivalent est annoncé une fois (« Texte budgétaire 2028 : adopté, 287 pour, 268 contre, 19 abstentions ; majorité requise 278 »).</li>
+<li>Formes sans couleur de parti : ● pour (accent), ○ contre, ⊙ abstention, gris clair : ne prend pas part. Aucun groupe n'a de teinte (palette.md §4). Le groupe du joueur n'est pas marqué dans la scène, qui circule hors du jeu (comme R-C2) ; il l'est à l'écran Parlement.</li>
+<li>Ordinateur et téléphone partagent les mêmes blocs, contrôlés par <code>moments.mjs</code> (R-C9 : boîtes disjointes, zones sûres, contenus les plus longs).</li>
+<li>Durées dans un seul objet de chronologie de <code>web/src/spectacle/</code> (réglages d'affichage, pas des valeurs économiques).</li>
+</ol></div>
+</body>
+</html>

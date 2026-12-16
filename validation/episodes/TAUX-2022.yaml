@@ -1,9 +1,56 @@
 id: TAUX-2022
-titre: Hausse des taux de la BCE en 2022-2023
-reforme: Choc de taux
-grandeur: Prix des logements anciens, transactions, mises en chantier
+titre: Hausse des taux de la BCE en 2022-2023, prix des logements anciens
+reforme: >-
+  Hausse des taux directeurs de la BCE à partir de juillet 2022 jusqu'à la première baisse de juin 2024 (dates à
+  vérifier dans bce-taux-directeurs), transmise aux taux des crédits à l'habitat. Le script simule la France de
+  2022T2 à 2024T2 avec la trajectoire observée des taux (taux de dépôt de la BCE, taux moyen des crédits nouveaux à
+  l'habitat, OAT à 10 ans, séries de la spécification de données) comme variables exogènes.
+annee_depart: 2022
+millesime: 2022
+grandeur: Variation de l'indice des prix des logements anciens entre 2022T2 et 2024T2, France
+definition: >-
+  Variation relative (en %) de l'indice Notaires-Insee des prix des logements anciens, ensemble France (hors
+  Mayotte), entre le 2e trimestre 2022 et le 2e trimestre 2024, millésime le plus récent, CVS si publié. Grandeur
+  du moteur : variation relative, sur la même fenêtre, du prix moyen des logements anciens du bloc logement,
+  agrégé sur les territoires avec les poids de transactions du bloc. Nature de l'épisode, écart à
+  60-validation.md : aucune évaluation publiée de l'effet causal de la hausse des taux sur les prix en France n'a
+  été trouvée ; l'épisode compare donc une trajectoire simulée (taux observés en exogènes, autres exogènes à leur
+  trajectoire observée) à la trajectoire observée, et non une variante à une évaluation. Pas de contrefactuel
+  sans hausse des taux dans le verdict ; la variante « taux gelés à 2022T2 » est calculée et rapportée pour lire
+  la part de la variation que le moteur attribue aux taux. Décision écrite du manager demandée sur ce point.
 cible:
   statut: a_extraire
+  texte: >-
+    Règle gelée le 2026-12-14, avant extraction des valeurs et sans calcul du modèle : soit v la variation
+    observée (en %, valeurs de taux_2022.json, série prix_anciens_france). La fourchette est [0,5 v ; 1,5 v]
+    (bornes ordonnées) : le moteur doit reproduire entre la moitié et une fois et demie la variation observée.
+    Raison : la fenêtre contient d'autres chocs (inflation, revenus, règles du HCSF) que le moteur ne reproduit
+    qu'en partie ; une tolérance relative de moitié teste le sens et l'ordre de grandeur sans exiger plus de
+    précision que n'en a une trajectoire historique. Si |v| < 2 %, la cible devient « variation de même signe
+    ou nulle ». Proposition d'econometre à approuver par le manager avant l'extraction ; une fois les valeurs
+    connues, ni la règle ni la fenêtre ne changent. Règle de verdict de 60-validation.md sans changement.
 usage: validation
 jalon: 1
-sources: []
+bloquant_des: J1-J1b-C4
+sources:
+- id: insee-ipla-indicateur
+  tableau: série BDM « ensemble, France », trimestrielle, à identifier (spécification validation/specifications/TAUX-2022-donnees.md, clé prix_anciens_france)
+temoins:
+- id: prix_idf
+  grandeur: Variation de l'indice des prix des logements anciens, Île-de-France, 2022T2 à 2024T2
+  source:
+    id: insee-ipla-indicateur
+    tableau: série BDM Île-de-France, clé prix_anciens_idf
+  note: Même règle de fourchette que la cible, rapportée par territoire (Île-de-France du moteur).
+- id: prix_province
+  grandeur: Variation de l'indice des prix des logements anciens, province, 2022T2 à 2024T2
+  source:
+    id: insee-ipla-indicateur
+    tableau: série BDM province, clé prix_anciens_province
+  note: Même règle ; comparée à l'agrégat des territoires métropolitains hors Île-de-France.
+note: >-
+  Gel de la règle J1-A3c (econometre, 2026-12-14) ; cible à extraire par data-engineer selon
+  validation/specifications/TAUX-2022-donnees.md, puis bornes inscrites par econometre et gele_le ajouté. Blocs
+  dont dépend l'épisode : logement (prix, loyers, transactions, construction par territoire, LOG-), crédit et
+  règles du HCSF, taux (FIN-), cœur macro et BCE exogène (MAC-). Devient bloquant à la livraison J1-C4 (champ bloquant_des ;
+  logement).

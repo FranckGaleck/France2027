@@ -1,0 +1,121 @@
+/* Maquettes de la diffusion (tâche J1-DIF1, ux-designer) : carte de fin partageable et téléphone.
+   Pas du code de production. Mêmes jetons que maquettes.css (web/src/theme/jetons.ts, palette.md §4) :
+   aucune autre teinte. La carte est dessinée en HTML à sa taille réelle (1 080 px) ; le jeu la dessinera dans un
+   canvas, avec la même hiérarchie (docs/ux/j1-carte-de-fin.md §3). */
+
+body.large { width: 1280px; }
+
+/* ---------- Carte de fin, taille réelle ---------- */
+.cf {
+  width: 1080px; background: var(--surface); color: var(--texte); position: relative; overflow: hidden;
+  box-sizing: border-box; display: flex; flex-direction: column;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  border: 1px solid var(--bordure-legere);
+}
+.cf.carre { height: 1080px; }
+.cf.vertical { height: 1920px; }
+.cf .entete { box-sizing: border-box; flex: 0 0 auto;
+  background: var(--accent); color: var(--sur-accent); height: 96px; padding: 0 72px;
+  display: flex; align-items: center; justify-content: space-between; font-size: 30px;
+}
+.cf .entete b { font-size: 34px; }
+.cf .entete b, .cf .entete span { white-space: nowrap; }
+.cf .corps { padding: 36px 72px 0; flex: 0 0 auto; }
+.cf .accroche { font-size: 64px; font-weight: 800; line-height: 1.08; margin: 0 0 22px; letter-spacing: -0.5px; }
+.cf .contexte { font-size: 32px; color: var(--texte-2); margin-bottom: 34px; }
+.cf .tete-bilan { font-size: 28px; line-height: 1.25; color: var(--texte-2); border-top: 3px solid var(--texte); padding-top: 14px; margin-bottom: 14px; }
+.cf .bilan { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 40px; margin-bottom: 26px; }
+.cf .ind .lib { font-size: 30px; color: var(--texte-2); }
+.cf .ind .val { font-family: var(--chiffres); font-size: 52px; font-weight: 700; line-height: 1.1; letter-spacing: -2px; }
+.cf .ind .val small { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: 30px; font-weight: 400; letter-spacing: 0; }
+.cf .ind .et { font-size: 28px; color: var(--texte-2); }
+.cf .ind.na .val { font-family: inherit; font-size: 30px; font-weight: 400; color: var(--texte-2); padding: 14px 0; }
+.cf .evts { list-style: none; padding: 0; margin: 0 0 26px; border-top: 3px solid var(--texte); padding-top: 14px; }
+.cf .evts li { font-size: 31px; line-height: 1.25; padding: 4px 0; display: grid; grid-template-columns: 200px 1fr; }
+.cf .evts li.vide { display: block; }
+.cf .evts li b { font-weight: 700; }
+.cf .evts li.vide { color: var(--texte-2); }
+.cf .rejouer { font-size: 30px; background: var(--survol); padding: 14px 18px; border-left: 8px solid var(--accent); }
+.cf .rejouer .code { font-family: var(--chiffres); font-weight: 700; white-space: nowrap; }
+/* Le pied est dans le flux, poussé en bas : aucun bloc ne peut passer dessous (règle R-C9). */
+.cf .pied { margin-top: auto; padding: 18px 72px 34px; font-size: 26px; color: var(--texte-2); line-height: 1.3; display: flex; justify-content: space-between; align-items: flex-start; gap: 30px; }
+.cf .pied span:last-child { white-space: nowrap; font-weight: 600; color: var(--texte); }
+
+/* Format vertical : marges des zones sûres (j1-carte-de-fin.md §7.1). */
+.cf.vertical .corps { padding: 286px 140px 0 72px; }
+.cf.vertical .entete { position: absolute; top: 0; left: 0; right: 0; height: 250px; align-items: flex-end; padding-bottom: 36px; }
+.cf.vertical .accroche { font-size: 76px; }
+/* Second palier de l'accroche (j1-carte-de-fin.md §3) : pris quand la phrase ne tient pas au premier. */
+.cf .accroche.p2 { font-size: 48px; }
+.cf.vertical .accroche.p2 { font-size: 62px; }
+/* Vertical : le bas de la carte (420 px) et la bande de droite (140 px) restent vides ; le pied s'arrête au-dessus. */
+.cf.vertical { padding-bottom: 420px; }
+.cf.vertical .pied { padding: 18px 140px 20px 72px; }
+.cf.vertical .rejouer .code { display: block; }
+.zone-masquee {
+  position: absolute; background: repeating-linear-gradient(45deg, rgba(20,24,29,.10) 0 12px, rgba(20,24,29,.02) 12px 24px);
+  border: 3px dashed var(--bordure); color: var(--texte-2); font-size: 24px; display: flex; align-items: center; justify-content: center; text-align: center;
+}
+
+/* Carte comparée. */
+.cf table.duel { width: 100%; border-collapse: collapse; margin-bottom: 22px; }
+.cf table.duel th { font-size: 26px; color: var(--texte-2); text-align: left; padding: 6px 8px; border-bottom: 3px solid var(--texte); font-weight: 600; }
+.cf table.duel td { font-size: 30px; padding: 6px 8px; white-space: nowrap; border-bottom: 1px solid var(--bordure-legere); vertical-align: baseline; }
+.cf table.duel td.n { font-family: var(--chiffres); font-size: 38px; letter-spacing: -1px; font-weight: 700; text-align: right; white-space: nowrap; }
+.cf table.duel td.diff { font-size: 26px; color: var(--texte-2); }
+/* Colonne « Écart » : séparée de « Vous » pour qu'on ne lise pas « Vous Écart » comme un seul en-tête. */
+.cf table.duel td.diff, .cf table.duel th:last-child { padding-left: 28px; }
+
+/* Réduction pour les aperçus (transform, pour rester à l'identique de la carte réelle). */
+.reduit { overflow: hidden; position: relative; flex: none; }
+.reduit > .cf { transform-origin: 0 0; position: absolute; top: 0; left: 0; }
+.r40 { width: 432px; height: 432px; } .r40 > .cf { transform: scale(.4); }
+.r40v { width: 216px; height: 384px; } .r40v > .cf { transform: scale(.2); }
+.r36 { width: 389px; height: 389px; } .r36 > .cf { transform: scale(.36); }
+.r30 { width: 324px; height: 324px; } .r30 > .cf { transform: scale(.3); }
+
+/* Bloc de partage de l'écran de fin. */
+.partage { display: grid; grid-template-columns: 432px 1fr; gap: 20px; }
+.formats { display: inline-flex; border: 1px solid var(--bordure); border-radius: 3px; overflow: hidden; margin-bottom: 10px; }
+.formats span { padding: 6px 14px; font-size: 13px; }
+.formats span.actif { background: var(--accent); color: var(--sur-accent); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.retour { background: var(--survol); border-left: 4px solid var(--accent); padding: 6px 10px; font-size: 13px; }
+.lien { font-family: var(--chiffres); font-size: 12.5px; background: var(--fond); border: 1px solid var(--bordure-legere); padding: 6px 8px; word-break: break-all; }
+
+/* ---------- Téléphone ---------- */
+.telephones { display: flex; gap: 24px; padding: 16px 12px; align-items: flex-start; flex-wrap: wrap; }
+.tel {
+  width: 390px; height: 844px; border: 10px solid var(--texte); border-radius: 36px; background: var(--fond);
+  position: relative; overflow: hidden; font-size: 16px; flex: none;
+}
+.tel .legende-tel { position: absolute; top: -9999px; }
+.tel .haut { height: 48px; background: var(--surface); border-bottom: 1px solid var(--bordure); display: flex; align-items: center; gap: 10px; padding: 0 12px; font-size: 13px; }
+.tel .haut b { font-size: 15px; white-space: nowrap; }
+.tel .haut .res span { white-space: nowrap; }
+.tel .haut .res { margin-left: auto; display: flex; gap: 10px; font-family: var(--chiffres); }
+.tel .contenu { padding: 10px 12px 160px; height: 796px; overflow: hidden; }
+.tel .contenu > * + * { margin-top: 10px; }
+.tel .carte-m { background: var(--surface); border: 1px solid var(--bordure-legere); border-radius: 8px; padding: 12px; }
+.tel .carte-m h2 { font-size: 17px; }
+.tel .bas { position: absolute; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--bordure); }
+.tel .bas .suivant { margin: 8px 12px; height: 48px; display: flex; align-items: center; justify-content: center; background: var(--accent); color: var(--sur-accent); border-radius: 6px; font-weight: 600; }
+.tel .bas .suivant.inactif { background: var(--surface); color: var(--desactive); border: 1px solid var(--desactive); }
+.tel .bas .raison { font-size: 12.5px; color: var(--texte-2); text-align: center; margin: -4px 12px 4px; }
+.tel .bas nav { display: grid; grid-template-columns: repeat(4, 1fr); height: 56px; border-top: 1px solid var(--bordure-legere); }
+.tel .bas nav span { display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--texte-2); }
+.tel .bas nav span.actif { color: var(--accent); font-weight: 700; box-shadow: inset 0 3px 0 var(--accent); }
+.tel .bas nav .pastille { display: inline-block; min-width: 18px; height: 18px; border-radius: 9px; background: var(--accent); color: var(--sur-accent); font-size: 11px; text-align: center; line-height: 18px; margin-left: 4px; }
+.tel .gros { width: 100%; min-height: 48px; padding: 6px 12px; font-size: 16px; border-radius: 6px; display: flex; align-items: center; justify-content: center; text-align: center; }
+.tel .tuile-m { background: var(--surface); border: 1px solid var(--bordure-legere); border-radius: 8px; padding: 10px 12px; }
+.tel .tuile-m .v { font-family: var(--chiffres); font-size: 22px; }
+.tel .ligne { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.tel .pre { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tel .pre label { border: 1px solid var(--bordure); border-radius: 6px; padding: 8px; min-height: 44px; font-size: 14px; background: var(--surface); }
+.tel .pre label.coche { border: 2px solid var(--accent); background: var(--survol); }
+.tel .region { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: center; min-height: 44px; border-bottom: 1px solid var(--bordure-legere); font-size: 14px; }
+.tel .region i { width: 22px; height: 22px; border: 1px solid var(--bordure); display: block; }
+.tel .sieges { display: flex; height: 22px; border: 1px solid var(--bordure); }
+.tel .sieges i { display: block; height: 100%; }
+.titre-tel { font-size: 13px; font-weight: 600; text-align: center; margin-bottom: 6px; width: 390px; }
+.col-tel { display: flex; flex-direction: column; align-items: center; }

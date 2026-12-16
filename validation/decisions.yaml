@@ -25,3 +25,142 @@ decisions:
     par: humain (sur recommandation du manager)
     le: '2026-12-14'
     reference: docs/adr/0002-consignes-j0.md (décision 16) ; validation/diagnostics/IR-REC-2026-12-14.md
+  - episode: IR-REC
+    jalon: 1
+    decision: >-
+      IR-REC reste un épisode de calibrage rouge au J1. La procédure fixée avant tout calcul (ADR 0004,
+      partie 1) a été suivie : contrôle du sommet pré-enregistré hors impôt, tenu (S = 60,9 % pour une
+      fourchette de 50 à 73 %) ; passe unique de correction sans changement de la population ;
+      revalidation identique au J0 (94,070 Md€, −3,9 %). Aucune autre passe sur IR-REC. La validation de
+      FIS-001 et de la population passe par IR-2020, gelé avant tout calcul. Le levier du barème de l'IR,
+      le PFU, le régime des impatriés et les gagnants et perdants par décile ou par région ne sont
+      montrés aux testeurs extérieurs qu'avec IR-REC vert ou avec le biais chiffré du sommet affiché
+      (design.md §11.4, tâche B10 ; un IR-2020 vert ne lève pas cette condition).
+    par: humain (sur recommandation du manager)
+    le: '2026-12-14'
+    reference: docs/adr/0004-consignes-j1.md (partie 1 point 4, partie 3 point 6) ; docs/neutralite/revue-phase-a-j1.md (D1)
+  - episode: IR-REC
+    jalon: 1
+    decision: >-
+      Correction C-B10-b acceptée, telle qu'elle est fixée par écrit avant tout calcul dans
+      validation/preenregistrement/B10-sommet-ir.md (§ 4). Les nombres de foyers par tranche de quotient
+      du tableau DGFiP du taux marginal (des comptes de foyers, pas un impôt) deviennent des marges de
+      calage de la population. Cela rouvre IR-REC pour une reconstruction unique de la population, faite
+      avec la reconstruction groupée de la phase C. La validation passe par IR-2020 (gelé) et par le
+      contrôle du rendement d'un point RDT-IR-T5 (gelé dans 585cde6). Le verdict d'IR-REC qui suit ne
+      donne lieu à aucune autre passe. Motif : B10 montre que les tranches à 41 % et 45 % sont injouables
+      (foyers à 0,61 et 0,45 de la valeur publiée), et l'humain a fait de l'ouverture du barème
+      l'objectif prioritaire avant le gel du 15 février 2027.
+    par: humain (sur recommandation du manager et d'econometre)
+    le: '2026-12-14'
+    reference: docs/adr/0006-reorientation-produit.md (point 32) ; validation/diagnostics/B10-biais-sommet-ir-2026-12-14.md
+  - episode: RDT-IR-T2
+    jalon: 1
+    decision: >-
+      Règle de choix d'une nouvelle référence pour les contrôles du rendement d'un point à 11 % et à 30 %
+      (RDT-IR-T2, RDT-IR-T3), écrite avant toute recherche : on retient le premier chiffrage officiel
+      (RESF ou évaluation préalable d'un PLF, rapport parlementaire, Cour des comptes, Conseil des
+      prélèvements obligatoires) d'une variation du seul taux concerné, quelle que soit sa valeur. Faute
+      d'un tel chiffrage, le contrôle reste « non évaluable » et le taux reste fermé.
+    par: manager
+    le: '2026-12-14'
+    reference: validation/specifications/rendement-d-un-point.md
+  - episode: BIAIS-COMMUN
+    jalon: 1
+    decision: >-
+      Règle commune à tous les leviers (réserve R-F4 de la revue neutralite J1-N9) : quand un comportement
+      omis par la fiche (réponse des bases, des bénéfices déclarés, des émissions, du coût du capital…)
+      fait un écart de plus de 5 % de l'effet mécanique au bord du domaine du levier, dans un sens ou dans
+      l'autre, le levier porte un biais affiché, rédigé pour la hausse comme pour la baisse. L'écart est
+      chiffré par econometre à partir d'élasticités sourcées, avant l'exposition du levier. Le seuil de 5 %
+      est le même pour tous les leviers ; il ne change que pour tous à la fois.
+    par: manager
+    le: '2026-12-15'
+    reference: docs/neutralite/revue-c1-fis-j1.md (R-F4) ; params/jeu/perimetre/leviers.yaml
+  - episode: IR-REC
+    jalon: 1
+    decision: >-
+      Verdict de la passe unique C-B10-b (validation/diagnostics/B10b-correction-c-b10-b-2026-12-15.md) :
+      les foyers à 41 % et 45 % sont calés, mais cinq contrôles hors impôt de la population ne tiennent plus
+      (parts du dernier centième, dixièmes 8 et 9) et les rendements d'un point restent hors des fourchettes
+      gelées (RDT-IR-T5 : 69 M€ contre 99 à 189 M€ ; RDT-IR-T2 : 4,45 Md€ contre 1,8 Md€). Décision de
+      l'humain : C-B10-b n'est pas adoptée (interrupteur `plan.marges_tranches_quotient` laissé à false, code
+      conservé) ; les taux par tranche du barème restent fermés dans la démo ; econometre et eco-fiscalite
+      étudient un levier portant sur l'ensemble du barème (indexation des seuils ou variation proportionnelle
+      de tous les taux), dont le contrôle de rendement est écrit avant tout calcul ; il n'est ouvert que s'il
+      passe. Aucune autre passe de C-B10-b.
+    par: humain (sur recommandation du manager et de data-scientist)
+    le: '2026-12-15'
+    reference: validation/diagnostics/B10b-correction-c-b10-b-2026-12-15.md
+  - episode: RDT-IS
+    jalon: 1
+    decision: >-
+      RDT-IS déclaré non comparable et passé en `non_evaluable` (addendum A3 de
+      validation/specifications/rendement-d-un-point.md) : la référence est un coût de caisse 2022 sur une base
+      prévue en 2021 avec un contrefactuel non publié ; référence, transport, marge et fourchette restent écrits
+      et gelés. Il redevient évaluable par décision écrite avant calcul quand le RESF du PLF 2022 ou un chiffrage
+      officiel d'un point sera disponible. Selon l'ADR 0006 point 40, le levier IS n'est pas fermé pour autant :
+      sa valeur vient d'une assiette officielle vérifiée et ne contredit aucun chiffrage publié d'un point ;
+      « Pourquoi ce chiffre ? » l'explique, IS-2018-2022 reste le contrôle indépendant. Un contrôle
+      `non_evaluable` ne fait plus échouer la CI : il impose un biais affiché « non chiffré » (§ 5 relu avec le
+      point 40, mis en œuvre par devops dans check_exposition).
+    par: manager
+    le: '2026-12-15'
+    reference: validation/specifications/rendement-d-un-point.md (addendum A3)
+  - episode: EXPOSITION-A1
+    jalon: 1
+    decision: >-
+      Amendement A1 du protocole d'exposition (validation/preenregistrement/C1-exposition-leviers.md) accepté :
+      une élasticité non vérifiée donne un biais affiché « non chiffré » dans les deux sens ; un levier n'est
+      fermé que si l'effet total est faux d'un facteur 1,5 ou plus après correction du sommet (seuil provisoire,
+      relu par neutralite dans sa revue par lot). `impot_fortune` passe de `ferme_biais` à `ferme`, motif
+      « pas de fiche ».
+    par: manager
+    le: '2026-12-15'
+    reference: validation/preenregistrement/C1-exposition-leviers.md (A1) ; docs/adr/0006-reorientation-produit.md (point 40)
+  - episode: SOURCES-FERMEES
+    jalon: 1
+    decision: >-
+      Décision de l'humain du 2026-12-15 : les relevés des sites fermés aux agents (docs/sources/releves-humains.md)
+      sont faits par l'humain avant le gel du 15 février ; aucune tâche ne bloque dessus. Règle du manager pour
+      le passage en `validee` : un paramètre légal dont le texte de loi est `a_verifier` (site fermé) mais dont la
+      valeur est lue dans une source secondaire `verifiee` (DGFiP, BOFiP, Urssaf, IPP, rapport parlementaire)
+      prend le statut `source` en citant cette source secondaire ; la note garde le relevé humain à faire. Un
+      relevé humain contraire rouvre la fiche.
+    par: humain (relevés) et manager (règle de statut)
+    le: '2026-12-15'
+    reference: docs/sources/releves-humains.md
+  - episode: TIRAGE-CONDITIONNE
+    jalon: 1
+    decision: >-
+      La règle de l'ADR 0003-A6, point 1, remplace la phrase du § 3 de validation/preenregistrement/C1-recalage-et-tirages.md
+      sur le « sous-flux propre à la paire » : quand un tirage viole une contrainte de params/ecoles/contraintes.yaml
+      (au J1, ε_bas ≥ ε_haut de TRA-001), on retire le vecteur entier des paramètres de P, pas la seule paire, avec des
+      clés indexées par essai (EpsilonEssai, MembreEssai), 64 essais au plus, puis repli sur les centrales. La mesure de
+      ce § 3 reste valable sans nouveau calcul : avec C = I, les composantes latentes sont indépendantes ; l'événement
+      rejeté (ε_bas < ε_haut) ne dépend que de la paire ; la loi conditionnelle du vecteur est donc le produit de la loi
+      conditionnelle de la paire et des lois marginales des autres paramètres, qu'on retire la paire ou le vecteur. Le
+      taux de rejet est P(ε_bas < ε_haut) sous les deux lois triangulaires du registre (1,7 % ; 1,68 % par quadrature) et
+      les moyennes conditionnelles de la paire (0,665 et 0,325) sont inchangées ; la loi des autres paramètres l'est
+      aussi. Si C corrèle un jour la paire à d'autres paramètres, le retrait du vecteur est le conditionnement exact ;
+      le taux de rejet ne change que si C corrèle directement ε_bas et ε_haut, et il est alors recalculé par le contrôle
+      d'acceptation de make check (au moins 0,5). Effet sur la loi au J1 : aucun. Écart déclaré : un membre retiré de
+      l'hypercube latin n'est plus stratifié (1,7 % des membres).
+    par: econometre (demandé par l'architecte, ADR 0003-A6 point 1 ; brief J1-C1-V1 du manager)
+    le: '2026-12-15'
+    reference: docs/adr/0003-architecture-moteur-j0.md (A6, point 1) ; validation/preenregistrement/C1-recalage-et-tirages.md (§ 3)
+  - episode: RDT-IR-G1
+    jalon: 1
+    decision: >-
+      Référence du contrôle RDT-IR-G1 (indexation des seuils du barème de l'IR, 1 point) confirmée avant tout calcul
+      du moteur : évaluation préalable de l'article 2 du PLF 2024, p. 18 (6,1 Md€ au titre des revenus de 2023 pour une
+      indexation de 4,8 %), fourchette 2024 de 1,08 à 1,55 Md€ par point. Motif : le § 2, point 3, de la spécification,
+      gelé le 2026-12-14 avant toute recherche, exige que la grandeur mesurée soit celle de la source ; le chiffrage du
+      PLF 2025 (3,7 Md€ pour 2 %), premier dans l'ordre d'A5.3, est une recette de l'année budgétaire 2025 (avis et
+      prélèvement à la source), pas l'effet annuel sur une année de revenus, défaut qui a rendu RDT-IS non comparable.
+      Il reste témoin, sans verdict. Le choix tient au texte des définitions, pas aux valeurs. RDT-IR-G2 (variation de
+      tous les taux) est `non_evaluable` : selon la décision de l'humain du 2026-12-15, le levier IR global n'ouvre que
+      si son contrôle passe ; ouvrir G2 sans contrôle relève de l'humain.
+    par: manager
+    le: '2026-12-15'
+    reference: validation/specifications/rendement-d-un-point.md (A5.3, A5.7) ; validation/decisions.yaml (IR-REC)

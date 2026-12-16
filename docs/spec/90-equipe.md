@@ -30,8 +30,10 @@ L'équipe reprend le modèle d'Apollon (`docs/equipe.md`, `.claude/agents/`, `.c
 | **Game design** |  |  |  |  |
 | `game-designer-systemes` | Arbres de doctrines, ressources, décrets, crises, ambitions | `content/arbres/`, `content/decrets/`, `params/jeu/` | Opus | J1 |
 | `game-designer-equilibrage` | Équilibrage, difficulté, économie des ressources, seuils des robots | `params/jeu/equilibrage.yaml`, `playtest/criteres.yaml` | Opus | J1 |
-| `narrative-designer` | Fragments de texte, événements, personnages fictifs, ton | `content/textes/`, `events/` | Sonnet | J1 |
+| `designer-evenements` | Événements et chaînes à la Paradox : déclencheurs, choix, suites ramifiées, effets par le moteur (décision de l'humain du 2026-12-14) | `content/evenements/`, `docs/evenements/` | Opus | J1 |
+| `narrative-designer` | Ton, fragments, textes des événements, personnages fictifs | `content/textes/`, `content/i18n/`, `events/` (textes) | Sonnet | J1 |
 | `testeur-de-jeu` | Robots joueurs par voie, campagnes de parties, rapports de plaisir et d'abus | `playtest/` | Sonnet | J1 |
+| `panel-joueurs` | Évalue chaque démo interne sous 4 profils avant les testeurs humains, sans les remplacer (décision de l'humain du 2026-12-14) | `playtest/panel/` | Opus | J1 |
 | **Expérience et image** |  |  |  |  |
 | `ux-designer` | Parcours, lisibilité, tutoriel, accessibilité ; maquettes et revues des écrans | `docs/ux/`, `web/src/ui/prototypes/` | Opus | J1 |
 | `directeur-artistique` | Identité visuelle, carte, iconographie, palette neutre, thème | `web/src/theme/`, `assets/` | Sonnet | J1 |
@@ -44,7 +46,9 @@ L'équipe reprend le modèle d'Apollon (`docs/equipe.md`, `.claude/agents/`, `.c
 | `qa` | Tests transverses, déterminisme multi-navigateurs, non-régression | `tests/`, `web/e2e/` | Opus | J0 |
 | `devops` | CI, outillage, licences des dépendances, versions bureau | `.github/`, `Makefile` | Sonnet | J0 |
 | **Conseil** |  |  |  |  |
-| `veille` | État de l'art : modèles, outils, publications, jeux comparables | `docs/veille/` | Sonnet | J1 |
+| `veille` | État de l'art : modèles, outils, publications, plateformes (la concurrence passe à `etude-marche`) | `docs/veille/` | Sonnet | J1 |
+| `etude-marche` | Conseil : jeux comparables, avis, ventes estimées, prix, publics, benchmarks, positionnement (décision de l'humain du 2026-12-14) | `docs/marche/` | Sonnet | J1 |
+| `marketing` | Page Steam, bande-annonce, calendrier, contenus courts, kits presse et enseignant, streamers et médias ; rôle « communauté » inclus | `docs/marketing/`, `marketing/` | Sonnet | J1 |
 | `conformite` | Licences, données, droit à l'image, sondages, ta situation d'agent public | `docs/licenses.md` | Sonnet | J0 |
 | `neutralite` | Réserve bloquante : symétrie des mécanismes, aucune voie gagnante par construction, vocabulaire | `docs/neutralite/` | Opus | J0 |
 
@@ -85,8 +89,10 @@ Comme dans Apollon, un agent de conseil ou un économiste en Sonnet passe en Opu
 | `institutions-ue` | Traités, procédures législatives européennes, infractions, article 7, article 50 |
 | `game-designer-systemes` | Arbres de technologies et de doctrines, économies de ressources, cartes de décision |
 | `game-designer-equilibrage` | Équilibrage par simulation, courbes de difficulté, détection de stratégies dominantes |
-| `narrative-designer` | Écriture politique neutre, textes modulaires à trous, Ink |
+| `designer-evenements` | Conception d'événements et de chaînes (Paradox, Suzerain), graphes de déclencheurs, symétrie |
+| `narrative-designer` | Écriture politique neutre, textes modulaires à trous, catalogues de traduction |
 | `testeur-de-jeu` | Robots joueurs en Python, campagnes de simulation, rapports de jeu |
+| `panel-joueurs` | Lecture critique de jeux par profils de joueurs, connaissance du genre (Paradox, Democracy 4, Suzerain) |
 | `ux-designer` | Design d'interfaces de jeux de gestion, divulgation progressive, tutoriels, accessibilité |
 | `directeur-artistique` | Identité visuelle, cartographie thématique, iconographie, palettes accessibles |
 | `dev-moteur` | Rust, wasm-bindgen, PyO3, numérique déterministe, tests de propriétés |
@@ -95,7 +101,9 @@ Comme dans Apollon, un agent de conseil ou un économiste en Sonnet passe en Opu
 | `dev-perf` | Profilage navigateur et Rust, mémoire, temps de chargement, optimisation WASM et Canvas |
 | `qa` | Stratégie de test, Playwright, déterminisme, non-régression |
 | `devops` | GitHub Actions, cache Rust, licences des dépendances, empaquetage Tauri |
-| `veille` | Recherche bibliographique, comparaison d'outils et de jeux |
+| `veille` | Recherche bibliographique, comparaison d'outils et de plateformes |
+| `etude-marche` | Analyse du marché du jeu vidéo PC, données Steam, estimation de ventes, tarification |
+| `marketing` | Marketing de jeux indépendants, pages Steam, bandes-annonces, relations presse et streamers |
 | `conformite` | Licences, droit de la presse et de l'image, loi sur les sondages, statut d'agent public |
 | `neutralite` | Écoles de pensée, détection de cadrages orientés, symétrie des mécanismes et des voies |
 

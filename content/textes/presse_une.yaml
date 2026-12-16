@@ -1,0 +1,836 @@
+# Définitions des fragments « presse_une » de la démo « Budget 2028 » (ADR 0008, point 3.1 : sans texte).
+# Auteur : narrative-designer (version du prompt 2), tâche J1-N11, 2026-12-15. Textes : content/i18n/fr/textes/presse_une.yaml.
+# Mêmes champs que content/textes/evenements.yaml (rang, constantes, registre, camp, nuance : métadonnées de la revue d'équilibre,
+# sans effet moteur ; docs/narration/equilibre-j1.md).
+# Titres et chapôs de la « une » de journal (docs/ux/j1-moments.md §5, §8). Chaque fragment porte trois champs : titre (60 caractères,
+# emplacements remplis), court (variante courte du titre, 40) et chapo (160). Le journal est choisi sans hasard par l'interface
+# (rang de la « une » modulo l'ordre de content/presse/journaux.yaml, alternance des blocs) ; la variante (a ou b) par la règle de
+# la carte de fin. Le titre ne prête au gouvernement aucune mesure, aucun sens et aucun chiffre ; il ne dépend ni de la famille ni du camp.
+# Variables : journal (identifiant de journaux.yaml). Devises : textes.presse_une.journal.<id>.devise (48 caractères).
+# Accord : `personnage_genre` est l'argument dérivé du genre du personnage (ADR 0008, point 4.3).
+format: france2027.fragments
+version_format: 1
+domaine: presse_une
+statut: proposition
+valide_par: null
+occasions:
+  presse.une.defaite_k1:
+    variables: {journal: [echo, courrier, soir, sillon, rempart, gazette]}
+    emplacements: {mois: mois}
+  presse.une.censure_adoptee:
+    variables: {journal: [echo, courrier, soir, sillon, rempart, gazette]}
+    emplacements: {mois: mois}
+  presse.une.loi_speciale:
+    variables: {journal: [echo, courrier, soir, sillon, rempart, gazette]}
+    emplacements: {mois: mois}
+  presse.une.ministre_demission:
+    variables: {journal: [echo, courrier, soir, sillon, rempart, gazette]}
+    emplacements: {personnage: "entite:personnage", mois: mois}
+  presse.une.crise_k1:
+    variables: {journal: [echo, courrier, soir, sillon, rempart, gazette]}
+    emplacements: {mois: mois, duree: entier}
+  presse.une.mobilisation:
+    variables: {journal: [echo, courrier, soir, sillon, rempart, gazette]}
+    emplacements: {mois: mois, forme: variable}
+  presse.une.budget_non_depose:
+    variables: {journal: [echo, courrier, soir, sillon, rempart, gazette]}
+    emplacements: {mois: mois}
+  presse.une.mise_en_cause:
+    variables: {journal: [echo, courrier, soir, sillon, rempart, gazette]}
+    emplacements: {personnage: "entite:personnage", mois: mois}
+  presse.une.budget_49_3:
+    variables: {journal: [echo, courrier, soir, sillon, rempart, gazette]}
+    emplacements: {mois: mois}
+fragments:
+  - id: defaite_k1.echo.a
+    occasion: presse.une.defaite_k1
+    conditions: {journal: [echo]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: outrance
+    camp: gauche
+    bloc: G
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: defaite_k1.courrier.a
+    occasion: presse.une.defaite_k1
+    conditions: {journal: [courrier]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: outrance
+    camp: droite_liberale
+    bloc: D
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: defaite_k1.soir.a
+    occasion: presse.une.defaite_k1
+    conditions: {journal: [soir]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: outrance
+    camp: centre
+    bloc: C
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: defaite_k1.sillon.a
+    occasion: presse.une.defaite_k1
+    conditions: {journal: [sillon]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: bonne_foi
+    camp: ecologiste
+    bloc: G
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: defaite_k1.rempart.a
+    occasion: presse.une.defaite_k1
+    conditions: {journal: [rempart]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: outrance
+    camp: droite_conservatrice
+    bloc: D
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: defaite_k1.gazette.a
+    occasion: presse.une.defaite_k1
+    conditions: {journal: [gazette]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: outrance
+    camp: territoires
+    bloc: C
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: censure_adoptee.echo.a
+    occasion: presse.une.censure_adoptee
+    conditions: {journal: [echo]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: bonne_foi
+    camp: gauche
+    bloc: G
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: censure_adoptee.courrier.a
+    occasion: presse.une.censure_adoptee
+    conditions: {journal: [courrier]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: outrance
+    camp: droite_liberale
+    bloc: D
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: censure_adoptee.soir.a
+    occasion: presse.une.censure_adoptee
+    conditions: {journal: [soir]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: bonne_foi
+    camp: centre
+    bloc: C
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: censure_adoptee.sillon.a
+    occasion: presse.une.censure_adoptee
+    conditions: {journal: [sillon]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: bonne_foi
+    camp: ecologiste
+    bloc: G
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: censure_adoptee.rempart.a
+    occasion: presse.une.censure_adoptee
+    conditions: {journal: [rempart]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: bonne_foi
+    camp: droite_conservatrice
+    bloc: D
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: censure_adoptee.gazette.a
+    occasion: presse.une.censure_adoptee
+    conditions: {journal: [gazette]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: outrance
+    camp: territoires
+    bloc: C
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: loi_speciale.echo.a
+    occasion: presse.une.loi_speciale
+    conditions: {journal: [echo]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: outrance
+    camp: gauche
+    bloc: G
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: loi_speciale.courrier.a
+    occasion: presse.une.loi_speciale
+    conditions: {journal: [courrier]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: bonne_foi
+    camp: droite_liberale
+    bloc: D
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: loi_speciale.soir.a
+    occasion: presse.une.loi_speciale
+    conditions: {journal: [soir]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: outrance
+    camp: centre
+    bloc: C
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: loi_speciale.sillon.a
+    occasion: presse.une.loi_speciale
+    conditions: {journal: [sillon]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: bonne_foi
+    camp: ecologiste
+    bloc: G
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: loi_speciale.rempart.a
+    occasion: presse.une.loi_speciale
+    conditions: {journal: [rempart]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: outrance
+    camp: droite_conservatrice
+    bloc: D
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: loi_speciale.gazette.a
+    occasion: presse.une.loi_speciale
+    conditions: {journal: [gazette]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: bonne_foi
+    camp: territoires
+    bloc: C
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: ministre_demission.echo.a
+    occasion: presse.une.ministre_demission
+    conditions: {journal: [echo]}
+    emplacements: {personnage: "entite:personnage", mois: mois}
+    poids: 1
+    registre: outrance
+    camp: gauche
+    bloc: G
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: ministre_demission.courrier.a
+    occasion: presse.une.ministre_demission
+    conditions: {journal: [courrier]}
+    emplacements: {personnage: "entite:personnage", mois: mois}
+    poids: 1
+    registre: bonne_foi
+    camp: droite_liberale
+    bloc: D
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: ministre_demission.soir.a
+    occasion: presse.une.ministre_demission
+    conditions: {journal: [soir]}
+    emplacements: {personnage: "entite:personnage", mois: mois}
+    poids: 1
+    registre: bonne_foi
+    camp: centre
+    bloc: C
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: ministre_demission.sillon.a
+    occasion: presse.une.ministre_demission
+    conditions: {journal: [sillon]}
+    emplacements: {personnage: "entite:personnage", mois: mois}
+    poids: 1
+    registre: outrance
+    camp: ecologiste
+    bloc: G
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: ministre_demission.rempart.a
+    occasion: presse.une.ministre_demission
+    conditions: {journal: [rempart]}
+    emplacements: {personnage: "entite:personnage", mois: mois}
+    poids: 1
+    registre: outrance
+    camp: droite_conservatrice
+    bloc: D
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: ministre_demission.gazette.a
+    occasion: presse.une.ministre_demission
+    conditions: {journal: [gazette]}
+    emplacements: {personnage: "entite:personnage", mois: mois}
+    poids: 1
+    registre: bonne_foi
+    camp: territoires
+    bloc: C
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: crise_k1.echo.a
+    occasion: presse.une.crise_k1
+    conditions: {journal: [echo]}
+    emplacements: {mois: mois, duree: entier}
+    poids: 1
+    registre: bonne_foi
+    camp: gauche
+    bloc: G
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: crise_k1.courrier.a
+    occasion: presse.une.crise_k1
+    conditions: {journal: [courrier]}
+    emplacements: {mois: mois, duree: entier}
+    poids: 1
+    registre: bonne_foi
+    camp: droite_liberale
+    bloc: D
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: crise_k1.soir.a
+    occasion: presse.une.crise_k1
+    conditions: {journal: [soir]}
+    emplacements: {mois: mois, duree: entier}
+    poids: 1
+    registre: bonne_foi
+    camp: centre
+    bloc: C
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: crise_k1.sillon.a
+    occasion: presse.une.crise_k1
+    conditions: {journal: [sillon]}
+    emplacements: {mois: mois, duree: entier}
+    poids: 1
+    registre: bonne_foi
+    camp: ecologiste
+    bloc: G
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: crise_k1.rempart.a
+    occasion: presse.une.crise_k1
+    conditions: {journal: [rempart]}
+    emplacements: {mois: mois, duree: entier}
+    poids: 1
+    registre: outrance
+    camp: droite_conservatrice
+    bloc: D
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: crise_k1.gazette.a
+    occasion: presse.une.crise_k1
+    conditions: {journal: [gazette]}
+    emplacements: {mois: mois, duree: entier}
+    poids: 1
+    registre: outrance
+    camp: territoires
+    bloc: C
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: mobilisation.echo.a
+    occasion: presse.une.mobilisation
+    conditions: {journal: [echo]}
+    emplacements: {mois: mois, forme: variable}
+    poids: 1
+    registre: bonne_foi
+    camp: gauche
+    bloc: G
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: mobilisation.echo.b
+    occasion: presse.une.mobilisation
+    conditions: {journal: [echo]}
+    emplacements: {mois: mois, forme: variable}
+    poids: 1
+    registre: outrance
+    camp: gauche
+    bloc: G
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: mobilisation.courrier.a
+    occasion: presse.une.mobilisation
+    conditions: {journal: [courrier]}
+    emplacements: {mois: mois, forme: variable}
+    poids: 1
+    registre: outrance
+    camp: droite_liberale
+    bloc: D
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: mobilisation.courrier.b
+    occasion: presse.une.mobilisation
+    conditions: {journal: [courrier]}
+    emplacements: {mois: mois, forme: variable}
+    poids: 1
+    registre: bonne_foi
+    camp: droite_liberale
+    bloc: D
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: mobilisation.soir.a
+    occasion: presse.une.mobilisation
+    conditions: {journal: [soir]}
+    emplacements: {mois: mois, forme: variable}
+    poids: 1
+    registre: outrance
+    camp: centre
+    bloc: C
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: mobilisation.soir.b
+    occasion: presse.une.mobilisation
+    conditions: {journal: [soir]}
+    emplacements: {mois: mois, forme: variable}
+    poids: 1
+    registre: bonne_foi
+    camp: centre
+    bloc: C
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: mobilisation.sillon.a
+    occasion: presse.une.mobilisation
+    conditions: {journal: [sillon]}
+    emplacements: {mois: mois, forme: variable}
+    poids: 1
+    registre: bonne_foi
+    camp: ecologiste
+    bloc: G
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: mobilisation.sillon.b
+    occasion: presse.une.mobilisation
+    conditions: {journal: [sillon]}
+    emplacements: {mois: mois, forme: variable}
+    poids: 1
+    registre: outrance
+    camp: ecologiste
+    bloc: G
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: mobilisation.rempart.a
+    occasion: presse.une.mobilisation
+    conditions: {journal: [rempart]}
+    emplacements: {mois: mois, forme: variable}
+    poids: 1
+    registre: bonne_foi
+    camp: droite_conservatrice
+    bloc: D
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: mobilisation.rempart.b
+    occasion: presse.une.mobilisation
+    conditions: {journal: [rempart]}
+    emplacements: {mois: mois, forme: variable}
+    poids: 1
+    registre: outrance
+    camp: droite_conservatrice
+    bloc: D
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: mobilisation.gazette.a
+    occasion: presse.une.mobilisation
+    conditions: {journal: [gazette]}
+    emplacements: {mois: mois, forme: variable}
+    poids: 1
+    registre: outrance
+    camp: territoires
+    bloc: C
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: mobilisation.gazette.b
+    occasion: presse.une.mobilisation
+    conditions: {journal: [gazette]}
+    emplacements: {mois: mois, forme: variable}
+    poids: 1
+    registre: bonne_foi
+    camp: territoires
+    bloc: C
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: budget_non_depose.echo.a
+    occasion: presse.une.budget_non_depose
+    conditions: {journal: [echo]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: outrance
+    camp: gauche
+    bloc: G
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: budget_non_depose.courrier.a
+    occasion: presse.une.budget_non_depose
+    conditions: {journal: [courrier]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: bonne_foi
+    camp: droite_liberale
+    bloc: D
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: budget_non_depose.soir.a
+    occasion: presse.une.budget_non_depose
+    conditions: {journal: [soir]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: bonne_foi
+    camp: centre
+    bloc: C
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: budget_non_depose.sillon.a
+    occasion: presse.une.budget_non_depose
+    conditions: {journal: [sillon]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: outrance
+    camp: ecologiste
+    bloc: G
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: budget_non_depose.rempart.a
+    occasion: presse.une.budget_non_depose
+    conditions: {journal: [rempart]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: bonne_foi
+    camp: droite_conservatrice
+    bloc: D
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: budget_non_depose.gazette.a
+    occasion: presse.une.budget_non_depose
+    conditions: {journal: [gazette]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: outrance
+    camp: territoires
+    bloc: C
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: mise_en_cause.echo.a
+    occasion: presse.une.mise_en_cause
+    conditions: {journal: [echo]}
+    emplacements: {personnage: "entite:personnage", mois: mois}
+    poids: 1
+    registre: bonne_foi
+    camp: gauche
+    bloc: G
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: mise_en_cause.echo.b
+    occasion: presse.une.mise_en_cause
+    conditions: {journal: [echo]}
+    emplacements: {personnage: "entite:personnage", mois: mois}
+    poids: 1
+    registre: outrance
+    camp: gauche
+    bloc: G
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: mise_en_cause.courrier.a
+    occasion: presse.une.mise_en_cause
+    conditions: {journal: [courrier]}
+    emplacements: {personnage: "entite:personnage", mois: mois}
+    poids: 1
+    registre: outrance
+    camp: droite_liberale
+    bloc: D
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: mise_en_cause.courrier.b
+    occasion: presse.une.mise_en_cause
+    conditions: {journal: [courrier]}
+    emplacements: {personnage: "entite:personnage", mois: mois}
+    poids: 1
+    registre: bonne_foi
+    camp: droite_liberale
+    bloc: D
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: mise_en_cause.soir.a
+    occasion: presse.une.mise_en_cause
+    conditions: {journal: [soir]}
+    emplacements: {personnage: "entite:personnage", mois: mois}
+    poids: 1
+    registre: bonne_foi
+    camp: centre
+    bloc: C
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: mise_en_cause.soir.b
+    occasion: presse.une.mise_en_cause
+    conditions: {journal: [soir]}
+    emplacements: {personnage: "entite:personnage", mois: mois}
+    poids: 1
+    registre: outrance
+    camp: centre
+    bloc: C
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: mise_en_cause.sillon.a
+    occasion: presse.une.mise_en_cause
+    conditions: {journal: [sillon]}
+    emplacements: {personnage: "entite:personnage", mois: mois}
+    poids: 1
+    registre: outrance
+    camp: ecologiste
+    bloc: G
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: mise_en_cause.sillon.b
+    occasion: presse.une.mise_en_cause
+    conditions: {journal: [sillon]}
+    emplacements: {personnage: "entite:personnage", mois: mois}
+    poids: 1
+    registre: bonne_foi
+    camp: ecologiste
+    bloc: G
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: mise_en_cause.rempart.a
+    occasion: presse.une.mise_en_cause
+    conditions: {journal: [rempart]}
+    emplacements: {personnage: "entite:personnage", mois: mois}
+    poids: 1
+    registre: bonne_foi
+    camp: droite_conservatrice
+    bloc: D
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: mise_en_cause.rempart.b
+    occasion: presse.une.mise_en_cause
+    conditions: {journal: [rempart]}
+    emplacements: {personnage: "entite:personnage", mois: mois}
+    poids: 1
+    registre: outrance
+    camp: droite_conservatrice
+    bloc: D
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: mise_en_cause.gazette.a
+    occasion: presse.une.mise_en_cause
+    conditions: {journal: [gazette]}
+    emplacements: {personnage: "entite:personnage", mois: mois}
+    poids: 1
+    registre: outrance
+    camp: territoires
+    bloc: C
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: mise_en_cause.gazette.b
+    occasion: presse.une.mise_en_cause
+    conditions: {journal: [gazette]}
+    emplacements: {personnage: "entite:personnage", mois: mois}
+    poids: 1
+    registre: bonne_foi
+    camp: territoires
+    bloc: C
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: budget_49_3.echo.a
+    occasion: presse.une.budget_49_3
+    conditions: {journal: [echo]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: outrance
+    camp: gauche
+    bloc: G
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: budget_49_3.echo.b
+    occasion: presse.une.budget_49_3
+    conditions: {journal: [echo]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: bonne_foi
+    camp: gauche
+    bloc: G
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: budget_49_3.courrier.a
+    occasion: presse.une.budget_49_3
+    conditions: {journal: [courrier]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: bonne_foi
+    camp: droite_liberale
+    bloc: D
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: budget_49_3.courrier.b
+    occasion: presse.une.budget_49_3
+    conditions: {journal: [courrier]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: outrance
+    camp: droite_liberale
+    bloc: D
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: budget_49_3.soir.a
+    occasion: presse.une.budget_49_3
+    conditions: {journal: [soir]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: outrance
+    camp: centre
+    bloc: C
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: budget_49_3.soir.b
+    occasion: presse.une.budget_49_3
+    conditions: {journal: [soir]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: bonne_foi
+    camp: centre
+    bloc: C
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: budget_49_3.sillon.a
+    occasion: presse.une.budget_49_3
+    conditions: {journal: [sillon]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: bonne_foi
+    camp: ecologiste
+    bloc: G
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: budget_49_3.sillon.b
+    occasion: presse.une.budget_49_3
+    conditions: {journal: [sillon]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: outrance
+    camp: ecologiste
+    bloc: G
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: budget_49_3.rempart.a
+    occasion: presse.une.budget_49_3
+    conditions: {journal: [rempart]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: outrance
+    camp: droite_conservatrice
+    bloc: D
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: budget_49_3.rempart.b
+    occasion: presse.une.budget_49_3
+    conditions: {journal: [rempart]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: bonne_foi
+    camp: droite_conservatrice
+    bloc: D
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: budget_49_3.gazette.a
+    occasion: presse.une.budget_49_3
+    conditions: {journal: [gazette]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: bonne_foi
+    camp: territoires
+    bloc: C
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null
+  - id: budget_49_3.gazette.b
+    occasion: presse.une.budget_49_3
+    conditions: {journal: [gazette]}
+    emplacements: {mois: mois}
+    poids: 1
+    registre: outrance
+    camp: territoires
+    bloc: C
+    champs: [titre, court, chapo]
+    statut: proposition
+    valide_par: null

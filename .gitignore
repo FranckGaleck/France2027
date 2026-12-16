@@ -17,3 +17,5 @@ web/test-results/
 web/blob-report/
 
 web/src/moteur/pkg/
+web/dist-*/
+build/

@@ -1,0 +1,33 @@
+id: TAUX-2022-CHANTIERS
+titre: Hausse des taux de la BCE en 2022-2023, mises en chantier de logements
+reforme: Même scénario que TAUX-2022 (trajectoire observée des taux de 2022T2 à 2024T2 en exogènes).
+annee_depart: 2022
+millesime: 2022
+grandeur: Variation du nombre de logements commencés cumulé sur 12 mois entre juin 2022 et juin 2024, France
+definition: >-
+  Variation relative (en %) du nombre de logements commencés cumulé sur les douze mois qui finissent en juin 2022
+  et en juin 2024, France, données estimées en date réelle de Sit@del2 (SDES, clé chantiers_france de la
+  spécification de données). Grandeur du moteur : variation relative, sur la même fenêtre, des mises en chantier de
+  logements du bloc logement, sommées sur les territoires. Même nature que TAUX-2022 (trajectoire observée ;
+  variante « taux gelés » rapportée).
+cible:
+  statut: a_extraire
+  texte: >-
+    Règle gelée le 2026-12-14, identique à celle de TAUX-2022 : fourchette [0,5 v ; 1,5 v] autour de la variation
+    observée v ; « même signe ou nulle » si |v| < 2 %.
+usage: validation
+jalon: 1
+bloquant_des: J1-J1b-C4
+sources:
+- id: sdes-sitadel-series-mensuelles
+  tableau: série nationale des logements commencés, données estimées, clé chantiers_france
+temoins:
+- id: chantiers_regions
+  grandeur: Variation des logements commencés par région, cumul sur 12 mois, juin 2022 à juin 2024
+  source:
+    id: sdes-sitadel-series-mensuelles
+    tableau: séries régionales (régions de 2016), clé chantiers_regions
+  note: Même règle de fourchette, rapportée par territoire du moteur.
+note: >-
+  Gel de la règle J1-A3c (econometre, 2026-12-14). Blocs et PR bloquante : comme TAUX-2022 (livraison J1-C4, champ bloquant_des ;
+  construction du bloc logement).

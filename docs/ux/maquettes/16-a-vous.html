@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>16 Écran « À vous » — maquette J1</title><link rel="stylesheet" href="maquettes.css"></head>
+<body>
+<div class="maquette"><span>Maquette basse fidélité · J1-A5 · 16 Écran « À vous », fin du tutoriel (décembre 2027, mois 7, après la promulgation)</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
+<header class="barre" aria-label="Situation et avance du temps">
+  <div class="date">Décembre 2027 <small>Mois 7 sur 12 · budget</small></div>
+  <div class="ressource">Capital politique<b class="chiffre">22 / 100</b></div>
+  <div class="ressource">Capacité administrative<span class="blocs"><i class="prep"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div class="ressource">Ordre du jour<b>Session ordinaire</b><span>2 places libres</span></div>
+  <div class="ressource">Popularité<b class="chiffre">40 % <span class="secondaire">± 3</span></b><span>projection du modèle</span></div>
+</header>
+<main class="page sans-carnet">
+  <div class="zone pile" aria-labelledby="t-av">
+    <h1 id="t-av">À vous <span class="repere">1</span></h1>
+    <p>Le budget 2028 est promulgué. Le tutoriel s'arrête ici : de janvier à mai 2028, vous jouez sans questions. Voici ce qui vous attend.</p>
+    <div class="grille3">
+      <section class="zone"><h2>Agenda, janvier à mai</h2><table class="petit"><tbody>
+        <tr><th scope="row">Janvier</th><td>Budget 2028 en vigueur · publication du 4e trimestre 2027</td></tr>
+        <tr><th scope="row">Février, mars</th><td>Session ordinaire</td></tr>
+        <tr><th scope="row">Avril</th><td>Publication du 1er trimestre 2028 : premier trimestre sous votre budget</td></tr>
+        <tr><th scope="row">Mai</th><td>Fin de la première année, puis bilan d'étape</td></tr></tbody></table></section>
+      <section class="zone"><h2>Ce que vous pouvez lancer</h2><ul class="petit" style="padding-left:16px">
+        <li>Session ordinaire : <b>2 places libres</b> pour un texte ordinaire (déposé en janvier, voté entre mars et mai)</li>
+        <li>Capital politique : <b>22</b> ; gain au rythme actuel : +1 à +2 par mois</li>
+        <li>Capacité administrative : <b>9 libres</b> sur 10</li></ul></section>
+      <section class="zone"><h2>Ce qui est en cours</h2><ul class="petit" style="padding-left:16px">
+        <li>Nœud C1 : prêt fin décembre 2027</li>
+        <li>Mesures en vigueur au 1er janvier : allègements de cotisations, TVA (texte budgétaire) ; SMIC (décret)</li>
+        <li>Étude en cours : ⟨question⟩, lancée en août, résultat en février 2028 · une seconde étude, possible avec C1, rendrait son résultat en mars 2028 (3 mois)</li></ul></section>
+    </div>
+    <div class="zone" style="border:2px solid var(--accent)">
+      <h2>Que voulez-vous avoir changé d'ici mai ? <span class="repere">2</span></h2>
+      <label for="note" class="secondaire">Facultatif. Cette note reste dans votre carnet ; le jeu ne la lit pas.</label>
+      <div id="note" style="height:56px;border:1px solid var(--bordure);border-radius:3px;margin-top:4px"></div>
+    </div>
+    <p style="text-align:right"><button>Revoir le carnet du tutoriel</button> <button class="principal focus">Passer en janvier 2028</button> <span class="repere">3</span></p>
+  </div>
+</main>
+<div class="notes"><b>Repères</b><ol>
+<li>Design.md §11.3 : agenda, places libres, nœuds en préparation, mesures au 1er janvier, études en cours. Télémétrie : <code>ecran</code> (nom <code>a_vous</code>).</li>
+<li>Dernière question du tutoriel, sans réponse proposée ni exemple.</li>
+<li>« Passer en janvier 2028 » émet <code>mois_quitte</code>(7) : fin du tutoriel (P7c). Version de test : questionnaire Q-A, puis <code>mois_affiche</code>(8). À partir d'ici, plus aucune mise en évidence ni question.</li>
+</ol></div>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>35 Cap, 4 chiffres, prochain rendez-vous, ce qui est en jeu — maquette J1</title><link rel="stylesheet" href="maquettes.css">
+<style>
+.panneau { position: relative; background: var(--surface); border: 2px solid var(--bordure); border-radius: 6px; padding: 10px 12px; box-shadow: 0 3px 10px rgba(20,24,29,.2); }
+.quatre { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.quatre .tuile .valeur { font-size: 18px; }
+.enjeu td, .enjeu th { vertical-align: middle; }
+.enjeu .ech { white-space: nowrap; font-weight: 600; }
+.etats-cap { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
+.seuil { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px dashed var(--texte); }
+.cote { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+</style></head>
+<body>
+<div class="maquette"><span>Maquette basse fidélité · J1-UX4 · 35 Clarté de l'objectif : pastille « Cap » et son panneau, l'année en 4 chiffres, prochain rendez-vous, « Ce qui est en jeu » ; avril, le pari jugé (ordinateur)</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
+<header class="barre" aria-label="Situation et avance du temps">
+  <button class="cap vise" aria-expanded="true" aria-controls="p-cap"><span>Cap <span class="repere">1</span></span><b>Dette publique contenue</b><span>en cours · mesuré en mai 2030</span><span class="point" title="nouvelle publication"></span></button>
+  <div class="date">Novembre 2027 <small>Mois 6 sur 12</small><span class="rdv">prochain : vote du budget, en décembre <span class="repere">2</span></span></div>
+  <div class="ressource">Capital politique<b class="chiffre">34 / 100</b></div>
+  <div class="ressource">Capacité administrative<span class="blocs"><i class="occupe"></i><i class="occupe"></i><i class="prep"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>7 libres sur 10</span></div>
+  <div class="ressource">Ordre du jour<b>Budget en examen</b></div>
+  <div class="ressource">Popularité<b class="chiffre">45 % <span class="secondaire">(41 à 49)</span></b></div>
+  <div class="avancer"><button>Jusqu'au prochain événement</button><button class="principal">Mois suivant ▸</button></div>
+</header>
+<nav class="nav" aria-label="Écrans"><a class="actif" aria-current="page">Tableau de bord</a><a>Carte</a><a>Atelier de loi</a><a>Parlement</a><a>Arbres</a><a>Journal</a><a>Agenda</a><a>Guide</a></nav>
+<main class="page" style="grid-template-columns: 1fr 420px;">
+  <div class="pile">
+    <div class="resume">Novembre 2027 : les groupes présentent leurs demandes sur le budget. Prochain rendez-vous : le vote, en décembre.</div>
+    <section class="zone" aria-labelledby="t-change"><h2 id="t-change">Ce qui a changé</h2><p class="secondaire">(voir maquette 38 : indicateurs, voix, titres)</p></section>
+
+    <section class="zone" aria-labelledby="t-enjeu">
+      <h2 id="t-enjeu">Ce qui est en jeu <span class="repere">3</span></h2>
+      <table class="enjeu">
+        <thead><tr><th scope="col">Échéance</th><th scope="col">Quoi</th><th scope="col">Ce qui peut arriver</th></tr></thead>
+        <tbody>
+          <tr><td class="ech">Décembre 2027</td><td>Vote du budget 2028</td><td class="petit">Décompte prévu 281 voix (bande 268 à 294) · majorité 289 · 49.3 possible</td></tr>
+          <tr><td class="ech">Jusqu'en mars 2028</td><td>Affaire ouverte · ⟨Nom⟩, ministre</td><td class="petit">Une suite est possible chaque mois jusqu'en mars 2028, avec une probabilité de 8 % par mois.</td></tr>
+          <tr><td class="ech">Février 2028</td><td>Étude : multiplicateur de l'investissement public</td><td class="petit">Résultat en février 2028 : la fourchette de vos conseillers se resserre ou se déplace.</td></tr>
+          <tr><td class="ech">Mars 2028</td><td>Nœud « Pilotage par la donnée »</td><td class="petit">Prêt en mars 2028 · occupe 1 bloc de capacité jusque-là</td></tr>
+          <tr class="choisi"><td class="ech">Avril 2028</td><td><b>Hypothèse haute</b> défendue en octobre</td><td class="petit">Jugée sur la croissance du 1er trimestre 2028 · seuil provisoire +0,5 % · 1 chance sur 4 selon vos conseillers au dépôt · tenue : +3, non tenue : −1 · <a href="#">Pourquoi ?</a></td></tr>
+        </tbody>
+      </table>
+      <p class="secondaire petit">Ordre : celui de l'agenda du moteur (échéance la plus proche d'abord). 5 lignes au plus ; <a href="#">voir tout (6)</a>.</p>
+    </section>
+
+    <section class="zone" aria-labelledby="t-quatre">
+      <h2 id="t-quatre">L'année en 4 chiffres · ce que montrera votre carte de fin <span class="repere">4</span> <button style="float:right">Replier</button></h2>
+      <div class="quatre">
+        <div class="tuile"><div class="nom">Croissance du PIB</div><div class="valeur">0,9 % <span class="secondaire" style="font-size:12px">sur un an</span></div><span class="etat publie">publié, 3e trim. 2027</span><div class="secondaire">▲ +0,1 point depuis le 1er trim. 2027</div></div>
+        <div class="tuile"><div class="nom">Chômage</div><div class="valeur">7,4 %</div><span class="etat publie">publié, 3e trim. 2027</span><div class="secondaire">▼ −0,1 point depuis le 1er trim. 2027</div></div>
+        <div class="tuile"><div class="nom">Inflation</div><div class="valeur">1,6 %</div><span class="etat publie">publié, 3e trim. 2027</span><div class="secondaire">▲ +0,2 point depuis le 1er trim. 2027</div></div>
+        <div class="tuile"><div class="nom">Dette publique</div><div class="valeur">115,9 % <span class="secondaire" style="font-size:12px">du PIB</span></div><span class="etat publie">publié, 3e trim. 2027</span><div class="secondaire">▲ +0,8 point depuis le 1er trim. 2027</div></div>
+      </div>
+      <p class="secondaire petit">Valeurs publiées, sans bande : elles sont connues. Repliée : « L'année en 4 chiffres · publié au 3e trimestre 2027 ».</p>
+    </section>
+  </div>
+
+  <aside class="panneau" id="p-cap" aria-labelledby="t-cap" role="dialog" aria-modal="false">
+    <h2 id="t-cap">Votre cap <span class="repere">5</span></h2>
+    <h3>Dette publique contenue</h3>
+    <p class="petit">Hausse de la dette publique limitée à <b>+3,0 points de PIB</b> entre le 1er trimestre 2027 et mai 2030.</p>
+    <table class="petit"><tbody>
+      <tr><th scope="row">Au départ</th><td class="n">115,1 % du PIB</td><td><span class="etat publie">publié, 1er trim. 2027</span></td></tr>
+      <tr><th scope="row">Dernière publication</th><td class="n">115,9 % du PIB</td><td><span class="etat publie">publié, 3e trim. 2027</span></td></tr>
+      <tr><th scope="row">Variation publiée</th><td class="n">+0,8 point</td><td></td></tr>
+    </tbody></table>
+    <h3 style="margin-top:8px">Où vos conseillers placent votre cap en mai 2030</h3>
+    <p class="petit">Variation de la dette d'ici mai 2030, à législation en vigueur, sans nouvelle mesure : <b class="chiffre">+3,4 points</b> (bande +1,2 à +5,8) <span class="etat prevu">prévu</span></p>
+    <div class="axe" style="height:34px" aria-hidden="true"><span class="bd" style="left:20%;width:50%"></span><span class="md" style="left:47%"></span><span class="seuil" style="left:40%"></span></div>
+    <p class="secondaire petit">Bande des conseillers (butées) et médiane (trait) ; seuil de votre cap en tirets. Pas de barre d'avancement : le moteur ne rend pas de « progression ».</p>
+    <p class="petit">Mesuré en mai 2030 ; la démo s'arrête en mai 2028. Un objectif atteint rapporte 10 points de capital politique.</p>
+    <p class="secondaire petit">Votre brouillon ne change pas cette projection : elle porte sur la législation en vigueur.</p>
+    <h3 style="margin-top:8px">États de la pastille <span class="repere">6</span></h3>
+    <div class="etats-cap">
+      <span class="cap"><span>Cap</span><b>Dette publique contenue</b><span>en cours · mesuré en mai 2030</span></span>
+      <span class="cap"><span>Cap</span><b>Dette publique contenue</b><span>atteint à ce jour</span></span>
+      <span class="cap"><span>Cap</span><b>Dette publique contenue</b><span>atteint en janvier 2028, plus atteint depuis avril 2028</span></span>
+      <span class="cap"><span>Cap · 2 objectifs</span><b>Dette publique contenue</b><span>en cours</span><b>Chômage en baisse</b><span>atteint à ce jour</span></span>
+    </div>
+  </aside>
+</main>
+
+<main class="page sans-carnet">
+  <section class="zone pile" aria-labelledby="t-avril">
+    <div class="pause"><span class="icone">⏸</span><div><b>Avril 2028 · publication du 1er trimestre : votre hypothèse est jugée</b> <span class="repere">7</span><br><span class="petit">En mars, l'agenda annonçait : « Avril : votre hypothèse de croissance est jugée ».</span></div></div>
+    <h2 id="t-avril">Hypothèse haute, défendue en octobre 2027</h2>
+    <div class="cote">
+      <div class="tuile"><div class="nom">Seuil provisoire (octobre)</div><div class="valeur">+0,5 %</div><div class="secondaire">quantile haut de la prévision des conseillers au dépôt</div></div>
+      <div class="tuile"><div class="nom">Seuil final (avril)</div><div class="valeur">+0,4 %</div><div class="secondaire">même quantile, mêmes conseillers, législation en vigueur d'octobre à mars</div></div>
+      <div class="tuile horsbande"><div class="nom">Croissance publiée</div><div class="valeur">+0,2 %</div><span class="etat publie">publié, 1er trim. 2028</span><div class="marque-hb">sous le seuil final : hypothèse non tenue (−1)</div></div>
+    </div>
+    <p class="petit">Le seuil a été recalculé avec la législation en vigueur : vos mesures ne l'ont ni aidé ni gêné. Ce qui est jugé, c'est l'écart entre votre monde et la prévision de vos conseillers. Canal dominant de l'écart : demande intérieure <button>Pourquoi ?</button></p>
+  </section>
+</main>
+
+<div class="notes"><b>Repères</b><ol>
+<li>Pastille : nom et état lus dans <code>VueJoueur.objectifs</code> (ADR 0003-A7, point 3). Point discret quand l'indicateur du cap vient d'être publié (libellé texte pour le lecteur d'écran). Jamais « manqué » dans la démo, aucune couleur selon l'état ou le sens.</li>
+<li>Prochain rendez-vous : première ligne de l'agenda ordonné par le moteur (j1-parcours.md §8.1, D5). Mois sans décision : « Jusqu'au prochain événement » mis en avant, avec son point d'arrivée.</li>
+<li>« Ce qui est en jeu » : 5 lignes au plus, dans l'ordre rendu par le moteur ; libellés des marqueurs et engagements de <code>content/i18n/fr/evenements/marqueurs.yaml</code>. L'hypothèse reste épinglée du dépôt d'octobre au jugement d'avril (GX-F9). Chaque prévision citée a sa bande.</li>
+<li><code>BILAN_V1</code> dans l'ordre (croissance sur un an, chômage, inflation, dette), lus dans <code>publications.depuis_lancement</code> : la même définition que la carte de fin. Variations écrites par le moteur ; flèches en couleur de texte. Dépliée une fois par mois de résultats.</li>
+<li>Panneau non modal (Échap le ferme, focus rendu à la pastille). Référence, dernière publication et variation : publiées, sans bande. Projection à mai 2030 : <code>previsionEnCache(base, Ans3).objectifs</code>, médiane et bande, lot de base seulement. Seuil et bande sur un axe, sans barre de progression.</li>
+<li>États de la pastille : en cours, atteint à ce jour, atteint puis plus atteint (<code>mois_atteint</code>, <code>mois_repasse</code>), deux objectifs. Formes à écrire par narrative-designer ; même phrase pour un seuil à la hausse ou à la baisse.</li>
+<li>Avril (GX-F9) : seuil provisoire et seuil final côte à côte, valeur publiée, tenue ou non, canal dominant à un clic. Le repère hors seuil est le même au-dessus et au-dessous. Champs : hypothèse (D6). La lettre de la ministre, s'il y a départ, suit en carte d'événement (E3).</li>
+</ol></div>
+</body>
+</html>

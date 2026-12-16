@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>15 Question en jeu P4 (version de test) — maquette J1</title><link rel="stylesheet" href="maquettes.css"></head>
+<body>
+<div class="maquette"><span>Maquette basse fidélité · J1-A5 · 15 Question en jeu P4, version de test seulement (avril 2028, mois 11)</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
+<header class="barre" aria-label="Situation et avance du temps">
+  <div class="date">Avril 2028 <small>Mois 11 sur 12 · résultats</small></div>
+  <div class="ressource">Capital politique<b class="chiffre">29 / 100</b></div>
+  <div class="ressource">Capacité administrative<span class="blocs"><i class="occupe"></i><i class="occupe"></i><i class="prep"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div class="ressource">Ordre du jour<b>1 texte en navette</b><span>1 place libre</span></div>
+  <div class="ressource">Popularité<b class="chiffre">39 % <span class="secondaire">± 3</span></b><span>projection du modèle</span></div>
+  <div class="avancer"><button>Mois suivant</button><button class="principal">Jusqu'au prochain événement ▸</button></div>
+</header>
+<main class="page sans-carnet">
+  <div style="display:flex;justify-content:center;padding:40px 0;background:rgba(20,24,29,.08)">
+    <div class="zone pile" role="dialog" aria-modal="true" aria-labelledby="t-p4" style="width:640px;border:2px solid var(--bordure)">
+      <p class="secondaire">Session de test · question 3 sur 3 · avant de passer en mai <span class="repere">1</span></p>
+      <h1 id="t-p4">En une phrase, pourquoi la croissance du PIB a-t-elle bougé ?</h1>
+      <p class="secondaire">Il n'y a pas de bonne façon de le dire. Le jeu n'en tient aucun compte ; votre réponse sert seulement à améliorer le jeu.</p>
+      <label for="rep" class="petit">Votre réponse</label>
+      <div id="rep" style="height:70px;border:1px solid var(--bordure);border-radius:3px;background:#fff" class="focus"></div>
+      <p style="display:flex;gap:8px;justify-content:flex-end"><button>Je ne sais pas</button><button class="principal">Envoyer et passer en mai</button></p>
+      <p class="secondaire">Le tableau de bord reste visible derrière cette fenêtre, sans indice ajouté. <span class="repere">2</span></p>
+    </div>
+  </div>
+</main>
+<div class="notes"><b>Repères</b><ol>
+<li>Uniquement dans la version de test (télémétrie active), aux mois 5, 8 et 11, quand le joueur clique « Mois suivant » ou « Jusqu'au prochain événement » : la question s'ouvre avant <code>mois_quitte</code>. L'indicateur est celui que le moteur désigne comme le plus éloigné de sa bande parmi les publiés du mois. Télémétrie : <code>question_p4</code> (indice, indicateur, texte) ; durée exclue de la durée active (comme un questionnaire, à confirmer).</li>
+<li>Aucune cascade ni phrase du journal dans la fenêtre : la question mesure ce que le joueur a compris, pas ce qu'il lit à l'instant.</li>
+</ol></div>
+</body>
+</html>

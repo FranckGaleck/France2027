@@ -1,0 +1,50 @@
+id: RETR-2010-EMPLOI
+titre: Âge légal de 60 à 62 ans (réforme des retraites de 2010), emploi entre 60 et 62 ans
+reforme: >-
+  Même réforme et même script que RETR-2010 (AOD relevé par génération selon la loi n° 2010-1330, contre AOD
+  maintenu à 60 ans).
+annee_depart: 2010
+millesime: 2010
+grandeur: Effet du relèvement de l'AOD sur le taux d'emploi entre 60 et 62 ans, individus non éligibles aux carrières longues
+definition: >-
+  Écart de taux d'emploi (en points), entre 60 et 62 ans, des individus non éligibles au dispositif de retraite
+  anticipée pour carrière longue, entre la génération 1954 (AOD de 61 ans et 7 mois) et la génération 1950 (AOD
+  de 60 ans), en double différence (Aubert, Bozio, Pedrono et Tô, IPP, rapport n° 61, 2025, échantillon
+  interrégimes de cotisants de la DREES). Champ de la source : individus ayant travaillé au moins un mois entre
+  50 et 55 ans et ayant principalement cotisé au régime général avant 50 ans ; non-éligibles aux carrières
+  longues (52 % des générations 1950 et 1954). Grandeur du moteur : taux d'emploi moyen entre 60 et 62 ans de la
+  génération 1954 sur ce champ, variante (AOD de la loi) moins référence (AOD à 60 ans). Contrefactuel : même
+  moteur, même graine, même monde ; écart calculé membre par membre.
+cible:
+  statut: extraite
+  basse: 20
+  haute: 25
+  unite: points de taux d'emploi
+  texte: >-
+    « Pour les individus non éligibles au dispositif carrière longue, l'augmentation de l'AOD a entraîné une
+    augmentation de l'emploi de 20 à 25 points de pourcentage entre 60 et 62 ans » (IPP, synthèse du rapport
+    n° 61, p. 1 ; même chiffre p. 3). Fourchette publiée reprise telle quelle ; règle de verdict de
+    60-validation.md sans changement.
+usage: validation
+jalon: 1
+bloquant_des: J1-J1b-C4
+sources:
+- id: ipp-rapport-61-2025
+  page: synthèse, p. 1 (2e encadré à puces) et p. 3 (section 3.1)
+temoins:
+- id: emploi_57_ans
+  grandeur: Effet de la réforme sur l'emploi avant l'ancien AOD (dès 57 ans)
+  source:
+    id: ipp-rapport-61-2025
+    page: synthèse, p. 4, 3e paragraphe
+  cible:
+    basse: 5
+    haute: 5
+    unite: points de taux d'emploi
+  note: « près de 5 points de pourcentage dès l'âge de 57 ans » ; valeur centrale publiée sans intervalle (effet d'horizon).
+gele_le: '2026-12-14'
+note: >-
+  Gel J1-A3c (econometre, 2026-12-14), avant tout calibrage et sans calcul du modèle. Blocs, population et PR
+  bloquante : comme RETR-2010 (livraison J1-C4, champ bloquant_des). Le moteur doit distinguer l'éligibilité aux carrières
+  longues dans la population (âge de début d'activité, durée validée) ; sans cette variable, l'épisode ne peut pas
+  être évalué et le dit dans son rapport.

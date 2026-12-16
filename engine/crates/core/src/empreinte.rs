@@ -19,6 +19,20 @@ pub const CONTEXTE_FLUX: &str = "france2027 2026-12 flux xoshiro256++";
 pub const CONTEXTE_PAQUET: &str = "france2027 2026-12 paquet";
 /// Contexte BLAKE3 de l'empreinte du banc `libm`.
 pub const CONTEXTE_BANC_LIBM: &str = "france2027 2026-12 banc libm";
+/// Contexte BLAKE3 des tirages indexés (A4a, point 5).
+pub const CONTEXTE_TIRAGE_INDEXE: &str = "france2027 2026-12 tirage indexe";
+/// Contexte BLAKE3 de l'empreinte du banc mathématique (A4a, point 7).
+pub const CONTEXTE_BANC_MATH: &str = "france2027 2026-12 banc math";
+/// Contexte BLAKE3 de l'empreinte d'un lot canonique (A4a, point 10).
+pub const CONTEXTE_LOT: &str = "france2027 2026-12 lot";
+/// Contexte BLAKE3 de l'empreinte du contexte de prévision (A4a, point 9).
+pub const CONTEXTE_PREVISION: &str = "france2027 2026-12 contexte prevision";
+/// Contexte BLAKE3 du prix d'une commande, comparé au rejeu (A4a, point 15).
+pub const CONTEXTE_PRIX: &str = "france2027 2026-12 prix";
+/// Contexte BLAKE3 de la clé dérivée des conseillers (A4b, point 8).
+pub const CONTEXTE_CLE_CONSEILLERS: &str = "france2027 2026-12 cle conseillers";
+/// Contexte BLAKE3 des tirages indexés des conseillers (A4b, point 8).
+pub const CONTEXTE_TIRAGE_CONSEILLERS: &str = "france2027 2026-12 tirage indexe conseillers";
 
 /// Empreinte BLAKE3 de 32 octets, affichée en 64 caractères hexadécimaux minuscules.
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]

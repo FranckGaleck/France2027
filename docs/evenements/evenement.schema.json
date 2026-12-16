@@ -1,0 +1,650 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evenement.schema.json",
+  "title": "Événement à choix, règles d'un ensemble d'événements et règle de voix G6 (structure sans texte)",
+  "description": "PROPOSITION de designer-evenements (tâches J1-EV1, J1-EV2 et J1-EV3, alignée sur ADR 0003-A5), à valider par devops puis à placer dans schemas/evenement.schema.json. Spécification : docs/evenements/systeme.md. ADR 0008, point 6 : YAML sans texte ; les textes sont dans content/i18n/<langue>/evenements/. Aucune valeur numérique de jeu dans un événement : toute valeur est un identifiant de params/jeu/. Le vocabulaire des faits publics est fermé et ne contient aucun prédicat sur la famille, la voie, l'arbre ou le sens d'une mesure.",
+  "oneOf": [
+    {"$ref": "#/$defs/evenement"},
+    {"$ref": "#/$defs/regles"},
+    {"$ref": "#/$defs/voix"}
+  ],
+  "$defs": {
+    "id_evenement": {
+      "description": "Identifiant ASCII en minuscules, utilisable tel quel comme segment de clé de traduction (ADR 0008, point 1.2) et comme id de Cle::Evenement. Préfixe e pour un événement ou un décret, k pour une carte de catégorie crise (ADR 0003-A5, point 1 ; J1-EV3).",
+      "type": "string",
+      "pattern": "^[ek][0-9]{1,2}[a-z]?(_[a-z0-9]+)*$"
+    },
+    "id_option": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+    "id_param": {
+      "description": "Paramètre de jeu (params/jeu/), jamais une valeur.",
+      "type": "string",
+      "pattern": "^jeu\\.[a-z0-9_]+(\\.[a-z0-9_]+)+$"
+    },
+    "cle_texte": {
+      "description": "Clé d'un catalogue content/i18n/<langue>/evenements/ (ADR 0008).",
+      "type": "string",
+      "pattern": "^evenements\\.[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+    },
+    "cle_tirage": {
+      "description": "Champ id de Cle::Evenement { id, mois } sur le flux evenements (ADR 0003, A4a, point 5 ; A5, point 6). Une clé appartient à une seule carte. Pour une carte tirée par objet, le moteur ajoute /<objet> (identifiant stable du texte, de la mesure ou du décret) : le fichier ne l'écrit pas.",
+      "type": "string",
+      "pattern": "^[ek][0-9]{1,2}[a-z]?(_[a-z0-9]+)*(/[a-z0-9_]+)*$"
+    },
+    "statut": {"enum": ["proposition", "relu_neutralite", "valide"]},
+    "capacite_perimetre": {
+      "description": "Condition d'entrée dans la partie, lue une fois à la création depuis le périmètre (params/jeu/perimetre/demo.yaml) et les fiches livrées. Liste fermée. Déclarées par le champ capacites de regles.yaml (ADR 0003-A5, point 9). affichage.rejet_prevu : la composante de rejet prévu R peut être montrée (réserve P1-d de POL-001 levée par neutralite) ; exigée par la forme scénarisée de la mobilisation (JEU-002, condition 1 de la revue J1-N8).",
+      "enum": [
+        "socle.evenements",
+        "personnage.ministre_comptes_publics",
+        "regle.hypothese_croissance",
+        "regle.engagement",
+        "regle.contrepartie_engagement",
+        "crise.k3",
+        "crise.k3_absente",
+        "fiche.jeu_mobilisation_scenarisee",
+        "ralliement.positions_groupes",
+        "parlement.amendement",
+        "decret.d1",
+        "decret.d2",
+        "noeud.c7",
+        "carte.emploi_par_territoire",
+        "publication.recettes_publiques",
+        "publication.prime_de_risque",
+        "prevision.risque_k1",
+        "atelier.retrait",
+        "affichage.rejet_prevu",
+        "regle.revision_hypothese",
+        "publication.solde_annuel"
+      ]
+    },
+    "fait": {
+      "description": "Fait de la vue publique, évalué par une fonction du moteur qui ne reçoit que VueEvenements (docs/evenements/systeme.md, §4). Liste fermée.",
+      "enum": [
+        "calendrier.indice",
+        "calendrier.mois_resultats",
+        "calendrier.premiere_publication",
+        "calendrier.mois_vote_budgetaire",
+        "calendrier.avant_decret",
+        "publication.hors_bande",
+        "texte.depose_ce_mois",
+        "texte.en_examen",
+        "texte.premier_mois_examen",
+        "mesure.entree_en_vigueur",
+        "hypothese.deposee",
+        "hypothese.niveau",
+        "hypothese.resolue",
+        "ministre.en_poste",
+        "ministre.a_recommande",
+        "marqueur.actif",
+        "crise.k3.appel",
+        "evenement.survenu",
+        "evenement.option_choisie",
+        "decret.ouvert",
+        "noeud.debloque",
+        "levier.expose"
+      ]
+    },
+    "condition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["tous"],
+          "additionalProperties": false,
+          "properties": {"tous": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/condition"}}}
+        },
+        {
+          "type": "object",
+          "required": ["un_de"],
+          "additionalProperties": false,
+          "properties": {"un_de": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/condition"}}}
+        },
+        {
+          "type": "object",
+          "required": ["non"],
+          "additionalProperties": false,
+          "properties": {"non": {"$ref": "#/$defs/condition"}}
+        },
+        {
+          "type": "object",
+          "required": ["fait"],
+          "additionalProperties": false,
+          "properties": {
+            "fait": {"$ref": "#/$defs/fait"},
+            "min": {"$ref": "#/$defs/id_param"},
+            "max": {"$ref": "#/$defs/id_param"},
+            "indicateur": {"enum": ["solde_public", "recettes_publiques", "prime_de_risque", "emploi_territorial"]},
+            "sens": {
+              "description": "Un déclencheur ne choisit jamais un sens : seule la valeur les_deux est permise (règle 3 du §11.1).",
+              "const": "les_deux"
+            },
+            "territoire": {"enum": ["le_plus_ecarte"]},
+            "nature": {"enum": ["texte_budgetaire", "texte_ordinaire", "texte_rectificatif", "retrait", "decret", "toute"]},
+            "avec_groupe_rallie": {"type": "boolean"},
+            "rejet_prevu_min": {"$ref": "#/$defs/id_param"},
+            "decret": {"enum": ["D1", "D2"]},
+            "mois_avant": {"$ref": "#/$defs/id_param"},
+            "niveau": {"enum": ["basse", "centrale", "haute"]},
+            "tenue": {"type": "boolean"},
+            "recommandation_ecartee": {"type": "boolean"},
+            "marqueur": {"$ref": "#/$defs/id_option"},
+            "evenement": {"$ref": "#/$defs/id_evenement"},
+            "option": {"$ref": "#/$defs/id_option"},
+            "noeud": {"enum": ["C7"]},
+            "levier": {"description": "Identifiant d'un levier de params/jeu/perimetre/leviers.yaml (fait levier.expose : champ expose du périmètre, statique, lu à la création).", "type": "string", "pattern": "^[a-z][a-z0-9_]*$"}
+          }
+        }
+      ]
+    },
+    "declencheur": {
+      "type": "object",
+      "required": ["type", "occurrences", "report"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "description": "calendrier ou etat : condition seule, sans tirage. tirage_mensuel : condition, puis tirage indexé du mois. suite : l'événement n'arrive que comme suite d'un autre (sa condition éventuelle est relue à l'échéance).",
+          "enum": ["calendrier", "etat", "tirage_mensuel", "tirage_par_objet", "suite"]
+        },
+        "condition": {"$ref": "#/$defs/condition"},
+        "probabilite": {"$ref": "#/$defs/id_param"},
+        "cle_tirage": {"$ref": "#/$defs/cle_tirage"},
+        "occurrences": {
+          "description": "une_par_partie ; une_par_objet (une par mesure, par texte ou par décret) ; repetable (délai minimal obligatoire).",
+          "enum": ["une_par_partie", "une_par_objet", "repetable"]
+        },
+        "objet": {"enum": ["mesure", "texte", "decret", "publication", "occurrence_amont"]},
+        "delai_min_mois": {"$ref": "#/$defs/id_param"},
+        "report": {
+          "description": "Si un événement plus prioritaire occupe le mois : si_condition_tient (l'événement passe en tête le mois suivant si sa condition tient encore, sans nouveau tirage) ; jamais (il tombe).",
+          "enum": ["si_condition_tient", "jamais"]
+        }
+      },
+      "allOf": [
+        {"if": {"properties": {"type": {"enum": ["tirage_mensuel", "tirage_par_objet"]}}}, "then": {"required": ["probabilite", "cle_tirage", "condition"]}},
+        {"if": {"properties": {"type": {"enum": ["calendrier", "etat"]}}}, "then": {"required": ["condition"]}},
+        {"if": {"properties": {"occurrences": {"const": "repetable"}}}, "then": {"required": ["delai_min_mois"]}},
+        {"if": {"properties": {"occurrences": {"const": "une_par_objet"}}}, "then": {"required": ["objet"]}}
+      ]
+    },
+    "type_valeur": {
+      "description": "Types d'emplacement d'ADR 0008, point 3.3, plus variable (énumération qui sert aux conditions des fragments et aux select, jamais affichée telle quelle).",
+      "enum": ["montant", "taux", "points", "entier", "mois", "duree", "sens", "entite", "entites", "variable"]
+    },
+    "source_contexte": {
+      "description": "Grandeur de la vue publique que le moteur copie dans l'instance au déclenchement. Liste fermée (docs/evenements/systeme.md, §5). origine.<nom> : valeur du contexte de l'instance d'origine d'une suite, copiée sans nouveau tirage (ADR 0003-A5, point 6).",
+      "anyOf": [
+        {"type": "string", "pattern": "^origine\\.[a-z][a-z0-9_]*$"},
+        {"enum": [
+        "prevision.solde_public.mediane",
+        "prevision.solde_public.bande_basse",
+        "prevision.solde_public.bande_haute",
+        "scenario.trajectoire_solde",
+        "ecart.trajectoire_solde",
+        "publication.valeur",
+        "publication.bande_basse",
+        "publication.bande_haute",
+        "publication.ecart",
+        "publication.sens",
+        "publication.indicateur",
+        "publication.territoire",
+        "publication.composante_principale",
+        "mesure.leviers",
+        "mesure.rejet_prevu_points",
+        "mesure.segments_au_dessus_de_la_moyenne",
+        "mesure.mois_entree_en_vigueur",
+        "mesure.leviers_biais_affiche",
+        "seuil.mobilisation_points",
+        "k3.base",
+        "k3.forme",
+        "k3.mesure_principale",
+        "ministre.personnage",
+        "ministre.trait",
+        "ministre.successeur",
+        "ministre.cause_depart",
+        "hypothese.niveau",
+        "hypothese.position",
+        "hypothese.seuil_provisoire",
+        "hypothese.seuil_final",
+        "hypothese.valeur_publiee",
+        "hypothese.recommandee_aurait_echoue",
+        "hypothese.canal_dominant",
+        "hypothese.chance_depot",
+        "hypothese.recommandation",
+        "hypothese.mois_resolution",
+        "annee.solde_public.valeur",
+        "annee.solde_public.bande_basse",
+        "annee.solde_public.bande_haute",
+        "annee.solde_public.position",
+        "annee.solde_public.composante_principale",
+        "annee.solde_public.trajectoire",
+        "annee.solde_public.ecart_trajectoire",
+        "publication.croissance.derniere_position",
+        "perimetre.prevision_risque_k1",
+        "groupe.le_plus_distant",
+        "groupe.famille",
+        "concession.levier",
+        "concession.valeur_actuelle",
+        "concession.valeur_demandee",
+        "decret.id",
+        "decret.mois",
+        "decret.levier",
+        "negociation.partie_a",
+        "negociation.partie_b",
+        "negociation.demande_a",
+        "negociation.demande_b",
+        "marqueur.fin",
+        "tirage.enumeration",
+        "tirage.issue",
+        "prevision.k1_conseillers"
+      ]}
+      ]
+    },
+    "contexte": {
+      "type": "object",
+      "required": ["nom", "type", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "nom": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "type": {"$ref": "#/$defs/type_valeur"},
+        "genre_entite": {"enum": ["parti", "territoire", "segment", "institution", "personnage", "levier", "indicateur", "ecole", "base"]},
+        "valeurs": {"type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}, "minItems": 2, "uniqueItems": true},
+        "source": {"$ref": "#/$defs/source_contexte"},
+        "cle_tirage": {"$ref": "#/$defs/cle_tirage"},
+        "note": {"type": "string"}
+      },
+      "allOf": [
+        {"if": {"properties": {"type": {"const": "variable"}}}, "then": {"required": ["valeurs"]}},
+        {"if": {"properties": {"type": {"enum": ["entite", "entites"]}}}, "then": {"required": ["genre_entite"]}},
+        {"if": {"properties": {"source": {"enum": ["tirage.enumeration", "tirage.issue", "ministre.successeur"]}}}, "then": {"required": ["cle_tirage"]}}
+      ]
+    },
+    "cout": {
+      "description": "Coût propre de l'option, calculé par Partie::prix. Objet vide : aucun coût. ordinaire : l'option porte une commande dont le prix ordinaire s'applique (dépôt, retrait). repli : si aucune option n'est payable, ce coût est ramené au capital disponible (débit jusqu'au plancher, affiché).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "capital_politique": {
+          "oneOf": [
+            {"$ref": "#/$defs/id_param"},
+            {
+              "type": "object",
+              "required": ["fonction", "plafond"],
+              "additionalProperties": false,
+              "properties": {
+                "fonction": {"enum": ["conversion_rejet_prevu_mesure"]},
+                "plafond": {"$ref": "#/$defs/id_param"}
+              }
+            }
+          ]
+        },
+        "ordinaire": {"const": true}
+      }
+    },
+    "effet": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "aucun",
+            "interface.ouvrir_atelier",
+            "interface.ouvrir_etudes",
+            "commande.deposer_retrait",
+            "commande.accepter_concession",
+            "commande.refuser_concession",
+            "commande.contre_proposer",
+            "commande.changer_hypothese",
+            "etat.ministre.annoncer_depart",
+            "etat.ministre.nommer",
+            "etat.marqueur.ouvrir",
+            "etat.marqueur.fermer",
+            "etat.engagement.creer"
+          ]
+        },
+        "prerempli": {"enum": ["aucun", "mesure_en_cause"]},
+        "nature_suggeree": {"enum": ["texte_budgetaire", "texte_ordinaire", "texte_rectificatif"]},
+        "levier": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "instrument": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "domaine_etude": {"enum": ["finances_publiques", "croissance", "dette"]},
+        "mesure": {"enum": ["mesure_en_cause"]},
+        "fraction": {"enum": ["moitie"]},
+        "vers": {"enum": ["centrale"]},
+        "probabilite_acceptation": {"enum": ["fonction_distance_pol003"]},
+        "cle_tirage": {"$ref": "#/$defs/cle_tirage"},
+        "marqueur": {"$ref": "#/$defs/id_option"},
+        "duree_mois": {"$ref": "#/$defs/id_param"},
+        "a_echeance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["si"],
+          "allOf": [
+            {"if": {"properties": {"si": {"const": "aucun_texte_qui_ramene_la_mesure_sous_le_seuil"}}}, "then": {"required": ["seuil", "cout_capital_politique"]}}
+          ],
+          "properties": {
+            "si": {
+              "description": "aucun_texte_qui_ramene_la_mesure_sous_le_seuil : aucun texte déposé avant l'échéance ne ramène des paramètres de la mesure vers leur valeur d'avant, sans la dépasser, avec un rejet prévu de la mesure amendée sous le seuil (JEU-002, équation 4 ; revue J1-N8, EV3). Le dépôt suffit, l'adoption n'est pas exigée.",
+              "enum": ["aucun_texte_qui_ramene_la_mesure_sous_le_seuil", "option_du_decret_differente"]
+            },
+            "seuil": {"$ref": "#/$defs/id_param"},
+            "cout_capital_politique": {
+              "oneOf": [
+                {"$ref": "#/$defs/id_param"},
+                {
+                  "type": "object",
+                  "required": ["fonction", "plafond"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "fonction": {"enum": ["conversion_rejet_prevu_mesure"]},
+                    "plafond": {"$ref": "#/$defs/id_param"}
+                  }
+                }
+              ]
+            },
+            "exige_perimetre": {"$ref": "#/$defs/capacite_perimetre"}
+          }
+        },
+        "demande_de": {"enum": ["partie_a", "partie_b"]},
+        "successeur": {"enum": ["contexte.successeur"]},
+        "trait": {"enum": ["autre_que_le_partant"]}
+      }
+    },
+    "suite": {
+      "type": "object",
+      "required": ["evenement"],
+      "additionalProperties": false,
+      "properties": {
+        "evenement": {"$ref": "#/$defs/id_evenement"},
+        "delai_mois": {"$ref": "#/$defs/id_param"},
+        "fenetre_mois": {"$ref": "#/$defs/id_param"},
+        "probabilite_mensuelle": {"$ref": "#/$defs/id_param"},
+        "cle_tirage": {"$ref": "#/$defs/cle_tirage"},
+        "condition": {"$ref": "#/$defs/condition"}
+      },
+      "oneOf": [
+        {"required": ["delai_mois"], "not": {"required": ["fenetre_mois"]}},
+        {"required": ["fenetre_mois", "probabilite_mensuelle", "cle_tirage"], "not": {"required": ["delai_mois"]}}
+      ]
+    },
+    "option": {
+      "type": "object",
+      "required": ["id", "texte", "cout", "effets", "recit"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id_option"},
+        "texte": {"$ref": "#/$defs/cle_texte"},
+        "cle_ordre": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "si_issue": {"type": "array", "items": {"$ref": "#/$defs/id_option"}, "minItems": 1},
+        "exige_perimetre": {"description": "Capacité (facultative pour la carte) sans laquelle l'option est absente de la partie, pas grisée (systeme.md §4.3 ; J1-EV3).", "$ref": "#/$defs/capacite_perimetre"},
+        "disponible_si": {"$ref": "#/$defs/condition"},
+        "cout": {"$ref": "#/$defs/cout"},
+        "repli": {"type": "boolean"},
+        "effets": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/effet"}},
+        "suites": {"type": "array", "items": {"$ref": "#/$defs/suite"}},
+        "recit": {
+          "description": "true : choix de récit, présenté comme tel, sans effet calculable (règle 1 du §11.1).",
+          "type": "boolean"
+        },
+        "note": {"type": "string"}
+      }
+    },
+    "evenement": {
+      "type": "object",
+      "required": ["format", "version_format", "id", "etiquette", "categorie", "statut", "valide_par", "chaine", "intention", "entree", "declencheur", "contexte", "textes", "options", "ordre_options", "statu_quo", "symetrie", "emprunt_au_genre", "lecture_publique"],
+      "additionalProperties": false,
+      "properties": {
+        "format": {"const": "france2027.evenement"},
+        "version_format": {"const": 1},
+        "id": {"$ref": "#/$defs/id_evenement"},
+        "etiquette": {"type": "string", "pattern": "^E[0-9]{1,2}[a-z]?( K3)?$"},
+        "categorie": {
+          "description": "ADR 0003-A5, point 1 : une seule machine de cartes. Les événements portent evenement ; les cartes de décret (content/decrets/) portent decret ; un choix ouvert par une crise porte crise (ajoutée en fin, sans amendement, J1-EV3), avec un id en k et l'occasion crise.<id>.corps.",
+          "enum": ["evenement", "decret", "crise"]
+        },
+        "statut": {"$ref": "#/$defs/statut"},
+        "valide_par": {"type": ["string", "null"]},
+        "chaine": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "intention": {"type": "string", "minLength": 20},
+        "entree": {
+          "type": "object",
+          "required": ["exige"],
+          "additionalProperties": false,
+          "properties": {
+            "exige": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/capacite_perimetre"}, "uniqueItems": true},
+            "facultatif": {"type": "array", "items": {"$ref": "#/$defs/capacite_perimetre"}, "uniqueItems": true}
+          }
+        },
+        "declencheur": {"$ref": "#/$defs/declencheur"},
+        "issues": {
+          "type": "object",
+          "required": ["cle_tirage", "liste"],
+          "additionalProperties": false,
+          "properties": {
+            "cle_tirage": {"$ref": "#/$defs/cle_tirage"},
+            "liste": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "required": ["id", "probabilite"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {"$ref": "#/$defs/id_option"},
+                  "probabilite": {"oneOf": [{"$ref": "#/$defs/id_param"}, {"const": "complement"}]}
+                }
+              }
+            }
+          }
+        },
+        "contexte": {"type": "array", "items": {"$ref": "#/$defs/contexte"}},
+        "textes": {
+          "type": "object",
+          "required": ["titre", "corps", "emplacements"],
+          "additionalProperties": false,
+          "properties": {
+            "titre": {"$ref": "#/$defs/cle_texte"},
+            "corps": {
+              "type": "object",
+              "required": ["occasion", "variables"],
+              "additionalProperties": false,
+              "properties": {
+                "occasion": {"description": "evenement.<id>.corps pour les catégories evenement et decret ; crise.<id>.corps pour la catégorie crise (J1-EV3 : l'occasion crise.k1.corps des fragments de narrative-designer). Contrôle de make check : le préfixe suit la catégorie et le segment du milieu est l'id.", "type": "string", "pattern": "^(evenement|crise)\\.[a-z][a-z0-9_]*\\.corps$"},
+                "variables": {"type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}}
+              }
+            },
+            "emplacements": {"type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}},
+            "simplification_de_jeu": {"$ref": "#/$defs/cle_texte"}
+          }
+        },
+        "options": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {"$ref": "#/$defs/option"},
+          "description": "Au moins une option sans coût, ou une option de repli (contrôle : contains ci-dessous ; la combinaison avec si_issue est contrôlée par le chargeur). Jusqu'à 6 options dans le fichier quand des variantes s'excluent par disponible_si (E10, variantes b et a), mais au plus 4 disponibles à la fois : contrôle du chargeur, pour chaque combinaison de capacités et de faits statiques (J1-EV3)."
+        },
+        "ordre_options": {
+          "description": "fixe : ordre du fichier. parite_graine : ordre de cle_ordre croissant si la graine est paire, décroissant sinon (règle de juillet_2027.yaml) ; les options sans cle_ordre restent en dernier, dans l'ordre du fichier.",
+          "enum": ["fixe", "parite_graine"]
+        },
+        "statu_quo": {
+          "description": "ADR 0003-A5, point 7 : option que joue la politique « statu quo » (robot de référence, tests), jamais un choix par défaut du joueur. Id d'option, ou table issue → option pour une carte à issues. Elle laisse les choses en l'état, sans dépendre de la famille ni du sens d'une mesure ; relue par neutralite.",
+          "oneOf": [
+            {"$ref": "#/$defs/id_option"},
+            {"type": "object", "minProperties": 2, "propertyNames": {"pattern": "^[a-z][a-z0-9_]*$"}, "additionalProperties": {"$ref": "#/$defs/id_option"}}
+          ]
+        },
+        "symetrie": {
+          "type": "object",
+          "required": ["type", "justification"],
+          "additionalProperties": false,
+          "properties": {
+            "type": {"enum": ["deux_sens_dans_l_evenement", "independance", "miroir"]},
+            "miroir": {"$ref": "#/$defs/id_evenement"},
+            "justification": {"type": "string", "minLength": 20}
+          }
+        },
+        "emprunt_au_genre": {"type": "string", "minLength": 10},
+        "lecture_publique": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "limites": {"type": "array", "items": {"type": "string"}},
+        "questions": {"type": "array", "items": {"type": "string"}}
+      },
+      "allOf": [
+        {
+          "properties": {
+            "options": {
+              "contains": {
+                "anyOf": [
+                  {"properties": {"cout": {"maxProperties": 0}}},
+                  {"properties": {"repli": {"const": true}}, "required": ["repli"]}
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "regles": {
+      "type": "object",
+      "required": ["format", "version_format", "id", "statut", "valide_par", "max_evenements_par_mois", "priorites", "hors_plafond", "capacites", "fin"],
+      "additionalProperties": false,
+      "properties": {
+        "format": {"const": "france2027.evenements_regles"},
+        "version_format": {"const": 1},
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "statut": {"$ref": "#/$defs/statut"},
+        "valide_par": {"type": ["string", "null"]},
+        "max_evenements_par_mois": {"$ref": "#/$defs/id_param"},
+        "priorites": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id_evenement"}},
+        "hors_plafond": {"type": "array", "items": {"enum": ["decrets", "crises", "pauses_calendrier"]}},
+        "capacites": {
+          "description": "ADR 0003-A5, point 9 : capacités déclarées de la partie, recopiées dans evenements.json. Le moteur refuse une capacité qu'il ne sert pas, et crise.k3 avec crise.k3_absente.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/capacite_perimetre"},
+          "not": {"allOf": [{"contains": {"const": "crise.k3"}}, {"contains": {"const": "crise.k3_absente"}}]}
+        },
+        "capacites_demo_interne": {
+          "description": "J1-DJ5 §13.2, point 2 (J1-EV3) : capacités AJOUTÉES à capacites pour le seul paquet de la démo interne (mobilisation scénarisée JEU-002 avec la mention « réserve P1 »). Jamais dans le paquet public ; mêmes contrôles que capacites sur l'union des deux listes.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/capacite_perimetre"}
+        },
+        "fin": {
+          "description": "ADR 0003-A5, point 5 : aucune carte aux indices jeu.calendrier.indice_bilan et jeu.calendrier.indice_fin, ni à l'indice 0 ; les candidates à report si_condition_tient passent dans les reportées, les autres tombent.",
+          "enum": ["aucune_carte_aux_indices_de_bilan_et_de_fin"]
+        },
+        "ordre_coupe": {"type": "array", "items": {"$ref": "#/$defs/id_evenement"}},
+        "plancher": {"type": "array", "items": {"$ref": "#/$defs/id_evenement"}},
+        "coupe_circuit": {
+          "type": "object",
+          "required": ["date", "si_socle_absent"],
+          "additionalProperties": false,
+          "properties": {
+            "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+            "si_socle_absent": {"type": "array", "items": {"$ref": "#/$defs/id_evenement"}}
+          }
+        },
+        "note": {"type": "string"}
+      }
+    },
+    "voix": {
+      "description": "Règle de voix G6 (J1-DJ5 §13.2, point 5 ; J1-EV3) : deux voix partisanes à un fait public signé, sans choix, sans effet, sans pause, hors plafond. Pas une carte : hors de evenements.json et de l'empreinte du paquet ; servie avec les fragments (ADR 0008, point 3.2). Spécification : docs/evenements/systeme.md, §17.",
+      "type": "object",
+      "required": ["format", "version_format", "id", "regle", "statut", "valide_par", "intention", "declencheur", "cas", "selection", "contexte", "interdits", "textes", "symetrie", "emprunt_au_genre", "fil_des_voix", "lecture_publique"],
+      "additionalProperties": false,
+      "properties": {
+        "format": {"const": "france2027.voix"},
+        "version_format": {"const": 1},
+        "id": {"type": "string", "pattern": "^g[0-9]+_[a-z][a-z0-9_]*$"},
+        "regle": {"const": "G6"},
+        "statut": {"$ref": "#/$defs/statut"},
+        "valide_par": {"type": ["string", "null"]},
+        "intention": {"type": "string", "minLength": 20},
+        "declencheur": {
+          "type": "object",
+          "required": ["fait_public", "une_paire_par", "plafond", "pause", "effets"],
+          "additionalProperties": false,
+          "properties": {
+            "fait_public": {"description": "Type de VueJoueur.faits (ADR 0003-A5, point 8), liste fermée.", "enum": ["mesure.entree_en_vigueur"]},
+            "une_paire_par": {"enum": ["mesure"]},
+            "plafond": {"const": "hors_plafond_des_cartes"},
+            "pause": {"const": "aucune"},
+            "effets": {"const": "aucun"}
+          }
+        },
+        "cas": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "si", "candidats", "position_des_candidats", "genre_entite"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {"$ref": "#/$defs/id_option"},
+              "si": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "nature": {"enum": ["decret", "texte_budgetaire", "texte_ordinaire", "texte_rectificatif", "retrait"]},
+                  "parties_declarees": {"type": "boolean"}
+                }
+              },
+              "candidats": {"enum": ["parties_du_decret", "groupes_parlementaires"]},
+              "position_des_candidats": {"enum": ["demande_declaree", "position_pol003"]},
+              "genre_entite": {"enum": ["parti", "institution"]}
+            }
+          }
+        },
+        "selection": {
+          "type": "object",
+          "required": ["regle", "voix_pour", "voix_contre", "egalite", "contraste"],
+          "additionalProperties": false,
+          "properties": {
+            "regle": {"const": "variation_de_distance"},
+            "voix_pour": {"const": "delta_minimal"},
+            "voix_contre": {"const": "delta_maximal"},
+            "egalite": {"const": "tirage_flux_textes"},
+            "contraste": {"type": "array", "items": {"enum": ["net", "faible"]}, "minItems": 2, "uniqueItems": true}
+          }
+        },
+        "contexte": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["nom", "type", "source"],
+            "additionalProperties": false,
+            "properties": {
+              "nom": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+              "type": {"$ref": "#/$defs/type_valeur"},
+              "genre_entite": {"enum": ["parti", "segment", "institution", "levier"]},
+              "valeurs": {"type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}, "minItems": 2, "uniqueItems": true},
+              "source": {
+                "description": "Lectures permises, toutes déjà affichées au joueur : aucune ne porte le rejet prévu.",
+                "enum": ["voix.cas", "voix.contraste", "voix.pour", "voix.contre", "mesure.leviers", "mesure.nature", "mesure.effet_mecanique_solde_sens", "mesure.gagnants_mecaniques", "mesure.perdants_mecaniques", "mesure.segment_gain_mecanique_max", "mesure.segment_perte_mecanique_max"]
+              },
+              "note": {"type": "string"}
+            },
+            "not": {"properties": {"type": {"enum": ["montant", "taux", "points", "entier", "duree"]}}, "required": ["type"]}
+          }
+        },
+        "interdits": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "textes": {
+          "type": "object",
+          "required": ["occasion", "variables", "emplacements"],
+          "additionalProperties": false,
+          "properties": {
+            "occasion": {"type": "string", "pattern": "^voix\\.[a-z][a-z0-9_]*$"},
+            "variables": {"type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}},
+            "emplacements": {"type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}}
+          }
+        },
+        "symetrie": {"$ref": "#/$defs/evenement/properties/symetrie"},
+        "emprunt_au_genre": {"type": "string", "minLength": 10},
+        "fil_des_voix": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "lecture_publique": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "limites": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

@@ -1,0 +1,92 @@
+# E5 — Avis du Haut Conseil des finances publiques sur l'hypothèse de croissance (le mois qui suit le dépôt).
+# designer-evenements, J1-EV1, 2026-12-14. Cadrage : j1-perimetre-demo.md §11.3, E5 ; design.md §17.6.
+# Condition d'entrée : la règle de l'hypothèse (§17.6) est livrée ; sinon E5 sort de la démo.
+format: france2027.evenement
+version_format: 1
+id: e5
+etiquette: E5
+categorie: evenement
+statut: proposition
+valide_par: null
+chaine: hypothese
+intention: >-
+  Un second regard public sur le pari d'octobre, avant qu'il ne soit jugé en avril. L'avis situe l'hypothèse par
+  rapport à la médiane des conseillers, sans adjectif. Revenir à l'hypothèse centrale ne change pas le gain moyen,
+  qui reste nul : c'est un choix de risque, pas une ruse.
+
+entree:
+  exige: [socle.evenements, regle.hypothese_croissance]
+
+declencheur:
+  # Le dépôt a lieu au mois du dépôt budgétaire ; le pas qui le traite précède l'affichage : l'avis paraît au début
+  # du mois suivant. Reporté par un événement plus prioritaire, il attend tant que le texte budgétaire est en
+  # examen ; après le vote (ou un rejet, ou une censure), il tombe.
+  type: etat
+  condition:
+    tous:
+      - {fait: hypothese.deposee}
+      - {fait: texte.en_examen, nature: texte_budgetaire}
+  occurrences: une_par_partie
+  report: si_condition_tient
+
+contexte:
+  - {nom: hypothese, type: variable, valeurs: [basse, centrale, haute], source: hypothese.niveau}
+  - {nom: position, type: variable, valeurs: [au_dessous, au_niveau, au_dessus], source: hypothese.position}
+  - {nom: seuil_provisoire, type: taux, source: hypothese.seuil_provisoire}
+
+textes:
+  titre: evenements.e5.titre
+  corps:
+    occasion: evenement.e5.corps
+    variables: [position]
+  emplacements: [seuil_provisoire]
+
+options:
+  - id: maintenir
+    texte: evenements.e5.options.maintenir
+    cout: {}
+    effets:
+      - {type: aucun}
+    recit: false
+  - id: revenir_centrale
+    texte: evenements.e5.options.revenir_centrale
+    disponible_si: {non: {fait: hypothese.niveau, niveau: centrale}}
+    cout: {}
+    effets:
+      - {type: commande.changer_hypothese, vers: centrale}
+    recit: false
+    note: >-
+      L'enjeu est recalculé par la règle du §17.6 (quantile, gains et pertes de l'hypothèse centrale) ; le gain moyen
+      reste nul. La relation à la recommandation de la ministre est recalculée sur la nouvelle hypothèse. Le
+      bandeau montre l'enjeu avant et après.
+  - id: etude_croissance
+    texte: evenements.e5.options.etude_croissance
+    cout: {}
+    effets:
+      - {type: interface.ouvrir_etudes, domaine_etude: croissance}
+    recit: false
+
+ordre_options: fixe
+# Politique « statu quo » (ADR 0003-A5, point 7 ; robots et tests, jamais un choix par défaut du joueur) :
+# L'hypothèse déposée reste celle du dépôt.
+statu_quo: maintenir
+
+symetrie:
+  type: deux_sens_dans_l_evenement
+  justification: >-
+    Même avis, même gabarit et mêmes options au-dessus et au-dessous de la médiane (select sur position). Le
+    déclencheur est le dépôt, quelle que soit l'hypothèse. L'option « revenir à l'hypothèse centrale » existe pour
+    les deux hypothèses extrêmes ; elle est absente, et non grisée, pour l'hypothèse centrale (aucun faux choix).
+
+emprunt_au_genre: >-
+  Suzerain : l'engagement public, mis à l'épreuve avant son échéance.
+
+lecture_publique:
+  - hypothèse déposée et sa position dans la distribution des conseillers (déjà au bandeau du dépôt)
+  - seuil provisoire de l'hypothèse (quantile des conseillers)
+
+limites:
+  - >-
+    Simplification de calendrier : le Haut Conseil rend son avis avant le dépôt du projet de loi de finances, pas
+    après. Ici il suit le dépôt, parce que l'hypothèse n'est choisie qu'au dépôt (§17.6). À écrire dans « Pourquoi
+    ce chiffre ? » si institutions-fr le confirme.

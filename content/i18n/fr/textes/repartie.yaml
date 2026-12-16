@@ -1,0 +1,111 @@
+# Textes fr des fragments « repartie » (ADR 0008, point 3 ; clé complète : textes.repartie.<id>).
+# Auteur : narrative-designer (version du prompt 2), tâche J1-N11, 2026-12-15. Statut : proposition, à relire par neutralite (par lot).
+# Définitions (conditions, rangs, poids, emplacements typés) : content/textes/repartie.yaml.
+# Aucun chiffre écrit à la main : tout nombre est un emplacement. Aucune personne réelle ; partis de content/i18n/fr/entites.yaml.
+texte_adopte:
+  gauche_radicale:
+    contente: "« Adopté : un moment de vérité, comme chaque texte adopté depuis que nous siégeons. »"
+    grince: "« Le vote est acquis ; nous demandons qu'on dise aussi ce que le texte laisse de côté. »"
+  sociale_democratie:
+    contente: "« Un texte adopté vaut mieux qu'un texte pur resté au tiroir ; nous le disons sans fierté. »"
+    grince: "« Adopté sans notre motion de synthèse, ce qui est rare : nous en déposons une pour comprendre. »"
+  ecologistes:
+    contente: "« Adopté : nous fêterons ça à vélo, avec un goûter local et des gobelets qu'on lave. »"
+    grince: "« Adopté ; nous lisons les articles avant de nous réjouir, surtout ce qu'ils disent de dans dix ans. »"
+  centre_liberal:
+    contente: "« Adopté à {ecart_voix, plural, one {# voix} other {# voix}} d'écart : imparfait pour tout le monde, bon signe pour la méthode. »"
+    grince: "« Ni assez réformateur pour être ambitieux, ni assez ambitieux pour réformer : communiqué en préparation. »"
+  droite:
+    contente: "« Adopté dans les formes, à {ecart_voix, plural, one {# voix} other {# voix}} d'écart : la procédure a compté, nous aussi. »"
+    grince: "« Le texte est régulier, nous le reconnaissons ; nous l'aurions voulu plus court. »"
+  droite_nationale:
+    contente: "« Un texte adopté se lit et se vérifie : nous demandons qu'il soit expliqué sans jargon. »"
+    grince: "« Adopté dans la combine : nous le répétons à chaque vote, même quand nous votons pareil. »"
+  souverainistes:
+    contente: "« Adopté ici, décidé ici, expliqué ici : même parcours pour les textes que nous n'aimons pas. »"
+    grince: "« Le vote a eu lieu, nous l'acceptons ; qu'on l'explique devant les électeurs, article par article. »"
+  divers:
+    contente: "« Nous jugeons ce texte-ci, pas le précédent ni le suivant : il donne du travail à nos élus locaux. »"
+    grince: "« Nos élus l'ont appris en même temps que la presse, comme à chaque texte : nous le disons à chaque texte. »"
+decret:
+  gauche_radicale:
+    contente: "« Le décret sur « {levier} » est signé : nous le saluons et nous le suivrons ligne par ligne. »"
+    grince: "« Décret sur « {levier} » : signé, insuffisant, et nous le disons avant d'avoir lu la dernière page. »"
+  sociale_democratie:
+    contente: "« Décret sur « {levier} » : ce que demandait notre congrès, à la virgule près, sauf la virgule. »"
+    grince: "« Décret sur « {levier} » signé ; nous demandons une clause de revoyure pour le corriger sans le défaire. »"
+  ecologistes:
+    contente: "« Décret sur « {levier} » : nous le lisons avec attention, en cherchant ce qu'il fera dans dix ans. »"
+    grince: "« Décret sur « {levier} » signé sur papier non recyclé : nous commençons par là, le fond viendra. »"
+  centre_liberal:
+    contente: "« Décret sur « {levier} » : de la réforme, en même temps de l'écoute, et déjà un communiqué pour les deux. »"
+    grince: "« Décret sur « {levier} » signé ; nous demandons une évaluation publiée, à une date fixée dès maintenant. »"
+  droite:
+    contente: "« Le décret sur « {levier} » est régulier et motivé ; qu'il soit appliqué à la lettre. »"
+    grince: "« Décret sur « {levier} » signé sans nous : plus court, mêmes mots, autre ordre, nous l'aurions écrit. »"
+  droite_nationale:
+    contente: "« Décret sur « {levier} » : une seule ligne, enfin, et nous la citerons plus que les autres. »"
+    grince: "« Décret sur « {levier} » signé ; qu'on dise à qui il s'applique d'abord, et à qui ensuite. »"
+  souverainistes:
+    contente: "« Décret sur « {levier} » : pris ici, par ceux qui répondent ici ; la méthode est bonne. »"
+    grince: "« Décret sur « {levier} » : décidé ici, certes ; mais qui a rédigé la note de bas de page ? »"
+  divers:
+    contente: "« Décret sur « {levier} » : nos élus l'ont lu en entier, c'est dire s'ils sont sans étiquette. »"
+    grince: "« Décret sur « {levier} » signé ; nos élus demandent un calendrier, commune par commune. »"
+publication:
+  gauche_radicale:
+    contente: "« « {indicateur} » est publié : il confirme ce que nous disions, et le prochain aussi, quoi qu'il dise. »"
+    grince: "« « {indicateur} » est publié ; qu'on lise aussi ce que sa moyenne ne montre pas. »"
+  sociale_democratie:
+    contente: "« « {indicateur} » est publié ; un chiffre se lit avec sa bande, et nous le lisons ainsi. »"
+    grince: "« Publication de « {indicateur} » : nous demandons un groupe de travail pour la commenter. »"
+  ecologistes:
+    contente: "« « {indicateur} » est publié : lu en marchant, seule allure qui laisse le temps de comprendre. »"
+    grince: "« « {indicateur} » est publié ; qu'on le complète par une vue plus longue qu'un trimestre. »"
+  centre_liberal:
+    contente: "« « {indicateur} » est publié ; une valeur isolée ne fait pas une tendance, nous le dirons chaque fois. »"
+    grince: "« Publication de « {indicateur} » : nous saluons la méthode, contestons le chiffre, et préparons deux communiqués. »"
+  droite:
+    contente: "« « {indicateur} » paraît dans les formes, avec sa date et sa source : déjà mieux que certains avis. »"
+    grince: "« « {indicateur} » paraît ; qu'on distingue clairement le mesuré du supposé. »"
+  droite_nationale:
+    contente: "« « {indicateur} » est publié ; qu'il soit expliqué en termes que chacun peut vérifier. »"
+    grince: "« Encore un « {indicateur} » rédigé par ceux qui le commentent : nous cherchons la ligne omise. »"
+  souverainistes:
+    contente: "« « {indicateur} » est publié ici, en français, avec nos chiffres : bonne nouvelle pour la statistique. »"
+    grince: "« « {indicateur} » est publié ; que ses méthodes soient publiques et discutées ici. »"
+  divers:
+    contente: "« « {indicateur} » est publié ; nos élus le comparent à ce qu'ils voient dans leurs communes. »"
+    grince: "« « {indicateur} » ne dit rien de notre commune, disent nos élus, qui n'ont pas lu le tableau. »"
+crise:
+  gauche_radicale:
+    contente: "« Une crise de financement est un fait ; que les efforts, s'il en faut, soient répartis et expliqués. »"
+    grince: "« Les marchés ont parlé, comme chaque fois qu'on ne leur a rien demandé. »"
+  sociale_democratie:
+    contente: "« Une crise de financement ? Nous avions une motion, adoptée à l'unanimité moins ses deux rédacteurs. »"
+    grince: "« Une réponse sérieuse : un calendrier, des priorités, des garanties pour les plus fragiles. »"
+  ecologistes:
+    contente: "« Les dettes ne sont pas toutes dans les tableaux : regardons les deux colonnes. »"
+    grince: "« Une crise de financement : pull, chauffage au minimum, et la satisfaction discrète de l'avoir dit. »"
+  centre_liberal:
+    contente: "« Une crise de financement : nous sommes calmes, déterminés, et déjà en réunion. »"
+    grince: "« Des décisions lisibles : nous proposons une méthode et nous la publierons. »"
+  droite:
+    contente: "« Un test de sérieux : de la clarté sur les comptes et sur les engagements pris. »"
+    grince: "« Nous l'avions écrite en gras dans la marge d'un rapport ; personne ne lit les marges. »"
+  droite_nationale:
+    contente: "« La crise de financement, c'est eux, répète-t-on chez nous ; reste à préciser qui. »"
+    grince: "« Elle touche d'abord les ménages et les communes : qu'on les protège en priorité. »"
+  souverainistes:
+    contente: "« Cela se règle ici, entre nous, sans attendre qu'on nous dicte la méthode. »"
+    grince: "« On regardera qui nous prête, et on se demandera à qui nous disons merci. »"
+  divers:
+    contente: "« Vue de la commune : même mairie, même pont à réparer, un chiffre de plus en bas de page. »"
+    grince: "« Elle se lit dans les budgets des communes ; nos élus demandent à être associés. »"
+decret_salarial:
+  syndicat:
+    contente: "« Le décret sur « {levier} » est signé ; nous prenons ce qu'il apporte et nous demandons déjà la discussion suivante. »"
+    grince: "« Un décret sur « {levier} » : nous le lisons deux fois, une fois pour ce qu'il dit, une fois pour ce qu'on n'a pas osé écrire. »"
+  patronat:
+    contente: "« Le décret sur « {levier} » est signé : enfin une ligne que nous pouvons mettre dans un tableur sans la traduire. »"
+    grince: "« Le décret sur « {levier} » est signé ; les petites entreprises demandent un délai d'application et un interlocuteur unique. »"

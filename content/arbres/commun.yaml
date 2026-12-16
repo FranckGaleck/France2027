@@ -1,0 +1,113 @@
+# Arbre commun du J1 : Capacité de l'État (design.md §8). Auteur : game-designer-systemes (J1-B2b ; ligne
+# sous le nom, N3 de neutralite, J1-B2c).
+# Statut : proposition, à valider par directeur-jeu. Aucun schéma n'existe encore pour content/arbres/ : à créer
+# (architecte, avec qa) avant que le moteur ou l'interface ne lise ce fichier. Forme commune aux trois arbres :
+# voir l'en-tête de content/arbres/sociale_democrate.yaml.
+#
+# Aucun chiffre ici : coût et délai viennent du rang (params/jeu/ressources.yaml, cout_noeud_<rang> ;
+# params/jeu/arbres.yaml, delai_preparation_<rang>_mois), occupation de la capacité du critère
+# (params/jeu/ressources.yaml, occupation_<critere>), gains de capacité de C3 et C4 de
+# jeu.capacite_administrative.gain_noeud et delai_gain_c3_mois / delai_gain_c4_mois.
+# Périmètre de la démo (nœuds jouables, fermés) : params/jeu/perimetre/demo.yaml.
+arbre: commun
+nom_affiche: Capacité de l'État
+ligne_sous_nom: demo.arbre.ouvert_a_toutes
+statut: proposition
+noeuds:
+  - id: C1
+    nom: Bureau d'évaluation des politiques publiques
+    rang: racine
+    prerequis: {tous: []}
+    debloque: {type: action, description: deux études d'évaluation à la fois au lieu d'une ; rendu plus court (jeu.etudes.delai_c1_mois)}
+    leviers_requis: []
+    fiches: [{id: JEU-001, etat_design: nouvelle}]
+    depense_moteur: consommation publique (enveloppe à sourcer, eco-fiscalite)
+    texte: aucun
+    places_ordre_du_jour: 0
+    critere_capacite_mise_en_oeuvre: reglage
+    reserve: null
+    risques: [coût budgétaire, une étude peut confirmer que le monde est défavorable à la politique du joueur]
+
+  - id: C2
+    nom: Statistiques en temps réel
+    rang: intermediaire
+    prerequis: {tous: [C1]}
+    debloque: {type: action, description: apprentissage des paramètres de l'ensemble des conseillers à chaque mois de résultats ; bruit des estimations provisoires plus faible}
+    leviers_requis: []
+    fiches: [{id: JEU-001, etat_design: nouvelle}]
+    depense_moteur: consommation publique (à sourcer)
+    texte: aucun
+    places_ordre_du_jour: 0
+    critere_capacite_mise_en_oeuvre: reglage
+    reserve: null
+    risques: [coût, gain d'information faible si le monde caché est proche du centre des fourchettes]
+
+  - id: C3
+    nom: Numérisation des administrations
+    rang: racine
+    prerequis: {tous: []}
+    debloque: {type: capacite, gain: jeu.capacite_administrative.gain_noeud, delai: jeu.capacite_administrative.delai_gain_c3_mois}
+    leviers_requis: [investissement_public]
+    fiches: [{famille: MAC, etat_design: prevue}]
+    depense_moteur: investissement public typé « numérique de l'État », payé une fois (enveloppe à sourcer)
+    texte: aucun
+    places_ordre_du_jour: 0
+    critere_capacite_mise_en_oeuvre: reglage
+    reserve: null
+    risques: [coût pour la dette, la capacité arrive tard]
+
+  - id: C4
+    nom: Recrutement et formation d'agents
+    rang: racine
+    prerequis: {tous: []}
+    debloque: {type: capacite, gain: jeu.capacite_administrative.gain_noeud, delai: jeu.capacite_administrative.delai_gain_c4_mois}
+    leviers_requis: [emploi_public]
+    fiches: [{famille: TRA, etat_design: prevue}, {famille: FIN, etat_design: prevue}, {famille: MAC, etat_design: prevue}]
+    depense_moteur: emploi public, versant État, dépense récurrente (effectifs à sourcer)
+    texte: aucun
+    places_ordre_du_jour: 0
+    critere_capacite_mise_en_oeuvre: reglage
+    reserve: null
+    risques: [dépense récurrente, effet sur le déficit à 10 ans]
+
+  - id: C5
+    nom: Contrôle fiscal renforcé
+    rang: intermediaire
+    prerequis: {un_parmi: [C3, C4]}
+    debloque: {type: instrument, id: moyens_controle_fiscal}
+    leviers_requis: [moyens_controle_fiscal]
+    fiches: [{famille: FIS, etat_design: nouvelle}]
+    depense_moteur: emploi public (coût du contrôle)
+    texte: budgetaire
+    places_ordre_du_jour: 0
+    critere_capacite_mise_en_oeuvre: reglage
+    reserve: null
+    risques: [rendement décroissant, coût, perte perçue chez les segments contrôlés]
+
+  - id: C6
+    nom: Prestations versées à la source
+    rang: intermediaire
+    prerequis: {tous: [C3]}
+    debloque: {type: instrument, id: pre_remplissage_prestations}
+    leviers_requis: [pre_remplissage_prestations]
+    fiches: [{famille: SOC, etat_design: nouvelle}]
+    depense_moteur: dépense de prestations (calculée par le moteur)
+    texte: budgetaire
+    places_ordre_du_jour: 0
+    critere_capacite_mise_en_oeuvre: circuit_nouveau
+    reserve: null
+    risques: [hausse de la dépense si le non-recours baisse plus que les indus, coût de mise en œuvre]
+
+  - id: C7
+    nom: Loi de programmation et règle d'affectation
+    rang: intermediaire
+    prerequis: {tous: [C1]}
+    debloque: {type: instrument, id: regle_affectation}
+    leviers_requis: [regle_affectation]
+    fiches: [{famille: FIN, etat_design: prevue}]
+    depense_moteur: aucune
+    texte: ordinaire
+    places_ordre_du_jour: 1
+    critere_capacite_mise_en_oeuvre: regle_nouvelle
+    reserve: null
+    risques: [une règle annoncée puis non tenue coûte en crédibilité (prime de risque), rigidité face à une crise]

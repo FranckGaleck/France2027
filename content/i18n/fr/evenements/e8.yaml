@@ -1,0 +1,8 @@
+# Textes fr de la carte e8 (ADR 0008, point 6 ; clés evenements.e8.*).
+# Auteur : narrative-designer (version du prompt 2), tâche J1-N10, 2026-12-15. Statut : proposition, à relire par neutralite (par lot).
+titre: "Perspective de l'agence de notation"
+options:
+  trajectoire: "Préparer un texte de trajectoire budgétaire"
+  etude_dette: "Commander une étude sur la dette"
+  ne_rien_dire: "Ne rien dire et poursuivre"
+simplification: "Simplification de jeu : l'agence de notation est fictive et aucune règle du jeu ne modélise sa notation. Sa perspective est un signal public : elle n'a aucun effet propre sur la prime de risque, qui se lit dans votre tableau de bord. Les réactions citées sont une mise en scène : elles ne changent aucun chiffre."

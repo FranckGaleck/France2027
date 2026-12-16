@@ -1,0 +1,131 @@
+# Paramètres de la TVA (fiche docs/mecanismes/FIS-003.md), millésime 2024.
+# Proposés par eco-fiscalite (tâche J1-C2a, 2026-12-14). Statut a_verifier. Les assiettes sont des données de
+# macro.json (ADR 0003-A4b, point 15) : voir la fiche, section « Contrat de données ».
+- id: fiscal.tva.taux.normal
+  libelle: Taux normal de la TVA (métropole et Corse)
+  unite: part
+  centrale: 0.2
+  basse: 0.2
+  haute: 0.2
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; borne légale basse
+    0,15 (directive 2006/112/CE, art. 97) ; taux_normal ≥ taux_intermediaire'
+  statut: source
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: dgfip-statistiques-37-tva-2024
+    page: p. 3, tableau 3 (taux normal 20 %)
+  - id: bofip-boi-tva-liq-20
+    page: '§ 1 de BOI-TVA-LIQ-20-20140919 (version publiée le 19/09/2014, toujours servie en 2024) : 20 % en France métropolitaine et en Corse (CGI, art. 278)'
+  mecanismes:
+  - FIS-003
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-003. Texte légal non ouvert (Légifrance refuse
+    les agents) : CGI art. 278 (cgi-art-278), à relever par un humain ; la valeur est lue ici sur une source
+    administrative de seconde main. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par
+    verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Le texte légal (cgi-art-278)
+    reste à relever par un humain et sera ajouté aux sources dès sa vérification.
+- id: fiscal.tva.taux.intermediaire
+  libelle: Taux intermédiaire de la TVA
+  unite: part
+  centrale: 0.1
+  basse: 0.1
+  haute: 0.1
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; taux_reduit ≤ taux_intermediaire
+    ≤ taux_normal'
+  statut: source
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: dgfip-statistiques-37-tva-2024
+    page: p. 3, tableau 3 (taux intermédiaire 10 %)
+  mecanismes:
+  - FIS-003
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-003. Pas un levier au J1 : sert à la contrainte
+    d'ordre des taux. Texte légal non ouvert (Légifrance refuse les agents) : CGI art. 279 (cgi-art-278), à relever
+    par un humain ; la valeur est lue ici sur une source administrative de seconde main. Statut source le 2026-12-15
+    (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la
+    page citée.
+- id: fiscal.tva.taux.reduit
+  libelle: Taux réduit de la TVA
+  unite: part
+  centrale: 0.055
+  basse: 0.055
+  haute: 0.055
+  distribution: fixe
+  domaine_validite: 'Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; taux_reduit ≤ taux_intermediaire
+    ≤ taux_normal'
+  statut: source
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: dgfip-statistiques-37-tva-2024
+    page: p. 3, tableau 3 (taux réduit 5,5 %)
+  mecanismes:
+  - FIS-003
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-003. Pas un levier au J1 : sert à la contrainte
+    d'ordre des taux. Texte légal non ouvert (Légifrance refuse les agents) : CGI art. 278-0 bis (cgi-art-278), à
+    relever par un humain ; la valeur est lue ici sur une source administrative de seconde main. Statut source le
+    2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur
+    retrouvée à la page citée.
+- id: fiscal.tva.incidence.part_menages
+  libelle: Part de la TVA nette supportée par les ménages (consommation finale et investissement)
+  unite: part
+  centrale: 0.65
+  basse: 0.56
+  haute: 0.65
+  distribution: fixe
+  domaine_validite: Part dans [0, 1] ; part_menages + part_apu ≤ 1 ; valeur de 2022 appliquée à la base ; hors domaine si
+    la structure de la demande change fortement
+  statut: source
+  nature: monde
+  sources:
+  - id: igf-2025-e-067-03-tva
+    page: 'p. 7 (PDF 11), graphique 7 : ménages 138,1 Md€ sur 212,3 Md€ de TVA nette théorique 2022 (65 %), dont consommation
+      finale 119,2 Md€ (56 %)'
+  mecanismes:
+  - FIS-003
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-003. Part de comptes (reglages, A4b point 14),
+    distribution fixe : la fourchette documente l'incertitude, elle n'est pas tirée. Centrale = ménages au sens
+    large (65 %) ; basse = consommation finale seule (56 %), si l'on retient que l'investissement des ménages
+    (logement neuf) n'est pas une charge de consommation ; haute = centrale (la source ne permet pas d'aller
+    au-delà). Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le
+    2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Ventilation de 2022 (TVA nette théorique de 212,3 Md€),
+    reprise par l'IGF du Trésor-Éco n° 371.
+- id: fiscal.tva.incidence.part_apu
+  libelle: Part de la TVA nette payée par les administrations publiques sur leurs achats
+  unite: part
+  centrale: 0.14
+  basse: 0.13
+  haute: 0.15
+  distribution: fixe
+  domaine_validite: Part dans [0, 1] ; part_menages + part_apu ≤ 1
+  statut: source
+  nature: monde
+  sources:
+  - id: igf-2025-e-067-03-tva
+    page: 'p. 7 (PDF 11), graphique 7 : administrations publiques 30,0 Md€ sur 212,3 Md€ (14 %)'
+  mecanismes:
+  - FIS-003
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-003. Sert à FIN-001 : la TVA payée par les
+    administrations sur leurs propres achats est un flux interne aux comptes publics. Fourchette ± 1 point :
+    hypothèse (une seule année, 2022), à resserrer par econometre avec le Trésor-Éco n° 371. Statut source le
+    2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur
+    retrouvée à la page citée. Ventilation de 2022, tous taux confondus ; la part propre au taux normal reste à
+    relever dans le Trésor-Éco n° 371.

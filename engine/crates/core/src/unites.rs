@@ -246,6 +246,13 @@ impl Euros {
     }
 }
 
+impl Ratio {
+    /// Réel latent depuis un `f64` fini (A4a, point 3) ; refuse NaN et infinis.
+    pub fn depuis_reel(x: f64) -> Result<Ratio, ErreurMoteur> {
+        Ratio::nouveau(x)
+    }
+}
+
 impl Mul<Taux> for Euros {
     type Output = Euros;
     #[inline]
@@ -270,6 +277,74 @@ impl Div<Euros> for Euros {
     }
 }
 
+macro_rules! unite_entiere {
+    ($(#[$doc:meta])* $nom:ident) => {
+        $(#[$doc])*
+        #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+        #[serde(transparent)]
+        pub struct $nom(i64);
+
+        impl $nom {
+            /// Zéro de l'unité.
+            pub const ZERO: $nom = $nom(0);
+
+            /// Valeur depuis un entier.
+            #[inline]
+            pub const fn nouveau(valeur: i64) -> $nom {
+                $nom(valeur)
+            }
+
+            /// Valeur depuis un nombre du registre : refusée si elle n'est pas un entier exact (quantum 1,
+            /// A4a point 14) ou si elle dépasse 2^53 en valeur absolue.
+            pub fn depuis_registre(x: f64) -> Result<$nom, ErreurMoteur> {
+                match crate::arrondi::quantifier(x, 1) {
+                    Some(k) if k as f64 == x => Ok($nom(k)),
+                    _ => Err(ErreurMoteur::ValeurHorsDomaine {
+                        id: concat!("valeur de ", stringify!($nom)).to_owned(),
+                        valeur: x,
+                        detail: "unité de jeu entière : valeur entière exigée (ADR 0003-A4a, point 14)".to_owned(),
+                    }),
+                }
+            }
+
+            /// Valeur brute.
+            #[inline]
+            pub const fn valeur(self) -> i64 {
+                self.0
+            }
+
+            /// Somme contrôlée : `None` en cas de dépassement. Plancher et plafond sont appliqués par l'appelant.
+            #[inline]
+            pub fn plus(self, autre: $nom) -> Option<$nom> {
+                self.0.checked_add(autre.0).map($nom)
+            }
+
+            /// Différence contrôlée : `None` en cas de dépassement.
+            #[inline]
+            pub fn moins(self, autre: $nom) -> Option<$nom> {
+                self.0.checked_sub(autre.0).map($nom)
+            }
+        }
+    };
+}
+
+unite_entiere!(
+    /// Entier du registre (unité `entier`) : comptes, rangs, année et mois civils (A4a, point 14).
+    Entier
+);
+unite_entiere!(
+    /// Capital politique (unité `capital_politique`), entier (A4a, point 14).
+    CapitalPolitique
+);
+unite_entiere!(
+    /// Capacité administrative (unité `capacite_administrative`), entière (A4a, point 14).
+    CapaciteAdministrative
+);
+unite_entiere!(
+    /// Places à l'ordre du jour parlementaire (unité `places_ordre_du_jour`), entières (A4a, point 14).
+    PlacesOrdreDuJour
+);
+
 /// Indice de mois depuis le début de la partie (0 à la création, D16).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(transparent)]
@@ -289,9 +364,167 @@ impl Mois {
     }
 }
 
+// ------------------------------------------------------------------------------------------------------
+// Ajouts du cœur macro (ADR 0003-A4b, point 11 ; A6, point 3 ; A8, point 7), en fin.
+
+unite!(
+    /// Volume en euros de l'année de base du paquet (A4b, point 11).
+    EurosVolume
+);
+unite!(
+    /// Indice de prix, égal à 1 au trimestre de base (A4b, point 11).
+    IndicePrix
+);
+unite!(
+    /// Euros courants par personne **et par trimestre** (A8, point 7) : salaires moyens par tête.
+    EurosParTete
+);
+unite!(
+    /// Tonnes de dioxyde de carbone émises (unité de registre `tonnes_co2`), flux sur la période du champ
+    /// qui la porte (A6, point 3).
+    TonnesCo2
+);
+unite!(
+    /// Euros courants par tonne de CO2 (unité de registre `euros_par_tonne_co2`, A6, point 3).
+    EurosParTonneCo2
+);
+
+/// `EurosVolume × IndicePrix → Euros` : valeur d'un volume (A8, point 7).
+impl Mul<IndicePrix> for EurosVolume {
+    type Output = Euros;
+    #[inline]
+    fn mul(self, prix: IndicePrix) -> Euros {
+        Euros(self.0 * prix.0)
+    }
+}
+
+/// `Euros / IndicePrix → EurosVolume` : montant déflaté (A8, point 7).
+impl Div<IndicePrix> for Euros {
+    type Output = EurosVolume;
+    #[inline]
+    fn div(self, prix: IndicePrix) -> EurosVolume {
+        EurosVolume(self.0 / prix.0)
+    }
+}
+
+/// `EurosParTete × Personnes → Euros` : masse salariale (A8, point 7).
+impl Mul<Personnes> for EurosParTete {
+    type Output = Euros;
+    #[inline]
+    fn mul(self, effectif: Personnes) -> Euros {
+        Euros(self.0 * effectif.0)
+    }
+}
+
+/// `Euros / Personnes → EurosParTete` : montant par tête (A8, point 7).
+impl Div<Personnes> for Euros {
+    type Output = EurosParTete;
+    #[inline]
+    fn div(self, effectif: Personnes) -> EurosParTete {
+        EurosParTete(self.0 / effectif.0)
+    }
+}
+
+/// `TonnesCo2 × EurosParTonneCo2 → Euros` : seule opération croisée du CO2 (A6, point 3).
+impl Mul<EurosParTonneCo2> for TonnesCo2 {
+    type Output = Euros;
+    #[inline]
+    fn mul(self, prix: EurosParTonneCo2) -> Euros {
+        Euros(self.0 * prix.0)
+    }
+}
+
+/// `TonnesCo2 × Ratio → TonnesCo2` (A6, point 3).
+impl Mul<Ratio> for TonnesCo2 {
+    type Output = TonnesCo2;
+    #[inline]
+    fn mul(self, r: Ratio) -> TonnesCo2 {
+        TonnesCo2(self.0 * r.0)
+    }
+}
+
+/// `EurosParTonneCo2 × Ratio → EurosParTonneCo2` (moyenne des trois mois, indexation ; A6, point 3).
+impl Mul<Ratio> for EurosParTonneCo2 {
+    type Output = EurosParTonneCo2;
+    #[inline]
+    fn mul(self, r: Ratio) -> EurosParTonneCo2 {
+        EurosParTonneCo2(self.0 * r.0)
+    }
+}
+
+impl Taux {
+    /// Conversion unique `Taux → Points` (× 100), pour les coefficients exprimés par point (A8, point 7).
+    /// C'est une conversion d'unité, pas une constante économique.
+    #[inline]
+    pub fn en_points(self) -> Points {
+        Points(self.0 * 100.0)
+    }
+}
+
+/// Doctests de non-compilation des opérations croisées interdites (A6, point 6 ; A8, point 7).
+///
+/// ```compile_fail
+/// use f27_core::unites::{IndicePrix, EurosVolume};
+/// let _ = IndicePrix::ZERO * EurosVolume::ZERO;
+/// ```
+///
+/// ```compile_fail
+/// use f27_core::unites::{EurosParTete, Personnes};
+/// let _ = Personnes::ZERO * EurosParTete::ZERO;
+/// ```
+///
+/// ```compile_fail
+/// use f27_core::unites::{Euros, EurosVolume};
+/// let _ = Euros::ZERO + EurosVolume::ZERO;
+/// ```
+///
+/// ```compile_fail
+/// use f27_core::unites::{EurosParTonneCo2, TonnesCo2};
+/// let _ = EurosParTonneCo2::ZERO * TonnesCo2::ZERO;
+/// ```
+///
+/// ```compile_fail
+/// use f27_core::unites::{Euros, TonnesCo2};
+/// let _ = Euros::ZERO + TonnesCo2::ZERO;
+/// ```
+///
+/// ```compile_fail
+/// use f27_core::unites::{Euros, TonnesCo2};
+/// let _ = Euros::ZERO / TonnesCo2::ZERO;
+/// ```
+///
+/// ```compile_fail
+/// use f27_core::unites::{EurosParTonneCo2, TonnesCo2};
+/// let _ = TonnesCo2::ZERO / EurosParTonneCo2::ZERO;
+/// ```
+///
+/// ```compile_fail
+/// use f27_core::unites::{EurosVolume, IndicePrix};
+/// let _ = EurosVolume::ZERO / IndicePrix::ZERO;
+/// ```
+pub mod operations_interdites {}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn operations_croisees_du_coeur() {
+        let v = EurosVolume::nouveau(100.0).unwrap();
+        let p = IndicePrix::nouveau(1.02).unwrap();
+        assert_eq!((v * p).valeur(), 100.0 * 1.02);
+        assert_eq!((Euros::nouveau(102.0).unwrap() / p).valeur(), 102.0 / 1.02);
+        let w = EurosParTete::nouveau(11_006.25).unwrap();
+        let n = Personnes::nouveau(2.0).unwrap();
+        assert_eq!((w * n).valeur(), 22_012.5);
+        assert_eq!((Euros::nouveau(22_012.5).unwrap() / n).valeur(), 11_006.25);
+        let t = TonnesCo2::nouveau(10.0).unwrap();
+        let c = EurosParTonneCo2::nouveau(44.6).unwrap();
+        assert_eq!((t * c).valeur(), 446.0);
+        assert_eq!((t * Ratio::nouveau(0.5).unwrap()).valeur(), 5.0);
+        assert_eq!((c * Ratio::nouveau(2.0).unwrap()).valeur(), 89.2);
+        assert_eq!(Taux::nouveau(0.082).unwrap().en_points().valeur(), 0.082 * 100.0);
+    }
 
     #[test]
     fn non_finis_refuses_a_la_construction() {
@@ -370,6 +603,25 @@ mod tests {
             Err(trop_grand(ENTIER_EXACT_MAX + 1))
         );
         assert_eq!(Euros::depuis_entier(i64::MIN), Err(trop_grand(i64::MIN)));
+    }
+
+    #[test]
+    fn unites_entieres() {
+        assert_eq!(Entier::depuis_registre(30.0), Ok(Entier::nouveau(30)));
+        assert_eq!(Entier::depuis_registre(-2.0).map(Entier::valeur), Ok(-2));
+        assert_eq!(
+            CapitalPolitique::depuis_registre(0.5).unwrap_err().code(),
+            "VALEUR_HORS_DOMAINE"
+        );
+        assert!(PlacesOrdreDuJour::depuis_registre(f64::NAN).is_err());
+        let a = CapitalPolitique::nouveau(10);
+        assert_eq!(
+            a.moins(CapitalPolitique::nouveau(3)),
+            Some(CapitalPolitique::nouveau(7))
+        );
+        assert_eq!(a.plus(CapitalPolitique::nouveau(i64::MAX)), None);
+        assert!(CapitalPolitique::nouveau(2) < a);
+        assert_eq!(postcard::to_allocvec(&Entier::nouveau(-1)).unwrap(), vec![1u8]);
     }
 
     #[test]

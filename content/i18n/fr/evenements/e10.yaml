@@ -1,0 +1,8 @@
+# Textes fr de la carte e10 (ADR 0008, point 6 ; clés evenements.e10.*).
+# Auteur : narrative-designer (version du prompt 2), tâche J1-N10, 2026-12-15. Statut : proposition, à relire par neutralite (par lot).
+titre: "Un site industriel : {territoire}"
+options:
+  se_rendre_sur_place: "Se rendre sur place"
+  preparer_mesure_nationale: "Préparer une mesure nationale"
+  ne_rien_faire: "Ne rien faire et poursuivre"
+simplification: "Simplification de jeu : le jeu n'a pas de production régionale. Ce site illustre l'évolution de l'emploi du territoire, et vos choix sont nationaux. Se rendre sur place est un choix de récit : il ne change aucun chiffre, pas plus que les réactions citées, qui sont une mise en scène."

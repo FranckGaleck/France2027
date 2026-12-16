@@ -1,0 +1,113 @@
+# E6 — Un groupe rallié demande une concession (pendant l'examen d'un texte, dont le budget aux mois 5 et 6).
+# designer-evenements, J1-EV1, 2026-12-14. Cadrage : j1-perimetre-demo.md §11.3, E6 ; POL-003 (phase C, J1-C3).
+# Condition d'entrée : le ralliement et les positions des groupes (J1-C3) sont livrés, avec la commande d'amendement.
+# J1-EV2 (2026-12-14) : départage des groupes par tirage indexé (revue J1-N8, EV8) ; clés de tirage sans /<objet>,
+# que le moteur ajoute pour une carte tirée par objet (ADR 0003-A5, point 6).
+format: france2027.evenement
+version_format: 1
+id: e6
+etiquette: E6
+categorie: evenement
+statut: proposition
+valide_par: null
+chaine: parlement
+intention: >-
+  Négocier, pas seulement payer : c'est le cœur d'une Assemblée sans majorité. Le groupe dit ce qu'il veut et
+  pourquoi (sa position) ; le joueur accepte (le texte change, son rejet prévu aussi), refuse (le soutien est
+  recalculé) ou coupe la poire en deux (contre du capital, avec une réponse tirée).
+
+entree:
+  exige: [socle.evenements, ralliement.positions_groupes, parlement.amendement]
+
+declencheur:
+  # Une fois par texte : au premier mois d'examen d'un texte pour lequel le joueur a rallié au moins un groupe,
+  # tirage indexé par texte avec une probabilité commune.
+  type: tirage_par_objet
+  condition: {fait: texte.premier_mois_examen, nature: toute, avec_groupe_rallie: true}
+  probabilite: jeu.evenements.concession.probabilite_par_texte
+  cle_tirage: e6
+  occurrences: une_par_objet
+  objet: texte
+  report: si_condition_tient
+
+contexte:
+  # Le groupe demandeur : parmi les groupes ralliés sur ce texte, celui dont la distance au texte est la plus
+  # grande (POL-003). Égalité (fréquente avec des positions discrètes) : tirage indexé uniforme parmi les groupes à
+  # égalité, triés par id ASCII (revue J1-N8, EV8 : l'id ASCII seul favoriserait toujours le même groupe). La règle
+  # ne lit que la distance ; le tirage n'est consommé qu'en cas d'égalité.
+  - {nom: groupe, type: entite, genre_entite: parti, source: groupe.le_plus_distant, cle_tirage: e6/groupe}
+  # J1-EV3 (demande de narrative-designer, J1-N10) : famille du GROUPE DEMANDEUR, pour choisir la voix partisane du
+  # corps (une voix par groupe, couverture égale). Attribut fixe du groupe tiré ci-dessus, lu dans content/partis.yaml
+  # (et le bloc divers de POL-003) ; ce n'est jamais la famille du joueur, qu'aucune source ne lit. Aucune condition
+  # (déclencheur, disponible_si) ne lit cette variable : elle ne sert qu'aux fragments.
+  - {nom: famille, type: variable, valeurs: [gauche_radicale, sociale_democratie, ecologistes, centre_liberal, droite, droite_nationale, souverainistes, divers], source: groupe.famille}
+  # La concession : déplacer un levier du texte vers la position du groupe, d'une ampleur fixée par la même règle
+  # pour tous les groupes (POL-003, phase C). Les valeurs ont le type de l'unité du levier (taux, montant ou
+  # points), choisi par le moteur.
+  - {nom: levier, type: entite, genre_entite: levier, source: concession.levier}
+  - {nom: valeur_actuelle, type: taux, source: concession.valeur_actuelle, note: "type réel selon l'unité du levier"}
+  - {nom: valeur_demandee, type: taux, source: concession.valeur_demandee, note: "type réel selon l'unité du levier"}
+
+textes:
+  titre: evenements.e6.titre
+  corps:
+    occasion: evenement.e6.corps
+    variables: [famille]
+  emplacements: [groupe, levier, valeur_actuelle, valeur_demandee]
+
+options:
+  - id: accepter
+    texte: evenements.e6.options.accepter
+    cout: {}
+    effets:
+      - {type: commande.accepter_concession}
+    recit: false
+    note: >-
+      Le texte est modifié par la commande d'amendement ; la prévision est relancée (rejet prévu, décompte des voix)
+      avant la mise à jour du décompte (design §6.4.2). Aucun nouveau débit de capital : le prix du dépôt est acquis.
+      Le nouveau rejet prévu devient celui de la mesure, y compris pour le seuil de mobilisation (E4), ce que le
+      bandeau montre.
+  - id: refuser
+    texte: evenements.e6.options.refuser
+    cout: {}
+    effets:
+      - {type: commande.refuser_concession}
+    recit: false
+    note: Le soutien du groupe et le décompte des voix prévu sont recalculés par POL-003.
+  - id: contre_proposer
+    texte: evenements.e6.options.contre_proposer
+    cout: {capital_politique: jeu.evenements.concession.cout_contre_proposition}
+    effets:
+      - {type: commande.contre_proposer, fraction: moitie, probabilite_acceptation: fonction_distance_pol003, cle_tirage: e6/reponse}
+    recit: false
+    note: >-
+      La réponse est tirée dans le pas, par une probabilité qui ne dépend que de la distance du groupe au texte
+      (fonction commune à écrire par politologue, POL-003). Acceptée : amendement de la moitié de la concession.
+      Refusée : comme « refuser ». La réponse paraît dans « ce qui a changé », sans nouvel événement.
+
+ordre_options: fixe
+# Politique « statu quo » (ADR 0003-A5, point 7 ; robots et tests, jamais un choix par défaut du joueur) :
+# Le texte reste tel qu'il a été déposé.
+statu_quo: refuser
+
+symetrie:
+  type: deux_sens_dans_l_evenement
+  justification: >-
+    N'importe quel groupe, dans le sens de sa position : une même distance donne la même demande, la même
+    probabilité de déclenchement et la même probabilité d'accepter la contre-proposition. Le déclencheur ne lit
+    ni le sens du texte, ni la voie, ni la famille du joueur ; le choix du groupe ne lit que la distance.
+
+emprunt_au_genre: >-
+  Suzerain : la négociation et la promesse. Democracy 4 : le groupe dit ce qu'il veut, et pourquoi.
+
+lecture_publique:
+  - textes en examen et groupes ralliés (file parlementaire, POL-003)
+  - positions des groupes et distance au texte (POL-003, publiques)
+  - famille du groupe demandeur (attribut public du groupe, pour les fragments seulement)
+  - décompte des voix prévu avec sa bande (conseillers)
+  - tirages indexés e6, e6/groupe et e6/reponse du flux evenements, suffixés par l'identifiant du texte (moteur)
+
+questions:
+  - >-
+    politologue : fonction commune « distance → probabilité d'accepter la moitié » et règle d'ampleur de la
+    concession (POL-003, phase C). Aucune valeur n'est proposée ici.

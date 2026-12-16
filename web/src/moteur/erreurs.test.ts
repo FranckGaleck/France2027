@@ -38,10 +38,40 @@ describe("convertirErreur", () => {
   });
 });
 
+describe("refus structuré", () => {
+  it("lit le JSON du refus après « REFUS: »", () => {
+    const refus = {
+      motif: "HORS_BORNE",
+      parametre: "fiscal.ir.bareme.tranche_2.taux",
+      contrainte: "unite.part",
+      detail: "une part est comprise entre 0 et 1",
+      valeur_demandee: 1.2,
+      admissible: { min: 0, max: 1, quantum: 0.0001 },
+      unite: "part",
+      parametres: [],
+      ressource: null,
+      requis: null,
+      disponible: null,
+      date_possible: null,
+      question: null,
+    };
+    const e = convertirErreur(new Error(`REFUS: ${JSON.stringify(refus)}`));
+    expect(e.code).toBe("REFUS");
+    expect(e.refus).toEqual(refus);
+    expect(convertirErreur(new Error("PARTIE_TERMINEE: fin")).refus).toBeNull();
+  });
+
+  it("ne prend pas pour un refus un JSON d'une autre forme", () => {
+    expect(convertirErreur(new Error('REFUS: {"motif":"HORS_BORNE"}')).refus).toBeNull();
+    expect(convertirErreur(new Error('REFUS: {"motif":"INVENTE","detail":"x","parametres":[]}')).refus).toBeNull();
+    expect(convertirErreur(new Error("REFUS: pas du JSON")).refus).toBeNull();
+  });
+});
+
 describe("codes du moteur", () => {
   it("couvrent exactement ceux de ErreurMoteur::code() (engine/crates/core/src/erreur.rs)", () => {
     const source = readFileSync(new URL("../../../engine/crates/core/src/erreur.rs", import.meta.url), "utf8");
-    const codes = [...source.matchAll(/ErreurMoteur::\w+ \{ \.\. \} => "([A-Z_]+)"/g)].map((m) => m[1]);
+    const codes = [...source.matchAll(/ErreurMoteur::\w+(?: \{ \.\. \})? => "([A-Z_]+)"/g)].map((m) => m[1]);
     expect(codes.length).toBeGreaterThan(0);
     expect([...codes].sort()).toEqual([...CODES_MOTEUR].sort());
   });

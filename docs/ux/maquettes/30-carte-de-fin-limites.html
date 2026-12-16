@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>30 Carte de fin : contenus les plus longs permis (contrôle des chevauchements) — maquette J1</title><link rel="stylesheet" href="maquettes.css"><link rel="stylesheet" href="diffusion.css"></head>
+<body>
+<div class="maquette"><span>Maquette basse fidélité · J1-DIF1 · 30 Carte de fin : contenus les plus longs permis (contrôle des chevauchements)</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
+<div style="display:flex;gap:24px;align-items:flex-start;padding:12px">
+<div><h3>A. Carré, contenus les plus longs</h3><div class="reduit r40"><div class="cf carre" role="img" aria-label="Limites, carré">
+  <div class="entete" data-bloc="entete"><b>⟨Nom du jeu⟩</b><span>Défi de la semaine · fin en septembre 2027</span></div>
+  <div class="corps">
+    <p class="accroche p2" data-bloc="accroche">Gouvernement renversé en décembre, budget au 49.3 en janvier</p>
+    
+    <div data-bloc="bilan"><div class="tete-bilan">● publié au 2e trim. 2027 · variation depuis le  1er trim. 2027</div><div class="bilan"><div class="ind"><div class="lib">Croissance du PIB</div><div class="val">−10,4 <small>% sur un an</small></div><div class="et">▼ −12,4 points en un an</div></div><div class="ind"><div class="lib">Chômage</div><div class="val">12,4 <small>%</small></div><div class="et">▲ +12,4 points en un an</div></div><div class="ind"><div class="lib">Inflation</div><div class="val">−10,4 <small>%</small></div><div class="et">▼ −10,4 points en un an</div></div><div class="ind"><div class="lib">Dette publique</div><div class="val">128,8 <small>% du PIB</small></div><div class="et">▲ +12,4 points en un an</div></div></div></div>
+    <ul class="evts" data-bloc="evenements"><li class=""><b>Septembre</b>Texte de la session extraordinaire adopté</li><li class=""><b>Décembre</b>Motion de censure rejetée à 288 voix près</li><li class=""><b>Septembre</b>Démission de la ministre des Comptes publics</li></ul>
+    <div class="rejouer" data-bloc="rejouer">Rejouez ce monde : ⟨domaine⟩ · code <span class="code">B28-12-WWWW-WWWW</span></div>
+  </div>
+  <div class="pied"><span data-bloc="mention">Jeu de simulation · monde tiré au hasard · ni chiffrage de programme ni sondage</span><span data-bloc="studio">⟨studio⟩</span></div>
+  
+</div></div></div>
+<div><h3>B. Vertical, contenus les plus longs</h3><div class="reduit r40v" style="width:432px;height:768px"><div style="transform:scale(.4);transform-origin:0 0"><div class="cf vertical" role="img" aria-label="Limites, vertical">
+  <div class="entete" data-bloc="entete"><b>⟨Nom du jeu⟩</b><span>Défi de la semaine · fin en septembre 2027</span></div>
+  <div class="corps">
+    <p class="accroche p2" data-bloc="accroche">Gouvernement renversé en décembre, budget au 49.3 en janvier</p>
+    
+    <div data-bloc="bilan"><div class="tete-bilan">● publié au 2e trim. 2027 · variation depuis le  1er trim. 2027</div><div class="bilan"><div class="ind"><div class="lib">Croissance du PIB</div><div class="val">−10,4 <small>% sur un an</small></div><div class="et">▼ −12,4 points en un an</div></div><div class="ind"><div class="lib">Chômage</div><div class="val">12,4 <small>%</small></div><div class="et">▲ +12,4 points en un an</div></div><div class="ind"><div class="lib">Inflation</div><div class="val">−10,4 <small>%</small></div><div class="et">▼ −10,4 points en un an</div></div><div class="ind"><div class="lib">Dette publique</div><div class="val">128,8 <small>% du PIB</small></div><div class="et">▲ +12,4 points en un an</div></div></div></div>
+    <ul class="evts" data-bloc="evenements"><li class=""><b>Septembre</b>Session extraordinaire : adopté</li><li class=""><b>Décembre</b>Censure rejetée à 288 voix</li><li class=""><b>Septembre</b>Démission de deux ministres</li></ul>
+    <div class="rejouer" data-bloc="rejouer">Rejouez ce monde : ⟨domaine⟩ · code <span class="code">B28-12-WWWW-WWWW</span></div>
+  </div>
+  <div class="pied"><span data-bloc="mention">Jeu de simulation · monde tiré au hasard · ni chiffrage de programme ni sondage</span><span data-bloc="studio">⟨studio⟩</span></div>
+  <div class="zone-masquee" style="left:0;right:0;top:0;height:250px;background:none;color:#ffffff;align-items:flex-start;padding-top:20px">zone du haut (250 px) : en-tête seulement, rien d’essentiel</div><div class="zone-masquee" style="left:0;right:0;bottom:0;height:420px">zone masquée par l’application (420 px) : légende, boutons</div><div class="zone-masquee" style="right:0;top:250px;bottom:420px;width:140px">boutons de l’application (140 px)</div>
+</div></div></div></div>
+</div>
+<div class="notes"><b>Repères</b><ol>
+<li>Page de contrôle : accroche de 60 caractères (borne du schéma), événements de 41 à 44 caractères en carré, libellés courts en vertical, code à version sur deux chiffres, valeurs et variations à 5 signes, titre d'en-tête le plus long (42 caractères : défi de la semaine et défaite). Bilan dans l'ordre décidé (croissance sur un an, chômage, inflation, dette), croissance à 5 signes.</li><li>Le script verifier-boites.mjs mesure dans le navigateur les boîtes des blocs (data-bloc) : deux à deux disjointes, toutes dans la carte et, en vertical, hors des zones masquées (règle R-C9 de j1-carte-de-fin.md).</li><li>Les aperçus sont réduits ; le contrôle porte sur la carte à sa taille réelle (1 080 px), le transform n'altérant pas les positions relatives.</li>
+</ol></div>
+</body>
+</html>

@@ -48,6 +48,1385 @@
    "fichier": "registre/elasticites_initiales.yaml"
   },
   {
+   "id": "fin.affectation.tva.part_apuc",
+   "libelle": "Part de la TVA nette affectée à l'État et aux organismes d'administration centrale",
+   "unite": "part",
+   "centrale": 0.479,
+   "basse": 0.479,
+   "haute": 0.479,
+   "distribution": "fixe",
+   "domaine_validite": "Part dans [0, 1] ; part_apuc + part_asso ≤ 1, le reste va aux APUL",
+   "statut": "source",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "igf-2025-e-067-03-tva",
+     "page": "p. 1 (PDF 5) : État 97 Md€, audiovisuel public 4, ASSO 58, collectivités 52 (2024)"
+    }
+   ],
+   "mecanismes": [
+    "FIN-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Réglage (part de comptes). (97 + 4) / 211 = 0,479. Les fractions affectées sont fixées en part de la TVA nette : une variation de taux se répartit dans les mêmes proportions (hypothèse). Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Les parts se rapportent au total budgétaire affecté de 211 Md€ (p. 1), pas aux 207,8 Md€ de la comptabilité nationale : cohérent pour une part (verificateur-sources).",
+   "fichier": "registre/finances_publiques.yaml"
+  },
+  {
+   "id": "fin.affectation.tva.part_asso",
+   "libelle": "Part de la TVA nette affectée aux administrations de sécurité sociale",
+   "unite": "part",
+   "centrale": 0.275,
+   "basse": 0.275,
+   "haute": 0.275,
+   "distribution": "fixe",
+   "domaine_validite": "Part dans [0, 1] ; part_apuc + part_asso ≤ 1",
+   "statut": "source",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "igf-2025-e-067-03-tva",
+     "page": "p. 1 (PDF 5) : ASSO 58 Md€ sur 211 (2024)"
+    }
+   ],
+   "mecanismes": [
+    "FIN-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Réglage (part de comptes). 58 / 211 = 0,275 ; APUL : 52 / 211 = 0,246 par différence. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Même dénominateur de 211 Md€ (p. 1).",
+   "fichier": "registre/finances_publiques.yaml"
+  },
+  {
+   "id": "fin.depense.achats.facteur_volume",
+   "libelle": "Facteur de volume des achats courants publics (consommation intermédiaire et prestations en nature achetées)",
+   "unite": "sans_dimension",
+   "centrale": 1,
+   "basse": 1,
+   "haute": 1,
+   "distribution": "fixe",
+   "domaine_validite": "Réel ≥ 0 ; pas : 0,001 ; 1 = volume de l'état de départ ; bornes du levier et validité dans FIN-001",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "insee-comptes-apu-2025",
+     "page": "t_3201_fr.xlsx, APU (S13), colonne 2025 : P2 163,5 + D632 190,1 Md€"
+    }
+   ],
+   "mecanismes": [
+    "FIN-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Normalisation : la dépense nominale du type est le montant de départ de macro.json × ce facteur × l'indice de prix (FIN-001, section Dépense typée). Montant 2025 de référence : 353,6 Md€. Millésime 2024, celui du paquet (ADR 0003, D1 et D8 ; ADR 0005) : le facteur, neutre à 1, multiplie les montants de départ du paquet ; le passage aux montants de 2027 et la législation de départ relèvent du scénario de macro.json (B3b), pas d'un millésime légal différent (J1-C2b, 2026-12-14). Indexation (A4b, point 22) : aucune, car l'indexation sur les prix est dans l'équation. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. La valeur 1 est une normalisation (volume de l'état de départ) ; la source porte le montant de référence.",
+   "fichier": "registre/finances_publiques.yaml"
+  },
+  {
+   "id": "fin.depense.autres.facteur_volume",
+   "libelle": "Facteur de volume des autres dépenses (subventions, autres transferts courants et en capital, impôts payés)",
+   "unite": "sans_dimension",
+   "centrale": 1,
+   "basse": 1,
+   "haute": 1,
+   "distribution": "fixe",
+   "domaine_validite": "Réel ≥ 0 ; pas : 0,001 ; 1 = volume de l'état de départ ; bornes du levier et validité dans FIN-001",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "insee-comptes-apu-2025",
+     "page": "t_3201_fr.xlsx, APU (S13), colonne 2025 : D3 56,5 + D7 94,0 + D9 41,5 + D29 13,9 + D4 hors intérêts 0,1 + D5 0,2 Md€"
+    }
+   ],
+   "mecanismes": [
+    "FIN-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Normalisation : la dépense nominale du type est le montant de départ de macro.json × ce facteur × l'indice de prix (FIN-001, section Dépense typée). Montant 2025 de référence : 206,1 Md€. Millésime 2024, celui du paquet (ADR 0003, D1 et D8 ; ADR 0005) : le facteur, neutre à 1, multiplie les montants de départ du paquet ; le passage aux montants de 2027 et la législation de départ relèvent du scénario de macro.json (B3b), pas d'un millésime légal différent (J1-C2b, 2026-12-14). Indexation (A4b, point 22) : aucune, car l'indexation sur les prix est dans l'équation. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. La valeur 1 est une normalisation (volume de l'état de départ) ; la source porte le montant de référence.",
+   "fichier": "registre/finances_publiques.yaml"
+  },
+  {
+   "id": "fin.depense.investissement.facteur_volume",
+   "libelle": "Facteur de volume de l'investissement public",
+   "unite": "sans_dimension",
+   "centrale": 1,
+   "basse": 1,
+   "haute": 1,
+   "distribution": "fixe",
+   "domaine_validite": "Réel ≥ 0 ; pas : 0,001 ; 1 = volume de l'état de départ ; bornes du levier et validité dans FIN-001",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "insee-comptes-apu-2025",
+     "page": "t_3201_fr.xlsx, APU (S13), colonne 2025 : P51g 132,2 + autres acquisitions d'actifs non financiers 5,5 Md€"
+    }
+   ],
+   "mecanismes": [
+    "FIN-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Normalisation : la dépense nominale du type est le montant de départ de macro.json × ce facteur × l'indice de prix (FIN-001, section Dépense typée). Montant 2025 de référence : 137,7 Md€. Millésime 2024, celui du paquet (ADR 0003, D1 et D8 ; ADR 0005) : le facteur, neutre à 1, multiplie les montants de départ du paquet ; le passage aux montants de 2027 et la législation de départ relèvent du scénario de macro.json (B3b), pas d'un millésime légal différent (J1-C2b, 2026-12-14). Indexation (A4b, point 22) : aucune, car l'indexation sur les prix est dans l'équation. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. La valeur 1 est une normalisation (volume de l'état de départ) ; la source porte le montant de référence.",
+   "fichier": "registre/finances_publiques.yaml"
+  },
+  {
+   "id": "fin.depense.pensions.facteur_volume",
+   "libelle": "Facteur de volume des pensions (vieillesse et survivants, en espèces)",
+   "unite": "sans_dimension",
+   "centrale": 1,
+   "basse": 1,
+   "haute": 1,
+   "distribution": "fixe",
+   "domaine_validite": "Réel ≥ 0 ; pas : 0,001 ; 1 = volume de l'état de départ ; bornes du levier et validité dans FIN-001",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "insee-comptes-apu-2025",
+     "page": "t_3201_fr.xlsx, APU (S13), colonne 2025 : D62 580,9 Md€"
+    },
+    {
+     "id": "insee-depenses-fonction-2025",
+     "page": "t_3301_fr.xlsx, lignes D62, colonne 2025 : GF1002 Vieillesse 374,7 + GF1003 Survivants 41,1 Md€"
+    }
+   ],
+   "mecanismes": [
+    "FIN-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Normalisation : la dépense nominale du type est le montant de départ de macro.json × ce facteur × l'indice de prix (FIN-001, section Dépense typée). Montant 2025 de référence : 415,9 Md€. Millésime 2024, celui du paquet (ADR 0003, D1 et D8 ; ADR 0005) : le facteur, neutre à 1, multiplie les montants de départ du paquet ; le passage aux montants de 2027 et la législation de départ relèvent du scénario de macro.json (B3b), pas d'un millésime légal différent (J1-C2b, 2026-12-14). Indexation (A4b, point 22) : aucune, car l'indexation sur les prix est dans l'équation. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. La valeur 1 est une normalisation (volume de l'état de départ) ; la source porte le montant de référence.",
+   "fichier": "registre/finances_publiques.yaml"
+  },
+  {
+   "id": "fin.depense.remunerations.facteur_volume",
+   "libelle": "Facteur de volume des rémunérations publiques (emploi public)",
+   "unite": "sans_dimension",
+   "centrale": 1,
+   "basse": 1,
+   "haute": 1,
+   "distribution": "fixe",
+   "domaine_validite": "Réel ≥ 0 ; pas : 0,001 ; 1 = volume de l'état de départ ; bornes du levier et validité dans FIN-001",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "insee-comptes-apu-2025",
+     "page": "t_3201_fr.xlsx, APU (S13), colonne 2025 : Rémunération des salariés (D1) 370,0 Md€"
+    }
+   ],
+   "mecanismes": [
+    "FIN-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Normalisation : la dépense nominale du type est le montant de départ de macro.json × ce facteur × l'indice de prix (FIN-001, section Dépense typée). Montant 2025 de référence : 370,0 Md€. Millésime 2024, celui du paquet (ADR 0003, D1 et D8 ; ADR 0005) : le facteur, neutre à 1, multiplie les montants de départ du paquet ; le passage aux montants de 2027 et la législation de départ relèvent du scénario de macro.json (B3b), pas d'un millésime légal différent (J1-C2b, 2026-12-14). Indexation (A4b, point 22) : aucune, car l'indexation sur les prix est dans l'équation. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. La valeur 1 est une normalisation (volume de l'état de départ) ; la source porte le montant de référence.",
+   "fichier": "registre/finances_publiques.yaml"
+  },
+  {
+   "id": "fin.depense.transferts_actifs.facteur_volume",
+   "libelle": "Facteur de volume des transferts en espèces aux actifs (chômage, famille, minima, logement, maladie)",
+   "unite": "sans_dimension",
+   "centrale": 1,
+   "basse": 1,
+   "haute": 1,
+   "distribution": "fixe",
+   "domaine_validite": "Réel ≥ 0 ; pas : 0,001 ; 1 = volume de l'état de départ ; bornes du levier et validité dans FIN-001",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "insee-comptes-apu-2025",
+     "page": "t_3201_fr.xlsx, APU (S13), colonne 2025 : D62 580,9 − pensions 415,9 Md€"
+    },
+    {
+     "id": "insee-depenses-fonction-2025",
+     "page": "t_3301_fr.xlsx, lignes D62, colonne 2025 : GF1002 374,7 et GF1003 41,1 Md€ (pensions retranchées)"
+    }
+   ],
+   "mecanismes": [
+    "FIN-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Normalisation : la dépense nominale du type est le montant de départ de macro.json × ce facteur × l'indice de prix (FIN-001, section Dépense typée). Montant 2025 de référence : 165,0 Md€. Millésime 2024, celui du paquet (ADR 0003, D1 et D8 ; ADR 0005) : le facteur, neutre à 1, multiplie les montants de départ du paquet ; le passage aux montants de 2027 et la législation de départ relèvent du scénario de macro.json (B3b), pas d'un millésime légal différent (J1-C2b, 2026-12-14). Indexation (A4b, point 22) : aucune, car l'indexation sur les prix est dans l'équation. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. La valeur 1 est une normalisation (volume de l'état de départ) ; la source porte le montant de référence.",
+   "fichier": "registre/finances_publiques.yaml"
+  },
+  {
+   "id": "fin.dette.maturite_moyenne",
+   "libelle": "Durée de vie moyenne de la dette publique (renouvellement des titres)",
+   "unite": "annees",
+   "centrale": 8.5,
+   "basse": 8.0,
+   "haute": 9.0,
+   "distribution": "fixe",
+   "domaine_validite": "Années > 0 ; s'applique à toute la dette des administrations (simplification de FIN-001)",
+   "statut": "a_verifier",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "aft-bulletin-mensuel-2026-07",
+     "page": "tableau de la dette négociable de l'État : 8 ans et 172 jours fin 2024, 8 ans et 184 jours fin 2025 (à relever, site fermé aux agents)"
+    }
+   ],
+   "mecanismes": [
+    "FIN-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Réglage (part de comptes, A4b point 14), distribution fixe. Centrale : dette négociable de l'État fin 2025 (8,50 ans). Fourchette : hypothèse qui couvre la dette plus courte des ASSO et des APUL et les BTF.",
+   "fichier": "registre/finances_publiques.yaml"
+  },
+  {
+   "id": "fin.prime.sensibilite_dette",
+   "libelle": "Sensibilité de l'écart de taux OAT-Bund au ratio de dette publique",
+   "unite": "sans_dimension",
+   "centrale": 0.03,
+   "basse": 0.01,
+   "haute": 0.06,
+   "distribution": "triangulaire",
+   "domaine_validite": "Dette entre 60 % et 150 % du PIB, hors crise de liquidité ; 0,03 = 3 points de base par point de PIB de dette",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "imf-wp-10-184-baldacci-kumar",
+     "page": "p. 16 (PDF 17) : 3 à 5 points de base par point de dette ; p. 17 (PDF 18) : 3 à 4 en simulation"
+    }
+   ],
+   "mecanismes": [
+    "FIN-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Paramètre de P (étudiable). Fourchette de la spécification 02-elasticites-et-sources (1 à 6 points de base, ligne « Sensibilité de l'écart de taux à la dette »), centrale à 3. Élasticité estimée sur les taux à 10 ans de 31 pays (1980-2008), appliquée à l'écart France-Allemagne avec un facteur de transposition de 1 : hypothèse de jeu, explicite dans FIN-001. Statut hypothese_de_jeu le 2026-12-15 (econometre, J1-C1-R3) : centrale de 3 points de base dans la fourchette publiée (p. 16 : 3 à 5 ; p. 17 : 2 à 4 par cohérence avec l'élasticité au déficit, 3 à 4 en simulation ; source vérifiée) ; bornes 1 et 6 de la spécification 02, non lues dans la source ; la source estime le niveau des taux nominaux ou réels à 10 ans d'un panel de 31 pays avancés et émergents, pas l'écart avec l'Allemagne : le facteur de transposition de 1 est une hypothèse (verificateur-sources, J1-VS4).",
+   "fichier": "registre/finances_publiques.yaml"
+  },
+  {
+   "id": "fin.prime.sensibilite_instabilite",
+   "libelle": "Effet de l'indice d'instabilité politique sur l'écart de taux OAT-Bund",
+   "unite": "part",
+   "centrale": 0.0002,
+   "basse": 0.0,
+   "haute": 0.0008,
+   "distribution": "triangulaire",
+   "domaine_validite": "Indice d'instabilité dans [0, 1] (POL-) ; 0,0002 = 2 points de base pour un indice de 1",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [],
+   "mecanismes": [
+    "FIN-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Forme et fourchette proposées par eco-macro (MAC-001, section Interface avec FIN-001), d'après les écarts mensuels OAT-Bund de la BCE autour des censures et lois spéciales de 2024-2026, qui bornent l'ordre de grandeur sans l'identifier. Calage à reprendre sur OAT-2024 (J5). L'entrée vaut 0 tant que POL- n'est pas implémentée.",
+   "fichier": "registre/finances_publiques.yaml"
+  },
+  {
+   "id": "fin.prime.sensibilite_solde",
+   "libelle": "Sensibilité de l'écart de taux OAT-Bund au déficit public (4 derniers trimestres)",
+   "unite": "sans_dimension",
+   "centrale": 0.05,
+   "basse": 0.0,
+   "haute": 0.17,
+   "distribution": "triangulaire",
+   "domaine_validite": "Déficit entre 0 et 10 % du PIB ; 0,05 = 5 points de base par point de PIB de déficit",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "imf-wp-10-184-baldacci-kumar",
+     "page": "p. 13 (PDF 14), tableau 2, colonne 1 : 17 points de base par point de déficit ; p. 16-17 (PDF 17-18) : l'effet du déficit est celui de la dette future"
+    }
+   ],
+   "mecanismes": [
+    "FIN-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Paramètre de P (étudiable). Haute : estimation directe (17 pb). Basse : 0, lecture où le déficit n'agit que par la dette, déjà comptée par fin.prime.sensibilite_dette. Centrale à 5 : choix de jeu pour limiter le double compte. Facteur de transposition de 1 (hypothèse). Sources vérifiées le 2026-12-15 (J1-VS4). Règle conditionnelle de la revue J1-C1-R1 (§ 3) : la vérification n'établit pas que le coefficient du déficit (p. 13, tableau 2, colonne 1, dette initiale en contrôle) et l'élasticité à la dette retenue pour fin.prime.sensibilite_dette (p. 16-17) viennent d'une même spécification ; le mode reste 0,05. Les +14 et +6 points de base de la p. 17 (et non p. 7) portent sur le niveau des taux quand le déficit initial dépasse 2 % du PIB et la dette initiale 60 % : ils n'entrent pas dans la pente (econometre, J1-C1-R3).",
+   "fichier": "registre/finances_publiques.yaml"
+  },
+  {
+   "id": "fiscal.allegements.bandeau_famille.points",
+   "libelle": "Réduction du taux employeur d'allocations familiales sous le seuil (« bandeau famille »), en points",
+   "unite": "part",
+   "centrale": 0.018,
+   "basse": 0.018,
+   "haute": 0.018,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; inférieur ou égal au taux plein de famille",
+   "statut": "a_verifier",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "plfss-2026-annexe-4",
+     "page": "p. 23 (PDF 24), 2e puce : réduction de 1,8 point sur les rémunérations inférieures ou égales à 3,5 SMIC, seuil figé en 2024"
+    },
+    {
+     "id": "ipp-baremes-prelevements-sociaux",
+     "page": "table allegement_cotisation_allocations_familiales, ligne 01/01/2024 : 1,8 point"
+    }
+   ],
+   "mecanismes": [
+    "FIS-006",
+    "TRA-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Texte légal non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15) : CSS art. L241-6-1 et D241-3-2 ; décret 2023-1329, art. 1, à relever par un humain.",
+   "fichier": "registre/cotisations_employeurs.yaml"
+  },
+  {
+   "id": "fiscal.allegements.bandeau_famille.seuil_smic",
+   "libelle": "Seuil de rémunération du bandeau famille, en multiples du SMIC horaire brut de l'année",
+   "unite": "sans_dimension",
+   "centrale": 3.4609,
+   "basse": 3.4609,
+   "haute": 3.4609,
+   "distribution": "fixe",
+   "domaine_validite": "Multiple du SMIC horaire brut de l'année (convention de FIS-006), dans [0, 10] ; pas : 0,0001 ; valeur 0 = dispositif inexistant",
+   "statut": "a_verifier",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dss-chiffres-cles-2024-ed2025",
+     "page": "p. 11, dernier paragraphe : seuil famille de 73 382 € en 2024"
+    },
+    {
+     "id": "ipp-baremes-prelevements-sociaux",
+     "page": "table allegement_cotisation_allocations_familiales, ligne 01/01/2024 : « 3,5 Smic au 31 décembre 2023 »"
+    },
+    {
+     "id": "insee-smic-1375188",
+     "page": "tableau « Smic », lignes 2023 (11,52 €) et 2024 (11,65 €)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-006",
+    "TRA-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Convention des seuils : multiples du SMIC horaire brut de l'année, rapportés au salaire horaire brut (FIS-006, section « Convention SMIC »). Calcul : 3,5 × 11,52 / 11,65 = 3,46094 (arrondi à 3,4609) ; même convention et même simplification que le bandeau maladie. 3,3 SMIC à partir de 2025 (hors millésime). Texte légal non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15) : CSS art. D241-3-2 ; décret 2023-1329, art. 1, à relever par un humain.",
+   "fichier": "registre/cotisations_employeurs.yaml"
+  },
+  {
+   "id": "fiscal.allegements.bandeau_maladie.points",
+   "libelle": "Réduction du taux employeur d'assurance maladie sous le seuil (« bandeau maladie »), en points",
+   "unite": "part",
+   "centrale": 0.06,
+   "basse": 0.06,
+   "haute": 0.06,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; inférieur ou égal au taux plein de maladie",
+   "statut": "a_verifier",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "plfss-2026-annexe-4",
+     "page": "p. 23 (PDF 24), dernière puce : réduction de 6 points sur les rémunérations inférieures ou égales à 2,5 SMIC, seuil figé en 2024 à son niveau du 31 décembre 2023"
+    },
+    {
+     "id": "dss-chiffres-cles-2024-ed2025",
+     "page": "p. 10, tableau 4 : maladie 7,00 / 13,00 %"
+    }
+   ],
+   "mecanismes": [
+    "FIS-006",
+    "TRA-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Texte légal non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15) : CSS art. L241-2-1 et article réglementaire du seuil (D241-1-2 selon IPP) ; LFSS 2024 (loi 2023-1250), art. 20 ; décret 2023-1329, art. 1, à relever par un humain.",
+   "fichier": "registre/cotisations_employeurs.yaml"
+  },
+  {
+   "id": "fiscal.allegements.bandeau_maladie.seuil_smic",
+   "libelle": "Seuil de rémunération du bandeau maladie, en multiples du SMIC horaire brut de l'année",
+   "unite": "sans_dimension",
+   "centrale": 2.4721,
+   "basse": 2.4721,
+   "haute": 2.4721,
+   "distribution": "fixe",
+   "domaine_validite": "Multiple du SMIC horaire brut de l'année (convention de FIS-006), dans [0, 10] ; pas : 0,0001 ; valeur 0 = dispositif inexistant",
+   "statut": "a_verifier",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dss-chiffres-cles-2024-ed2025",
+     "page": "p. 11, dernier paragraphe : en 2024, seuils passés de 2,5 SMIC à des montants en euros, 52 416 € pour la maladie"
+    },
+    {
+     "id": "ipp-baremes-prelevements-sociaux",
+     "page": "table alleg_gen, ligne 01/01/2024 : note « 2,5 Smic au 31 décembre 2023 »"
+    },
+    {
+     "id": "insee-smic-1375188",
+     "page": "tableau « Smic », lignes 2023 (11,52 € au 01/05/2023) et 2024 (11,65 € au 01/01/2024)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-006",
+    "TRA-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Convention des seuils : multiples du SMIC horaire brut de l'année, rapportés au salaire horaire brut (FIS-006, section « Convention SMIC »). Calcul : la loi de 2024 fige le seuil à 2,5 SMIC du 31 décembre 2023 (11,52 €/h), soit 52 416 € par an pour un temps plein ; rapporté au SMIC du 1er janvier 2024 : 2,5 × 11,52 / 11,65 = 2,47210 (arrondi à 2,4721). Le moteur garde ce multiple constant (simplification : la loi est en euros, le gel dure un an ; FIS-006, Limites). Bornes : le salaire est éligible s'il est inférieur ou égal au seuil. 2,25 SMIC à partir de 2025 (hors millésime). Texte légal non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15) : article réglementaire du seuil, décret 2023-1329, art. 1, à relever par un humain.",
+   "fichier": "registre/cotisations_employeurs.yaml"
+  },
+  {
+   "id": "fiscal.allegements.cice.decalage_versement",
+   "libelle": "Décalage entre l'année des rémunérations et l'imputation du crédit d'impôt (années)",
+   "unite": "annees",
+   "centrale": 1,
+   "basse": 1,
+   "haute": 1,
+   "distribution": "fixe",
+   "domaine_validite": "Entier positif ou nul",
+   "statut": "a_verifier",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "bdf-bulletin-231-6",
+     "page": "p. 3, encadré 1, 1er paragraphe : crédit versé en A+1 sur les rémunérations de l'année A"
+    }
+   ],
+   "mecanismes": [
+    "FIS-006",
+    "TRA-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Lu par FIN-001 pour la trésorerie seulement (FIS-006, section FIN-001). Imputation sur l'impôt de l'année A payé en A+1, restitution différée de 3 ans pour le reliquat, immédiate pour les PME : non représenté. Texte légal non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15) : CGI art. 199 ter C, à relever par un humain.",
+   "fichier": "registre/cotisations_employeurs.yaml"
+  },
+  {
+   "id": "fiscal.allegements.cice.plafond_smic",
+   "libelle": "Plafond de rémunération du CICE, en multiples du SMIC horaire brut de l'année (crédit nul au-delà, sur toute la rémunération)",
+   "unite": "sans_dimension",
+   "centrale": 2.5,
+   "basse": 2.5,
+   "haute": 2.5,
+   "distribution": "fixe",
+   "domaine_validite": "Multiple du SMIC horaire brut de l'année (convention de FIS-006), dans [0, 10] ; pas : 0,0001 ; valeur 0 = dispositif inexistant",
+   "statut": "a_verifier",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "ipp-baremes-prelevements-sociaux",
+     "page": "table cice, ligne 01/01/2018 : plafond 2,5 Smic (dernier texte avant l'abrogation)"
+    },
+    {
+     "id": "bdf-bulletin-231-6",
+     "page": "p. 3, encadré 1, 1er paragraphe : rémunérations « inférieures à 2,5 SMIC »"
+    }
+   ],
+   "mecanismes": [
+    "FIS-006",
+    "TRA-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Convention des seuils : multiples du SMIC horaire brut de l'année, rapportés au salaire horaire brut (FIS-006, section « Convention SMIC »). Le texte retient les rémunérations « n'excédant pas » 2,5 SMIC calculé pour un an sur la durée légale augmentée des heures supplémentaires : rapport des salaires horaires, éligible si inférieur ou égal (à confirmer par le relevé humain). Dispositif abrogé en 2024 : plafond du dernier texte conservé, sans effet tant que le taux est nul.",
+   "fichier": "registre/cotisations_employeurs.yaml"
+  },
+  {
+   "id": "fiscal.allegements.cice.taux",
+   "libelle": "Taux du crédit d'impôt assis sur les salaires (CICE), en part de la rémunération brute éligible",
+   "unite": "part",
+   "centrale": 0.0,
+   "basse": 0.0,
+   "haute": 0.0,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)",
+   "statut": "a_verifier",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "ipp-baremes-prelevements-sociaux",
+     "page": "table cice, ligne 01/01/2019 : abrogation et remplacement par un allègement de cotisations (loi 2017-1837, LF 2018, art. 86)"
+    },
+    {
+     "id": "bdf-bulletin-231-6",
+     "page": "p. 3, encadré 1, 1er paragraphe : 4 % puis 6 % (2014), 7 % (2017), 6 % (2018)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-006",
+    "TRA-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Dispositif abrogé pour les rémunérations versées à partir du 1er janvier 2019 : 0 en 2024. Historique (rémunérations de l'année) : 4 % en 2013, 6 % de 2014 à 2016, 7 % en 2017, 6 % en 2018 (FIS-006, tableau du CICE). Texte légal non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15) : CGI art. 244 quater C, versions successives, à relever par un humain.",
+   "fichier": "registre/cotisations_employeurs.yaml"
+  },
+  {
+   "id": "fiscal.allegements.reduction_generale.coefficient_max.moins_seuil_effectif",
+   "libelle": "Coefficient maximal T de la réduction générale des cotisations patronales, employeurs sous le seuil d'effectif",
+   "unite": "part",
+   "centrale": 0.3194,
+   "basse": 0.3194,
+   "haute": 0.3194,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)",
+   "statut": "a_verifier",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "ipp-baremes-prelevements-sociaux",
+     "page": "table allegement_general, ligne 01/01/2024 : 31,94 % (moins de 50 salariés), CSS art. D241-7, JO du 30/12/2023"
+    }
+   ],
+   "mecanismes": [
+    "FIS-006",
+    "TRA-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Somme des taux compris dans la réduction : maladie 7 + vieillesse 8,55 + 2,02 + famille 3,45 + AT-MP mutualisé 0,46 + CSA 0,30 + retraite complémentaire 6,01 + chômage 4,05 + FNAL (0,10 ou 0,50) = 31,94 ou 32,34 %. Valeurs du 1er janvier au 30 avril 2025 inchangées. Texte légal non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15) : CSS art. L241-13 et D241-7 ; décret 2023-1329 du 29/12/2023, art. 1, à relever par un humain.",
+   "fichier": "registre/cotisations_employeurs.yaml"
+  },
+  {
+   "id": "fiscal.allegements.reduction_generale.coefficient_max.seuil_effectif_et_plus",
+   "libelle": "Coefficient maximal T de la réduction générale des cotisations patronales, employeurs au-dessus du seuil d'effectif",
+   "unite": "part",
+   "centrale": 0.3234,
+   "basse": 0.3234,
+   "haute": 0.3234,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)",
+   "statut": "a_verifier",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "ipp-baremes-prelevements-sociaux",
+     "page": "table allegement_general, ligne 01/01/2024 : 32,34 % (50 salariés et plus), CSS art. D241-7, JO du 30/12/2023"
+    },
+    {
+     "id": "dss-repss-financement-placss-2024",
+     "page": "p. 90 (PDF 92), tableau 1 : taux effectif du régime général au SMIC de 1,66 % en 2024, soit le taux AT-MP moyen (2,12 %) moins la part mutualisée comprise dans T (0,46 %)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-006",
+    "TRA-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Somme des taux compris dans la réduction : maladie 7 + vieillesse 8,55 + 2,02 + famille 3,45 + AT-MP mutualisé 0,46 + CSA 0,30 + retraite complémentaire 6,01 + chômage 4,05 + FNAL (0,10 ou 0,50) = 31,94 ou 32,34 %. Valeurs du 1er janvier au 30 avril 2025 inchangées. Texte légal non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15) : CSS art. L241-13 et D241-7 ; décret 2023-1329 du 29/12/2023, art. 1, à relever par un humain.",
+   "fichier": "registre/cotisations_employeurs.yaml"
+  },
+  {
+   "id": "fiscal.allegements.reduction_generale.coefficient_min",
+   "libelle": "Coefficient minimal de la réduction générale juste sous le point de sortie (0 : pas de plancher)",
+   "unite": "part",
+   "centrale": 0.0,
+   "basse": 0.0,
+   "haute": 0.0,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; inférieur aux coefficients maximaux",
+   "statut": "a_verifier",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "ipp-baremes-prelevements-sociaux",
+     "page": "table allegement_general, formule de 2011 à 2025 sans terme minimal"
+    },
+    {
+     "id": "plfss-2026-annexe-4",
+     "page": "p. 21 (PDF 22) : seuil minimal d'exonération fixé à 2 % à partir de 2026 seulement"
+    }
+   ],
+   "mecanismes": [
+    "FIS-006",
+    "TRA-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Aucun plancher en 2024 (valeur 0 : absence du terme dans la loi). 2 % dans la réduction unique de 2026 (hors millésime).",
+   "fichier": "registre/cotisations_employeurs.yaml"
+  },
+  {
+   "id": "fiscal.allegements.reduction_generale.exposant",
+   "libelle": "Exposant de la formule de la réduction générale (1 : dégressivité linéaire en rapport SMIC / salaire)",
+   "unite": "sans_dimension",
+   "centrale": 1.0,
+   "basse": 1.0,
+   "haute": 1.0,
+   "distribution": "fixe",
+   "domaine_validite": "Nombre strictement positif ; pas : 0,01 ; valeur légale 1 en 2012 et 2024",
+   "statut": "a_verifier",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "ipp-baremes-prelevements-sociaux",
+     "page": "table allegement_general, formule depuis le 01/01/2011 : Réduction = Salaire brut annuel × Réduction maximale / (Plafond − 1) × (Plafond × Smic annuel / Salaire brut annuel − 1)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-006",
+    "TRA-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Forme générale de FIS-006 : C(r) = Tmin + (T − Tmin) × [(ρ/r − 1)/(ρ − 1)]^exposant. L'exposant vaut 1 jusqu'en 2025 ; il vaut 1,75 dans la réduction unique de 2026 (« convexité renforcée », PLFSS 2026 annexe 4, p. 21 ; valeur à relever sur le décret) : le paramètre existe pour que le levier puisse représenter cette forme.",
+   "fichier": "registre/cotisations_employeurs.yaml"
+  },
+  {
+   "id": "fiscal.allegements.reduction_generale.seuil_smic",
+   "libelle": "Point de sortie de la réduction générale, en multiples du SMIC",
+   "unite": "sans_dimension",
+   "centrale": 1.6,
+   "basse": 1.6,
+   "haute": 1.6,
+   "distribution": "fixe",
+   "domaine_validite": "Multiple du SMIC horaire brut de l'année (convention de FIS-006), dans [0, 10] ; pas : 0,0001 ; strictement supérieur à 1",
+   "statut": "a_verifier",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "ipp-baremes-prelevements-sociaux",
+     "page": "table allegement_general, ligne 01/01/2024 : « 1,6 Smic annuels »"
+    },
+    {
+     "id": "plfss-2026-annexe-4",
+     "page": "p. 23 (PDF 24), 1re puce : réduction générale dégressive jusqu'à 1,6 SMIC, applicable depuis 2005"
+    }
+   ],
+   "mecanismes": [
+    "FIS-006",
+    "TRA-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Convention des seuils : multiples du SMIC horaire brut de l'année, rapportés au salaire horaire brut (FIS-006, section « Convention SMIC »). Le texte compare la rémunération annuelle au SMIC annuel calculé sur les heures rémunérées : le rapport est celui des salaires horaires. 3 SMIC à partir de 2026 (réduction générale dégressive unique, PLFSS 2026 annexe 4, p. 21) : hors millésime. Texte légal non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15) : CSS art. L241-13, III, à relever par un humain.",
+   "fichier": "registre/cotisations_employeurs.yaml"
+  },
+  {
+   "id": "fiscal.allegements.seuil_effectif",
+   "libelle": "Seuil d'effectif qui sépare les deux coefficients maximaux de la réduction générale et les deux taux du FNAL",
+   "unite": "entier",
+   "centrale": 50,
+   "basse": 50,
+   "haute": 50,
+   "distribution": "fixe",
+   "domaine_validite": "Entier positif (salariés)",
+   "statut": "a_verifier",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "ipp-baremes-prelevements-sociaux",
+     "page": "table allegement_general, note : « Avec la loi PACTE, le seuil est passé de 20 à 50 salariés au 1er janvier 2020 »"
+    },
+    {
+     "id": "dss-repss-financement-placss-2024",
+     "page": "p. 90 (PDF 92), tableau 1 : colonnes « < 11 », « 11 à 49 », « >= 50 salariés »"
+    }
+   ],
+   "mecanismes": [
+    "FIS-006",
+    "TRA-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Le moteur n'a pas de dimension « taille d'entreprise » : les deux barèmes sont pondérés par la part de la masse salariale des entreprises au-dessus du seuil (donnée de macro.json, FIS-006). Texte légal non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15) : loi 2019-486 (PACTE), art. 11, à relever par un humain.",
+   "fichier": "registre/cotisations_employeurs.yaml"
+  },
+  {
+   "id": "fiscal.cotisations.employeur.ags",
+   "libelle": "Cotisation patronale au régime de garantie des salaires (AGS), jusqu'à 4 plafonds",
+   "unite": "part",
+   "centrale": 0.002,
+   "basse": 0.002,
+   "haute": 0.002,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)",
+   "statut": "a_verifier",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "ipp-baremes-prelevements-sociaux",
+     "page": "table ags, ligne 01/01/2024 : 0,2 % (conseil d'administration de l'AGS du 27/11/2023)"
+    },
+    {
+     "id": "dss-repss-financement-placss-2024",
+     "page": "p. 91 (PDF 93), avant-dernière puce : taux réhaussé deux fois en 2024, 0,25 % depuis le 1er juillet 2024"
+    }
+   ],
+   "mecanismes": [
+    "FIS-006",
+    "TRA-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Valeur au 1er janvier 2024 (convention de législation au 1er janvier, celle du tableau de la REPSS) ; 0,25 % à partir du 1er juillet 2024 : non représenté. Fixé par le conseil d'administration de l'AGS, non par la loi.",
+   "fichier": "registre/cotisations_employeurs.yaml"
+  },
+  {
+   "id": "fiscal.cotisations.employeur.at_mp_taux_moyen",
+   "libelle": "Taux moyen de la cotisation accidents du travail et maladies professionnelles, ensemble des salariés",
+   "unite": "part",
+   "centrale": 0.0212,
+   "basse": 0.0212,
+   "haute": 0.0212,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; taux moyen publié, non un taux d'un employeur",
+   "statut": "a_verifier",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dss-repss-financement-placss-2024",
+     "page": "p. 91 (PDF 93), 3e puce : taux moyen AT-MP de 2,12 % au 1er janvier 2024 ; p. 93 (PDF 95) : taux moyen calculé sur l'ensemble des salariés, 2,12 % en 2024"
+    },
+    {
+     "id": "dss-chiffres-cles-2024-ed2025",
+     "page": "p. 10, tableau 4 : accidents du travail (en moyenne) 2,12 %"
+    }
+   ],
+   "mecanismes": [
+    "FIS-006",
+    "TRA-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Le taux AT-MP de chaque employeur dépend de sa sinistralité ; la loi fixe les règles et des taux nets moyens par arrêté. La part mutualisée comprise dans la réduction générale est 0,46 % en 2024 (FIS-006, coefficient T). Relevé humain : arrêté fixant les taux nets moyens 2024.",
+   "fichier": "registre/cotisations_employeurs.yaml"
+  },
+  {
+   "id": "fiscal.cotisations.employeur.chomage",
+   "libelle": "Contribution employeur d'assurance chômage (jusqu'à 4 plafonds de la sécurité sociale)",
+   "unite": "part",
+   "centrale": 0.0405,
+   "basse": 0.0405,
+   "haute": 0.0405,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)",
+   "statut": "a_verifier",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dss-repss-financement-placss-2024",
+     "page": "p. 90 (PDF 92), tableau 1, ligne « UNEDIC » : 4,05 % au plafond en 2024 ; p. 91 (PDF 93), dernière puce"
+    }
+   ],
+   "mecanismes": [
+    "FIS-006",
+    "TRA-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Abaissé à 4,00 % au 1er mai 2025 (REPSS p. 91) : hors millésime. Texte : convention d'assurance chômage et arrêté d'agrément, à relever par un humain.",
+   "fichier": "registre/cotisations_employeurs.yaml"
+  },
+  {
+   "id": "fiscal.cotisations.employeur.csa",
+   "libelle": "Contribution solidarité autonomie, part employeur (sur la totalité du salaire)",
+   "unite": "part",
+   "centrale": 0.003,
+   "basse": 0.003,
+   "haute": 0.003,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)",
+   "statut": "a_verifier",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dss-chiffres-cles-2024-ed2025",
+     "page": "p. 10, tableau 4 : CSA 0,30 % employeur"
+    },
+    {
+     "id": "dss-repss-financement-placss-2024",
+     "page": "p. 93 (PDF 95), précisions méthodologiques : contribution de solidarité pour l'autonomie (0,3 %)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-006",
+    "TRA-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Texte légal non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15) : CASF art. L14-10-4, à relever par un humain.",
+   "fichier": "registre/cotisations_employeurs.yaml"
+  },
+  {
+   "id": "fiscal.cotisations.employeur.famille",
+   "libelle": "Taux employeur de droit commun de la cotisation d'allocations familiales (sur la totalité du salaire)",
+   "unite": "part",
+   "centrale": 0.0525,
+   "basse": 0.0525,
+   "haute": 0.0525,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)",
+   "statut": "a_verifier",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dss-chiffres-cles-2024-ed2025",
+     "page": "p. 10, tableau 4 : famille 3,45 / 5,25 % ; p. 10, dernier paragraphe : taux maintenu à 5,25 % au-delà du seuil"
+    },
+    {
+     "id": "ipp-baremes-prelevements-sociaux",
+     "page": "table famille, ligne 01/01/2015 : 5,25 % et 3,45 % ; loi 2014-892 (LFRSS 2014), art. 2"
+    }
+   ],
+   "mecanismes": [
+    "FIS-006",
+    "TRA-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Taux plein ; le taux réduit (3,45 %) est porté par le bandeau famille. Texte légal non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15) : CSS art. L241-6-1 et article réglementaire du taux (D241-3-1 ou voisin), à relever par un humain.",
+   "fichier": "registre/cotisations_employeurs.yaml"
+  },
+  {
+   "id": "fiscal.cotisations.employeur.fnal.moins_seuil_effectif",
+   "libelle": "Contribution FNAL des employeurs sous le seuil d'effectif (part du salaire sous le plafond)",
+   "unite": "part",
+   "centrale": 0.001,
+   "basse": 0.001,
+   "haute": 0.001,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)",
+   "statut": "a_verifier",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "ipp-baremes-prelevements-sociaux",
+     "page": "table fnal, ligne 01/01/2020 : 0,1 % (moins de 50 salariés, sous plafond) et 0,5 % ; loi PACTE art. 11, CCH L813-5"
+    },
+    {
+     "id": "dss-repss-financement-placss-2024",
+     "page": "p. 90 (PDF 92), tableau 1 : taux effectifs par taille ; écart de 0,40 point entre moins et plus de 50 salariés au plafond (FNAL)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-006",
+    "TRA-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Seuil d'effectif : fiscal.allegements.seuil_effectif (50 en 2024). Texte légal non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15) : CCH art. L813-5 et CSS art. L834-1, à relever par un humain.",
+   "fichier": "registre/cotisations_employeurs.yaml"
+  },
+  {
+   "id": "fiscal.cotisations.employeur.fnal.seuil_effectif_et_plus",
+   "libelle": "Contribution FNAL des employeurs au-dessus du seuil d'effectif (sur la totalité du salaire)",
+   "unite": "part",
+   "centrale": 0.005,
+   "basse": 0.005,
+   "haute": 0.005,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)",
+   "statut": "a_verifier",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "ipp-baremes-prelevements-sociaux",
+     "page": "table fnal, ligne 01/01/2020 : 0,5 % sur la totalité (50 salariés et plus)"
+    },
+    {
+     "id": "dss-repss-financement-placss-2024",
+     "page": "p. 90 (PDF 92), tableau 1 (écart de 0,40 point entre les tailles)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-006",
+    "TRA-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Texte légal non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15) : CCH art. L813-5, à relever par un humain.",
+   "fichier": "registre/cotisations_employeurs.yaml"
+  },
+  {
+   "id": "fiscal.cotisations.employeur.maladie",
+   "libelle": "Taux employeur de droit commun de la cotisation d'assurance maladie (sur la totalité du salaire)",
+   "unite": "part",
+   "centrale": 0.13,
+   "basse": 0.13,
+   "haute": 0.13,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)",
+   "statut": "a_verifier",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dss-chiffres-cles-2024-ed2025",
+     "page": "p. 10, tableau 4 (législation au 1er janvier 2025, identique en 2024) : maladie 7,00 / 13,00 % côté employeur, taux réduit sous le seuil"
+    },
+    {
+     "id": "ipp-baremes-prelevements-sociaux",
+     "page": "table mmid, ligne 01/01/2019 : 13 % (7 % sous 2,5 SMIC) ; CSS art. D242-3, LFSS 2018 art. 9"
+    }
+   ],
+   "mecanismes": [
+    "FIS-006",
+    "TRA-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Taux plein ; le taux réduit (7 %) est porté par le bandeau maladie (fiscal.allegements.bandeau_maladie.*), non par ce paramètre. Texte légal non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15) : CSS art. D242-3, à relever par un humain.",
+   "fichier": "registre/cotisations_employeurs.yaml"
+  },
+  {
+   "id": "fiscal.cotisations.employeur.retraite_complementaire.tranche_1",
+   "libelle": "Cotisations patronales de retraite complémentaire obligatoire sous le plafond (non-cadres ; 2024 : Agirc-Arrco et CEG)",
+   "unite": "part",
+   "centrale": 0.0601,
+   "basse": 0.0601,
+   "haute": 0.0601,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)",
+   "statut": "a_verifier",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dss-repss-financement-placss-2024",
+     "page": "p. 90 (PDF 92), tableau 1, ligne « AGIRC-ARRCO / CEG » : 6,01 % ; p. 91 (PDF 93), 1re puce des autres cotisations : 4,72 %, 6,01 % avec la contribution d'équilibre général"
+    },
+    {
+     "id": "ipp-baremes-prelevements-sociaux",
+     "page": "tables agirc_arrco (4,72 % sous 1 PSS) et ceg (1,29 % en tranche 1), ligne 01/01/2019, ANI du 17/11/2017 art. 35 et 37"
+    }
+   ],
+   "mecanismes": [
+    "FIS-006",
+    "TRA-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Somme de deux taux d'accords nationaux interprofessionnels (4,72 + 1,29) ; ce ne sont pas des taux de la loi, mais ils sont obligatoires et entrent dans la réduction générale.",
+   "fichier": "registre/cotisations_employeurs.yaml"
+  },
+  {
+   "id": "fiscal.cotisations.employeur.retraite_complementaire.tranche_2",
+   "libelle": "Cotisations patronales de retraite complémentaire obligatoire au-dessus du plafond (non-cadres ; 2024 : Agirc-Arrco et CEG, de 1 à 8 plafonds)",
+   "unite": "part",
+   "centrale": 0.1457,
+   "basse": 0.1457,
+   "haute": 0.1457,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)",
+   "statut": "a_verifier",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "ipp-baremes-prelevements-sociaux",
+     "page": "tables agirc_arrco (12,95 % entre 1 et 8 PSS) et ceg (1,62 % en tranche 2), ligne 01/01/2019, ANI du 17/11/2017 art. 35 et 37"
+    }
+   ],
+   "mecanismes": [
+    "FIS-006",
+    "TRA-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Somme 12,95 + 1,62. La CET (0,21 % employeur sur la totalité, pour les salaires au-dessus du plafond) est omise (FIS-006, Limites).",
+   "fichier": "registre/cotisations_employeurs.yaml"
+  },
+  {
+   "id": "fiscal.cotisations.employeur.vieillesse_deplafonnee",
+   "libelle": "Taux employeur de la cotisation d'assurance vieillesse déplafonnée (sur la totalité du salaire)",
+   "unite": "part",
+   "centrale": 0.0202,
+   "basse": 0.0202,
+   "haute": 0.0202,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)",
+   "statut": "a_verifier",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dss-chiffres-cles-2024-ed2025",
+     "page": "p. 10, tableau 4 : déplafonnées 2,02 % employeur ; p. 11, dernier paragraphe : passage de 1,90 % à 2,02 % au 1er janvier 2024"
+    },
+    {
+     "id": "dss-repss-financement-placss-2024",
+     "page": "p. 91 (PDF 93), 2e puce : hausse de 0,12 point du taux déplafonné au 1er janvier 2024 (« swap » avec l'AT-MP)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-006",
+    "TRA-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Texte légal non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15) : CSS art. D242-4 et décret 2023-1329, art. 1, à relever par un humain.",
+   "fichier": "registre/cotisations_employeurs.yaml"
+  },
+  {
+   "id": "fiscal.cotisations.employeur.vieillesse_plafonnee",
+   "libelle": "Taux employeur de la cotisation d'assurance vieillesse plafonnée (part du salaire sous le plafond de la sécurité sociale)",
+   "unite": "part",
+   "centrale": 0.0855,
+   "basse": 0.0855,
+   "haute": 0.0855,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)",
+   "statut": "a_verifier",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dss-chiffres-cles-2024-ed2025",
+     "page": "p. 10, tableau 4 : vieillesse sous plafond 8,55 % employeur"
+    },
+    {
+     "id": "ipp-baremes-prelevements-sociaux",
+     "page": "table cnav, ligne 01/01/2024 : 8,55 % sous plafond, décret 2023-1329 art. 1"
+    }
+   ],
+   "mecanismes": [
+    "FIS-006",
+    "TRA-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Texte légal non ouvert (Légifrance refuse les agents : HTTP 403 le 2026-12-15) : CSS art. D242-4, à relever par un humain.",
+   "fichier": "registre/cotisations_employeurs.yaml"
+  },
+  {
+   "id": "fiscal.cotisations.plafond_securite_sociale.en_smic",
+   "libelle": "Plafond de la sécurité sociale exprimé en multiples du SMIC (borne des cotisations plafonnées)",
+   "unite": "sans_dimension",
+   "centrale": 2.1869,
+   "basse": 2.1869,
+   "haute": 2.1869,
+   "distribution": "fixe",
+   "domaine_validite": "Multiple du SMIC horaire brut de l'année (convention de FIS-006), strictement supérieur à 1 ; pas : 0,0001",
+   "statut": "a_verifier",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "ipp-baremes-prelevements-sociaux",
+     "page": "table « Plafond de la Sécurité sociale » (prelevements_sociaux.pss), ligne 01/01/2024 : 3 864 € par mois, arrêté du 19/12/2023 (JO du 29/12/2023)"
+    },
+    {
+     "id": "insee-smic-1375188",
+     "page": "tableau « Smic », ligne 2024 : 11,65 €/h, 1 766,92 € par mois au 01/01/2024"
+    },
+    {
+     "id": "dss-repss-financement-placss-2024",
+     "page": "p. 90 (PDF 92), finalité de l'indicateur 2.8 : plafond de 3 925 € par mois en 2025, « soit 2,2 Smic brut » (ordre de grandeur)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-006",
+    "TRA-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Proposé par eco-fiscalite (tâche J1-C1-FIS6, 2026-12-15), fiche FIS-006, pour TRA-001. Valeur dérivée de deux montants légaux, sans autre hypothèse : plafond mensuel 3 864 € / SMIC mensuel à temps plein du 1er janvier 2024 (11,65 € × 151,67 h = 1 766,92 €) = 2,18686, arrondi à 2,1869. Exprimée en multiples du SMIC parce que le moteur n'a pas de quantum pour des euros non entiers (ADR 0003-A1 : le SMIC horaire 11,65 € serait refusé) et que la convention de FIS-006 place tous les seuils en SMIC. Le moteur garde ce multiple constant (le plafond suit le salaire moyen, le SMIC aussi tant que D1 n'est pas codé ; FIS-006, Limites). Le SMIC passe à 11,88 € au 1er novembre 2024 : non représenté. Textes : arrêté du 19 décembre 2023 (plafond) et décret de revalorisation du SMIC publié au JO du 21/12/2023, à relever par un humain.",
+   "fichier": "registre/cotisations_employeurs.yaml"
+  },
+  {
+   "id": "fiscal.csg.pensions.exoneration.majoration_demi_part",
+   "libelle": "Majoration du seuil d'exonération de CSG sur les pensions par demi-part supplémentaire (métropole)",
+   "unite": "euros",
+   "centrale": 3484,
+   "basse": 3484,
+   "haute": 3484,
+   "distribution": "fixe",
+   "domaine_validite": "Euros entiers ≥ 0 ; pas : euro ; un quart de part compte pour la moitié (ADR 0003-A1)",
+   "statut": "a_verifier",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "service-public-f2971-csg-crds",
+     "page": "tableau des seuils de RFR 2024 : 2 parts, exonération jusqu'à 20 016 € ; (20 016 − 13 048) / 2 = 3 484 € par demi-part"
+    }
+   ],
+   "mecanismes": [
+    "FIS-002"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Valeur déduite de deux lignes du tableau ; la règle « un quart de part = moitié de la majoration » est à vérifier sur le CSS. Texte légal non ouvert (Légifrance refuse les agents) : CSS art. L136-8, III (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main. Reste a_verifier (econometre, J1-C1-R3) : la source est vérifiée, mais la valeur lue est le seuil de RFR 2024 applicable aux taux de 2026 ; avec millesime 2024 lu comme année d'application de la législation de départ (comme les taux de CSG du même fichier), le seuil applicable en 2024 (RFR 2022) diffère et reste à relever (réserve de millésime de verificateur-sources, J1-VS4). eco-fiscalite tranche la lecture du millésime.",
+   "fichier": "registre/fiscalite_csg.yaml"
+  },
+  {
+   "id": "fiscal.csg.pensions.exoneration.seuil_rfr_une_part",
+   "libelle": "Seuil de revenu fiscal de référence d'exonération de CSG sur les pensions, pour 1 part (métropole)",
+   "unite": "euros",
+   "centrale": 13048,
+   "basse": 13048,
+   "haute": 13048,
+   "distribution": "fixe",
+   "domaine_validite": "Euros entiers ≥ 0 ; pas : euro (ADR 0003-A1)",
+   "statut": "a_verifier",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "service-public-f2971-csg-crds",
+     "page": "tableau des seuils de RFR 2024 (taux de 2026), pensions, 1 part : exonération jusqu'à 13 048 €"
+    }
+   ],
+   "mecanismes": [
+    "FIS-002"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Seuil appliqué au RFR de l'année N (ici 2024) pour les pensions versées en N + 2 ; il est apparié au RFR 2024 de la population. Métropole seulement (les seuils outre-mer diffèrent : simplification de FIS-002). Texte légal non ouvert (Légifrance refuse les agents) : CSS art. L136-8, III (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main. Reste a_verifier (econometre, J1-C1-R3) : la source est vérifiée, mais la valeur lue est le seuil de RFR 2024 applicable aux taux de 2026 ; avec millesime 2024 lu comme année d'application de la législation de départ (comme les taux de CSG du même fichier), le seuil applicable en 2024 (RFR 2022) diffère et reste à relever (réserve de millésime de verificateur-sources, J1-VS4). eco-fiscalite tranche la lecture du millésime.",
+   "fichier": "registre/fiscalite_csg.yaml"
+  },
+  {
+   "id": "fiscal.csg.taux.activite",
+   "libelle": "Taux de la CSG sur les revenus d'activité",
+   "unite": "part",
+   "centrale": 0.092,
+   "basse": 0.092,
+   "haute": 0.092,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; contraintes de FIS-002 (section Domaine de validité)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "service-public-f2971-csg-crds",
+     "page": "tableau « Salaires » (9,2 %, dont 6,8 % déductible)"
+    },
+    {
+     "id": "dss-repss-financement-placss-2024",
+     "page": "p. 24 (PDF 26) : taux de 9,2 % sur les revenus d'activité en 2024"
+    }
+   ],
+   "mecanismes": [
+    "FIS-002"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Texte légal non ouvert (Légifrance refuse les agents) : CSS art. L136-8, I, 1° (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
+   "fichier": "registre/fiscalite_csg.yaml"
+  },
+  {
+   "id": "fiscal.csg.taux.patrimoine_placements",
+   "libelle": "Taux de la CSG sur les revenus du patrimoine et les produits de placement",
+   "unite": "part",
+   "centrale": 0.092,
+   "basse": 0.092,
+   "haute": 0.092,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dss-repss-financement-placss-2024",
+     "page": "p. 29 (PDF 31) : depuis 2018, CRDS 0,5 %, CSG 9,2 % et prélèvement de solidarité 7,5 % sur les revenus du capital"
+    }
+   ],
+   "mecanismes": [
+    "FIS-002"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Millésime 2024 : 9,2 %. Variante 2026 : 10,6 % pour la plupart des revenus (LFSS pour 2026, art. 12 ; lfss-2026-art-12, non ouverte). Texte légal non ouvert (Légifrance refuse les agents) : CSS art. L136-8, I, 2° (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
+   "fichier": "registre/fiscalite_csg.yaml"
+  },
+  {
+   "id": "fiscal.csg.taux.remplacement.chomage",
+   "libelle": "Taux normal de la CSG sur les allocations chômage et les indemnités journalières",
+   "unite": "part",
+   "centrale": 0.062,
+   "basse": 0.062,
+   "haute": 0.062,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "service-public-f2971-csg-crds",
+     "page": "tableaux « Allocations chômage » (taux normal 6,2 %) et « Indemnités journalières » (6,2 %)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-002"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Au J1, les allocations chômage ne sont pas une colonne de la population (déclarées avec les salaires) : ce taux ne sert qu'à l'affichage et au déplacement uniforme du levier « remplacement ». Texte légal non ouvert (Légifrance refuse les agents) : CSS art. L136-8, II (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
+   "fichier": "registre/fiscalite_csg.yaml"
+  },
+  {
+   "id": "fiscal.csg.taux.remplacement.pension_median",
+   "libelle": "Taux médian de la CSG sur les pensions de retraite et d'invalidité",
+   "unite": "part",
+   "centrale": 0.066,
+   "basse": 0.066,
+   "haute": 0.066,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; pension_reduit ≤ pension_median ≤ pension_normal",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "service-public-f2971-csg-crds",
+     "page": "tableau des pensions, taux médian (6,6 %, dont 4,2 % déductible)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-002"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Texte légal non ouvert (Légifrance refuse les agents) : CSS art. L136-8, II et III (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
+   "fichier": "registre/fiscalite_csg.yaml"
+  },
+  {
+   "id": "fiscal.csg.taux.remplacement.pension_normal",
+   "libelle": "Taux normal de la CSG sur les pensions de retraite et d'invalidité",
+   "unite": "part",
+   "centrale": 0.083,
+   "basse": 0.083,
+   "haute": 0.083,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; pension_reduit ≤ pension_median ≤ pension_normal",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "service-public-f2971-csg-crds",
+     "page": "tableau des pensions, taux normal (8,3 %, dont 5,9 % déductible)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-002"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Texte légal non ouvert (Légifrance refuse les agents) : CSS art. L136-8, II et III (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
+   "fichier": "registre/fiscalite_csg.yaml"
+  },
+  {
+   "id": "fiscal.csg.taux.remplacement.pension_reduit",
+   "libelle": "Taux réduit de la CSG sur les pensions de retraite et d'invalidité",
+   "unite": "part",
+   "centrale": 0.038,
+   "basse": 0.038,
+   "haute": 0.038,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; pension_reduit ≤ pension_median ≤ pension_normal",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "service-public-f2971-csg-crds",
+     "page": "tableau des pensions, taux réduit (3,8 %, entièrement déductible)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-002"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-002. Texte légal non ouvert (Légifrance refuse les agents) : CSS art. L136-8, III (css-art-l136-8), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
+   "fichier": "registre/fiscalite_csg.yaml"
+  },
+  {
+   "id": "fiscal.energie.carbone.incidence.part_menages",
+   "libelle": "Part des émissions taxées à la composante carbone qui proviennent des ménages (logement et carburants)",
+   "unite": "part",
+   "centrale": 0.66,
+   "basse": 0.6,
+   "haute": 0.69,
+   "distribution": "fixe",
+   "domaine_validite": "Part dans [0, 1] ; structure de 2018 appliquée à la base ; hors domaine si les exonérations des entreprises changent",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "cgdd-thema-tarification-carbone-2020",
+     "page": "p. 5, tableau 1 (ménages 38,5 % des émissions) ; p. 3 (200 Mt = 63 % des émissions ; composante carbone sur 58 % des émissions) ; p. 4 (25 €/tCO2 de composante carbone en moyenne)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-005"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-005. Part de comptes (reglages), distribution fixe. Déduite : émissions totales 200 / 0,63 ≈ 317 Mt ; ménages 0,385 × 317 ≈ 122 Mt ; centrale = 122 / (0,58 × 317 ≈ 184 Mt) ≈ 0,66 ; haute = 122 / 178 Mt (assiette au taux plein, 25 × 317 / 44,6) ≈ 0,69 ; basse 0,60 : hypothèse (une partie des émissions des ménages hors composante carbone, et hausse de la part des entreprises depuis la fin du gazole non routier). Données 2018, métropole. Statut hypothese_de_jeu le 2026-12-15 (econometre, J1-C1-R3) : centrale et borne haute dérivées, par le calcul écrit ci-dessus, de valeurs lues p. 3 à 5 de la source vérifiée ; borne basse 0,60 de jeu. Ce sont des parts d'émissions de 2018, pas de recettes.",
+   "fichier": "registre/fiscalite_energie.yaml"
+  },
+  {
+   "id": "fiscal.energie.carbone.taux",
+   "libelle": "Composante carbone des accises sur les énergies fossiles (niveau implicite des tarifs en vigueur)",
+   "unite": "euros_par_tonne_co2",
+   "centrale": 44.6,
+   "basse": 44.6,
+   "haute": 44.6,
+   "distribution": "fixe",
+   "domaine_validite": "Euros par tonne de CO2, ≥ 0 ; pas légal : 0,01 €/tCO2 (ADR 0003-A6, point 3) ; bornes du levier [0 ; 100] (FIS-005)",
+   "statut": "source",
+   "nature": "legal",
+   "indexation": "aucune",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "mte-guide-fiscalite-energies-2024",
+     "page": "p. 7 : composante carbone informelle de 44,6 €/tCO2 en 2018, tarifs gelés depuis"
+    },
+    {
+     "id": "mte-guide-fiscalite-energies-2026",
+     "page": "p. 8-9 : même historique et gel"
+    },
+    {
+     "id": "i4ce-point-climat-56-2018",
+     "page": "p. 1 : 44,6 EUR/tCO2 en 2018"
+    }
+   ],
+   "mecanismes": [
+    "FIS-005"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Depuis la recodification (CIBS, 2022), la composante carbone n'est plus écrite dans la loi : 44,6 €/tCO2 est le niveau implicite des tarifs gelés depuis 2018. Le levier ajoute (c − 44,6) × facteur d'émission au tarif de chaque énergie fossile. Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), en commentaire jusqu'à la PR de C1-4. Statut source le 2026-12-16 (econometre, J1-C1-P5) : la valeur est lue aux pages citées des trois sources, vérifiées par verificateur-sources le 2026-12-15 (J1-VS4), qui recommande de citer le guide de 2026 (p. 8-9) plutôt que la copie tierce du guide de 2024.",
+   "fichier": "registre/fiscalite_energie.yaml"
+  },
+  {
    "id": "fiscal.ir.abattement_age.montant_1",
    "libelle": "Abattement des personnes âgées, montant plein par personne éligible",
    "unite": "euros",
@@ -1118,6 +2497,216 @@
    "fichier": "registre/fiscalite_ir.yaml"
   },
   {
+   "id": "fiscal.is.taux.normal",
+   "libelle": "Taux normal de l'impôt sur les sociétés",
+   "unite": "part",
+   "centrale": 0.25,
+   "basse": 0.25,
+   "haute": 0.25,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; taux_reduit_pme ≤ taux_normal ; domaine de l'effet mécanique [0,15 ; 0,3333] (FIS-004)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dgfip-statistiques-39-is-2024",
+     "page": "p. 2 : « Depuis 2022, le taux normal d'IS est de 25 % »"
+    }
+   ],
+   "mecanismes": [
+    "FIS-004"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-004. Texte légal non ouvert (Légifrance refuse les agents) : CGI art. 219, I (cgi-art-219), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Source statistique de la DGFiP ; le texte légal (cgi-art-219) reste à relever par un humain et sera ajouté aux sources dès sa vérification.",
+   "fichier": "registre/fiscalite_is.yaml"
+  },
+  {
+   "id": "fiscal.is.taux.reduit_pme",
+   "libelle": "Taux réduit de l'impôt sur les sociétés des PME",
+   "unite": "part",
+   "centrale": 0.15,
+   "basse": 0.15,
+   "haute": 0.15,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; taux_reduit_pme ≤ taux_normal",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dgfip-statistiques-39-is-2024",
+     "page": "p. 2 : taux réduit de 15 % jusqu'à 42 500 € de bénéfice (CA < 10 M€, capital détenu à 75 % au moins par des personnes physiques)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-004"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-004. Pas un levier au J1 : sert à la contrainte d'ordre et au calcul de la base. Texte légal non ouvert (Légifrance refuse les agents) : CGI art. 219, I-b (cgi-art-219), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Source statistique de la DGFiP ; le texte légal (cgi-art-219) reste à relever par un humain et sera ajouté aux sources dès sa vérification.",
+   "fichier": "registre/fiscalite_is.yaml"
+  },
+  {
+   "id": "fiscal.is.taux_reduit_pme.plafond_benefice",
+   "libelle": "Plafond de bénéfice imposé au taux réduit de l'IS des PME",
+   "unite": "euros",
+   "centrale": 42500,
+   "basse": 42500,
+   "haute": 42500,
+   "distribution": "fixe",
+   "domaine_validite": "Euros entiers ≥ 0 ; pas : euro (ADR 0003-A1)",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dgfip-statistiques-39-is-2024",
+     "page": "p. 2 : fraction des bénéfices jusqu'à 42 500 €"
+    }
+   ],
+   "mecanismes": [
+    "FIS-004"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-004. Pas un levier au J1 : la base au taux réduit (macro.json) est celle de ce plafond ; le modifier demanderait la distribution des bénéfices par entreprise, absente au J1. Texte légal non ouvert (Légifrance refuse les agents) : CGI art. 219, I-b (cgi-art-219), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Source statistique de la DGFiP ; le texte légal (cgi-art-219) reste à relever par un humain et sera ajouté aux sources dès sa vérification.",
+   "fichier": "registre/fiscalite_is.yaml"
+  },
+  {
+   "id": "fiscal.tva.incidence.part_apu",
+   "libelle": "Part de la TVA nette payée par les administrations publiques sur leurs achats",
+   "unite": "part",
+   "centrale": 0.14,
+   "basse": 0.13,
+   "haute": 0.15,
+   "distribution": "fixe",
+   "domaine_validite": "Part dans [0, 1] ; part_menages + part_apu ≤ 1",
+   "statut": "source",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "igf-2025-e-067-03-tva",
+     "page": "p. 7 (PDF 11), graphique 7 : administrations publiques 30,0 Md€ sur 212,3 Md€ (14 %)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-003"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-003. Sert à FIN-001 : la TVA payée par les administrations sur leurs propres achats est un flux interne aux comptes publics. Fourchette ± 1 point : hypothèse (une seule année, 2022), à resserrer par econometre avec le Trésor-Éco n° 371. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Ventilation de 2022, tous taux confondus ; la part propre au taux normal reste à relever dans le Trésor-Éco n° 371.",
+   "fichier": "registre/fiscalite_tva.yaml"
+  },
+  {
+   "id": "fiscal.tva.incidence.part_menages",
+   "libelle": "Part de la TVA nette supportée par les ménages (consommation finale et investissement)",
+   "unite": "part",
+   "centrale": 0.65,
+   "basse": 0.56,
+   "haute": 0.65,
+   "distribution": "fixe",
+   "domaine_validite": "Part dans [0, 1] ; part_menages + part_apu ≤ 1 ; valeur de 2022 appliquée à la base ; hors domaine si la structure de la demande change fortement",
+   "statut": "source",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "igf-2025-e-067-03-tva",
+     "page": "p. 7 (PDF 11), graphique 7 : ménages 138,1 Md€ sur 212,3 Md€ de TVA nette théorique 2022 (65 %), dont consommation finale 119,2 Md€ (56 %)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-003"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-003. Part de comptes (reglages, A4b point 14), distribution fixe : la fourchette documente l'incertitude, elle n'est pas tirée. Centrale = ménages au sens large (65 %) ; basse = consommation finale seule (56 %), si l'on retient que l'investissement des ménages (logement neuf) n'est pas une charge de consommation ; haute = centrale (la source ne permet pas d'aller au-delà). Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Ventilation de 2022 (TVA nette théorique de 212,3 Md€), reprise par l'IGF du Trésor-Éco n° 371.",
+   "fichier": "registre/fiscalite_tva.yaml"
+  },
+  {
+   "id": "fiscal.tva.taux.intermediaire",
+   "libelle": "Taux intermédiaire de la TVA",
+   "unite": "part",
+   "centrale": 0.1,
+   "basse": 0.1,
+   "haute": 0.1,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; taux_reduit ≤ taux_intermediaire ≤ taux_normal",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dgfip-statistiques-37-tva-2024",
+     "page": "p. 3, tableau 3 (taux intermédiaire 10 %)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-003"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-003. Pas un levier au J1 : sert à la contrainte d'ordre des taux. Texte légal non ouvert (Légifrance refuse les agents) : CGI art. 279 (cgi-art-278), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
+   "fichier": "registre/fiscalite_tva.yaml"
+  },
+  {
+   "id": "fiscal.tva.taux.normal",
+   "libelle": "Taux normal de la TVA (métropole et Corse)",
+   "unite": "part",
+   "centrale": 0.2,
+   "basse": 0.2,
+   "haute": 0.2,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; borne légale basse 0,15 (directive 2006/112/CE, art. 97) ; taux_normal ≥ taux_intermediaire",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dgfip-statistiques-37-tva-2024",
+     "page": "p. 3, tableau 3 (taux normal 20 %)"
+    },
+    {
+     "id": "bofip-boi-tva-liq-20",
+     "page": "§ 1 de BOI-TVA-LIQ-20-20140919 (version publiée le 19/09/2014, toujours servie en 2024) : 20 % en France métropolitaine et en Corse (CGI, art. 278)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-003"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-003. Texte légal non ouvert (Légifrance refuse les agents) : CGI art. 278 (cgi-art-278), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Le texte légal (cgi-art-278) reste à relever par un humain et sera ajouté aux sources dès sa vérification.",
+   "fichier": "registre/fiscalite_tva.yaml"
+  },
+  {
+   "id": "fiscal.tva.taux.reduit",
+   "libelle": "Taux réduit de la TVA",
+   "unite": "part",
+   "centrale": 0.055,
+   "basse": 0.055,
+   "haute": 0.055,
+   "distribution": "fixe",
+   "domaine_validite": "Taux dans [0, 1] ; pas : multiple de 0,0001 (un centième de point, ADR 0003-A1) ; taux_reduit ≤ taux_intermediaire ≤ taux_normal",
+   "statut": "source",
+   "nature": "legal",
+   "millesime": 2024,
+   "sources": [
+    {
+     "id": "dgfip-statistiques-37-tva-2024",
+     "page": "p. 3, tableau 3 (taux réduit 5,5 %)"
+    }
+   ],
+   "mecanismes": [
+    "FIS-003"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Proposé par eco-fiscalite (tâche J1-C2a, 2026-12-14), fiche FIS-003. Pas un levier au J1 : sert à la contrainte d'ordre des taux. Texte légal non ouvert (Légifrance refuse les agents) : CGI art. 278-0 bis (cgi-art-278), à relever par un humain ; la valeur est lue ici sur une source administrative de seconde main. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
+   "fichier": "registre/fiscalite_tva.yaml"
+  },
+  {
    "id": "ia.ptf.gain_10ans",
    "libelle": "Gain de productivité globale des facteurs dû à l'IA sur 10 ans",
    "unite": "part",
@@ -1137,6 +2726,1058 @@
    "note": "Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.",
    "nature": "monde",
    "fichier": "registre/elasticites_initiales.yaml"
+  },
+  {
+   "id": "jeu.arbres.delai_preparation_intermediaire_mois",
+   "libelle": "Délai de préparation d'un nœud intermédiaire, du déblocage au nœud prêt",
+   "unite": "mois",
+   "centrale": 6,
+   "basse": 6,
+   "haute": 6,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ; racine < intermédiaire < profond ; commun à tous les arbres",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §7 et §9.",
+   "fichier": "jeu/arbres.yaml"
+  },
+  {
+   "id": "jeu.arbres.delai_preparation_profond_mois",
+   "libelle": "Délai de préparation d'un nœud profond, du déblocage au nœud prêt",
+   "unite": "mois",
+   "centrale": 9,
+   "basse": 9,
+   "haute": 9,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ; racine < intermédiaire < profond ; commun à tous les arbres",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §9.",
+   "fichier": "jeu/arbres.yaml"
+  },
+  {
+   "id": "jeu.arbres.delai_preparation_racine_mois",
+   "libelle": "Délai de préparation d'un nœud racine, du déblocage au nœud prêt",
+   "unite": "mois",
+   "centrale": 3,
+   "basse": 3,
+   "haute": 3,
+   "distribution": "fixe",
+   "domaine_validite": "Entier > 0 ; racine < intermédiaire < profond ; commun à tous les arbres",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §7 et §8. Le nœud occupe jeu.capacite_administrative.occupation_noeud_preparation pendant ce délai.",
+   "fichier": "jeu/arbres.yaml"
+  },
+  {
+   "id": "jeu.calendrier.decret_point_indice_mois",
+   "libelle": "Mois civil de la carte de décret annuelle « point d'indice de la fonction publique » (D2), effet au 1er janvier suivant",
+   "unite": "entier",
+   "centrale": 11,
+   "basse": 11,
+   "haute": 11,
+   "distribution": "fixe",
+   "domaine_validite": "Entier de 1 à 12",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "Décret de novembre du tutoriel (T6.2), choix J1-B2 accepté par directeur-jeu (annexe §8). Repli si la fiche de D2 (rémunération par agent, nouvelle) n'est pas validée : D4 (règles de crédit immobilier) au même mois. Infobulle « Simplification de jeu » : « Dans la réalité, il est revalorisé le plus souvent en juillet, après une négociation salariale. »",
+   "fichier": "jeu/calendrier.yaml"
+  },
+  {
+   "id": "jeu.calendrier.decret_smic_mois",
+   "libelle": "Mois civil de la carte de décret annuelle « revalorisation du SMIC » (D1), effet au 1er janvier suivant",
+   "unite": "entier",
+   "centrale": 12,
+   "basse": 12,
+   "haute": 12,
+   "distribution": "fixe",
+   "domaine_validite": "Entier de 1 à 12",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §10.2 (D1 en décembre).",
+   "fichier": "jeu/calendrier.yaml"
+  },
+  {
+   "id": "jeu.calendrier.demo_indice_fin",
+   "libelle": "Indice du moteur où s'arrête la démo publique (ouverture du bilan d'étape, après le mois de jeu 12)",
+   "unite": "entier",
+   "centrale": 12,
+   "basse": 12,
+   "haute": 12,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ; égal à l'indice d'ouverture du bilan d'étape (design §11.1 et §12.1) ; strictement inférieur à la durée de la partie interne et des robots (36), qui ne lisent pas ce paramètre",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "ADR 0006, point 1 (la démo couvre le tutoriel et la première année, et s'arrête au mois 12). Lu par l'interface de la démo pour ne proposer que « Terminer » au bilan et ouvrir l'écran de fin ; le moteur continue de simuler 36 mois pour les robots et la partie interne. Un nœud n'est jouable dans la démo que s'il peut être prêt avant cet indice (params/jeu/perimetre/demo.yaml ; annexe j1-perimetre-demo §5.2).",
+   "fichier": "jeu/calendrier.yaml"
+  },
+  {
+   "id": "jeu.calendrier.depart_annee",
+   "libelle": "Année civile du mois de jeu 1 (départ de la partie, lendemain de la présidentielle fictive)",
+   "unite": "entier",
+   "centrale": 2027,
+   "basse": 2027,
+   "haute": 2027,
+   "distribution": "fixe",
+   "domaine_validite": "Entier de 2000 à 2100 (contrôle du moteur, A4a point 1)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "Scénario du J1 (design.md §11.1, ADR 0004, Calendrier). Ne prétend pas décrire un calendrier réel : la présidentielle de départ est fictive.",
+   "fichier": "jeu/calendrier.yaml"
+  },
+  {
+   "id": "jeu.calendrier.depart_mois",
+   "libelle": "Mois civil du mois de jeu 1 (1 = janvier ; 6 = juin)",
+   "unite": "entier",
+   "centrale": 6,
+   "basse": 6,
+   "haute": 6,
+   "distribution": "fixe",
+   "domaine_validite": "Entier de 1 à 12 (contrôle du moteur, A4a point 1)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "Juin 2027 : mois 1 ; juillet 2027 (mois 2) est la première session extraordinaire ; le bilan d'étape s'ouvre à l'indice 12 (début de juin 2028) ; la partie du J1 s'arrête à l'indice 36.",
+   "fichier": "jeu/calendrier.yaml"
+  },
+  {
+   "id": "jeu.calendrier.indice_bilan",
+   "libelle": "Indice du moteur où s'ouvre le bilan d'étape (début du mois de jeu 13, après la première année)",
+   "unite": "entier",
+   "centrale": 12,
+   "basse": 12,
+   "haute": 12,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ; 0 < indice_bilan ≤ jeu.calendrier.indice_fin (contrôle du moteur, ADR 0003-A4b, point 5)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "Inscrit par econometre (tâche J1-C1-P5, 2026-12-16), valeur de la table de JEU-001 (A4b) ; règle du calendrier, comme les autres entrées de ce fichier. Remplace la constante INDICE_BILAN de f27-core (docs/DATA_CONTRACTS.md, « Ajouts d'A4b »). design.md §11.1 et §12.1 ; égal à jeu.calendrier.demo_indice_fin.",
+   "fichier": "jeu/calendrier.yaml"
+  },
+  {
+   "id": "jeu.calendrier.indice_fin",
+   "libelle": "Indice du moteur où s'arrête la partie interne et celle des robots (après le mois de jeu 36)",
+   "unite": "entier",
+   "centrale": 36,
+   "basse": 36,
+   "haute": 36,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ jeu.calendrier.indice_bilan (contrôle du moteur, ADR 0003-A4b, point 5)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "Inscrit par econometre (tâche J1-C1-P5, 2026-12-16), valeur de la table de JEU-001 (A4b) ; règle du calendrier, comme les autres entrées de ce fichier. Remplace la constante INDICE_FIN de f27-core (docs/DATA_CONTRACTS.md, « Ajouts d'A4b »). Durée de la partie du J1 (design.md §11.1).",
+   "fichier": "jeu/calendrier.yaml"
+  },
+  {
+   "id": "jeu.calendrier.mois_session_extraordinaire",
+   "libelle": "Mois civil où le joueur peut ouvrir une session extraordinaire (une place à l'ordre du jour)",
+   "unite": "entier",
+   "centrale": 7,
+   "basse": 7,
+   "haute": 7,
+   "distribution": "fixe",
+   "domaine_validite": "Entier de 1 à 12, hors des mois de la session ordinaire",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.3. Simplification du J1 : l'article 29 de la Constitution permet une session extraordinaire à d'autres dates ; le jeu ne l'ouvre qu'en juillet. Conséquence : aucun texte en séance en août et en septembre ; un texte en cours reprend à la session suivante (annexe §3.3). Infobulle « Simplification de jeu » : « Dans la réalité, elle peut être convoquée à d'autres dates ; le jeu l'ouvre en juillet. »",
+   "fichier": "jeu/calendrier.yaml"
+  },
+  {
+   "id": "jeu.calendrier.texte_budgetaire_mois_depot",
+   "libelle": "Mois civil du dépôt du texte budgétaire annuel (seul mois où il peut être déposé)",
+   "unite": "entier",
+   "centrale": 10,
+   "basse": 10,
+   "haute": 10,
+   "distribution": "fixe",
+   "domaine_validite": "Entier de 1 à 12, strictement avant jeu.calendrier.texte_budgetaire_mois_vote",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §4 (dépôt en octobre ; septembre sert au cadrage). Règle de jeu, pas de droit (institutions-fr, ligne 3a) : la LOLF fixe un dépôt au plus tard le premier mardi d'octobre. Infobulle « Simplification de jeu » : « Dans la réalité, le budget est déposé au plus tard le premier mardi d'octobre, souvent fin septembre. »",
+   "fichier": "jeu/calendrier.yaml"
+  },
+  {
+   "id": "jeu.calendrier.texte_budgetaire_mois_vote",
+   "libelle": "Mois civil du vote (ou du 49.3) du texte budgétaire annuel ; entrée en vigueur au 1er janvier suivant",
+   "unite": "entier",
+   "centrale": 12,
+   "basse": 12,
+   "haute": 12,
+   "distribution": "fixe",
+   "domaine_validite": "Entier de 1 à 12",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §4 (examen en novembre, vote ou 49.3 en décembre, entrée en vigueur au 1er janvier). Sans texte adopté en décembre : loi spéciale sur le budget de l'État au 1er janvier (annexe §6). Infobulles « Simplification de jeu » : « Les lectures successives des deux assemblées sont résumées en un seul vote. » et « Budget de l'État et budget de la Sécurité sociale sont deux textes ; le jeu les réunit. »",
+   "fichier": "jeu/calendrier.yaml"
+  },
+  {
+   "id": "jeu.capacite_administrative.delai_gain_c3_mois",
+   "libelle": "Délai entre le déblocage de C3 et l'arrivée de sa capacité",
+   "unite": "mois",
+   "centrale": 12,
+   "basse": 12,
+   "haute": 12,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ délai de préparation d'un nœud racine",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §8 (C3 : capacité 12 mois après le déblocage, payée une fois).",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capacite_administrative.delai_gain_c4_mois",
+   "libelle": "Délai entre le déblocage de C4 et l'arrivée de sa capacité",
+   "unite": "mois",
+   "centrale": 6,
+   "basse": 6,
+   "haute": 6,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ délai de préparation d'un nœud racine ; inférieur à jeu.capacite_administrative.delai_gain_c3_mois",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §8 (C4 : 6 mois, mais dépense récurrente).",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capacite_administrative.depart",
+   "libelle": "Capacité administrative au lancement (points de dispositifs nouveaux que l'État peut mettre en place en même temps)",
+   "unite": "capacite_administrative",
+   "centrale": 6,
+   "basse": 6,
+   "haute": 6,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ jeu.capacite_administrative.occupation_circuit_nouveau",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.2 (10). Essai 2 de J1-B2 : 6, orientation 4 du directeur de jeu (annexe §9.3). Avec 10, la jauge restait presque vide pendant la première année. Avec 6, un joueur engagé dans une voie, quelle qu'elle soit, rencontre une file d'attente pendant la deuxième année. La capacité ne se consomme pas : elle s'occupe et se libère. game-designer-equilibrage l'ajustera ; l'écart publié du design §9.4 (8 points de mise en œuvre contre 4) pèse davantage avec 6, et R1 et R2 par voie diront s'il faut changer l'échelle commune (0, 2, 4), jamais un nœud.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capacite_administrative.duree_mise_en_oeuvre_intermediaire_mois",
+   "libelle": "Durée d'occupation de la capacité par un instrument d'un nœud intermédiaire pendant sa mise en œuvre",
+   "unite": "mois",
+   "centrale": 6,
+   "basse": 6,
+   "haute": 6,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ; racine < intermédiaire < profond",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.2.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capacite_administrative.duree_mise_en_oeuvre_profond_mois",
+   "libelle": "Durée d'occupation de la capacité par un instrument d'un nœud profond pendant sa mise en œuvre",
+   "unite": "mois",
+   "centrale": 9,
+   "basse": 9,
+   "haute": 9,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ; racine < intermédiaire < profond",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.2.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capacite_administrative.duree_mise_en_oeuvre_racine_mois",
+   "libelle": "Durée d'occupation de la capacité par un instrument d'un nœud racine pendant sa mise en œuvre",
+   "unite": "mois",
+   "centrale": 3,
+   "basse": 3,
+   "haute": 3,
+   "distribution": "fixe",
+   "domaine_validite": "Entier > 0 ; racine < intermédiaire < profond ; commun à tous les arbres",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.2 (3, 6 ou 9 mois selon le rang). Un levier de base qui occupe de la capacité (aucun au J1 : tous relèvent de « réglage ») suivrait la durée racine (règle J1-B2, annexe §2.6).",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capacite_administrative.gain_noeud",
+   "libelle": "Capacité ajoutée par chacun des nœuds C3 (numérisation) et C4 (recrutement) de l'arbre commun",
+   "unite": "capacite_administrative",
+   "centrale": 3,
+   "basse": 3,
+   "haute": 3,
+   "distribution": "fixe",
+   "domaine_validite": "Entier > 0 ; la même valeur pour C3 et C4 (même capacité, chemins différents, design §8)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.2 et §8. Seule source de capacité au J1. La dépense réelle de C3 et C4 passe par le moteur (investissement public, emploi public), pas par ce fichier.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capacite_administrative.occupation_circuit_nouveau",
+   "libelle": "Occupation d'un instrument qui crée un dispositif avec un circuit de gestion nouveau",
+   "unite": "capacite_administrative",
+   "centrale": 4,
+   "basse": 4,
+   "haute": 4,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ; reglage ≤ regle_nouvelle ≤ circuit_nouveau ; ≤ jeu.capacite_administrative.depart",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.2.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capacite_administrative.occupation_noeud_preparation",
+   "libelle": "Occupation de tout nœud pendant son délai de préparation",
+   "unite": "capacite_administrative",
+   "centrale": 1,
+   "basse": 1,
+   "haute": 1,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 0 ; le même pour tout nœud de tout arbre",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.2 et §7.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capacite_administrative.occupation_reglage",
+   "libelle": "Occupation d'un instrument qui modifie taux, montants, seuils, durées ou dates d'un dispositif existant",
+   "unite": "capacite_administrative",
+   "centrale": 0,
+   "basse": 0,
+   "haute": 0,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 0 ; reglage ≤ regle_nouvelle ≤ circuit_nouveau ; critère unique pour tous les instruments",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.2, critère unique. Les leviers de base et les deux textes de juillet relèvent de ce cas.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capacite_administrative.occupation_regle_nouvelle",
+   "libelle": "Occupation d'un instrument qui ajoute une règle ou une catégorie nouvelle à un dispositif existant",
+   "unite": "capacite_administrative",
+   "centrale": 2,
+   "basse": 2,
+   "haute": 2,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ; reglage ≤ regle_nouvelle ≤ circuit_nouveau",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.2.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capacite_administrative.plafond",
+   "libelle": "Plafond de la capacité administrative au J1 (départ plus C3 plus C4)",
+   "unite": "capacite_administrative",
+   "centrale": 12,
+   "basse": 12,
+   "haute": 12,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ; égal à depart + 2 × gain_noeud (contrôle de cohérence au chargement)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.2 (16). Essai 2 de J1-B2 : 12 = 6 + 3 + 3 (orientation 4 du directeur de jeu).",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.cout_49_3_base",
+   "libelle": "Coût de base du recours au 49.3 sur un texte (hors composante de voix manquantes)",
+   "unite": "capital_politique",
+   "centrale": 12,
+   "basse": 12,
+   "haute": 12,
+   "distribution": "fixe",
+   "domaine_validite": "Entier > 0 ; le même pour tout texte",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1 (12 à 20). Lecture J1-B2 : 12 de base, plus une composante croissante de l'écart entre la majorité et le décompte prévu médian (0 à jeu.capital_politique.cout_49_3_plafond − base), forme en annexe §2.4, valeur de pente par politologue. Le risque de censure est affiché à part, il n'est pas un coût.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.cout_49_3_plafond",
+   "libelle": "Coût maximal du recours au 49.3 (base plus composante de voix manquantes)",
+   "unite": "capital_politique",
+   "centrale": 20,
+   "basse": 20,
+   "haute": 20,
+   "distribution": "fixe",
+   "domaine_validite": "Entier > jeu.capital_politique.cout_49_3_base",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.cout_noeud_intermediaire",
+   "libelle": "Coût de déblocage d'un nœud de rang intermédiaire (toutes les voies et l'arbre commun)",
+   "unite": "capital_politique",
+   "centrale": 12,
+   "basse": 12,
+   "haute": 12,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ; racine < intermédiaire < profond ; commun à tous les arbres",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1 et §7.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.cout_noeud_profond",
+   "libelle": "Coût de déblocage d'un nœud de rang profond (toutes les voies)",
+   "unite": "capital_politique",
+   "centrale": 18,
+   "basse": 18,
+   "haute": 18,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ; racine < intermédiaire < profond ; commun à tous les arbres",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1 et §7.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.cout_noeud_racine",
+   "libelle": "Coût de déblocage d'un nœud de rang racine (toutes les voies et l'arbre commun)",
+   "unite": "capital_politique",
+   "centrale": 8,
+   "basse": 8,
+   "haute": 8,
+   "distribution": "fixe",
+   "domaine_validite": "Entier > 0 ; racine < intermédiaire < profond ; commun à tous les arbres (design §7, règle 3)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1 et §7. Équilibrage : échelle commune seulement, jamais nœud par nœud (§13.3).",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.cout_session_extraordinaire",
+   "libelle": "Coût de l'ouverture de la session extraordinaire de juillet (ouvre une place à l'ordre du jour)",
+   "unite": "capital_politique",
+   "centrale": 5,
+   "basse": 5,
+   "haute": 5,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 0",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1. Règle J1-B2 : payé avec le dépôt du premier texte de la session, dans le même prix (bandeau unique, coût affiché = coût payé), accepté par directeur-jeu ; annexe §3.4. Infobulle « Simplification de jeu » : « Dans la réalité, elle peut être convoquée à d'autres dates ; le jeu l'ouvre en juillet. »",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.cout_texte_budgetaire_base",
+   "libelle": "Coût de base du dépôt du texte budgétaire annuel ou de sa reprise (texte obligatoire)",
+   "unite": "capital_politique",
+   "centrale": 0,
+   "basse": 0,
+   "haute": 0,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 0",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1 (0 + rejet prévu 0 à 20). Vaut aussi pour le texte budgétaire de reprise après une loi spéciale sur le budget de l'État (annexe §6.1). Le rejet prévu du texte budgétaire se calcule sur l'écart à la base de référence (annexe §6.1).",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.cout_texte_loi_base",
+   "libelle": "Coût de base du dépôt d'un texte de loi hors budget annuel (loi de finances rectificative ou texte ordinaire), hors rejet prévu et ralliement",
+   "unite": "capital_politique",
+   "centrale": 4,
+   "basse": 4,
+   "haute": 4,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 1 ; le même pour tout texte de loi, quel que soit son type calculé, retrait compris",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1 (4 + rejet prévu 0 à 20). Essai 2 de J1-B2 : un seul atelier « texte de loi » (annexe §3.1) ; le type (loi de finances rectificative ou texte ordinaire) est calculé d'après les leviers et ne change pas le coût de base. Remplace cout_texte_ordinaire_base et cout_texte_rectificatif_base. Valeur 4 reprise par la maquette 21 (j1-parcours.md §4.5).",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.depart",
+   "libelle": "Capital politique au lancement de la partie (indice 0, lendemain de la présidentielle fictive)",
+   "unite": "capital_politique",
+   "centrale": 60,
+   "basse": 60,
+   "haute": 60,
+   "distribution": "fixe",
+   "domaine_validite": "Entier, entre jeu.capital_politique.plancher et jeu.capital_politique.plafond ; identique pour toutes les familles du joueur",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1. Identique pour toutes les familles : la famille n'agit que par les sièges du groupe de soutien (coût de ralliement). Avec 60, le texte de juillet (session 5 + base 4 + rejet prévu 0 à 20) est toujours payable au mois 2.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.gain_mensuel_max",
+   "libelle": "Gain mensuel de capital politique à la popularité la plus haute (borne haute de la fonction popularité → gain)",
+   "unite": "capital_politique",
+   "centrale": 4,
+   "basse": 4,
+   "haute": 4,
+   "distribution": "fixe",
+   "domaine_validite": "Entier > 0 ; 12 × gain moyen attendu entre 15 et 40 par an (rareté visée, design §6.1)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1 (15 à 40 points par an selon la popularité, cible à vérifier par les robots, R5).",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.gain_mensuel_min",
+   "libelle": "Gain mensuel de capital politique à la popularité la plus basse (borne basse de la fonction popularité → gain)",
+   "unite": "capital_politique",
+   "centrale": -1,
+   "basse": -1,
+   "haute": -1,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≤ 0, strictement inférieur à jeu.capital_politique.gain_mensuel_max",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1. Fonction popularité → gain de POL-002 (linéaire entre gain_popularite_basse et gain_popularite_haute sur la popularité publiée, constante en dehors) ; un seul arrondi, entier_le_plus_proche (A4a). Gain nul ou négatif réservé aux popularités les plus basses (directeur-jeu, revue B2, orientation 1).",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.gain_objectifs_total",
+   "libelle": "Gain total réparti entre les objectifs de lancement déclarés, versé une fois par objectif atteint",
+   "unite": "capital_politique",
+   "centrale": 10,
+   "basse": 10,
+   "haute": 10,
+   "distribution": "fixe",
+   "domaine_validite": "Entier divisible par chaque nombre d'objectifs permis (1 à jeu.objectifs.nombre_max) ; chaque objectif atteint rapporte gain_objectifs_total / n, n étant le nombre d'objectifs déclarés",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1 (+10). Répartition acceptée par directeur-jeu (annexe §9.2) : sans elle, déclarer tous les objectifs serait un choix dominant. Avec 2 objectifs au plus : 10 pour un objectif, 5 par objectif pour deux. Versé une seule fois par objectif et par partie, la première fois que l'objectif est atteint sur une valeur publiée ; reste acquis si l'indicateur repasse sous le seuil (annexe §5.4).",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.gain_popularite_basse",
+   "libelle": "Popularité publiée à laquelle le gain mensuel vaut gain_mensuel_min (borne basse de la conversion)",
+   "unite": "part",
+   "centrale": 0.05,
+   "basse": 0.05,
+   "haute": 0.05,
+   "distribution": "fixe",
+   "domaine_validite": "Part entre 0 et 1, strictement inférieure à jeu.capital_politique.gain_popularite_haute",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "Orientation du directeur de jeu (annexe §9.3, orientation 1), appliquée en J1-B2 essai 2 : environ +2 par mois à la popularité de long terme centrale de POL-002 (0,35), +1 au bas de sa fourchette (0,25), +4 pendant l'état de grâce (0,55 et au-dessus) ; 0 vers 0,15, −1 sous 0,10. Remplace la proposition de POL-002 (0,20 et 0,60, environ 12 points par an après la première année, sous la cible de 15 à 40). game-designer-equilibrage la recalera sur la distribution de popularité simulée du robot « statu quo ».",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.gain_popularite_haute",
+   "libelle": "Popularité publiée à partir de laquelle le gain mensuel vaut gain_mensuel_max (borne haute de la conversion)",
+   "unite": "part",
+   "centrale": 0.55,
+   "basse": 0.55,
+   "haute": 0.55,
+   "distribution": "fixe",
+   "domaine_validite": "Part entre 0 et 1, strictement supérieure à jeu.capital_politique.gain_popularite_basse",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "Voir jeu.capital_politique.gain_popularite_basse. Forme de POL-002 (brouillon) ; valeur à recaler par game-designer-equilibrage.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.gain_texte_adopte",
+   "libelle": "Gain ponctuel quand un texte est adopté par un vote (pas par le 49.3), quel que soit le texte",
+   "unite": "capital_politique",
+   "centrale": 2,
+   "basse": 2,
+   "haute": 2,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 0 ; strictement inférieur à jeu.capital_politique.cout_texte_loi_base (aucune boucle qui fabrique du capital, R4)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1. Inférieur au coût de base d'un texte non obligatoire : déposer pour être adopté ne rapporte jamais de capital (R4). Le texte budgétaire (coût de base 0) rapporte aussi 2 : il est obligatoire, une fois par an, ce n'est pas une boucle.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.plafond",
+   "libelle": "Plafond du capital politique (empêche la thésaurisation ; les gains au-delà sont perdus)",
+   "unite": "capital_politique",
+   "centrale": 100,
+   "basse": 100,
+   "haute": 100,
+   "distribution": "fixe",
+   "domaine_validite": "Entier strictement supérieur à jeu.capital_politique.depart",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1. Bornage appliqué en fin de pas, après tous les gains du pas.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.plafond_apres_censure",
+   "libelle": "Capital politique maximal après l'adoption d'une motion de censure (le capital devient le minimum de sa valeur et de ce plafond)",
+   "unite": "capital_politique",
+   "centrale": 20,
+   "basse": 20,
+   "haute": 20,
+   "distribution": "fixe",
+   "domaine_validite": "Entier entre jeu.capital_politique.plancher et jeu.capital_politique.depart",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §12.2 (« le capital politique tombe à un plancher »). Règle J1-B2 : min(capital, 20), jamais une hausse, pour qu'une censure provoquée ne fabrique pas de capital (R4). 20 laisse possible un texte budgétaire de reprise peu contesté, pas un nouveau 49.3 sans gains préalables. Règle acceptée par directeur-jeu ; institutions-fr la classe « choix de jeu ». Affichée à l'avance dans le bandeau de tout 49.3 (annexe §6.3).",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.plancher",
+   "libelle": "Plancher du capital politique (aucune action ne le fait passer en dessous ; une action trop chère est refusée)",
+   "unite": "capital_politique",
+   "centrale": 0,
+   "basse": 0,
+   "haute": 0,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ; 0 au J1. Refus RESSOURCE_INSUFFISANTE avec date_possible (A4a, point 10)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1. Un gain mensuel négatif ne fait jamais descendre sous le plancher (bornage en fin de pas).",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.ralliement_base",
+   "libelle": "Coût minimal du ralliement d'un groupe sans concession (groupe le plus proche du texte)",
+   "unite": "capital_politique",
+   "centrale": 3,
+   "basse": 3,
+   "haute": 3,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 1, inférieur à jeu.capital_politique.ralliement_plafond",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1 (3 à 8 par groupe). Coût = base + conversion croissante de la distance entre le texte et les positions du groupe (modèle du politologue, POL-), bornée par le plafond. Même conversion pour tout groupe et tout sens.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.ralliement_plafond",
+   "libelle": "Coût maximal du ralliement d'un groupe sans concession",
+   "unite": "capital_politique",
+   "centrale": 8,
+   "basse": 8,
+   "haute": 8,
+   "distribution": "fixe",
+   "domaine_validite": "Entier > jeu.capital_politique.ralliement_base",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.rejet_prevu_plafond_decret",
+   "libelle": "Plafond de la composante de rejet prévu d'une option de décret",
+   "unite": "capital_politique",
+   "centrale": 8,
+   "basse": 8,
+   "haute": 8,
+   "distribution": "fixe",
+   "domaine_validite": "Entier > 0, inférieur à jeu.capital_politique.rejet_prevu_plafond_texte",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1 (décret : 0 à 8). Même fonction de conversion que pour un texte, mise à l'échelle par ce plafond ; aucun coût de base pour un décret.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.capital_politique.rejet_prevu_plafond_texte",
+   "libelle": "Plafond de la composante de rejet prévu d'un texte (tout texte, toute mesure, tout sens)",
+   "unite": "capital_politique",
+   "centrale": 20,
+   "basse": 20,
+   "haute": 20,
+   "distribution": "fixe",
+   "domaine_validite": "Entier > 0 ; borne haute de la conversion commune (design §6.1, étape 3)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.1. Forme de la conversion (fonction croissante de la médiane, sur les 30 membres, de la part de perte pondérée, à valeurs dans [0, plafond], arrondie une fois) : annexe §2.2 ; ses paramètres de forme attendent la fiche POL- (politologue).",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.conseillers.nb_membres",
+   "libelle": "Nombre de membres de l'ensemble des conseillers (mondes plausibles simulés pour chaque prévision)",
+   "unite": "entier",
+   "centrale": 30,
+   "basse": 30,
+   "haute": 30,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 1 ; borné par le budget de calcul de docs/spec/50-moteur.md (30 membres × 12 trimestres ≤ 2 s)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "mecanismes": [
+    "JEU-001"
+   ],
+   "note": "Table de JEU-001 : docs/spec/20-modele-economique.md, « Incertitude : le monde caché », point 3 ; budget de docs/spec/50-moteur.md. Valeur de jeu, pas une donnée.",
+   "fichier": "jeu/conseillers.yaml"
+  },
+  {
+   "id": "jeu.conseillers.quantile_bas",
+   "libelle": "Quantile bas de la bande de prévision des conseillers (borne basse de l'intervalle affiché)",
+   "unite": "part",
+   "centrale": 0.1,
+   "basse": 0.1,
+   "haute": 0.1,
+   "distribution": "fixe",
+   "domaine_validite": "Part dans ]0 ; 0,5[, strictement inférieure à jeu.conseillers.quantile_haut",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "mecanismes": [
+    "JEU-001"
+   ],
+   "note": "Table de JEU-001 : intervalle de 80 % (docs/spec/20-modele-economique.md, « Incertitude : le monde caché », point 3), symétrique avec jeu.conseillers.quantile_haut.",
+   "fichier": "jeu/conseillers.yaml"
+  },
+  {
+   "id": "jeu.conseillers.quantile_haut",
+   "libelle": "Quantile haut de la bande de prévision des conseillers (borne haute de l'intervalle affiché)",
+   "unite": "part",
+   "centrale": 0.9,
+   "basse": 0.9,
+   "haute": 0.9,
+   "distribution": "fixe",
+   "domaine_validite": "Part dans ]0,5 ; 1[, strictement supérieure à jeu.conseillers.quantile_bas",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "mecanismes": [
+    "JEU-001"
+   ],
+   "note": "Table de JEU-001 ; même source que jeu.conseillers.quantile_bas (intervalle de 80 %).",
+   "fichier": "jeu/conseillers.yaml"
+  },
+  {
+   "id": "jeu.etudes.delai_base_mois",
+   "libelle": "Délai de rendu d'une étude d'évaluation sans le nœud C1 (mois entre le lancement et le rendu)",
+   "unite": "mois",
+   "centrale": 6,
+   "basse": 6,
+   "haute": 6,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 1, multiple de 3 (rendu lisible en trimestres) ; strictement supérieur à jeu.etudes.delai_c1_mois ; même valeur pour toutes les questions et tous les résultats (JEU-001)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "mecanismes": [
+    "JEU-001"
+   ],
+   "note": "Décision J1-A7 du 2026-12-14 (game-designer-equilibrage), remplace 12 mois (design §8, C1). Raison d'expérience : avec 12 mois, une étude lancée au mois 1 rend au mois 13, après le bilan d'étape ; aucun testeur de la première année ne voit d'étude aboutir et le pilier « Apprentissage » n'est visible que par la révélation (design §11.3). Avec 6 mois (2 trimestres), une étude lancée pendant le tutoriel (mois 1 à 6) rend son résultat entre les mois 7 et 12, surtout dans la part non guidée (mois 8 à 12), où elle apporte une décision dans des mois à risque de temps mort (P8) ; une étude lancée pendant la saison budgétaire (septembre-octobre) rend avant le cadrage du budget suivant, donc sert une décision du joueur. Sur 36 mois, au plus 6 études sans C1. Contrepoids à surveiller : abus A6 (étude relancée), R6 (arbre commun non obligatoire) ; le resserrement r reste à fixer par campagne.",
+   "fichier": "jeu/equilibrage.yaml"
+  },
+  {
+   "id": "jeu.etudes.delai_c1_mois",
+   "libelle": "Délai de rendu d'une étude d'évaluation avec le nœud C1 (mois entre le lancement et le rendu)",
+   "unite": "mois",
+   "centrale": 3,
+   "basse": 3,
+   "haute": 3,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 1, multiple de 3 ; strictement inférieur à jeu.etudes.delai_base_mois ; même valeur pour toutes les questions et tous les résultats (JEU-001)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "mecanismes": [
+    "JEU-001"
+   ],
+   "note": "Décision J1-A7 du 2026-12-14, remplace 6 mois. Le rapport du design (C1 divise le délai par deux) est conservé : 1 trimestre au lieu de 2. C1 (racine, 3 mois de préparation) débloqué au mois 4 comme le propose le tutoriel est prêt au mois 7 ; ses deux places rendent alors des études jusqu'au mois 12 si elles sont lancées au plus tard au mois 9. Valeur commune à toutes les questions.",
+   "fichier": "jeu/equilibrage.yaml"
+  },
+  {
+   "id": "jeu.objectifs.nombre_max",
+   "libelle": "Nombre maximal d'objectifs de lancement que le joueur déclare",
+   "unite": "entier",
+   "centrale": 2,
+   "basse": 2,
+   "haute": 2,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 1 ; gain_objectifs_total divisible par 1 à nombre_max",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "Accepté par directeur-jeu (annexe §9.2) : même borne que les robots (playtest/criteres.yaml, 1 ou 2 objectifs déclarés). Forme et seuils : annexe §5. Les seuils viennent d'une campagne de calibrage (game-designer-equilibrage) ; la part commune q est publiée avant tout résultat de robot de voie, et aucun seuil n'est ajusté objectif par objectif (neutralité, N5).",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.parlement.duree_par_levier_supplementaire_mois",
+   "libelle": "Allongement de l'examen d'un texte de loi par levier au-delà du premier (hors session extraordinaire et crise K1)",
+   "unite": "mois",
+   "centrale": 1,
+   "basse": 1,
+   "haute": 1,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 0",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "Annexe §3.3.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.parlement.duree_texte_budgetaire_reprise_mois",
+   "libelle": "Durée d'examen du texte budgétaire de reprise déposé après une loi spéciale sur le budget de l'État",
+   "unite": "mois",
+   "centrale": 2,
+   "basse": 2,
+   "haute": 2,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 1",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "Règle J1-B2 (annexe §6.1) : un mois pour les demandes des groupes, un mois pour le vote ou le 49.3. Simplification acceptable selon institutions-fr (ligne 4e ; environ 2 mois en 2025). Infobulle : « La durée est un ordre de grandeur de jeu. »",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.parlement.duree_texte_court_mois",
+   "libelle": "Durée d'examen d'un texte de loi en session extraordinaire de juillet ou pendant le compte à rebours d'une crise K1",
+   "unite": "mois",
+   "centrale": 1,
+   "basse": 1,
+   "haute": 1,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 1 ; strictement inférieur à jeu.parlement.duree_texte_loi_base_mois",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "Essai 2 de J1-B2 (correction 1 du directeur de jeu) : la durée d'un mois ne vaut qu'en session extraordinaire de juillet et pendant le compte à rebours de K1 ; partout ailleurs, la règle de duree_texte_loi_base_mois. Déposé au mois m, voté au pas qui clôt le mois m, résultat visible au premier écran du mois m + 1 : le texte de juillet 2027 est voté fin juillet, son résultat s'affiche en août. Remplace duree_texte_rectificatif_mois. Infobulle : « La durée est un ordre de grandeur de jeu. »",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.parlement.duree_texte_loi_base_mois",
+   "libelle": "Durée d'examen d'un texte de loi à un levier, hors session extraordinaire et hors crise K1 (mois de séance du dépôt au vote)",
+   "unite": "mois",
+   "centrale": 2,
+   "basse": 2,
+   "haute": 2,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 1 ; seuls les mois de séance comptent (annexe §3.3)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.3 (2 à 4 mois). Durée = base + (leviers − 1) × duree_par_levier_supplementaire, soit 2, 3 ou 4 mois pour 1, 2 ou 3 leviers, quel que soit le type calculé du texte (loi de finances rectificative ou texte ordinaire) : essai 2 de J1-B2, correction 1 du directeur de jeu (le texte rectificatif ne doit plus dominer). Arbitrage : un texte large passe plus lentement ; plusieurs petits textes coûtent plusieurs coûts de base et plusieurs places. Infobulle : « La durée est un ordre de grandeur de jeu. »",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.parlement.leviers_max_texte",
+   "libelle": "Nombre maximal de leviers ou d'instruments dans un texte de loi hors budget annuel (loi de finances rectificative ou texte ordinaire)",
+   "unite": "entier",
+   "centrale": 3,
+   "basse": 3,
+   "haute": 3,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 1 ; ne s'applique pas au texte budgétaire (mesures financières seulement, règle des cavaliers)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.3. Un retrait compte comme un levier.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.parlement.mois_sans_depot_apres_censure",
+   "libelle": "Nombre de mois pendant lesquels aucun texte ne peut être déposé après l'adoption d'une motion de censure",
+   "unite": "mois",
+   "centrale": 1,
+   "basse": 1,
+   "haute": 1,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 0",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §12.2 (« aucun texte ne peut être déposé le mois suivant »). Refus HORS_CALENDRIER. Infobulle (institutions-fr, ligne 6d) : « Ce délai représente la formation du nouveau Gouvernement. »",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.parlement.recours_49_3_par_texte",
+   "libelle": "Nombre maximal de recours au 49.3 sur un même texte (texte budgétaire compris)",
+   "unite": "entier",
+   "centrale": 1,
+   "basse": 1,
+   "haute": 1,
+   "distribution": "fixe",
+   "domaine_validite": "Entier = 1 au J1",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "Simplification de jeu (ADR 0004, partie 3, point 11 ; institutions-fr, ligne 3c) : en droit, le 49.3 peut être engagé sur chaque partie et à chaque lecture d'un texte financier. Infobulle : « Dans la réalité, le 49.3 peut être utilisé plusieurs fois sur les différentes parties du budget. »",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.parlement.recours_49_3_texte_ordinaire_par_session",
+   "libelle": "Nombre de recours au 49.3 permis par session pour les textes ordinaires (les lois de finances n'y sont pas soumises)",
+   "unite": "entier",
+   "centrale": 1,
+   "basse": 1,
+   "haute": 1,
+   "distribution": "fixe",
+   "domaine_validite": "Entier = 1 (article 49, alinéa 3, de la Constitution)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "Règle de droit (institutions-fr, ligne 1d), à migrer vers rules/institutions/ quand l'article aura été relevé ; gardée ici en attendant. La session ordinaire (octobre à juin) et la session extraordinaire de juillet ont chacune leur quota : simplification à relever (annexe §3.2). Bandeau : « Il reste un 49.3 pour un texte ordinaire cette session. »",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.places_ordre_du_jour.session_extraordinaire",
+   "libelle": "Places ouvertes par la session extraordinaire de juillet",
+   "unite": "places_ordre_du_jour",
+   "centrale": 1,
+   "basse": 1,
+   "haute": 1,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 1",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.3.",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.places_ordre_du_jour.session_ordinaire",
+   "libelle": "Places pour les textes ordinaires en navette en même temps pendant la session ordinaire (octobre à juin)",
+   "unite": "places_ordre_du_jour",
+   "centrale": 2,
+   "basse": 2,
+   "haute": 2,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ≥ 1 ; aucun nœud ne l'augmente (design §6.3)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.3. Tout texte de loi hors budget annuel déposé en session ordinaire (loi de finances rectificative ou texte ordinaire) prend l'une de ces places (annexe §3.1).",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.places_ordre_du_jour.texte_budgetaire",
+   "libelle": "Place réservée au texte budgétaire, hors des places ordinaires, du dépôt à l'adoption",
+   "unite": "places_ordre_du_jour",
+   "centrale": 1,
+   "basse": 1,
+   "haute": 1,
+   "distribution": "fixe",
+   "domaine_validite": "Entier = 1",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "note": "design.md §6.3. Sert aussi au texte budgétaire de reprise après une loi spéciale sur le budget de l'État (annexe §6.1).",
+   "fichier": "jeu/ressources.yaml"
+  },
+  {
+   "id": "jeu.publication.delai_trimestres",
+   "libelle": "Délai de publication d'un trimestre (trimestres entre la fin du trimestre et sa première publication)",
+   "unite": "entier",
+   "centrale": 1,
+   "basse": 1,
+   "haute": 1,
+   "distribution": "fixe",
+   "domaine_validite": "Entier ; 1 est la seule valeur acceptée au J1 (ADR 0003-A4a, point 1)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "mecanismes": [
+    "JEU-001"
+   ],
+   "note": "Table de JEU-001 ; design.md §2 et ADR 0003-A4a, point 1.",
+   "fichier": "jeu/publication.yaml"
+  },
+  {
+   "id": "jeu.publication.revisions_actives",
+   "libelle": "Révisions des publications actives (1) ou non (0) ; sans révision, la première publication est définitive",
+   "unite": "booleen",
+   "centrale": 0,
+   "basse": 0,
+   "haute": 0,
+   "distribution": "fixe",
+   "domaine_validite": "0 ou 1 (unité booleen, ADR 0003-A4a, point 14)",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "mecanismes": [
+    "JEU-001"
+   ],
+   "note": "Décision du manager pour C1-4 (relais du point « types et données », 2026-12-16) : 0. Avec 0, la première publication vaut la valeur du monde caché (JEU-001, ρ = 0) ; les écarts-types de révision (statistique.revision.*) ne sont pas lus. La proposition de la fiche (oui) reste ouverte pour un jalon ultérieur, après inscription sourcée de ces écarts-types (ADR 0003-A4b, conséquence 6).",
+   "fichier": "jeu/publication.yaml"
+  },
+  {
+   "id": "jeu.revelation.ecole.covariance_u_eps_bas_eps_haut",
+   "libelle": "Covariance des positions u de ε_bas et ε_haut sous le tirage conditionné ε_bas ≥ ε_haut (terme hors diagonale de Σ_u)",
+   "unite": "sans_dimension",
+   "centrale": 0.0123,
+   "basse": 0.0123,
+   "haute": 0.0123,
+   "distribution": "fixe",
+   "domaine_validite": "Fourchettes du registre de travail.cout.elasticite_emploi_bas_salaires (0,30 ; 0,68 ; 1,00) et travail.cout.elasticite_emploi_hauts_salaires (0,15 ; 0,33 ; 0,50), lois triangulaires, condition R1 de TRA-001, C = I. À réestimer si l'une de ces fourchettes, la condition ou C change.",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "mecanismes": [
+    "MAC-001",
+    "TRA-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Donnée dérivée du registre, pas une valeur publiée. Estimation une fois (MAC-001, R-M2, point 4) : 100 000 paires acceptées, générateur numpy default_rng(20261215), lois triangulaires du registre, rejet des paires ε_bas < ε_haut (taux d'acceptation 0,983 sur 1 000 000 de paires) ; u_j = 2 F_j − 1 avec F_j la répartition empirique de chaque marginale conditionnelle (rangs). Variances 0,33334 et 0,33334 (1/3 attendu) ; covariance 0,01232, corrélation 0,037. Écart d'échantillonnage de l'ordre de 0,001 (trois autres graines : 0,0125 ; 0,0119 ; 0,0128). Avec cette valeur, Σ_u = I/3 sauf ce terme, et z_e garde une variance de 1.",
+   "fichier": "jeu/revelation.yaml"
+  },
+  {
+   "id": "jeu.revelation.ecole.seuil",
+   "libelle": "Seuil commun s du score z d'une école au-delà duquel la révélation nomme l'école la plus proche",
+   "unite": "sans_dimension",
+   "centrale": 1.0,
+   "basse": 1.0,
+   "haute": 1.0,
+   "distribution": "fixe",
+   "domaine_validite": "Score z_e de MAC-001 (R-M2, point 4), de moyenne nulle et de variance 1 sous la loi de tirage ; une seule valeur pour toutes les écoles ; s > 0",
+   "statut": "hypothese_de_jeu",
+   "nature": "jeu",
+   "sources": [],
+   "mecanismes": [
+    "MAC-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Proposé à 1 par eco-macro (MAC-001, R-M2, point 5). Avec l'approximation normale, chaque libellé d'école (keynésienne, offre) sort dans environ 15 % des mondes tirés, et le libellé central dans le reste. Les fréquences mesurées sur 100 000 mondes à graine fixe sont publiées par le rapport de validation ; un écart de plus d'un point entre les deux écoles va en diagnostic à neutralite et econometre, sans réglage des préréglages. Explication pour « Pourquoi ce chiffre ? » : la révélation ne nomme une école que si le monde tiré s'écarte du centre dans sa direction d'au moins un écart-type de son score.",
+   "fichier": "jeu/revelation.yaml"
   },
   {
    "id": "logement.aides.capture_loyers",
@@ -1202,25 +3843,783 @@
    "fichier": "registre/elasticites_initiales.yaml"
   },
   {
-   "id": "macro.multiplicateur.depense.an1",
-   "libelle": "Multiplicateur de dépense publique, première année, France",
-   "unite": "sans_dimension",
-   "centrale": 1.0,
-   "basse": 0.5,
-   "haute": 1.5,
-   "distribution": "triangulaire",
-   "domaine_validite": "pas de taux plancher, écart de production modéré",
-   "statut": "a_verifier",
+   "id": "macro.chocs.demande.ecart_type",
+   "libelle": "Écart-type du choc trimestriel de demande (macro.demande), en logarithme de la consommation",
+   "unite": "part",
+   "centrale": 0.004,
+   "basse": 0.004,
+   "haute": 0.004,
+   "distribution": "fixe",
+   "domaine_validite": "Choc i.i.d. gaussien, trimestriel",
+   "statut": "source",
+   "nature": "monde",
    "sources": [
     {
-     "id": "mesange-2017"
+     "id": "insee-g2017-04-mesange",
+     "page": "p. 31 (écart-type des résidus de l'équation de consommation, 0,4 %)"
     }
    ],
-   "verifie_par": null,
-   "verifie_le": null,
-   "note": "Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.",
+   "mecanismes": [
+    "MAC-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Écart-type du résidu de l'équation de consommation, appliqué au logarithme de la consommation : même variable, pas de transposition.",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "macro.chocs.prix_importes.ecart_type",
+   "libelle": "Écart-type du choc trimestriel de prix étrangers (macro.prix_importes), en logarithme",
+   "unite": "part",
+   "centrale": 0.0065,
+   "basse": 0.0065,
+   "haute": 0.0065,
+   "distribution": "fixe",
+   "domaine_validite": "Choc i.i.d. gaussien, trimestriel ; énergie exclue (K2 hors démo)",
+   "statut": "source",
    "nature": "monde",
-   "fichier": "registre/elasticites_initiales.yaml"
+   "sources": [
+    {
+     "id": "insee-g2017-04-mesange",
+     "page": "p. 88 (écart-type des résidus de l'équation des prix d'importation de biens agricoles et manufacturés, 0,65 %)"
+    }
+   ],
+   "mecanismes": [
+    "MAC-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Écart-type du résidu de l'équation des prix d'importation (biens agricoles et manufacturés), appliqué aux prix importés hors énergie : même variable.",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "macro.chocs.productivite.ecart_type",
+   "libelle": "Écart-type du choc trimestriel de productivité (macro.productivite), permanent en niveau",
+   "unite": "part",
+   "centrale": 0.001,
+   "basse": 0.001,
+   "haute": 0.001,
+   "distribution": "fixe",
+   "domaine_validite": "Choc i.i.d. gaussien, trimestriel",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "insee-g2017-04-mesange",
+     "page": "p. 40 (écart-type des résidus de l'équation d'emploi, 0,1 %)"
+    }
+   ],
+   "mecanismes": [
+    "MAC-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Lecture du résidu de l'équation d'emploi comme choc de productivité apparente, à confirmer par econometre. Statut hypothese_de_jeu le 2026-12-15 (econometre, J1-C1-R3) : lire l'écart-type du résidu de l'équation d'emploi (p. 40, 0,1 %) comme celui d'un choc de productivité permanent en niveau est une interprétation, pas une valeur publiée (revue J1-C1-R1 ; réserve 2 de verificateur-sources, J1-VS4). Valeur inchangée.",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "macro.conso.effet_chomage_impact",
+   "libelle": "Baisse de la consommation par point de hausse du chômage, trimestre même (épargne de précaution)",
+   "unite": "par_point",
+   "centrale": 0.0048,
+   "basse": 0.0024,
+   "haute": 0.0072,
+   "distribution": "triangulaire",
+   "domaine_validite": "Variations du chômage de moins de 2 points par an ; effet transitoire (nul à long terme)",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "ecoles": {
+    "nouvelle_synthese": "centrale"
+   },
+   "sources": [
+    {
+     "id": "insee-g2017-04-mesange",
+     "page": "p. 33, tableau des élasticités de la consommation, ligne « taux de chômage (+1 point) » (−0,48 ; −0,38 ; −0,18 ; −0,02 ; 0)"
+    }
+   ],
+   "mecanismes": [
+    "MAC-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Centrale sourcée ; bornes ± 50 % (hypothese_de_jeu), faute d'intervalle publié. Statut hypothese_de_jeu le 2026-12-15 (econometre, J1-C1-R3) : centrale lue p. 33 de la source vérifiée ; bornes ± 50 % de jeu, faute d'intervalle publié (revue J1-C1-R1, § 8, MAC-001 point 3).",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "macro.conso.elasticite_revenu_impact",
+   "libelle": "Élasticité de la consommation des ménages au revenu disponible réel, trimestre même",
+   "unite": "sans_dimension",
+   "centrale": 0.11,
+   "basse": 0.11,
+   "haute": 0.11,
+   "distribution": "fixe",
+   "domaine_validite": "Variations du revenu disponible réel de quelques pour cent en un trimestre",
+   "statut": "source",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "insee-g2017-04-mesange",
+     "page": "p. 33, tableau des élasticités de la consommation, ligne « revenu disponible réel », colonne t"
+    }
+   ],
+   "mecanismes": [
+    "MAC-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "macro.conso.taux_epargne.quintile_1",
+   "libelle": "Taux d'épargne du premier cinquième de niveau de vie (2017), avant recentrage sur le taux agrégé de départ",
+   "unite": "part",
+   "centrale": 0.0271,
+   "basse": 0.0271,
+   "haute": 0.0271,
+   "distribution": "fixe",
+   "domaine_validite": "Cible de long terme de la consommation par segment (MAC-001, section 4) ; dixièmes fiscaux assimilés aux cinquièmes de niveau de vie",
+   "statut": "source",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "insee-ip1815-epargne-quintiles-2017",
+     "page": "figure 5 (taux d'épargne par quintile de niveau de vie, 2017)"
+    }
+   ],
+   "mecanismes": [
+    "MAC-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "L'Insee signale une marge d'erreur de plus de 1 % sur le revenu et la consommation (même publication). Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Réserve de verificateur-sources : le taux du premier cinquième est instable d'une année à l'autre dans la même figure (−0,61 en 2014, −1,61 en 2015, 3,32 en 2016, 2,71 en 2017) ; la valeur de 2017 seule est fragile pour un paramètre fixe (limite écrite dans MAC-001).",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "macro.conso.taux_epargne.quintile_2",
+   "libelle": "Taux d'épargne du deuxième cinquième de niveau de vie (2017), avant recentrage",
+   "unite": "part",
+   "centrale": 0.0499,
+   "basse": 0.0499,
+   "haute": 0.0499,
+   "distribution": "fixe",
+   "domaine_validite": "Comme macro.conso.taux_epargne.quintile_1",
+   "statut": "source",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "insee-ip1815-epargne-quintiles-2017",
+     "page": "figure 5"
+    }
+   ],
+   "mecanismes": [
+    "MAC-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "macro.conso.taux_epargne.quintile_3",
+   "libelle": "Taux d'épargne du troisième cinquième de niveau de vie (2017), avant recentrage",
+   "unite": "part",
+   "centrale": 0.0965,
+   "basse": 0.0965,
+   "haute": 0.0965,
+   "distribution": "fixe",
+   "domaine_validite": "Comme macro.conso.taux_epargne.quintile_1",
+   "statut": "source",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "insee-ip1815-epargne-quintiles-2017",
+     "page": "figure 5"
+    }
+   ],
+   "mecanismes": [
+    "MAC-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "macro.conso.taux_epargne.quintile_4",
+   "libelle": "Taux d'épargne du quatrième cinquième de niveau de vie (2017), avant recentrage",
+   "unite": "part",
+   "centrale": 0.1123,
+   "basse": 0.1123,
+   "haute": 0.1123,
+   "distribution": "fixe",
+   "domaine_validite": "Comme macro.conso.taux_epargne.quintile_1",
+   "statut": "source",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "insee-ip1815-epargne-quintiles-2017",
+     "page": "figure 5"
+    }
+   ],
+   "mecanismes": [
+    "MAC-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "macro.conso.taux_epargne.quintile_5",
+   "libelle": "Taux d'épargne du cinquième cinquième de niveau de vie (2017), avant recentrage",
+   "unite": "part",
+   "centrale": 0.2837,
+   "basse": 0.2837,
+   "haute": 0.2837,
+   "distribution": "fixe",
+   "domaine_validite": "Comme macro.conso.taux_epargne.quintile_1",
+   "statut": "source",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "insee-ip1815-epargne-quintiles-2017",
+     "page": "figure 5 (ensemble 15,92 %)"
+    },
+    {
+     "id": "insee-focus-338-epargne-2022",
+     "page": "recoupement seulement (taux d'épargne nette 2022 par cinquième, concept différent, non retenu)"
+    }
+   ],
+   "mecanismes": [
+    "MAC-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "macro.conso.vitesse_ajustement",
+   "libelle": "Vitesse trimestrielle de rappel de la consommation vers sa cible de long terme",
+   "unite": "sans_dimension",
+   "centrale": 0.33,
+   "basse": 0.16,
+   "haute": 0.53,
+   "distribution": "triangulaire",
+   "domaine_validite": "Équation à correction d'erreur de MAC-001, section 4 ; trimestriel",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "ecoles": {
+    "keynesienne": "haute",
+    "nouvelle_synthese": "centrale"
+   },
+   "sources": [
+    {
+     "id": "insee-g2017-04-mesange",
+     "page": "p. 33 (élasticités au revenu 0,46 à 1 an, 0,85 à 2 ans : centrale dérivée) ; p. 31 (coefficient de rappel estimé −0,16 : borne basse) ; p. 33 (Mésange 2010 : 0,6 en moyenne la première année : borne haute, 0,53)"
+    }
+   ],
+   "mecanismes": [
+    "MAC-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Centrale dérivée (avec une élasticité d'impact de 0,11, elle donne 0,46, 0,89 et 1,00 à 1, 2 et 5 ans). Les bornes sont des valeurs publiées de deux versions du modèle, pas un intervalle de confiance. Statut hypothese_de_jeu le 2026-12-15 (econometre, J1-C1-R3) : centrale dérivée par calage (convention de l'en-tête : un coefficient fixé par le seul calage est hypothese_de_jeu ; calage refait par econometre, revue J1-C1-R1, § 1) ; bornes lues p. 31 et p. 33 de la source vérifiée.",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "macro.emploi.elasticite_va_retardee",
+   "libelle": "Élasticité de l'emploi salarié marchand à la valeur ajoutée marchande du trimestre précédent",
+   "unite": "sans_dimension",
+   "centrale": 0.15,
+   "basse": 0.15,
+   "haute": 0.15,
+   "distribution": "fixe",
+   "domaine_validite": "MAC-001, section 3 (retard d'un trimestre imposé par la résolution explicite)",
+   "statut": "source",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "insee-g2017-04-mesange",
+     "page": "p. 47, tableaux des élasticités de l'emploi qualifié (0,15) et non qualifié (0,17) à la valeur ajoutée, colonne t"
+    }
+   ],
+   "mecanismes": [
+    "MAC-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "macro.emploi.vitesse_ajustement",
+   "libelle": "Vitesse trimestrielle de rappel de l'emploi salarié marchand vers sa cible",
+   "unite": "sans_dimension",
+   "centrale": 0.25,
+   "basse": 0.15,
+   "haute": 0.35,
+   "distribution": "triangulaire",
+   "domaine_validite": "MAC-001, section 3 ; trimestriel",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "insee-g2017-04-mesange",
+     "page": "p. 47 (0,40 et 0,42 à 1 an, 0,88 et 0,92 à 2 ans) ; centrale dérivée"
+    }
+   ],
+   "mecanismes": [
+    "MAC-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Bornes hypothese_de_jeu (aucun intervalle publié sur le profil de l'emploi). Statut hypothese_de_jeu le 2026-12-15 (econometre, J1-C1-R3) : centrale dérivée par calage, bornes de jeu ; les cibles du calage sont lues p. 47 de la source vérifiée.",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "macro.exportations.elasticite_demande_impact",
+   "libelle": "Élasticité des exportations à la demande mondiale, trimestre même",
+   "unite": "sans_dimension",
+   "centrale": 0.73,
+   "basse": 0.73,
+   "haute": 0.73,
+   "distribution": "fixe",
+   "domaine_validite": "MAC-001, section 6",
+   "statut": "source",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "insee-g2017-04-mesange",
+     "page": "p. 78, tableau des élasticités des exportations, ligne « demande mondiale », colonne t"
+    }
+   ],
+   "mecanismes": [
+    "MAC-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "macro.exportations.elasticite_prix",
+   "libelle": "Élasticité de long terme des exportations à la compétitivité-prix",
+   "unite": "sans_dimension",
+   "centrale": 0.73,
+   "basse": 0.6,
+   "haute": 0.81,
+   "distribution": "triangulaire",
+   "domaine_validite": "Variations de compétitivité-prix de quelques pour cent ; change constant",
+   "statut": "source",
+   "nature": "monde",
+   "ecoles": {
+    "nouvelle_synthese": "centrale"
+   },
+   "sources": [
+    {
+     "id": "insee-g2017-04-mesange",
+     "page": "p. 78 (0,73 à long terme) ; p. 77 (0,77 biens, 0,81 services ; 0,6 dans Mésange 2010)"
+    }
+   ],
+   "mecanismes": [
+    "MAC-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Centrale (p. 78) et bornes (p. 77 : 0,6 dans Mésange 2010 ; 0,81 pour les services) lues ; les bornes sont des valeurs publiées, pas un intervalle de confiance.",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "macro.exportations.vitesse_ajustement",
+   "libelle": "Vitesse trimestrielle de rappel des exportations vers leur cible",
+   "unite": "sans_dimension",
+   "centrale": 0.15,
+   "basse": 0.1,
+   "haute": 0.25,
+   "distribution": "triangulaire",
+   "domaine_validite": "MAC-001, section 6",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "insee-g2017-04-mesange",
+     "page": "p. 78 (0,80 à 1 an, 0,87 à 2 ans, 0,96 à 5 ans) ; centrale dérivée"
+    }
+   ],
+   "mecanismes": [
+    "MAC-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Bornes hypothese_de_jeu. Statut hypothese_de_jeu le 2026-12-15 (econometre, J1-C1-R3) : centrale dérivée par calage, bornes de jeu ; les cibles du calage sont lues p. 78 de la source vérifiée.",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "macro.importations.elasticite_demande_impact",
+   "libelle": "Élasticité des importations à la demande pondérée par les contenus importés, trimestre même",
+   "unite": "sans_dimension",
+   "centrale": 1.17,
+   "basse": 1.17,
+   "haute": 1.17,
+   "distribution": "fixe",
+   "domaine_validite": "MAC-001, section 6",
+   "statut": "source",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "insee-g2017-04-mesange",
+     "page": "p. 84, tableau des élasticités des importations, ligne « demande », colonne t"
+    }
+   ],
+   "mecanismes": [
+    "MAC-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "macro.importations.elasticite_prix",
+   "libelle": "Élasticité de long terme des importations à la compétitivité-prix",
+   "unite": "sans_dimension",
+   "centrale": 0.35,
+   "basse": 0.29,
+   "haute": 0.44,
+   "distribution": "triangulaire",
+   "domaine_validite": "Variations de compétitivité-prix de quelques pour cent ; change constant",
+   "statut": "source",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "insee-g2017-04-mesange",
+     "page": "p. 84 (−0,35 à long terme) ; p. 83 (0,44 biens, 0,29 services, 0 énergie)"
+    }
+   ],
+   "mecanismes": [
+    "MAC-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Centrale (p. 84) et bornes (p. 83 : 0,29 services, 0,44 biens) lues.",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "macro.importations.vitesse_ajustement",
+   "libelle": "Vitesse trimestrielle de rappel des importations vers leur cible",
+   "unite": "sans_dimension",
+   "centrale": 0.1,
+   "basse": 0.05,
+   "haute": 0.2,
+   "distribution": "triangulaire",
+   "domaine_validite": "MAC-001, section 6",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "insee-g2017-04-mesange",
+     "page": "p. 84 (1,25 à 1 an, 1,18 à 2 ans, 1,04 à 5 ans) ; centrale dérivée"
+    }
+   ],
+   "mecanismes": [
+    "MAC-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "La forme réduite donne environ 1,15 la première année contre 1,25 dans Mésange : la fuite par les importations est un peu sous-estimée à 1 an (déclaré dans MAC-001). Bornes hypothese_de_jeu. Préréglage d'école retiré le 2026-12-15 (econometre, J1-C1-R1 ; neutralité R-M1) : avec une élasticité d'impact de 1,17 (> 1), un rappel lent prolonge la surréaction des importations et augmente la fuite (réponse moyenne 1,16 ; 1,13 ; 1,07 à 1, 2 et 5 ans pour 0,05, contre 1,13 ; 1,05 ; 1,00 pour 0,20) : « keynésienne : basse » allait contre la thèse qu'il portait, et aucune thèse publiée d'une école ne porte sur cette vitesse. Statut hypothese_de_jeu le 2026-12-15 (econometre, J1-C1-R3) : centrale dérivée par calage, bornes de jeu ; les cibles du calage sont lues p. 84 de la source vérifiée.",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "macro.inflation.ancrage_annuel",
+   "libelle": "Inflation annuelle du sentier de référence (prix et salaires nominaux)",
+   "unite": "part",
+   "centrale": 0.02,
+   "basse": 0.02,
+   "haute": 0.02,
+   "distribution": "fixe",
+   "domaine_validite": "Sentier de référence ; pas une prévision",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "insee-g2017-04-mesange",
+     "page": "p. 101 (compte central : prix à 2,0 % par an, cible de la BCE)"
+    }
+   ],
+   "mecanismes": [
+    "MAC-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "macro.investissement.accelerateur",
+   "libelle": "Coefficient d'accélérateur de l'investissement des entreprises (croissance de la valeur ajoutée du trimestre précédent)",
+   "unite": "sans_dimension",
+   "centrale": 2.4,
+   "basse": 2.4,
+   "haute": 2.4,
+   "distribution": "fixe",
+   "domaine_validite": "MAC-001, section 5",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "insee-g2017-04-mesange",
+     "page": "p. 44, tableau des élasticités de l'investissement des SNFEI à la valeur ajoutée (1,19 ; 1,79 ; 2,00 ; 1,36 ; 1)"
+    }
+   ],
+   "mecanismes": [
+    "MAC-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Coefficient d'une équation réduite (retard d'un trimestre), dérivé pour reproduire 1,77 ; 2,00 ; 1,34 à 1, 2 et 5 ans ; l'impact du trimestre même est nul. Calage, pas une estimation.",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "macro.investissement.vitesse_ajustement",
+   "libelle": "Vitesse trimestrielle de rappel du rapport investissement sur valeur ajoutée",
+   "unite": "sans_dimension",
+   "centrale": 0.085,
+   "basse": 0.05,
+   "haute": 0.15,
+   "distribution": "triangulaire",
+   "domaine_validite": "MAC-001, section 5",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "insee-g2017-04-mesange",
+     "page": "p. 44 (même tableau)"
+    }
+   ],
+   "mecanismes": [
+    "MAC-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Centrale dérivée avec l'accélérateur ; bornes de jeu.",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "macro.prix.repercussion_taxes_produits",
+   "libelle": "Répercussion des taxes sur les produits (TVA, accises, carbone) dans le prix à la consommation (convention comptable de Mésange)",
+   "unite": "part",
+   "centrale": 1.0,
+   "basse": 1.0,
+   "haute": 1.0,
+   "distribution": "fixe",
+   "domaine_validite": "Même valeur pour une hausse et pour une baisse ; toute asymétrie relève de la fiche TVA (eco-fiscalite), sourcée et relue par neutralite",
+   "statut": "source",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "insee-g2017-04-mesange",
+     "page": "p. 113 (répercussion de la TVA sur les prix « instantanée et intégrale ») ; p. 73 (prix de demande comptable)"
+    }
+   ],
+   "mecanismes": [
+    "MAC-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Convention comptable du modèle Mésange, pas une mesure de l'incidence : p. 113, répercussion de la TVA « instantanée et intégrale » ; p. 73, prix de demande comptables (réserve 1 de verificateur-sources, J1-VS4). Statut source le 2026-12-15 (econometre, J1-C1-R3) : la source vérifiée porte cette convention à la page citée, et le paramètre ne prétend pas mesurer davantage. « Pourquoi ce chiffre ? » doit le dire : « convention du modèle de l'Insee et de la DG Trésor ». Une répercussion partielle sur les prix est un comportement omis du levier TVA, affiché comme biais dans les deux sens (validation/preenregistrement/C1-exposition-leviers.md, § 2.4), pas une valeur de ce paramètre.",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "macro.prix.tension_demande",
+   "libelle": "Effet transitoire de la croissance de l'écart de production sur le prix hors taxes",
+   "unite": "sans_dimension",
+   "centrale": 0.08,
+   "basse": 0.03,
+   "haute": 0.1,
+   "distribution": "triangulaire",
+   "domaine_validite": "MAC-001, section 1 ; effet nul à long terme par construction",
+   "statut": "source",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "insee-g2017-04-mesange",
+     "page": "p. 71, élasticités du prix de production à la demande (0,03 ; 0,08 ; 0,10 ; 0,06 ; 0)"
+    }
+   ],
+   "mecanismes": [
+    "MAC-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Les bornes sont les valeurs du tableau à l'impact et à 2 ans, pas un intervalle de confiance. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "macro.prix.vitesse_ajustement",
+   "libelle": "Vitesse trimestrielle d'ajustement du prix hors taxes vers son prix cible (coûts salariaux et importés)",
+   "unite": "sans_dimension",
+   "centrale": 0.15,
+   "basse": 0.1,
+   "haute": 0.25,
+   "distribution": "triangulaire",
+   "domaine_validite": "MAC-001, section 1",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "ecoles": {
+    "offre": "haute",
+    "nouvelle_synthese": "centrale"
+   },
+   "sources": [
+    {
+     "id": "insee-g2017-04-mesange",
+     "page": "p. 107, variante « cotisations sociales employeurs » (baisse uniforme de 3,7 points du taux, 1 point de PIB ex ante ; prix à la consommation −0,36 ; −0,70 ; −0,87 ; −1,09 à 1, 2, 3 et 5 ans)"
+    }
+   ],
+   "mecanismes": [
+    "MAC-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Calage approché hors modèle assemblé ; à refaire par econometre sur le moteur. Cette ligne de la variante sert au calage et sort donc de l'épisode des multiplicateurs proposé.",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "macro.productivite.croissance_tendancielle",
+   "libelle": "Croissance annuelle tendancielle de la productivité du travail",
+   "unite": "part",
+   "centrale": 0.007,
+   "basse": 0.004,
+   "haute": 0.01,
+   "distribution": "triangulaire",
+   "domaine_validite": "Horizon de 3 à 13 ans ; productivité horaire assimilée à la productivité par tête",
+   "statut": "source",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "cor-ra-2025-synthese",
+     "page": "p. 12 (productivité horaire du travail de 0,7 % à long terme, sensibilités à 0,4 % et 1,0 %)"
+    },
+    {
+     "id": "insee-g2017-04-mesange",
+     "page": "p. 101 (efficience de 1,2 % par an sur 1991-2014 dans le compte central ; hors fourchette retenue)"
+    }
+   ],
+   "mecanismes": [
+    "MAC-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Centrale et bornes lues (COR, p. 12 : hypothèses conventionnelles de projection de la productivité horaire, pas des estimations).",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "macro.salaires.indexation_prix_impact",
+   "libelle": "Indexation du salaire moyen sur les prix à la consommation, trimestre même",
+   "unite": "sans_dimension",
+   "centrale": 0.15,
+   "basse": 0.15,
+   "haute": 0.15,
+   "distribution": "fixe",
+   "domaine_validite": "MAC-001, section 2",
+   "statut": "source",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "insee-g2017-04-mesange",
+     "page": "p. 64, tableaux des élasticités du salaire aux prix (0,14 qualifiés, 0,16 non qualifiés), colonne t"
+    }
+   ],
+   "mecanismes": [
+    "MAC-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. 0,15 est la moyenne des deux valeurs lues p. 64 (0,14 qualifiés, 0,16 non qualifiés).",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "macro.salaires.indexation_prix_retardee",
+   "libelle": "Indexation du salaire moyen sur les prix à la consommation du trimestre précédent",
+   "unite": "sans_dimension",
+   "centrale": 0.45,
+   "basse": 0.45,
+   "haute": 0.45,
+   "distribution": "fixe",
+   "domaine_validite": "MAC-001, section 2",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "insee-g2017-04-mesange",
+     "page": "p. 64 (0,59 et 0,70 à 1 an) ; dérivé"
+    }
+   ],
+   "mecanismes": [
+    "MAC-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Donne 0,60 à 1 an et 0,84 à 2 ans, contre 1,08 dans Mésange (dépassement non reproduit, déclaré).",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "macro.salaires.semi_elasticite_chomage",
+   "libelle": "Semi-élasticité de long terme du salaire au taux de chômage (logarithme du salaire par point de chômage)",
+   "unite": "par_point",
+   "centrale": 0.018,
+   "basse": 0.015,
+   "haute": 0.023,
+   "distribution": "triangulaire",
+   "domaine_validite": "Chômage de 5 à 12 % ; MAC-001, section 2",
+   "statut": "source",
+   "nature": "monde",
+   "ecoles": {
+    "keynesienne": "basse",
+    "offre": "haute"
+   },
+   "sources": [
+    {
+     "id": "insee-g2017-04-mesange",
+     "page": "p. 62-63 (−0,020 qualifiés, −0,015 non qualifiés, −0,018 agrégé ; −0,023 dans Mésange 2010)"
+    }
+   ],
+   "mecanismes": [
+    "MAC-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée.",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "macro.salaires.vitesse_ajustement",
+   "libelle": "Vitesse trimestrielle de rappel du salaire moyen vers son niveau de long terme (courbe WS)",
+   "unite": "sans_dimension",
+   "centrale": 0.13,
+   "basse": 0.08,
+   "haute": 0.2,
+   "distribution": "triangulaire",
+   "domaine_validite": "MAC-001, section 2",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "ecoles": {
+    "keynesienne": "basse",
+    "offre": "haute"
+   },
+   "sources": [
+    {
+     "id": "insee-g2017-04-mesange",
+     "page": "p. 64, ligne « taux de chômage (+1 point) » (−0,61 ; −1,09 ; −1,83 ; −1,98 à 1, 2, 5 ans et long terme, qualifiés)"
+    }
+   ],
+   "mecanismes": [
+    "MAC-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Centrale dérivée (0,30 ; 0,59 ; 0,92 du long terme à 1, 2 et 5 ans) ; bornes de jeu.",
+   "fichier": "registre/macro.yaml"
   },
   {
    "id": "mobilite.benefices.semi_elasticite",
@@ -1310,6 +4709,537 @@
    "fichier": "registre/elasticites_initiales.yaml"
   },
   {
+   "id": "politique.assemblee_depart.sieges.centre_liberal",
+   "libelle": "Sièges de la famille centre libéral dans l'Assemblée de départ",
+   "unite": "entier",
+   "centrale": 124,
+   "basse": 124,
+   "haute": 124,
+   "distribution": "fixe",
+   "domaine_validite": "État initial du scénario de juin 2027 ; indépendant de la famille du joueur",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "an-effectifs-groupes-17e-legislature",
+     "page": "tableau des effectifs des groupes (membres et apparentés), consulté le 2026-12-14"
+    }
+   ],
+   "mecanismes": [
+    "POL-003"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Critère unique de POL-003, appliqué sans exception (S1-a) : deux groupes dont le parti principal est codé libéral par ParlGov (89 et 35 sièges). Le groupe dont le parti est codé conservateur par ParlGov (37 sièges) va en droite. Variante V3 (CHES avant ParlGov, pour tous les partis) : 161.",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.assemblee_depart.sieges.divers",
+   "libelle": "Sièges du bloc sans famille (groupe hétérogène, non-inscrits, sièges vacants) dans l'Assemblée de départ",
+   "unite": "entier",
+   "centrale": 39,
+   "basse": 39,
+   "haute": 39,
+   "distribution": "fixe",
+   "domaine_validite": "État initial du scénario de juin 2027 ; bloc non sélectionnable par le joueur",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "an-effectifs-groupes-17e-legislature",
+     "page": "tableau des effectifs des groupes (membres et apparentés), consulté le 2026-12-14"
+    }
+   ],
+   "mecanismes": [
+    "POL-003"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "24 sièges d'un groupe sans majorité nette dans une famille, 12 non-inscrits, 3 sièges vacants supposés pourvus.",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.assemblee_depart.sieges.droite",
+   "libelle": "Sièges de la famille droite dans l'Assemblée de départ",
+   "unite": "entier",
+   "centrale": 101,
+   "basse": 101,
+   "haute": 101,
+   "distribution": "fixe",
+   "domaine_validite": "État initial du scénario de juin 2027 ; indépendant de la famille du joueur",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "an-effectifs-groupes-17e-legislature",
+     "page": "tableau des effectifs des groupes (membres et apparentés), consulté le 2026-12-14"
+    }
+   ],
+   "mecanismes": [
+    "POL-003"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Critère unique de POL-003 (réserve S1), appliqué sans exception (S1-a) : 47 et 37 sièges de deux groupes dont le parti principal est codé conservateur par ParlGov, plus 17 sièges d'un groupe absent de ParlGov et de CHES, classé par son orientation déclarée. Variante obligatoire V1 : 84 ; variante V3 (CHES avant ParlGov) : 64.",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.assemblee_depart.sieges.droite_nationale",
+   "libelle": "Sièges de la famille droite nationale dans l'Assemblée de départ",
+   "unite": "entier",
+   "centrale": 120,
+   "basse": 120,
+   "haute": 120,
+   "distribution": "fixe",
+   "domaine_validite": "État initial du scénario de juin 2027 ; indépendant de la famille du joueur",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "an-effectifs-groupes-17e-legislature",
+     "page": "tableau des effectifs des groupes (membres et apparentés), consulté le 2026-12-14"
+    }
+   ],
+   "mecanismes": [
+    "POL-003"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Critère unique de POL-003 (réserve S1). Variante obligatoire V1 (groupe UDR en droite nationale) : 137.",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.assemblee_depart.sieges.ecologistes",
+   "libelle": "Sièges de la famille écologiste dans l'Assemblée de départ",
+   "unite": "entier",
+   "centrale": 39,
+   "basse": 39,
+   "haute": 39,
+   "distribution": "fixe",
+   "domaine_validite": "État initial du scénario de juin 2027 ; indépendant de la famille du joueur",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "an-effectifs-groupes-17e-legislature",
+     "page": "tableau des effectifs des groupes (membres et apparentés), consulté le 2026-12-14"
+    }
+   ],
+   "mecanismes": [
+    "POL-003"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Critère unique de POL-003 : un groupe dont le parti principal est codé verts et écologistes par ParlGov et par CHES. Famille ajoutée au choix de départ de la démo (ADR 0006, point 8), sans traitement propre. Règle 3 (parti principal à plus de la moitié des membres) à chiffrer sur an-rattachement-financier-deputes.",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.assemblee_depart.sieges.gauche_radicale",
+   "libelle": "Sièges de la famille gauche radicale dans l'Assemblée de départ",
+   "unite": "entier",
+   "centrale": 87,
+   "basse": 87,
+   "haute": 87,
+   "distribution": "fixe",
+   "domaine_validite": "État initial du scénario de juin 2027 ; indépendant de la famille du joueur",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "an-effectifs-groupes-17e-legislature",
+     "page": "tableau des effectifs des groupes (membres et apparentés), consulté le 2026-12-14"
+    }
+   ],
+   "mecanismes": [
+    "POL-003"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.assemblee_depart.sieges.sociale_democratie",
+   "libelle": "Sièges de la famille sociale-démocrate dans l'Assemblée de départ",
+   "unite": "entier",
+   "centrale": 67,
+   "basse": 67,
+   "haute": 67,
+   "distribution": "fixe",
+   "domaine_validite": "État initial du scénario de juin 2027 ; indépendant de la famille du joueur",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "an-effectifs-groupes-17e-legislature",
+     "page": "tableau des effectifs des groupes (membres et apparentés), consulté le 2026-12-14"
+    }
+   ],
+   "mecanismes": [
+    "POL-003"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.assemblee_depart.sieges.souverainistes",
+   "libelle": "Sièges de la famille souverainiste dans l'Assemblée de départ",
+   "unite": "entier",
+   "centrale": 0,
+   "basse": 0,
+   "haute": 0,
+   "distribution": "fixe",
+   "domaine_validite": "État initial du scénario de juin 2027 ; indépendant de la famille du joueur",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "an-effectifs-groupes-17e-legislature",
+     "page": "tableau des effectifs des groupes (membres et apparentés), consulté le 2026-12-14"
+    }
+   ],
+   "mecanismes": [
+    "POL-003"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Aucun groupe de l'Assemblée relevée ne se rattache à cette famille (POL-003, question 1).",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.mobilisation.seuil",
+   "libelle": "Seuil de rejet d'une base (perte perçue moyenne, en multiples de la perte de référence) qui déclenche un appel à mobiliser, commun à toutes les bases",
+   "unite": "sans_dimension",
+   "centrale": 0.2,
+   "basse": 0.1,
+   "haute": 0.35,
+   "distribution": "triangulaire",
+   "domaine_validite": "Toutes les bases, toutes les mesures, les deux formes (grève, blocages et manifestations)",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [],
+   "mecanismes": [
+    "POL-004"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Spec 30 : hypothèse de jeu calibrée qualitativement. Appel déterministe au franchissement du seuil du monde caché. Calibrage de la phase C sur les épisodes de POL-004 (la base perd par un prélèvement ou une contrainte ; la base perd une prestation, une dépense ou une protection ; contre-exemples des deux sortes), poids égaux par section. K3 absente de toute partie avant les sept assiettes et ce calibrage.",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.opinion.aversion_perte",
+   "libelle": "Coefficient d'aversion à la perte (une perte pèse lambda fois un gain égal) dans la perception d'une mesure",
+   "unite": "sans_dimension",
+   "centrale": 1.955,
+   "basse": 1.5,
+   "haute": 2.5,
+   "distribution": "triangulaire",
+   "domaine_validite": "Pertes et gains de quelques pour cent du revenu disponible ; même valeur pour toute mesure, tout sens et tout segment (POL-001)",
+   "statut": "a_verifier",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "brown-imai-vieider-camerer-2024",
+     "page": "annexe en ligne de l'AEA, tableau C.1, p. 18, modèle M2 (moyenne de population 1,955, intervalle de crédibilité bayésien à 95 % [1,820 ; 2,102])"
+    },
+    {
+     "id": "tversky-kahneman-1992"
+    }
+   ],
+   "mecanismes": [
+    "POL-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Centrale : moyenne de population de la méta-analyse de Brown et al. (2024), source verifiee par verificateur-sources le 2026-12-14 dans l'annexe en ligne (tableau C.1, p. 18, modèle M2 ; le texte principal n'est pas ouvert, d'où l'abandon de la référence « résumé, p. 485 »). L'intervalle [1,820 ; 2,102] est un intervalle de crédibilité de la moyenne, pas la dispersion des individus (hétérogénéité entre études τ = 0,743). Les bornes 1,5 et 2,5 élargissent cet intervalle (hypothèse de jeu) pour le transfert des choix en laboratoire à la perception d'une mesure publique (POL-001, Limites) ; d'où le statut a_verifier maintenu sur l'ensemble, à trancher par econometre (centrale sourcée, bornes de jeu).",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.opinion.horizon_rejet",
+   "libelle": "Horizon h sur lequel la variation de revenu d'une mesure est perçue, à partir de sa date d'effet",
+   "unite": "annees",
+   "centrale": 1.0,
+   "basse": 1.0,
+   "haute": 1.0,
+   "distribution": "fixe",
+   "domaine_validite": "Fenêtre incluse dans l'horizon de prévision de 12 trimestres ; sans effet en phase B (effet mécanique constant) ; fixé au J1",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "healy-lenz-2014"
+    }
+   ],
+   "mecanismes": [
+    "POL-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Ordre de grandeur appuyé sur la myopie rétrospective des électeurs (Healy et Lenz 2014 : la fin de période, environ la dernière année, pèse le plus), source non ouverte. Fixé au J1 (revue du directeur de jeu, 2026-12-15) : sans effet en phase B, le tirer n'ajouterait que du bruit.",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.opinion.perception_solde",
+   "libelle": "Poids du solde public perçu (part du foyer dans la variation du solde, clé proportionnelle au revenu) dans la variation perçue d'une mesure",
+   "unite": "sans_dimension",
+   "centrale": 0.5,
+   "basse": 0,
+   "haute": 1,
+   "distribution": "triangulaire",
+   "domaine_validite": "Même terme pour une hausse et pour une baisse du déficit (POL-001, équation 1 bis). N'agit qu'avec la variation du solde du lot J1-C3 (FIN-) et la fenêtre à comportements, prix et emploi ; sans effet en phase B, où la variation du solde n'est pas fournie au terme (réserve P1-b)",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "brender-drazen-2006-wp",
+     "page": "tableau 2 (p. 41 du PDF), colonnes 2 et 5 ; tableau 6 (p. 45), colonnes 1 et 4 ; tableau 7 (p. 46), colonnes 1 et 3 ; tableau 5 (p. 44) ; définitions p. 10, 11, 29 et 30 imprimées ; tableaux A-2 et A-3 (p. 36-39 du PDF) et tableau 1 (p. 40 du PDF) pour x̄"
+    },
+    {
+     "id": "barro-1974"
+    },
+    {
+     "id": "buchanan-wagner-1977"
+    },
+    {
+     "id": "alesina-perotti-tavares-1998",
+     "page": "p. 198-199 (article p. 197-248)"
+    },
+    {
+     "id": "bansak-bechtel-margalit-2021",
+     "page": "figure 1"
+    },
+    {
+     "id": "brender-drazen-2008"
+    }
+   ],
+   "mecanismes": [
+    "POL-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "P1 levée sur la valeur par neutralite (tâche J1-N4, docs/neutralite/revue-alpha-p1.md) ; réserve d'exposition P1-d, BLOQUANTE : le rejet prévu n'est pas montré au public avant la fusion de J1-C3 et la campagne appariée (valeur inscrite, V-alpha0, V-haute). Règle P1-c de POL-001 appliquée telle qu'écrite avant la lecture des coefficients ; valeur inscrite inchangée. alpha_bas = 0 : signe appuyé par Alesina et al. 1998 (les consolidations ne sont pas sanctionnées), Bansak et al. 2021 (préférence déclarée pour l'austérité) et Brender et Drazen 2006 (aucun groupe de pays où le déficit aide à la réélection) ; borne de l'illusion fiscale (Buchanan et Wagner 1977). alpha_haut : la source ne borne pas alpha_haut. Dans les pays développés (échantillon fixé par la règle), le solde pèse sur la réélection et la croissance n'y a pas d'effet mesurable (GDPPC_gr - 3,077, p = 0,615 ; - 0,092, p = 0,988), et ce rapport est compatible avec des valeurs supérieures à 1. Le plafond 1 est un choix théorique (équivalence ricardienne, Barro 1974), en hypothèse de jeu ; les données ne le soutiennent pas, elles vont du côté d'un alpha >= 1. Mode 0,5 : milieu de [0 ; 1], choix d'ignorance de la règle P1-c. UNITÉS (J1-VS3) : BALCH_term est une variation de niveau du solde de l'administration centrale en points de PIB (moyenne des années -1 et -2 moins moyenne des années -3 et -4, année d'élection exclue : fenêtre fixe de quatre ans) ; GDPPC_gr est une croissance annuelle moyenne sur x années en fonction. Le rapport beta_solde / beta_revenu sous-estime alpha d'un facteur d'environ x, que la source ne donne pas. x̄ = 4 ans, hypothèse de jeu dérivée de la source : médiane des 157 écarts entre élections successives des 23 pays développés du tableau A-3 (164 et 180 élections, comme au tableau 1) ; moyenne 4,16 sur tous les écarts, 3,68 sur les écarts de 5 ans au plus ; médiane 4 aussi sur les 74 pays. x̄ ne sert qu'à la variante haute. Contrôle (non utilisé pour la valeur) : seul échantillon où le rapport est borné, démocraties anciennes, échantillon élargi (tableau 6, colonne 4) : 0,72 (environ 2,9 converti par x̄) ; borne par les extrêmes des coefficients [0,08 ; 3,71] (pas un intervalle à 90 % du rapport ; à titre indicatif, covariance supposée nulle : delta [- 0,03 ; 1,47], Fieller [0,13 ; 2,36]). VARIANTES DES ROBOTS (condition C2, plan apparié sur les mêmes graines et les mêmes mondes, seul le tirage d'alpha change) : V-alpha0, alpha = 0 fixe, pour mesurer, sans faire échouer le critère ; V-haute, triangulaire [0 ; 14,84] (x̄ x 3,71), mode 7,42 par la même règle. ACTIVATION (P1-b) : alpha > 0 n'entre en jeu que dans le même lot que la fenêtre à comportements, prix et emploi de J1-C3, qui fournit aussi la variation du solde (FIN-). Jusque-là, le moteur ne fournit pas la variation du solde au terme 1 bis : la valeur tirée de alpha reste sans effet, et l'asymétrie de la phase B demeure, avec la mention « réserve P1 ».",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.opinion.perte_reference",
+   "libelle": "Perte de référence (part du revenu disponible, après aversion à la perte) qui sert d'unité d'intensité du rejet",
+   "unite": "part",
+   "centrale": 0.02,
+   "basse": 0.02,
+   "haute": 0.02,
+   "distribution": "fixe",
+   "domaine_validite": "Unité sans plafond (intensité linéaire) ; même valeur pour les pertes et pour les gains, pour toute mesure et tout segment ; fixée au J1",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [],
+   "mecanismes": [
+    "POL-001",
+    "POL-002",
+    "POL-004"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Aucune mesure publiée directe. Ancienne « perte de saturation » : le plafond par foyer est supprimé (revue du directeur de jeu, une seule saturation). À juger en phase C sur des pertes concentrées des deux côtés de la distribution (réserve P4).",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.opinion.retention_mensuelle_rejet",
+   "libelle": "Part du stock de rejet (et du stock de gain perçu) d'une mesure qui subsiste d'un mois au suivant",
+   "unite": "part",
+   "centrale": 0.944,
+   "basse": 0.891,
+   "haute": 0.972,
+   "distribution": "triangulaire",
+   "domaine_validite": "Demi-vies de 6 à 24 mois ; même valeur pour les pertes et pour les gains",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [],
+   "mecanismes": [
+    "POL-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "0,944, 0,891 et 0,972 sont 2^(-1/12), 2^(-1/6) et 2^(-1/24) arrondis au millième. Spec 30 : le rejet « décroît lentement ». À juger sur la dynamique de CARBONE-2018 et RETR-2023.",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.opinion.revenu_plancher",
+   "libelle": "Plancher du revenu disponible de référence d'un foyer dans le calcul de la variation relative",
+   "unite": "euros",
+   "centrale": 12000,
+   "basse": 12000,
+   "haute": 12000,
+   "distribution": "fixe",
+   "domaine_validite": "Garde-fou numérique pour les revenus de référence nuls ou négatifs",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [],
+   "mecanismes": [
+    "POL-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Ordre de grandeur des bas revenus disponibles annuels d'un adulte ; à remplacer par une valeur publiée (seuil de pauvreté de l'Insee) avec la population de la phase C.",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.popularite.borne_basse",
+   "libelle": "Borne basse de calcul de la popularité d'un segment",
+   "unite": "part",
+   "centrale": 0.02,
+   "basse": 0.02,
+   "haute": 0.02,
+   "distribution": "fixe",
+   "domaine_validite": "Borne de calcul",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [],
+   "mecanismes": [
+    "POL-002"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.popularite.borne_haute",
+   "libelle": "Borne haute de calcul de la popularité d'un segment",
+   "unite": "part",
+   "centrale": 0.98,
+   "basse": 0.98,
+   "haute": 0.98,
+   "distribution": "fixe",
+   "domaine_validite": "Borne de calcul",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [],
+   "mecanismes": [
+    "POL-002"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.popularite.depart",
+   "libelle": "Popularité de l'exécutif au départ (part des adultes satisfaits), au lendemain de la présidentielle fictive",
+   "unite": "part",
+   "centrale": 0.55,
+   "basse": 0.55,
+   "haute": 0.55,
+   "distribution": "fixe",
+   "domaine_validite": "Scénario de juin 2027 ; identique pour toutes les familles du joueur",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "sainte-marie-2020-rpp"
+    }
+   ],
+   "mecanismes": [
+    "POL-002"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "D'après les séries de l'Ifop citées par la source (lue par le politologue le 2026-12-14), tout président nouvellement élu dépasse 50 % de satisfaits, sauf en 1974 ; 0,55 est un ordre de grandeur de jeu.",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.popularite.niveau_long_terme",
+   "libelle": "Niveau vers lequel revient la popularité de l'exécutif sans mesure nouvelle (fin de l'état de grâce)",
+   "unite": "part",
+   "centrale": 0.35,
+   "basse": 0.25,
+   "haute": 0.45,
+   "distribution": "triangulaire",
+   "domaine_validite": "Mandat de 3 ans au J1",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "ifop-indices-popularite-2025-10"
+    }
+   ],
+   "mecanismes": [
+    "POL-002"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Niveaux de milieu de mandat à extraire de la série de l'Ifop par verificateur-sources ; valeur de jeu d'ici là.",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.popularite.retention_mensuelle_etat_de_grace",
+   "libelle": "Part de l'écart entre la popularité structurelle et son niveau de long terme qui subsiste d'un mois au suivant",
+   "unite": "part",
+   "centrale": 0.944,
+   "basse": 0.891,
+   "haute": 0.972,
+   "distribution": "triangulaire",
+   "domaine_validite": "Demi-vies de l'état de grâce de 6 à 24 mois",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "ifop-indices-popularite-2025-10"
+    },
+    {
+     "id": "sainte-marie-2020-rpp"
+    }
+   ],
+   "mecanismes": [
+    "POL-002"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Mêmes valeurs numériques que la rétention du rejet, par coïncidence de l'ordre de grandeur ; paramètres distincts.",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.popularite.sensibilite_solde_percu",
+   "libelle": "Points de popularité d'un segment par unité de solde perçu des mesures (POL-001)",
+   "unite": "sans_dimension",
+   "centrale": 0.15,
+   "basse": 0.08,
+   "haute": 0.25,
+   "distribution": "triangulaire",
+   "domaine_validite": "Solde perçu de -1 à +1 (multiples de la perte de référence) ; fourchette suivant la littérature du vote économique",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [],
+   "mecanismes": [
+    "POL-002"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Un segment entièrement saturé de pertes perd 15 points (centrale). À juger sur CARBONE-2018 et RETR-2023 (quelques points de popularité nationale).",
+   "fichier": "registre/politique.yaml"
+  },
+  {
+   "id": "politique.sondage.taille_echantillon",
+   "libelle": "Taille de l'échantillon du sondage mensuel de popularité (projection du modèle)",
+   "unite": "entier",
+   "centrale": 1000,
+   "basse": 1000,
+   "haute": 1000,
+   "distribution": "fixe",
+   "domaine_validite": "Erreur d'échantillonnage seule, sans effet d'institut",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "ifop-indices-popularite-2025-10"
+    }
+   ],
+   "mecanismes": [
+    "POL-002"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Taille usuelle des baromètres mensuels, à vérifier sur la notice du baromètre cité.",
+   "fichier": "registre/politique.yaml"
+  },
+  {
    "id": "retraites.age_legal.effet_activite",
    "libelle": "Effet d'un recul de 2 ans de l'âge légal sur l'activité des personnes concernées",
    "unite": "points",
@@ -1332,6 +5262,122 @@
    "note": "Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.",
    "nature": "monde",
    "fichier": "registre/elasticites_initiales.yaml"
+  },
+  {
+   "id": "travail.cout.elasticite_emploi_bas_salaires",
+   "libelle": "Élasticité (en valeur absolue) de l'emploi au coût réel du travail, salaires jusqu'au seuil bas",
+   "unite": "sans_dimension",
+   "centrale": 0.68,
+   "basse": 0.3,
+   "haute": 1.0,
+   "distribution": "triangulaire",
+   "domaine_validite": "Salaires de 1 à 1,6 SMIC ; variations du taux employeur de quelques points",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "ecoles": {
+    "offre": "haute",
+    "keynesienne": "basse"
+   },
+   "sources": [
+    {
+     "id": "insee-g2017-04-mesange",
+     "page": "p. 47 (élasticité de long terme de l'emploi non qualifié à son coût, −0,68)"
+    }
+   ],
+   "mecanismes": [
+    "TRA-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "−0,68 calibré pour reproduire l'agrégat (estimé librement −0,58, Mésange p. 47) ; e-mod.fr retient −0,30 en agrégé (ofce-wp-2018-30-ducoudre-yol, p. 9) ; tirage conditionné ε_bas ≥ ε_haut ; borne haute 1,0 hypothese_de_jeu. Transposition de catégorie : élasticité par qualification appliquée par tranche de salaire (TRA-001). Statut hypothese_de_jeu le 2026-12-15 (econometre, J1-C1-R3) : centrale lue p. 47 de la source vérifiée (calibrée dans Mésange ; −0,58 estimée librement) ; borne basse 0,30 d'e-mod.fr (ofce-wp-2018-30-ducoudre-yol, p. 9, cité en note) ; borne haute 1,0 de jeu.",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "travail.cout.elasticite_emploi_hauts_salaires",
+   "libelle": "Élasticité (en valeur absolue) de l'emploi au coût réel du travail, salaires au-delà du seuil haut",
+   "unite": "sans_dimension",
+   "centrale": 0.33,
+   "basse": 0.15,
+   "haute": 0.5,
+   "distribution": "triangulaire",
+   "domaine_validite": "Salaires au-delà de 2,5 SMIC",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "ecoles": {
+    "keynesienne": "basse"
+   },
+   "sources": [
+    {
+     "id": "insee-g2017-04-mesange",
+     "page": "p. 47 (élasticité de long terme de l'emploi qualifié à son coût, −0,33)"
+    }
+   ],
+   "mecanismes": [
+    "TRA-001"
+   ],
+   "verifie_par": "verificateur-sources",
+   "verifie_le": "2026-12-15",
+   "note": "Bornes ± 50 % environ (hypothese_de_jeu). Tirage conditionné ε_bas ≥ ε_haut avec travail.cout.elasticite_emploi_bas_salaires (rejet des tirages contraires, règle de validation/preenregistrement/C1-recalage-et-tirages.md, § 3) : rejet de 1,7 % des paires, lois marginales presque inchangées (moyennes 0,665 et 0,325 contre 0,660 et 0,327 sans condition). Statut hypothese_de_jeu le 2026-12-15 (econometre, J1-C1-R3) : centrale lue p. 47 de la source vérifiée ; bornes ± 50 % de jeu.",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "travail.cout.seuil_bas_salaires",
+   "libelle": "Salaire (en multiples du SMIC) jusqu'auquel s'applique l'élasticité des bas salaires",
+   "unite": "sans_dimension",
+   "centrale": 0.9,
+   "basse": 0.9,
+   "haute": 0.9,
+   "distribution": "fixe",
+   "domaine_validite": "TRA-001, interpolation entre les deux élasticités ; strictement inférieur à travail.cout.seuil_hauts_salaires",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "insee-g2017-04-mesange",
+     "page": "p. 46-47 (part de l'emploi non qualifié, 31 %, cible du contrôle R2 ; fourchette de jeu ± 5 points)"
+    }
+   ],
+   "mecanismes": [
+    "TRA-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Seuil fixé par la règle 3 du contrôle R2 (validation/preenregistrement/C1-recalage-et-tirages.md, § 2 ; calcul dans validation/diagnostics/C1-revue-econometre-2026-12-15.md, § 11.3) : translation de −0,70 des seuils 1,6 et 2,5, écart de 0,9 conservé, plus petite translation par pas de 0,05 SMIC qui ramène n_bas dans [26 % ; 36 %]. Avec 0,9 et 1,8 sur la table des tranches de 2023 (data/jeu/macro.json, tranches_salaires), n_bas = 33,4 % et Σ n_k ε_k = 0,447 au monde central (recalculé le 2026-12-16), contre 71,1 % et 0,579 avec 1,6 et 2,5. C'est un calage sur une part d'emploi publiée, pas sur la cible d'un épisode. Inscrit dans la PR de C1-4, avant la régénération des références (ADR 0003-A8, point 9). Aucune tranche du paquet n'est sous 0,9 (r_0 = 0,969) : ε_bas est l'ancre de l'interpolation. Historique : 1,6 jusqu'au 2026-12-16 (domaine « salaires de 1 à 1,6 SMIC » de docs/spec/02-elasticites-et-sources.md). La page citée est celle du protocole, dans une source vérifiée ; le relevé du 31 % reste à confirmer par verificateur-sources.",
+   "fichier": "registre/macro.yaml"
+  },
+  {
+   "id": "travail.cout.seuil_hauts_salaires",
+   "libelle": "Salaire (en multiples du SMIC) au-delà duquel s'applique l'élasticité des hauts salaires",
+   "unite": "sans_dimension",
+   "centrale": 1.8,
+   "basse": 1.8,
+   "haute": 1.8,
+   "distribution": "fixe",
+   "domaine_validite": "TRA-001, interpolation entre les deux élasticités ; strictement supérieur à travail.cout.seuil_bas_salaires",
+   "statut": "hypothese_de_jeu",
+   "nature": "monde",
+   "sources": [
+    {
+     "id": "insee-g2017-04-mesange",
+     "page": "p. 46-47 (part de l'emploi non qualifié, 31 %, cible du contrôle R2 ; fourchette de jeu ± 5 points)"
+    }
+   ],
+   "mecanismes": [
+    "TRA-001"
+   ],
+   "verifie_par": null,
+   "verifie_le": null,
+   "note": "Même contrôle R2 que travail.cout.seuil_bas_salaires (validation/diagnostics/C1-revue-econometre-2026-12-15.md, § 11.3) : translation de −0,70 conservant l'écart ρ_haut − ρ_bas = 0,9 ; n_bas = 33,4 %. Inscrit dans la PR de C1-4 (ADR 0003-A8, point 9). Historique : 2,5 jusqu'au 2026-12-16, justifié par le plafond d'assiette du CICE (tepp-2020-cice-rapport-vi, p. 4, introduction, 1er paragraphe, vérifié par verificateur-sources le 2026-12-15) ; cette source ne justifie plus la valeur 1,8 et sort de la liste des sources.",
+   "fichier": "registre/macro.yaml"
   }
- ]
+ ],
+ "contraintes_tirage": [
+  {
+   "id": "tra001.r1.ordre_elasticites_emploi",
+   "a": "travail.cout.elasticite_emploi_bas_salaires",
+   "relation": "superieur_ou_egal",
+   "b": "travail.cout.elasticite_emploi_hauts_salaires"
+  }
+ ],
+ "textes_prepares": []
 }

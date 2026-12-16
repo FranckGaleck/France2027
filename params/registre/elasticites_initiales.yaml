@@ -85,20 +85,6 @@
   verifie_par: null
   verifie_le: null
   note: Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.
-- id: macro.multiplicateur.depense.an1
-  libelle: Multiplicateur de dépense publique, première année, France
-  unite: sans_dimension
-  centrale: 1.0
-  basse: 0.5
-  haute: 1.5
-  distribution: triangulaire
-  domaine_validite: pas de taux plancher, écart de production modéré
-  statut: a_verifier
-  sources:
-  - id: mesange-2017
-  verifie_par: null
-  verifie_le: null
-  note: Valeur de départ de la spec ; à vérifier et à sourcer à la page près avant usage.
 - id: logement.offre.elasticite_prix
   libelle: Élasticité-prix de l'offre de logements, moyenne France
   unite: sans_dimension

@@ -1,0 +1,17 @@
+# Textes fr des fragments « rejeu » (ADR 0008, point 3 ; clé complète : textes.rejeu.<id>).
+# Auteur : narrative-designer (version du prompt 2), tâche J1-N11, 2026-12-15. Statut : proposition, à relire par neutralite (par lot).
+# Définitions (conditions, rangs, poids, emplacements typés) : content/textes/rejeu.yaml.
+# Aucun chiffre écrit à la main : tout nombre est un emplacement. Aucune personne réelle ; partis de content/i18n/fr/entites.yaml.
+crochet:
+  a: "Dans ce monde, « {parametre} » se situait {quart, select, bas {dans le quart bas} milieu_bas {dans le quart juste sous la médiane} milieu_haut {dans le quart juste au-dessus de la médiane} haut {dans le quart haut} other {dans la fourchette}} de la fourchette de vos conseillers. Rejouez-le en le sachant, ou tirez-en un autre."
+  b: "Ce monde avait « {parametre} » {quart, select, bas {dans le quart bas} milieu_bas {dans le quart juste sous la médiane} milieu_haut {dans le quart juste au-dessus de la médiane} haut {dans le quart haut} other {dans la fourchette}} de ce que prévoyaient vos conseillers. Vous pouvez le rejouer en le sachant, ou en essayer un autre."
+  crise_a: "La partie s'est arrêtée en {mois_fin}. Dans ce monde, « {parametre} » se situait {quart, select, bas {dans le quart bas} milieu_bas {dans le quart juste sous la médiane} milieu_haut {dans le quart juste au-dessus de la médiane} haut {dans le quart haut} other {dans la fourchette}} de la fourchette de vos conseillers : rejouez-le en le sachant, ou tirez-en un autre."
+  crise_b: "Arrêt en {mois_fin}. « {parametre} » se situait {quart, select, bas {dans le quart bas} milieu_bas {dans le quart juste sous la médiane} milieu_haut {dans le quart juste au-dessus de la médiane} haut {dans le quart haut} other {dans la fourchette}} de la fourchette de vos conseillers dans ce monde ; vous pouvez le rejouer, ou en tirer un autre."
+aide:
+  meme: "Rejouer ce monde : mêmes paramètres cachés, mêmes chocs ; seules vos décisions changent."
+  autre: "Autre monde : de nouveaux paramètres cachés, tirés au hasard."
+quart:
+  bas: "quart bas"
+  milieu_bas: "quart juste sous la médiane"
+  milieu_haut: "quart juste au-dessus de la médiane"
+  haut: "quart haut"

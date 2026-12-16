@@ -1,0 +1,139 @@
+# E4 — Mobilisation contre la mesure, forme scénarisée (si K3 n'est pas prête au gel). Mécanisme : JEU-002 (brouillon).
+# J1-EV2 (2026-12-14) : corrections de la revue J1-N8 (EV1 condition 1, EV2, EV3, EV4).
+# designer-evenements, J1-EV1, 2026-12-14. Cadrage : j1-perimetre-demo.md §11.3, E4. Forme K3 : e04_k3_mobilisation.yaml.
+# Les deux formes sont exclusives : celle-ci exige crise.k3_absente, l'autre crise.k3.
+# J1-EV3 (2026-12-15), arbitrage J1-DJ5 §13.2 : AUCUNE mobilisation à choix dans la démo publique tant que ni K3 ni
+# la levée de la réserve P1-d ne sont acquises au 15 février 2027. Cette forme ne vit que dans la démo interne
+# (paquet interne : regles.yaml, capacites_demo_interne), avec la mention « réserve P1 », dès que les tests T1 à T10
+# de JEU-002 sont verts ; le panel et les robots jouent une partie avec et une sans (§13.6). Elle sort du plancher.
+# Titre fixé : « Mobilisation contre la mesure » (§13.1). Aucune forme de contournement (substitut du rejet prévu,
+# mobilisation tirée au hasard) n'est admise : voir docs/evenements/demo.md, §1.
+format: france2027.evenement
+version_format: 1
+id: e4
+etiquette: E4
+categorie: evenement
+statut: proposition
+valide_par: null
+chaine: mobilisation
+intention: >-
+  La réforme a un prix dans la rue, pas seulement au Parlement. Le seuil se lit au dépôt, dans le bandeau ; une
+  mobilisation contre la mesure (des appels à manifester, avec les segments qui perdent le plus) suit l'entrée en
+  vigueur. Le joueur choisit entre tenir (payer), amender (s'engager à ramener la mesure sous le seuil) et
+  suspendre (retirer, au prix d'un retrait). Le mot « grève » est réservé à la forme K3 (revue J1-N8, EV2).
+
+entree:
+  # affichage.rejet_prevu : condition 1 de la revue J1-N8 (EV1). E4 n'existe dans aucune partie tant que la réserve
+  # P1-d de POL-001 n'est pas levée ; le chargeur refuse fiche.jeu_mobilisation_scenarisee sans elle (test T1).
+  exige: [socle.evenements, crise.k3_absente, fiche.jeu_mobilisation_scenarisee, affichage.rejet_prevu]
+  facultatif: [atelier.retrait]
+
+declencheur:
+  # Toute mesure (texte, décret, retrait, texte budgétaire déposé ou non) dont la composante de rejet prévu R,
+  # la dernière calculée (au dépôt ou après la dernière concession), atteint le seuil commun, à son entrée en
+  # vigueur. Ni le sens, ni le levier, ni la voie, ni la famille ne sont lus (JEU-002).
+  type: etat
+  condition:
+    fait: mesure.entree_en_vigueur
+    nature: toute
+    rejet_prevu_min: jeu.evenements.mobilisation.seuil_rejet_prevu
+  occurrences: une_par_objet
+  objet: mesure
+  delai_min_mois: jeu.evenements.mobilisation.delai_min_mois
+  report: si_condition_tient
+
+contexte:
+  - {nom: leviers, type: entites, genre_entite: levier, source: mesure.leviers}
+  - {nom: rejet_prevu, type: entier, source: mesure.rejet_prevu_points, note: "le nombre de points que le bandeau affichait"}
+  - {nom: seuil, type: entier, source: seuil.mobilisation_points, note: "le seuil commun converti dans la même échelle que rejet_prevu"}
+  - {nom: segments, type: entites, genre_entite: segment, source: mesure.segments_au_dessus_de_la_moyenne}
+  - {nom: mois_effet, type: mois, source: mesure.mois_entree_en_vigueur}
+  - {nom: leviers_biais_affiche, type: entites, genre_entite: levier, source: mesure.leviers_biais_affiche, note: "leviers de la mesure exposés avec un biais affiché (condition R1) ; la carte montre la ligne demo.levier.biais_affiche de chacun, comme le bandeau du dépôt (revue J1-N8, EV4)"}
+
+textes:
+  titre: evenements.e4.titre
+  corps:
+    occasion: evenement.e4.corps
+    variables: []
+  emplacements: [leviers, rejet_prevu, seuil, segments, mois_effet, leviers_biais_affiche]
+  simplification_de_jeu: evenements.e4.simplification
+
+options:
+  - id: tenir
+    texte: evenements.e4.options.tenir
+    cout:
+      capital_politique: {fonction: conversion_rejet_prevu_mesure, plafond: jeu.evenements.mobilisation.cout_tenir_plafond}
+    effets:
+      - {type: aucun}
+    recit: false
+  - id: amender
+    texte: evenements.e4.options.amender
+    cout: {}
+    effets:
+      - {type: interface.ouvrir_atelier, prerempli: mesure_en_cause}
+      - type: etat.marqueur.ouvrir
+        marqueur: engagement_amendement
+        duree_mois: jeu.evenements.mobilisation.delai_amendement_mois
+        a_echeance:
+          si: aucun_texte_qui_ramene_la_mesure_sous_le_seuil
+          seuil: jeu.evenements.mobilisation.seuil_rejet_prevu
+          cout_capital_politique: {fonction: conversion_rejet_prevu_mesure, plafond: jeu.evenements.mobilisation.cout_tenir_plafond}
+    recit: false
+    note: >-
+      Promesse à échéance (Suzerain) : le joueur s'engage à déposer, avant la fin du marqueur, un texte qui ramène
+      des paramètres de la mesure vers leur valeur d'avant (sans la dépasser) et dont le rejet prévu de la mesure
+      ainsi amendée, recalculé par POL-001, passe sous le seuil commun (JEU-002, équation 4 ; revue J1-N8, EV3).
+      Le dépôt suffit : l'adoption n'est pas exigée. Le texte suit les coûts ordinaires de l'atelier ; son bandeau
+      montre « R de la mesure après ce texte, seuil ». Sinon, le coût de « tenir » est débité à l'échéance, dans
+      la limite du plancher. Sans cet engagement, « amender » (gratuit) dominerait « tenir ».
+  - id: suspendre
+    texte: evenements.e4.options.suspendre
+    cout: {ordinaire: true}
+    effets:
+      - {type: commande.deposer_retrait, mesure: mesure_en_cause}
+    recit: false
+    note: >-
+      Un retrait est une mesure : il paie le prix ordinaire d'un dépôt de nature Retrait (coût de base, rejet prévu
+      de ceux qui perdent au retrait, place, calendrier). Si le dépôt est impossible ce mois-ci, l'option affiche le
+      refus et la date possible (A4a, point 10).
+
+ordre_options: fixe
+# Politique « statu quo » (ADR 0003-A5, point 7 ; robots et tests, jamais un choix par défaut du joueur) :
+# La mesure reste en vigueur et aucun texte n'est déposé.
+statu_quo: tenir
+
+symetrie:
+  type: independance
+  justification: >-
+    Le déclencheur ne lit que l'ampleur du rejet prévu R, quel que soit le sens de la mesure : une baisse de
+    dépense qui fait des perdants mobilise comme une hausse d'impôt qui en fait autant, et un retrait qui fait des
+    perdants mobilise comme une adoption. Même seuil, même coût de « tenir » (fonction commune de R), mêmes
+    options pour toutes les mesures, toutes les voies et toutes les familles.
+
+emprunt_au_genre: >-
+  Democracy 4 : les groupes réagissent de façon prévisible une fois compris, et le seuil se lit au dépôt. Suzerain :
+  céder ou tenir engage les mois suivants (engagement d'amender, à échéance).
+
+lecture_publique:
+  - mesures entrant en vigueur ce mois (législation en vigueur, historique)
+  - composante de rejet prévu R de chaque mesure, médiane des conseillers, gardée au dépôt (POL-001, bandeau)
+  - décomposition publique de R par segment (POL-001)
+
+limites:
+  - >-
+    Aucun effet sur la production, l'opinion ou la prime de risque : aucune fiche ne les porte. « Simplification
+    de jeu », écrite dans « Pourquoi ce chiffre ? » (clé evenements.e4.simplification). Avec K3, ces effets
+    suivent POL-004 et les fiches MAC- et FIN-.
+  - >-
+    Dépend de l'exposition du rejet prévu (réserve de neutralité sur α, POL-001 P1-d) : si R ne peut pas être
+    montré, la forme scénarisée ne peut pas l'être non plus (capacité affichage.rejet_prevu exigée).
+  - >-
+    Population entière et non base (revue J1-N8, EV2) : la règle est la même dans les deux sens, son écart au réel
+    ne l'est pas. Elle sous-estime surtout les mobilisations des groupes organisés et restreints (agents publics,
+    professions à statut) ; cas net de la démo : le gel du point d'indice (D2). Sans correction ; mesuré (JEU-002,
+    condition 6) ; corrigé par K3. Écrit dans evenements.e4.simplification (points dans JEU-002, « Limites »).
+  - >-
+    Biais R1 (revue J1-N8, EV4 ; critère A1 de JEU-002, bloquant à l'implémentation) : la carte suit les règles
+    d'affichage du bandeau du dépôt, biais R1 compris. Si la mesure porte sur un levier à biais affiché, la ligne du
+    biais figure sur la carte, à côté des segments (contexte leviers_biais_affiche). Test de dev-interface exigé ;
+    une carte livrée sans ce test fait de la réserve une RÉSERVE BLOQUANTE.

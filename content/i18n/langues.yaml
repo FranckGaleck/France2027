@@ -1,0 +1,7 @@
+# Langues du jeu (ADR 0008, point 7.2). fr est la langue de référence : elle définit les clés.
+# publiee : aucun null dans les catalogues, proposée par le sélecteur du build public.
+# en_cours : null permis (à traduire) ; à l'exécution, un null est remplacé par le texte fr.
+# La pseudo-langue xx est générée par `make i18n` et n'existe que dans le build de test.
+langues:
+  fr: {nom: Français, etat: publiee, reference: true}
+  en: {nom: English, etat: en_cours}

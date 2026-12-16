@@ -1,0 +1,111 @@
+# Noms des entités affichées, en français (ADR 0008, point 4.1). Fichier remplaçable : voir docs/modding/noms.md.
+# Section `partis` : jeu de noms parodiques retenu par l'humain le 2026-12-14 (jeu 1 « le mot voisin », corrigé
+# N16, N17, N19 par la revue de neutralité J1-N6). Justification : docs/narration/j1-noms-de-partis.md.
+# La colonne « parti réel évoqué » du document de narration n'entre jamais ici.
+# Crédits : « personnages et partis fictifs ; toute ressemblance est fortuite ».
+# Formes des noms qui portent leur article (J1-N10) : le générateur de formes ajoute un article devant le nom ; les noms
+# « La France Indignée », « Les Écologiques », « Le Renouvellement », « Les Constitutionnels » et « Debout le Pays »
+# écrivent donc leurs formes (sinon : « la La France Indignée »). Les sections territoires, segments et écoles viennent
+# avec J1-I18N-4. Institutions, personnages et bases : J1-N10.
+partis:
+  gauche_radicale:
+    nom: La France Indignée
+    sigle: FRI
+    genre: f
+    nombre: s
+    elision: false
+    formes: {defini: "la France Indignée", de: "de la France Indignée", a: "à la France Indignée", lieu: "dans la France Indignée"}
+  sociale_democratie:
+    nom: Parti Sociétaire
+    sigle: PSO
+    genre: m
+    nombre: s
+    elision: false
+    formes: {}
+  ecologistes:
+    nom: Les Écologiques
+    sigle: ÉCQ
+    genre: m
+    nombre: p
+    elision: false
+    formes: {defini: "les Écologiques", de: "des Écologiques", a: "aux Écologiques", lieu: "chez les Écologiques"}
+  centre_liberal:
+    nom: Le Renouvellement
+    sigle: RNL
+    genre: m
+    nombre: s
+    elision: false
+    formes: {defini: "le Renouvellement", de: "du Renouvellement", a: "au Renouvellement", lieu: "chez le Renouvellement"}
+  droite:
+    nom: Les Constitutionnels
+    sigle: CST
+    genre: m
+    nombre: p
+    elision: false
+    formes: {defini: "les Constitutionnels", de: "des Constitutionnels", a: "aux Constitutionnels", lieu: "chez les Constitutionnels"}
+  droite_nationale:
+    nom: Rassemblement Hexagonal
+    sigle: RHX
+    genre: m
+    nombre: s
+    elision: false
+    formes: {}
+  souverainistes:
+    nom: Debout le Pays
+    sigle: DLP
+    genre: m
+    nombre: s
+    elision: false
+    formes: {defini: "Debout le Pays", de: "de Debout le Pays", a: "à Debout le Pays", lieu: "chez Debout le Pays"}
+  divers:
+    nom: Listes Variées
+    sigle: LVR
+    genre: f
+    nombre: p
+    elision: false
+    formes: {}
+territoires: {}
+segments: {}
+# Institutions fictives (syndicats, patronat, centres d'études, journaux) et institutions publiques citées par les textes.
+# Noms sans article : le générateur ajoute « le », « la », « l' » (forme defini), « du »… Aucun nom d'organisation réelle ;
+# contrôle d'homonymie à faire par conformite avant la démo. Le sens de chaque nom est donné dans docs/narration/equilibre-j1.md.
+institutions:
+  union_travailleurs: {nom: "Union des Travailleurs Réunis", sigle: UTR, genre: f, nombre: s, elision: true, formes: {}}
+  confederation_dialogue: {nom: "Confédération Syndicale du Dialogue", sigle: CSD, genre: f, nombre: s, elision: false, formes: {}}
+  union_patronale: {nom: "Union Patronale de France", sigle: UPF, genre: f, nombre: s, elision: true, formes: {}}
+  chambre_independants: {nom: "Chambre des Artisans et Indépendants", sigle: CAI, genre: f, nombre: s, elision: false, formes: {}}
+  institut_offre: {nom: "Institut de l'Offre", genre: m, nombre: s, elision: true, formes: {}}
+  observatoire_demande: {nom: "Observatoire de la Demande", genre: m, nombre: s, elision: true, formes: {}}
+  centre_equilibres: {nom: "Centre d'Étude des Équilibres", genre: m, nombre: s, elision: false, formes: {}}
+  laboratoire_transition: {nom: "Laboratoire Transition", genre: m, nombre: s, elision: false, formes: {}}
+  journal_courrier: {nom: "Courrier Économique", genre: m, nombre: s, elision: false, formes: {}}
+  journal_echo: {nom: "Écho du Peuple", genre: m, nombre: s, elision: true, formes: {}}
+  journal_soir: {nom: "Quotidien du Soir", genre: m, nombre: s, elision: false, formes: {}}
+  journal_gazette: {nom: "Gazette des Régions", genre: f, nombre: s, elision: false, formes: {}}
+  journal_sillon: {nom: "Sillon Vert", genre: m, nombre: s, elision: false, formes: {}}
+  journal_rempart: {nom: "Rempart", genre: m, nombre: s, elision: false, formes: {}}
+  cour_des_comptes: {nom: "Cour des comptes", genre: f, nombre: s, elision: false, formes: {}}
+  haut_conseil_finances_publiques: {nom: "Haut Conseil des finances publiques", genre: m, nombre: s, elision: false, formes: {}}
+  agence_notation: {nom: "agence de notation", genre: f, nombre: s, elision: true, formes: {}}
+# Personnages fictifs (la ministre des Comptes publics et la réserve commune de successeurs, E3). Le genre de la personne
+# vit dans content/personnages/ (ADR 0008, point 4.4) ; le genre ci-dessous est le genre grammatical, le même. Les formes
+# sont écrites : un prénom ne prend pas d'article.
+personnages:
+  vantrenne: {nom: "Aurélie Vantrenne", genre: f, nombre: s, elision: true, formes: {defini: "Aurélie Vantrenne", de: "d'Aurélie Vantrenne", a: "à Aurélie Vantrenne"}}
+  cornevaux: {nom: "Mathilde Cornevaux", genre: f, nombre: s, elision: false, formes: {defini: "Mathilde Cornevaux", de: "de Mathilde Cornevaux", a: "à Mathilde Cornevaux"}}
+  saugrain: {nom: "Inès Saugrain", genre: f, nombre: s, elision: true, formes: {defini: "Inès Saugrain", de: "d'Inès Saugrain", a: "à Inès Saugrain"}}
+  trevignon: {nom: "Salomé Trévignon", genre: f, nombre: s, elision: false, formes: {defini: "Salomé Trévignon", de: "de Salomé Trévignon", a: "à Salomé Trévignon"}}
+  delmotte: {nom: "Gaspard Delmotte", genre: m, nombre: s, elision: false, formes: {defini: "Gaspard Delmotte", de: "de Gaspard Delmotte", a: "à Gaspard Delmotte"}}
+  marquevaux: {nom: "Lucien Marquevaux", genre: m, nombre: s, elision: false, formes: {defini: "Lucien Marquevaux", de: "de Lucien Marquevaux", a: "à Lucien Marquevaux"}}
+  pelletanche: {nom: "Hugo Pelletanche", genre: m, nombre: s, elision: false, formes: {defini: "Hugo Pelletanche", de: "de Hugo Pelletanche", a: "à Hugo Pelletanche"}}
+ecoles: {}
+# Bases de POL-004 (ADR 0008-A1) : groupes de la population, jamais une organisation réelle nommée. Les identifiants sont
+# ceux proposés par l'amendement ; la fiche POL-004 fait foi (politologue : colonne id).
+bases:
+  salaries: {nom: "salariés", genre: m, nombre: p, elision: false, formes: {}}
+  fonction_publique: {nom: "agents de la fonction publique", genre: m, nombre: p, elision: true, formes: {}}
+  retraites: {nom: "retraités", genre: m, nombre: p, elision: false, formes: {}}
+  agriculteurs: {nom: "agriculteurs", genre: m, nombre: p, elision: true, formes: {}}
+  independants: {nom: "indépendants", genre: m, nombre: p, elision: true, formes: {}}
+  organisations_patronales: {nom: "organisations patronales", genre: f, nombre: p, elision: true, formes: {}}
+  elus_locaux: {nom: "élus locaux", genre: m, nombre: p, elision: true, formes: {}}

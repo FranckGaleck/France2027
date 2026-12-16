@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Contrainte entre paramètres tirés",
+  "description": "Entrée de params/ecoles/contraintes.yaml (ADR 0003-A6, point 1) : un ordre entre deux paramètres de P, tenu par le tirage du monde caché et des membres (rejet, au plus 64 essais, repli sur les centrales). Une autre relation que superieur_ou_egal demande un amendement de l'ADR.",
+  "type": "object",
+  "required": ["id", "a", "relation", "b", "fiche", "statut", "sources", "note"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)*$"},
+    "a": {"description": "Paramètre de P à gauche de la relation (θ_a).", "type": "string", "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)+$"},
+    "relation": {"description": "superieur_ou_egal : θ_a ≥ θ_b.", "enum": ["superieur_ou_egal"]},
+    "b": {"description": "Paramètre de P à droite de la relation (θ_b).", "type": "string", "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)+$"},
+    "fiche": {"description": "Fiche de mécanisme qui impose la contrainte ; elle liste a et b dans parametres.", "type": "string", "pattern": "^[A-Z]+-[0-9]{3}$"},
+    "statut": {"enum": ["source", "hypothese_de_jeu", "a_verifier"]},
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "additionalProperties": false,
+        "properties": {"id": {"type": "string"}, "page": {"type": "string"}}
+      }
+    },
+    "note": {"description": "Effet mesuré de la condition sur la moyenne des deux lois, pour la relecture de neutralite.", "type": "string", "minLength": 20}
+  }
+}

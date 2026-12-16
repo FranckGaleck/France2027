@@ -1,0 +1,52 @@
+{
+ "format": "france2027.validation.ircom_national",
+ "version_format": 1,
+ "titre": "IRCOM 2021 (revenus 2020) : tranches de RFR au-delà de 100 000 €, total et non-résidents (DRESG), France entière",
+ "episode": "IR-2020",
+ "usage": "marges de calage (hauts revenus)",
+ "provenance": [
+  {
+   "registre": "dgfip-ircom-2021-revenus-2020",
+   "url": "https://static.data.gouv.fr/resources/limpot-sur-le-revenu-par-collectivite-territoriale-ircom/20220621-110528/ircom-2021-revenus-2020.zip",
+   "sha256": "e13e73e40daad86f8c4652d30d0e2d03ade35fa350c5fdee53f95aac54514849",
+   "octets": 16913774,
+   "fichier": "ircom-2021-revenus-2020.zip",
+   "membre": "national.xls",
+   "onglet": "nat"
+  }
+ ],
+ "extraction": "Archive IRCOM 2021, national.xls, rangs 7 à 27 (« Plus de 100 000 dont: », les 18 tranches de 100 001 à plus de 9 000 000 €, Total, « Dont non-résidents (DRESG) »), colonnes nb_foyers et rfr_euros ; mêmes rangs et colonnes que validation/donnees/ircom_national.json.",
+ "colonnes": {
+  "rang": "rang de la ligne dans le fichier national (7 à 27)",
+  "tranche_libelle": "libellé exact",
+  "niveau": "sous_total (« Plus de 100 000 dont: »), tranche, total ou dont_non_residents",
+  "borne_basse_euros": "euros de RFR ; null pour total et non-résidents",
+  "borne_basse_incluse": "vrai pour « X à Y », faux pour « Plus de X »",
+  "borne_haute_euros": "euros de RFR, incluse ; null pour une tranche ouverte",
+  "nb_foyers": "foyers fiscaux",
+  "rfr_euros": "euros"
+ },
+ "lignes": [
+  {"rang": 7, "tranche_libelle": "Plus de 100 000 dont:", "niveau": "sous_total", "borne_basse_euros": 100000, "borne_basse_incluse": false, "borne_haute_euros": null, "nb_foyers": 930847, "rfr_euros": 182815965886},
+  {"rang": 8, "tranche_libelle": "100 001 à 200 000", "niveau": "tranche", "borne_basse_euros": 100001, "borne_basse_incluse": true, "borne_haute_euros": 200000, "nb_foyers": 737931, "rfr_euros": 96806712812},
+  {"rang": 9, "tranche_libelle": "200 001 à 300 000", "niveau": "tranche", "borne_basse_euros": 200001, "borne_basse_incluse": true, "borne_haute_euros": 300000, "nb_foyers": 109099, "rfr_euros": 26097900838},
+  {"rang": 10, "tranche_libelle": "300 001 à 400 000", "niveau": "tranche", "borne_basse_euros": 300001, "borne_basse_incluse": true, "borne_haute_euros": 400000, "nb_foyers": 35532, "rfr_euros": 12180775518},
+  {"rang": 11, "tranche_libelle": "400 001 à 500 000", "niveau": "tranche", "borne_basse_euros": 400001, "borne_basse_incluse": true, "borne_haute_euros": 500000, "nb_foyers": 16452, "rfr_euros": 7315782843},
+  {"rang": 12, "tranche_libelle": "500 001 à 600 000", "niveau": "tranche", "borne_basse_euros": 500001, "borne_basse_incluse": true, "borne_haute_euros": 600000, "nb_foyers": 8885, "rfr_euros": 4844819656},
+  {"rang": 13, "tranche_libelle": "600 001 à 700 000", "niveau": "tranche", "borne_basse_euros": 600001, "borne_basse_incluse": true, "borne_haute_euros": 700000, "nb_foyers": 5310, "rfr_euros": 3433176414},
+  {"rang": 14, "tranche_libelle": "700 001 à 800 000", "niveau": "tranche", "borne_basse_euros": 700001, "borne_basse_incluse": true, "borne_haute_euros": 800000, "nb_foyers": 3483, "rfr_euros": 2601102776},
+  {"rang": 15, "tranche_libelle": "800 001 à 900 000", "niveau": "tranche", "borne_basse_euros": 800001, "borne_basse_incluse": true, "borne_haute_euros": 900000, "nb_foyers": 2475, "rfr_euros": 2094972376},
+  {"rang": 16, "tranche_libelle": "900 001 à 1 000 000", "niveau": "tranche", "borne_basse_euros": 900001, "borne_basse_incluse": true, "borne_haute_euros": 1000000, "nb_foyers": 1763, "rfr_euros": 1672455079},
+  {"rang": 17, "tranche_libelle": "1 000 001 à 2 000 000", "niveau": "tranche", "borne_basse_euros": 1000001, "borne_basse_incluse": true, "borne_haute_euros": 2000000, "nb_foyers": 6414, "rfr_euros": 8671675996},
+  {"rang": 18, "tranche_libelle": "2 000 001 à 3 000 000", "niveau": "tranche", "borne_basse_euros": 2000001, "borne_basse_incluse": true, "borne_haute_euros": 3000000, "nb_foyers": 1674, "rfr_euros": 4035046136},
+  {"rang": 19, "tranche_libelle": "3 000 001 à 4 000 000", "niveau": "tranche", "borne_basse_euros": 3000001, "borne_basse_incluse": true, "borne_haute_euros": 4000000, "nb_foyers": 675, "rfr_euros": 2316684944},
+  {"rang": 20, "tranche_libelle": "4 000 001 à 5 000 000", "niveau": "tranche", "borne_basse_euros": 4000001, "borne_basse_incluse": true, "borne_haute_euros": 5000000, "nb_foyers": 363, "rfr_euros": 1609933588},
+  {"rang": 21, "tranche_libelle": "5 000 001 à 6 000 000", "niveau": "tranche", "borne_basse_euros": 5000001, "borne_basse_incluse": true, "borne_haute_euros": 6000000, "nb_foyers": 184, "rfr_euros": 997588402},
+  {"rang": 22, "tranche_libelle": "6 000 001 à 7 000 000", "niveau": "tranche", "borne_basse_euros": 6000001, "borne_basse_incluse": true, "borne_haute_euros": 7000000, "nb_foyers": 128, "rfr_euros": 828242387},
+  {"rang": 23, "tranche_libelle": "7 000 001 à 8 000 000", "niveau": "tranche", "borne_basse_euros": 7000001, "borne_basse_incluse": true, "borne_haute_euros": 8000000, "nb_foyers": 98, "rfr_euros": 728661513},
+  {"rang": 24, "tranche_libelle": "8 000 001 à 9 000 000", "niveau": "tranche", "borne_basse_euros": 8000001, "borne_basse_incluse": true, "borne_haute_euros": 9000000, "nb_foyers": 70, "rfr_euros": 595715399},
+  {"rang": 25, "tranche_libelle": "Plus de 9 000 000", "niveau": "tranche", "borne_basse_euros": 9000000, "borne_basse_incluse": false, "borne_haute_euros": null, "nb_foyers": 311, "rfr_euros": 5984719209},
+  {"rang": 26, "tranche_libelle": "Total", "niveau": "total", "borne_basse_euros": null, "borne_basse_incluse": null, "borne_haute_euros": null, "nb_foyers": 39887586, "rfr_euros": 1104768273172},
+  {"rang": 27, "tranche_libelle": "Dont non-résidents (DRESG)", "niveau": "dont_non_residents", "borne_basse_euros": null, "borne_basse_incluse": null, "borne_haute_euros": null, "nb_foyers": 264227, "rfr_euros": 5252325125}
+ ]
+}

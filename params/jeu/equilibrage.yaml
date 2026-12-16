@@ -1,0 +1,51 @@
+# Paramètres d'équilibrage (game-designer-equilibrage). Format : schemas/parametre.schema.json, nature jeu.
+# Ces valeurs règlent des délais, des coûts et des capacités de jeu ; elles n'entrent dans aucune équation
+# économique ou d'opinion. Chacune est commune à toutes les voies et, pour les études, à toutes les questions
+# (JEU-001, symétrie des études). Toute modification passe par game-designer-equilibrage, est validée par
+# directeur-jeu et est remesurée par une campagne de robots (playtest/criteres.yaml).
+# Contrôle : tools/check_criteres.py (make check).
+- id: jeu.etudes.delai_base_mois
+  libelle: Délai de rendu d'une étude d'évaluation sans le nœud C1 (mois entre le lancement et le rendu)
+  unite: mois
+  centrale: 6
+  basse: 6
+  haute: 6
+  distribution: fixe
+  domaine_validite: >-
+    Entier ≥ 1, multiple de 3 (rendu lisible en trimestres) ; strictement supérieur à jeu.etudes.delai_c1_mois ;
+    même valeur pour toutes les questions et tous les résultats (JEU-001)
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  mecanismes:
+  - JEU-001
+  note: >-
+    Décision J1-A7 du 2026-12-14 (game-designer-equilibrage), remplace 12 mois (design §8, C1). Raison
+    d'expérience : avec 12 mois, une étude lancée au mois 1 rend au mois 13, après le bilan d'étape ; aucun
+    testeur de la première année ne voit d'étude aboutir et le pilier « Apprentissage » n'est visible que par la
+    révélation (design §11.3). Avec 6 mois (2 trimestres), une étude lancée pendant le tutoriel (mois 1 à 6)
+    rend son résultat entre les mois 7 et 12, surtout dans la part non guidée (mois 8 à 12), où elle apporte une décision dans des mois à
+    risque de temps mort (P8) ; une étude lancée pendant la saison budgétaire (septembre-octobre) rend avant le
+    cadrage du budget suivant, donc sert une décision du joueur. Sur 36 mois, au plus 6 études sans C1.
+    Contrepoids à surveiller : abus A6 (étude relancée), R6 (arbre commun non obligatoire) ; le resserrement r
+    reste à fixer par campagne.
+- id: jeu.etudes.delai_c1_mois
+  libelle: Délai de rendu d'une étude d'évaluation avec le nœud C1 (mois entre le lancement et le rendu)
+  unite: mois
+  centrale: 3
+  basse: 3
+  haute: 3
+  distribution: fixe
+  domaine_validite: >-
+    Entier ≥ 1, multiple de 3 ; strictement inférieur à jeu.etudes.delai_base_mois ; même valeur pour toutes
+    les questions et tous les résultats (JEU-001)
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  mecanismes:
+  - JEU-001
+  note: >-
+    Décision J1-A7 du 2026-12-14, remplace 6 mois. Le rapport du design (C1 divise le délai par deux) est
+    conservé : 1 trimestre au lieu de 2. C1 (racine, 3 mois de préparation) débloqué au mois 4 comme le propose
+    le tutoriel est prêt au mois 7 ; ses deux places rendent alors des études jusqu'au mois 12 si elles sont
+    lancées au plus tard au mois 9. Valeur commune à toutes les questions.

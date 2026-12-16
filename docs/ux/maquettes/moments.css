@@ -1,0 +1,45 @@
+/* Maquettes des moments spectaculaires (tâche J1-UX3, ux-designer). Pas du code de production.
+   Mêmes jetons que maquettes.css ; les scènes elles-mêmes sont les images clés de captures/3x-*.svg,
+   produites et contrôlées (R-C9) par moments.mjs. */
+
+.page-m { padding: 14px 16px 24px; }
+.page-m > h1 { margin-bottom: 2px; }
+.page-m > p.resume-m { font-size: 15px; max-width: 1180px; }
+.page-m h2 { margin-top: 18px; }
+
+/* Planche d'images clés, 16:9 : deux par ligne à 600 px de large. */
+.planche { display: grid; grid-template-columns: repeat(2, 600px); gap: 14px 18px; }
+.planche figure, .planche-v figure { margin: 0; }
+.planche img { width: 600px; height: 338px; display: block; border: 1px solid var(--bordure); background: var(--surface); }
+.planche figcaption, .planche-v figcaption { font-size: 12.5px; margin-top: 4px; }
+.planche figcaption b, .planche-v figcaption b { font-family: var(--chiffres); }
+
+/* Images verticales 9:16 hors téléphone. */
+.planche-v { display: flex; gap: 18px; flex-wrap: wrap; }
+.planche-v img { width: 270px; height: 480px; display: block; border: 1px solid var(--bordure); background: var(--surface); }
+
+/* Dans le jeu, sur ordinateur : jeu assombri, scène centrée au 16:9, actions sous la scène. */
+.dans-jeu { width: 1216px; height: 700px; position: relative; background: var(--fond); border: 1px solid var(--bordure); overflow: hidden; }
+.dans-jeu .jeu { position: absolute; inset: 0; padding: 10px; color: var(--texte-2); font-size: 13px; }
+.dans-jeu .jeu i { display: block; height: 70px; margin: 0 0 14px; background: var(--bordure-legere); }
+.dans-jeu .voile { position: absolute; inset: 0; background: rgba(20, 24, 29, .55); }
+.dans-jeu .scene { position: absolute; left: 128px; top: 28px; width: 960px; height: 540px; background: var(--surface); box-shadow: 0 6px 24px rgba(0,0,0,.35); }
+.dans-jeu .scene img { width: 960px; height: 540px; display: block; }
+.dans-jeu .commandes { position: absolute; left: 128px; top: 590px; width: 960px; display: flex; gap: 10px; align-items: center; }
+.dans-jeu .commandes button { min-height: 40px; font-size: 14px; }
+.dans-jeu .commandes .aide { color: var(--surface); font-size: 13px; margin-left: auto; }
+.dans-jeu .passer { position: absolute; right: 16px; top: 16px; }
+
+/* Téléphone : barre « Passer », scène 9:16 à la largeur, actions en bas (zones sûres). */
+.tel .scene-tel { position: absolute; left: 0; top: 52px; width: 370px; height: 658px; }
+.tel .scene-tel img { width: 370px; height: 658px; display: block; }
+.tel .haut-m { position: absolute; left: 0; right: 0; top: 0; height: 52px; background: var(--texte); color: var(--surface); display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 12px; font-size: 13px; }
+.tel .haut-m span.btn { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--surface); border-radius: 6px; padding: 0 12px; font-weight: 600; }
+.tel .bas-m { position: absolute; left: 0; right: 0; bottom: 0; height: 114px; background: var(--texte); padding: 10px 12px; color: var(--surface); }
+.tel .bas-m .suivant { height: 48px; display: flex; align-items: center; justify-content: center; background: var(--surface); color: var(--accent); border-radius: 6px; font-weight: 700; }
+.tel .bas-m p { font-size: 12.5px; text-align: center; margin: 8px 0 0; }
+
+table.chrono { border-collapse: collapse; width: 1216px; background: var(--surface); }
+table.chrono th, table.chrono td { border: 1px solid var(--bordure-legere); padding: 4px 8px; text-align: left; vertical-align: top; font-size: 13px; }
+table.chrono td.t { font-family: var(--chiffres); white-space: nowrap; }
+table.chrono thead th { background: var(--survol); }

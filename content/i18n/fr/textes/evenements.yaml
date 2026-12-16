@@ -1,0 +1,142 @@
+# Textes fr des fragments de événements de la démo « Budget 2028 » (ADR 0008, point 3 ; clé complète : textes.evenements.<id>).
+# Auteur : narrative-designer (version du prompt 2), tâche J1-N10, 2026-12-15. Statut : proposition, à relire par neutralite (par lot).
+# Définitions (conditions, rangs, poids, emplacements typés) : content/textes/evenements.yaml.
+# Aucun chiffre écrit à la main : tout nombre est un emplacement. Aucune personne réelle ; partis de content/i18n/fr/entites.yaml.
+# Un nom d'entité ne commence jamais une phrase (forme `defini` en minuscule) ; aucun verbe n'est accordé à une entité au pluriel.
+e1:
+  constat:
+    a: "La Cour des comptes publie son rapport sur la situation et les perspectives des finances publiques. Selon vos conseillers, le solde public de l'année se situe à {solde_prevu}, dans une bande de {solde_prevu_bas} à {solde_prevu_haut}. La trajectoire de référence du scénario est de {trajectoire} : l'écart est de {ecart}, {sens_ecart, select, hausse {au-dessus de cette trajectoire} baisse {au-dessous de cette trajectoire} other {dans la bande de cette trajectoire}}."
+    b: "Le rapport de la Cour des comptes est paru. Vos conseillers estiment le solde public de l'année à {solde_prevu} (bande : de {solde_prevu_bas} à {solde_prevu_haut}). Par rapport à la trajectoire de référence, qui vaut {trajectoire}, l'écart est de {ecart}, {sens_ecart, select, hausse {au-dessus} baisse {au-dessous} other {dans la bande}}."
+    c: "La Cour des comptes publie son rapport sur la situation et les perspectives des finances publiques. Selon vos conseillers, le solde public de l'année se situe à {solde_prevu}, dans une bande de {solde_prevu_bas} à {solde_prevu_haut}. Cette prévision se lit avec sa bande, et change avec les mesures que vous adoptez."
+  outils: "Deux outils s'ouvrent dès ce mois-ci, sans dépenser de capital politique : les études, pour poser une question aux centres d'études, et le brouillon du texte budgétaire, que vous pourrez déposer plus tard."
+  reaction:
+    gauche: "Chez {parti, forme, defini}, on reconnaît à la Cour de la rigueur dans les chiffres et on lui reproche, poliment, de ne jamais chiffrer ce qu'une dépense évite."
+    droite: "Chez {parti, forme, defini}, on dit l'avoir écrit avant la Cour, on le redira après elle, et on trouve le rapport un peu court sur les conclusions."
+    think: "Pour {acteur, forme, defini}, le rapport a le mérite de séparer ce qui est mesuré de ce qui est supposé ; la note rappelle qu'une prévision de solde se lit avec sa bande, jamais sans elle."
+    journal: "À la une de {acteur, forme, defini} : « La Cour a parlé, le Parlement fera semblant d'écouter ». L'éditorial vante la rigueur et déplore sa rareté."
+e2:
+  intro:
+    a: "Un signalement visant {ministre} est rendu public. Il est transmis à l'autorité compétente, et la presse en parle dès ce matin."
+    b: "{ministre} fait l'objet d'une mise en cause publique. Le signalement est transmis à l'autorité compétente ; les faits ne sont pas établis."
+  conduite:
+    conflit_interets: "Le signalement porte sur la participation de {ministre} à une décision dans laquelle un intérêt personnel aurait été en jeu."
+    usage_fonds_publics: "Le signalement porte sur l'usage de fonds publics mis à la disposition de {ministre} pour l'exercice de ses fonctions."
+    declaration_patrimoine_incomplete: "Le signalement porte sur la déclaration de patrimoine de {ministre}, qui serait incomplète. Une déclaration peut être rectifiée."
+    cumul_fonctions: "Le signalement porte sur l'exercice par {ministre} d'une autre fonction, en plus de ses fonctions au gouvernement, que la règle sur le cumul ne permettrait pas."
+  trait:
+    prudente: "{ministre} demande que la procédure suive son cours et indique qu'{ministre_genre, select, f {elle} other {il}} s'en tiendra à ce que l'enquête établira."
+    volontariste: "{ministre} répond publiquement sans attendre la fin de la procédure et indique qu'{ministre_genre, select, f {elle} other {il}} s'expliquera devant qui le demandera."
+  presse:
+    soir: "Dans {acteur, forme, defini}, l'éditorial rappelle la présomption d'innocence et demande que l'enquête aille vite, quel que soit le résultat."
+    echo: "Dans {acteur, forme, defini}, la une parle d'un gouvernement qui « protège les siens » avant même d'avoir lu le dossier ; le dossier, précise l'article, n'est pas public."
+e2b:
+  elements:
+    conflit_interets: "De nouveaux éléments sont versés au dossier de {ministre}, {ministre_genre, select, f {mise} other {mis}} en cause sur sa participation à une décision dans laquelle un intérêt personnel aurait été en jeu."
+    usage_fonds_publics: "De nouveaux éléments sont versés au dossier de {ministre}, {ministre_genre, select, f {mise} other {mis}} en cause sur l'usage de fonds publics qui étaient à sa disposition."
+    declaration_patrimoine_incomplete: "De nouveaux éléments sont versés au dossier de {ministre}, {ministre_genre, select, f {mise} other {mis}} en cause sur sa déclaration de patrimoine, qui serait incomplète."
+    cumul_fonctions: "De nouveaux éléments sont versés au dossier de {ministre}, {ministre_genre, select, f {mise} other {mis}} en cause sur l'exercice d'une autre fonction en plus de ses fonctions au gouvernement."
+  rappel: "Les faits restent à établir par l'autorité compétente. Vous aviez soutenu {ministre_genre, select, f {la ministre} other {le ministre}} lors de la première mise en cause : les mêmes choix se présentent, à d'autres conditions."
+  trait:
+    prudente: "{ministre} répète que la procédure doit suivre son cours et qu'{ministre_genre, select, f {elle} other {il}} s'en tiendra à ce que l'enquête établira."
+    volontariste: "{ministre} répond de nouveau publiquement sans attendre la fin de la procédure et indique qu'{ministre_genre, select, f {elle} other {il}} s'expliquera devant qui le demandera."
+e2c:
+  sans_suite:
+    a: "L'enquête interne est terminée : elle ne retient aucun manquement à l'encontre de {ministre}, et l'affaire est close. Les éléments examinés restent consultables par les autorités compétentes."
+    b: "Le rapport de l'enquête interne est remis : il conclut qu'il n'y a pas lieu de donner suite au signalement visant {ministre}. L'affaire est close, et {ministre_genre, select, f {la ministre} other {le ministre}} reste en poste."
+  reprise:
+    a: "L'enquête interne est terminée sans lever le doute : certains éléments restent à éclaircir et le signalement visant {ministre} reste ouvert. Il vous revient de choisir entre maintenir votre soutien et annoncer un remplacement."
+    b: "Le rapport de l'enquête interne est remis : il ne tranche pas, et le dossier de {ministre} reste ouvert. Deux choix se présentent : maintenir votre soutien, ou annoncer un remplacement."
+e3:
+  lettre:
+    affaire: "Dans sa lettre de démission, {ministre} indique quitter le gouvernement à la suite de sa mise en cause. La lettre ne se prononce pas sur le fond du dossier."
+    hypothese:
+      a: "Dans sa lettre de démission, {ministre} rappelle que le budget reposait sur l'hypothèse de croissance {hypothese, select, basse {basse} centrale {centrale} haute {haute} other {retenue}}. Le seuil était de {seuil_final} ; la croissance publiée est de {valeur_publiee}. Le canal qui pèse le plus dans l'écart est {canal_dominant}."
+      b: "{ministre} remet sa démission. Dans sa lettre, {ministre_genre, select, f {elle} other {il}} constate que l'hypothèse de croissance {hypothese, select, basse {basse} centrale {centrale} haute {haute} other {retenue}} n'a pas été tenue : le seuil était de {seuil_final}, la croissance publiée est de {valeur_publiee}, et le canal qui pèse le plus dans l'écart est {canal_dominant}."
+  reco:
+    echouee: "L'hypothèse que {ministre} avait recommandée n'aurait pas été tenue."
+    tenue: "L'hypothèse que {ministre} avait recommandée aurait été tenue."
+  succession:
+    prudente: "{successeur} est pressenti pour reprendre le portefeuille. {successeur_genre, select, f {Elle} other {Il}} présente d'abord la fourchette haute des prévisions, là où {ministre} présentait d'abord la fourchette basse."
+    volontariste: "{successeur} est pressenti pour reprendre le portefeuille. {successeur_genre, select, f {Elle} other {Il}} présente d'abord la fourchette basse des prévisions, là où {ministre} présentait d'abord la fourchette haute."
+e4:
+  appel:
+    a: "La mesure portant sur {leviers} est entrée en vigueur en {mois_effet}, et des appels à manifester sont lancés. Au dépôt, le rejet prévu était de {rejet_prevu, plural, one {# point} other {# points}}, pour un seuil de {seuil, plural, one {# point} other {# points}}. Les segments qui perdent le plus sont {segments}."
+    b: "Depuis l'entrée en vigueur, en {mois_effet}, de la mesure portant sur {leviers}, des appels à manifester circulent, surtout parmi {segments}. Le rejet prévu de la mesure franchissait le seuil commun : {rejet_prevu, plural, one {# point} other {# points}} pour un seuil de {seuil, plural, one {# point} other {# points}}."
+  regle: "Cette mobilisation est celle que le bandeau du dépôt annonçait : au-delà du seuil, elle suit l'entrée en vigueur, quel que soit le sens de la mesure et quel que soit le camp qui la porte."
+  reaction:
+    syndicat: "Pour {acteur, forme, defini}, la rue est le seul guichet qui répond encore, et le cortège porte une pancarte disant que la concertation s'est tenue dans un tableur."
+    patronat: "Pour {acteur, forme, defini}, la mesure se discute, mais pas dans l'urgence : les entreprises demandent de la visibilité sur le calendrier et une concertation avant le texte, pas après."
+    journal: "Dans {acteur, forme, defini}, la une montre un cortège et l'éditorial demande que le gouvernement reçoive toutes les parties avant de décider, y compris celles qui ne défilent pas."
+    centre: "Chez {parti, forme, defini}, on reconnaît que la colère est réelle et on propose de rouvrir la discussion sur le texte plutôt que de s'affronter sur le principe."
+e4_k3:
+  appel:
+    greve: "Parmi {base, forme, defini}, un appel à la grève est lancé contre la mesure portant sur {leviers}. Le rejet de cette base a franchi le seuil, le même pour toutes les bases et pour toutes les mesures."
+    blocages: "Parmi {base, forme, defini}, des appels à manifester et à bloquer des sites sont lancés contre la mesure portant sur {leviers}. Le rejet de cette base a franchi le seuil, le même pour toutes les bases et pour toutes les mesures."
+  regle: "La forme de l'action dépend de la base, jamais de la mesure. Le seuil exact n'est pas affiché ; à titre d'indication, le rejet prévu de la mesure au dépôt était de {rejet_prevu, plural, one {# point} other {# points}}."
+  reaction:
+    syndicat: "Pour {acteur, forme, defini}, l'appel est un dernier recours : les délégués disent avoir demandé un rendez-vous avant le texte et attendre encore une réponse."
+    patronat: "Pour {acteur, forme, defini}, tout arrêt de travail pèse d'abord sur les petites entreprises, et le communiqué en chiffre déjà le coût sans dire d'où viennent ses chiffres."
+    think: "Pour {acteur, forme, defini}, la mobilisation se mesure en tracts, en cortèges et en notes de synthèse dont la dernière demande de relire les précédentes."
+    ecologistes: "Chez {parti, forme, defini}, on se réjouit de voir autant de monde dans la rue et on rappelle qu'on y était déjà pour le climat, avec un cortège plus petit mais mieux trié."
+e5:
+  avis:
+    a: "Le Haut Conseil des finances publiques rend son avis sur votre budget. Il situe l'hypothèse de croissance retenue {position, select, au_dessous {au-dessous de la médiane} au_niveau {au niveau de la médiane} au_dessus {au-dessus de la médiane} other {autour de la médiane}} des prévisions de vos conseillers."
+    b: "L'avis du Haut Conseil des finances publiques est publié. Par rapport aux prévisions de vos conseillers, l'hypothèse de croissance de votre budget se situe {position, select, au_dessous {au-dessous de la médiane} au_niveau {au niveau de la médiane} au_dessus {au-dessus de la médiane} other {autour de la médiane}}."
+  suite: "L'avis situe l'hypothèse ; il ne la juge pas. Elle sera comparée en avril à la croissance publiée, avec un seuil de {seuil_provisoire} dans l'estimation provisoire."
+  centrale: "Revenir à l'hypothèse centrale ne change pas ce que le pari rapporte ou coûte en moyenne : l'enjeu est recalculé, et la moyenne reste nulle."
+  reaction:
+    think: "Pour {acteur, forme, defini}, l'avis confirme ce que ses notes écrivent depuis longtemps, quelle que soit la position de l'hypothèse ; la note de réponse était rédigée avant la parution."
+    centre: "Chez {parti, forme, defini}, on rappelle qu'une hypothèse se juge à la publication et non à l'avis, et on prépare déjà plusieurs communiqués, selon le résultat d'avril."
+    gauche: "Chez {parti, forme, defini}, on salue l'avis comme un arbitre qui siffle toujours du côté que l'on avait prévu, et on réclame déjà un deuxième arbitre."
+    ecologistes: "Chez {parti, forme, defini}, on lit l'avis avec attention et on demande qu'il soit complété, la prochaine fois, par une vue plus longue que l'année budgétaire."
+e6:
+  demande:
+    a: "Un porte-parole {groupe, forme, de} se présente à votre cabinet : pour que son groupe vote le texte, le levier « {levier} » devrait passer de {valeur_actuelle} à {valeur_demandee}."
+    b: "Le texte est en examen. Un porte-parole {groupe, forme, de} fait savoir que son groupe voterait le texte si le levier « {levier} » passait de {valeur_actuelle} à {valeur_demandee}."
+  voix:
+    gauche_radicale: "Le porte-parole parle d'un « moment de vérité » et d'un gouvernement qui « négocie avec sa propre ombre » ; la concession demandée, dit-il, est un minimum, dont il ne dit pas le maximum."
+    sociale_democratie: "Le porte-parole explique que son groupe préfère un texte amendé à un texte rejeté, et que cette concession est la condition d'un accord qui tienne."
+    ecologistes: "Le porte-parole dit que son groupe vote ce qui tient compte des conséquences à long terme, que cette demande en fait partie, et il admet qu'elle fera moins de bruit qu'un cortège."
+    centre_liberal: "Le porte-parole dit qu'il faut un compromis et présente la demande comme telle : un point de départ pour discuter, qui ne fera pas plaisir à tout le monde."
+    droite: "Le porte-parole juge la demande de bon sens et précise qu'il ne la présente pas comme un ultimatum, mais comme la base d'une discussion sérieuse."
+    droite_nationale: "Le porte-parole dit que son groupe n'est pas dans la combine, que c'est pour cela qu'on l'écoute enfin, et que la demande tient en une ligne, ce qui est déjà plus que les autres."
+    souverainistes: "Le porte-parole indique que la décision se prend ici et se défend ici, et que la demande vise à ce que le texte puisse être expliqué devant les électeurs."
+    divers: "Le porte-parole d'une liste sans étiquette nationale commune dit que son groupe vote texte par texte, et que cette demande est celle de ses élus sur ce levier."
+  suite: "Accepter modifie le texte et son rejet prévu. Refuser recalcule le soutien du groupe et le décompte des voix. Proposer la moitié coûte du capital politique, et le groupe peut refuser."
+e7:
+  constat:
+    a: "Les recettes publiées ce mois-ci s'établissent à {valeur}, {sens, select, hausse {au-dessus} baisse {au-dessous} other {en dehors}} de la bande de {bande_basse} à {bande_haute} que votre tableau de bord affichait. L'écart au bord de la bande est de {ecart}."
+    b: "La publication des recettes sort de la bande attendue : {valeur}, pour une bande de {bande_basse} à {bande_haute}, soit {ecart} {sens, select, hausse {au-dessus} baisse {au-dessous} other {en dehors}} du bord le plus proche."
+  cause: "Le levier « {impot_principal} » est celui qui contribue le plus à cet écart ; le détail se lit dans la cascade, un clic plus loin. Laisser jouer ne change rien ; un texte rectificatif suit les coûts ordinaires de l'atelier."
+  reaction:
+    droite: "Chez {parti, forme, defini}, on lit {sens, select, hausse {un excédent qui revient au pays réel} baisse {la preuve que l'argent du pays est mal employé} other {un écart}} ; dans les deux cas, la conclusion était rédigée avant la publication."
+    syndicat: "Pour {acteur, forme, defini}, {sens, select, hausse {si les recettes montent, c'est que quelqu'un a payé : la question est de savoir qui} baisse {si les recettes baissent, c'est que quelqu'un n'a pas payé : la question est de savoir qui} other {l'écart pose la question de savoir qui a payé}} ; dans les deux cas, la réponse tient en un cycle de négociation."
+    think: "Pour {acteur, forme, defini}, un écart de recettes {sens, select, hausse {au-dessus} baisse {au-dessous} other {en dehors}} de la bande ne fait pas une tendance : la note invite à attendre les publications suivantes avant de réviser une prévision."
+    journal: "Dans {acteur, forme, defini}, la une parle {sens, select, hausse {d'une « cagnotte »} baisse {d'un « trou »} other {d'un écart}} ; l'article précise, dans sa dernière phrase, qu'il s'agit d'un seul mois."
+e8:
+  perspective:
+    a: "L'agence de notation publie sa perspective sur la dette de la France. La prime de risque publiée est de {valeur}, {sens, select, hausse {au-dessus} baisse {au-dessous} other {en dehors}} de la bande affichée ({bande_basse} à {bande_haute}). L'agence {sens, select, hausse {abaisse} baisse {relève} other {maintient}} sa perspective."
+    b: "Une agence de notation, fictive dans ce jeu, change sa perspective : elle la {sens, select, hausse {abaisse} baisse {relève} other {maintient}} après la publication de la prime de risque, à {valeur}, {sens, select, hausse {au-dessus} baisse {au-dessous} other {en dehors}} de la bande de {bande_basse} à {bande_haute}."
+  conseillers: "{conseillers_k1, plural, one {# de vos conseillers prévoit} other {# de vos conseillers prévoient}} une tension sur le financement de la dette. Une prévision n'est pas un fait ; elle se lit avec la prime publiée."
+  reaction:
+    patronat: "Pour {acteur, forme, defini}, la perspective montre qu'il faut rassurer les marchés, et il se trouve que les marchés rassurés ressemblent beaucoup à ses propres recommandations."
+    centre: "Chez {parti, forme, defini}, on rappelle que la perspective est un avis sur la trajectoire et non une sanction, avant de la citer dans chaque communiqué de la semaine."
+    ecologistes: "Chez {parti, forme, defini}, on fait remarquer que l'agence note la dette financière avec une précision que personne n'applique à l'autre dette, celle que l'on laisse aux générations suivantes."
+    journal: "Dans {acteur, forme, defini}, l'éditorial rappelle que la perspective d'une agence est un avis parmi d'autres, et qu'il se lit à côté de ceux des conseillers et de la Cour des comptes."
+e9:
+  demandes:
+    a: "Un décret est attendu en {mois_decret}. Les deux parties à la négociation présentent chacune leur demande : pour {partie_a, forme, defini}, le décret devrait retenir, pour « {levier_decret} », {demande_a, select, hausse {une hausse} maintien {un maintien} other {une autre décision}} ; pour {partie_b, forme, defini}, {demande_b, select, hausse {une hausse} maintien {un maintien} other {une autre décision}}."
+    b: "Le décret est attendu en {mois_decret}. Deux demandes sont sur la table pour « {levier_decret} » : {partie_a, forme, defini} souhaite {demande_a, select, hausse {une hausse} maintien {un maintien} other {une autre décision}}, {partie_b, forme, defini} souhaite {demande_b, select, hausse {une hausse} maintien {un maintien} other {une autre décision}}."
+  engagement: "S'engager est consigné jusqu'au décret : le moteur s'en souvient et la carte du décret le rappellera. Ne pas s'engager laisse le choix entier au moment du décret."
+e10:
+  constat:
+    a: "L'emploi {territoire, forme, lieu} sort de la bande affichée, {sens, select, baisse {à la baisse} hausse {à la hausse} other {dans un sens ou dans l'autre}} : l'écart est de {ecart}."
+    b: "Les publications d'emploi montrent un écart de {ecart} {territoire, forme, lieu}, {sens, select, baisse {au-dessous} hausse {au-dessus} other {hors}} de la bande attendue."
+  scene:
+    fermeture: "Un site industriel annonce sa fermeture {territoire, forme, lieu}. Ses salariés l'apprennent par un communiqué ; les élus locaux demandent à être reçus."
+    ouverture: "Un site industriel annonce son ouverture {territoire, forme, lieu}. Ses futurs salariés l'apprennent par un communiqué ; les élus locaux demandent à être reçus."
+  reaction:
+    syndicat: "Pour {acteur, forme, defini}, quel que soit le sens de l'annonce, les salariés du site attendent d'abord un calendrier et un interlocuteur."
+    patronat: "Pour {acteur, forme, defini}, les petites entreprises voisines vivent de ce site dans les deux cas, et demandent à être informées avant la presse, pas après."
+    gauche: "Chez {parti, forme, defini}, on exige que l'État « ne laisse aucun territoire seul » et on dépose une demande de mission d'information, qui s'ajoutera à toutes celles de la session."
+    droite: "Chez {parti, forme, defini}, on demande que l'État dise, site par site, quels emplois sont en jeu avant toute annonce nationale, et que les élus locaux soient associés dès le départ."

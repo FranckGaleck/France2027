@@ -1,0 +1,17 @@
+# Journaux fictifs de la « une » (docs/ux/j1-moments.md §5.6). Liste fermée, dans l'ordre de rotation : deux « unes » consécutives
+# viennent de blocs différents (gauche et écologie, droite, centre et territoires), et la dernière passe à la première.
+# `bord` et `bloc` servent à l'audit d'équilibre seulement, jamais affichés. Le nom (24 caractères) vient de
+# content/i18n/<langue>/entites.yaml (section institutions, clé `entite`) ; la devise (48) de textes/presse_une.yaml.
+# Auteur : narrative-designer (version du prompt 2), tâche J1-N11. Statut : proposition ; neutralite relit les noms,
+# conformite contrôle l'homonymie avant la démo. Schéma à créer par architecte.
+format: france2027.journaux
+version_format: 1
+statut: proposition
+valide_par: null
+journaux:
+  - {id: echo, entite: journal_echo, bord: gauche, bloc: G, ton: "lyrique, indigné"}
+  - {id: courrier, entite: journal_courrier, bord: droite_liberale, bloc: D, ton: "sec, comptable"}
+  - {id: soir, entite: journal_soir, bord: centre, bloc: C, ton: "posé, nuancé jusqu'à l'excès"}
+  - {id: sillon, entite: journal_sillon, bord: ecologiste, bloc: G, ton: "jardinier, long terme"}
+  - {id: rempart, entite: journal_rempart, bord: droite_conservatrice, bloc: D, ton: "grave, autoritaire"}
+  - {id: gazette, entite: journal_gazette, bord: territoires, bloc: C, ton: "local, ironique"}

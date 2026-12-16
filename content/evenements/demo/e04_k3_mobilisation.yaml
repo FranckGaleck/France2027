@@ -1,0 +1,125 @@
+# E4 K3 — Mobilisation sociale, forme K3 simplifiée (si les sept assiettes et le calibrage A, B, C de POL-004 sont
+# prêts au gel). designer-evenements, J1-EV1, 2026-12-14. Cadrage : j1-perimetre-demo.md §11.3, E4 ; POL-004.
+# J1-EV2 (2026-12-14) : règle « reculer » sur R (revue J1-N8, EV3) et biais R1 sur la carte (EV4).
+# J1-EV3 (2026-12-15) : titre selon la base (J1-DJ5, §13.1) : « Grève contre la mesure » si la base est les salariés
+# ou la fonction publique, « Blocages contre la mesure » si POL-004 donne le blocage comme mode d'action de la base
+# (agriculteurs, indépendants), « Mobilisation contre la mesure » sinon. La forme vient de la base, jamais de la
+# mesure ; la même règle donne le libellé de la carte de fin (22 à 25 caractères).
+# Exclusive de e04_mobilisation_scenarisee.yaml. Mêmes options, mêmes coûts : seul le déclencheur et les effets de la
+# mobilisation diffèrent (ceux de POL-004 et des fiches MAC- et FIN-, hors de cet événement).
+format: france2027.evenement
+version_format: 1
+id: e4_k3
+etiquette: E4 K3
+categorie: evenement
+statut: proposition
+valide_par: null
+chaine: mobilisation
+intention: >-
+  Même scène que la forme scénarisée, avec le mécanisme complet : une base appelle à mobiliser quand son rejet
+  franchit le seuil commun (POL-004). La forme (grève, ou blocages et manifestations) dépend de la base, jamais de
+  la mesure. Le joueur choisit entre tenir, amender et suspendre.
+
+entree:
+  exige: [socle.evenements, crise.k3]
+  facultatif: [atelier.retrait]
+
+declencheur:
+  # L'appel est calculé par POL-004 (équation 2, sur le seuil du monde caché) et rangé dans l'état comme une
+  # observation publique (A4a, point 4 : une lecture publique peut dépendre du monde caché à travers une
+  # observation qu'une fiche prévoit). L'événement ne lit que le fait « appel », jamais le seuil caché.
+  type: etat
+  condition: {fait: crise.k3.appel}
+  occurrences: une_par_objet
+  objet: occurrence_amont
+  delai_min_mois: jeu.evenements.mobilisation.delai_min_mois
+  report: si_condition_tient
+
+contexte:
+  - {nom: base, type: entite, genre_entite: base, source: k3.base, note: "genre d'entité « base » à ajouter à ADR 0008, point 3.3 (architecte)"}
+  # forme : mode d'action de la base, déclaré par POL-004 pour chaque base (table publique de la fiche), jamais lu
+  # dans la mesure. greve : salariés, fonction publique ; blocages : bases dont POL-004 donne le blocage comme mode
+  # d'action ; mobilisation : les autres. Le titre (evenements.e4_k3.titre) est un select sur forme.
+  - {nom: forme, type: variable, valeurs: [greve, blocages, mobilisation], source: k3.forme}
+  - {nom: leviers, type: entites, genre_entite: levier, source: k3.mesure_principale, note: "mesure en vigueur dont l'impulsion publique sur la base est la plus forte selon les conseillers (POL-004, équation 3)"}
+  - {nom: rejet_prevu, type: entier, source: mesure.rejet_prevu_points}
+  - {nom: leviers_biais_affiche, type: entites, genre_entite: levier, source: mesure.leviers_biais_affiche, note: "leviers de la mesure exposés avec un biais affiché (condition R1) ; la carte montre la ligne demo.levier.biais_affiche de chacun, comme le bandeau du dépôt (revue J1-N8, EV4)"}
+
+textes:
+  titre: evenements.e4_k3.titre
+  corps:
+    occasion: evenement.e4_k3.corps
+    variables: [forme]
+  emplacements: [base, leviers, rejet_prevu, leviers_biais_affiche]
+
+options:
+  - id: tenir
+    texte: evenements.e4_k3.options.tenir
+    cout:
+      capital_politique: {fonction: conversion_rejet_prevu_mesure, plafond: jeu.evenements.mobilisation.cout_tenir_plafond}
+    effets:
+      - {type: aucun}
+    recit: false
+  - id: amender
+    texte: evenements.e4_k3.options.amender
+    cout: {}
+    effets:
+      - {type: interface.ouvrir_atelier, prerempli: mesure_en_cause}
+      - type: etat.marqueur.ouvrir
+        marqueur: engagement_amendement
+        duree_mois: jeu.evenements.mobilisation.delai_amendement_mois
+        a_echeance:
+          si: aucun_texte_qui_ramene_la_mesure_sous_le_seuil
+          seuil: jeu.evenements.mobilisation.seuil_rejet_prevu
+          cout_capital_politique: {fonction: conversion_rejet_prevu_mesure, plafond: jeu.evenements.mobilisation.cout_tenir_plafond}
+    recit: false
+  - id: suspendre
+    texte: evenements.e4_k3.options.suspendre
+    cout: {ordinaire: true}
+    effets:
+      - {type: commande.deposer_retrait, mesure: mesure_en_cause}
+    recit: false
+
+ordre_options: fixe
+# Politique « statu quo » (ADR 0003-A5, point 7 ; robots et tests, jamais un choix par défaut du joueur) :
+# Même raison que la forme scénarisée.
+statu_quo: tenir
+
+symetrie:
+  type: independance
+  justification: >-
+    POL-004 : même seuil pour toutes les bases et toutes les mesures, appel déterministe, forme liée à la base et
+    jamais à la mesure. L'événement ajoute des options et des coûts communs (fonction commune de R de la mesure
+    principale), sans lire le sens de la mesure, la voie ou la famille.
+
+emprunt_au_genre: >-
+  Victoria et Democracy 4 : des groupes sociaux qui réagissent à un seuil lisible. Paradox : la crise naît de
+  l'état du pays, pas d'une date.
+
+lecture_publique:
+  - fait « appel à mobiliser » de la base, rangé par le pas (POL-004)
+  - estimation publique du rejet de la base par les conseillers (POL-004, équation 3)
+  - composante de rejet prévu R de la mesure principale
+
+limites:
+  - >-
+    « Amender » suit la même règle que la forme scénarisée (JEU-002, équation 4 ; revue J1-N8, EV3) : texte déposé
+    avant l'échéance, qui ramène la mesure vers sa valeur d'avant sans la dépasser, avec un rejet prévu de la
+    mesure amendée sous le seuil commun jeu.evenements.mobilisation.seuil_rejet_prevu. Le seuil de l'appel K3
+    reste celui de POL-004 (caché) ; celui-ci ne sert qu'à juger le recul, avec une valeur publique.
+  - >-
+    Biais R1 (revue J1-N8, EV4 ; critère A1 de JEU-002, bloquant à l'implémentation) : la carte suit les règles
+    d'affichage du bandeau du dépôt, biais R1 compris. Si la mesure porte sur un levier à biais affiché, la ligne du
+    biais figure sur la carte, à côté des segments (contexte leviers_biais_affiche). Test de dev-interface exigé ;
+    une carte livrée sans ce test fait de la réserve une RÉSERVE BLOQUANTE.
+
+questions:
+  - >-
+    game-designer-systemes et neutralite : le seuil public s de JEU-002 sert aussi à juger le recul dans la forme
+    K3 (ci-dessus). Faut-il un paramètre distinct pour K3 ? Proposition : non, un seul seuil commun.
+  - >-
+    politologue : la « mesure en cause » d'un appel K3 est-elle bien la mesure en vigueur dont l'impulsion publique
+    sur la base est la plus forte ? Sinon, quelle règle commune pour amender et suspendre ?
+  - >-
+    game-designer-systemes : compte à rebours de K3 (4 à 8 semaines d'escalade, design §10.3) ; l'événement
+    s'ouvre-t-il à l'appel ou à l'issue du compte à rebours ? Proposition : à l'appel.

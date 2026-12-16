@@ -1,0 +1,37 @@
+# Publications des statistiques (JEU-001, canal jeu). Format : schemas/parametre.schema.json, nature jeu.
+# Inscrits par econometre (tâche J1-C1-P5, 2026-12-16), valeurs de la table « Paramètres de JEU-001 » de la fiche
+# (ADR 0003-A4a, point 1, et A4b). Les mois de résultats sont une règle du calendrier (A4a), pas un paramètre.
+
+- id: jeu.publication.delai_trimestres
+  libelle: Délai de publication d'un trimestre (trimestres entre la fin du trimestre et sa première publication)
+  unite: entier
+  centrale: 1
+  basse: 1
+  haute: 1
+  distribution: fixe
+  domaine_validite: Entier ; 1 est la seule valeur acceptée au J1 (ADR 0003-A4a, point 1)
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  mecanismes:
+  - JEU-001
+  note: Table de JEU-001 ; design.md §2 et ADR 0003-A4a, point 1.
+
+- id: jeu.publication.revisions_actives
+  libelle: Révisions des publications actives (1) ou non (0) ; sans révision, la première publication est définitive
+  unite: booleen
+  centrale: 0
+  basse: 0
+  haute: 0
+  distribution: fixe
+  domaine_validite: 0 ou 1 (unité booleen, ADR 0003-A4a, point 14)
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  mecanismes:
+  - JEU-001
+  note: >-
+    Décision du manager pour C1-4 (relais du point « types et données », 2026-12-16) : 0. Avec 0, la première
+    publication vaut la valeur du monde caché (JEU-001, ρ = 0) ; les écarts-types de révision
+    (statistique.revision.*) ne sont pas lus. La proposition de la fiche (oui) reste ouverte pour un jalon
+    ultérieur, après inscription sourcée de ces écarts-types (ADR 0003-A4b, conséquence 6).

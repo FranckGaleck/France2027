@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>32 Moment : la carte qui s'allume — maquette J1</title><link rel="stylesheet" href="maquettes.css"><link rel="stylesheet" href="diffusion.css"><link rel="stylesheet" href="moments.css"></head>
+<body class="large">
+<div class="maquette"><span>Maquette basse fidélité · J1-UX3 · 32 Moment spectaculaire : la carte qui s'allume (publication d'un trimestre)</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
+<div class="page-m">
+<h1>La carte qui s'allume, 3 secondes</h1>
+<p class="resume-m">À la publication d'un trimestre, la carte part du gris neutre (aucune variation) et chaque région prend la classe de sa variation, du nord au sud. Les trois plus fortes variations, dans un sens ou dans l'autre, reçoivent un repère numéroté et leur valeur écrite. Régions schématiques de la maquette 05. Règles : <code>docs/ux/j1-moments.md</code> §4.</p>
+
+<h2>Images clés, ordinateur 16:9 <span class="repere">1</span></h2>
+<div class="planche">
+  <figure><img src="captures/32-carte-169-0.0s.svg" alt="Départ : toutes les régions en gris neutre"><figcaption><b>0 s</b> départ : toutes les régions dans la classe centrale (gris), contour sombre ; titre, état « publié » avec ses dates, légende complète dès le départ.</figcaption></figure>
+  <figure><img src="captures/32-carte-169-1.0s.svg" alt="Balayage : les régions du nord ont pris leur classe"><figcaption><b>1 s</b> balayage du nord au sud : chaque région passe à sa classe en 0,3 s ; celles qui changent de classe ont une seule impulsion de contour (2 → 6 → 2 px).</figcaption></figure>
+  <figure><img src="captures/32-carte-169-3.0s.svg" alt="Arrivée : carte colorée, trois repères et la liste des plus fortes variations"><figcaption><b>3 s</b> arrivée : repères 1 à 3 et liste « Plus fortes variations », valeur nationale publiée avec sa date.</figcaption></figure>
+  <figure><img src="captures/32-carte-169-limites.svg" alt="Projection du modèle avec bandes, contenus les plus longs"><figcaption><b>limites</b> calque en projection du modèle : chaque valeur porte sa bande, et la légende dit ce qu'est la bande. Noms de région de 28 caractères au plus.</figcaption></figure>
+</div>
+
+<h2>Téléphone <span class="repere">2</span></h2>
+<div class="telephones">
+  <div class="col-tel"><div class="titre-tel">a. Chômage publié, arrivée</div><div class="tel">
+    <div class="haut-m"><span>Publication du trimestre</span><span class="btn">Passer ▸</span></div>
+    <div class="scene-tel"><img src="captures/32-carte-916-3.0s.svg" alt="Carte verticale, chômage par région"></div>
+    <div class="bas-m"><div class="suivant">Continuer</div><p>La carte en liste (onglet Pays) donne chaque région, valeur écrite.</p></div>
+  </div></div>
+  <div class="col-tel"><div class="titre-tel">b. Projection avec bandes, contenus les plus longs</div><div class="tel">
+    <div class="haut-m"><span>Publication du trimestre</span><span class="btn">Passer ▸</span></div>
+    <div class="scene-tel"><img src="captures/32-carte-916-limites.svg" alt="Carte verticale, popularité par région avec bandes"></div>
+    <div class="bas-m"><div class="suivant">Continuer</div><p>La carte en liste (onglet Pays) donne chaque région, valeur écrite.</p></div>
+  </div></div>
+  <div class="zone" style="width:420px;align-self:stretch"><h3>Règles du format mobile</h3><ul class="petit" style="padding-left:16px;margin:0">
+    <li>Le moment est la seule carte dessinée sur téléphone (ailleurs, carte en liste, <code>j1-mobile.md</code> §4.5) : c'est une image animée, sans interaction, qui se passe d'un toucher.</li>
+    <li>En vertical, la liste des plus fortes variations passe au-dessus de la légende : c'est ce qu'on lit en premier dans un clip.</li>
+    <li>Les lettres des régions sont remplacées en production par une abréviation de 3 lettres au plus (donnée de <code>dev-carte</code>) ; le nom complet est dans la liste.</li>
+  </ul></div>
+</div>
+
+<h2>Chronologie (3,0 s) <span class="repere">3</span></h2>
+<table class="chrono">
+  <thead><tr><th scope="col">Temps</th><th scope="col">Ce qui bouge</th><th scope="col">Moins d'animations</th></tr></thead>
+  <tbody>
+    <tr><td class="t">0 → 0,25 s</td><td>Voile et fondu de la scène. Carte grise, titre, état et légende visibles.</td><td rowspan="3">État d'arrivée d'un coup ; aucune impulsion de contour.</td></tr>
+    <tr><td class="t">0,25 → 2,05 s</td><td>Région <i>r</i> commence à 0,25 + 1,5 × (<i>y</i>ᵣ − <i>y</i>min) / (<i>y</i>max − <i>y</i>min) s, où <i>y</i>ᵣ est l'ordonnée de son point d'étiquette ; fondu de 0,3 s du gris vers sa classe. Une seule impulsion de contour de 0,4 s, en encre, pour les régions qui changent de classe. Aucun clignotement : chaque région change une fois.</td></tr>
+    <tr><td class="t">2,05 → 3,0 s</td><td>Repères 1 à 3 et liste ; valeur nationale. Tenue.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="notes"><b>Repères</b><ol>
+<li>Échelle divergente fixe (palette.md §3) : violet = baisse, ambre = hausse, pour tous les calques, jamais inversée selon que la grandeur est « souhaitable ». Domaine ±<i>m</i> fourni par le calque (<code>params/jeu/</code>), jamais tiré des valeurs affichées.</li>
+<li>Les « plus fortes variations » sont rangées en valeur absolue : une baisse et une hausse de même ampleur ont le même rang (ordre des régions du moteur pour départager).</li>
+<li>Bande obligatoire dès que la valeur est une projection du modèle ou une estimation provisoire (<code>j1-chiffres.md</code>) ; pour une valeur publiée, la précision de comparaison à la place.</li>
+<li>Le balayage suit la géographie, jamais l'ampleur ni le sens : il ne suggère ni propagation ni cause.</li>
+</ol></div>
+</body>
+</html>

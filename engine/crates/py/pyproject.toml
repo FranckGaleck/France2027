@@ -11,4 +11,4 @@ dynamic = ["version"]
 
 [tool.maturin]
 module-name = "france2027_moteur"
-features = ["pyo3/extension-module"]
+features = ["pyo3/extension-module", "acces-test"]

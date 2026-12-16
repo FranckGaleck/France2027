@@ -1,0 +1,7 @@
+# Textes fr de la carte e5 (ADR 0008, point 6 ; clés evenements.e5.*).
+# Auteur : narrative-designer (version du prompt 2), tâche J1-N10, 2026-12-15. Statut : proposition, à relire par neutralite (par lot).
+titre: "Avis du Haut Conseil des finances publiques"
+options:
+  maintenir: "Maintenir votre hypothèse"
+  revenir_centrale: "Revenir à l'hypothèse centrale"
+  etude_croissance: "Commander une étude sur la croissance"

@@ -7,6 +7,7 @@ import yaml
 from registres import (
     RACINE,
     annotations,
+    charger_parametres,
     controler_episodes,
     controler_parametres,
     controler_sources,
@@ -175,6 +176,16 @@ def test_parametre_legal_incertain(tmp_path):
     assert any("basse = centrale = haute" in e for e in erreurs)
 
 
+def test_unites_du_co2_au_schema(tmp_path):
+    """ADR 0003-A6, point 3 : tonnes_co2 et euros_par_tonne_co2 acceptées par le schéma (lues par le moteur à C1-4)."""
+    racine = depot(tmp_path)
+    ecrire(racine / "sources/registre.yaml", [SOURCE_OK])
+    taux = dict(PARAM_LEGAL, id="fiscal.energie.exemple.taux", unite="euros_par_tonne_co2", centrale=10.0)
+    taux.update(basse=10.0, haute=10.0)
+    ecrire(racine / "params/registre/a.yaml", [taux, dict(PARAM_OK, unite="tonnes_co2")])
+    assert controler_parametres(racine).ok
+
+
 def test_parametre_unite_inconnue(tmp_path):
     racine = depot(tmp_path)
     ecrire(racine / "sources/registre.yaml", [SOURCE_OK])
@@ -282,3 +293,204 @@ def test_annotations_ignore_dossiers_generes(tmp_path):
         (racine / exclu / "bruit.rs").write_text('#[mecanisme("ZZZ-999")]\n', encoding="utf-8")
     trouvees = annotations(racine)
     assert set(trouvees) == {"FIS-001"}
+
+
+def _param_jeu(ident: str, nature: str | None = "jeu") -> dict:
+    p = dict(PARAM_OK, id=ident, statut="hypothese_de_jeu", sources=[])
+    if nature:
+        p["nature"] = nature
+    return p
+
+
+def test_parametres_lit_registre_et_jeu(tmp_path):
+    racine = depot(tmp_path)
+    (racine / "params/jeu").mkdir()
+    ecrire(racine / "sources/registre.yaml", [SOURCE_OK])
+    ecrire(racine / "params/registre/a.yaml", [PARAM_OK])
+    ecrire(racine / "params/jeu/b.yaml", [_param_jeu("jeu.exemple.seuil")])
+    assert {p["id"] for _, p in charger_parametres(racine)} == {"fiscal.exemple.taux", "jeu.exemple.seuil"}
+    assert controler_parametres(racine).ok
+
+
+def test_parametre_doublon_entre_dossiers(tmp_path):
+    racine = depot(tmp_path)
+    (racine / "params/jeu").mkdir()
+    ecrire(racine / "params/registre/a.yaml", [PARAM_OK])
+    ecrire(racine / "params/jeu/b.yaml", [_param_jeu(PARAM_OK["id"])])
+    assert any("présent dans params/registre et params/jeu" in e for e in controler_parametres(racine).erreurs)
+
+
+def test_parametre_jeu_nature_incoherente(tmp_path):
+    racine = depot(tmp_path)
+    (racine / "params/jeu").mkdir()
+    ecrire(racine / "params/jeu/b.yaml", [_param_jeu("jeu.exemple.a", nature="monde")])
+    ecrire(racine / "params/registre/c.yaml", [_param_jeu("jeu.exemple.b")])
+    erreurs = controler_parametres(racine).erreurs
+    assert any("params/jeu est de nature jeu" in e for e in erreurs)
+    assert any("vit dans params/jeu" in e for e in erreurs)
+
+
+def test_episode_bloquant_des_et_livraisons(tmp_path):
+    racine = depot(tmp_path)
+    ecrire_episode(racine, dict(EPISODE_GELE, bloquant_des="J1-C5"))
+    assert controler_episodes(racine).ok
+    ecrire_episode(racine, dict(EPISODE_GELE, bloquant_des="bloc 5"))
+    assert not controler_episodes(racine).ok
+    ecrire_episode(racine, EPISODE_GELE)
+    texte = "jalon_courant: 0\nlivraisons: [J1-0, mauvais]\n"
+    (racine / "validation/jalon_courant.yaml").write_text(texte, encoding="utf-8")
+    assert any("mauvais" in e for e in controler_episodes(racine).erreurs)
+
+
+# --- Séries de longueur variable et dossiers de millésime (ADR 0005, point 2 ; A1, point 2 ; test 10) ---
+
+
+def _tranche(k: int, champ: str, millesime: int = 2024, serie: bool = True) -> dict:
+    p = dict(
+        PARAM_LEGAL,
+        id=f"fiscal.ir.bareme.tranche_{k}.{champ}",
+        libelle=f"Barème, tranche {k}, {champ}",
+        unite="part" if champ == "taux" else "euros",
+        centrale=0.1 * k,
+        basse=0.1 * k,
+        haute=0.1 * k,
+        millesime=millesime,
+    )
+    if serie:
+        p["serie"] = f"fiscal.ir.bareme.tranche_<k>.{champ}"
+    return p
+
+
+def _bareme(n: int, millesime: int = 2024) -> list[dict]:
+    return [_tranche(k, c, millesime) for k in range(1, n + 1) for c in ("seuil", "taux")]
+
+
+def _depot_series(tmp_path: Path, registre: list[dict], millesime: list[dict] | None = None, a: int = 2012) -> Path:
+    racine = depot(tmp_path)
+    ecrire(racine / "sources/registre.yaml", [SOURCE_OK])
+    ecrire(racine / "params/registre/a.yaml", registre)
+    if millesime is not None:
+        (racine / f"params/millesimes/{a}").mkdir(parents=True)
+        ecrire(racine / f"params/millesimes/{a}/a.yaml", millesime)
+    return racine
+
+
+def test_series_du_registre_valides(tmp_path):
+    rapport = controler_parametres(_depot_series(tmp_path, _bareme(5) + [PARAM_LEGAL]))
+    assert rapport.ok, rapport.erreurs
+
+
+def test_serie_a_trou_refusee(tmp_path):
+    registre = [p for p in _bareme(5) if p["id"] != "fiscal.ir.bareme.tranche_3.taux"]
+    registre = [p for p in registre if "tranche_3.seuil" not in p["id"]]
+    erreurs = controler_parametres(_depot_series(tmp_path, registre)).erreurs
+    assert any("sans trou ni doublon" in e for e in erreurs), erreurs
+
+
+def test_series_d_une_famille_de_longueurs_differentes_refusees(tmp_path):
+    registre = _bareme(5) + [_tranche(6, "taux")]
+    erreurs = controler_parametres(_depot_series(tmp_path, registre)).erreurs
+    assert any("longueurs différentes" in e for e in erreurs), erreurs
+
+
+def test_identifiant_de_serie_sans_champ_serie_refuse(tmp_path):
+    registre = _bareme(4) + [_tranche(5, "seuil", serie=False), _tranche(5, "taux")]
+    erreurs = controler_parametres(_depot_series(tmp_path, registre)).erreurs
+    assert any("sans porter serie" in e for e in erreurs), erreurs
+
+
+def test_modele_sans_jeton_ou_identifiant_hors_modele_refuse(tmp_path):
+    sans_jeton = dict(_tranche(1, "taux"), serie="fiscal.ir.bareme.tranche_1.taux")
+    erreurs = controler_parametres(_depot_series(tmp_path / "a", [sans_jeton])).erreurs
+    assert any("doit contenir une fois <k>" in e for e in erreurs), erreurs
+    assert any("does not match" in e and "<k>" in e for e in erreurs), erreurs
+    hors_modele = dict(_tranche(1, "taux"), serie="fiscal.ir.bareme.palier_<k>.taux")
+    erreurs = controler_parametres(_depot_series(tmp_path / "b", [hors_modele])).erreurs
+    assert any("ne correspond pas au modèle" in e for e in erreurs), erreurs
+
+
+def test_serie_reservee_aux_parametres_legaux(tmp_path):
+    monde = dict(PARAM_OK, id="macro.x.tranche_1.taux", serie="macro.x.tranche_<k>.taux")
+    erreurs = controler_parametres(_depot_series(tmp_path, [monde])).erreurs
+    assert any("réservée aux paramètres légaux" in e for e in erreurs), erreurs
+
+
+def test_millesime_a_six_tranches_contre_registre_a_cinq_accepte(tmp_path):
+    racine = _depot_series(tmp_path, _bareme(5) + [PARAM_LEGAL], _bareme(6, 2012) + [dict(PARAM_LEGAL, millesime=2012)])
+    rapport = controler_parametres(racine)
+    assert rapport.ok, rapport.erreurs
+    assert not rapport.avertissements
+
+
+def test_millesime_identifiant_hors_serie_en_plus_refuse(tmp_path):
+    en_plus = dict(PARAM_LEGAL, id="fiscal.exemple.autre", millesime=2012)
+    millesime = _bareme(5, 2012) + [dict(PARAM_LEGAL, millesime=2012), en_plus]
+    erreurs = controler_parametres(_depot_series(tmp_path, _bareme(5) + [PARAM_LEGAL], millesime)).erreurs
+    assert any("fiscal.exemple.autre absent des paramètres légaux du registre" in e for e in erreurs), erreurs
+
+
+def test_millesime_identifiant_en_moins_avertit_puis_refuse_quand_le_paquet_existe(tmp_path):
+    racine = _depot_series(tmp_path, _bareme(5) + [PARAM_LEGAL], _bareme(5, 2012))
+    rapport = controler_parametres(racine)
+    assert rapport.ok and any("en préparation" in a for a in rapport.avertissements), rapport.avertissements
+    paquet = racine / "validation/paquets/2012/params.json"
+    paquet.parent.mkdir(parents=True)
+    paquet.write_text("{}", encoding="utf-8")
+    erreurs = controler_parametres(racine).erreurs
+    assert any("doit être complet" in e for e in erreurs), erreurs
+
+
+def test_millesime_serie_non_declaree_au_registre_refusee(tmp_path):
+    sans_serie = [_tranche(k, c, serie=False) for k in range(1, 6) for c in ("seuil", "taux")]
+    erreurs = controler_parametres(_depot_series(tmp_path, sans_serie, _bareme(5, 2012))).erreurs
+    assert any("non déclarée au registre" in e for e in erreurs), erreurs
+
+
+def test_millesime_regles_1_et_2(tmp_path):
+    autre_annee = dict(PARAM_LEGAL, millesime=2020)
+    monde = dict(PARAM_OK, millesime=2012)
+    racine = _depot_series(tmp_path, [PARAM_LEGAL], [autre_annee, autre_annee, monde])
+    erreurs = controler_parametres(racine).erreurs
+    assert any("millesime 2020 ≠ dossier 2012" in e for e in erreurs), erreurs
+    assert any("en double dans le dossier" in e for e in erreurs), erreurs
+    assert any("que des paramètres légaux" in e for e in erreurs), erreurs
+
+
+# --- Champs d'étude (ADR 0003-A6, point 2, contrôle 1) ---
+
+MOTIF_EXCLUSION = "paramètre calibré sur une convention comptable, sans étude possible"
+
+
+def _depot_etude(tmp_path: Path, parametre: dict, statut_fiche: str = "implementee") -> Path:
+    racine = depot(tmp_path)
+    ecrire(racine / "sources/registre.yaml", [SOURCE_OK])
+    ecrire(racine / "params/registre/a.yaml", [parametre])
+    (racine / "docs/mecanismes/TRA-009.md").write_text(
+        f"---\nid: TRA-009\nstatut: {statut_fiche}\nparametres: [{parametre['id']}]\n---\n\nTexte.\n",
+        encoding="utf-8",
+    )
+    return racine
+
+
+def test_parametre_de_p_lu_par_un_mecanisme_implemente_sans_champ_d_etude(tmp_path):
+    erreurs = controler_parametres(_depot_etude(tmp_path, PARAM_OK)).erreurs
+    assert any("exactement un champ" in e for e in erreurs), erreurs
+    assert controler_parametres(_depot_etude(tmp_path / "b", PARAM_OK, "revue")).ok
+
+
+def test_parametre_de_p_lu_avec_question_ou_exclusion(tmp_path):
+    for i, champ in enumerate(({"question_etude": "question_a"}, {"exclusion_etude": MOTIF_EXCLUSION})):
+        rapport = controler_parametres(_depot_etude(tmp_path / str(i), dict(PARAM_OK, **champ)))
+        assert rapport.ok, rapport.erreurs
+
+
+def test_question_et_exclusion_s_excluent(tmp_path):
+    p = dict(PARAM_OK, question_etude="question_a", exclusion_etude=MOTIF_EXCLUSION)
+    erreurs = controler_parametres(_depot_etude(tmp_path, p, "revue")).erreurs
+    assert any("s'excluent" in e for e in erreurs), erreurs
+
+
+def test_champs_d_etude_hors_de_p_refuses(tmp_path):
+    p = dict(PARAM_LEGAL, exclusion_etude=MOTIF_EXCLUSION)
+    erreurs = controler_parametres(_depot_etude(tmp_path, p, "revue")).erreurs
+    assert any("exclusion_etude réservé aux paramètres de P" in e for e in erreurs), erreurs

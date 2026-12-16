@@ -1,0 +1,43 @@
+# Délais des nœuds par rang (game-designer-systemes, tâche J1-B2). Format : schemas/parametre.schema.json,
+# nature jeu. Coûts en capital politique par rang : params/jeu/ressources.yaml ; occupation de la capacité :
+# idem. Règle commune à tous les arbres (design.md §7, règle 3) : mêmes rangs, mêmes coûts et délais par rang,
+# quelle que soit la voie. L'équilibrage ne change que ces échelles communes, jamais un nœud (design §13.3).
+
+- id: jeu.arbres.delai_preparation_racine_mois
+  libelle: Délai de préparation d'un nœud racine, du déblocage au nœud prêt
+  unite: mois
+  centrale: 3
+  basse: 3
+  haute: 3
+  distribution: fixe
+  domaine_validite: Entier > 0 ; racine < intermédiaire < profond ; commun à tous les arbres
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: design.md §7 et §8. Le nœud occupe jeu.capacite_administrative.occupation_noeud_preparation pendant ce délai.
+
+- id: jeu.arbres.delai_preparation_intermediaire_mois
+  libelle: Délai de préparation d'un nœud intermédiaire, du déblocage au nœud prêt
+  unite: mois
+  centrale: 6
+  basse: 6
+  haute: 6
+  distribution: fixe
+  domaine_validite: Entier ; racine < intermédiaire < profond ; commun à tous les arbres
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: design.md §7 et §9.
+
+- id: jeu.arbres.delai_preparation_profond_mois
+  libelle: Délai de préparation d'un nœud profond, du déblocage au nœud prêt
+  unite: mois
+  centrale: 9
+  basse: 9
+  haute: 9
+  distribution: fixe
+  domaine_validite: Entier ; racine < intermédiaire < profond ; commun à tous les arbres
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: design.md §9.

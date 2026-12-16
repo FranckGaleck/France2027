@@ -329,3 +329,9 @@ plan:
   # Bornes du rapport poids calé / poids de sondage (calage logit), élargies si le calage échoue.
   bornes_calage: [[0.2, 5.0], [0.05, 20.0], [0.01, 100.0]]
   seuil_fusion: 10
+  # Correction C-B10-b (validation/preenregistrement/B10-sommet-ir.md, § 4 ; décision de l'humain du 2026-12-14,
+  # ADR 0006 point 32) : foyers par tranche de quotient du tableau DGFiP du taux marginal
+  # (validation/donnees/taux_marginal_<millésime>.json) en marges 7 et 8. Codée et mesurée (J1-B10b,
+  # validation/diagnostics/B10b-*.md) ; passe à true dans la reconstruction groupée de la phase C, qui régénère
+  # data/jeu/menages.json et les références de déterminisme dans le même commit (ADR 0003-A3, ADR 0004).
+  marges_tranches_quotient: false

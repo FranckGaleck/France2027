@@ -21,22 +21,24 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-from . import calage, construction, controles, marges
+from . import calage, construction, controles, marges, segments
 from .fiscal import SITUATIONS, ZONES, Legislation, erreurs_coherence, parts_en_quarts, revenus
 
 ICI = Path(__file__).resolve().parent
 STRUCTURE = ICI / "structure_a_priori.yaml"
 RAPPORT = ICI / "rapport_calage.md"
+RAPPORT_SEGMENTS = ICI / "rapport_segments.md"
 FORMAT = "france2027.menages"
 GRAINE_JEU = 1
 TAILLE_MAX = 1_500_000
+ITERATIONS_PARTAGE_MAX = 20  # calages successifs au plus (marges 7 et 8) ; 2 à 4 en pratique
 METHODE = (
     "Population synthétique calée : pipeline/population/README.md (méthode), "
     "pipeline/population/rapport_calage.md (écarts aux marges d'IR-REC), docs/DATA_CONTRACTS.md (contrat)."
 )
 
 # Colonnes de foyers de FIS-001 (variables_entree), dans l'ordre de la fiche.
-COLONNES = [
+COLONNES_FIS001 = [
     {"nom": "situation_familiale", "type": "code", "valeurs": list(SITUATIONS)},
     {"nom": "nb_enfants_charge", "type": "entier"},
     {"nom": "parent_isole", "type": "booleen"},
@@ -51,6 +53,11 @@ COLONNES = [
     {"nom": "complement_rfr_euros", "type": "euros_entiers"},
     {"nom": "zone_outre_mer", "type": "code", "valeurs": list(ZONES)},
 ]
+# Colonne `segment` (J1-B0) : dérivée des colonnes ci-dessus par segments.yaml, sans tirage ni repondération ;
+# elle n'est pas une entrée de FIS-001. Valeurs du code dans l'ordre de segments.yaml.
+SEGMENTS = segments.charger()
+COLONNE_SEGMENT = {"nom": "segment", "type": "code", "valeurs": SEGMENTS.ids}
+COLONNES = COLONNES_FIS001 + [COLONNE_SEGMENT]
 
 
 def _chemins_defaut():
@@ -80,10 +87,16 @@ class Entrees:
         territoires = json.loads(Path(territoires_json or tj).read_text(encoding="utf-8"))["territoires"]
         struct = structure or yaml.safe_load(STRUCTURE.read_text(encoding="utf-8"))
         m = marges.charger(Path(donnees or dd), Path(episode or ep), territoires, struct)
+        leg = Legislation.depuis_fichier(Path(params_json or pj))
+        if m.tranches_quotient is not None and list(leg.seuils[1:]) != m.tranches_quotient.seuils:
+            raise ValueError(
+                f"seuils du barème de params.json {leg.seuils[1:]} différents de ceux de "
+                f"{m.tranches_quotient.source} {m.tranches_quotient.seuils} : marges 7 et 8 (C-B10-b) inapplicables"
+            )
         return cls(
             marges=m,
             structure=struct,
-            legislation=Legislation.depuis_fichier(Path(params_json or pj)),
+            legislation=leg,
             territoires=territoires,
             postes=controles.postes_complement(Path(donnees or dd), struct, m),
             publies=controles.dixiemes_publies(Path(donnees or dd)),
@@ -99,6 +112,10 @@ class Resultat:
     # Salaires exonérés déclarés (S1, S2, S4, S5) par foyer, dans l'ordre du fichier : hors des colonnes de
     # FIS-001, nécessaires pour recalculer la marge 4 (salaires d'IRCOM) depuis le fichier.
     salaires_exoneres: list[int] | None = None
+    # Montants (euros) de chaque poste du complément de RFR par foyer, dans l'ordre du fichier, postes dans
+    # l'ordre de structure_a_priori.yaml (complement_rfr.postes) ; leur somme égale complement_rfr_euros.
+    # Hors des colonnes de FIS-001, pour la validation (contrôle du sommet, IR-REC-sommet.md, § 5 et § 10).
+    postes_complement: dict[str, list[int]] | None = None
 
     def octets(self) -> bytes:
         return octets(self.document)
@@ -134,14 +151,45 @@ def construire(graine: int, entrees: Entrees | None = None) -> Resultat:
     strates = construction.plan_de_sondage(e.marges, plan)
     tir = construction.tirer(gen, e.marges, strates, e.structure, e.legislation, e.postes)
     # Complément réparti avec les poids de sondage, calage, puis taux des postes résolus avec les poids calés.
-    # Le partage du complément ne change aucune colonne de calage (salaires d'IRCOM, pensions, parts, RFR égal
-    # à sa cible) : un seul calage.
+    # Le partage du complément ne change aucune colonne des marges 1 à 6 (salaires d'IRCOM, pensions, parts, RFR
+    # égal à sa cible) : sans les marges 7 et 8, un seul calage.
     construction.repartir(tir, tir.d, e.postes, e.structure, e.legislation)
     contr, fusions = construction.contraintes(e.marges, tir, e.marges.tolerances, int(plan["seuil_fusion"]))
+    tq = e.marges.tranches_quotient
+    k_cale = None if tq is None else construction.tranches_quotient(tir.r_imposable, tir.quarts, tq.seuils)
     essais: list[dict] = []
     res = _caler(tir.d, contr, plan, graine, essais)
     w = np.maximum(np.round(res.poids, 2), 0.01)
     taux = construction.repartir(tir, w, e.postes, e.structure, e.legislation)
+    # Marges 7 et 8 (C-B10-b) : la tranche de quotient dépend de R = RFR − complément, donc du partage du
+    # complément, résolu avec les poids calés. Si ce partage fait changer un foyer de tranche, on recale (toujours
+    # depuis les poids de sondage) sur les tranches recalculées, jusqu'à ce que le partage ne déplace plus aucun
+    # foyer (point fixe : toutes les marges tenues exactement) ou qu'il redonne un classement déjà vu (cycle, en
+    # pratique un foyer au bord d'un seuil : les marges 7 et 8 sont alors tenues à son poids près). Sans aléa. Les
+    # écarts sont ensuite recalculés sur le classement final et doivent tenir les tolérances du pré-enregistrement.
+    # Sans les marges 7 et 8, une seule itération (aucune colonne de calage ne dépend du partage).
+    if tq is not None:
+        vus = [k_cale]
+        for _ in range(ITERATIONS_PARTAGE_MAX):
+            k = construction.tranches_quotient(tir.r_imposable, tir.quarts, tq.seuils)
+            essais[-1]["foyers_changes_de_tranche"] = int(np.count_nonzero(k != k_cale))
+            if np.array_equal(k, k_cale):
+                break
+            if any(np.array_equal(k, v) for v in vus):
+                essais[-1]["cycle"] = True
+                break
+            vus.append(k)
+            contr, fusions = construction.contraintes(e.marges, tir, e.marges.tolerances, int(plan["seuil_fusion"]))
+            k_cale = k
+            res = _caler(tir.d, contr, plan, graine, essais)
+            w = np.maximum(np.round(res.poids, 2), 0.01)
+            taux = construction.repartir(tir, w, e.postes, e.structure, e.legislation)
+        else:
+            raise RuntimeError(f"graine {graine} : partage du complément et marges 7 et 8 sans point fixe : {essais}")
+        contr, fusions = construction.contraintes(e.marges, tir, e.marges.tolerances, int(plan["seuil_fusion"]))
+        hors = [(c.libelle, r_) for c, _v, r_ in construction.ecarts(contr, w) if abs(r_) > c.tolerance]
+        if hors:
+            raise RuntimeError(f"graine {graine} : marges hors tolérance après le partage du complément : {hors}")
     if not np.array_equal(tir.rfr, tir.rfr_cible):
         raise RuntimeError(f"graine {graine} : RFR recalculé différent de sa cible après le partage du complément")
     for k, v in taux.items():
@@ -182,8 +230,103 @@ def construire(graine: int, entrees: Entrees | None = None) -> Resultat:
             "zone_outre_mer": [ZONES[int(a)] for a in tir.zone[ordre]],
         },
     }
+    # Segment (J1-B0) : calculé depuis les colonnes du document, comme le ferait un lecteur du fichier ; ne
+    # touche ni aux poids ni aux autres colonnes.
+    seg, dix = segments.depuis_document(document, e.territoires, e.legislation, e.marges.bornes_parts, SEGMENTS)
+    document["foyers"]["segment"] = seg
     rapport = _rapport(e, tir, contr, fusions, res, w, essais, strates)
-    return Resultat(document, rapport, time.perf_counter() - debut, col(tir.salaires_exoneres))
+    rapport["segments"] = segments.mesurer(SEGMENTS, seg, dix, document["menages"]["poids"])
+    postes = {p.nom: col(tir.postes[p.nom]) for p in e.postes}
+    # Contrôle du sommet (validation/preenregistrement/IR-REC-sommet.md, § 5) : mesuré, jamais réglé.
+    rapport["sommet"] = controles.part_sommet(
+        w[ordre],
+        tir.rfr[ordre],
+        tir.quarts[ordre],
+        np.array(ids),
+        {k: np.array(v, dtype=np.int64) for k, v in postes.items()},
+        {p.nom: p.alpha for p in e.postes},
+    )
+    return Resultat(document, rapport, time.perf_counter() - debut, col(tir.salaires_exoneres), postes)
+
+
+# ------------------------------------------------------------------------- ensemble de graines
+
+
+GRAINES_ENSEMBLE = range(1, 31)  # ensemble de validation d'IR-REC (IR-REC-sommet.md, § 5, point 1)
+
+
+def _sommet_preenregistre() -> dict:
+    """Bloc `preenregistrement` de validation/donnees/ir_rec_sommet.json (fourchette de S, borne basse)."""
+    from ..core import paths
+
+    doc = json.loads((paths.ROOT / "validation" / "donnees" / "ir_rec_sommet.json").read_text(encoding="utf-8"))
+    return doc["preenregistrement"]
+
+
+def ensemble(graines=GRAINES_ENSEMBLE, entrees: Entrees | None = None) -> dict:
+    """Contrôles hors impôt, marges et contrôle du sommet sur un ensemble de graines, avec le verdict de
+    validation/verdict.py (médiane dans la fourchette, intervalle [q10 ; q90] qui la recoupe, bornes incluses).
+
+    Aucune grandeur d'impôt n'est lue ni calculée. La fourchette de S est celle du pré-enregistrement ; sa
+    borne basse vaut facteur × min(1, ᾱ / alpha_reference), ᾱ étant la médiane des ᾱ des graines (§ 4).
+    """
+    from validation.verdict import juger
+
+    e = entrees or Entrees.charger()
+    ctl: dict[tuple[str, str], list] = {}
+    marges_max: dict[int, list[float]] = {}
+    s, ab, g1 = [], [], []
+    segs: dict[str, list[segments.Mesure]] = {i: [] for i in SEGMENTS.ids}
+    for g in graines:
+        r = construire(int(g), e)
+        for k, m_ in r.rapport["segments"].items():
+            segs[k].append(m_)
+        for c in r.rapport["controles"]:
+            ctl.setdefault((c.code, c.libelle), []).append(c)
+        for k, m in r.rapport["par_marge"].items():
+            marges_max.setdefault(k, []).append(abs(m["max"]))
+        som = r.rapport["sommet"]
+        s.append(som.s)
+        ab.append(som.alpha_moyen)
+        g1.append(som.foyers)
+    lignes = []
+    for (code, libelle), cs in ctl.items():
+        v = [c.modele for c in cs]
+        lignes.append(
+            {
+                "code": code,
+                "libelle": libelle,
+                "releve": cs[0].releve,
+                "unite": cs[0].unite,
+                "tolerance": cs[0].tolerance,
+                "graines_dans_tolerance": sum(c.dans_tolerance for c in cs),
+                "resume": juger(v, cs[0].basse, cs[0].haute),
+            }
+        )
+    tol = e.marges.tolerances
+    marges_res = {k: juger(v, 0.0, tol[k]) for k, v in sorted(marges_max.items())}
+    pre = _sommet_preenregistre()
+    bb = pre["borne_basse_mesure"]
+    alpha_med = float(np.median(ab))
+    basse = float(bb["facteur"]) * min(1.0, alpha_med / float(bb["alpha_reference"]))
+    haute = float(pre["fourchette_s"]["haute"])
+    return {
+        "graines": [int(g) for g in graines],
+        "controles": lignes,
+        "marges": marges_res,
+        "segments": segs,
+        "sommet": {
+            "valeurs": s,
+            "alpha": ab,
+            "alpha_median": alpha_med,
+            "foyers_g1": g1,
+            "basse": basse,
+            "basse_arrondie": float(bb["structure_actuelle"]["borne_basse"]),
+            "haute": haute,
+            "resume": juger(s, basse, haute),
+            "resume_sans_mesure": juger(s, float(pre["fourchette_s"]["basse"]), haute),
+        },
+    }
 
 
 def _caler(d, contr, plan, graine, essais):
@@ -280,6 +423,8 @@ NOMS_MARGES = {
     4: "salaires_territoire",
     5: "pensions_territoire",
     6: "parts_par_dixieme_rfr_par_part",
+    7: "foyers_tranche_quotient (C-B10-b, tranches 0, 11 et 30 %)",
+    8: "foyers_tranche_quotient (C-B10-b, tranches 41 et 45 %)",
 }
 
 
@@ -292,15 +437,15 @@ def _pct(x: float, ch: int = 4) -> str:
     return f"{_nb(100 * x, ch)} %"
 
 
-def rapport_markdown(r: Resultat, sha256: str) -> str:
+def rapport_markdown(r: Resultat, sha256: str, ens: dict | None = None) -> str:
     rp = r.rapport
     p = rp["poids"]
     l_ = [
         "# Rapport de calage de la population synthétique (graine "
         f"{r.document['graine_population']}, millésime {r.document['millesime']})",
         "",
-        "Produit par `uv run python -m pipeline population` (data-scientist, J0-T9, corrections C2 à C4) ; ne pas",
-        "éditer à la main.",
+        "Produit par `uv run python -m pipeline population` (data-scientist, J0-T9, corrections C2 à C4, passe",
+        "J1-T0.3 de la reprise d'IR-REC) ; ne pas éditer à la main.",
         f"Fichier : `data/jeu/menages.json`, sha256 `{sha256}`.",
         "Méthode : `pipeline/population/README.md`. Marges : `validation/episodes/IR-REC.yaml` (gelé), appliquées",
         "telles quelles ; l'impôt n'entre dans aucune marge (ADR 0002-D3). Les témoins par taux marginal ne",
@@ -319,6 +464,8 @@ def rapport_markdown(r: Resultat, sha256: str) -> str:
         l_.append(
             f"| {k}. `{NOMS_MARGES[k]}` | {m['n']} | {_pct(m['max'], 6)} | {_pct(m['tolerance'], 0)} | {m['pire']} |"
         )
+    if ens is not None:
+        l_ += _ensemble_markdown(ens, rp)
     l_ += _controles_markdown(rp)
     l_ += ["", "## Fusions de cellules (règle gelée : moins de 10 foyers synthétiques)", ""]
     if rp["fusions"]:
@@ -391,12 +538,93 @@ def rapport_markdown(r: Resultat, sha256: str) -> str:
     return "\n".join(l_)
 
 
+def _intervalle(res, ch: int, k: float = 1.0) -> str:
+    return f"{_nb(k * res.q10, ch)} ; {_nb(k * res.q90, ch)}"
+
+
+def _ensemble_markdown(ens: dict, rp: dict) -> list[str]:
+    g = ens["graines"]
+    n = len(g)
+    so = ens["sommet"]
+    rs = so["resume"]
+    s1 = rp["sommet"]
+    l_ = [
+        "",
+        f"## Ensemble des graines {g[0]} à {g[-1]} : contrôle du sommet, contrôles hors impôt et marges",
+        "",
+        f"Chaque grandeur est mesurée sur les {n} populations des graines {g[0]} à {g[-1]} (même plan de sondage,",
+        "même construction). Verdict : règle de `docs/spec/60-validation.md` appliquée par `validation/verdict.py`",
+        "(médiane dans la fourchette et intervalle à 80 %, [q10 ; q90], qui la recoupe ; bornes incluses).",
+        "**Aucune grandeur d'impôt, aucun témoin et aucune sortie d'impôt de FIS-001 n'est lu ni calculé** : RFR",
+        "et parts sont ceux de la construction (`fiscal.py`, équations 1 à 7 de FIS-001, sans liquidation).",
+        "",
+        "### Contrôle du sommet pré-enregistré (S)",
+        "",
+        "S = part des cases 2DC, 2TR, 3VG et 3UA dans le RFR du groupe G1 (0,1 % des parts classées par RFR par",
+        "part), mesurée selon le § 5 de `validation/preenregistrement/IR-REC-sommet.md` : numérateur",
+        "Σ f w Σ_p α_p m_p, montants par poste du complément (`Resultat.postes_complement`), α_p calculé depuis",
+        "`decl2042_cases.json`. Fourchette du § 4 (bloc `preenregistrement` de",
+        "`validation/donnees/ir_rec_sommet.json`) : borne basse 0,55 × min(1, ᾱ / 0,96), borne haute 0,73. La mesure",
+        "officielle est celle d'econometre (T0.4, `validation/ir_rec.py`) ; celle-ci sert au rapport de la passe.",
+        "**S n'a servi à régler aucun paramètre de la population** (§ 11.1 : le sommet tient avec la structure du",
+        "J0, il n'a pas été modifié).",
+        "",
+        "| Grandeur | Graine 1 | Médiane | Intervalle à 80 % | Minimum ; maximum | Fourchette | Verdict |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
+        f"| S (%) | {_nb(100 * s1.s, 2)} | {_nb(100 * rs.mediane, 2)} | {_intervalle(rs, 2, 100)} | "
+        f"{_nb(100 * rs.minimum, 2)} ; {_nb(100 * rs.maximum, 2)} | "
+        f"{_nb(100 * rs.basse, 2)} à {_nb(100 * rs.haute, 0)} | "
+        f"**{'tenu' if rs.verdict == 'réussi' else 'non tenu'}** |",
+        f"| S, fourchette sans facteur de mesure (%) | {_nb(100 * s1.s, 2)} | {_nb(100 * rs.mediane, 2)} | "
+        f"{_intervalle(rs, 2, 100)} | {_nb(100 * rs.minimum, 2)} ; {_nb(100 * rs.maximum, 2)} | "
+        f"{_nb(100 * so['resume_sans_mesure'].basse, 0)} à {_nb(100 * rs.haute, 0)} | "
+        f"{'tenu' if so['resume_sans_mesure'].verdict == 'réussi' else 'non tenu'} (informatif) |",
+        f"| ᾱ | {_nb(s1.alpha_moyen, 6)} | {_nb(so['alpha_median'], 6)} | — | — | — | — |",
+        f"| Foyers synthétiques dans G1 | {s1.foyers} | {_nb(float(np.median(so['foyers_g1'])), 1)} | — | "
+        f"{min(so['foyers_g1'])} ; {max(so['foyers_g1'])} | — | — |",
+        "",
+        f"Borne basse : 0,55 × {_nb(so['alpha_median'], 6)} / 0,96 = {_nb(100 * so['basse'], 2)} %, arrondie à "
+        f"{_nb(100 * so['basse_arrondie'], 0)} % dans le pré-enregistrement ; le verdict est le même avec l'une ou",
+        "l'autre. Le poste `capitaux_et_plus_values` porte les quatre cases et d'autres éléments (α < 1) : la mesure",
+        "lui attribue la proportion nationale α, ce qui sous-estime S d'un facteur compris entre 0,91 et 1 (§ 4).",
+        "",
+        "### Contrôles hors impôt (C2 à C4)",
+        "",
+        "| Code | Contrôle | Relevé | Tolérance | Médiane | Intervalle à 80 % | Graines dans la tolérance | Verdict |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- |",
+    ]
+    for c in ens["controles"]:
+        ch = 3 if c["unite"] in ("Md€", "k€") else 4 if c["libelle"].startswith("salaires imposables") else 2
+        res = c["resume"]
+        rel = "0 (écart)" if c["libelle"].startswith("salaires imposables") else f"{_nb(c['releve'], ch)} {c['unite']}"
+        l_.append(
+            f"| {c['code']} | {c['libelle']} | {rel} | {c['tolerance']} | {_nb(res.mediane, ch)} {c['unite']} | "
+            f"{_intervalle(res, ch)} | {c['graines_dans_tolerance']}/{n} | "
+            f"{'réussi' if res.verdict == 'réussi' else '**échec**'} |"
+        )
+    l_ += [
+        "",
+        "### Marges de calage (IR-REC.yaml, gelé)",
+        "",
+        "Écart relatif maximal de chaque marge, en valeur absolue, graine par graine.",
+        "",
+        "| Marge | Médiane | Intervalle à 80 % | Maximum | Tolérance | Verdict |",
+        "| --- | --- | --- | --- | --- | --- |",
+    ]
+    for k, res in ens["marges"].items():
+        l_.append(
+            f"| {k}. `{NOMS_MARGES[k]}` | {_pct(res.mediane, 4)} | {_pct(res.q10, 4)} ; {_pct(res.q90, 4)} | "
+            f"{_pct(res.maximum, 4)} | {_pct(res.haute, 0)} | {'réussi' if res.verdict == 'réussi' else '**échec**'} |"
+        )
+    return l_
+
+
 def _controles_markdown(rp: dict) -> list[str]:
     nr = rp["part_non_residents"]
     sal = rp["salaires"]
     l_ = [
         "",
-        "## Contrôles hors impôt (corrections C2 à C4 du diagnostic d'IR-REC)",
+        "## Contrôles hors impôt de la graine 1 (corrections C2 à C4 du diagnostic d'IR-REC)",
         "",
         "Structure a priori contrôlée, **pas des marges de calage** (ADR 0002, décisions 13 et 14). Relevés :",
         "`validation/donnees/decl2042_cases.json` (complément de RFR, coefficients de l'annexe",
@@ -451,14 +679,28 @@ def build() -> Resultat:
     from ..core import paths
     from ..core.store import atomic_write_bytes, atomic_write_text
 
-    r = construire(GRAINE_JEU)
+    e = Entrees.charger()
+    r = construire(GRAINE_JEU, e)
     donnees = r.octets()
+    ens = ensemble(GRAINES_ENSEMBLE, e)
     atomic_write_bytes(paths.JEU / "menages.json", donnees)
-    atomic_write_text(RAPPORT, rapport_markdown(r, hashlib.sha256(donnees).hexdigest()))
+    atomic_write_text(RAPPORT, rapport_markdown(r, hashlib.sha256(donnees).hexdigest(), ens))
+    atomic_write_text(
+        RAPPORT_SEGMENTS,
+        segments.rapport_markdown(
+            SEGMENTS, r.rapport["segments"], ens["segments"], hashlib.sha256(donnees).hexdigest()
+        ),
+    )
     print(f"    menages.json : {len(donnees)} octets, sha256 {hashlib.sha256(donnees).hexdigest()}")
     for k in sorted(r.rapport["par_marge"]):
         m = r.rapport["par_marge"][k]
         print(f"    marge {k} : écart max {100 * m['max']:+.6f} % (tolérance {100 * m['tolerance']:.0f} %)")
+    so = ens["sommet"]["resume"]
+    print(
+        f"    sommet S ({len(ens['graines'])} graines) : médiane {100 * so.mediane:.2f} %, "
+        f"[{100 * so.q10:.2f} ; {100 * so.q90:.2f}], "
+        f"fourchette [{100 * so.basse:.2f} ; {100 * so.haute:.0f}] : {so.verdict}"
+    )
     return r
 
 
@@ -495,7 +737,7 @@ def verifier_document(doc: dict, territoires: list[dict], leg: Legislation | Non
         err.append("territoire inconnu")
     noms = [c["nom"] for c in doc["colonnes_foyers"]]
     if noms != [c["nom"] for c in COLONNES] or doc["colonnes_foyers"] != COLONNES:
-        err.append("colonnes_foyers différentes de FIS-001")
+        err.append("colonnes_foyers différentes du contrat (colonnes de FIS-001 puis segment)")
     for c in COLONNES:
         v = foy.get(c["nom"])
         if v is None or len(v) != len(foy["id"]) or any(a is None for a in v):
@@ -546,7 +788,7 @@ def ecarts_document(doc: dict, e: Entrees, salaires_exoneres: list[int] | None =
     """
     c = _colonnes_numpy(doc)
     leg = e.legislation
-    _, rfr = revenus(
+    r_imp, rfr = revenus(
         c["salaires_declarant1_euros"],
         c["salaires_declarant2_euros"],
         c["pensions_declarant1_euros"],
@@ -580,6 +822,7 @@ def ecarts_document(doc: dict, e: Entrees, salaires_exoneres: list[int] | None =
         rfr_cible=rfr,
     )
     tir.rfr = rfr
+    tir.r_imposable = r_imp
     tir.quarts = parts_en_quarts(c["sit"], c["nb_enfants_charge"], c["t"], c["l"], leg)
     if salaires_exoneres is not None:
         tir.salaires_ircom = (
@@ -608,7 +851,9 @@ def check(jeu_dir: Path) -> list[tuple[str, str]]:
     territoires = json.loads((Path(jeu_dir) / "territoires.json").read_text(encoding="utf-8"))["territoires"]
     err = verifier_document(doc, territoires)
     sortie.append(
-        ("ECHEC", "; ".join(err)) if err else ("OK", f"{len(doc['foyers']['id'])} foyers conformes à D15 et FIS-001")
+        ("ECHEC", "; ".join(err))
+        if err
+        else ("OK", f"{len(doc['foyers']['id'])} foyers conformes à D15, FIS-001 et segments.yaml")
     )
     if doc.get("graine_population") != GRAINE_JEU:
         sortie.append(("ECHEC", f"graine_population {doc.get('graine_population')} ≠ {GRAINE_JEU}"))
@@ -633,6 +878,7 @@ def check(jeu_dir: Path) -> list[tuple[str, str]]:
             sortie.append(
                 (niveau, f"marge {k} ({NOMS_MARGES[k]}) : écart {100 * ec[k]:.4f} % (tolérance {100 * tol:.0f} %)")
             )
+        sortie += _controler_segments(doc, e)
     # Chargement par le moteur.
     try:
         import france2027_moteur as moteur
@@ -652,6 +898,42 @@ def check(jeu_dir: Path) -> list[tuple[str, str]]:
         else:
             if not err:
                 sortie.append(_recouper_moteur(partie, doc, e.legislation))
+    return sortie
+
+
+def _controler_segments(doc: dict, e: Entrees) -> list[tuple[str, str]]:
+    """Colonne `segment` : partition, recalcul depuis le fichier, lisibilité et couverture par R1 (graine 1)."""
+    sortie = []
+    trous = segments.verifier_partition(SEGMENTS)
+    sortie.append(
+        ("ECHEC", f"segments.yaml n'est pas une partition : {trous[:3]}")
+        if trous
+        else ("OK", f"segments.yaml : {len(SEGMENTS.segments)} segments, partition du domaine vérifiée")
+    )
+    seg, dix = segments.depuis_document(doc, e.territoires, e.legislation, e.marges.bornes_parts, SEGMENTS)
+    diff = sum(a != b for a, b in zip(seg, doc["foyers"]["segment"], strict=True))
+    sortie.append(
+        ("ECHEC", f"colonne segment différente de la règle pour {diff} foyers")
+        if diff
+        else ("OK", "colonne segment identique à la règle de segments.yaml recalculée depuis le fichier")
+    )
+    mes = segments.mesurer(SEGMENTS, seg, dix, doc["menages"]["poids"])
+    illisibles = [s.id for s in SEGMENTS.segments if not segments.lisible(SEGMENTS, mes[s.id])]
+    sortie.append(
+        ("ECHEC", f"segments sous le seuil de lisibilité : {illisibles}")
+        if illisibles
+        else ("OK", "segments : tous au-dessus du seuil de lisibilité (graine 1)")
+    )
+    r1 = [
+        s.id
+        for s in SEGMENTS.segments
+        if segments.couvert_r1_calcule(s, mes[s.id].part_dernier_dixieme, SEGMENTS.seuil_r1) != s.couvert_r1
+    ]
+    sortie.append(
+        ("ECHEC", f"couvert_r1 différent de la règle D2 : {r1}")
+        if r1
+        else ("OK", "segments : couvert_r1 conforme à la règle D2 de la neutralité (graine 1)")
+    )
     return sortie
 
 

@@ -1,0 +1,70 @@
+# Textes fr des fragments « voix_ministre » (ADR 0008, point 3 ; clé complète : textes.voix_ministre.<id>).
+# Auteur : narrative-designer (version du prompt 2), tâche J1-N11, 2026-12-15. Statut : proposition, à relire par neutralite (par lot).
+# Définitions (conditions, rangs, poids, emplacements typés) : content/textes/voix_ministre.yaml.
+# Aucun chiffre écrit à la main : tout nombre est un emplacement. Aucune personne réelle ; partis de content/i18n/fr/entites.yaml.
+accueil:
+  a:
+    prudente: "Bonjour. Je tiens les comptes : je vous montrerai toujours la fourchette basse avant la haute. Le budget se dépose en {mois_depot}."
+    volontariste: "Bonjour. Je tiens les comptes : je vous montrerai toujours la fourchette haute avant la basse. Le budget se dépose en {mois_depot}."
+  b:
+    prudente: "Je lis toute prévision par son extrémité basse d'abord. Rendez-vous en {mois_base} pour la base, puis en {mois_depot}."
+    volontariste: "Je lis toute prévision par son extrémité haute d'abord. Rendez-vous en {mois_base} pour la base, puis en {mois_depot}."
+base:
+  a:
+    prudente: "Base à règles inchangées : solde de {solde}. Je présente d'abord la fourchette basse, {borne_basse}, puis la haute, {borne_haute}. Dépôt en {mois_depot}."
+    volontariste: "Base à règles inchangées : solde de {solde}. Je présente d'abord la fourchette haute, {borne_haute}, puis la basse, {borne_basse}. Dépôt en {mois_depot}."
+  b:
+    prudente: "Pour la base, je commence par la fourchette basse : {borne_basse}. La haute, {borne_haute}, vient ensuite. Le solde médian est de {solde}."
+    volontariste: "Pour la base, je commence par la fourchette haute : {borne_haute}. La basse, {borne_basse}, vient ensuite. Le solde médian est de {solde}."
+depot:
+  a:
+    prudente: "Je présente d'abord la fourchette basse. Pour l'hypothèse {hypothese}, vos conseillers donnent {probabilite} ; elle sera jugée en {mois}."
+    volontariste: "Je présente d'abord la fourchette haute. Pour l'hypothèse {hypothese}, vos conseillers donnent {probabilite} ; elle sera jugée en {mois}."
+  b:
+    prudente: "Le texte est déposé. Je cite la fourchette basse en premier : pour l'hypothèse {hypothese}, {probabilite} selon vos conseillers, jugée en {mois}."
+    volontariste: "Le texte est déposé. Je cite la fourchette haute en premier : pour l'hypothèse {hypothese}, {probabilite} selon vos conseillers, jugée en {mois}."
+reco: "Je recommande l'hypothèse {hypothese}, qui suppose une croissance du premier trimestre d'au moins {seuil} dans l'estimation provisoire."
+bandeau:
+  a:
+    prudente: "Le solde de l'année {sens, select, hausse {augmente} baisse {diminue} other {change}} de {delta_signe} ; je retiens d'abord {borne_basse}, puis {borne_haute}."
+    volontariste: "Le solde de l'année {sens, select, hausse {augmente} baisse {diminue} other {change}} de {delta_signe} ; je retiens d'abord {borne_haute}, puis {borne_basse}."
+  b:
+    prudente: "Effet médian : {delta_signe}. Je commence par la borne basse, {borne_basse} ; la borne haute, {borne_haute}, vient ensuite."
+    volontariste: "Effet médian : {delta_signe}. Je commence par la borne haute, {borne_haute} ; la borne basse, {borne_basse}, vient ensuite."
+vote:
+  a:
+    prudente: "{issue, select, adopte {Le texte est adopté par vote.} rejete {Le texte est rejeté.} engage_49_3 {Le Premier ministre engage la responsabilité du Gouvernement.} loi_speciale {Aucun budget n'est adopté : une loi spéciale s'applique.} other {Le vote a eu lieu.}} Je relis la fourchette basse avant tout autre chiffre."
+    volontariste: "{issue, select, adopte {Le texte est adopté par vote.} rejete {Le texte est rejeté.} engage_49_3 {Le Premier ministre engage la responsabilité du Gouvernement.} loi_speciale {Aucun budget n'est adopté : une loi spéciale s'applique.} other {Le vote a eu lieu.}} Je relis la fourchette haute avant tout autre chiffre."
+  b:
+    prudente: "{issue, select, adopte {Adopté par vote.} rejete {Rejeté par vote.} engage_49_3 {Article 49, alinéa 3 engagé.} loi_speciale {Loi spéciale.} other {Vote terminé.}} Effet sur le solde : {delta_signe}. Je garde la borne basse en tête."
+    volontariste: "{issue, select, adopte {Adopté par vote.} rejete {Rejeté par vote.} engage_49_3 {Article 49, alinéa 3 engagé.} loi_speciale {Loi spéciale.} other {Vote terminé.}} Effet sur le solde : {delta_signe}. Je garde la borne haute en tête."
+publication_octobre:
+  a:
+    prudente: "« {indicateur} » est publié, {position, select, dans {dans la bande prévue} au_dessus {au-dessus de la bande prévue} au_dessous {au-dessous de la bande prévue} other {hors de la bande prévue}}. J'attends la prochaine publication pour réviser ; je relis celle-ci par la borne basse."
+    volontariste: "« {indicateur} » est publié, {position, select, dans {dans la bande prévue} au_dessus {au-dessus de la bande prévue} au_dessous {au-dessous de la bande prévue} other {hors de la bande prévue}}. Je révise dès maintenant ce qui peut l'être ; je relis celle-ci par la borne haute."
+  b:
+    prudente: "Publication de « {indicateur} » : {position, select, dans {dans la bande prévue} au_dessus {au-dessus de la bande prévue} au_dessous {au-dessous de la bande prévue} other {hors de la bande prévue}}. Un chiffre ne fait pas une règle ; je regarde d'abord la borne basse."
+    volontariste: "Publication de « {indicateur} » : {position, select, dans {dans la bande prévue} au_dessus {au-dessus de la bande prévue} au_dessous {au-dessous de la bande prévue} other {hors de la bande prévue}}. Un chiffre ne fait pas une règle ; je regarde d'abord la borne haute."
+publication_avril:
+  a:
+    prudente: "L'hypothèse {hypothese} {tenue, select, oui {est tenue} non {n'est pas tenue} other {est jugée}} : croissance publiée de {croissance_pub}, pour un seuil de {seuil}. Je relis ce chiffre avec sa bande."
+    volontariste: "L'hypothèse {hypothese} {tenue, select, oui {est tenue} non {n'est pas tenue} other {est jugée}} : croissance publiée de {croissance_pub}, pour un seuil de {seuil}. J'en tire déjà la suite à donner."
+  b:
+    prudente: "Avril : {croissance_pub} publiés pour un seuil de {seuil} ; l'hypothèse {hypothese} {tenue, select, oui {est tenue} non {n'est pas tenue} other {est jugée}}. Un chiffre peut être révisé ; je le garde en tête."
+    volontariste: "Avril : {croissance_pub} publiés pour un seuil de {seuil} ; l'hypothèse {hypothese} {tenue, select, oui {est tenue} non {n'est pas tenue} other {est jugée}}. Un chiffre peut être révisé ; j'en tiens compte."
+lettre:
+  prudente: "J'ai présenté la fourchette basse en premier. L'hypothèse {hypothese} n'est pas tenue : {croissance_pub} publiés, seuil de {seuil}. Je quitte le gouvernement."
+  volontariste: "J'ai présenté la fourchette haute en premier. L'hypothèse {hypothese} n'est pas tenue : {croissance_pub} publiés, seuil de {seuil}. Je quitte le gouvernement."
+cloture:
+  terme:
+    prudente: "Les comptes sont clos. Vos conseillers donnaient une fourchette, le monde une valeur ; je garde les deux, marge d'erreur d'abord."
+    volontariste: "Les comptes sont clos. Vos conseillers donnaient une fourchette, le monde une valeur ; je garde les deux, champ des possibles d'abord."
+  terme_b:
+    prudente: "Deux colonnes : le prévu, le publié. Je commence par la borne basse de la première, puis je lis la seconde."
+    volontariste: "Deux colonnes : le prévu, le publié. Je commence par la borne haute de la première, puis je lis la seconde."
+  crise:
+    prudente: "La partie s'arrête en {mois_fin}. Je garde côte à côte la fourchette de vos conseillers et la valeur du monde, borne basse d'abord."
+    volontariste: "La partie s'arrête en {mois_fin}. Je garde côte à côte la fourchette de vos conseillers et la valeur du monde, borne haute d'abord."
+  crise_b:
+    prudente: "Les comptes s'arrêtent en {mois_fin}. Sur la table : la fourchette de vos conseillers et la valeur du monde ; je lis la borne basse d'abord."
+    volontariste: "Les comptes s'arrêtent en {mois_fin}. Sur la table : la fourchette de vos conseillers et la valeur du monde ; je lis la borne haute d'abord."

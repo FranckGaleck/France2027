@@ -33,5 +33,9 @@
 
 - Python 3.12 géré par uv ; `uv.lock` versionné. Rust édition 2024. TypeScript strict.
 - Fichiers de contenu en YAML, validés par les schémas de `schemas/`.
-- Messages de commit : `type(portée): description` (feat, fix, docs, test, chore, refactor, perf).
+- Messages de commit : `type(portée): description` (feat, fix, docs, test, chore, refactor, perf), portée
+  obligatoire ; la CI s'écrit `chore(ci)` ; contrôle : `make check-commits`.
+- **Identité git** : les commits sont à l'identité git locale de l'humain. Aucun agent ne modifie cette identité :
+  pas de `git config user.*`, pas de `--author`, pas de `-c user.name` ni de `-c user.email`. Aucun message de commit
+  ou de PR ne contient de ligne `Co-Authored-By` ni la mention « Generated with Claude Code ».
 - Un agent ne modifie un fichier hors de son périmètre que si son brief le prévoit.

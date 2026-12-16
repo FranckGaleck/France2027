@@ -1,0 +1,479 @@
+# Paramètres du bloc opinion et de l'Assemblée de départ (politologue, tâche J1-B1).
+# Fiches : docs/mecanismes/POL-001.md à POL-004.md (statut brouillon). Format : schemas/parametre.schema.json.
+# Nature monde : les distributions non fixes sont tirées dans le monde caché et dans chaque membre de l'ensemble
+# des conseillers (JEU-001) ; les distributions fixes vont dans les réglages connus de tous (ADR 0003, A4a, point 3).
+# Aucun paramètre n'est propre à un type de mesure, à un sens de variation ou à une famille politique.
+# Les conversions en capital politique (rejet prévu, gain mensuel) sont dans params/jeu/ (B2), pas ici.
+
+# --- POL-001 : perte perçue, rejet prévu et rejet réel ---
+- id: politique.opinion.aversion_perte
+  libelle: Coefficient d'aversion à la perte (une perte pèse lambda fois un gain égal) dans la perception d'une mesure
+  unite: sans_dimension
+  centrale: 1.955
+  basse: 1.5
+  haute: 2.5
+  distribution: triangulaire
+  domaine_validite: >-
+    Pertes et gains de quelques pour cent du revenu disponible ; même valeur pour toute mesure, tout sens et tout
+    segment (POL-001)
+  statut: a_verifier
+  nature: monde
+  sources:
+  - id: brown-imai-vieider-camerer-2024
+    page: >-
+      annexe en ligne de l'AEA, tableau C.1, p. 18, modèle M2 (moyenne de population 1,955, intervalle de crédibilité
+      bayésien à 95 % [1,820 ; 2,102])
+  - id: tversky-kahneman-1992
+  mecanismes:
+  - POL-001
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    Centrale : moyenne de population de la méta-analyse de Brown et al. (2024), source verifiee par
+    verificateur-sources le 2026-12-14 dans l'annexe en ligne (tableau C.1, p. 18, modèle M2 ; le texte principal
+    n'est pas ouvert, d'où l'abandon de la référence « résumé, p. 485 »). L'intervalle [1,820 ; 2,102] est un
+    intervalle de crédibilité de la moyenne, pas la dispersion des individus (hétérogénéité entre études
+    τ = 0,743). Les bornes 1,5 et 2,5 élargissent cet intervalle (hypothèse de jeu) pour le transfert des choix en
+    laboratoire à la perception d'une mesure publique (POL-001, Limites) ; d'où le statut a_verifier maintenu sur
+    l'ensemble, à trancher par econometre (centrale sourcée, bornes de jeu).
+- id: politique.opinion.perception_solde
+  libelle: Poids du solde public perçu (part du foyer dans la variation du solde, clé proportionnelle au revenu) dans la variation perçue d'une mesure
+  unite: sans_dimension
+  centrale: 0.5
+  basse: 0
+  haute: 1
+  distribution: triangulaire
+  domaine_validite: >-
+    Même terme pour une hausse et pour une baisse du déficit (POL-001, équation 1 bis). N'agit qu'avec la variation
+    du solde du lot J1-C3 (FIN-) et la fenêtre à comportements, prix et emploi ; sans effet en phase B, où la
+    variation du solde n'est pas fournie au terme (réserve P1-b)
+  statut: hypothese_de_jeu
+  nature: monde
+  sources:
+  - id: brender-drazen-2006-wp
+    page: >-
+      tableau 2 (p. 41 du PDF), colonnes 2 et 5 ; tableau 6 (p. 45), colonnes 1 et 4 ; tableau 7 (p. 46), colonnes 1
+      et 3 ; tableau 5 (p. 44) ; définitions p. 10, 11, 29 et 30 imprimées ; tableaux A-2 et A-3 (p. 36-39 du PDF) et
+      tableau 1 (p. 40 du PDF) pour x̄
+  - id: barro-1974
+  - id: buchanan-wagner-1977
+  - id: alesina-perotti-tavares-1998
+    page: p. 198-199 (article p. 197-248)
+  - id: bansak-bechtel-margalit-2021
+    page: figure 1
+  - id: brender-drazen-2008
+  mecanismes:
+  - POL-001
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    P1 levée sur la valeur par neutralite (tâche J1-N4, docs/neutralite/revue-alpha-p1.md) ; réserve d'exposition
+    P1-d, BLOQUANTE : le rejet prévu n'est pas montré au public avant la fusion de J1-C3 et la campagne appariée
+    (valeur inscrite, V-alpha0, V-haute). Règle P1-c de POL-001 appliquée telle qu'écrite avant la lecture des
+    coefficients ; valeur inscrite inchangée. alpha_bas = 0 : signe appuyé par Alesina et al. 1998 (les
+    consolidations ne sont pas sanctionnées), Bansak et al. 2021 (préférence déclarée pour l'austérité) et Brender
+    et Drazen 2006 (aucun groupe de pays où le déficit aide à la réélection) ; borne de l'illusion fiscale (Buchanan
+    et Wagner 1977). alpha_haut : la source ne borne pas alpha_haut. Dans les pays développés (échantillon fixé par
+    la règle), le solde pèse sur la réélection et la croissance n'y a pas d'effet mesurable (GDPPC_gr - 3,077,
+    p = 0,615 ; - 0,092, p = 0,988), et ce rapport est compatible avec des valeurs supérieures à 1. Le plafond 1 est
+    un choix théorique (équivalence ricardienne, Barro 1974), en hypothèse de jeu ; les données ne le soutiennent
+    pas, elles vont du côté d'un alpha >= 1. Mode 0,5 : milieu de [0 ; 1], choix d'ignorance de la règle P1-c.
+    UNITÉS (J1-VS3) : BALCH_term est une variation de niveau du solde de l'administration centrale en points de PIB
+    (moyenne des années -1 et -2 moins moyenne des années -3 et -4, année d'élection exclue : fenêtre fixe de quatre
+    ans) ; GDPPC_gr est une croissance annuelle moyenne sur x années en fonction. Le rapport beta_solde / beta_revenu
+    sous-estime alpha d'un facteur d'environ x, que la source ne donne pas. x̄ = 4 ans, hypothèse de jeu dérivée de
+    la source : médiane des 157 écarts entre élections successives des 23 pays développés du tableau A-3 (164 et 180
+    élections, comme au tableau 1) ; moyenne 4,16 sur tous les écarts, 3,68 sur les écarts de 5 ans au plus ;
+    médiane 4 aussi sur les 74 pays. x̄ ne sert qu'à la variante haute. Contrôle (non utilisé pour la valeur) : seul
+    échantillon où le rapport est borné, démocraties anciennes, échantillon élargi (tableau 6, colonne 4) : 0,72
+    (environ 2,9 converti par x̄) ; borne par les extrêmes des coefficients [0,08 ; 3,71] (pas un intervalle à 90 %
+    du rapport ; à titre indicatif, covariance supposée nulle : delta [- 0,03 ; 1,47], Fieller [0,13 ; 2,36]).
+    VARIANTES DES ROBOTS (condition C2, plan apparié sur les mêmes graines et les mêmes mondes, seul le tirage
+    d'alpha change) : V-alpha0, alpha = 0 fixe, pour mesurer, sans faire échouer le critère ; V-haute, triangulaire
+    [0 ; 14,84] (x̄ x 3,71), mode 7,42 par la même règle. ACTIVATION (P1-b) : alpha > 0 n'entre en jeu que dans le
+    même lot que la fenêtre à comportements, prix et emploi de J1-C3, qui fournit aussi la variation du solde
+    (FIN-). Jusque-là, le moteur ne fournit pas la variation du solde au terme 1 bis : la valeur tirée de alpha
+    reste sans effet, et l'asymétrie de la phase B demeure, avec la mention « réserve P1 ».
+- id: politique.opinion.horizon_rejet
+  libelle: Horizon h sur lequel la variation de revenu d'une mesure est perçue, à partir de sa date d'effet
+  unite: annees
+  centrale: 1.0
+  basse: 1.0
+  haute: 1.0
+  distribution: fixe
+  domaine_validite: >-
+    Fenêtre incluse dans l'horizon de prévision de 12 trimestres ; sans effet en phase B (effet mécanique
+    constant) ; fixé au J1
+  statut: hypothese_de_jeu
+  nature: monde
+  sources:
+  - id: healy-lenz-2014
+  mecanismes:
+  - POL-001
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    Ordre de grandeur appuyé sur la myopie rétrospective des électeurs (Healy et Lenz 2014 : la fin de période,
+    environ la dernière année, pèse le plus), source non ouverte. Fixé au J1 (revue du directeur de jeu,
+    2026-12-15) : sans effet en phase B, le tirer n'ajouterait que du bruit.
+- id: politique.opinion.perte_reference
+  libelle: Perte de référence (part du revenu disponible, après aversion à la perte) qui sert d'unité d'intensité du rejet
+  unite: part
+  centrale: 0.02
+  basse: 0.02
+  haute: 0.02
+  distribution: fixe
+  domaine_validite: >-
+    Unité sans plafond (intensité linéaire) ; même valeur pour les pertes et pour les gains, pour toute mesure et
+    tout segment ; fixée au J1
+  statut: hypothese_de_jeu
+  nature: monde
+  sources: []
+  mecanismes:
+  - POL-001
+  - POL-002
+  - POL-004
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    Aucune mesure publiée directe. Ancienne « perte de saturation » : le plafond par foyer est supprimé (revue
+    du directeur de jeu, une seule saturation). À juger en phase C sur des pertes concentrées des deux côtés de
+    la distribution (réserve P4).
+- id: politique.opinion.revenu_plancher
+  libelle: Plancher du revenu disponible de référence d'un foyer dans le calcul de la variation relative
+  unite: euros
+  centrale: 12000
+  basse: 12000
+  haute: 12000
+  distribution: fixe
+  domaine_validite: Garde-fou numérique pour les revenus de référence nuls ou négatifs
+  statut: hypothese_de_jeu
+  nature: monde
+  sources: []
+  mecanismes:
+  - POL-001
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    Ordre de grandeur des bas revenus disponibles annuels d'un adulte ; à remplacer par une valeur publiée (seuil
+    de pauvreté de l'Insee) avec la population de la phase C.
+- id: politique.opinion.retention_mensuelle_rejet
+  libelle: Part du stock de rejet (et du stock de gain perçu) d'une mesure qui subsiste d'un mois au suivant
+  unite: part
+  centrale: 0.944
+  basse: 0.891
+  haute: 0.972
+  distribution: triangulaire
+  domaine_validite: Demi-vies de 6 à 24 mois ; même valeur pour les pertes et pour les gains
+  statut: hypothese_de_jeu
+  nature: monde
+  sources: []
+  mecanismes:
+  - POL-001
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    0,944, 0,891 et 0,972 sont 2^(-1/12), 2^(-1/6) et 2^(-1/24) arrondis au millième. Spec 30 : le rejet « décroît
+    lentement ». À juger sur la dynamique de CARBONE-2018 et RETR-2023.
+
+# --- POL-002 : popularité, sondage publié ---
+- id: politique.popularite.depart
+  libelle: Popularité de l'exécutif au départ (part des adultes satisfaits), au lendemain de la présidentielle fictive
+  unite: part
+  centrale: 0.55
+  basse: 0.55
+  haute: 0.55
+  distribution: fixe
+  domaine_validite: Scénario de juin 2027 ; identique pour toutes les familles du joueur
+  statut: hypothese_de_jeu
+  nature: monde
+  sources:
+  - id: sainte-marie-2020-rpp
+  mecanismes:
+  - POL-002
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    D'après les séries de l'Ifop citées par la source (lue par le politologue le 2026-12-14), tout président
+    nouvellement élu dépasse 50 % de satisfaits, sauf en 1974 ; 0,55 est un ordre de grandeur de jeu.
+- id: politique.popularite.niveau_long_terme
+  libelle: Niveau vers lequel revient la popularité de l'exécutif sans mesure nouvelle (fin de l'état de grâce)
+  unite: part
+  centrale: 0.35
+  basse: 0.25
+  haute: 0.45
+  distribution: triangulaire
+  domaine_validite: Mandat de 3 ans au J1
+  statut: hypothese_de_jeu
+  nature: monde
+  sources:
+  - id: ifop-indices-popularite-2025-10
+  mecanismes:
+  - POL-002
+  verifie_par: null
+  verifie_le: null
+  note: Niveaux de milieu de mandat à extraire de la série de l'Ifop par verificateur-sources ; valeur de jeu d'ici là.
+- id: politique.popularite.retention_mensuelle_etat_de_grace
+  libelle: Part de l'écart entre la popularité structurelle et son niveau de long terme qui subsiste d'un mois au suivant
+  unite: part
+  centrale: 0.944
+  basse: 0.891
+  haute: 0.972
+  distribution: triangulaire
+  domaine_validite: Demi-vies de l'état de grâce de 6 à 24 mois
+  statut: hypothese_de_jeu
+  nature: monde
+  sources:
+  - id: ifop-indices-popularite-2025-10
+  - id: sainte-marie-2020-rpp
+  mecanismes:
+  - POL-002
+  verifie_par: null
+  verifie_le: null
+  note: Mêmes valeurs numériques que la rétention du rejet, par coïncidence de l'ordre de grandeur ; paramètres distincts.
+- id: politique.popularite.sensibilite_solde_percu
+  libelle: Points de popularité d'un segment par unité de solde perçu des mesures (POL-001)
+  unite: sans_dimension
+  centrale: 0.15
+  basse: 0.08
+  haute: 0.25
+  distribution: triangulaire
+  domaine_validite: Solde perçu de -1 à +1 (multiples de la perte de référence) ; fourchette suivant la littérature du vote économique
+  statut: hypothese_de_jeu
+  nature: monde
+  sources: []
+  mecanismes:
+  - POL-002
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    Un segment entièrement saturé de pertes perd 15 points (centrale). À juger sur CARBONE-2018 et RETR-2023
+    (quelques points de popularité nationale).
+- id: politique.popularite.borne_basse
+  libelle: Borne basse de calcul de la popularité d'un segment
+  unite: part
+  centrale: 0.02
+  basse: 0.02
+  haute: 0.02
+  distribution: fixe
+  domaine_validite: Borne de calcul
+  statut: hypothese_de_jeu
+  nature: monde
+  sources: []
+  mecanismes:
+  - POL-002
+  verifie_par: null
+  verifie_le: null
+- id: politique.popularite.borne_haute
+  libelle: Borne haute de calcul de la popularité d'un segment
+  unite: part
+  centrale: 0.98
+  basse: 0.98
+  haute: 0.98
+  distribution: fixe
+  domaine_validite: Borne de calcul
+  statut: hypothese_de_jeu
+  nature: monde
+  sources: []
+  mecanismes:
+  - POL-002
+  verifie_par: null
+  verifie_le: null
+- id: politique.sondage.taille_echantillon
+  libelle: Taille de l'échantillon du sondage mensuel de popularité (projection du modèle)
+  unite: entier
+  centrale: 1000
+  basse: 1000
+  haute: 1000
+  distribution: fixe
+  domaine_validite: Erreur d'échantillonnage seule, sans effet d'institut
+  statut: hypothese_de_jeu
+  nature: monde
+  sources:
+  - id: ifop-indices-popularite-2025-10
+  mecanismes:
+  - POL-002
+  verifie_par: null
+  verifie_le: null
+  note: Taille usuelle des baromètres mensuels, à vérifier sur la notice du baromètre cité.
+
+# --- POL-004 : mobilisation (K3) ---
+- id: politique.mobilisation.seuil
+  libelle: Seuil de rejet d'une base (perte perçue moyenne, en multiples de la perte de référence) qui déclenche un appel à mobiliser, commun à toutes les bases
+  unite: sans_dimension
+  centrale: 0.20
+  basse: 0.10
+  haute: 0.35
+  distribution: triangulaire
+  domaine_validite: Toutes les bases, toutes les mesures, les deux formes (grève, blocages et manifestations)
+  statut: hypothese_de_jeu
+  nature: monde
+  sources: []
+  mecanismes:
+  - POL-004
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    Spec 30 : hypothèse de jeu calibrée qualitativement. Appel déterministe au franchissement du seuil du monde
+    caché. Calibrage de la phase C sur les épisodes de POL-004 (la base perd par un prélèvement ou une contrainte ;
+    la base perd une prestation, une dépense ou une protection ; contre-exemples des deux sortes), poids égaux par
+    section. K3 absente de toute partie avant les sept assiettes et ce calibrage.
+
+# --- POL-003 : Assemblée de départ (hypothèse de scénario) ---
+# Effectifs des groupes de l'Assemblée nationale, consultés le 2026-12-14, regroupés par famille selon le critère
+# unique de POL-003 (classification externe, à défaut orientation déclarée) ; la table groupe -> famille est en
+# annexe de POL-003 puis dans pipeline/ (aucun nom de parti réel ici). Somme : 577.
+- id: politique.assemblee_depart.sieges.gauche_radicale
+  libelle: Sièges de la famille gauche radicale dans l'Assemblée de départ
+  unite: entier
+  centrale: 87
+  basse: 87
+  haute: 87
+  distribution: fixe
+  domaine_validite: État initial du scénario de juin 2027 ; indépendant de la famille du joueur
+  statut: hypothese_de_jeu
+  nature: monde
+  sources:
+  - id: an-effectifs-groupes-17e-legislature
+    page: tableau des effectifs des groupes (membres et apparentés), consulté le 2026-12-14
+  mecanismes:
+  - POL-003
+  verifie_par: null
+  verifie_le: null
+- id: politique.assemblee_depart.sieges.sociale_democratie
+  libelle: Sièges de la famille sociale-démocrate dans l'Assemblée de départ
+  unite: entier
+  centrale: 67
+  basse: 67
+  haute: 67
+  distribution: fixe
+  domaine_validite: État initial du scénario de juin 2027 ; indépendant de la famille du joueur
+  statut: hypothese_de_jeu
+  nature: monde
+  sources:
+  - id: an-effectifs-groupes-17e-legislature
+    page: tableau des effectifs des groupes (membres et apparentés), consulté le 2026-12-14
+  mecanismes:
+  - POL-003
+  verifie_par: null
+  verifie_le: null
+- id: politique.assemblee_depart.sieges.ecologistes
+  libelle: Sièges de la famille écologiste dans l'Assemblée de départ
+  unite: entier
+  centrale: 39
+  basse: 39
+  haute: 39
+  distribution: fixe
+  domaine_validite: État initial du scénario de juin 2027 ; indépendant de la famille du joueur
+  statut: hypothese_de_jeu
+  nature: monde
+  sources:
+  - id: an-effectifs-groupes-17e-legislature
+    page: tableau des effectifs des groupes (membres et apparentés), consulté le 2026-12-14
+  mecanismes:
+  - POL-003
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    Critère unique de POL-003 : un groupe dont le parti principal est codé verts et écologistes par ParlGov et par
+    CHES. Famille ajoutée au choix de départ de la démo (ADR 0006, point 8), sans traitement propre. Règle 3 (parti
+    principal à plus de la moitié des membres) à chiffrer sur an-rattachement-financier-deputes.
+- id: politique.assemblee_depart.sieges.centre_liberal
+  libelle: Sièges de la famille centre libéral dans l'Assemblée de départ
+  unite: entier
+  centrale: 124
+  basse: 124
+  haute: 124
+  distribution: fixe
+  domaine_validite: État initial du scénario de juin 2027 ; indépendant de la famille du joueur
+  statut: hypothese_de_jeu
+  nature: monde
+  sources:
+  - id: an-effectifs-groupes-17e-legislature
+    page: tableau des effectifs des groupes (membres et apparentés), consulté le 2026-12-14
+  mecanismes:
+  - POL-003
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    Critère unique de POL-003, appliqué sans exception (S1-a) : deux groupes dont le parti principal est codé
+    libéral par ParlGov (89 et 35 sièges). Le groupe dont le parti est codé conservateur par ParlGov (37 sièges) va
+    en droite. Variante V3 (CHES avant ParlGov, pour tous les partis) : 161.
+- id: politique.assemblee_depart.sieges.droite
+  libelle: Sièges de la famille droite dans l'Assemblée de départ
+  unite: entier
+  centrale: 101
+  basse: 101
+  haute: 101
+  distribution: fixe
+  domaine_validite: État initial du scénario de juin 2027 ; indépendant de la famille du joueur
+  statut: hypothese_de_jeu
+  nature: monde
+  sources:
+  - id: an-effectifs-groupes-17e-legislature
+    page: tableau des effectifs des groupes (membres et apparentés), consulté le 2026-12-14
+  mecanismes:
+  - POL-003
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    Critère unique de POL-003 (réserve S1), appliqué sans exception (S1-a) : 47 et 37 sièges de deux groupes dont
+    le parti principal est codé conservateur par ParlGov, plus 17 sièges d'un groupe absent de ParlGov et de CHES,
+    classé par son orientation déclarée. Variante obligatoire V1 : 84 ; variante V3 (CHES avant ParlGov) : 64.
+
+- id: politique.assemblee_depart.sieges.droite_nationale
+  libelle: Sièges de la famille droite nationale dans l'Assemblée de départ
+  unite: entier
+  centrale: 120
+  basse: 120
+  haute: 120
+  distribution: fixe
+  domaine_validite: État initial du scénario de juin 2027 ; indépendant de la famille du joueur
+  statut: hypothese_de_jeu
+  nature: monde
+  sources:
+  - id: an-effectifs-groupes-17e-legislature
+    page: tableau des effectifs des groupes (membres et apparentés), consulté le 2026-12-14
+  mecanismes:
+  - POL-003
+  verifie_par: null
+  verifie_le: null
+  note: >-
+    Critère unique de POL-003 (réserve S1). Variante obligatoire V1 (groupe UDR en droite nationale) : 137.
+
+- id: politique.assemblee_depart.sieges.souverainistes
+  libelle: Sièges de la famille souverainiste dans l'Assemblée de départ
+  unite: entier
+  centrale: 0
+  basse: 0
+  haute: 0
+  distribution: fixe
+  domaine_validite: État initial du scénario de juin 2027 ; indépendant de la famille du joueur
+  statut: hypothese_de_jeu
+  nature: monde
+  sources:
+  - id: an-effectifs-groupes-17e-legislature
+    page: tableau des effectifs des groupes (membres et apparentés), consulté le 2026-12-14
+  mecanismes:
+  - POL-003
+  verifie_par: null
+  verifie_le: null
+  note: Aucun groupe de l'Assemblée relevée ne se rattache à cette famille (POL-003, question 1).
+- id: politique.assemblee_depart.sieges.divers
+  libelle: Sièges du bloc sans famille (groupe hétérogène, non-inscrits, sièges vacants) dans l'Assemblée de départ
+  unite: entier
+  centrale: 39
+  basse: 39
+  haute: 39
+  distribution: fixe
+  domaine_validite: État initial du scénario de juin 2027 ; bloc non sélectionnable par le joueur
+  statut: hypothese_de_jeu
+  nature: monde
+  sources:
+  - id: an-effectifs-groupes-17e-legislature
+    page: tableau des effectifs des groupes (membres et apparentés), consulté le 2026-12-14
+  mecanismes:
+  - POL-003
+  verifie_par: null
+  verifie_le: null
+  note: 24 sièges d'un groupe sans majorité nette dans une famille, 12 non-inscrits, 3 sièges vacants supposés pourvus.

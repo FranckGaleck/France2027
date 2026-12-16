@@ -1,0 +1,58 @@
+id: IS-2018-2022
+titre: Effet mécanique de la baisse du taux normal de l'impôt sur les sociétés de 33 1/3 % à 25 % (2018-2022)
+reforme: >-
+  Trajectoire de baisse du taux normal de l'IS de 33 1/3 % à 25 % entre les exercices 2018 et 2022 (lois de finances
+  pour 2018 et suivantes), avec des taux intermédiaires par tranche de bénéfice pendant la transition. Taux réduit des
+  PME (15 %) inchangé.
+annee_depart: 2017
+grandeur: >-
+  Moindre recette d'IS brut due à la seule baisse du taux normal, à bénéfices constatés, exercice 2022 (taux de
+  25 % contre 33 1/3 %), en Md€
+definition: >-
+  Effet mécanique (FIS-004, couche « mécanique ») de +0,0833 sur fiscal.is.taux.normal (25 % à 33 1/3 %, dans les
+  bornes du levier) appliqué à la législation de départ du paquet du jeu (millésime 2024), pris en valeur absolue
+  (FIS-004 est linéaire : l'effet de −0,0833 est l'opposé exact, contrôlé), puis ramené aux bénéfices de 2022 par le
+  rapport des bénéfices imposés au taux normal 2022 / 2024 publié par la DGFiP (même tableau que l'assiette du
+  modèle, donnée, pas un réglage). Même grandeur que la source : coût statique à bénéfices constatés, sans
+  comportement, contribution sociale de l'IS exclue (sinon la cible est réduite de sa part, d'après la même source).
+millesime: 2022
+cible:
+  statut: a_extraire
+  unite: Md€ (exercice 2022)
+  texte: >-
+    Valeur V à relever dans insee-dt-2025-18-is (coût mécanique de la baisse du taux statutaire, exercice 2022, à
+    bénéfices constatés ; page ou tableau). Règle fixée le 2026-12-15, avant tout calcul : fourchette [0,85 V ;
+    1,15 V] (marge de méthode : régime transitoire par tranche de bénéfice, contribution sociale, champ des sociétés
+    imposées) ; verdict par la règle de 60-validation.md appliquée à la valeur unique. Si la source ne publie que le
+    cumul 2018-2022, la cible devient le cumul et le modèle somme Σ_années (ancien taux − nouveau taux) × bénéfice
+    imposé au taux normal de chaque année (DGFiP, mêmes séries), comme le propose FIS-004.
+usage: validation
+jalon: 1
+bloquant_des: J1-C2
+sources:
+- id: insee-dt-2025-18-is
+  page: coût mécanique de la baisse du taux statutaire (page ou tableau à relever)
+temoins:
+- id: rendement_point_is_fipeco
+  grandeur: Coût en 2022 de la baisse du taux normal de 33,33 % à 25 % selon le RESF annexé au PLF 2022
+  source:
+    id: fipeco-reformes-quinquennat-2022
+    page: p. 1 (section A, 11 Md€ en 2022) et p. 9 (tableau, −11,1 Md€)
+  cible:
+    basse: 11.1
+    haute: 11.1
+    unite: Md€ (2022)
+  note: >-
+    Référence de RDT-IS (gelé). Rapportée sans verdict ici. Avertissement écrit avant calcul : avec l'assiette de
+    FIS-004 (253,5 Md€ en 2024), 8,33 points valent environ 21 Md€ ; un écart de cet ordre avec 11,1 Md€ viendrait
+    de la définition de la référence (chiffrage du RESF, base et contrefactuel non publiés par la source), à
+    trancher par verificateur-sources et le manager (voir la revue d'econometre), jamais par un réglage de
+    l'assiette.
+gele_le: '2026-12-15'
+mecanismes:
+- FIS-004
+- FIN-001
+note: >-
+  Créé le 2026-12-15 par econometre (J1-C1-R1), sans aucun calcul du modèle, sur proposition d'eco-fiscalite
+  (FIS-004). Usage validation. L'assiette du modèle et le transport viennent de dgfip-statistiques-39-is-2024
+  (classeur, Graphique 2) ; la cible d'un document de l'Insee : pas de circularité. Bloquant à J1-C2.

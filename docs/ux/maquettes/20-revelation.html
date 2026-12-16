@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>20 Révélation du monde caché, en temps successifs — maquette J1</title><link rel="stylesheet" href="maquettes.css">
+<style>
+.tete-rejeu { position: sticky; top: 0; z-index: 2; background: var(--surface); border-bottom: 2px solid var(--bordure); padding: 8px 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.tete-rejeu .aide { font-size: 12.5px; color: var(--texte-2); flex-basis: 100%; }
+.temps { border: 2px solid var(--bordure); border-radius: 6px; margin: 12px 16px; background: var(--surface); }
+.temps > .titre-ecran { background: var(--texte); color: var(--surface); font-size: 12px; padding: 3px 10px; }
+.temps > .corps { padding: 10px 14px; }
+.axe.grand { height: 40px; }
+.axe.grand .bd { top: 30px; height: 6px; }
+.axe.grand .md { top: 26px; height: 14px; }
+.axe.grand .reel { top: 26px; border-top-width: 12px; border-left-width: 8px; border-right-width: 8px; margin-left: -8px; }
+.axe .q { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dotted var(--bordure); }
+.axe .tombe { position: absolute; top: 0; width: 0; height: 22px; border-left: 1px dashed var(--texte); }
+.legende { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--texte-2); }
+.crochet { font-size: 17px; border-left: 4px solid var(--accent); padding: 6px 12px; background: var(--survol); }
+</style></head>
+<body>
+<div class="maquette"><span>Maquette basse fidélité · J1-UX4 (refait J1-A5) · 20 Révélation du monde caché, en temps successifs (retours-par-decision.md A7 ; ADR 0003-A7, point 6), boutons de rejeu en tête</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
+
+<div class="tete-rejeu" role="region" aria-label="Rejouer">
+  <b>Votre monde, révélé</b> <span class="repere">1</span>
+  <span style="flex:1"></span>
+  <button class="principal">Rejouer ce monde</button><button>Autre monde</button><button>Passer à l'écran de fin</button>
+  <span class="aide"><b>Rejouer ce monde</b> : mêmes paramètres cachés, mêmes chocs ; seules vos décisions changent. Les mêmes chocs, c'est aussi le même hasard : un événement tiré au hasard revient au même mois quand ses conditions sont réunies (par exemple, la mise en cause de la ministre en septembre). <b>Autre monde</b> : de nouveaux paramètres cachés, tirés au hasard. <span class="repere">2</span></span>
+</div>
+
+<section class="temps" aria-labelledby="t1">
+<div class="titre-ecran">Temps 1 · la vraie valeur tombe parmi les 30 points (3 s, puis au rythme du joueur)</div>
+<div class="corps">
+  <h2 id="t1">Ce qui a le plus pesé sur votre année <span class="repere">3</span></h2>
+  <p class="petit">Votre plus gros écart : la croissance du 3e trimestre 2027. Le paramètre qui l'explique le plus :</p>
+  <h3>Multiplicateur de l'investissement public</h3>
+  <p class="petit secondaire">a. Les 30 avis de vos conseillers (points), leur fourchette (butées) et leur médiane (trait).</p>
+  <div class="axe grand" aria-hidden="true"><span class="bd" style="left:29.5%;width:41%"></span><span class="md" style="left:50%"></span><span class="pt" style="left:16.0%;top:6px"></span><span class="pt" style="left:23.7%;top:12px"></span><span class="pt" style="left:27.9%;top:18px"></span><span class="pt" style="left:30.9%;top:6px"></span><span class="pt" style="left:33.4%;top:12px"></span><span class="pt" style="left:35.6%;top:18px"></span><span class="pt" style="left:37.5%;top:6px"></span><span class="pt" style="left:39.2%;top:12px"></span><span class="pt" style="left:40.8%;top:18px"></span><span class="pt" style="left:42.4%;top:6px"></span><span class="pt" style="left:43.8%;top:12px"></span><span class="pt" style="left:45.3%;top:18px"></span><span class="pt" style="left:46.6%;top:6px"></span><span class="pt" style="left:48.0%;top:12px"></span><span class="pt" style="left:49.3%;top:18px"></span><span class="pt" style="left:50.7%;top:6px"></span><span class="pt" style="left:52.0%;top:12px"></span><span class="pt" style="left:53.4%;top:18px"></span><span class="pt" style="left:54.7%;top:6px"></span><span class="pt" style="left:56.2%;top:12px"></span><span class="pt" style="left:57.6%;top:18px"></span><span class="pt" style="left:59.2%;top:6px"></span><span class="pt" style="left:60.8%;top:12px"></span><span class="pt" style="left:62.5%;top:18px"></span><span class="pt" style="left:64.4%;top:6px"></span><span class="pt" style="left:66.6%;top:12px"></span><span class="pt" style="left:69.1%;top:18px"></span><span class="pt" style="left:72.1%;top:6px"></span><span class="pt" style="left:76.3%;top:12px"></span><span class="pt" style="left:84.0%;top:18px"></span><span class="q" style="left:39.2%"></span><span class="q" style="left:60.8%"></span></div>
+  <p class="petit secondaire" style="margin-top:8px">b. 3 secondes plus tard : la valeur de ce monde tombe (triangle).</p>
+  <div class="axe grand" aria-hidden="true"><span class="bd" style="left:29.5%;width:41%"></span><span class="md" style="left:50%"></span><span class="pt" style="left:16.0%;top:6px"></span><span class="pt" style="left:23.7%;top:12px"></span><span class="pt" style="left:27.9%;top:18px"></span><span class="pt" style="left:30.9%;top:6px"></span><span class="pt" style="left:33.4%;top:12px"></span><span class="pt" style="left:35.6%;top:18px"></span><span class="pt" style="left:37.5%;top:6px"></span><span class="pt" style="left:39.2%;top:12px"></span><span class="pt" style="left:40.8%;top:18px"></span><span class="pt" style="left:42.4%;top:6px"></span><span class="pt" style="left:43.8%;top:12px"></span><span class="pt" style="left:45.3%;top:18px"></span><span class="pt" style="left:46.6%;top:6px"></span><span class="pt" style="left:48.0%;top:12px"></span><span class="pt" style="left:49.3%;top:18px"></span><span class="pt" style="left:50.7%;top:6px"></span><span class="pt" style="left:52.0%;top:12px"></span><span class="pt" style="left:53.4%;top:18px"></span><span class="pt" style="left:54.7%;top:6px"></span><span class="pt" style="left:56.2%;top:12px"></span><span class="pt" style="left:57.6%;top:18px"></span><span class="pt" style="left:59.2%;top:6px"></span><span class="pt" style="left:60.8%;top:12px"></span><span class="pt" style="left:62.5%;top:18px"></span><span class="pt" style="left:64.4%;top:6px"></span><span class="pt" style="left:66.6%;top:12px"></span><span class="pt" style="left:69.1%;top:18px"></span><span class="pt" style="left:72.1%;top:6px"></span><span class="pt" style="left:76.3%;top:12px"></span><span class="pt" style="left:84.0%;top:18px"></span><span class="tombe" style="left:78%"></span><span class="reel" style="left:78%"></span><span class="q" style="left:39.2%"></span><span class="q" style="left:60.8%"></span></div>
+  <div class="legende"><span>quart bas</span><span>quart juste sous la médiane</span><span>quart juste au-dessus</span><span><b>quart haut</b></span></div>
+  <p>Dans ce monde : <b class="chiffre">1,1</b> <span class="etat modele">valeur du monde caché</span> · vos conseillers : médiane <span class="chiffre">0,8</span>, fourchette 0,5 à 1,1 · <b>quart haut de la fourchette</b>.</p>
+  <p><button>Paramètre suivant (2 sur 3) ›</button> <span class="secondaire petit">Répercussion de la TVA sur les prix, puis Réaction de l'emploi au coût du travail près du SMIC : un par un, au clic.</span></p>
+  <p class="secondaire petit">Pour l'atteindre, le moteur a rejoué votre année en remettant ce paramètre à la médiane des conseillers : c'est celui dont le changement déplace le plus la croissance de ce trimestre.</p>
+</div></section>
+
+<section class="temps" aria-labelledby="t2">
+<div class="titre-ecran">Temps 2 · ce que vos conseillers ont manqué (lecture)</div>
+<div class="corps">
+  <h2 id="t2">Ce que vos conseillers ont manqué <span class="repere">4</span></h2>
+  <table><thead><tr><th scope="col">Prévision la plus éloignée</th><th class="n" scope="col">Prévu</th><th class="n" scope="col">Publié</th><th scope="col">Position</th></tr></thead>
+  <tbody><tr><td>Croissance du PIB, 3e trimestre 2027 (prévue en juillet)</td><td class="n">+0,3 % (bande +0,1 à +0,5)</td><td class="n">+0,0 %</td><td>hors de la bande prévue, au-dessous</td></tr></tbody></table>
+  <p class="petit">Le paramètre du temps 1 explique la plus grande part de cet écart. <button>Voir la cascade</button></p>
+  <p class="secondaire petit"><button>Les autres prévisions (5)</button> dans l'ordre de l'écart rendu par le moteur.</p>
+</div></section>
+
+<section class="temps" aria-labelledby="t3">
+<div class="titre-ecran">Temps 3 · le pari d'avril et vos études, relus avec la vraie valeur (lecture)</div>
+<div class="corps">
+  <h2 id="t3">Votre pari et vos études <span class="repere">5</span></h2>
+  <p class="petit"><b>Hypothèse haute</b> (octobre 2027) : seuil final +0,4 %, croissance publiée +0,2 % au 1er trimestre 2028, non tenue (−1). Vos conseillers lui donnaient 1 chance sur 4 au dépôt.</p>
+  <p class="petit"><b>Étude « multiplicateur de l'investissement public »</b> (rendue en février 2028) : elle avait resserré la fourchette de vos conseillers vers le haut ; la valeur de ce monde est dans le quart haut de la fourchette d'avant l'étude.</p>
+</div></section>
+
+<section class="temps" aria-labelledby="t4">
+<div class="titre-ecran">Temps 4 · le crochet de rejeu (300 ms)</div>
+<div class="corps">
+  <p id="t4" class="crochet">Dans ce monde, « Multiplicateur de l'investissement public » se situait dans le quart haut de la fourchette de vos conseillers. Rejouez-le en le sachant, ou tirez-en un autre. <span class="repere">6</span></p>
+</div></section>
+
+<section class="temps" aria-labelledby="t5">
+<div class="titre-ecran">Temps 5 · la réplique de clôture de la ministre (4 s)</div>
+<div class="corps perso">
+  <div class="portrait">portrait</div><p id="t5" class="replique">« ⟨Réplique de clôture, selon son trait, sans juger le sens de vos choix⟩ » <span class="repere">7</span></p>
+</div></section>
+
+<section class="temps" aria-labelledby="t6">
+<div class="titre-ecran">Temps 6 · écran de fin</div>
+<div class="corps">
+  <p style="display:flex;gap:8px"><button class="principal">Rejouer ce monde</button><button>Autre monde</button><button>Relire le bilan</button> <span class="repere">8</span></p>
+  <h2 id="t6">Votre carte de fin</h2>
+  <p class="secondaire petit">(maquette 30 : carte partageable, 4 chiffres de <code>BILAN_V1</code> ; une de journal finale, maquette 33)</p>
+  <p class="secondaire petit">École du monde : ⟨école⟩ · graine <span class="chiffre">7F3A-21C9</span> · <a href="#">la graine et la limite connue</a></p>
+</div></section>
+
+<div class="notes"><b>Repères</b><ol>
+<li>Bandeau de rejeu collant, en tête dès le temps 1 (passage 0 du panel, correction 5). « Passer à l'écran de fin » saute les temps restants ; Échap aussi. Libellés de <code>textes.rejeu.aide.meme</code> et <code>.autre</code>. Version de test : un clic sur « Rejouer ce monde » ou « Autre monde » ouvre d'abord Q-C (« Avant de rejouer : trois questions »), puis lance ; <code>rejouer</code> est émis après Q-C.</li>
+<li>« Mêmes chocs » expliqué par un exemple : la phrase d'exemple est une proposition à écrire par narrative-designer (<code>textes.rejeu.aide.exemple</code>) et à confirmer par dev-moteur (les tirages d'événements sont indexés par mois et par graine ; un événement à condition ne revient que si sa condition est réunie). Le mois cité est lu dans le journal de la partie, pas écrit à la main. La ligne de la limite connue (design.md §12.1 point 3) reste au lien « la graine et la limite connue », sans icône d'alerte.</li>
+<li>Paramètre, valeur, médiane, fourchette et quart : <code>revelation.parametres_determinants[0]</code> (<code>id</code>, <code>theta</code>, <code>mediane_conseillers</code>, <code>quart</code>). Les 30 points, les bornes de la fourchette et l'unité ne sont pas encore dans A7 : besoin D9 (j1-parcours.md §8.1). Sans eux : fourchette et vraie valeur seulement, sans les points. Pointillés : limites des quarts. Le quart est dit en mots (libellés <code>textes.rejeu.quart.*</code>), pas seulement dessiné. Mouvement réduit : la valeur apparaît sans chute. Aucune qualification du monde comme favorable ou défavorable à une politique.</li>
+<li><code>revelation.erreurs_de_prevision[0]</code> : publié, médiane, bas, haut ; la position (« hors de la bande prévue, au-dessous ») est à fournir par le moteur (D9). Canal : <code>null</code> au J1, d'où « la plus grande part » rattachée au paramètre du temps 1, et la cascade à deux couches.</li>
+<li>Champs de l'hypothèse (D6) et des études rendues ; pas de calcul de l'écran. Le quart « d'avant l'étude » demande la fourchette initiale des conseillers (à confirmer avec dev-moteur ; sinon la ligne se limite à la date de l'étude).</li>
+<li>Fragment <code>rejeu.crochet</code> (J1-N11, <code>crochet.a</code> ou <code>.b</code> ; <code>crise_a</code>/<code>crise_b</code> si la partie s'arrête avant) : il ne suggère ni levier ni sens ; neutralite relit.</li>
+<li>Réplique de clôture : <code>textes.voix_ministre</code> (J1-N11), selon le trait, jamais affiché.</li>
+<li>Télémétrie : <code>revelation_ouverte</code> (temps 1), <code>ecran</code> par temps (<code>revelation.1</code> à <code>revelation.6</code>), <code>rejouer</code> (<code>ce_monde</code> ou <code>autre_monde</code>), <code>session_fin</code>.</li>
+</ol></div>
+</body>
+</html>

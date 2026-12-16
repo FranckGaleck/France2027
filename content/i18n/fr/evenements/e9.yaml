@@ -1,0 +1,7 @@
+# Textes fr de la carte e9 (ADR 0008, point 6 ; clés evenements.e9.*).
+# Auteur : narrative-designer (version du prompt 2), tâche J1-N10, 2026-12-15. Statut : proposition, à relire par neutralite (par lot).
+titre: "Un engagement avant le décret"
+options:
+  engager_partie_a: "S'engager sur la demande {partie_a, forme, de}"
+  engager_partie_b: "S'engager sur la demande {partie_b, forme, de}"
+  ne_pas_s_engager: "Ne pas s'engager et décider au moment du décret"

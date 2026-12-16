@@ -9,8 +9,8 @@
     "id": {"type": "string", "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)+$"},
     "libelle": {"type": "string", "minLength": 5},
     "unite": {
-      "description": "Vocabulaire fermé : chaque unité correspond à un type du moteur (ADR 0003). Ajouter une unité demande un amendement de l'ADR.",
-      "enum": ["euros", "part", "points", "par_point", "sans_dimension", "parts_fiscales", "personnes", "annees", "mois"]
+      "description": "Vocabulaire fermé : chaque unité correspond à un type du moteur (ADR 0003). Ajouter une unité demande un amendement de l'ADR. tonnes_co2 et euros_par_tonne_co2 (A6, point 3) : au schéma avant C1-4, lues par le moteur à partir de la PR de C1-4 seulement.",
+      "enum": ["euros", "part", "points", "par_point", "sans_dimension", "parts_fiscales", "personnes", "annees", "mois", "entier", "booleen", "capital_politique", "capacite_administrative", "places_ordre_du_jour", "tonnes_co2", "euros_par_tonne_co2"]
     },
     "centrale": {"type": "number"},
     "basse": {"type": "number"},
@@ -46,6 +46,32 @@
     "mecanismes": {"type": "array", "items": {"type": "string"}},
     "verifie_par": {"type": ["string", "null"]},
     "verifie_le": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
-    "note": {"type": "string"}
+    "note": {"type": "string"},
+    "indexation": {
+      "description": "Paramètres légaux seulement (ADR 0003-A4b, point 22) : règle de la base de référence indexée. prix : multiplié par 1 + π̂ ; smic : règle de la fiche du SMIC (refusée jusqu'à J1-C3) ; aucune : défaut si absent.",
+      "enum": ["prix", "smic", "aucune"]
+    },
+    "question_etude": {
+      "description": "Paramètres de P seulement (nature monde, distribution non fixe) ; ADR 0003-A4b, point 23, et A6, point 2 : une question d'étude est l'ensemble des paramètres qui portent le même identifiant. Exclut exclusion_etude.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{2,63}$"
+    },
+    "exclusion_etude": {
+      "description": "Paramètres de P seulement ; ADR 0003-A6, point 2 : raison pour laquelle le paramètre n'est pas étudiable (reprise dans le tableau de JEU-001). Exclut question_etude. Jamais recopié dans params.json.",
+      "type": "string",
+      "minLength": 20
+    },
+    "localisation_c2": {
+      "description": "Paramètres de P seulement ; ADR 0003-A4b, point 23 : variables publiées (point 13) dont la prévision localise ce paramètre (L_v). Les dérivées de publication (pib.croissance_annuelle) sont hors de V_C2.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"enum": ["pib.croissance_trimestrielle", "chomage.taux", "prix.inflation", "apu.solde_part_pib", "apu.dette_part_pib", "taux.prime_de_risque"]}
+    },
+    "serie": {
+      "description": "Paramètres légaux seulement (ADR 0005-A1, point 2) : modèle d'identifiant d'une série de longueur variable, qui contient une fois <k> (par exemple fiscal.ir.bareme.tranche_<k>.taux). L'id est ce modèle où <k> est un entier k ≥ 1 sans zéro en tête. Non lu par le moteur.",
+      "type": "string",
+      "pattern": "^[a-z0-9_.]*<k>[a-z0-9_.]*$"
+    }
   }
 }

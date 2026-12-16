@@ -1,0 +1,58 @@
+id: RETR-2010-CHOMAGE
+titre: Âge légal de 60 à 62 ans (réforme des retraites de 2010), chômage indemnisé entre 60 et 62 ans
+reforme: >-
+  Même réforme et même script que RETR-2010 (AOD relevé par génération selon la loi n° 2010-1330, contre AOD
+  maintenu à 60 ans).
+annee_depart: 2010
+millesime: 2010
+grandeur: Effet du relèvement de l'AOD sur la probabilité d'être au chômage indemnisé entre 60 et 62 ans, individus non éligibles aux carrières longues
+definition: >-
+  Écart de la probabilité d'être au chômage indemnisé par l'assurance chômage (en points), entre 60 et 62 ans,
+  pour les individus non éligibles aux carrières longues, génération 1954 contre génération 1950, en double
+  différence (IPP, rapport n° 61, 2025 ; même champ que RETR-2010-EMPLOI). Grandeur du moteur : part des individus
+  de ce champ indemnisés par l'assurance chômage entre 60 et 62 ans, variante moins référence. Contrefactuel :
+  même moteur, même graine, même monde, AOD à 60 ans ; écart calculé membre par membre.
+cible:
+  statut: extraite
+  basse: 12
+  haute: 15
+  unite: points de probabilité d'être au chômage indemnisé
+  texte: >-
+    « une hausse de 12 à 15 points de la probabilité d'être au chômage indemnisé » (IPP, synthèse du rapport
+    n° 61, p. 1). Fourchette publiée reprise telle quelle ; règle de verdict de 60-validation.md sans changement.
+usage: validation
+jalon: 1
+bloquant_des: J1-J1b-C4
+sources:
+- id: ipp-rapport-61-2025
+  page: synthèse, p. 1 (2e encadré à puces)
+temoins:
+- id: cout_assurance_chomage
+  grandeur: Effet annuel de la réforme sur le solde financier de l'assurance chômage
+  source:
+    id: ipp-rapport-61-2025
+    page: synthèse, p. 1 (résumé et 4e encadré à puces)
+  cible:
+    basse: -36
+    haute: 0
+    unite: M€ par an
+  note: >-
+    « L'impact global sur le solde financier annuel de l'assurance chômage est négatif mais très faible : au
+    maximum 36 millions d'euros » ; pour la génération 1954 seule, impact positif de 38 M€, contre environ
+    5,4 Md€ de gains pour les caisses de retraite. Montant très petit devant la précision attendue du moteur :
+    rapporté, non bloquant.
+- id: gain_caisses_retraite_g1954
+  grandeur: Gain pour les caisses de retraite, génération 1954
+  source:
+    id: ipp-rapport-61-2025
+    page: synthèse, p. 1 (4e encadré à puces)
+  cible:
+    basse: 5.4
+    haute: 5.4
+    unite: Md€
+  note: « environ 5,4 milliards d'euros » ; valeur centrale publiée sans intervalle.
+gele_le: '2026-12-14'
+note: >-
+  Gel J1-A3c (econometre, 2026-12-14), avant tout calibrage et sans calcul du modèle. Blocs, population et PR
+  bloquante : comme RETR-2010 (livraison J1-C4, champ bloquant_des), plus les règles d'indemnisation de l'assurance chômage des
+  seniors (TRA-).

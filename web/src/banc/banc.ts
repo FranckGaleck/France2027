@@ -142,8 +142,11 @@ export async function jouerBanc(
   await client.rejouer(sauvegardeInter);
   const rejouerInter = await poursuivre(client, banc, moisInter);
 
-  const version2 = sauvegardeFin.slice();
-  version2.set([2, 0], 8);
+  // Version de format inconnue : la suivante de la version courante (`VERSION_FORMAT + 1`), lue dans l'en-tête de la
+  // sauvegarde qui vient d'être écrite (u16 petit-boutiste aux octets 8 et 9), comme les hôtes Rust et Python.
+  const versionInconnue = sauvegardeFin.slice();
+  const enTete = new DataView(versionInconnue.buffer, versionInconnue.byteOffset, versionInconnue.byteLength);
+  enTete.setUint16(8, enTete.getUint16(8, true) + 1, true);
   const magique = sauvegardeFin.slice();
   magique[0] = "X".charCodeAt(0);
   const tronquee = sauvegardeFin.slice(0, sauvegardeFin.length >> 1);
@@ -154,7 +157,7 @@ export async function jouerBanc(
   refus["paquet_different_charger"] = await issue(client.charger(sauvegardeFin));
   refus["paquet_different_rejouer"] = await issue(client.rejouer(sauvegardeFin));
   await client.fournirDonnees(donnees);
-  refus["version_incompatible"] = await issue(client.charger(version2));
+  refus["version_incompatible"] = await issue(client.charger(versionInconnue));
   refus["magique_alteree"] = await issue(client.charger(magique));
   refus["sauvegarde_tronquee"] = await issue(client.charger(tronquee));
   refus["historique_altere_rejouer"] = await issue(client.rejouer(alteree));

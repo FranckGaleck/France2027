@@ -1,0 +1,54 @@
+id: TVA-2014
+titre: Rendement du passage du taux normal de la TVA de 19,6 % à 20 % au 1er janvier 2014
+reforme: >-
+  Taux normal de 19,6 % à 20 % au 1er janvier 2014 (loi de finances rectificative du 29 décembre 2012, financement
+  du CICE). Le taux intermédiaire (7 % à 10 %) et le taux réduit (5,5 % à 5 %, mesure abandonnée) changent par le même
+  texte mais ne sont pas des leviers au J1 : l'épisode ne porte que sur le taux normal.
+annee_depart: 2013
+grandeur: Rendement ex ante en année pleine de la hausse de 0,4 point du taux normal de la TVA, en Md€
+definition: >-
+  Effet mécanique (FIS-003, couche « mécanique ») de +0,004 sur fiscal.tva.taux.normal appliqué à la législation de
+  départ du paquet du jeu (millésime 2024), sur l'assiette de départ ; cible transportée du millésime de la source à
+  2024 (règle du texte de la cible). La définition du rendement (TVA brute de toutes les administrations ou nette de
+  la TVA payée par les administrations publiques) est celle de la source ; le moteur compare la grandeur de même
+  définition (FIS-003 doit déclarer les deux, voir la revue d'econometre). Hors champ : taux intermédiaire et réduit,
+  répercussion sur les prix et les volumes.
+millesime: 2024
+cible:
+  statut: a_extraire
+  unite: Md€ (année pleine, millésime 2024 après transport)
+  texte: >-
+    Valeur V à relever dans l'évaluation préalable de l'article de la LFR du 29 décembre 2012 qui relève les taux
+    (rendement de la seule hausse du taux normal, année pleine, page ou tableau), millésime m de son chiffrage (2013
+    ou 2014). Si seule la somme des trois taux est publiée, l'épisode reste « à extraire » : aucune clé de partage
+    n'est inventée. Règle fixée le 2026-12-15, avant tout calcul : transport par la croissance nominale des emplois
+    taxables g dans [0,01 ; 0,04] par an, n = 2024 − m, facteurs (1 + g)^n (le plus petit sur la borne basse, le plus
+    grand sur la borne haute) ; marge de méthode de 10 % après transport (prévision ex ante d'une hausse annoncée,
+    champ des administrations). Fourchette = [V × 1,01^n × 0,90 ; V × 1,04^n × 1,10]. Verdict : règle de
+    60-validation.md, appliquée à la valeur unique (effet mécanique identique dans tous les membres).
+usage: validation
+jalon: 1
+bloquant_des: J1-C2
+sources: []
+temoins:
+- id: rendement_point_tva_fipeco
+  grandeur: Rendement d'un point du taux normal, brut des administrations publiques, 2025
+  source:
+    id: fipeco-tva-2026
+    page: p. 3 (8,9 Md€ pour le taux de droit commun)
+  cible:
+    basse: 8.28
+    haute: 9.52
+    unite: Md€ par point (brut, 2025)
+  note: >-
+    Fourchette reprise de RDT-TVA-NORMAL (validation/specifications/rendement-d-un-point.yaml,
+    gelé), version brute ; rappelée ici pour lire TVA-2014 et le rendement d'un point ensemble, sans double verdict.
+gele_le: '2026-12-15'
+mecanismes:
+- FIS-003
+- FIN-001
+note: >-
+  Créé le 2026-12-15 par econometre (J1-C1-R1), sans aucun calcul, sur proposition d'eco-fiscalite (FIS-003). Usage
+  validation ; contrôle indépendant du rendement de FIS-003 (l'assiette du modèle vient du Trésor-Éco n° 371, pas de
+  l'évaluation préalable de 2012). Source de la cible absente du registre : à inscrire par verificateur-sources.
+  Bloquant à J1-C2 (leviers du budget).

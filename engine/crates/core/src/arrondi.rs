@@ -77,9 +77,46 @@ pub fn canonique(k: i64, q: i64) -> f64 {
     k as f64 / q as f64
 }
 
+/// Conversion d'un réel en unité de jeu entière (ADR 0003-A4a, point 14) : au plus proche, la demie
+/// s'éloignant de zéro (symétrique autour de 0), écrite avec `trunc` et `abs`, sans `round`. Une seule fois par
+/// conversion. `None` pour une valeur non finie ou au-delà de 2^53.
+pub fn entier_le_plus_proche(x: f64) -> Option<i64> {
+    if !x.is_finite() || x.abs() > crate::unites::ENTIER_EXACT_MAX as f64 {
+        return None;
+    }
+    let t = x.trunc();
+    let reste = (x - t).abs();
+    let k = if reste >= 0.5 {
+        if x < 0.0 { t - 1.0 } else { t + 1.0 }
+    } else {
+        t
+    };
+    Some(k as i64)
+}
+
 #[cfg(test)]
 mod tests {
     use super::Arrondi::*;
+
+    #[test]
+    fn entier_le_plus_proche_symetrique() {
+        use super::entier_le_plus_proche as e;
+        for (x, k) in [
+            (0.0, 0),
+            (0.49, 0),
+            (0.5, 1),
+            (1.5, 2),
+            (2.4999, 2),
+            (-0.5, -1),
+            (-1.5, -2),
+            (-0.49, 0),
+        ] {
+            assert_eq!(e(x), Some(k), "{x}");
+            assert_eq!(e(-x), Some(-k), "{x}");
+        }
+        assert_eq!(e(f64::NAN), None);
+        assert_eq!(e(1e300), None);
+    }
 
     #[test]
     fn modes() {

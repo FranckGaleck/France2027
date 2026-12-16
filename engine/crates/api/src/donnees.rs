@@ -8,21 +8,20 @@ use f27_core::unites::{Euros, Poids, Reel};
 use f27_core::{Empreinte, ErreurMoteur};
 
 use crate::parametres::{
-    Distribution, EntreeParametre, Nature, Parametre, Statut, TableParametres, Unite, Valeur,
+    Distribution, EntreeParametre, Indexation, Nature, Parametre, Statut, TableParametres, Unite, Valeur,
 };
 use crate::population::{Colonne, DonneesColonne, Foyers, Menages, Population};
+use f27_econ::coeur::DonneesMacro;
+use f27_econ::coeur::menages::PopulationCoeur;
+use f27_econ::coeur::variables::VARIABLES_C2;
+use f27_econ::contraintes::{Contrainte, Relation};
 
 const MENAGES: &str = "menages.json";
 const PARAMS: &str = "params.json";
 const TERRITOIRES: &str = "territoires.json";
 const VERSION_FORMAT: u32 = 1;
 
-/// Territoire sous forme canonique : identifiant de jeu (code NUTS 2024) et drapeau outre-mer.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Territoire {
-    pub id: String,
-    pub outre_mer: bool,
-}
+pub use f27_econ::territoire::Territoire;
 
 /// Forme canonique hachée (D11) : ce que le moteur utilise, sans libellés ni notes.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -32,6 +31,17 @@ struct Contenu {
     territoires: Vec<Territoire>,
     parametres: Vec<Parametre>,
     population: Population,
+    // Ajout de C1-4 (A6, point 1), en fin.
+    contraintes: Vec<Contrainte>,
+    // Ajout de C1-4 (A4b, point 15) : données résolues du cœur, absentes d'un paquet sans `macro.json` (la forme
+    // hachée d'un tel paquet ne change pas ; `Contenu` n'est jamais relu).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    coeur: Option<DonneesMacro>,
+    // Ajouts de C1-4 (A4b, point 19 ; A7, point 7), absents de la forme hachée quand le paquet ne les a pas.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    leviers: Option<Vec<Levier>>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    textes_prepares: Vec<TextePrepare>,
 }
 
 /// Paquet de données immuable et son empreinte.
@@ -39,24 +49,70 @@ struct Contenu {
 pub struct Donnees {
     contenu: Contenu,
     empreinte: Empreinte,
+    /// Foyers de FIS-001 et segments, pour `T^dir` du cœur (dérivés de la population, hors forme hachée).
+    population_coeur: Option<PopulationCoeur>,
 }
 
 impl Donnees {
     /// Décode et contrôle les trois fichiers du paquet ; toute anomalie donne `DonneesInvalides`.
     pub fn depuis_octets(menages: &[u8], params: &[u8], territoires: &[u8]) -> Result<Donnees, ErreurMoteur> {
+        Donnees::depuis_octets_paquet(menages, params, territoires, None)
+    }
+
+    /// Comme [`Donnees::depuis_octets`], avec `macro.json` (version 2) en 4e fichier facultatif : sans lui, la
+    /// partie n'a pas de cœur macro (comportement du J0 et des fixtures).
+    pub fn depuis_octets_paquet(
+        menages: &[u8],
+        params: &[u8],
+        territoires: &[u8],
+        macro_json: Option<&[u8]>,
+    ) -> Result<Donnees, ErreurMoteur> {
         let territoires = lire_territoires(territoires)?;
         let (millesime, graine_population, population) = lire_menages(menages, &territoires)?;
-        let parametres = lire_params(params, millesime)?;
+        let ParamsLus {
+            parametres,
+            contraintes,
+            leviers,
+            textes_prepares,
+        } = lire_params(params, millesime)?;
         verifier_mecanismes(&parametres, &population, &territoires)?;
+        let (coeur, population_coeur) = match macro_json {
+            None => (None, None),
+            Some(octets) => {
+                let pc = PopulationCoeur::depuis(&population, &territoires)
+                    .map_err(|d| ErreurMoteur::donnees(MENAGES, d))?;
+                let reglages = TableParametres::nouvelle(
+                    parametres
+                        .iter()
+                        .filter(|p| p.nature == Nature::Jeu)
+                        .map(|p| EntreeParametre {
+                            id: p.id.clone(),
+                            valeur: p.centrale,
+                        })
+                        .collect(),
+                );
+                let calendrier = crate::moteur::calendrier(&reglages)?;
+                let d = crate::macro_json::lire_macro(octets, millesime, &calendrier, &parametres, &pc)?;
+                (Some(d), Some(pc))
+            }
+        };
         let contenu = Contenu {
             millesime,
             graine_population,
             territoires,
             parametres,
             population,
+            contraintes,
+            coeur,
+            leviers,
+            textes_prepares,
         };
         let empreinte = empreinte_de(CONTEXTE_PAQUET, &contenu)?;
-        Ok(Donnees { contenu, empreinte })
+        Ok(Donnees {
+            contenu,
+            empreinte,
+            population_coeur,
+        })
     }
 
     /// Empreinte du paquet (BLAKE3 de la forme canonique).
@@ -82,6 +138,41 @@ impl Donnees {
     /// Population synthétique.
     pub fn population(&self) -> &Population {
         &self.contenu.population
+    }
+
+    /// Contraintes entre paramètres tirés (A6, point 1), triées par identifiant.
+    pub fn contraintes(&self) -> &[Contrainte] {
+        &self.contenu.contraintes
+    }
+
+    /// Leviers du paquet (`None` : clé absente, aucun filtre).
+    pub fn leviers(&self) -> Option<&[Levier]> {
+        self.contenu.leviers.as_deref()
+    }
+
+    /// Paramètres légaux que le joueur peut déplacer : ceux des leviers exposés (`None` : clé absente, tous).
+    pub fn parametres_ouverts(&self) -> Option<Vec<String>> {
+        self.contenu.leviers.as_ref().map(|ls| {
+            ls.iter()
+                .filter(|l| l.expose)
+                .flat_map(|l| l.parametres.iter().cloned())
+                .collect()
+        })
+    }
+
+    /// Textes préparés (A7, point 7), triés par `id`.
+    pub fn textes_prepares(&self) -> &[TextePrepare] {
+        &self.contenu.textes_prepares
+    }
+
+    /// Données résolues du cœur macro (`None` : paquet sans `macro.json`).
+    pub fn coeur(&self) -> Option<&DonneesMacro> {
+        self.contenu.coeur.as_ref()
+    }
+
+    /// Population du cœur (`T^dir` par FIS-001), présente avec le cœur.
+    pub fn population_coeur(&self) -> Option<&PopulationCoeur> {
+        self.population_coeur.as_ref()
     }
 }
 
@@ -180,6 +271,53 @@ struct ParamsJson {
     format: String,
     version_format: u32,
     parametres: Vec<ParametreJson>,
+    #[serde(default)]
+    contraintes_tirage: Vec<ContrainteJson>,
+    /// Leviers exposés (A4b, point 19) ; absente : aucun filtre (comportement du J0).
+    #[serde(default)]
+    leviers: Option<Vec<Levier>>,
+    /// Textes préparés (A7, point 7).
+    #[serde(default)]
+    textes_prepares: Vec<TextePrepare>,
+}
+
+/// Étiquettes d'un levier (A4b, point 19), liste fermée.
+pub const ETIQUETTES_LEVIER: [&str; 4] = [
+    "valide",
+    "calibre_non_valide",
+    "effet_mecanique",
+    "simplification_de_jeu",
+];
+
+/// Levier du joueur (`params/jeu/leviers.yaml`, A4b, point 19).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Levier {
+    pub id: String,
+    pub parametres: Vec<String>,
+    pub fiche: String,
+    pub episode: Option<String>,
+    pub biais: Option<String>,
+    pub etiquette: String,
+    pub expose: bool,
+}
+
+/// Texte préparé (A7, point 7) : le moteur forme les lots « en vigueur ± delta ».
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct TextePrepare {
+    pub id: String,
+    pub cle_ordre: String,
+    pub parametre: String,
+    pub delta: f64,
+}
+
+/// Contenu de `params.json` lu par le moteur.
+struct ParamsLus {
+    parametres: Vec<Parametre>,
+    contraintes: Vec<Contrainte>,
+    leviers: Option<Vec<Levier>>,
+    textes_prepares: Vec<TextePrepare>,
 }
 
 #[derive(Deserialize)]
@@ -194,6 +332,21 @@ struct ParametreJson {
     statut: String,
     #[serde(default)]
     millesime: Option<u16>,
+    // Champs d'étude et d'indexation (ADR 0003-A4b, points 22 et 23 ; A6, point 2), lus à partir de C1-4.
+    #[serde(default)]
+    question_etude: Option<String>,
+    #[serde(default)]
+    localisation_c2: Option<Vec<String>>,
+    #[serde(default)]
+    indexation: Option<String>,
+}
+
+#[derive(Deserialize)]
+struct ContrainteJson {
+    id: String,
+    a: String,
+    relation: String,
+    b: String,
 }
 
 fn id_valide(id: &str) -> bool {
@@ -206,7 +359,17 @@ fn id_valide(id: &str) -> bool {
         })
 }
 
-fn lire_params(octets: &[u8], millesime_paquet: u16) -> Result<Vec<Parametre>, ErreurMoteur> {
+/// Motif d'un identifiant de question d'étude : `^[a-z][a-z0-9_]{2,63}$` (A6, point 2).
+fn question_valide(q: &str) -> bool {
+    let b = q.as_bytes();
+    (3..=64).contains(&b.len())
+        && b[0].is_ascii_lowercase()
+        && b[1..]
+            .iter()
+            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || *c == b'_')
+}
+
+fn lire_params(octets: &[u8], millesime_paquet: u16) -> Result<ParamsLus, ErreurMoteur> {
     let p: ParamsJson = json(PARAMS, octets)?;
     verifier_entete(PARAMS, &p.format, "france2027.params", p.version_format)?;
     let mut sortie: Vec<Parametre> = Vec::with_capacity(p.parametres.len());
@@ -261,6 +424,56 @@ fn lire_params(octets: &[u8], millesime_paquet: u16) -> Result<Vec<Parametre>, E
                 Ok(v)
             }
         };
+        let dans_p = nature == Nature::Monde && distribution != Distribution::Fixe;
+        if !dans_p && (x.question_etude.is_some() || x.localisation_c2.is_some()) {
+            return Err(err(
+                "question_etude et localisation_c2 sont réservés aux paramètres de P (A6, point 2)"
+                    .to_owned(),
+            ));
+        }
+        if let Some(q) = &x.question_etude
+            && !question_valide(q)
+        {
+            return Err(err(format!("question_etude « {q} » invalide")));
+        }
+        let localisation_c2 = match x.localisation_c2 {
+            None => Vec::new(),
+            Some(mut l) => {
+                if l.is_empty() {
+                    return Err(err("localisation_c2 vide".to_owned()));
+                }
+                if let Some(v) = l.iter().find(|v| !VARIABLES_C2.contains(&v.as_str())) {
+                    return Err(err(format!(
+                        "localisation_c2 : « {v} » n'est pas une variable de V_C2"
+                    )));
+                }
+                l.sort();
+                if l.windows(2).any(|w| w[0] == w[1]) {
+                    return Err(err("localisation_c2 : variable en double".to_owned()));
+                }
+                l
+            }
+        };
+        let indexation = match x.indexation.as_deref() {
+            None => Indexation::Aucune,
+            Some(nom) => {
+                if nature != Nature::Legal {
+                    return Err(err(
+                        "indexation réservée aux paramètres légaux (A4b, point 22)".to_owned()
+                    ));
+                }
+                match Indexation::depuis_nom(nom) {
+                    Some(Indexation::Smic) => {
+                        return Err(err(
+                            "indexation « smic » refusée tant que la fiche du SMIC n'est pas implémentée"
+                                .to_owned(),
+                        ));
+                    }
+                    Some(i) => i,
+                    None => return Err(err(format!("indexation « {nom} » inconnue"))),
+                }
+            }
+        };
         sortie.push(Parametre {
             centrale: Valeur::nouvelle(unite, canon(x.centrale)?)?,
             basse: Valeur::nouvelle(unite, canon(x.basse)?)?,
@@ -270,7 +483,119 @@ fn lire_params(octets: &[u8], millesime_paquet: u16) -> Result<Vec<Parametre>, E
             distribution,
             statut,
             millesime: x.millesime,
+            question_etude: x.question_etude,
+            localisation_c2,
+            indexation,
         });
+    }
+    let contraintes = lire_contraintes(p.contraintes_tirage, &sortie)?;
+    if let Some(leviers) = &p.leviers {
+        verifier_leviers(leviers, &sortie)?;
+    }
+    verifier_textes_prepares(&p.textes_prepares, &sortie)?;
+    Ok(ParamsLus {
+        parametres: sortie,
+        contraintes,
+        leviers: p.leviers,
+        textes_prepares: p.textes_prepares,
+    })
+}
+
+fn est_legal(parametres: &[Parametre], id: &str) -> bool {
+    parametres.iter().any(|p| p.id == id && p.nature == Nature::Legal)
+}
+
+/// `leviers` (A4b, point 19) : identifiants uniques, étiquette connue, paramètres légaux du paquet, un paramètre
+/// dans un levier au plus.
+fn verifier_leviers(leviers: &[Levier], parametres: &[Parametre]) -> Result<(), ErreurMoteur> {
+    let mut vus: Vec<&str> = Vec::new();
+    for (i, l) in leviers.iter().enumerate() {
+        let err = |detail: String| ErreurMoteur::donnees(PARAMS, format!("leviers, {} : {detail}", l.id));
+        if leviers[..i].iter().any(|x| x.id == l.id) {
+            return Err(err("identifiant en double".to_owned()));
+        }
+        if !ETIQUETTES_LEVIER.contains(&l.etiquette.as_str()) {
+            return Err(err(format!("étiquette « {} » inconnue", l.etiquette)));
+        }
+        for id in &l.parametres {
+            if !est_legal(parametres, id) {
+                return Err(err(format!("{id} n'est pas un paramètre légal du paquet")));
+            }
+            if vus.contains(&id.as_str()) {
+                return Err(err(format!("{id} appartient déjà à un autre levier")));
+            }
+            vus.push(id);
+        }
+    }
+    Ok(())
+}
+
+/// `textes_prepares` (A7, point 7) : triés par `id`, paramètre légal, `delta > 0`.
+fn verifier_textes_prepares(textes: &[TextePrepare], parametres: &[Parametre]) -> Result<(), ErreurMoteur> {
+    for (i, t) in textes.iter().enumerate() {
+        let err =
+            |detail: String| ErreurMoteur::donnees(PARAMS, format!("textes_prepares, {} : {detail}", t.id));
+        if i > 0 && textes[i - 1].id >= t.id {
+            return Err(err("textes non triés par id ou en double".to_owned()));
+        }
+        if !est_legal(parametres, &t.parametre) {
+            return Err(err(format!(
+                "{} n'est pas un paramètre légal du paquet",
+                t.parametre
+            )));
+        }
+        if t.delta.is_nan() || t.delta <= 0.0 {
+            return Err(err("delta doit être strictement positif".to_owned()));
+        }
+    }
+    Ok(())
+}
+
+/// `contraintes_tirage` (A6, point 1) : triées par `id`, relation connue, `a ≠ b` dans `P` et de même unité,
+/// centrales conformes. Toute anomalie est une donnée invalide.
+fn lire_contraintes(
+    entrees: Vec<ContrainteJson>,
+    parametres: &[Parametre],
+) -> Result<Vec<Contrainte>, ErreurMoteur> {
+    let mut sortie: Vec<Contrainte> = Vec::with_capacity(entrees.len());
+    for c in entrees {
+        let err = |detail: String| {
+            ErreurMoteur::donnees(PARAMS, format!("contraintes_tirage, {} : {detail}", c.id))
+        };
+        if let Some(prec) = sortie.last()
+            && prec.id >= c.id
+        {
+            return Err(err(format!(
+                "contraintes non triées par id ou en double (après {})",
+                prec.id
+            )));
+        }
+        let relation = Relation::depuis_nom(&c.relation)
+            .ok_or_else(|| err(format!("relation « {} » inconnue", c.relation)))?;
+        if c.a == c.b {
+            return Err(err("a et b identiques".to_owned()));
+        }
+        let dans_p = |id: &str| {
+            parametres
+                .iter()
+                .find(|p| p.id == id && p.nature == Nature::Monde && p.distribution != Distribution::Fixe)
+        };
+        let pa = dans_p(&c.a).ok_or_else(|| err(format!("{} n'est pas un paramètre de P", c.a)))?;
+        let pb = dans_p(&c.b).ok_or_else(|| err(format!("{} n'est pas un paramètre de P", c.b)))?;
+        if pa.centrale.unite() != pb.centrale.unite() {
+            return Err(err("a et b d'unités différentes".to_owned()));
+        }
+        let contrainte = Contrainte {
+            id: c.id.clone(),
+            a: c.a.clone(),
+            relation,
+            b: c.b.clone(),
+        };
+        let ids = [pa.id.clone(), pb.id.clone()];
+        if !contrainte.tient(&ids, &[pa.centrale.brute(), pb.centrale.brute()]) {
+            return Err(err("les centrales violent la contrainte".to_owned()));
+        }
+        sortie.push(contrainte);
     }
     Ok(sortie)
 }

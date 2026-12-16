@@ -1,4 +1,4 @@
-.PHONY: help install check test lint valider data data-check perf robots agents-stats wasm py dev e2e licences licences-rust licences-npm licences-python
+.PHONY: help install check test lint valider data data-check perf robots agents-stats wasm py dev e2e licences licences-rust licences-npm licences-python check-commits i18n i18n-squelette test-sans-web worktree-init
 
 UV ?= uv
 # Machine à mémoire limitée (WSL2 ~6 Go) : limiter la compilation Rust en parallèle.
@@ -16,17 +16,36 @@ help: ## Liste des commandes
 install: ## Installe les dépendances Python
 	$(UV) sync
 
-check: ## Vérifications rapides : registres, traçabilité, tests des outils
+check: ## Vérifications rapides : registres, traçabilité, catalogues i18n, tests des outils
 	$(PY) tools/check_params.py
 	$(PY) tools/check_sources.py
 	$(PY) tools/check_tracabilite.py
+	$(PY) tools/check_criteres.py
+	$(PY) tools/check_i18n.py
+	$(PY) tools/check_aveuglement.py
 	$(UV) run pytest tests/tools
+	$(UV) run pytest tests/pipeline/test_params_a_jour.py
+
+i18n: ## Génère libellés fr des paramètres, types des clés (cles.gen.ts), catalogues compilés (build/i18n) et pseudo-langue xx
+	$(PY) tools/i18n_generer.py
+
+i18n-squelette: ## Ajoute dans les langues autres que fr les clés absentes, avec null (à traduire)
+	$(PY) tools/i18n_generer.py --squelette
+
+check-commits: ## Messages de commit de la branche (type(portée): description) depuis BASE (main par défaut)
+	$(PY) tools/check_commits.py $(or $(BASE),main) HEAD
 
 test: check ## Tous les tests disponibles (sans réseau)
 	@if [ -f engine/Cargo.toml ]; then cd engine && cargo test; fi
 	@$(MAKE) --no-print-directory py
 	F2027_EXIGER_MOTEUR=1 $(UV) run --no-sync pytest
-	@if [ -f web/package.json ]; then $(MAKE) --no-print-directory wasm && cd web && npm test --silent; fi
+	@if [ -f web/package.json ] && [ -z "$(SANS_WEB)" ]; then $(MAKE) --no-print-directory wasm && cd web && F2027_EXIGER_MOTEUR=1 npm test --silent; elif [ -n "$(SANS_WEB)" ]; then echo "SANS_WEB : tests web ignorés (réservé aux tâches qui ne touchent pas web/ ; la CI les lance)"; fi
+
+test-sans-web: ## make test sans les tests web (agents qui ne touchent pas web/) ; équivaut à make test SANS_WEB=1
+	@$(MAKE) --no-print-directory test SANS_WEB=1
+
+worktree-init: ## Prépare un worktree en réutilisant npm, cargo, WASM, module Python et caches de données du dépôt principal
+	@tools/worktree_init.sh
 
 lint: ## Linters disponibles
 	$(UV) run ruff check $(DOSSIERS_PY)
@@ -38,9 +57,9 @@ lint: ## Linters disponibles
 	fi
 	@if [ -f web/package.json ]; then cd web && npm run lint --silent; fi
 
-valider: ## Suite de validation économique (rapport dans validation/rapports/)
+valider: ## Suite de validation économique ; VALIDER_ARGS=--cloture : tout épisode bloquant
 	@$(MAKE) --no-print-directory py
-	OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 $(UV) run --no-sync python -m validation.runner
+	OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 $(UV) run --no-sync python -m validation.runner $(VALIDER_ARGS)
 
 data: ## Pipeline de données
 	@if [ -d pipeline ]; then $(PY) -m pipeline all; else echo "Pipeline à créer au J0."; fi
@@ -66,6 +85,7 @@ py: ## Compile et installe le module Python du moteur (maturin develop)
 dev: wasm ## Serveur de développement de l'interface (wasm puis vite)
 	cd web && npm run dev
 
+# Deux suites e2e locales en parallèle : F2027_PORT_E2E=4174 F2027_DIST=dist-b make e2e (défauts : 4173, dist).
 e2e: wasm ## Tests navigateurs Playwright (chromium, firefox, webkit)
 	cd web && npm run e2e
 

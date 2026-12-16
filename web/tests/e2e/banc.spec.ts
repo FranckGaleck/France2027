@@ -60,30 +60,55 @@ test("le Worker joue le banc sur le paquet de jeu réel et retrouve le résultat
   expect(Object.keys(reprises)).toHaveLength(4);
 });
 
-test("la sauvegarde conservée du format 1, produite en natif, se rejoue dans le navigateur", async ({ page }) => {
+test("les sauvegardes gelées : v2 (natif) se charge et se rejoue, le navigateur écrit les mêmes octets, v1 est refusée", async ({
+  page,
+}) => {
+  // ADR 0003-A4a, point 15 : aucune migration avant la bêta ; la référence de la version courante se charge, chaque
+  // référence plus ancienne est refusée par VERSION_INCOMPATIBLE.
   await ouvrirBanc(page);
   const fixtures = octets({
     menages: "engine/tests/fixtures/menages.json",
     params: "engine/tests/fixtures/params.json",
     territoires: "engine/tests/fixtures/territoires.json",
   });
-  const sauvegarde = [...readFileSync(racine("engine/tests/sauvegardes/partie_j0_v1.sav"))];
-  const empreintes = await page.evaluate(
-    async ({ donnees, sav }) => {
+  const v1 = [...readFileSync(racine("engine/tests/sauvegardes/partie_j0_v1.sav"))];
+  const v2 = [...readFileSync(racine("engine/tests/sauvegardes/partie_j0_v2.sav"))];
+  const r = await page.evaluate(
+    async ({ donnees, ref, sav1, sav2 }) => {
       const b = window.bancMoteur;
       if (!b) throw new Error("banc absent");
+      const code = async (p: Promise<unknown>): Promise<string> => {
+        try {
+          await p;
+          return "OK";
+        } catch (e) {
+          return (e as { code: string }).code;
+        }
+      };
       await b.client.fournirDonnees({
         menages: new Uint8Array(donnees.menages),
         params: new Uint8Array(donnees.params),
         territoires: new Uint8Array(donnees.territoires),
       });
-      await b.client.rejouer(new Uint8Array(sav));
+      await b.client.rejouer(new Uint8Array(sav2));
       const rejouees = await b.client.empreintes();
-      await b.client.charger(new Uint8Array(sav));
-      return { rejouees, chargees: await b.client.empreintes() };
+      await b.client.charger(new Uint8Array(sav2));
+      const chargees = await b.client.empreintes();
+      await b.jouerPartieReference(b.client, ref);
+      const ecrite = [...(await b.client.sauver())];
+      return {
+        rejouees,
+        chargees,
+        ecrite,
+        v1Charger: await code(b.client.charger(new Uint8Array(sav1))),
+        v1Rejouer: await code(b.client.rejouer(new Uint8Array(sav1))),
+      };
     },
-    { donnees: fixtures, sav: sauvegarde },
+    { donnees: fixtures, ref: reference, sav1: v1, sav2: v2 },
   );
-  expect(empreintes.rejouees).toEqual(reference.empreintes);
-  expect(empreintes.chargees).toEqual(reference.empreintes);
+  expect(r.rejouees).toEqual(reference.empreintes);
+  expect(r.chargees).toEqual(reference.empreintes);
+  expect(r.ecrite).toEqual(v2);
+  expect(r.v1Charger).toBe("VERSION_INCOMPATIBLE");
+  expect(r.v1Rejouer).toBe("VERSION_INCOMPATIBLE");
 });

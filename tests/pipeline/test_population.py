@@ -17,7 +17,7 @@ import numpy as np
 import pytest
 
 from pipeline import population
-from pipeline.population import calage, construction
+from pipeline.population import calage, construction, controles
 from pipeline.population.fiscal import (
     CELIBATAIRE,
     DIVORCE,
@@ -206,14 +206,17 @@ def test_population_conforme_et_calee(pop1, entrees):
     assert len(doc["foyers"]["id"]) == entrees.structure["plan"]["foyers"] == 5000
     assert doc["graine_population"] == 1 and doc["millesime"] == 2024
     tol = entrees.marges.tolerances
-    assert tol == {1: 0.01, 2: 0.01, 3: 0.05, 4: 0.02, 5: 0.02, 6: 0.02}
+    attendu = {1: 0.01, 2: 0.01, 3: 0.05, 4: 0.02, 5: 0.02, 6: 0.02}
+    if entrees.marges.tranches_quotient is not None:  # C-B10-b activée (reconstruction groupée)
+        attendu |= {7: 0.02, 8: 0.05}
+    assert tol == attendu
     for k, m in pop1.rapport["par_marge"].items():
         assert abs(m["max"]) <= tol[k], (k, m)
     # Recalcul depuis le fichier (RFR et parts par fiscal.py) : mêmes conclusions. La marge 4 a besoin des
     # salaires exonérés (S1, S2, S4, S5), qui ne sont pas une colonne de FIS-001.
     ec = population.ecarts_document(doc, entrees, pop1.salaires_exoneres)
-    assert set(ec) == {1, 2, 3, 4, 5, 6} and all(ec[k] <= tol[k] for k in ec)
-    assert set(population.ecarts_document(doc, entrees)) == {1, 2, 3, 5, 6}
+    assert set(ec) == set(attendu) and all(ec[k] <= tol[k] for k in ec)
+    assert set(population.ecarts_document(doc, entrees)) == set(attendu) - {4}
     assert len(pop1.octets()) <= population.TAILLE_MAX
     # Hauts revenus sur-représentés : poids moyen au-delà de 100 000 € bien plus faible.
     assert pop1.rapport["hauts_revenus"] >= 400
@@ -267,6 +270,68 @@ def test_controles_hors_impot(pop1):
             assert abs(x.modele / x.releve - 1) <= 0.10, x.libelle
 
 
+# ------------------------------------------- contrôle du sommet (validation/preenregistrement/IR-REC-sommet.md)
+
+
+def test_alpha_des_postes_du_complement(entrees):
+    # § 5, point 6 : α = (2DC + 2TR + 3VG + 3UA) / montant retenu du poste des capitaux ; 0 ailleurs.
+    alphas = {p.nom: p.alpha for p in entrees.postes}
+    assert alphas["capitaux_et_plus_values"] == pytest.approx(84_075_172_235 / 96_407_317_400, rel=1e-12)
+    assert round(alphas["capitaux_et_plus_values"], 6) == 0.872083
+    assert all(v == 0.0 for k, v in alphas.items() if k != "capitaux_et_plus_values")
+
+
+def test_postes_du_complement_accessibles_dans_l_ordre_du_fichier(pop1, entrees):
+    # § 10 : montants par poste et par foyer, dans l'ordre de menages.json ; leur somme est complement_rfr_euros.
+    postes = pop1.postes_complement
+    assert list(postes) == [p.nom for p in entrees.postes]
+    comp = np.array(pop1.document["foyers"]["complement_rfr_euros"])
+    m = np.array([postes[k] for k in postes], dtype=np.int64)
+    assert m.shape == (len(postes), 5000) and np.all(m >= 0)
+    assert np.array_equal(m.sum(axis=0), comp)
+    w = np.array(pop1.document["menages"]["poids"])
+    for nom, _, _, modele in pop1.rapport["postes"]:
+        assert float(w @ np.array(postes[nom])) / 1e9 == pytest.approx(modele, rel=1e-12)
+
+
+def test_part_sommet_population_jouet():
+    # Calcul à la main. Parts en quarts [4, 8, 4, 4] ; Σ w N = 1 + 2 + 2 + 4 = 9 ; seuil 4/9 → 4 parts pondérées.
+    # Ordre : foyer 2 (150 000 € par part), puis 1 et 3 à égalité (100 000 €), départagés par l'identifiant :
+    # 1 entre entier (cumul 3), 3 pour la moitié (f = (4 − 3) / 2), 4 n'entre pas.
+    ids = np.array([3, 1, 2, 4])  # ordre quelconque : le classement ne dépend que de q puis de l'identifiant
+    rfr = np.array([100_000, 100_000, 300_000, 20_000])
+    quarts = np.array([4, 4, 8, 4])
+    w = np.array([2.0, 1.0, 1.0, 4.0])
+    montants = {"cap": np.array([10_000, 50_000, 200_000, 1_000]), "autre": np.array([20_000, 10_000, 0, 0])}
+    s = controles.part_sommet(w, rfr, quarts, ids, montants, {"cap": 0.8, "autre": 0.0}, seuil=4 / 9)
+    # Numérateur 0,8 × (200 000 + 50 000 + 0,5 × 2 × 10 000) = 208 000 ; dénominateur 300 000 + 100 000 + 100 000.
+    assert s.s == pytest.approx(208_000 / 500_000, rel=1e-12)
+    assert s.alpha_moyen == pytest.approx(0.8, rel=1e-12)
+    assert s.foyers == 3 and s.foyers_representes == pytest.approx(3.0)
+    # Égalité départagée dans l'autre sens (identifiants échangés) : 3 entre entier, 1 n'entre pas.
+    s2 = controles.part_sommet(w, rfr, quarts, np.array([1, 3, 2, 4]), montants, {"cap": 0.8}, seuil=4 / 9)
+    assert s2.s == pytest.approx(0.8 * (200_000 + 2 * 10_000) / 500_000, rel=1e-12)
+
+
+def test_sommet_mesure_sur_la_graine_1(pop1, entrees):
+    # Mesure seulement (aucun réglage n'en dépend) : un seul poste à α > 0, donc ᾱ = α ; G1 ≈ 230 à 260 foyers.
+    s = pop1.rapport["sommet"]
+    alpha = next(p.alpha for p in entrees.postes if p.nom == "capitaux_et_plus_values")
+    assert s.alpha_moyen == pytest.approx(alpha, rel=1e-9)
+    assert 0.0 < s.s < 1.0 and 150 <= s.foyers <= 400
+
+
+def test_ensemble_applique_la_regle_de_verdict(entrees):
+    ens = population.ensemble((1, 2), entrees)
+    assert ens["graines"] == [1, 2] and len(ens["controles"]) == 24 and set(ens["marges"]) == {1, 2, 3, 4, 5, 6}
+    so = ens["sommet"]
+    assert len(so["valeurs"]) == 2 and so["haute"] == 0.73
+    assert so["basse"] == pytest.approx(0.55 * so["alpha_median"] / 0.96, rel=1e-12)
+    assert so["resume"].n == 2 and so["resume"].verdict in ("réussi", "échec")
+    for c in ens["controles"]:
+        assert c["resume"].basse <= c["resume"].haute
+
+
 def test_rfr_premiere_tranche_melange_conserve_la_moyenne():
     gen = np.random.Generator(np.random.PCG64(7))
     y = construction._tirer_rfr(gen, 20000, 0, 10000, 3500.0, 0.5, 400.0)
@@ -308,7 +373,8 @@ def test_verifier_document_refuse_les_incoherences(pop1, entrees):
 def test_check_du_fichier_versionne():
     resultats = population.check(RACINE / "data/jeu")
     assert [m for n, m in resultats if n == "ECHEC"] == []
-    assert sum(1 for n, m in resultats if n == "OK" and m.startswith("marge ")) == 6
+    nb_marges = 8 if population.Entrees.charger().marges.tranches_quotient is not None else 6
+    assert sum(1 for n, m in resultats if n == "OK" and m.startswith("marge ")) == nb_marges
 
 
 def test_moteur_charge_la_population(pop1):
@@ -353,3 +419,65 @@ def test_moteur_charge_la_population(pop1):
     assert moteur.Partie(pop1.octets(), params, territoires, 2).empreinte_donnees() == empreinte
     versionne = (jeu / "menages.json").read_bytes()
     assert moteur.Partie(versionne, params, territoires, 1).empreinte_donnees() == empreinte
+
+
+# ------------------------------------------------------------------- correction C-B10-b (marges 7 et 8)
+
+
+def test_tranche_marginale_suit_la_regle_entiere_du_moteur():
+    from pipeline.population.fiscal import tranche_marginale
+
+    # Barème jouet du test `bareme` de fis001.rs : seuils 0, 100, 200.
+    seuils = (0, 100, 200)
+    r = np.array([10, 100, 101, 201, 300, 300])
+    quarts = np.array([0, 4, 4, 4, 8, 6])
+    assert tranche_marginale(r, quarts, seuils).tolist() == [3, 1, 2, 3, 2, 2]  # 4 × 300 = 6 × 200 : pas au-delà
+    assert LEG.seuils == (0, 11497, 29315, 83823, 180294)
+
+
+def test_marges_tranches_quotient_ramenees_aux_residents(entrees):
+    from pipeline.population import marges
+
+    tq = marges.charger_tranches_quotient(RACINE / "validation/donnees", 2024, 41_337_236)
+    assert tq.publies == [13_132_148.0, 20_930_797.0, 6_868_031.0, 434_112.0, 61_476.0]
+    assert tq.seuils == list(LEG.seuils[1:])
+    assert sum(tq.cibles) == pytest.approx(41_337_236, rel=1e-12)
+    assert all(c / p == pytest.approx(41_337_236 / 41_426_564) for c, p in zip(tq.cibles, tq.publies, strict=True))
+    # Désactivée dans la structure versionnée tant que la reconstruction groupée n'a pas eu lieu ; activée,
+    # elle donne les mêmes cibles.
+    if entrees.marges.tranches_quotient is not None:
+        assert entrees.marges.tranches_quotient.cibles == tq.cibles
+
+
+@pytest.fixture(scope="module")
+def entrees_c_b10_b():
+    struct = copy.deepcopy(population.Entrees.charger().structure)
+    struct["plan"]["marges_tranches_quotient"] = True
+    return population.Entrees.charger(structure=struct)
+
+
+def test_c_b10_b_tient_toutes_les_marges_et_le_moteur_le_confirme(entrees_c_b10_b):
+    e = entrees_c_b10_b
+    assert e.marges.tolerances[7] == 0.02 and e.marges.tolerances[8] == 0.05
+    r = population.construire(1, e)
+    for k, m in r.rapport["par_marge"].items():
+        assert abs(m["max"]) <= e.marges.tolerances[k], (k, m)
+    assert set(r.rapport["par_marge"]) == {1, 2, 3, 4, 5, 6, 7, 8}
+    ec = population.ecarts_document(r.document, e, r.salaires_exoneres)
+    assert set(ec) == set(range(1, 9)) and all(ec[k] <= e.marges.tolerances[k] for k in ec)
+    assert "foyers_changes_de_tranche" in r.rapport["essais"][-1]
+    assert r.rapport["essais"][-1]["foyers_changes_de_tranche"] == 0
+    try:
+        moteur = importlib.import_module("france2027_moteur")
+    except ImportError:
+        if os.environ.get("F2027_EXIGER_MOTEUR") == "1":
+            raise
+        pytest.skip("module france2027_moteur non construit (make py)")
+    jeu = RACINE / "data/jeu"
+    partie = moteur.Partie(r.octets(), (jeu / "params.json").read_bytes(), (jeu / "territoires.json").read_bytes(), 1)
+    s = json.loads(partie.sorties_foyers())
+    w = np.array(s["poids"])
+    tm = np.array(s["tranche_marginale"])
+    tq = e.marges.tranches_quotient
+    for k in range(1, 6):
+        assert float(w[tm == k].sum()) == pytest.approx(tq.cibles[k - 1], rel=1e-4), k

@@ -84,21 +84,18 @@ fn banc_libm_stable() {
 
 #[test]
 fn sauvegarde_de_reference_v1() {
-    // Sauvegarde conservée de la version de format 1 (D9) : elle doit se charger et se rejouer.
-    let (attendu, r) = lire_reference();
-    let empreintes: Vec<&str> = attendu["empreintes"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .map(|e| e.as_str().unwrap())
-        .collect();
-    for p in [
-        Partie::charger(SAUVEGARDE_V1, donnees()).unwrap(),
-        Partie::rejouer(SAUVEGARDE_V1, donnees()).unwrap(),
+    // Sauvegarde gelée de la version de format 1 (D9). Depuis l'ADR 0003-A4a (point 15), aucune migration
+    // avant la bêta : elle est refusée par `VersionIncompatible { 1, 2 }`, au chargement comme au rejeu, sans
+    // décompression ni panique.
+    for e in [
+        Partie::charger(SAUVEGARDE_V1, donnees()).unwrap_err(),
+        Partie::rejouer(SAUVEGARDE_V1, donnees()).unwrap_err(),
     ] {
-        assert_eq!(p.mois().valeur(), r.mois_final);
-        let hex: Vec<String> = p.empreintes().iter().map(|e| e.hex()).collect();
-        assert_eq!(hex, empreintes);
-        assert_eq!(p.journal().len(), r.journal.len());
+        match e {
+            f27_api::ErreurMoteur::VersionIncompatible { trouvee, attendue } => {
+                assert_eq!((trouvee, attendue), (1, 2));
+            }
+            autre => panic!("erreur inattendue : {autre}"),
+        }
     }
 }

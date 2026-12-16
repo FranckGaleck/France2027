@@ -111,7 +111,13 @@ def test_chaine_complete_sur_la_population_versionnee(tmp_path):
     versionne = (RACINE / "data/jeu/menages.json").read_bytes()
     # Salaires exonérés S1, S2, S4, S5 : pas une colonne de FIS-001, fournis par la construction.
     exoneres = construite.salaires_exoneres
-    r = ir_rec.evaluer(EPISODE, [1], RACINE, fournisseur=lambda g: (versionne, exoneres), moteur=moteur)
+    entrees = population.Entrees.charger()
+    extras = {
+        "postes": construite.postes_complement,
+        "sommet_construction": construite.rapport["sommet"].s,
+        "alphas_construction": {p.nom: p.alpha for p in entrees.postes},
+    }
+    r = ir_rec.evaluer(EPISODE, [1], RACINE, fournisseur=lambda g: (versionne, exoneres, extras), moteur=moteur)
     assert r["graine_versionnee"]["reproduite_par_le_pipeline"] is True
     assert construite.octets() == versionne
     assert r["valeurs"][0] == r["graine_versionnee"]["valeur"]
@@ -141,4 +147,54 @@ def test_chaine_complete_sur_la_population_versionnee(tmp_path):
     }
     texte = runner.markdown(rapport)
     assert "## IR-REC" in texte and "foyers_taux_marginal_45" in texte
+    # Contrôle du sommet : mesure de référence (sorties du moteur) égale à celle de la construction.
+    cs = r["controle_sommet"]
+    assert cs["ecart_max_construction"] < 1e-9 and cs["ecart_max_alphas"] < 1e-12
+    assert 0.0 < cs["valeurs"][0] < 1.0 and cs["graine_versionnee"] == cs["valeurs"][0]
+    assert len(cs["fractiles"]) == 9 and cs["fractiles"][0]["publie_2020"] == 7.2
+    assert "Contrôle du sommet pré-enregistré" in texte
     json.dumps(runner._json_propre(rapport), allow_nan=False)
+
+
+# ------------------------------------------------------------- contrôle du sommet (IR-REC-sommet.md, § 5)
+
+
+def test_alphas_du_releve(refs):
+    # § 5, point 6 : α = 84 075 172 235 / 96 407 317 400 pour le poste des capitaux, 0 pour les autres.
+    assert refs.alphas_sommet["capitaux_et_plus_values"] == pytest.approx(84_075_172_235 / 96_407_317_400, rel=1e-12)
+    assert all(a == 0.0 for k, a in refs.alphas_sommet.items() if k != "capitaux_et_plus_values")
+    assert refs.sommet_preenregistre["fourchette_s"] == {"basse": 0.55, "haute": 0.73, "bornes_incluses": True}
+
+
+def test_g1_sur_une_population_jouet():
+    """Calcul à la main. Parts totales : 1×1 + 1×2 + 2×1 = 5 ; seuil 0,3 → 1,5 part. A (RFR par part 100) entre
+    en entier, B (RFR par part 50) pour 0,5 part sur 2 (f = 0,25), C (10) n'entre pas.
+    Numérateur 0,8 × (50 + 0,25 × 10) = 42 ; dénominateur 100 + 0,25 × 100 = 125 ; S = 0,336 ; ᾱ = 42 / 52,5."""
+    w = [1.0, 1.0, 2.0]
+    n = [1.0, 2.0, 1.0]
+    rfr = [100.0, 100.0, 10.0]
+    m = ir_rec.mesure_sommet(
+        w, n, rfr, [1, 2, 3], {"capitaux": [50.0, 10.0, 0.0], "autre": [5.0, 5.0, 5.0]}, {"capitaux": 0.8}, seuil=0.3
+    )
+    assert m["s"] == pytest.approx(0.336)
+    assert m["alpha_moyen"] == pytest.approx(0.8)
+    assert m["foyers_g1"] == 2 and m["foyers_representes_g1"] == pytest.approx(1.25)
+
+
+def test_egalite_departagee_par_identifiant_et_bandes_additives():
+    import numpy as np
+
+    w = np.array([1.0, 1.0, 1.0, 1.0])
+    n = np.ones(4)
+    q = np.array([10.0, 20.0, 20.0, 5.0])
+    ids = np.array([1, 5, 4, 2])
+    # Même RFR par part pour les identifiants 5 et 4 : le 4 passe d'abord.
+    f = ir_rec.fractions_bande(w, n, q, ids, 0.0, 0.25)
+    assert f.tolist() == [0.0, 0.0, 1.0, 0.0]
+    # Bandes contiguës : leurs fractions s'additionnent.
+    a = ir_rec.fractions_bande(w, n, q, ids, 0.0, 0.3)
+    b = ir_rec.fractions_bande(w, n, q, ids, 0.3, 0.7)
+    assert np.allclose(a + b, ir_rec.fractions_bande(w, n, q, ids, 0.0, 0.7))
+    assert [lib for lib, _, _ in ir_rec.FRACTILES][0] == "99-99,1"
+    assert [lib for lib, _, _ in ir_rec.FRACTILES][-1] == "99,8-99,9"
+    assert ir_rec.FRACTILES[-1][1:] == pytest.approx((0.001, 0.002))

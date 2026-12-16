@@ -1,0 +1,171 @@
+# Calendrier du jeu (game-designer-systemes, tâche J1-B2). Format : schemas/parametre.schema.json, nature jeu.
+# Contrat : ADR 0003, A4a, point 1. Les deux scalaires de départ sont lus à la création de la partie, contrôlés
+# (mois de 1 à 12, année de 2000 à 2100, sinon DonneesInvalides) et copiés dans Etat.calendrier. Aucune date
+# n'est écrite dans web/. Le mois de jeu m est le mois de départ plus m − 1 mois ; l'indice k du moteur est le
+# début du mois de jeu k + 1.
+#
+# Les mois de résultats (janvier, avril, juillet, octobre) sont une règle du calendrier (A4a), pas un paramètre.
+# Les sessions parlementaires (session ordinaire d'octobre à juin, article 28 de la Constitution ; session
+# extraordinaire, article 29) relèvent de rules/institutions/ (institutions-fr). Ce fichier ne garde que les
+# simplifications propres au jeu, toutes hypothese_de_jeu.
+
+- id: jeu.calendrier.depart_annee
+  libelle: Année civile du mois de jeu 1 (départ de la partie, lendemain de la présidentielle fictive)
+  unite: entier
+  centrale: 2027
+  basse: 2027
+  haute: 2027
+  distribution: fixe
+  domaine_validite: Entier de 2000 à 2100 (contrôle du moteur, A4a point 1)
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    Scénario du J1 (design.md §11.1, ADR 0004, Calendrier). Ne prétend pas décrire un calendrier réel : la
+    présidentielle de départ est fictive.
+
+- id: jeu.calendrier.depart_mois
+  libelle: Mois civil du mois de jeu 1 (1 = janvier ; 6 = juin)
+  unite: entier
+  centrale: 6
+  basse: 6
+  haute: 6
+  distribution: fixe
+  domaine_validite: Entier de 1 à 12 (contrôle du moteur, A4a point 1)
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    Juin 2027 : mois 1 ; juillet 2027 (mois 2) est la première session extraordinaire ; le bilan d'étape s'ouvre
+    à l'indice 12 (début de juin 2028) ; la partie du J1 s'arrête à l'indice 36.
+
+- id: jeu.calendrier.indice_bilan
+  libelle: Indice du moteur où s'ouvre le bilan d'étape (début du mois de jeu 13, après la première année)
+  unite: entier
+  centrale: 12
+  basse: 12
+  haute: 12
+  distribution: fixe
+  domaine_validite: Entier ; 0 < indice_bilan ≤ jeu.calendrier.indice_fin (contrôle du moteur, ADR 0003-A4b, point 5)
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    Inscrit par econometre (tâche J1-C1-P5, 2026-12-16), valeur de la table de JEU-001 (A4b) ; règle du calendrier, comme les autres entrées de ce fichier. Remplace la constante
+    INDICE_BILAN de f27-core (docs/DATA_CONTRACTS.md, « Ajouts d'A4b »). design.md §11.1 et §12.1 ; égal à
+    jeu.calendrier.demo_indice_fin.
+
+- id: jeu.calendrier.indice_fin
+  libelle: Indice du moteur où s'arrête la partie interne et celle des robots (après le mois de jeu 36)
+  unite: entier
+  centrale: 36
+  basse: 36
+  haute: 36
+  distribution: fixe
+  domaine_validite: Entier ≥ jeu.calendrier.indice_bilan (contrôle du moteur, ADR 0003-A4b, point 5)
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    Inscrit par econometre (tâche J1-C1-P5, 2026-12-16), valeur de la table de JEU-001 (A4b) ; règle du calendrier, comme les autres entrées de ce fichier. Remplace la constante INDICE_FIN
+    de f27-core (docs/DATA_CONTRACTS.md, « Ajouts d'A4b »). Durée de la partie du J1 (design.md §11.1).
+
+- id: jeu.calendrier.mois_session_extraordinaire
+  libelle: Mois civil où le joueur peut ouvrir une session extraordinaire (une place à l'ordre du jour)
+  unite: entier
+  centrale: 7
+  basse: 7
+  haute: 7
+  distribution: fixe
+  domaine_validite: Entier de 1 à 12, hors des mois de la session ordinaire
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    design.md §6.3. Simplification du J1 : l'article 29 de la Constitution permet une session extraordinaire à
+    d'autres dates ; le jeu ne l'ouvre qu'en juillet. Conséquence : aucun texte en séance en août et en
+    septembre ; un texte en cours reprend à la session suivante (annexe §3.3). Infobulle « Simplification de
+    jeu » : « Dans la réalité, elle peut être convoquée à d'autres dates ; le jeu l'ouvre en juillet. »
+
+- id: jeu.calendrier.texte_budgetaire_mois_depot
+  libelle: Mois civil du dépôt du texte budgétaire annuel (seul mois où il peut être déposé)
+  unite: entier
+  centrale: 10
+  basse: 10
+  haute: 10
+  distribution: fixe
+  domaine_validite: Entier de 1 à 12, strictement avant jeu.calendrier.texte_budgetaire_mois_vote
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    design.md §4 (dépôt en octobre ; septembre sert au cadrage). Règle de jeu, pas de droit (institutions-fr,
+    ligne 3a) : la LOLF fixe un dépôt au plus tard le premier mardi d'octobre. Infobulle « Simplification de
+    jeu » : « Dans la réalité, le budget est déposé au plus tard le premier mardi d'octobre, souvent fin
+    septembre. »
+
+- id: jeu.calendrier.texte_budgetaire_mois_vote
+  libelle: Mois civil du vote (ou du 49.3) du texte budgétaire annuel ; entrée en vigueur au 1er janvier suivant
+  unite: entier
+  centrale: 12
+  basse: 12
+  haute: 12
+  distribution: fixe
+  domaine_validite: Entier de 1 à 12
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    design.md §4 (examen en novembre, vote ou 49.3 en décembre, entrée en vigueur au 1er janvier). Sans texte
+    adopté en décembre : loi spéciale sur le budget de l'État au 1er janvier (annexe §6). Infobulles
+    « Simplification de jeu » : « Les lectures successives des deux assemblées sont résumées en un seul vote. »
+    et « Budget de l'État et budget de la Sécurité sociale sont deux textes ; le jeu les réunit. »
+
+- id: jeu.calendrier.decret_point_indice_mois
+  libelle: Mois civil de la carte de décret annuelle « point d'indice de la fonction publique » (D2), effet au 1er janvier suivant
+  unite: entier
+  centrale: 11
+  basse: 11
+  haute: 11
+  distribution: fixe
+  domaine_validite: Entier de 1 à 12
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    Décret de novembre du tutoriel (T6.2), choix J1-B2 accepté par directeur-jeu (annexe §8). Repli si la fiche
+    de D2 (rémunération par agent, nouvelle) n'est pas validée : D4 (règles de crédit immobilier) au même mois.
+    Infobulle « Simplification de jeu » : « Dans la réalité, il est revalorisé le plus souvent en juillet, après
+    une négociation salariale. »
+
+- id: jeu.calendrier.decret_smic_mois
+  libelle: Mois civil de la carte de décret annuelle « revalorisation du SMIC » (D1), effet au 1er janvier suivant
+  unite: entier
+  centrale: 12
+  basse: 12
+  haute: 12
+  distribution: fixe
+  domaine_validite: Entier de 1 à 12
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: design.md §10.2 (D1 en décembre).
+
+- id: jeu.calendrier.demo_indice_fin
+  libelle: Indice du moteur où s'arrête la démo publique (ouverture du bilan d'étape, après le mois de jeu 12)
+  unite: entier
+  centrale: 12
+  basse: 12
+  haute: 12
+  distribution: fixe
+  domaine_validite: >-
+    Entier ; égal à l'indice d'ouverture du bilan d'étape (design §11.1 et §12.1) ; strictement inférieur à la
+    durée de la partie interne et des robots (36), qui ne lisent pas ce paramètre
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  note: >-
+    ADR 0006, point 1 (la démo couvre le tutoriel et la première année, et s'arrête au mois 12). Lu par
+    l'interface de la démo pour ne proposer que « Terminer » au bilan et ouvrir l'écran de fin ; le moteur
+    continue de simuler 36 mois pour les robots et la partie interne. Un nœud n'est jouable dans la démo que s'il
+    peut être prêt avant cet indice (params/jeu/perimetre/demo.yaml ; annexe j1-perimetre-demo §5.2).

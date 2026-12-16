@@ -1,0 +1,296 @@
+# Segments de population (J1-B0, data-scientist, 2026-12-14).
+#
+# Une trentaine de regroupements lisibles de foyers (docs/spec/30-politique-institutions-partis.md, « Segments
+# de population »), sur lesquels se calcule le rejet prévu (docs/spec/design.md, § 6.1) et s'affiche le
+# tableau « Gagnants et perdants » par segment (§ 11.4, point 3).
+#
+# Règles de construction (ADR 0004, B0) :
+#   - chaque segment est DÉRIVÉ des colonnes existantes de menages.json, par une règle déterministe, sans
+#     repondération et sans nouveau tirage : les poids, les autres colonnes, le RFR et les parts sont ceux de
+#     la population calée ; l'impôt ne bouge donc pas par construction ;
+#   - un segment décrit une situation (source principale de revenu, composition du foyer, territoire, niveau
+#     de revenu par dixième), jamais une orientation politique ; les noms sont descriptifs ;
+#   - les segments forment une partition : chaque foyer appartient à un et un seul segment, quelle que soit la
+#     combinaison de variables (vérifié exhaustivement par segments.verifier_partition et par les tests) ;
+#   - le segment d'un foyer est fixé à la construction (situation des revenus 2024) : une réforme jouée ne
+#     fait pas changer un foyer de segment.
+#
+# Ce que la population ne permet pas encore : statut d'occupation du logement, type de commune, âge en
+# classes (seul l'indicateur « 65 ans ou plus » existe, et c'est une hypothèse de construction), statut
+# d'emploi (public, privé, chômeur, étudiant), diplôme. Les exemples de la spec qui en dépendent
+# (« locataires », « grandes villes », « ruraux ») attendent la reconstruction groupée de la phase C.
+#
+# Méthode, effectifs et part du dernier dixième : pipeline/population/README.md (section « Segments ») et
+# pipeline/population/rapport_segments.md (régénéré par `uv run python -m pipeline population`).
+
+version: 1
+
+# ---------------------------------------------------------------------------------------- variables dérivées
+# Toutes calculées par foyer depuis les colonnes de menages.json (et FIS-001 pour le RFR et les parts).
+variables:
+  source_principale:
+    valeurs: [salaires, pensions, autres]
+    definition: >-
+      Plus grand des trois montants : salaires = salaires_declarant1_euros + salaires_declarant2_euros ;
+      pensions = pensions_declarant1_euros + pensions_declarant2_euros ; autres = max(autres_revenus_nets_euros,
+      0) + complement_rfr_euros (activité non salariée, revenus du patrimoine, revenus exonérés ou au
+      prélèvement libératoire). Égalités : salaires avant pensions, pensions avant autres ; un montant nul ne
+      l'emporte jamais (un foyer sans salaire ni pension est rangé dans « autres »). « Salariés » désigne les
+      foyers dont les salaires sont la première source ; « retraités », ceux dont les pensions, retraites et
+      rentes le sont (case 1AS : pensions de retraite surtout, mais aussi d'invalidité et rentes).
+  foyer:
+    valeurs: [seul, couple]
+    definition: >-
+      couple = situation_familiale marie_pacse (déclaration commune) ; seul = un seul déclarant (célibataire,
+      divorcé ou séparé, veuf). Un foyer fiscal n'est pas un ménage : deux personnes en union libre font deux
+      foyers « seuls ».
+  enfants:
+    valeurs: "0 à 12"
+    definition: nb_enfants_charge (enfants à charge, cases F et J).
+  territoire:
+    valeurs: [ile_de_france, autres_regions, outre_mer]
+    definition: >-
+      ile_de_france = territoire FR1 ; outre_mer = territoire dont outre_mer vaut true dans territoires.json
+      (FRY) ; autres_regions = les douze autres régions métropolitaines.
+    ile_de_france: [FR1]
+  dixieme:
+    valeurs: "1 à 10"
+    definition: >-
+      Dixième national de RFR par part aux bornes publiées (PAR_003, revenus 2024,
+      validation/donnees/par003_parts_dixiemes.json), exactement comme la marge 6 d'IR-REC
+      (construction.dixiemes : RFR / parts ≥ borne → dixième au-dessus). RFR et parts recalculés par
+      fiscal.py (équations 1 à 7 de FIS-001), sans impôt. Dernier dixième : RFR par part ≥ 35 880 €.
+
+# Mots pour les tranches de dixièmes, les mêmes dans tous les noms.
+tranches:
+  "1 à 3": revenus modestes
+  "4 à 6": revenus intermédiaires
+  "7 à 9": revenus supérieurs
+  "10": dernier dixième de revenu
+
+# ------------------------------------------------------------------------------- lisibilité et fusion
+lisibilite:
+  graines: "1 à 30"
+  foyers_synthetiques_min: 50
+  kish_min: 40
+  regle: >-
+    Un segment est lisible si, sur CHACUNE des graines 1 à 30 de la population, il compte au moins 50 foyers
+    synthétiques et un effectif équivalent de Kish (Σw)² / Σw² d'au moins 40 (marge d'erreur d'une part
+    au plus ± 16 points à 95 % dans le pire cas p = 1/2). Grille de départ, choisie avant toute mesure :
+    salariés de métropole : territoire (Île-de-France, autres régions) × composition (seul sans enfant, seul
+    avec enfant, couple sans enfant, couple avec un ou deux enfants, couple avec trois enfants ou plus) ;
+    retraités et autres revenus de métropole : seul, couple ; outre-mer : salariés, pensions, autres ; chaque
+    groupe coupé en dixièmes 1 à 3, 4 à 6, 7 à 9 et 10 (l'outre-mer n'est pas coupé par dixième). Une cellule
+    sous le seuil est fusionnée avec la cellule adjacente du même groupe (tranche voisine), puis, si cela ne
+    suffit pas, avec la composition voisine (avec et sans enfant, puis seul et couple). Le dernier dixième
+    n'est jamais fusionné avec un autre dixième : ses segments restent séparés, couverts par R1. Les fusions
+    faites sont écrites dans le champ `fusion`, avec l'effectif minimal (sur les 30 graines) des cellules
+    réunies ; un écart à la grille qui n'est pas une fusion est écrit dans le champ `note`.
+
+# ------------------------------------------------------------------------------- couverture par R1
+r1:
+  regle: >-
+    Revue de neutralité de la phase A du J1, D2 (docs/neutralite/revue-phase-a-j1.md) et design.md § 11.4.
+    Un segment est « couvert par R1 » si sa définition utilise un critère de niveau de revenu (dixième) qui
+    atteint le dernier dixième de RFR par part, ou si plus de la moitié de ses foyers (en poids) appartiennent
+    à ce dixième. La source principale de revenu (salaires, pensions, autres) n'est pas un critère de niveau
+    de revenu. Un segment couvert garde sa ligne, chiffres grisés, même mention, dans les deux sens.
+  seuil_part_dernier_dixieme: 0.5
+
+# ------------------------------------------------------------------------------------------ segments
+# conditions : variable → liste de valeurs, ou {min, max} (bornes incluses) ; une variable absente ne
+# restreint pas. L'ordre de la liste est celui de la colonne `segment` (valeurs du code) et de l'affichage.
+segments:
+  # Outre-mer : un territoire, deux segments (la population compte environ 200 foyers synthétiques en
+  # outre-mer).
+  - id: outremer_salaries
+    nom: Salariés d'outre-mer
+    regle: Territoire d'outre-mer ; source principale salaires.
+    conditions: {territoire: [outre_mer], source_principale: [salaires]}
+    couvert_r1: false
+  - id: outremer_retraites_autres
+    nom: Retraités et autres foyers d'outre-mer
+    regle: Territoire d'outre-mer ; source principale pensions ou autres revenus.
+    conditions: {territoire: [outre_mer], source_principale: [pensions, autres]}
+    couvert_r1: false
+    fusion: Pensions (27 foyers synthétiques au minimum) et autres revenus (27) réunis.
+
+  # Retraités de métropole (toutes régions).
+  - id: retraites_seuls_d1_3
+    nom: Retraités seuls aux revenus modestes
+    regle: Métropole ; source principale pensions ; un déclarant ; dixièmes 1 à 3.
+    conditions: {territoire: [ile_de_france, autres_regions], source_principale: [pensions], foyer: [seul], dixieme: {min: 1, max: 3}}
+    couvert_r1: false
+  - id: retraites_seuls_d4_6
+    nom: Retraités seuls aux revenus intermédiaires
+    regle: Métropole ; source principale pensions ; un déclarant ; dixièmes 4 à 6.
+    conditions: {territoire: [ile_de_france, autres_regions], source_principale: [pensions], foyer: [seul], dixieme: {min: 4, max: 6}}
+    couvert_r1: false
+  - id: retraites_seuls_d7_9
+    nom: Retraités seuls aux revenus supérieurs
+    regle: Métropole ; source principale pensions ; un déclarant ; dixièmes 7 à 9.
+    conditions: {territoire: [ile_de_france, autres_regions], source_principale: [pensions], foyer: [seul], dixieme: {min: 7, max: 9}}
+    couvert_r1: false
+  - id: retraites_couples_d1_3
+    nom: Couples de retraités aux revenus modestes
+    regle: Métropole ; source principale pensions ; couple ; dixièmes 1 à 3.
+    conditions: {territoire: [ile_de_france, autres_regions], source_principale: [pensions], foyer: [couple], dixieme: {min: 1, max: 3}}
+    couvert_r1: false
+  - id: retraites_couples_d4_6
+    nom: Couples de retraités aux revenus intermédiaires
+    regle: Métropole ; source principale pensions ; couple ; dixièmes 4 à 6.
+    conditions: {territoire: [ile_de_france, autres_regions], source_principale: [pensions], foyer: [couple], dixieme: {min: 4, max: 6}}
+    couvert_r1: false
+  - id: retraites_couples_d7_9
+    nom: Couples de retraités aux revenus supérieurs
+    regle: Métropole ; source principale pensions ; couple ; dixièmes 7 à 9.
+    conditions: {territoire: [ile_de_france, autres_regions], source_principale: [pensions], foyer: [couple], dixieme: {min: 7, max: 9}}
+    couvert_r1: false
+  - id: retraites_d10
+    nom: Retraités du dernier dixième de revenu
+    regle: Métropole ; source principale pensions ; dixième 10.
+    conditions: {territoire: [ile_de_france, autres_regions], source_principale: [pensions], dixieme: {min: 10, max: 10}}
+    couvert_r1: true
+    motif_r1: critère de revenu au dernier dixième
+    fusion: Seuls et couples réunis (couples du dernier dixième sous le seuil, 31 foyers synthétiques au minimum).
+
+  # Salariés des régions métropolitaines hors Île-de-France.
+  - id: salaries_regions_seuls_d1_3
+    nom: Salariés seuls sans enfant des régions, revenus modestes
+    regle: Régions hors Île-de-France ; source principale salaires ; un déclarant ; sans enfant ; dixièmes 1 à 3.
+    conditions: {territoire: [autres_regions], source_principale: [salaires], foyer: [seul], enfants: {min: 0, max: 0}, dixieme: {min: 1, max: 3}}
+    couvert_r1: false
+  - id: salaries_regions_seuls_d4_6
+    nom: Salariés seuls sans enfant des régions, revenus intermédiaires
+    regle: Régions hors Île-de-France ; source principale salaires ; un déclarant ; sans enfant ; dixièmes 4 à 6.
+    conditions: {territoire: [autres_regions], source_principale: [salaires], foyer: [seul], enfants: {min: 0, max: 0}, dixieme: {min: 4, max: 6}}
+    couvert_r1: false
+  - id: salaries_regions_seuls_d7_9
+    nom: Salariés seuls sans enfant des régions, revenus supérieurs
+    regle: Régions hors Île-de-France ; source principale salaires ; un déclarant ; sans enfant ; dixièmes 7 à 9.
+    conditions: {territoire: [autres_regions], source_principale: [salaires], foyer: [seul], enfants: {min: 0, max: 0}, dixieme: {min: 7, max: 9}}
+    couvert_r1: false
+  - id: parents_seuls_regions_d1_3
+    nom: Parents seuls salariés des régions, revenus modestes
+    regle: Régions hors Île-de-France ; source principale salaires ; un déclarant ; au moins un enfant ; dixièmes 1 à 3.
+    conditions: {territoire: [autres_regions], source_principale: [salaires], foyer: [seul], enfants: {min: 1, max: 12}, dixieme: {min: 1, max: 3}}
+    couvert_r1: false
+  - id: parents_seuls_regions_d4_9
+    nom: Parents seuls salariés des régions, revenus intermédiaires et supérieurs
+    regle: Régions hors Île-de-France ; source principale salaires ; un déclarant ; au moins un enfant ; dixièmes 4 à 9.
+    conditions: {territoire: [autres_regions], source_principale: [salaires], foyer: [seul], enfants: {min: 1, max: 12}, dixieme: {min: 4, max: 9}}
+    couvert_r1: false
+    fusion: Dixièmes 4 à 6 (31 foyers synthétiques au minimum) et 7 à 9 (21) réunis.
+  - id: couples_regions_sans_enfant_d1_6
+    nom: Couples salariés sans enfant des régions, revenus modestes et intermédiaires
+    regle: Régions hors Île-de-France ; source principale salaires ; couple ; sans enfant ; dixièmes 1 à 6.
+    conditions: {territoire: [autres_regions], source_principale: [salaires], foyer: [couple], enfants: {min: 0, max: 0}, dixieme: {min: 1, max: 6}}
+    couvert_r1: false
+    fusion: Dixièmes 1 à 3 (36 foyers synthétiques au minimum) et 4 à 6 (42) réunis.
+  - id: couples_regions_sans_enfant_d7_9
+    nom: Couples salariés sans enfant des régions, revenus supérieurs
+    regle: Régions hors Île-de-France ; source principale salaires ; couple ; sans enfant ; dixièmes 7 à 9.
+    conditions: {territoire: [autres_regions], source_principale: [salaires], foyer: [couple], enfants: {min: 0, max: 0}, dixieme: {min: 7, max: 9}}
+    couvert_r1: false
+  - id: familles_regions_d1_3
+    nom: Familles salariées des régions (un ou deux enfants), revenus modestes
+    regle: Régions hors Île-de-France ; source principale salaires ; couple ; un ou deux enfants ; dixièmes 1 à 3.
+    conditions: {territoire: [autres_regions], source_principale: [salaires], foyer: [couple], enfants: {min: 1, max: 2}, dixieme: {min: 1, max: 3}}
+    couvert_r1: false
+  - id: familles_regions_d4_6
+    nom: Familles salariées des régions (un ou deux enfants), revenus intermédiaires
+    regle: Régions hors Île-de-France ; source principale salaires ; couple ; un ou deux enfants ; dixièmes 4 à 6.
+    conditions: {territoire: [autres_regions], source_principale: [salaires], foyer: [couple], enfants: {min: 1, max: 2}, dixieme: {min: 4, max: 6}}
+    couvert_r1: false
+  - id: familles_regions_d7_9
+    nom: Familles salariées des régions (un ou deux enfants), revenus supérieurs
+    regle: Régions hors Île-de-France ; source principale salaires ; couple ; un ou deux enfants ; dixièmes 7 à 9.
+    conditions: {territoire: [autres_regions], source_principale: [salaires], foyer: [couple], enfants: {min: 1, max: 2}, dixieme: {min: 7, max: 9}}
+    couvert_r1: false
+  - id: familles_nombreuses_regions
+    nom: Familles nombreuses salariées des régions
+    regle: Régions hors Île-de-France ; source principale salaires ; couple ; trois enfants ou plus ; dixièmes 1 à 9.
+    conditions: {territoire: [autres_regions], source_principale: [salaires], foyer: [couple], enfants: {min: 3, max: 12}, dixieme: {min: 1, max: 9}}
+    couvert_r1: false
+    fusion: Dixièmes 1 à 3 (36 foyers synthétiques au minimum), 4 à 6 (19) et 7 à 9 (7) réunis.
+  - id: salaries_regions_seuls_d10
+    nom: Salariés seuls des régions, dernier dixième de revenu
+    regle: Régions hors Île-de-France ; source principale salaires ; un déclarant ; dixième 10.
+    conditions: {territoire: [autres_regions], source_principale: [salaires], foyer: [seul], dixieme: {min: 10, max: 10}}
+    couvert_r1: true
+    motif_r1: critère de revenu au dernier dixième
+    fusion: Avec et sans enfant réunis (parents seuls du dernier dixième, 7 foyers synthétiques au minimum).
+  - id: couples_regions_d10
+    nom: Couples salariés des régions, dernier dixième de revenu
+    regle: Régions hors Île-de-France ; source principale salaires ; couple ; dixième 10.
+    conditions: {territoire: [autres_regions], source_principale: [salaires], foyer: [couple], dixieme: {min: 10, max: 10}}
+    couvert_r1: true
+    motif_r1: critère de revenu au dernier dixième
+    fusion: Sans enfant (35 foyers synthétiques au minimum), un ou deux enfants (38) et trois ou plus (1) réunis.
+
+  # Salariés d'Île-de-France : environ 870 foyers synthétiques en tout, d'où des compositions réunies.
+  - id: salaries_idf_seuls_d1_6
+    nom: Salariés seuls d'Île-de-France, revenus modestes et intermédiaires
+    regle: Île-de-France ; source principale salaires ; un déclarant ; dixièmes 1 à 6.
+    conditions: {territoire: [ile_de_france], source_principale: [salaires], foyer: [seul], dixieme: {min: 1, max: 6}}
+    couvert_r1: false
+    fusion: >-
+      Dixièmes 1 à 3 et 4 à 6, avec et sans enfant, réunis (sans enfant : 23 et 48 foyers synthétiques au
+      minimum ; avec enfant : 8 et 4).
+  - id: salaries_idf_seuls_d7_9
+    nom: Salariés seuls d'Île-de-France, revenus supérieurs
+    regle: Île-de-France ; source principale salaires ; un déclarant ; dixièmes 7 à 9.
+    conditions: {territoire: [ile_de_france], source_principale: [salaires], foyer: [seul], dixieme: {min: 7, max: 9}}
+    couvert_r1: false
+    fusion: Avec et sans enfant réunis (parents seuls, 3 foyers synthétiques au minimum).
+  - id: couples_idf_d1_9
+    nom: Couples salariés d'Île-de-France, hors dernier dixième
+    regle: Île-de-France ; source principale salaires ; couple ; dixièmes 1 à 9.
+    conditions: {territoire: [ile_de_france], source_principale: [salaires], foyer: [couple], dixieme: {min: 1, max: 9}}
+    couvert_r1: false
+    fusion: >-
+      Toutes compositions et dixièmes 1 à 9 réunis : chaque cellule de la grille est sous le seuil, et les
+      dixièmes 1 à 6 et 7 à 9 réunis séparément donnent encore 48 foyers synthétiques au minimum pour 7 à 9.
+  - id: salaries_idf_d10
+    nom: Salariés d'Île-de-France, dernier dixième de revenu
+    regle: Île-de-France ; source principale salaires ; dixième 10.
+    conditions: {territoire: [ile_de_france], source_principale: [salaires], dixieme: {min: 10, max: 10}}
+    couvert_r1: true
+    motif_r1: critère de revenu au dernier dixième
+    fusion: >-
+      Toutes compositions réunies (au minimum, en foyers synthétiques : seuls sans enfant 102, parents seuls 0,
+      couples sans enfant 12, avec un ou deux enfants 16, avec trois enfants ou plus 0).
+
+  # Foyers dont la première source n'est ni le salaire ni la pension (métropole).
+  - id: autres_revenus_d1
+    nom: Foyers au revenu très faible ou nul, sans salaire ni pension principal
+    regle: Métropole ; source principale autres revenus (ou aucun revenu) ; dixième 1.
+    conditions: {territoire: [ile_de_france, autres_regions], source_principale: [autres], dixieme: {min: 1, max: 1}}
+    couvert_r1: false
+    note: >-
+      Dixième 1 séparé des dixièmes 2 et 3 : RFR par part sous 1 970 €, foyers sans revenu notable plutôt que
+      vivant d'une activité non salariée ou d'un patrimoine (environ 150 foyers synthétiques au minimum).
+  - id: autres_revenus_d2_3
+    nom: Indépendants et revenus du patrimoine, revenus modestes
+    regle: Métropole ; source principale autres revenus ; dixièmes 2 à 3.
+    conditions: {territoire: [ile_de_france, autres_regions], source_principale: [autres], dixieme: {min: 2, max: 3}}
+    couvert_r1: false
+    note: >-
+      Écart à la grille, pas une fusion : les dixièmes 1 à 3 des autres revenus sont coupés par dixième (1, puis
+      2 et 3) plutôt que par composition (seuls 209, couples 65 foyers synthétiques au minimum), pour séparer
+      les foyers sans revenu notable (segment autres_revenus_d1).
+  - id: autres_revenus_d4_9
+    nom: Indépendants et revenus du patrimoine, revenus intermédiaires et supérieurs
+    regle: Métropole ; source principale autres revenus ; dixièmes 4 à 9.
+    conditions: {territoire: [ile_de_france, autres_regions], source_principale: [autres], dixieme: {min: 4, max: 9}}
+    couvert_r1: false
+    fusion: >-
+      Seuls et couples, dixièmes 4 à 6 et 7 à 9 réunis (seuls : 34 et 34 foyers synthétiques au minimum ;
+      couples : 16 et 19).
+  - id: autres_revenus_d10
+    nom: Indépendants et revenus du patrimoine, dernier dixième de revenu
+    regle: Métropole ; source principale autres revenus ; dixième 10.
+    conditions: {territoire: [ile_de_france, autres_regions], source_principale: [autres], dixieme: {min: 10, max: 10}}
+    couvert_r1: true
+    motif_r1: critère de revenu au dernier dixième
+    fusion: Seuls et couples réunis (effectif de Kish de 38 et 22 au minimum).

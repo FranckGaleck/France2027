@@ -1,0 +1,15 @@
+/* Boutons et réglages communs des écrans de dev-ux. Couleurs : jetons passés en propriétés CSS (style-theme.ts).
+   Cibles : 32 px sur ordinateur, 44 px au moins sur téléphone ou sous un pointeur grossier (j1-mobile.md §3). */
+.ux-bouton {
+  font: inherit; font-size: 0.95rem; min-height: 32px; padding: 4px 14px; border-radius: 4px; cursor: pointer;
+  border: 1px solid var(--bordure); background: var(--surface); color: var(--texte);
+}
+.ux-bouton.principal { background: var(--accent); border-color: var(--accent); color: var(--sur-accent); font-weight: 600; }
+.ux-bouton.lien { border: none; background: none; padding: 0 2px; min-height: 0; color: var(--accent); text-decoration: underline; }
+.ux-bouton:focus-visible, .ux-focus:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.ux-bouton[disabled] { opacity: 0.6; cursor: default; }
+@media (max-width: 599px), (pointer: coarse) {
+  .ux-bouton { min-height: 44px; min-width: 44px; }
+  .ux-bouton.lien { min-height: 44px; padding: 0 6px; }
+}
+.ux-masque { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -1,47 +1,39 @@
-import { signal } from "@preact/signals";
+// Démarrage : l'hôte est créé une fois ; son profil choisit l'écran d'entrée (ADR 0010, point 1.9).
+// - `large` : le jeu.
+// - `mobile` : l'accueil mobile M0, avec « Essayer quand même » vers le jeu. Le fragment de l'adresse (lien de défi)
+//   n'est jamais modifié ici.
+// Le jeu (carte, Worker du moteur) est chargé à la demande : l'accueil mobile s'affiche sans lui.
+
 import { render } from "preact";
-import { Carte, sourceMoteur } from "./carte";
-import { creerClientMoteur, type ClientMoteur } from "./moteur/client";
-import { TITRE } from "./titre";
+import { AccueilMobile } from "./accueil/AccueilMobile";
+import { adresseAPartager, lireLienRecu } from "./accueil/lien-recu";
+import { creerHote } from "./hote";
 
-const titre = signal(TITRE);
+const hote = creerHote();
+document.documentElement.dataset["profil"] = hote.profil;
 
-// Graine d'affichage : les agrégats du J0 ne dépendent pas du hasard (aucun aléa avant J1).
-const GRAINE_AFFICHAGE = "0000-0001";
-
-// Source du calque : le client du moteur ; tant que le paquet de données est incomplet (menages.json absent),
-// le calque affiche « données du modèle indisponibles ».
-// Un seul client (donc un seul Worker) pour la page, créé au premier besoin et fermé quand la page est quittée.
-let client: ClientMoteur | null = null;
-const clientUnique = (): ClientMoteur => (client ??= creerClientMoteur());
-addEventListener("pagehide", () => {
-  void client?.fermer();
-  client = null;
-});
-
-const source = sourceMoteur({
-  fournisseur: async () => {
-    const c = clientUnique();
-    try {
-      const info = await c.creerPartie(GRAINE_AFFICHAGE);
-      return { agregats: await c.agregatsTerritoires(), millesime: info.millesimeDonnees };
-    } catch (erreur) {
-      // Abandon : le Worker est libéré ; un nouvel appel en recréera un.
-      void c.fermer();
-      client = null;
-      throw erreur;
-    }
-  },
-});
-
-function App() {
-  return (
-    <main>
-      <h1>{titre}</h1>
-      <Carte source={source} />
-    </main>
-  );
+async function afficherJeu(racine: HTMLElement): Promise<void> {
+  const { App } = await import("./application");
+  render(<App hote={hote} />, racine);
 }
 
 const racine = document.getElementById("app");
-if (racine) render(<App />, racine);
+if (racine) {
+  if (hote.profil === "mobile") {
+    const lien = lireLienRecu(location.hash);
+    render(
+      <AccueilMobile
+        hote={hote}
+        lien={lien}
+        adresse={adresseAPartager(location, lien)}
+        surEssayer={() => {
+          render(null, racine);
+          void afficherJeu(racine);
+        }}
+      />,
+      racine,
+    );
+  } else {
+    void afficherJeu(racine);
+  }
+}

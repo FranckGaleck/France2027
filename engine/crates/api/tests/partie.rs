@@ -57,7 +57,7 @@ fn graine_differente_empreinte_differente() {
 fn pas_mensuel_pur() {
     let p = partie(7);
     let avant = p.etat().clone();
-    let cmds = [fixer(TAUX_2, 0.2)];
+    let cmds = [validee(fixer(TAUX_2, 0.2))];
     let s1 = pas_mensuel(p.etat(), &cmds, p.donnees()).unwrap();
     let s2 = pas_mensuel(p.etat(), &cmds, p.donnees()).unwrap();
     assert_eq!(p.etat(), &avant, "l'état d'entrée n'est pas modifié");
@@ -65,11 +65,16 @@ fn pas_mensuel_pur() {
     assert_eq!(s1.mois, Mois(1));
     assert_eq!(s1.legislation.taux(TAUX_2).unwrap().valeur(), 0.2);
     // La dernière commande l'emporte pour un même identifiant.
-    let s3 = pas_mensuel(p.etat(), &[fixer(TAUX_2, 0.2), fixer(TAUX_2, 0.3)], p.donnees()).unwrap();
+    let s3 = pas_mensuel(
+        p.etat(),
+        &[validee(fixer(TAUX_2, 0.2)), validee(fixer(TAUX_2, 0.3))],
+        p.donnees(),
+    )
+    .unwrap();
     assert_eq!(s3.legislation.taux(TAUX_2).unwrap().valeur(), 0.3);
     // pas_mensuel revalide les commandes qu'on lui passe directement.
     assert_eq!(
-        pas_mensuel(p.etat(), &[fixer(TAUX_2, f64::NAN)], p.donnees())
+        pas_mensuel(p.etat(), &[validee(fixer(TAUX_2, f64::NAN))], p.donnees())
             .unwrap_err()
             .code(),
         "VALEUR_NON_FINIE"
@@ -86,7 +91,7 @@ fn empreinte_ne_change_qu_au_pas() {
     let e1 = p.avancer_mois().unwrap();
     assert_ne!(e1, e0);
     assert!(p.en_attente().is_empty());
-    assert_eq!(p.journal(), &[(Mois(0), fixer(TAUX_2, 0.2))]);
+    assert_eq!(p.journal(), &[(Mois(0), validee(fixer(TAUX_2, 0.2)))]);
 }
 
 #[test]
@@ -149,7 +154,7 @@ fn sauver_charger_rejouer() {
     p.appliquer(fixer(TAUX_2, 0.2)).unwrap();
     let octets_sav = p.sauver().unwrap();
     assert_eq!(&octets_sav[..8], b"F2027SAV");
-    assert_eq!(&octets_sav[8..10], &1u16.to_le_bytes());
+    assert_eq!(&octets_sav[8..10], &2u16.to_le_bytes());
 
     let c = Partie::charger(&octets_sav, donnees()).unwrap();
     assert_eq!(c.empreintes(), p.empreintes());
@@ -210,7 +215,7 @@ fn sauvegardes_refusees() {
     let code = |o: &[u8]| Partie::charger(o, donnees()).unwrap_err().code();
     let code_rejeu = |o: &[u8]| Partie::rejouer(o, donnees()).unwrap_err().code();
 
-    for version in [0u16, 2, 65535] {
+    for version in [0u16, 1, 3, 65535] {
         let mut v = sav.clone();
         v[8..10].copy_from_slice(&version.to_le_bytes());
         assert_eq!(code(&v), "VERSION_INCOMPATIBLE");
@@ -321,7 +326,10 @@ fn json_des_hotes() {
     let j: Value = serde_json::from_str(&p.journal_json()).unwrap();
     assert_eq!(
         j[0],
-        json!({"mois": 1, "commande": {"type": "FixerParametreLegal", "id": TAUX_2, "valeur": 0.12}})
+        json!({"mois": 1, "commande": {"type": "FixerParametreLegal", "id": TAUX_2, "valeur": 0.12},
+               "prix": {"capital_politique": {"base": 0, "rejet_prevu": 0, "ralliement": 0, "total": 0},
+                        "capacite": {"points": 0, "debut": null, "liberation": null},
+                        "places": {"nombre": 0, "jusqu_a": null}, "depense_euros": 0.0, "complet": true}})
     );
     assert_eq!(j.as_array().unwrap().len(), 3);
     assert_eq!(Graine::depuis_u64(2027).unwrap().texte(), p.graine().texte());

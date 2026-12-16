@@ -1,0 +1,138 @@
+# E9 — Engagement public avant un décret salarial (un mois avant D1 ; D2 exclu tant que la revue J1-N8, EV6, tient).
+# designer-evenements, J1-EV1, 2026-12-14. Cadrage : j1-perimetre-demo.md §11.3, E9.
+# J1-EV3 (2026-12-15), arbitrage J1-DJ5 §13.1 : E9 n'entre dans la démo QU'AVEC une contrepartie validée avant le
+# 18 janvier 2027 (capacité regle.contrepartie_engagement, désormais EXIGÉE). Sans elle, E9 sort : pas de version
+# « choix de récit », un engagement sans enjeu serait un faux choix. Avant D1 seulement (écart 14 accepté).
+# Contrepartie recommandée à game-designer-systemes : piste 2 de docs/evenements/demo.md, §5 (allié de négociation).
+# J1-EV2 (2026-12-14), revue J1-N8, EV6 : E9 ne s'ouvre qu'avant D1 tant que politologue n'a pas sourcé, pour D2,
+# une référence (l'option « au niveau de la règle »), deux parties qui la contestent publiquement de part et
+# d'autre, et leurs demandes, chacune avec une source. Aucune indexation légale du point d'indice n'existe : « le
+# maintien de la règle » n'a pas de référence. La branche D2 se rajoute alors au déclencheur (un_de), sans autre
+# changement.
+format: france2027.evenement
+version_format: 1
+id: e9
+etiquette: E9
+categorie: evenement
+statut: proposition
+valide_par: null
+chaine: promesses
+intention: >-
+  Une promesse qu'on paie plus tard. Les deux parties d'une négociation présentent leur demande, chacune sourcée,
+  dans le même événement ; le joueur peut s'engager sur l'une, sur l'autre, ou sur aucune. Le moteur se souvient
+  de l'engagement jusqu'au décret.
+
+entree:
+  exige: [socle.evenements, regle.engagement, regle.contrepartie_engagement, decret.d1]
+
+declencheur:
+  type: calendrier
+  # D1 seulement (EV6). Une seule occurrence d'E9 par partie, ce que demo.md §3.2 cherchait aussi.
+  condition:
+    tous:
+      - {fait: decret.ouvert, decret: D1}
+      - {fait: calendrier.avant_decret, decret: D1, mois_avant: jeu.evenements.engagement.mois_avant_decret}
+  occurrences: une_par_objet
+  objet: decret
+  # Si un événement plus prioritaire occupe le mois, E9 tombe : un engagement pris le mois même du décret n'a pas
+  # de sens.
+  report: jamais
+
+contexte:
+  - {nom: decret, type: variable, valeurs: [d1, d2], source: decret.id, note: "d2 : aucune occurrence tant que EV6 tient ; aucun fragment à écrire pour d2 d'ici là"}
+  - {nom: mois_decret, type: mois, source: decret.mois}
+  # Les deux parties et leurs demandes sont déclarées avec le décret (content/decrets/, game-designer-systemes),
+  # chacune avec la source de sa demande (registre, page) : revue J1-N8, EV6, point 2. Pour D1 :
+  #   - organisations de salariés : revalorisation au-delà de la règle légale (« coup de pouce ») ;
+  #   - organisations d'employeurs : revalorisation selon la seule règle légale.
+  # Les deux demandes sont À SOURCER PAR POLITOLOGUE. Source candidate, à vérifier par verificateur-sources : les
+  # rapports annuels du groupe d'experts sur le SMIC, qui reproduisent les positions des organisations ; elle n'est
+  # pas au registre (sources/registre.yaml) au 2026-12-14. Sans source, E9 ne passe pas au statut relu_neutralite.
+  # Pour D2 : aucune partie tant que EV6 tient (voir l'en-tête).
+  # J1-EV3 (demandes de narrative-designer, J1-N10) : une entrée par partie et par demande, pour que le corps et les
+  # libellés des deux options nomment chacune sa partie (« S'engager sur la demande de ⟨partie_a⟩ »). partie_a et
+  # partie_b suivent l'ordre de déclaration dans content/decrets/ (pas un camp) ; l'ordre affiché suit la parité de
+  # la graine. demande_a et demande_b : énumération fermée déclarée avec le décret (pour D1 : hausse = revalorisation
+  # au-delà de la seule règle légale, maintien = la seule règle légale). levier_decret : le levier que règle le décret.
+  - {nom: partie_a, type: entite, genre_entite: institution, source: negociation.partie_a}
+  - {nom: partie_b, type: entite, genre_entite: institution, source: negociation.partie_b}
+  - {nom: demande_a, type: variable, valeurs: [hausse, maintien], source: negociation.demande_a}
+  - {nom: demande_b, type: variable, valeurs: [hausse, maintien], source: negociation.demande_b}
+  - {nom: levier_decret, type: entite, genre_entite: levier, source: decret.levier}
+
+textes:
+  titre: evenements.e9.titre
+  corps:
+    occasion: evenement.e9.corps
+    variables: [decret]
+  emplacements: [mois_decret, partie_a, partie_b, demande_a, demande_b, levier_decret]
+
+options:
+  - id: engager_partie_a
+    texte: evenements.e9.options.engager_partie_a
+    cle_ordre: partie_a
+    cout: {}
+    effets:
+      - type: etat.engagement.creer
+        demande_de: partie_a
+        a_echeance:
+          si: option_du_decret_differente
+          cout_capital_politique: jeu.evenements.engagement.cout_rupture
+    recit: false
+  - id: engager_partie_b
+    texte: evenements.e9.options.engager_partie_b
+    cle_ordre: partie_b
+    cout: {}
+    effets:
+      - type: etat.engagement.creer
+        demande_de: partie_b
+        a_echeance:
+          si: option_du_decret_differente
+          cout_capital_politique: jeu.evenements.engagement.cout_rupture
+    recit: false
+  - id: ne_pas_s_engager
+    texte: evenements.e9.options.ne_pas_s_engager
+    cout: {}
+    effets:
+      - {type: aucun}
+    recit: false
+
+# Les deux demandes ont le même rang : ordre selon la parité de la graine (règle de juillet_2027.yaml) ;
+# « ne pas s'engager » reste en dernier.
+ordre_options: parite_graine
+# Politique « statu quo » (ADR 0003-A5, point 7 ; robots et tests, jamais un choix par défaut du joueur) :
+# Aucun engagement créé.
+statu_quo: ne_pas_s_engager
+
+symetrie:
+  type: deux_sens_dans_l_evenement
+  justification: >-
+    Les deux demandes, à la hausse et au maintien, sont dans le même événement, au même rang, avec le même coût de
+    rupture et la même contrepartie (règle commune, sans table « organisation → groupe »). Le déclencheur est le calendrier des décrets, le même pour toutes les familles. Pour D1, l'absence
+    d'option sous la règle légale est l'asymétrie du droit (design §10.2), citée sur la carte.
+
+emprunt_au_genre: >-
+  Suzerain : la promesse dont on se souvient. Paradox : un marqueur visible avec son échéance, le premier
+  « modificateur temporaire » de la démo, sans bonus écrit.
+
+lecture_publique:
+  - calendrier des décrets et état d'ouverture de D1 (périmètre de la démo)
+  - parties et demandes déclarées avec le décret, chacune sourcée (contenu)
+
+limites:
+  - >-
+    Sans contrepartie validée avant le 18 janvier 2027, E9 sort de la démo (J1-DJ5, §13.1) : la capacité
+    regle.contrepartie_engagement n'est pas déclarée, la carte n'existe pas dans la partie. Contrepartie à valider par
+    game-designer-systemes et neutralite (pistes dans docs/evenements/demo.md, §5 ; recommandation : piste 2).
+  - >-
+    Ici « partie_a » et « partie_b » désignent l'ordre de déclaration dans content/decrets/, pas un camp : l'ordre
+    affiché suit la parité de la graine.
+  - >-
+    Fragments (revue J1-N8, EV6, point 3, adouci par J1-DJ5 §13.4) : les deux demandes ont la même longueur et le
+    même registre. Le narrateur dit un engagement rompu sans jugement (« Vous vous étiez engagé sur ⟨option⟩ ; le
+    décret retient ⟨option⟩ ») ; l'organisation à qui l'on avait promis peut dire « promesse non tenue » dans sa
+    voix, et celle qui y gagne le dit aussi (paire de voix G6 du décret, content/evenements/voix/).
+  - >-
+    Contrepartie, piste 2 (demo.md §5) : seulement sous la forme de la distance de POL-003 entre la position de
+    chaque groupe sur le levier du décret et l'option engagée. Aucune table « organisation → groupe
+    parlementaire » : elle attribuerait un camp à des organisations sociales.

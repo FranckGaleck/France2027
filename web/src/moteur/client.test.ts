@@ -12,6 +12,30 @@ import type { Reponse, Requete } from "./messages";
 import { estRequete, TYPES_REQUETES } from "./messages";
 import type { DonneesBrutes } from "./types";
 
+const PRIX_NUL = {
+  capital_politique: { base: 0, rejet_prevu: 0, ralliement: 0, total: 0 },
+  capacite: { points: 0, debut: null, liberation: null },
+  places: { nombre: 0, jusqu_a: null },
+  depense_euros: 0,
+  complet: true,
+};
+
+const REFUS_LOT_VIDE = {
+  motif: "LOT_VIDE",
+  parametre: null,
+  contrainte: null,
+  detail: "lot vide",
+  valeur_demandee: null,
+  admissible: null,
+  unite: null,
+  parametres: [],
+  ressource: null,
+  requis: null,
+  disponible: null,
+  date_possible: null,
+  question: null,
+};
+
 const OCTETS: DonneesBrutes = {
   menages: new TextEncoder().encode('{"format":"france2027.menages","millesime":2024}'),
   params: new Uint8Array([2]),
@@ -24,6 +48,7 @@ function moduleFactice() {
   class Partie implements PartieWasm {
     private moisCourant = 0;
     private readonly commandes: string[] = [];
+    readonly integrations: { lot: string; horizon: string; octets: number[]; longueurs: number[] }[] = [];
     constructor(
       _m: Uint8Array,
       _p: Uint8Array,
@@ -44,10 +69,62 @@ function moduleFactice() {
     free(): void {
       journalFree.push(this.g);
     }
-    appliquer(json: string): void {
-      const c = JSON.parse(json) as { type?: string };
-      if (c.type !== "FixerParametreLegal") throw new Error("COMMANDE_INVALIDE: type inconnu");
+    appliquer(json: string): string {
+      const prix = this.prix(json);
       this.commandes.push(json);
+      return prix;
+    }
+    prix(json: string): string {
+      const c = JSON.parse(json) as { type?: string; lot?: { changements?: unknown[] } };
+      if (c.type === "Deposer" && c.lot?.changements?.length === 0) {
+        throw new Error(`REFUS: ${JSON.stringify({ ...REFUS_LOT_VIDE })}`);
+      }
+      if (c.type !== "FixerParametreLegal" && c.type !== "Deposer") throw new Error("COMMANDE_INVALIDE: type inconnu");
+      return JSON.stringify(PRIX_NUL);
+    }
+    prixImmediat(json: string): string {
+      JSON.parse(this.prix(json));
+      return JSON.stringify({ ...PRIX_NUL, capital_politique: { ...PRIX_NUL.capital_politique, rejet_prevu: null }, complet: false });
+    }
+    bornes(id: string): string {
+      return JSON.stringify({ id, unite: "part", quantum: 0.0001, valeur_courante: 0.11, min: 0, max: 1, contraintes: [] });
+    }
+    immediat(lot: string): string {
+      return JSON.stringify({ lot: JSON.parse(lot) as unknown, empreinte_lot: "l0", regles: [], refus: null, effet_mecanique: null, prix: PRIX_NUL });
+    }
+    vueJoueur(): string {
+      return JSON.stringify({ mois: this.moisCourant, conseillers: { membres: 3, revision: 0 } });
+    }
+    contextePrevision(): Uint8Array {
+      return new Uint8Array([this.moisCourant, 1, 2]);
+    }
+    empreinteContexte(): string {
+      return `c${String(this.moisCourant)}`;
+    }
+    previsionsAPreparer(): string {
+      return '[{"lot":{"nature":"Base","changements":[]},"horizon":"Ans3"}]';
+    }
+    previsionEnCache(): string | undefined {
+      return undefined;
+    }
+    integrerPrevision(lot: string, horizon: string, octets: Uint8Array, longueurs: Uint32Array): string {
+      this.integrations.push({ lot, horizon, octets: [...octets], longueurs: [...longueurs] });
+      return '{"membres":3}';
+    }
+    prevoir(): string {
+      return '{"membres":3}';
+    }
+    terminer(): string {
+      throw new Error(`REFUS: ${JSON.stringify({ ...REFUS_LOT_VIDE, motif: "HORS_CALENDRIER", contrainte: "calendrier.terminer" })}`);
+    }
+    estTerminee(): boolean {
+      return false;
+    }
+    revelation(): string {
+      throw new Error("PARTIE_EN_COURS: la partie n'est pas terminée");
+    }
+    ecartReelStatuQuo(): string {
+      throw new Error("PARTIE_EN_COURS: la partie n'est pas terminée");
     }
     avancerMois(): string {
       this.moisCourant += 1;
@@ -69,7 +146,7 @@ function moduleFactice() {
       return JSON.stringify(["e0"]);
     }
     journal(): string {
-      return `[${this.commandes.map((c) => `{"mois":0,"commande":${c}}`).join(",")}]`;
+      return `[${this.commandes.map((c) => `{"mois":0,"commande":${c},"prix":${JSON.stringify(PRIX_NUL)}}`).join(",")}]`;
     }
     sauver(): Uint8Array {
       return new Uint8Array([7, 7, 7]);
@@ -87,6 +164,9 @@ function moduleFactice() {
   const module: ModuleMoteur = {
     Partie,
     bancLibm: () => '{"sorties":[1.5],"empreinte":"b0"}',
+    bancMath: () => '{"sorties":[2.5],"empreinte":"m0"}',
+    prevoirMembre: (_c, m) => new Uint8Array([m]),
+    resumeMembre: (o) => JSON.stringify({ m: o[0], empreinte_contexte: "c0", empreinte_lot: "l0", horizon: "Ans3" }),
     graineTexte: (v) => (v < 0 ? (() => { throw new Error("GRAINE_INVALIDE: négatif"); })() : "0000-0000"),
     normaliserGraine: (t) => t.toUpperCase(),
     versionMoteur: () => "0.0.0-factice",
@@ -146,9 +226,11 @@ describe("contrat de messages", () => {
       empreinteDonnees: "d0",
       millesimeDonnees: 2024,
     });
-    await client.appliquer({ type: "FixerParametreLegal", id: "x.y", valeur: 0.1 });
+    expect(await client.appliquer({ type: "FixerParametreLegal", id: "x.y", valeur: 0.1 })).toEqual(PRIX_NUL);
     expect(await client.avancerMois()).toBe("e1");
-    expect(await client.journal()).toEqual([{ mois: 0, commande: { type: "FixerParametreLegal", id: "x.y", valeur: 0.1 } }]);
+    expect(await client.journal()).toEqual([
+      { mois: 0, commande: { type: "FixerParametreLegal", id: "x.y", valeur: 0.1 }, prix: PRIX_NUL },
+    ]);
     expect(await client.empreintes()).toEqual(["e0"]);
     expect((await client.agregatsTerritoires())[0]?.id).toBe("FR1");
     expect((await client.agregatNational()).revenu_apres_ir_median_euros).toBeNull();

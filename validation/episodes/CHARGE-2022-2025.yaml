@@ -1,0 +1,76 @@
+id: CHARGE-2022-2025
+titre: Charge d'intérêts des administrations publiques 2022-2025 prédite par l'équation du taux apparent de FIN-001
+reforme: >-
+  Aucune réforme : remontée des taux de 2022-2023. Test de l'équation de renouvellement de la dette de FIN-001
+  (tombées d'un 4M-ième par trimestre et dette nouvelle refinancées au taux de marché à 10 ans), seule, sur des
+  entrées observées.
+annee_depart: 2021
+grandeur: >-
+  Intérêts versés par les administrations publiques (D41, APU consolidées), en Md€, cumul des années 2022 à 2025
+millesime: 2025
+definition: >-
+  Le bloc « charge d'intérêts et taux apparent » de FIN-001 est déroulé trimestre par trimestre de 2022T1 à 2025T4,
+  hors du reste du moteur, avec des entrées observées : dette de Maastricht des APU à la fin de 2021 ; besoin de
+  financement des APU observé de chaque année, réparti en quarts ; taux apparent de départ égal à D41 de 2021 sur la
+  dette moyenne de 2021 ; taux de marché égal au taux de l'OAT à 10 ans observé (moyenne des trois mois de chaque
+  trimestre, série mensuelle de la BCE), sans prime calculée ; maturité moyenne à la centrale du registre
+  (fin.dette.maturite_moyenne), puis à ses deux bornes (sensibilité rapportée). Sortie comparée : D41 annuel, somme
+  des quatre trimestres, puis cumul 2022-2025. Même définition que les comptes (D41 des APU consolidées, droits
+  constatés, provision d'indexation des titres indexés comprise). Le modèle n'a pas de titres indexés ni de courbe
+  des taux (toute émission au taux à 10 ans) : biais déclaré, à la baisse en 2022-2023 (indexation sur une inflation
+  forte) et sur les années où les taux courts dépassaient le taux à 10 ans.
+cible:
+  statut: a_extraire
+  unite: Md€ (cumul 2022-2025)
+  texte: >-
+    Valeurs proposées par eco-fiscalite (FIN-001, d'après insee-comptes-apu-2025, t_3201) : 50,9 (2022) ; 53,4
+    (2023) ; 60,1 (2024) ; 65,7 (2025), soit 230,1 Md€ de cumul, à relever par econometre avec le tableau et à
+    vérifier par verificateur-sources avant le premier calcul (une valeur corrigée remplace celle-ci, la règle
+    restant la même). Fourchette fixée le 2026-12-15, avant tout calcul : [0,85 C ; 1,05 C] où C est le cumul
+    publié, soit [195,6 ; 241,6] Md€ avec les valeurs proposées. L'asymétrie est écrite d'avance et n'a qu'une
+    raison : les titres indexés et la courbe des taux, absents du modèle, font attendre une sous-estimation (environ
+    un dixième de la dette négociable indexée, FIN-001, à sourcer). Verdict : règle de 60-validation.md ; le calcul
+    étant déterministe (entrées observées, maturité centrale), la règle s'applique à la valeur unique.
+usage: validation
+jalon: 1
+bloquant_des: J1-C2
+sources:
+- id: insee-comptes-apu-2025
+  tableau: t_3201, ligne D41 (intérêts versés), années 2021 à 2025 ; ligne B9NF (besoin de financement), années 2022 à 2025
+temoins:
+- id: charge_annuelle_2024_2025
+  grandeur: D41 des APU en 2024 et en 2025, chacun séparément
+  source:
+    id: insee-comptes-apu-2025
+    tableau: t_3201, ligne D41, colonnes 2024 et 2025
+  note: >-
+    Même fourchette relative que la cible, année par année. Années où l'inflation est revenue près de 2 % : l'écart dû
+    à l'indexation y est le plus faible ; c'est la lecture la plus directe de l'équation de renouvellement.
+- id: charge_annuelle_2022_2023
+  grandeur: D41 des APU en 2022 et en 2023, chacun séparément
+  source:
+    id: insee-comptes-apu-2025
+    tableau: t_3201, ligne D41, colonnes 2022 et 2023
+  note: >-
+    Rapporté sans verdict : écart attendu à la baisse (provision d'indexation des titres indexés sur une inflation de
+    5 à 6 %). Si l'écart de 2022-2023 dépasse 20 % alors que 2024-2025 tiennent, le diagnostic va à eco-fiscalite
+    (titres indexés à ajouter à FIN-001), sans réglage de la maturité.
+- id: dette_fin_2025
+  grandeur: Dette de Maastricht des APU à la fin de 2025, reconstituée par I6 à partir de la fin de 2021 et des besoins observés
+  source:
+    id: insee-dette-maastricht-sous-secteur
+    page: dette des APU, fin 2021 et fin 2025
+  note: >-
+    Contrôle de cohérence des entrées (ajustements stock-flux absents du modèle) : l'écart est rapporté ; il n'est pas
+    corrigé.
+gele_le: '2026-12-15'
+mecanismes:
+- FIN-001
+note: >-
+  Créé le 2026-12-15 par econometre (J1-C1-R1), sans aucun calcul, sur proposition d'eco-fiscalite (FIN-001,
+  « Épisodes de validation proposés »). Usage validation : aucun paramètre n'est calé sur cet épisode ; la maturité
+  moyenne vient du bulletin de l'AFT (aft-bulletin-mensuel-2026-07, relevé humain demandé par FIN-001), jamais de
+  cet épisode. Entrées à relever avant le calcul, avec page ou tableau : taux de l'OAT à 10 ans mensuel 2022-2025
+  (bce-irs-taux-longs-fr-de-2009, série de la France) ; dette de la fin de 2021 et D41 de 2021
+  (insee-dette-maastricht-sous-secteur, insee-comptes-apu-2025). Bloquant à J1-C2 : la charge d'intérêts est le seul
+  coût de la prime de risque au J1, et le budget de la démo l'affiche.

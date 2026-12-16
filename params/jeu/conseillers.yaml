@@ -1,0 +1,55 @@
+# Ensemble des conseillers (JEU-001, canal jeu). Format : schemas/parametre.schema.json, nature jeu.
+# Inscrits par econometre (tâche J1-C1-P5, 2026-12-16), valeurs de la table « Paramètres de JEU-001 » de la fiche
+# (ADR 0003-A4b). Lus par le moteur (docs/DATA_CONTRACTS.md, « Paramètres de jeu lus par le moteur ») : sans eux,
+# l'ensemble est vide et une prévision est refusée (PREVISION_INCOHERENTE). Ces valeurs règlent l'information
+# donnée au joueur ; elles n'entrent dans aucune équation économique ou d'opinion et ne dépendent ni du sens d'une
+# mesure ni de la voie.
+
+- id: jeu.conseillers.nb_membres
+  libelle: Nombre de membres de l'ensemble des conseillers (mondes plausibles simulés pour chaque prévision)
+  unite: entier
+  centrale: 30
+  basse: 30
+  haute: 30
+  distribution: fixe
+  domaine_validite: Entier ≥ 1 ; borné par le budget de calcul de docs/spec/50-moteur.md (30 membres × 12 trimestres ≤ 2 s)
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  mecanismes:
+  - JEU-001
+  note: >-
+    Table de JEU-001 : docs/spec/20-modele-economique.md, « Incertitude : le monde caché », point 3 ; budget de
+    docs/spec/50-moteur.md. Valeur de jeu, pas une donnée.
+
+- id: jeu.conseillers.quantile_bas
+  libelle: Quantile bas de la bande de prévision des conseillers (borne basse de l'intervalle affiché)
+  unite: part
+  centrale: 0.1
+  basse: 0.1
+  haute: 0.1
+  distribution: fixe
+  domaine_validite: Part dans ]0 ; 0,5[, strictement inférieure à jeu.conseillers.quantile_haut
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  mecanismes:
+  - JEU-001
+  note: >-
+    Table de JEU-001 : intervalle de 80 % (docs/spec/20-modele-economique.md, « Incertitude : le monde caché »,
+    point 3), symétrique avec jeu.conseillers.quantile_haut.
+
+- id: jeu.conseillers.quantile_haut
+  libelle: Quantile haut de la bande de prévision des conseillers (borne haute de l'intervalle affiché)
+  unite: part
+  centrale: 0.9
+  basse: 0.9
+  haute: 0.9
+  distribution: fixe
+  domaine_validite: Part dans ]0,5 ; 1[, strictement supérieure à jeu.conseillers.quantile_bas
+  statut: hypothese_de_jeu
+  nature: jeu
+  sources: []
+  mecanismes:
+  - JEU-001
+  note: Table de JEU-001 ; même source que jeu.conseillers.quantile_bas (intervalle de 80 %).

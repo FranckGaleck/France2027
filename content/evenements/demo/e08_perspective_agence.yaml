@@ -1,0 +1,90 @@
+# E8 — Une agence de notation change sa perspective (mois de résultats).
+# designer-evenements, J1-EV1, 2026-12-14. Cadrage : j1-perimetre-demo.md §11.3, E8.
+format: france2027.evenement
+version_format: 1
+id: e8
+etiquette: E8
+categorie: evenement
+statut: proposition
+valide_par: null
+chaine: conjoncture
+intention: >-
+  Avertir avant K1, ou saluer une trajectoire, par un signal public sans effet propre. L'agence est fictive et
+  nommée par sa fonction ; aucune fiche ne modélise la notation, et l'écran le dit.
+
+entree:
+  exige: [socle.evenements, publication.prime_de_risque]
+  facultatif: [noeud.c7, prevision.risque_k1]
+
+declencheur:
+  type: etat
+  condition:
+    tous:
+      - {fait: calendrier.mois_resultats}
+      - {fait: publication.hors_bande, indicateur: prime_de_risque, sens: les_deux}
+  occurrences: repetable
+  delai_min_mois: jeu.evenements.conjoncture.delai_min_mois
+  report: si_condition_tient
+
+contexte:
+  - {nom: sens, type: sens, source: publication.sens, note: "hausse de la prime = perspective abaissée ; baisse = perspective relevée"}
+  - {nom: valeur, type: points, source: publication.valeur}
+  # J1-EV3 : la bande devient deux emplacements ; previsions_k1 dit si la prévision de K1 existe (demandes J1-N10).
+  - {nom: bande_basse, type: points, source: publication.bande_basse}
+  - {nom: bande_haute, type: points, source: publication.bande_haute}
+  - {nom: conseillers_k1, type: entier, source: prevision.k1_conseillers, note: "nombre de conseillers sur 30 qui prévoient une tension (fiche FIN- de K1) ; absent sans cette fiche"}
+  - {nom: previsions_k1, type: variable, valeurs: [presentes, absentes], source: perimetre.prevision_risque_k1, note: "presentes si la capacité prevision.risque_k1 est déclarée (conseillers_k1 calculé), absentes sinon ; lu une fois, à la création de la partie ; source immédiate"}
+
+textes:
+  titre: evenements.e8.titre
+  corps:
+    occasion: evenement.e8.corps
+    variables: [sens, previsions_k1]
+  emplacements: [sens, valeur, bande_basse, bande_haute, conseillers_k1]
+  simplification_de_jeu: evenements.e8.simplification
+
+options:
+  - id: trajectoire
+    texte: evenements.e8.options.trajectoire
+    cout: {}
+    effets:
+      - {type: interface.ouvrir_atelier, nature_suggeree: texte_ordinaire, prerempli: aucun}
+    recit: false
+    note: >-
+      Brouillon d'un texte qui présente une trajectoire ; si C7 est débloqué, l'atelier s'ouvre sur la règle
+      d'affectation (même effet que E7, option « affecter »). Coûts ordinaires au dépôt.
+  - id: etude_dette
+    texte: evenements.e8.options.etude_dette
+    cout: {}
+    effets:
+      - {type: interface.ouvrir_etudes, domaine_etude: dette}
+    recit: false
+  - id: ne_rien_dire
+    texte: evenements.e8.options.ne_rien_dire
+    cout: {}
+    effets:
+      - {type: aucun}
+    recit: true
+
+ordre_options: fixe
+# Politique « statu quo » (ADR 0003-A5, point 7 ; robots et tests, jamais un choix par défaut du joueur) :
+# Aucun outil ouvert.
+statu_quo: ne_rien_dire
+
+symetrie:
+  type: deux_sens_dans_l_evenement
+  justification: >-
+    Perspective abaissée ou relevée : même seuil (bord de la bande affichée), mêmes choix, même gabarit (select
+    sur sens). L'agence n'a aucun effet propre dans les deux sens.
+
+emprunt_au_genre: >-
+  Hearts of Iron : l'alerte qui précède la crise et laisse le temps de se préparer.
+
+lecture_publique:
+  - prime de risque publiée et bande affichée avant la publication (JEU-001)
+  - risque de tension prévu par les conseillers (fiche FIN- de K1), s'il existe
+
+limites:
+  - >-
+    Le cadrage cite le taux de l'OAT ; l'indicateur publié par JEU-001 est la prime de risque. Si eco-macro publie
+    le taux long lui-même, l'indicateur du déclencheur change, sans autre modification.

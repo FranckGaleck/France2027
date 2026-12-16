@@ -1,0 +1,1457 @@
+{
+ "format": "france2027.b10_biais_sommet_ir",
+ "version_format": 1,
+ "titre": "B10 : biais du sommet de la population sur l'IR, rendement d'un point du barème",
+ "regles": "validation/preenregistrement/B10-sommet-ir.md ; validation/specifications/rendement-d-un-point.yaml",
+ "seuils": {
+  "negligeable": [
+   0.95,
+   1.05
+  ],
+  "affiche": [
+   0.8,
+   1.25
+  ]
+ },
+ "nombre_graines": 30,
+ "origine": {
+  "fichier": "validation/diagnostics/B10-biais-sommet-ir.json",
+  "sha256": "54632977fb0cf7f0e81e77b74016054dcfaeb9ec80189d2820705d6019a4b058"
+ },
+ "affichage": [
+  {
+   "id": "tranche_1.foyers",
+   "niveau": "tranche",
+   "groupe": "tranche_1",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 13694747.129999999,
+   "publie": 13132148.0,
+   "rapport": 1.0428413638043068,
+   "bande": [
+    1.0308988649838549,
+    1.056666816426376
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 104 % de la valeur publiée (bande de 103 à 106 %). Tout changement de ce paramètre, dans un sens comme dans l'autre, a donc un effet calculé environ 1,04 fois celui qu'indiquent les données publiées."
+  },
+  {
+   "id": "tranche_2.foyers",
+   "niveau": "tranche",
+   "groupe": "tranche_2",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 21005778.545,
+   "publie": 20930797.0,
+   "rapport": 1.0035823549862912,
+   "bande": [
+    0.9910034829538502,
+    1.0099954598479934
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 99 à 101 %). Tout changement de ce paramètre, dans un sens comme dans l'autre, a donc un effet calculé environ 1,00 fois celui qu'indiquent les données publiées."
+  },
+  {
+   "id": "tranche_3.foyers",
+   "niveau": "tranche",
+   "groupe": "tranche_3",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 6384324.4,
+   "publie": 6868031.0,
+   "rapport": 0.9295712846957156,
+   "bande": [
+    0.9149921893188891,
+    0.9484917531676837
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, le nombre de foyers vaut 93 % de la valeur publiée (bande de 91 à 95 %). Tout changement de ce paramètre, dans un sens comme dans l'autre, a donc un effet calculé environ 0,93 fois celui qu'indiquent les données publiées."
+  },
+  {
+   "id": "tranche_4.foyers",
+   "niveau": "tranche",
+   "groupe": "tranche_4",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 265141.30000000005,
+   "publie": 434112.0,
+   "rapport": 0.6107670370779892,
+   "bande": [
+    0.5514480756118237,
+    0.6704334872106736
+   ],
+   "classe": "injouable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 61 % de la valeur publiée (bande de 55 à 67 %). Tout changement de ce paramètre, dans un sens comme dans l'autre, a donc un effet calculé environ 0,61 fois celui qu'indiquent les données publiées."
+  },
+  {
+   "id": "tranche_5.foyers",
+   "niveau": "tranche",
+   "groupe": "tranche_5",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 27526.120000000003,
+   "publie": 61476.0,
+   "rapport": 0.4477539202290325,
+   "bande": [
+    0.39711728154076387,
+    0.5621208601730757
+   ],
+   "classe": "injouable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 45 % de la valeur publiée (bande de 40 à 56 %). Tout changement de ce paramètre, dans un sens comme dans l'autre, a donc un effet calculé environ 0,45 fois celui qu'indiquent les données publiées."
+  },
+  {
+   "id": "dixieme_1.foyers",
+   "niveau": "dixieme",
+   "groupe": "dixieme_1",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 4359181.42,
+   "publie": 4142656.4,
+   "rapport": 1.05226719261583,
+   "bande": [
+    1.0323217843990151,
+    1.0589845592794036
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, le nombre de foyers vaut 105 % de la valeur publiée (bande de 103 à 106 %)."
+  },
+  {
+   "id": "dixieme_1.parts",
+   "niveau": "dixieme",
+   "groupe": "dixieme_1",
+   "grandeur": "parts",
+   "unite": "parts",
+   "modele": 6506934.215,
+   "publie": 6338264.292,
+   "rapport": 1.0266113742232066,
+   "bande": [
+    0.995631749998979,
+    1.0692984491123836
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de parts vaut 103 % de la valeur publiée (bande de 100 à 107 %)."
+  },
+  {
+   "id": "dixieme_1.rfr_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_1",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 2546197734.27,
+   "publie": 1964861930.5200002,
+   "rapport": 1.2958659815838303,
+   "bande": [
+    1.1933475062043974,
+    1.4187763704044263
+   ],
+   "classe": "injouable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 130 % de la valeur publiée (bande de 119 à 142 %)."
+  },
+  {
+   "id": "dixieme_1.impot_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_1",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 0.0,
+   "publie": 63382642.92,
+   "rapport": 0.0,
+   "bande": [
+    0.0,
+    0.0
+   ],
+   "classe": "injouable",
+   "texte": "Dans le modèle, l'impôt au barème vaut 0 % de la valeur publiée (bande de 0 à 0 %)."
+  },
+  {
+   "id": "dixieme_2.foyers",
+   "niveau": "dixieme",
+   "groupe": "dixieme_2",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 3765898.065,
+   "publie": 4142656.4,
+   "rapport": 0.9090539261233445,
+   "bande": [
+    0.863306182477504,
+    0.9441911699459314
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, le nombre de foyers vaut 91 % de la valeur publiée (bande de 86 à 94 %)."
+  },
+  {
+   "id": "dixieme_2.parts",
+   "niveau": "dixieme",
+   "groupe": "dixieme_2",
+   "grandeur": "parts",
+   "unite": "parts",
+   "modele": 7004570.385,
+   "publie": 7705340.904,
+   "rapport": 0.9090539240598406,
+   "bande": [
+    0.8633061881852334,
+    0.9441911641084219
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, le nombre de parts vaut 91 % de la valeur publiée (bande de 86 à 94 %)."
+  },
+  {
+   "id": "dixieme_2.rfr_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_2",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 37544308137.615005,
+   "publie": 38757864747.12,
+   "rapport": 0.9686887650436116,
+   "bande": [
+    0.9088818929499356,
+    1.0143504199709126
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 97 % de la valeur publiée (bande de 91 à 101 %)."
+  },
+  {
+   "id": "dixieme_2.impot_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_2",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 0.0,
+   "publie": 77053409.04,
+   "rapport": 0.0,
+   "bande": [
+    0.0,
+    0.0
+   ],
+   "classe": "injouable",
+   "texte": "Dans le modèle, l'impôt au barème vaut 0 % de la valeur publiée (bande de 0 à 0 %)."
+  },
+  {
+   "id": "dixieme_3.foyers",
+   "niveau": "dixieme",
+   "groupe": "dixieme_3",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 4490236.449999999,
+   "publie": 4142656.4,
+   "rapport": 1.0839026982783317,
+   "bande": [
+    1.05102782045839,
+    1.1343718993928629
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, le nombre de foyers vaut 108 % de la valeur publiée (bande de 105 à 113 %)."
+  },
+  {
+   "id": "dixieme_3.parts",
+   "niveau": "dixieme",
+   "groupe": "dixieme_3",
+   "grandeur": "parts",
+   "unite": "parts",
+   "modele": 7813011.395,
+   "publie": 7208222.136,
+   "rapport": 1.0839026943938788,
+   "bande": [
+    1.0509628549272,
+    1.1343719085962418
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, le nombre de parts vaut 108 % de la valeur publiée (bande de 105 à 113 %)."
+  },
+  {
+   "id": "dixieme_3.rfr_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_3",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 74369385233.995,
+   "publie": 68550192513.36,
+   "rapport": 1.084889516823762,
+   "bande": [
+    1.048575158446813,
+    1.1359564501975925
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 108 % de la valeur publiée (bande de 105 à 114 %)."
+  },
+  {
+   "id": "dixieme_4.foyers",
+   "niveau": "dixieme",
+   "groupe": "dixieme_4",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 4037401.29,
+   "publie": 4142656.4,
+   "rapport": 0.9745923630064999,
+   "bande": [
+    0.9373418273357164,
+    0.9943451083705616
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 97 % de la valeur publiée (bande de 94 à 99 %)."
+  },
+  {
+   "id": "dixieme_4.parts",
+   "niveau": "dixieme",
+   "groupe": "dixieme_4",
+   "grandeur": "parts",
+   "unite": "parts",
+   "modele": 6743100.52,
+   "publie": 6918236.187999999,
+   "rapport": 0.9746849249952205,
+   "bande": [
+    0.9373418230138055,
+    0.9945120172297883
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de parts vaut 97 % de la valeur publiée (bande de 94 à 99 %)."
+  },
+  {
+   "id": "dixieme_4.rfr_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_4",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 85434676199.775,
+   "publie": 87723234863.84,
+   "rapport": 0.9739116020103773,
+   "bande": [
+    0.9336039723255593,
+    0.9948571724113886
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 97 % de la valeur publiée (bande de 93 à 99 %)."
+  },
+  {
+   "id": "dixieme_5.foyers",
+   "niveau": "dixieme",
+   "groupe": "dixieme_5",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 3819503.15,
+   "publie": 4142656.4,
+   "rapport": 0.9219937115711552,
+   "bande": [
+    0.8839960446635159,
+    0.952930395096248
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, le nombre de foyers vaut 92 % de la valeur publiée (bande de 88 à 95 %)."
+  },
+  {
+   "id": "dixieme_5.parts",
+   "niveau": "dixieme",
+   "groupe": "dixieme_5",
+   "grandeur": "parts",
+   "unite": "parts",
+   "modele": 6491547.657500001,
+   "publie": 7042515.88,
+   "rapport": 0.9217654270308866,
+   "bande": [
+    0.8834184097004835,
+    0.9531052938854006
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, le nombre de parts vaut 92 % de la valeur publiée (bande de 88 à 95 %)."
+  },
+  {
+   "id": "dixieme_5.rfr_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_5",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 100570861170.715,
+   "publie": 109229421298.8,
+   "rapport": 0.9207305135820569,
+   "bande": [
+    0.8814849208731161,
+    0.952776181384432
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 92 % de la valeur publiée (bande de 88 à 95 %)."
+  },
+  {
+   "id": "dixieme_5.impot_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_5",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 292570830.08,
+   "publie": 422550952.8,
+   "rapport": 0.6923918361591728,
+   "bande": [
+    0.5815665721603835,
+    0.7551529618560121
+   ],
+   "classe": "injouable",
+   "texte": "Dans le modèle, l'impôt au barème vaut 69 % de la valeur publiée (bande de 58 à 76 %)."
+  },
+  {
+   "id": "dixieme_6.foyers",
+   "niveau": "dixieme",
+   "groupe": "dixieme_6",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 3932040.655,
+   "publie": 4142656.4,
+   "rapport": 0.9491592532269874,
+   "bande": [
+    0.8978279202687435,
+    0.9870852986986803
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, le nombre de foyers vaut 95 % de la valeur publiée (bande de 90 à 99 %)."
+  },
+  {
+   "id": "dixieme_6.parts",
+   "niveau": "dixieme",
+   "groupe": "dixieme_6",
+   "grandeur": "parts",
+   "unite": "parts",
+   "modele": 6255729.1375,
+   "publie": 6586823.676,
+   "rapport": 0.9497338087694092,
+   "bande": [
+    0.897827924717018,
+    0.9870853024637728
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, le nombre de parts vaut 95 % de la valeur publiée (bande de 90 à 99 %)."
+  },
+  {
+   "id": "dixieme_6.rfr_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_6",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 114318869962.3,
+   "publie": 119946059139.96,
+   "rapport": 0.9530856685246001,
+   "bande": [
+    0.8959135250908905,
+    0.9874768649495248
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 95 % de la valeur publiée (bande de 90 à 99 %)."
+  },
+  {
+   "id": "dixieme_6.impot_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_6",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 1780076624.055,
+   "publie": 1976047102.8,
+   "rapport": 0.9008270205364459,
+   "bande": [
+    0.8626692941987698,
+    0.9765612655202542
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, l'impôt au barème vaut 90 % de la valeur publiée (bande de 86 à 98 %)."
+  },
+  {
+   "id": "dixieme_7.foyers",
+   "niveau": "dixieme",
+   "groupe": "dixieme_7",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 4320681.925000001,
+   "publie": 4142656.4,
+   "rapport": 1.0429737607492624,
+   "bande": [
+    0.9948064792436082,
+    1.083110790940808
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 104 % de la valeur publiée (bande de 99 à 108 %)."
+  },
+  {
+   "id": "dixieme_7.parts",
+   "niveau": "dixieme",
+   "groupe": "dixieme_7",
+   "grandeur": "parts",
+   "unite": "parts",
+   "modele": 6697057.0075,
+   "publie": 6421117.42,
+   "rapport": 1.0429737644479955,
+   "bande": [
+    0.9948064826853766,
+    1.0831107953792878
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de parts vaut 104 % de la valeur publiée (bande de 99 à 108 %)."
+  },
+  {
+   "id": "dixieme_7.rfr_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_7",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 141230449468.53,
+   "publie": 135549788736.2,
+   "rapport": 1.0419082964665138,
+   "bande": [
+    0.9956169504552512,
+    1.0828641437385238
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 104 % de la valeur publiée (bande de 100 à 108 %)."
+  },
+  {
+   "id": "dixieme_7.impot_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_7",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 4667765864.055,
+   "publie": 4558993368.2,
+   "rapport": 1.0238588844225378,
+   "bande": [
+    0.9697920911178309,
+    1.0805799050486542
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, l'impôt au barème vaut 102 % de la valeur publiée (bande de 97 à 108 %)."
+  },
+  {
+   "id": "dixieme_8.foyers",
+   "niveau": "dixieme",
+   "groupe": "dixieme_8",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 4098640.3550000004,
+   "publie": 4142656.4,
+   "rapport": 0.9893749225738346,
+   "bande": [
+    0.9472520948152978,
+    1.019045095316136
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 99 % de la valeur publiée (bande de 95 à 102 %)."
+  },
+  {
+   "id": "dixieme_8.parts",
+   "niveau": "dixieme",
+   "groupe": "dixieme_8",
+   "grandeur": "parts",
+   "unite": "parts",
+   "modele": 6352892.505000001,
+   "publie": 6421117.42,
+   "rapport": 0.9893749155267746,
+   "bande": [
+    0.9472520890297004,
+    1.0190450969046443
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de parts vaut 99 % de la valeur publiée (bande de 95 à 102 %)."
+  },
+  {
+   "id": "dixieme_8.rfr_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_8",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 157338612600.515,
+   "publie": 159628979061.2,
+   "rapport": 0.9856519381746662,
+   "bande": [
+    0.9453094609109731,
+    1.0195234286258459
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 99 % de la valeur publiée (bande de 95 à 102 %)."
+  },
+  {
+   "id": "dixieme_8.impot_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_8",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 8100541662.345,
+   "publie": 8283241471.8,
+   "rapport": 0.9779434403696916,
+   "bande": [
+    0.9196206288225813,
+    1.0163289440198595
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, l'impôt au barème vaut 98 % de la valeur publiée (bande de 92 à 102 %)."
+  },
+  {
+   "id": "dixieme_9.foyers",
+   "niveau": "dixieme",
+   "groupe": "dixieme_9",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 4207893.355,
+   "publie": 4142656.4,
+   "rapport": 1.0157476142602606,
+   "bande": [
+    0.9661984648304407,
+    1.0468669182894341
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 102 % de la valeur publiée (bande de 97 à 105 %)."
+  },
+  {
+   "id": "dixieme_9.parts",
+   "niveau": "dixieme",
+   "groupe": "dixieme_9",
+   "grandeur": "parts",
+   "unite": "parts",
+   "modele": 6522234.6425,
+   "publie": 6421117.42,
+   "rapport": 1.0157476052664989,
+   "bande": [
+    0.9661984495371523,
+    1.0468669102768098
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de parts vaut 102 % de la valeur publiée (bande de 97 à 105 %)."
+  },
+  {
+   "id": "dixieme_9.rfr_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_9",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 202753499105.22,
+   "publie": 199183062368.4,
+   "rapport": 1.0179254033669605,
+   "bande": [
+    0.967535808587142,
+    1.0441299300495215
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 102 % de la valeur publiée (bande de 97 à 104 %)."
+  },
+  {
+   "id": "dixieme_9.impot_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_9",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 16529946011.529999,
+   "publie": 16117004724.2,
+   "rapport": 1.0256214659235012,
+   "bande": [
+    0.9599579528760712,
+    1.059645505761848
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, l'impôt au barème vaut 103 % de la valeur publiée (bande de 96 à 106 %)."
+  },
+  {
+   "id": "dixieme_10.foyers",
+   "niveau": "dixieme",
+   "groupe": "dixieme_10",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 4404235.245,
+   "publie": 4142656.4,
+   "rapport": 1.063142780801227,
+   "bande": [
+    1.027924143551949,
+    1.087994897911398
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, le nombre de foyers vaut 106 % de la valeur publiée (bande de 103 à 109 %)."
+  },
+  {
+   "id": "dixieme_10.parts",
+   "niveau": "dixieme",
+   "groupe": "dixieme_10",
+   "grandeur": "parts",
+   "unite": "parts",
+   "modele": 7046776.3825,
+   "publie": 6628250.24,
+   "rapport": 1.063142779367968,
+   "bande": [
+    1.027924133111788,
+    1.0879948906394938
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, le nombre de parts vaut 106 % de la valeur publiée (bande de 103 à 109 %)."
+  },
+  {
+   "id": "dixieme_10.rfr_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_10",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 455535977304.615,
+   "publie": 446147523654.4,
+   "rapport": 1.0210433839760311,
+   "bande": [
+    0.9991471892477838,
+    1.035528171459599
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 102 % de la valeur publiée (bande de 100 à 104 %)."
+  },
+  {
+   "id": "dixieme_10.impot_euros",
+   "niveau": "dixieme",
+   "groupe": "dixieme_10",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 63045824088.425,
+   "publie": 66613914912.0,
+   "rapport": 0.9464362539224934,
+   "bande": [
+    0.9247621755630947,
+    0.9593465180449984
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, l'impôt au barème vaut 95 % de la valeur publiée (bande de 92 à 96 %)."
+  },
+  {
+   "id": "territoire_FR1.foyers",
+   "niveau": "territoire",
+   "groupe": "territoire_FR1",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 7534743.055,
+   "publie": 7534743.0,
+   "rapport": 1.0000000072995192,
+   "bande": [
+    0.999999997212911,
+    1.0000000232257424
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FR1.rfr_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FR1",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 318027125828.865,
+   "publie": 318026363080.0,
+   "rapport": 1.000002398382504,
+   "bande": [
+    0.9999999045695436,
+    1.0000034874918333
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FR1.impot_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FR1",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 27360337804.535004,
+   "publie": 32879509301.999996,
+   "rapport": 0.8321394809523732,
+   "bande": [
+    0.8097527781265732,
+    0.8468308219079274
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, l'impôt au barème vaut 83 % de la valeur publiée (bande de 81 à 85 %)."
+  },
+  {
+   "id": "territoire_FRB.foyers",
+   "niveau": "territoire",
+   "groupe": "territoire_FRB",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 1552047.0,
+   "publie": 1552047.0,
+   "rapport": 1.0,
+   "bande": [
+    0.9999999735832742,
+    1.0000000264167257
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRB.rfr_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRB",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 47263102206.41,
+   "publie": 47263102525.0,
+   "rapport": 0.9999999932592236,
+   "bande": [
+    0.9999999232439089,
+    1.0000000541134386
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRB.impot_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRB",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 3027099023.1150002,
+   "publie": 2669162421.0,
+   "rapport": 1.1341007198733526,
+   "bande": [
+    1.0793528061205984,
+    1.2187784402266617
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, l'impôt au barème vaut 113 % de la valeur publiée (bande de 108 à 122 %)."
+  },
+  {
+   "id": "territoire_FRC.foyers",
+   "niveau": "territoire",
+   "groupe": "territoire_FRC",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 1674265.005,
+   "publie": 1674265.0,
+   "rapport": 1.000000002986385,
+   "bande": [
+    0.9999999755116424,
+    1.0000000418093908
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRC.rfr_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRC",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 51887354277.58501,
+   "publie": 51887351977.0,
+   "rapport": 1.0000000443380692,
+   "bande": [
+    0.9999998857874844,
+    1.000000121746182
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRC.impot_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRC",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 3254080581.17,
+   "publie": 3105113305.3798933,
+   "rapport": 1.047974827692119,
+   "bande": [
+    1.0001539023272608,
+    1.1022399582047673
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, l'impôt au barème vaut 105 % de la valeur publiée (bande de 100 à 110 %)."
+  },
+  {
+   "id": "territoire_FRD.foyers",
+   "niveau": "territoire",
+   "groupe": "territoire_FRD",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 1997667.01,
+   "publie": 1997667.0,
+   "rapport": 1.0000000050058393,
+   "bande": [
+    0.9999999789754749,
+    1.0000000350408753
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRD.rfr_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRD",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 60421887218.560005,
+   "publie": 60421889478.0,
+   "rapport": 0.9999999626056051,
+   "bande": [
+    0.9999998450166804,
+    1.0000001141132802
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRD.impot_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRD",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 3752218200.605,
+   "publie": 3409770905.0000005,
+   "rapport": 1.100431174159778,
+   "bande": [
+    1.0240747697602282,
+    1.1508732085837887
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, l'impôt au barème vaut 110 % de la valeur publiée (bande de 102 à 115 %)."
+  },
+  {
+   "id": "territoire_FRE.foyers",
+   "niveau": "territoire",
+   "groupe": "territoire_FRE",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 3468584.99,
+   "publie": 3468585.0,
+   "rapport": 0.99999999711698,
+   "bande": [
+    0.9999999783773499,
+    1.000000014991704
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRE.rfr_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRE",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 100561123293.185,
+   "publie": 100561177265.0,
+   "rapport": 0.9999994632937235,
+   "bande": [
+    0.9999987699458044,
+    1.0000002832839447
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRE.impot_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRE",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 6035951307.445,
+   "publie": 5721714142.0,
+   "rapport": 1.0549201091921658,
+   "bande": [
+    1.0136292036539494,
+    1.0915270948359448
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, l'impôt au barème vaut 105 % de la valeur publiée (bande de 101 à 109 %)."
+  },
+  {
+   "id": "territoire_FRF.foyers",
+   "niveau": "territoire",
+   "groupe": "territoire_FRF",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 3256347.0149999997,
+   "publie": 3256347.0,
+   "rapport": 1.0000000046063886,
+   "bande": [
+    0.9999999837240934,
+    1.0000000187326474
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRF.rfr_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRF",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 105146770226.52502,
+   "publie": 105146755223.0,
+   "rapport": 1.0000001426912792,
+   "bande": [
+    0.9999992148034541,
+    1.0000007468118617
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRF.impot_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRF",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 6897493053.43,
+   "publie": 7130305697.0,
+   "rapport": 0.9673488552295937,
+   "bande": [
+    0.9452542962175889,
+    1.0054563219166563
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, l'impôt au barème vaut 97 % de la valeur publiée (bande de 95 à 101 %)."
+  },
+  {
+   "id": "territoire_FRG.foyers",
+   "niveau": "territoire",
+   "groupe": "territoire_FRG",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 2292729.0,
+   "publie": 2292729.0,
+   "rapport": 1.0,
+   "bande": [
+    0.9999999733941517,
+    1.0000000274781713
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRG.rfr_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRG",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 74020917031.975,
+   "publie": 74020915765.0,
+   "rapport": 1.000000017116446,
+   "bande": [
+    0.9999987866607827,
+    1.0000008593236567
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRG.impot_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRG",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 4533657490.215,
+   "publie": 4010006587.0,
+   "rapport": 1.1305860456470618,
+   "bande": [
+    1.085015082914376,
+    1.196837022074697
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, l'impôt au barème vaut 113 % de la valeur publiée (bande de 109 à 120 %)."
+  },
+  {
+   "id": "territoire_FRH.foyers",
+   "niveau": "territoire",
+   "groupe": "territoire_FRH",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 2087283.9900000002,
+   "publie": 2087284.0,
+   "rapport": 0.9999999952090852,
+   "bande": [
+    0.999999955923583,
+    1.0000000239545743
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRH.rfr_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRH",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 67192236033.53,
+   "publie": 67192235933.0,
+   "rapport": 1.000000001496155,
+   "bande": [
+    0.9999998207219355,
+    1.000000209253864
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRH.impot_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRH",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 4264805401.5249996,
+   "publie": 3791726860.0,
+   "rapport": 1.1247659863150057,
+   "bande": [
+    1.071221383742288,
+    1.1708662129352323
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, l'impôt au barème vaut 112 % de la valeur publiée (bande de 107 à 117 %)."
+  },
+  {
+   "id": "territoire_FRI.foyers",
+   "niveau": "territoire",
+   "groupe": "territoire_FRI",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 3838991.99,
+   "publie": 3838992.0,
+   "rapport": 0.9999999973951497,
+   "bande": [
+    0.9999999804636217,
+    1.000000013284737
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRI.rfr_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRI",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 117187887281.44,
+   "publie": 117187895333.0,
+   "rapport": 0.9999999312935863,
+   "bande": [
+    0.9999988128682352,
+    1.0000005772783853
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRI.impot_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRI",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 7182454101.17,
+   "publie": 6879697609.0,
+   "rapport": 1.0440072383085464,
+   "bande": [
+    0.9880257135057461,
+    1.0712950786378088
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, l'impôt au barème vaut 104 % de la valeur publiée (bande de 99 à 107 %)."
+  },
+  {
+   "id": "territoire_FRJ.foyers",
+   "niveau": "territoire",
+   "groupe": "territoire_FRJ",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 3822314.005,
+   "publie": 3822314.0,
+   "rapport": 1.000000001308108,
+   "bande": [
+    0.999999984041081,
+    1.0000000183135136
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRJ.rfr_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRJ",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 111404015090.97,
+   "publie": 111404041271.0,
+   "rapport": 0.9999997649992791,
+   "bande": [
+    0.9999987993435564,
+    1.0000002919103708
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRJ.impot_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRJ",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 6795476638.115,
+   "publie": 6580656766.0,
+   "rapport": 1.0326441386861112,
+   "bande": [
+    0.988652958237877,
+    1.0840033333972248
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, l'impôt au barème vaut 103 % de la valeur publiée (bande de 99 à 108 %)."
+  },
+  {
+   "id": "territoire_FRK.foyers",
+   "niveau": "territoire",
+   "groupe": "territoire_FRK",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 4895213.995,
+   "publie": 4895214.0,
+   "rapport": 0.9999999989785942,
+   "bande": [
+    0.9999999918287535,
+    1.0000000208366784
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRK.rfr_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRK",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 169367588223.35498,
+   "publie": 169367605544.0,
+   "rapport": 0.9999998977334246,
+   "bande": [
+    0.9999992825288484,
+    1.0000007841228469
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRK.impot_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRK",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 11997374497.465,
+   "publie": 12168330412.0,
+   "rapport": 0.9859507501237468,
+   "bande": [
+    0.9538555530368188,
+    1.0104380000754865
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, l'impôt au barème vaut 99 % de la valeur publiée (bande de 95 à 101 %)."
+  },
+  {
+   "id": "territoire_FRL.foyers",
+   "niveau": "territoire",
+   "groupe": "territoire_FRL",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 3383530.995,
+   "publie": 3383531.0,
+   "rapport": 0.999999998522254,
+   "bande": [
+    0.9999999819714966,
+    1.0000000209839957
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRL.rfr_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRL",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 110214761215.305,
+   "publie": 110214786447.0,
+   "rapport": 0.9999997710679682,
+   "bande": [
+    0.9999986893916174,
+    1.000000672826518
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRL.impot_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRL",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 7218270834.165001,
+   "publie": 7699893124.999999,
+   "rapport": 0.9374507823658917,
+   "bande": [
+    0.8971123635295913,
+    0.9992132329654903
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, l'impôt au barème vaut 94 % de la valeur publiée (bande de 90 à 100 %)."
+  },
+  {
+   "id": "territoire_FRM.foyers",
+   "niveau": "territoire",
+   "groupe": "territoire_FRM",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 218065.985,
+   "publie": 218066.0,
+   "rapport": 0.9999999312134857,
+   "bande": [
+    0.9999998165692956,
+    1.0000001375730283
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRM.rfr_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRM",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 6523816774.599999,
+   "publie": 6523817274.0,
+   "rapport": 0.9999999234497259,
+   "bande": [
+    0.9999996046150755,
+    1.0000005036859345
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRM.impot_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRM",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 459055514.82000005,
+   "publie": 428460836.0,
+   "rapport": 1.071406010186658,
+   "bande": [
+    0.9453159251899513,
+    1.180392417128645
+   ],
+   "classe": "affiche",
+   "texte": "Dans le modèle, l'impôt au barème vaut 107 % de la valeur publiée (bande de 95 à 118 %)."
+  },
+  {
+   "id": "territoire_FRY.foyers",
+   "niveau": "territoire",
+   "groupe": "territoire_FRY",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 1315452.0,
+   "publie": 1315452.0,
+   "rapport": 1.0,
+   "bande": [
+    0.9999999612300563,
+    1.0000000387699437
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRY.rfr_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRY",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 28682344081.185,
+   "publie": 28682344339.0,
+   "rapport": 0.9999999910113694,
+   "bande": [
+    0.999999901668498,
+    1.0000001318581897
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "territoire_FRY.impot_euros",
+   "niveau": "territoire",
+   "groupe": "territoire_FRY",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 1374132548.7500002,
+   "publie": 1442420968.0,
+   "rapport": 0.9526570808626793,
+   "bande": [
+    0.8816631464976042,
+    1.0585589967304192
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, l'impôt au barème vaut 95 % de la valeur publiée (bande de 88 à 106 %)."
+  },
+  {
+   "id": "total.foyers",
+   "niveau": "total",
+   "groupe": "total",
+   "grandeur": "foyers",
+   "unite": "foyers",
+   "modele": 41337236.075,
+   "publie": 41337236.0,
+   "rapport": 1.0000000018143447,
+   "bande": [
+    0.9999999941699054,
+    1.000000009241063
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le nombre de foyers vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "total.rfr_euros",
+   "niveau": "total",
+   "groupe": "total",
+   "grandeur": "rfr_euros",
+   "unite": "euros",
+   "modele": 1367900659543.215,
+   "publie": 1367900281454.0,
+   "rapport": 1.000000276401153,
+   "bande": [
+    0.9999999023024714,
+    1.0000007924419183
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, le revenu fiscal de référence vaut 100 % de la valeur publiée (bande de 100 à 100 %)."
+  },
+  {
+   "id": "total.impot_euros",
+   "niveau": "total",
+   "groupe": "total",
+   "grandeur": "impot_euros",
+   "unite": "euros",
+   "modele": 94069872791.67,
+   "publie": 97916768935.37988,
+   "rapport": 0.9607125910552804,
+   "bande": [
+    0.9564371106802255,
+    0.965218242466666
+   ],
+   "classe": "negligeable",
+   "texte": "Dans le modèle, l'impôt au barème vaut 96 % de la valeur publiée (bande de 96 à 97 %)."
+  }
+ ],
+ "controles_rendement": {
+  "RDT-IR-T2": {
+   "id": "RDT-IR-T2",
+   "groupe": "tranche_2",
+   "statut": "ordre_de_grandeur",
+   "fourchette_2024": [
+    1.17,
+    3.067819012800001
+   ],
+   "mediane_plus": 4.506298455055,
+   "mediane_moins_valeur_absolue": 4.514609226255001,
+   "verdict": "échec"
+  },
+  "RDT-IR-T5": {
+   "id": "RDT-IR-T5",
+   "groupe": "tranche_5",
+   "statut": "evaluable",
+   "fourchette_2024": [
+    99.0,
+    189.0
+   ],
+   "mediane_plus": 59.283318635,
+   "mediane_moins_valeur_absolue": 59.283068145,
+   "verdict": "échec"
+  }
+ }
+}

@@ -1,0 +1,44 @@
+/* Écran de fin et bloc de la carte (maquettes 20 temps 6, 23, 40 c). Jetons du thème seulement. */
+@import "../ux/ux.css";
+
+.ef { font-family: var(--famille); color: var(--texte); background: var(--fond); padding: 12px 16px 24px; max-width: 1180px; margin: 0 auto; }
+.ef h1 { font-size: 1.5rem; margin: 0 0 6px; }
+.ef h2 { font-size: 1.15rem; margin: 0 0 8px; }
+.ef-zone { background: var(--surface); border: 1px solid var(--bordure-legere); border-radius: 6px; padding: 12px 16px; margin-bottom: 12px; }
+.ef-rejeu { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+.ef-gros { font-size: 1.05rem; min-height: 44px; width: 100%; }
+.ef-secondaire, .cf-secondaire { color: var(--texte-2); font-size: 0.85rem; }
+.ef-code { font-family: var(--famille-chiffres); font-weight: 700; font-size: 1.05rem; }
+.ef-discret { border-style: dashed; }
+.ef-lien-bouton { display: inline-flex; align-items: center; text-decoration: none; }
+.ef-pied { font-size: 0.85rem; color: var(--texte-2); }
+.ef-pied summary { cursor: pointer; min-height: 32px; display: list-item; }
+
+.cf-bloc h2 { font-size: 1.15rem; }
+.cf-grille { display: grid; grid-template-columns: minmax(0, 432px) 1fr; gap: 20px; align-items: start; }
+.cf-apercu { width: 100%; max-width: 432px; }
+.cf-apercu.carre { aspect-ratio: 1 / 1; }
+.cf-apercu.vertical { aspect-ratio: 9 / 16; max-width: 270px; }
+.cf-apercu img { width: 100%; height: 100%; display: block; border: 1px solid var(--bordure-legere); }
+.cf-preparation { width: 100%; height: 100%; background: var(--bordure-legere); color: var(--texte-2); display: flex; align-items: center; justify-content: center; }
+.cf-repli { border: 1px solid var(--bordure); padding: 10px; font-size: 0.9rem; }
+.cf-accroche { font-weight: 800; font-size: 1.2rem; }
+.cf-formats { display: inline-flex; border: 1px solid var(--bordure); border-radius: 4px; overflow: hidden; margin-bottom: 10px; }
+.cf-formats label { padding: 6px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
+.cf-formats label.actif { background: var(--selection, var(--survol)); font-weight: 600; }
+.cf-formats input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.cf-boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+.cf-retour { min-height: 1.4em; font-weight: 600; }
+.cf-case { display: inline-flex; gap: 8px; align-items: center; min-height: 32px; }
+.cf-lien h3 { font-size: 1rem; margin: 14px 0 4px; }
+
+@media (max-width: 599px), (pointer: coarse) {
+  .cf-formats label, .cf-case { min-height: 44px; }
+}
+@media (max-width: 719px) {
+  .ef { padding: 8px; }
+  .ef-rejeu { grid-template-columns: 1fr; }
+  .cf-grille { grid-template-columns: 1fr; }
+  .cf-apercu.vertical { max-width: 100%; }
+  .cf-boutons .ux-bouton { flex: 1 1 100%; }
+}

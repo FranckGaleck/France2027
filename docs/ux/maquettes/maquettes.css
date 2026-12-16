@@ -1,0 +1,192 @@
+/* Maquettes basse fidélité du J1 (tâche J1-A5, ux-designer). Pas du code de production.
+   Couleurs reprises telles quelles de web/src/theme/jetons.ts et des échelles de docs/ux/palette.md :
+   aucune autre teinte n'est employée. Les règles de lecture des chiffres sont dans docs/ux/j1-chiffres.md. */
+
+:root {
+  --fond: #f6f7f9;
+  --surface: #ffffff;
+  --texte: #14181d;
+  --texte-2: #444d57;
+  --bordure: #5b6673;
+  --bordure-legere: #dde1e5;
+  --accent: #4c276e;
+  --sur-accent: #ffffff;
+  --survol: #ece8f1;
+  --selection: #d9cde6;
+  --desactive: #8a929b;
+  --attention: #6b4300;
+  --attention-fond: #fbedd5;
+  --partis: #1b6f7a;
+  /* Échelle divergente (palette.md §3) : violet = baisse, ambre = hausse, centre gris. */
+  --div-0: #4c276e; --div-1: #825ea9; --div-2: #b5a0cf; --div-3: #eeeeee;
+  --div-4: #c2a678; --div-5: #966800; --div-6: #5d3200;
+  /* Échelle séquentielle (palette.md §2). */
+  --seq-0: #fbedd5; --seq-1: #e9cd9d; --seq-2: #d6ad68; --seq-3: #ba8d37;
+  --seq-4: #976b03; --seq-5: #724e00; --seq-6: #483000;
+  --chiffres: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; width: 1280px; min-height: 800px; background: var(--fond); color: var(--texte);
+  font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+h1, h2, h3, h4 { margin: 0 0 6px; line-height: 1.2; }
+h1 { font-size: 22px; } h2 { font-size: 17px; } h3 { font-size: 15px; } h4 { font-size: 13px; }
+p { margin: 0 0 6px; }
+.chiffre { font-family: var(--chiffres); font-variant-numeric: tabular-nums; }
+.secondaire { color: var(--texte-2); font-size: 12.5px; }
+.petit { font-size: 12px; }
+
+/* Bandeau qui identifie la maquette (n'existe pas dans le jeu). */
+.maquette {
+  background: var(--texte); color: var(--surface); font-size: 12px; padding: 4px 12px;
+  display: flex; justify-content: space-between;
+}
+
+/* Barre permanente : date, ressources, avancer. */
+.barre {
+  display: flex; align-items: center; gap: 18px; background: var(--surface);
+  border-bottom: 1px solid var(--bordure); padding: 8px 12px;
+}
+.barre .date { font-weight: 700; font-size: 15px; min-width: 190px; }
+.barre .date small { display: block; font-weight: 400; color: var(--texte-2); font-size: 12px; }
+.ressource { display: flex; flex-direction: column; font-size: 12px; color: var(--texte-2); }
+.ressource b { color: var(--texte); font-size: 14px; }
+.blocs { display: flex; gap: 2px; margin-top: 2px; }
+.blocs i { width: 12px; height: 12px; border: 1px solid var(--bordure); display: block; }
+.blocs i.occupe { background: var(--accent); }
+.blocs i.prep { background: repeating-linear-gradient(45deg, var(--accent) 0 2px, var(--surface) 2px 5px); }
+.barre .avancer { margin-left: auto; display: flex; gap: 8px; }
+
+button, .bouton {
+  font: inherit; font-size: 13px; padding: 6px 12px; border: 1px solid var(--bordure); background: var(--surface);
+  color: var(--texte); border-radius: 3px; cursor: default; display: inline-block;
+}
+.principal { background: var(--accent); color: var(--sur-accent); border-color: var(--accent); }
+button[disabled], .bouton.inactif { color: var(--desactive); border-color: var(--desactive); background: var(--surface); }
+.focus { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Navigation principale. */
+.nav { display: flex; gap: 2px; background: var(--fond); padding: 6px 12px 0; border-bottom: 1px solid var(--bordure-legere); }
+.nav a { padding: 6px 12px; color: var(--texte); text-decoration: none; border: 1px solid transparent; border-bottom: none; }
+.nav a.actif { background: var(--surface); border-color: var(--bordure-legere); font-weight: 600; box-shadow: inset 0 3px 0 var(--accent); }
+
+/* Mise en page : contenu + carnet du tutoriel. */
+.page { display: grid; grid-template-columns: 1fr 290px; gap: 12px; padding: 12px; }
+.page.sans-carnet { grid-template-columns: 1fr; }
+.zone { background: var(--surface); border: 1px solid var(--bordure-legere); border-radius: 4px; padding: 10px 12px; }
+.grille2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grille3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pile > * + * { margin-top: 10px; }
+.resume { font-size: 15px; padding: 8px 12px; background: var(--surface); border-left: 4px solid var(--accent); margin-bottom: 10px; }
+
+/* Carnet du tutoriel (questions, pas consignes). */
+.carnet { background: var(--surface); border: 2px solid var(--accent); border-radius: 4px; padding: 10px 12px; align-self: start; }
+.carnet h2 { font-size: 14px; color: var(--accent); }
+.carnet .question { font-size: 15px; font-weight: 600; margin: 8px 0; }
+.carnet ol { padding-left: 18px; margin: 6px 0; font-size: 12.5px; color: var(--texte-2); }
+.carnet li.fait::marker { content: "✓ "; }
+.carnet .actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+
+/* Étiquettes d'état d'un chiffre (j1-chiffres.md §2). */
+.etat { display: inline-block; font-size: 11.5px; padding: 1px 6px; border-radius: 10px; border: 1px solid var(--bordure); color: var(--texte-2); white-space: nowrap; }
+.etat.publie::before { content: "● "; }
+.etat.provisoire::before { content: "◌ "; }
+.etat.prevu::before { content: "◆ "; }
+.etat.encours::before { content: "⋯ "; }
+.etat.perime { font-style: italic; }
+.etat.perime::before { content: "⟲ "; }
+.etat.mecanique { border-style: dashed; color: var(--texte); }
+.etat.mecanique::before { content: "▭ "; }
+.etat.modele::before { content: "≈ "; }
+.horsbande { outline: 2px solid var(--accent); outline-offset: -2px; }
+.marque-hb { font-size: 11.5px; font-weight: 700; color: var(--accent); }
+.marque-hb::before { content: "◇ "; }
+
+/* Tuile d'indicateur. */
+.tuile { background: var(--surface); border: 1px solid var(--bordure-legere); border-radius: 4px; padding: 8px 10px; }
+.tuile .nom { font-weight: 600; }
+.tuile .valeur { font-family: var(--chiffres); font-size: 20px; }
+.tuile .bande { font-family: var(--chiffres); font-size: 12px; color: var(--texte-2); }
+.tuile .pied { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+
+/* Graphique de bande : butées en couleur de bordure (contraste 5,8), remplissage décoratif. */
+.axe { position: relative; height: 26px; margin: 4px 0; border-bottom: 1px solid var(--bordure-legere); }
+.axe .bd { position: absolute; top: 9px; height: 8px; background: var(--selection); border-left: 2px solid var(--bordure); border-right: 2px solid var(--bordure); }
+.axe .md { position: absolute; top: 5px; width: 3px; height: 16px; background: var(--accent); }
+.axe .zero { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--bordure); }
+.axe .pt { position: absolute; top: 11px; width: 5px; height: 5px; border-radius: 50%; background: var(--texte-2); }
+.axe .reel { position: absolute; top: 3px; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 9px solid var(--texte); margin-left: -6px; }
+
+/* Tableaux. */
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--bordure-legere); vertical-align: top; }
+th { font-weight: 600; color: var(--texte-2); font-size: 12px; }
+td.n, th.n { text-align: right; font-family: var(--chiffres); white-space: nowrap; }
+tr.choisi td { background: var(--survol); }
+tr.grise td { color: var(--texte-2); }
+
+/* Bandeau de coût (design.md §6.4.4). */
+.cout { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; background: var(--surface); border: 2px solid var(--bordure); border-radius: 4px; padding: 8px 12px; }
+.cout .terme { white-space: nowrap; }
+.cout .terme b { margin-right: 4px; }
+.cout .attente { font-style: italic; color: var(--texte-2); }
+.cout .manque { background: var(--attention-fond); color: var(--attention); padding: 0 6px; border-radius: 3px; }
+.cout .manque::before { content: "⚠ "; }
+
+/* Onglets de l'atelier. */
+.etapes { display: flex; gap: 0; border-bottom: 2px solid var(--bordure-legere); margin-bottom: 10px; }
+.etapes > span { padding: 6px 14px; border: 1px solid var(--bordure-legere); border-bottom: none; background: var(--fond); color: var(--texte-2); }
+.etapes > span.actif { background: var(--surface); color: var(--texte); font-weight: 600; box-shadow: inset 0 3px 0 var(--accent); }
+.etapes span .ok { font-size: 11px; margin-left: 4px; }
+
+.avis { border-left: 3px solid var(--bordure); padding-left: 8px; }
+.note-r1 { font-size: 12px; color: var(--texte-2); font-style: italic; }
+.refus { background: var(--attention-fond); color: var(--attention); border: 1px solid var(--attention); padding: 6px 8px; border-radius: 3px; font-size: 12.5px; }
+.refus::before { content: "⚠ Valeur refusée — "; font-weight: 700; }
+.pause { background: var(--surface); border: 2px solid var(--accent); padding: 10px 12px; border-radius: 4px; display: flex; gap: 12px; align-items: center; }
+.pause .icone { font-size: 22px; color: var(--accent); }
+.repere { display: inline-block; min-width: 18px; height: 18px; border-radius: 9px; background: var(--texte); color: var(--surface); font-size: 11px; font-weight: 700; text-align: center; line-height: 18px; padding: 0 4px; vertical-align: middle; margin: 0 2px; }
+.notes { margin: 0 12px 12px; padding: 8px 12px; background: var(--surface); border: 1px dashed var(--bordure); font-size: 12px; color: var(--texte-2); }
+.notes ol { margin: 4px 0; padding-left: 20px; columns: 2; column-gap: 28px; }
+.parti { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--partis); margin-right: 4px; vertical-align: middle; }
+.choix { border: 1px solid var(--bordure); border-radius: 4px; padding: 8px 10px; background: var(--surface); }
+.choix.selectionne { border: 2px solid var(--accent); background: var(--survol); }
+.cascade { display: grid; grid-template-columns: 170px 1fr 150px; gap: 4px 8px; align-items: center; font-size: 13px; }
+.barre-c { height: 14px; position: relative; }
+.barre-c i { position: absolute; top: 0; height: 14px; display: block; }
+.barre-c i.baisse { background: var(--div-1); background-image: repeating-linear-gradient(135deg, transparent 0 3px, rgba(255,255,255,.55) 3px 4.5px); }
+.barre-c i.hausse { background: var(--div-5); background-image: repeating-linear-gradient(45deg, transparent 0 3px, rgba(255,255,255,.55) 3px 4.5px); }
+.barre-c .axe0 { position: absolute; top: -3px; bottom: -3px; left: 50%; width: 1px; background: var(--texte); }
+.legende-div { display: flex; gap: 0; font-size: 11px; }
+.legende-div span { width: 34px; height: 14px; display: inline-block; border: 1px solid var(--bordure); }
+.info { background: var(--attention-fond); color: var(--attention); border: 1px solid var(--attention); padding: 6px 8px; border-radius: 3px; font-size: 12.5px; }
+.info::before { content: "Note — "; font-weight: 700; }
+/* Les colonnes de grille peuvent rétrécir ; les termes du bandeau passent à la ligne dans les cartes étroites. */
+.page > *, .grille2 > *, .grille3 > * { min-width: 0; }
+.cout .terme { white-space: normal; }
+
+/* ---------- Révision J1-UX4 : pastille « Cap », prochain rendez-vous, bulles du guide, ministre, brouillon ---------- */
+/* Pastille « Cap » : nom de l'objectif et état, sans couleur selon le sens ni barre d'avancement. */
+.cap { display: inline-flex; flex-direction: column; border: 1px solid var(--bordure); border-radius: 14px; padding: 3px 10px; font-size: 12px; color: var(--texte-2); background: var(--surface); position: relative; min-width: 150px; }
+.cap b { color: var(--texte); font-size: 13px; }
+.cap .point { position: absolute; top: -3px; right: -3px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); }
+.barre .date .rdv { display: block; font-weight: 400; color: var(--texte); font-size: 12.5px; }
+/* Bulle du guide : ancrée à l'élément (flèche), contour en tirets sur l'élément visé, jamais modale. */
+.bulle { position: relative; background: var(--surface); border: 2px solid var(--accent); border-radius: 6px; padding: 8px 10px; max-width: 360px; font-size: 13px; box-shadow: 0 2px 6px rgba(20,24,29,.18); }
+.bulle::before { content: ""; position: absolute; top: -9px; left: 22px; border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 9px solid var(--accent); }
+.bulle.gauche::before { top: 12px; left: -9px; border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-right: 9px solid var(--accent); border-left: none; }
+.bulle .q { font-weight: 700; margin-bottom: 2px; }
+.bulle .entete { font-size: 11px; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.bulle .actions { display: flex; gap: 6px; margin-top: 6px; }
+.bulle .actions button { font-size: 12px; padding: 3px 8px; }
+.vise { outline: 2px dashed var(--accent); outline-offset: 3px; }
+/* Personnage (ministre) : portrait générique, nom, réplique entre guillemets. */
+.perso { display: flex; gap: 10px; align-items: flex-start; }
+.portrait { width: 56px; height: 56px; border-radius: 50%; background: var(--bordure-legere); border: 1px solid var(--bordure); flex: none; display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--texte-2); text-align: center; }
+.replique { border-left: 3px solid var(--bordure); padding-left: 8px; font-style: italic; }
+/* Gris d'une prévision d'une version précédente (contraste 8:1, jamais le gris des contrôles inactifs). */
+.ancienne { color: var(--texte-2); font-style: italic; }
+.sens { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0; }
+.sens > .choix { text-align: center; }

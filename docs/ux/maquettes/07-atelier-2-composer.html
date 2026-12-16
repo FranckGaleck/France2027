@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>07 Atelier de loi, étape 2 « Composer » — maquette J1</title><link rel="stylesheet" href="maquettes.css"></head>
+<body>
+<div class="maquette"><span>Maquette basse fidélité · J1-UX4 (révise J1-A5) · 07 Atelier de loi, étape 2 « Composer » : brouillon du budget (septembre 2027, mois 4)</span><span>Valeurs fictives d'affichage, sans source : ne pas reprendre</span></div>
+<header class="barre" aria-label="Situation et avance du temps">
+  <button class="cap"><span>Cap</span><b>Dette publique contenue</b><span>en cours · mesuré en mai 2030</span></button>
+  <div class="date">Septembre 2027 <small>Mois 4 sur 12</small><span class="rdv">prochain : dépôt du budget en octobre</span></div>
+  <div class="ressource">Capital politique<b class="chiffre">47 / 100</b></div>
+  <div class="ressource">Capacité administrative<span class="blocs"><i class="prep"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div class="ressource">Ordre du jour<b>Budget : place réservée</b></div>
+  <div class="ressource">Popularité<b class="chiffre">44 % <span class="secondaire">± 3</span></b><span>projection du modèle</span></div>
+  <div class="avancer"><button>Mois suivant</button><button class="principal">Jusqu'au prochain événement ▸</button></div>
+</header>
+<nav class="nav" aria-label="Écrans"><a>Tableau de bord</a><a>Carte</a><a class="actif" aria-current="page">Atelier de loi</a><a>Parlement</a><a>Arbres</a><a>Journal</a><a>Agenda</a><a>Guide</a></nav>
+<main class="page sans-carnet">
+  <div class="zone">
+    <h1>Texte budgétaire 2028 <span class="secondaire" style="font-size:13px;font-weight:400">· brouillon · 2 leviers modifiés · dépôt en octobre</span></h1>
+    <div class="etapes" role="tablist" aria-label="Étapes de l'atelier"><span role="tab">1. Partir de la base <span class="ok">✓</span></span><span class="actif" role="tab" aria-selected="true">2. Composer</span><span role="tab">3. Prévoir</span><span role="tab">4. Peser</span><span role="tab" aria-disabled="true">5. Déposer</span></div>
+    <div class="grille2" style="grid-template-columns: 250px 1fr;">
+      <section aria-labelledby="t-lev"><h2 id="t-lev">Leviers <span class="repere">1</span></h2>
+        <table class="petit"><tbody>
+          <tr class="choisi"><td>● Allègements de cotisations patronales</td></tr>
+          <tr class="choisi"><td>● TVA (taux normal)</td></tr>
+          <tr><td>CSG</td></tr><tr><td>Impôt sur les sociétés</td></tr><tr><td>Taxe sur la détention immobilière</td></tr><tr><td>Droits de succession</td></tr><tr><td>Emploi public</td></tr><tr><td>Retraites (âge, indexation)</td></tr><tr><td>Minima sociaux</td></tr><tr><td>Investissement public</td></tr>
+          <tr class="grise"><td>Barème de l'impôt sur le revenu<br><span class="note-r1">Levier en cours de validation dans cette version : les revenus les plus élevés de la population du jeu sont en cours de vérification</span></td></tr>
+          <tr class="grise"><td>Prélèvement forfaitaire unique<br><span class="note-r1">Même mention</span></td></tr>
+        </tbody></table>
+        <p class="secondaire">Instruments débloqués : aucun pour l'instant.</p></section>
+      <section class="pile" aria-labelledby="t-det">
+        <h2 id="t-det">Ce que change le texte, tout de suite <span class="repere">2</span></h2>
+        <div class="zone">
+          <h3>Allègements de cotisations patronales</h3>
+          <p>Règle actuelle : allègement au voisinage du SMIC selon ⟨barème en vigueur⟩ → proposée : allègement étendu jusqu'à ⟨seuil proposé⟩. <button>Voir la règle avant et après</button></p>
+          <p>Dépense : <b class="chiffre">+2,4 Md€</b> en année pleine <span class="etat mecanique">effet mécanique, avant comportements</span></p>
+          <p class="petit">Employeurs concernés : ⟨n⟩ · aucun ménage directement concerné <span class="etat mecanique">effet mécanique, avant comportements</span></p>
+        </div>
+        <div class="zone">
+          <h3>TVA, taux normal</h3>
+          <p>Taux actuel t → proposé t + 0,3 point. Bornes : taux minimum de la directive TVA (règles européennes). <button>Voir la règle avant et après</button></p>
+          <p>Recettes : <b class="chiffre">+2,6 Md€</b> en année pleine <span class="etat mecanique">effet mécanique, avant comportements</span></p>
+          <p class="petit">Ménages : perdants ⟨n⟩ millions, gagnants 0 <span class="etat mecanique">effet mécanique, avant comportements</span></p>
+        </div>
+        <div class="refus">Impôt sur les sociétés : la valeur saisie est sous le plancher de l'imposition minimale mondiale (règles européennes). Valeur admissible : à partir de ⟨plancher⟩. Rien n'a été envoyé au moteur. <span class="repere">3</span></div>
+        <p class="secondaire petit">Effets mécaniques seulement : précautions de lecture dans « Pourquoi ce chiffre ? ». <span class="repere">6</span></p>
+        <div class="cout" role="region" aria-label="Bandeau de coût, partiel"><span class="repere">4</span>
+          <span class="terme"><b>Capital politique</b> 0 + rejet prévu : <span class="attente">après la prévision</span></span>
+          <span class="terme"><b>Capacité</b> 0 point (taux et montants de dispositifs existants)</span>
+          <span class="terme"><b>Ordre du jour</b> place réservée au budget, jusqu'en décembre</span>
+          <span class="terme"><b>Solde public</b> +0,2 Md€ en année pleine <span class="etat mecanique">effet mécanique, avant comportements</span></span>
+        </div>
+        <p><span class="etat encours">la prévision partira 1 s après votre dernière modification</span> <button>Prévoir maintenant</button> <button disabled>Déposer</button> <span class="secondaire">Déposer : en octobre, après la publication du 3e trimestre et une nouvelle prévision.</span> <span class="repere">5</span></p>
+      </section>
+    </div>
+  </div>
+</main>
+<div class="notes"><b>Repères</b><ol>
+<li>Les 12 leviers, dans l'ordre de design.md §10.1 ; leviers modifiés marqués ● et en tête de lecture. Condition §11.4 : barème et PFU grisés, mention exacte du §11.4, sans prévision ni bandeau.</li>
+<li>Immédiat (§6.4.1) : règle avant et après, effet mécanique étiqueté. Exemple d'affichage, une hausse de prélèvement et une hausse de dépense : la même étiquette dans tous les sens (R2). Aucune bande, puisque le calcul ne dépend pas du monde.</li>
+<li>Refus structuré : paramètre, contrainte, valeur admissible, dans les unités du joueur. Les bornes viennent de <code>rules/ue/</code>, jamais d'un texte d'interface.</li>
+<li>Bandeau partiel (§6.4.4) : chaque terme s'ouvre sur « Pourquoi ce chiffre ? ».</li>
+<li>« Déposer » inactif et sa raison écrite à côté (pas seulement grisé). Cible : 0,1 s après chaque modification.</li>
+<li>Révision J1-UX4 : le brouillon du budget se compose en septembre (atelier gratuit, §13.7 bis point 2) ; « Déposer » s'ouvre en octobre, avec sa raison écrite ici. Une seule mention de prudence par écran (§11.4), en pied de la zone des chiffres ; l'état de chaque chiffre (étiquette R2) reste au chiffre. Aucune bulle sur cet écran en septembre : T2.3 (effet mécanique) vient en octobre.</li>
+</ol></div>
+</body>
+</html>

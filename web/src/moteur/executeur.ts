@@ -1,26 +1,54 @@
-// Exécuteur des requêtes du Worker : tient l'unique instance de `Partie` et traduit chaque requête du contrat
+// Exécuteur des requêtes du Worker moteur : tient l'unique instance de `Partie` et traduit chaque requête du contrat
 // (`messages.ts`) en appel au module WASM. Aucune logique économique : conversion de types et d'erreurs seulement.
 //
 // Séparé de `worker.ts` pour être testé sans navigateur (module WASM réel chargé par `initSync`, ou module factice).
 
 import { lireMillesime } from "./donnees";
-import { convertirErreur, ErreurMoteur } from "./erreurs";
-import type { Requete, RequeteDe, Reponse, Resultat, TypeRequete } from "./messages";
+import { ErreurMoteur } from "./erreurs";
+import type { Gestionnaires } from "./execution";
+import { analyser, ExecuteurContrat } from "./execution";
+import type { ContratMoteur, Requete } from "./messages";
 import { estRequete } from "./messages";
 import type {
   AgregatNational,
   AgregatTerritoire,
   BancLibm,
+  BancMath,
+  Bornes,
   DonneesBrutes,
+  EcartStatuQuo,
   EntreeJournal,
+  Immediat,
   InfoPartie,
+  Prevision,
+  PrevisionAPreparer,
+  Prix,
+  Revelation,
   SortiesFoyers,
+  VueJoueur,
 } from "./types";
 
-/** Instance de partie exposée par le module généré (`pkg/moteur.d.ts`, ADR 0003 D12). */
+export type { SortieExecuteur } from "./execution";
+
+/** Instance de partie exposée par le module généré (`pkg/moteur.d.ts`, ADR 0003 D12 et A4a point 17). */
 export interface PartieWasm {
   free(): void;
-  appliquer(commandeJson: string): void;
+  appliquer(commandeJson: string): string;
+  prix(commandeJson: string): string;
+  prixImmediat(commandeJson: string): string;
+  bornes(id: string, brouillonJson: string): string;
+  immediat(lotJson: string): string;
+  vueJoueur(): string;
+  contextePrevision(): Uint8Array;
+  empreinteContexte(): string;
+  previsionsAPreparer(): string;
+  previsionEnCache(lotJson: string, horizon: string): string | undefined;
+  integrerPrevision(lotJson: string, horizon: string, octets: Uint8Array, longueurs: Uint32Array): string;
+  prevoir(lotJson: string, horizon: string): string;
+  terminer(): string;
+  estTerminee(): boolean;
+  revelation(): string;
+  ecartReelStatuQuo(): string;
   avancerMois(): string;
   mois(): number;
   graine(): string;
@@ -34,96 +62,70 @@ export interface PartieWasm {
   sortiesFoyers(): string;
 }
 
+/** Surface du module WASM utilisée par le Worker de prévision ; `worker-prevision.ts` la vérifie sur `pkg`. */
+export interface ModulePrevision {
+  prevoirMembre(contexte: Uint8Array, m: number, lotJson: string, horizon: string): Uint8Array;
+  resumeMembre(octets: Uint8Array): string;
+  versionMoteur(): string;
+}
+
 /** Surface du module WASM utilisée par le pont ; `worker.ts` vérifie à la compilation que `pkg` s'y conforme. */
-export interface ModuleMoteur {
+export interface ModuleMoteur extends ModulePrevision {
   Partie: {
     new (menages: Uint8Array, params: Uint8Array, territoires: Uint8Array, graine: string): PartieWasm;
     charger(sauvegarde: Uint8Array, menages: Uint8Array, params: Uint8Array, territoires: Uint8Array): PartieWasm;
     rejouer(sauvegarde: Uint8Array, menages: Uint8Array, params: Uint8Array, territoires: Uint8Array): PartieWasm;
   };
   bancLibm(): string;
+  bancMath(): string;
   graineTexte(valeur: number): string;
   normaliserGraine(texte: string): string;
-  versionMoteur(): string;
 }
 
 /** Chargeur des octets du paquet depuis une URL de base (`donnees.ts` dans le Worker). */
 export type ChargeurDonnees = (base: string) => Promise<DonneesBrutes>;
 
-/** Réponse et tampons à transférer avec elle. */
-export interface SortieExecuteur {
-  readonly reponse: Reponse;
-  readonly transfert: Transferable[];
+/**
+ * Concatène les résultats des membres (déjà dans l'ordre de `m`) et donne leurs longueurs, forme attendue par
+ * `integrerPrevision` côté WASM. Copie d'octets seulement : le moteur les relit et les contrôle.
+ */
+export function concatenerMembres(membres: readonly Uint8Array[]): { octets: Uint8Array; longueurs: Uint32Array } {
+  const longueurs = new Uint32Array(membres.length);
+  let total = 0;
+  membres.forEach((m, i) => {
+    longueurs[i] = m.byteLength;
+    total += m.byteLength;
+  });
+  const octets = new Uint8Array(total);
+  let debut = 0;
+  for (const m of membres) {
+    octets.set(m, debut);
+    debut += m.byteLength;
+  }
+  return { octets, longueurs };
 }
 
-type Gestionnaires = {
-  readonly [K in TypeRequete]: (requete: RequeteDe<K>) => Promise<Resultat<K>> | Resultat<K>;
-};
-
-/** JSON produit par le moteur ; son type (contrat D12) est donné à l'endroit de l'appel. */
-function analyser(json: string): unknown {
-  return JSON.parse(json);
-}
-
-/** Une panique Rust apparaît en JavaScript comme une `WebAssembly.RuntimeError` : l'instance n'est plus sûre. */
-function estPanique(e: unknown): boolean {
-  return typeof WebAssembly !== "undefined" && e instanceof WebAssembly.RuntimeError;
-}
-
-export class ExecuteurMoteur {
+export class ExecuteurMoteur extends ExecuteurContrat<ContratMoteur> {
   private partie: PartieWasm | null = null;
   /** Paquet en mémoire et son millésime (lu et vérifié au chargement). */
   private donnees: { readonly octets: DonneesBrutes; readonly millesime: number } | null = null;
   /** Millésime du paquet avec lequel la partie courante a été créée, chargée ou rejouée. */
   private millesimePartie = 0;
   private baseDonnees: string | null = null;
-  private horsService: string | null = null;
-  private file: Promise<unknown> = Promise.resolve();
 
   constructor(
     private readonly module: ModuleMoteur,
     private readonly chargeur: ChargeurDonnees,
-  ) {}
-
-  /**
-   * Traite un message reçu. Les requêtes sont exécutées une à une dans l'ordre d'arrivée (le chargement des
-   * données est asynchrone : sans file, deux requêtes pourraient s'entrelacer).
-   */
-  traiter(message: unknown): Promise<SortieExecuteur> {
-    const suite = this.file.then(() => this.traiterMaintenant(message));
-    this.file = suite.catch(() => undefined);
-    return suite;
+  ) {
+    super();
   }
 
-  private async traiterMaintenant(message: unknown): Promise<SortieExecuteur> {
-    if (!estRequete(message)) {
-      const id = typeof message === "object" && message !== null ? (message as { id?: unknown }).id : undefined;
-      const erreur = new ErreurMoteur("REQUETE_INVALIDE", "message hors contrat");
-      return this.echec(typeof id === "number" && Number.isInteger(id) ? id : -1, erreur);
-    }
-    if (this.horsService !== null && message.type !== "fermer") {
-      return this.echec(message.id, new ErreurMoteur("MOTEUR_INDISPONIBLE", this.horsService));
-    }
-    try {
-      const gestionnaire = this.gestionnaires[message.type] as (r: Requete) => unknown;
-      const resultat = await gestionnaire(message);
-      // On ne transfère que des tampons possédés en entier (jamais une vue sur la mémoire du WASM).
-      const possede =
-        resultat instanceof Uint8Array && resultat.byteOffset === 0 && resultat.byteLength === resultat.buffer.byteLength;
-      const transfert: Transferable[] = possede ? [resultat.buffer as ArrayBuffer] : [];
-      return { reponse: { id: message.id, ok: true, resultat }, transfert };
-    } catch (e) {
-      if (estPanique(e)) {
-        this.horsService = `le moteur a paniqué et doit être rechargé (${e instanceof Error ? e.message : String(e)})`;
-        this.partie = null;
-        return this.echec(message.id, new ErreurMoteur("MOTEUR_INDISPONIBLE", this.horsService));
-      }
-      return this.echec(message.id, convertirErreur(e));
-    }
+  protected estRequete(message: unknown): message is Requete {
+    return estRequete(message);
   }
 
-  private echec(id: number, erreur: ErreurMoteur): SortieExecuteur {
-    return { reponse: { id, ok: false, erreur: erreur.versSerialisee() }, transfert: [] };
+  protected oublierInstance(): void {
+    this.partie = null;
   }
 
   private exigerPartie(): PartieWasm {
@@ -162,7 +164,7 @@ export class ExecuteurMoteur {
     };
   }
 
-  private readonly gestionnaires: Gestionnaires = {
+  protected readonly gestionnaires: Gestionnaires<ContratMoteur> = {
     initialiser: (r) => {
       this.baseDonnees = r.baseDonnees;
       return { versionMoteur: this.module.versionMoteur() };
@@ -179,15 +181,42 @@ export class ExecuteurMoteur {
       const { octets: d, millesime } = await this.exigerDonnees();
       return this.remplacer(new this.module.Partie(d.menages, d.params, d.territoires, r.graine), millesime);
     },
-    appliquer: (r) => {
-      this.exigerPartie().appliquer(JSON.stringify(r.commande));
-      return null;
+    appliquer: (r) => analyser<Prix>(this.exigerPartie().appliquer(JSON.stringify(r.commande))),
+    prix: (r) => analyser<Prix>(this.exigerPartie().prix(JSON.stringify(r.commande))),
+    prixImmediat: (r) => analyser<Prix>(this.exigerPartie().prixImmediat(JSON.stringify(r.commande))),
+    bornes: (r) => analyser<Bornes>(this.exigerPartie().bornes(r.parametre, JSON.stringify(r.brouillon))),
+    immediat: (r) => analyser<Immediat>(this.exigerPartie().immediat(JSON.stringify(r.lot))),
+    vueJoueur: () => analyser<VueJoueur>(this.exigerPartie().vueJoueur()),
+    contextePrevision: () => {
+      const p = this.exigerPartie();
+      const octets = p.contextePrevision();
+      // M est lu dans la vue publique (simple lecture d'un champ), pour que le groupe sache combien de membres
+      // distribuer sans ouvrir les octets opaques du contexte.
+      const membres = analyser<VueJoueur>(p.vueJoueur()).conseillers.membres;
+      return { octets, empreinte: p.empreinteContexte(), membres };
     },
+    empreinteContexte: () => this.exigerPartie().empreinteContexte(),
+    previsionsAPreparer: () => analyser<PrevisionAPreparer[]>(this.exigerPartie().previsionsAPreparer()),
+    previsionEnCache: (r) => {
+      const json = this.exigerPartie().previsionEnCache(JSON.stringify(r.lot), r.horizon);
+      return json === undefined ? null : analyser<Prevision>(json);
+    },
+    integrerPrevision: (r) => {
+      const { octets, longueurs } = concatenerMembres(r.membres);
+      return analyser<Prevision>(
+        this.exigerPartie().integrerPrevision(JSON.stringify(r.lot), r.horizon, octets, longueurs),
+      );
+    },
+    prevoir: (r) => analyser<Prevision>(this.exigerPartie().prevoir(JSON.stringify(r.lot), r.horizon)),
+    terminer: () => analyser<Prix>(this.exigerPartie().terminer()),
+    estTerminee: () => this.exigerPartie().estTerminee(),
+    revelation: () => analyser<Revelation>(this.exigerPartie().revelation()),
+    ecartReelStatuQuo: () => analyser<EcartStatuQuo>(this.exigerPartie().ecartReelStatuQuo()),
     avancerMois: () => this.exigerPartie().avancerMois(),
     infoPartie: () => this.info(this.exigerPartie()),
     empreinte: () => this.exigerPartie().empreinte(),
-    empreintes: () => analyser(this.exigerPartie().empreintes()) as string[],
-    journal: () => analyser(this.exigerPartie().journal()) as EntreeJournal[],
+    empreintes: () => analyser<string[]>(this.exigerPartie().empreintes()),
+    journal: () => analyser<EntreeJournal[]>(this.exigerPartie().journal()),
     sauver: () => this.exigerPartie().sauver(),
     charger: async (r) => {
       const { octets: d, millesime } = await this.exigerDonnees();
@@ -197,10 +226,11 @@ export class ExecuteurMoteur {
       const { octets: d, millesime } = await this.exigerDonnees();
       return this.remplacer(this.module.Partie.rejouer(r.sauvegarde, d.menages, d.params, d.territoires), millesime);
     },
-    agregatsTerritoires: () => analyser(this.exigerPartie().agregatsTerritoires()) as AgregatTerritoire[],
-    agregatNational: () => analyser(this.exigerPartie().agregatNational()) as AgregatNational,
-    sortiesFoyers: () => analyser(this.exigerPartie().sortiesFoyers()) as SortiesFoyers,
-    bancLibm: () => analyser(this.module.bancLibm()) as BancLibm,
+    agregatsTerritoires: () => analyser<AgregatTerritoire[]>(this.exigerPartie().agregatsTerritoires()),
+    agregatNational: () => analyser<AgregatNational>(this.exigerPartie().agregatNational()),
+    sortiesFoyers: () => analyser<SortiesFoyers>(this.exigerPartie().sortiesFoyers()),
+    bancLibm: () => analyser<BancLibm>(this.module.bancLibm()),
+    bancMath: () => analyser<BancMath>(this.module.bancMath()),
     versionMoteur: () => this.module.versionMoteur(),
     normaliserGraine: (r) => this.module.normaliserGraine(r.texte),
     graineTexte: (r) => this.module.graineTexte(r.valeur),

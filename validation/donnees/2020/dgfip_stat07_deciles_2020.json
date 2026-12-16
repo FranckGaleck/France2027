@@ -1,0 +1,35 @@
+{
+ "format": "france2027.validation.dgfip_stat07_deciles_2020",
+ "version_format": 1,
+ "titre": "Déciles de RFR par part fiscale en 2020 (DGFiP Statistiques n° 7, tableau 2)",
+ "episode": "IR-2020",
+ "usage": "témoins",
+ "provenance": [
+  {
+   "registre": "dgfip-statistiques-07-ir-2020",
+   "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/0_publications/dgfip_statistiques/2022/num07_05/dgfip_statistiques_07_mai2022.xlsx",
+   "sha256": "09fb08439a263794dd139c3fc30c889d10d59f299faf1b72b14ed4e8a4092b67",
+   "octets": 40465,
+   "fichier": "dgfip_statistiques_07_mai2022.xlsx",
+   "onglet": "Tableau 2"
+  }
+ ],
+ "extraction": "Classeur du n° 7, onglet « Tableau 2 », colonne « Valeur du décile en 2020 (en €) », lignes 1 à 9 et « RFR par part moyen » ; colonnes d'évolution retirées. « Un décile correspond ici à 10 % de l'ensemble des foyers fiscaux, classés par niveau de RFR par part fiscale » (note du tableau) ; champ : ensemble des foyers fiscaux déclarant l'IR, non-résidents compris.",
+ "colonnes": {
+  "ligne": "« 1 » à « 9 » (décile) ou « moyenne » (ligne « RFR par part moyen »)",
+  "decile": "1 à 9 ; null pour la moyenne",
+  "rfr_par_part_euros": "euros de RFR par part : valeur du décile (borne haute du dixième), ou moyenne"
+ },
+ "lignes": [
+  {"ligne": "1", "decile": 1, "rfr_par_part_euros": 1575.1},
+  {"ligne": "2", "decile": 2, "rfr_par_part_euros": 6357.7},
+  {"ligne": "3", "decile": 3, "rfr_par_part_euros": 9388.4},
+  {"ligne": "4", "decile": 4, "rfr_par_part_euros": 11770.2},
+  {"ligne": "5", "decile": 5, "rfr_par_part_euros": 14089.4},
+  {"ligne": "6", "decile": 6, "rfr_par_part_euros": 16333.1},
+  {"ligne": "7", "decile": 7, "rfr_par_part_euros": 19075.1},
+  {"ligne": "8", "decile": 8, "rfr_par_part_euros": 22983.1},
+  {"ligne": "9", "decile": 9, "rfr_par_part_euros": 30508.0},
+  {"ligne": "moyenne", "decile": null, "rfr_par_part_euros": 16891.0}
+ ]
+}

@@ -1,0 +1,149 @@
+# E10 — Fermeture ou ouverture d'un site industriel (mois 8 à 12). Priorité 2, hors de la liste de coupe (J1-DJ5).
+# designer-evenements, J1-EV1, 2026-12-14. Cadrage : j1-perimetre-demo.md §11.3, E10 ; design.md §17.4 (marqueurs).
+# Condition d'entrée : la carte « ce qui a bougé » montre l'emploi par territoire.
+# J1-EV2 (2026-12-14) : l'option « investissement public » devient « Préparer une mesure nationale », sans levier
+# présélectionné (revue J1-N8, EV7, correction a).
+# J1-EV3 (2026-12-15), arbitrages J1-DJ5 §13.1 et §13.2 :
+#   - variante b : deux options au même rang, un levier de dépense (investissement_public) et un levier de
+#     prélèvement sur la production (allegements_cotisations_patronales), ordre selon la parité de la graine, aucune
+#     valeur préréglée ; plus « Médiation » (récit) et « Ne rien faire » ;
+#   - repli automatique sur la variante a (« Préparer une mesure nationale », aucun levier sélectionné) si l'un des
+#     deux leviers n'est pas exposé dans le périmètre de la partie (params/jeu/perimetre/leviers.yaml, champ expose) ;
+#     le repli se lit par disponible_si, au chargement de la carte : jamais deux variantes à la fois ;
+#   - priorité 2 et hors de la liste de coupe : c'est le seul événement local des mois 8 à 12 (sans E4) ;
+#   - report : une carte reportée garde le mois de sa publication (systeme.md §6.1, faits datés) et peut donc
+#     tomber en février, mars ou mai, les mois creux de la friction 3 (docs/experience/frictions.md).
+format: france2027.evenement
+version_format: 1
+id: e10
+etiquette: E10
+categorie: evenement
+statut: proposition
+valide_par: null
+chaine: territoires
+intention: >-
+  Ramener la carte au centre, avec un visage local : un chiffre d'emploi qui sort de sa bande dans un territoire
+  devient un site qui ferme, ou qui ouvre. Devant lui, deux réponses concrètes au même rang (un levier de dépense,
+  un levier de prélèvement sur la production), sans valeur préréglée. Les choix sont nationaux, puisque le J1 n'a
+  pas de production régionale : l'écran le dit.
+
+entree:
+  exige: [socle.evenements, carte.emploi_par_territoire]
+
+declencheur:
+  # Même règle que les marqueurs datés de la carte (design §17.4) : le territoire dont l'emploi publié sort le plus
+  # de sa bande, en valeur absolue normalisée, par le haut ou par le bas. Tirage commun ensuite, pour que l'événement
+  # ne tombe pas à chaque publication (avec beaucoup de territoires, une sortie de bande est presque certaine).
+  type: tirage_mensuel
+  condition:
+    tous:
+      - {fait: calendrier.indice, min: jeu.evenements.territoire.premier_indice, max: jeu.evenements.territoire.dernier_indice}
+      - {fait: calendrier.mois_resultats}
+      - {fait: publication.hors_bande, indicateur: emploi_territorial, territoire: le_plus_ecarte, sens: les_deux}
+  probabilite: jeu.evenements.territoire.probabilite
+  cle_tirage: e10
+  occurrences: une_par_partie
+  report: si_condition_tient
+
+contexte:
+  - {nom: sens, type: sens, source: publication.sens, note: "baisse = fermeture ; hausse = ouverture"}
+  - {nom: territoire, type: entite, genre_entite: territoire, source: publication.territoire}
+  - {nom: ecart, type: points, source: publication.ecart}
+
+textes:
+  titre: evenements.e10.titre
+  corps:
+    occasion: evenement.e10.corps
+    variables: [sens]
+  emplacements: [sens, territoire, ecart]
+  simplification_de_jeu: evenements.e10.simplification
+
+options:
+  - id: se_rendre_sur_place
+    texte: evenements.e10.options.se_rendre_sur_place
+    cout: {}
+    effets:
+      - {type: aucun}
+    recit: true
+    note: >-
+      Écart 2 accepté par directeur-jeu (J1-DJ5, §13.1) : un coût en capital sans effet calculable serait un malus
+      écrit (règle 1 du §11.1). La médiation (fermeture) ou la visite (ouverture) est un choix de récit, sans coût.
+  # Variante b (J1-DJ5, §13.1) : les deux options n'existent que si les DEUX leviers sont exposés. Même coût (aucun,
+  # coûts ordinaires au dépôt), même effet (atelier ouvert sur le levier, sans valeur ni sens préréglés), même rang.
+  - id: investissement_public
+    texte: evenements.e10.options.investissement_public
+    cle_ordre: levier_depense
+    disponible_si:
+      tous:
+        - {fait: levier.expose, levier: investissement_public}
+        - {fait: levier.expose, levier: allegements_cotisations_patronales}
+    cout: {}
+    effets:
+      - {type: interface.ouvrir_atelier, levier: investissement_public, prerempli: aucun}
+    recit: false
+    note: >-
+      L'atelier s'ouvre sur le levier sélectionné, sans valeur préréglée, dans les deux sens ; coûts ordinaires au
+      dépôt. Le joueur peut changer de levier ou ne rien déposer.
+  - id: allegements_cotisations
+    texte: evenements.e10.options.allegements_cotisations
+    cle_ordre: levier_prelevement
+    disponible_si:
+      tous:
+        - {fait: levier.expose, levier: investissement_public}
+        - {fait: levier.expose, levier: allegements_cotisations_patronales}
+    cout: {}
+    effets:
+      - {type: interface.ouvrir_atelier, levier: allegements_cotisations_patronales, prerempli: aucun}
+    recit: false
+    note: Même règle que l'option investissement_public, sur l'autre levier.
+  # Variante a, repli automatique : exactement quand la variante b n'est pas disponible.
+  - id: preparer_mesure_nationale
+    texte: evenements.e10.options.preparer_mesure_nationale
+    disponible_si:
+      non:
+        tous:
+          - {fait: levier.expose, levier: investissement_public}
+          - {fait: levier.expose, levier: allegements_cotisations_patronales}
+    cout: {}
+    effets:
+      - {type: interface.ouvrir_atelier, prerempli: aucun}
+    recit: false
+    note: >-
+      Variante a (revue J1-N8, EV7, correction a) : l'atelier s'ouvre sans levier sélectionné ni valeur préréglée.
+      Le jeu ne désigne aucun remède.
+  - id: ne_rien_faire
+    texte: evenements.e10.options.ne_rien_faire
+    cout: {}
+    effets:
+      - {type: aucun}
+    recit: true
+
+# Les deux leviers de la variante b ont le même rang : ordre selon la parité de la graine (cle_ordre). La médiation,
+# la mesure nationale (variante a) et « ne rien faire » suivent, dans l'ordre du fichier.
+ordre_options: parite_graine
+# Politique « statu quo » (ADR 0003-A5, point 7 ; robots et tests, jamais un choix par défaut du joueur) :
+# Aucun outil ouvert.
+statu_quo: ne_rien_faire
+
+symetrie:
+  type: deux_sens_dans_l_evenement
+  justification: >-
+    Le miroir est dans l'événement : fermeture sur une sortie de bande par le bas, ouverture sur une sortie par le
+    haut, même probabilité, même règle de choix du territoire (écart normalisé en valeur absolue, comme la carte),
+    mêmes options. La bande comprend le bruit de tirage régional, pour que les petits territoires ne sortent pas
+    plus souvent sans raison (design §17.4). Variante b : deux doctrines au même rang (un levier de dépense, un
+    levier de prélèvement), aucune désignée, ordre selon la parité de la graine, sans valeur ni sens préréglés ;
+    elles n'existent qu'ensemble (sinon variante a).
+
+emprunt_au_genre: >-
+  Victoria : l'événement local qui donne chair à une statistique.
+
+lecture_publique:
+  - emploi publié par territoire et sa bande (carte « ce qui a bougé »)
+  - exposition des deux leviers dans le périmètre de la partie (statique, lue à la création)
+  - tirage indexé e10 du flux evenements
+
+limites:
+  - >-
+    Les options sont nationales : aucune n'a d'effet local, faute de production régionale au J1. « Simplification
+    de jeu », écrite à l'écran (clé evenements.e10.simplification).

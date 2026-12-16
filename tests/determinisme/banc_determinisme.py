@@ -110,12 +110,15 @@ def jouer_banc(moteur, banc: dict[str, Any]) -> tuple[dict[str, Any], dict[str, 
         "rejouer_intermediaire": apres(moteur.Partie.rejouer, sauvegarde_inter, mois_inter),
     }
 
-    version_2 = sauvegarde_fin[:8] + (2).to_bytes(2, "little") + sauvegarde_fin[10:]
+    # Version de format inconnue : la suivante de la version courante (`VERSION_FORMAT + 1`), lue dans l'en-tête de la
+    # sauvegarde qui vient d'être écrite, comme le font les hôtes Rust et web du banc.
+    version_suivante = int.from_bytes(sauvegarde_fin[8:10], "little") + 1
+    version_inconnue = sauvegarde_fin[:8] + version_suivante.to_bytes(2, "little") + sauvegarde_fin[10:]
     refus = {
         "graine_invalide": _issue(moteur, lambda: moteur.Partie(*donnees, "0000-000U")),
         "paquet_different_charger": _issue(moteur, lambda: moteur.Partie.charger(sauvegarde_fin, *autres)),
         "paquet_different_rejouer": _issue(moteur, lambda: moteur.Partie.rejouer(sauvegarde_fin, *autres)),
-        "version_incompatible": _issue(moteur, lambda: moteur.Partie.charger(version_2, *donnees)),
+        "version_incompatible": _issue(moteur, lambda: moteur.Partie.charger(version_inconnue, *donnees)),
         "magique_alteree": _issue(moteur, lambda: moteur.Partie.charger(b"X" + sauvegarde_fin[1:], *donnees)),
         "sauvegarde_tronquee": _issue(
             moteur, lambda: moteur.Partie.charger(sauvegarde_fin[: len(sauvegarde_fin) // 2], *donnees)

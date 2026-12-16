@@ -1,0 +1,631 @@
+langue:
+  nom: English
+jeu:
+  nom: null
+accueil_mobile:
+  promesse: null
+  exemples:
+    legende: null
+    marque: null
+    emplacement: null
+    premiere: null
+    seconde: null
+  envoyer: null
+  envoyer_aide: null
+  partage_texte: null
+  copier: null
+  copier_aide: null
+  copie_faite: null
+  copie_impossible: null
+  essayer: null
+  essayer_aide: null
+  prerequis: null
+  mentions: null
+defi_recu:
+  titre: null
+  intro: null
+  code: null
+  attente: null
+  envoyer: null
+  envoyer_aide: null
+  essayer: null
+  illisible: null
+levier:
+  biais:
+    benefices_fixes: null
+    emissions_fixes: null
+    sommet_ir: null
+  biais_pourquoi:
+    benefices_fixes: null
+    emissions_fixes: null
+    sommet_ir: null
+format:
+  euros: null
+  millions_euros: null
+  milliards_euros: null
+  pourcent: null
+  points: null
+  foyers: null
+  millions_foyers: null
+calendrier:
+  mois:
+    m1: null
+    m2: null
+    m3: null
+    m4: null
+    m5: null
+    m6: null
+    m7: null
+    m8: null
+    m9: null
+    m10: null
+    m11: null
+    m12: null
+  date: null
+  trimestre: null
+  indice: null
+chiffre:
+  etat:
+    publie: null
+    publie_revise: null
+    scenario: null
+    prevu: null
+    en_cours: null
+    perime: null
+    mecanique: null
+    modele: null
+    regle: null
+  mecanique_aide: null
+  bande: null
+  bande_zero: null
+  position:
+    dans: null
+    au_dessus: null
+    au_dessous: null
+  periode: null
+titre_ecran:
+  promesse: null
+  nouvelle: null
+  reprendre: null
+  reprendre_detail: null
+  type_auto: null
+  type_manuelle: null
+  chargement: null
+  erreur: null
+  erreur_paquet: null
+  memoire: null
+lancement:
+  famille:
+    titre: null
+    resume: null
+    sigle: null
+    attente: null
+    continuer: null
+    manque: null
+  cap:
+    titre: null
+    resume: null
+    attente: null
+    options: null
+    graine: null
+    graine_aide: null
+    guide: null
+    commencer: null
+    graine_invalide: null
+    retour: null
+barre:
+  region: null
+  mois: null
+  capital: null
+  capacite: null
+  places: null
+  capacite_valeur: null
+  places_valeur: null
+  mois_suivant: null
+  prochain: null
+  calcul: null
+  menu: null
+  pourquoi: null
+  fin_de_mois: null
+  cap_attente: null
+  cap_aide: null
+  prochain_attente: null
+nav:
+  region: null
+  tableau: null
+  atelier: null
+  carte: null
+menu:
+  titre: null
+  pause: null
+  sauvegarder_quitter: null
+  terminer: null
+  guide_on: null
+  guide_off: null
+  fermer: null
+  pause_titre: null
+  pause_texte: null
+  reprendre: null
+  sauvegarde_faite: null
+  sauvegarde_echec: null
+  persistance: null
+  terminer_refus: null
+pause_auto:
+  region: null
+  publication: null
+  publication_attente: null
+  etude_rendue: null
+  session_extraordinaire: null
+  voir: null
+  continuer: null
+tableau:
+  titre: null
+  resume: null
+  resume_publications: null
+  resume_sans_publication: null
+  resume_brouillons: null
+  resume_sans_brouillon: null
+  enjeu:
+    titre: null
+    brouillon: null
+    texte_depose: null
+    etude: null
+    vide: null
+    ouvrir: null
+  bilan:
+    titre: null
+    aide: null
+    variation: null
+    variation_attente: null
+  indicateurs:
+    titre: null
+    aide: null
+  modele:
+    titre: null
+  attente: null
+  attente_modele: null
+  pourquoi: null
+indicateur:
+  pib:
+    croissance_trimestrielle: null
+    croissance_annuelle: null
+  chomage:
+    taux: null
+  prix:
+    inflation: null
+  apu:
+    solde_part_pib: null
+    dette_part_pib: null
+  taux:
+    prime_de_risque: null
+  recettes_ir: null
+  revenu_median: null
+  inconnu: null
+ressource:
+  capital_politique: null
+  capacite_administrative: null
+  places_ordre_du_jour: null
+atelier:
+  titre: null
+  resume: null
+  textes: null
+  texte:
+    juillet: null
+    budget: null
+  rien: null
+  rien_fait: null
+  attente_textes: null
+  leviers: null
+  leviers_provisoires: null
+  etiquette_levier:
+    valide: null
+    calibre_non_valide: null
+    effet_mecanique: null
+    simplification_de_jeu: null
+  levier:
+    bareme_ir: null
+  valeur_actuelle: null
+  proposee: null
+  baisse: null
+  hausse: null
+  annuler: null
+  bornes: null
+  bornes_min: null
+  avant_apres: null
+  effet:
+    titre: null
+    recettes: null
+    gagnants: null
+    perdants: null
+    vide: null
+  refus:
+    titre: null
+    hors_borne: null
+    ressource: null
+    generique: null
+  bandeau:
+    seuil_mobilisation: null
+    recul_mesure: null
+    titre: null
+    capital: null
+    capital_partiel: null
+    capital_complet: null
+    capital_attente: null
+    capacite: null
+    capacite_valeur: null
+    places: null
+    places_valeur: null
+    solde: null
+    prix_attente: null
+    complet_sans_ensemble: null
+  prevision:
+    titre: null
+    en_cours: null
+    attente: null
+    maintenant: null
+    faite: null
+    degeneree: null
+    sans_ensemble: null
+    perimee: null
+    mois_precedent: null
+    voir_precedente: null
+    erreur: null
+    serie: null
+    tirages: null
+  preparer: null
+  preparer_pour: null
+  mention_fenetre: null
+  prepare: null
+  deposer: null
+  raison:
+    vide: null
+    refus: null
+    attente_prix: null
+    prix_refuse: null
+    attente_prevision: null
+    avance: null
+    fenetre: null
+    hypothese: null
+    en_cours: null
+  depose: null
+  rien_choisi: null
+pourquoi:
+  titre: null
+  fermer: null
+  niveau1: null
+  detail: null
+  niveau2: null
+  fiche: null
+  etat: null
+  attente: null
+  publication:
+    definition: null
+    provenance: null
+    attente: null
+  bilan: null
+  recettes_ir:
+    definition: null
+    provenance: null
+  revenu_median:
+    definition: null
+    provenance: null
+  modele_attente: null
+  capital_politique:
+    definition: null
+    provenance: null
+    attente: null
+  capacite_administrative:
+    definition: null
+    provenance: null
+    attente: null
+  places_ordre_du_jour:
+    definition: null
+    provenance: null
+    attente: null
+  effet_mecanique:
+    definition: null
+    provenance: null
+    attente: null
+  prix:
+    definition: null
+    provenance: null
+    attente: null
+bulle:
+  compris: null
+  bandeau: null
+  publication: null
+  tableau: null
+  brouillon: null
+  session: null
+fin:
+  titre: null
+  resume: null
+  ecart: null
+  ecart_attente: null
+  nouvelle: null
+erreur:
+  moteur: null
+  fermer: null
+objectif:
+  cap: null
+  titre_lancement: null
+  etat:
+    en_cours: null
+    atteint_a_ce_jour: null
+    atteint_repasse: null
+    gain_acquis: null
+    changement: null
+  seuil:
+    hausse_positif: null
+    hausse_negatif: null
+    baisse_positif: null
+    baisse_negatif: null
+  panneau:
+    seuil: null
+    reference: null
+    derniere: null
+    aucune_publication: null
+    variation: null
+    projection: null
+    mesure: null
+    demo_fin: null
+  annee:
+    titre: null
+    legende: null
+    ligne: null
+  rendez_vous:
+    ligne: null
+    depot_budget: null
+    vote_budget: null
+    publication: null
+    jugement_hypothese: null
+    bilan: null
+  en_jeu:
+    titre: null
+    vide: null
+    hypothese: null
+    engagement: null
+    affaire: null
+    amendement: null
+    etude: null
+    noeud: null
+    reforme: null
+    k1: null
+  lancement:
+    gain: null
+    statu_quo: null
+    demo: null
+publication:
+  position:
+    dans: null
+    au_dessus: null
+    au_dessous: null
+  position_courte:
+    dans: null
+    au_dessus: null
+    au_dessous: null
+moment:
+  hemicycle:
+    titre:
+      texte_ordinaire: null
+      texte_budgetaire: null
+      censure: null
+    issue:
+      adopte: null
+      rejete: null
+      censure_adoptee: null
+      censure_rejetee: null
+    ecart:
+      texte: null
+      censure_adoptee: null
+      censure_rejetee: null
+  mention:
+    hemicycle: null
+    carte: null
+    une: null
+  une:
+    edition: null
+    breves: null
+    fait: null
+juin:
+  ministre: null
+  dossier: null
+  ministre_attente: null
+  voir_textes: null
+paire:
+  titre: null
+  resume: null
+  sous_titre: null
+  sens:
+    baisse: null
+    hausse: null
+  attente: null
+  rien: null
+  test: null
+juillet:
+  titre: null
+  sans_brouillon: null
+  deposer: null
+  modifier: null
+  autre: null
+  rien: null
+  rien_fait: null
+  e1: null
+hypothese:
+  titre: null
+  resume: null
+  basse: null
+  centrale: null
+  haute: null
+  attente: null
+date:
+  trimestre:
+    t1: null
+    t2: null
+    t3: null
+    t4: null
+  trimestre_court:
+    t1: null
+    t2: null
+    t3: null
+    t4: null
+variable_publiee:
+  pib:
+    croissance_trimestrielle: null
+    croissance_annuelle: null
+  chomage:
+    taux: null
+  prix:
+    inflation: null
+  apu:
+    solde_part_pib: null
+    dette_part_pib: null
+  taux:
+    prime_de_risque: null
+revelation:
+  titre: null
+  titre_court: null
+  region_rejeu: null
+  rejouer_ce_monde: null
+  autre_monde: null
+  passer: null
+  passer_court: null
+  aide_plus: null
+  aide_moins: null
+  continuer: null
+  vers_fin: null
+  montrer: null
+  temps1:
+    titre: null
+    ecart: null
+    points: null
+    sans_points: null
+    attente: null
+    valeur: null
+    conseillers: null
+    conseillers_mediane: null
+    quart: null
+    suivant: null
+    methode: null
+    avis: null
+    legende:
+      avis: null
+      mediane: null
+      fourchette: null
+      valeur: null
+  temps2:
+    titre: null
+    colonne_prevision: null
+    colonne_prevu: null
+    colonne_publie: null
+    colonne_position: null
+    prevision: null
+    prevision_datee: null
+    prevu: null
+    lien: null
+    autres: null
+    autres_aide: null
+  graine: null
+  limite_lien: null
+  limite: null
+fin_demo:
+  titre_mois_12: null
+  titre_defaite: null
+  resume_mois_12: null
+  resume_defaite: null
+  rejouer_ce_monde: null
+  rejouer_ce_monde_detail: null
+  autre_monde: null
+  autre_monde_detail: null
+  voir_carte: null
+  relire_bilan: null
+  code_libelle: null
+  code_detail: null
+  code_copier: null
+  code_copie: null
+  sauvegarde_titre: null
+  sauvegarde_bouton: null
+  steam_titre: null
+  steam_texte: null
+  steam_bouton: null
+  steam_note: null
+  mentions: null
+  methode: null
+  copie_impossible: null
+  carte:
+    titre: null
+    format: null
+    carre: null
+    vertical: null
+    preparation: null
+    echec: null
+    telecharger: null
+    copier_image: null
+    partager: null
+    copier_texte: null
+    copier_description: null
+    telecharge: null
+    image_copiee: null
+    texte_copie: null
+    description_copiee: null
+    rien_envoye: null
+    lien_titre: null
+    lien_intro: null
+    lien_joindre: null
+    lien_contenu: null
+    lien_contenu_code: null
+    lien_copier: null
+    lien_copie: null
+    texte_a_coller: null
+    texte_a_coller_code: null
+  image:
+    contexte_mois_12: null
+    contexte_defaite: null
+    tete_bilan: null
+    non_publie: null
+    variation: null
+    rejouer: null
+    rejouer_code: null
+    mention: null
+    aucun_autre: null
+    avant_budget: null
+  indicateur:
+    croissance: null
+    croissance_unite: null
+    chomage: null
+    inflation: null
+    dette: null
+    dette_unite: null
+    pourcent: null
+  alt:
+    debut: null
+    debut_defaite: null
+    accroche: null
+    bilan: null
+    indicateur: null
+    indicateur_non_publie: null
+    plus: null
+    moins: null
+    sans_variation: null
+    evenements: null
+    evenement: null
+    code: null
+    mention: null
+    libelle_croissance: null
+    libelle_chomage: null
+    libelle_inflation: null
+    libelle_dette: null
+    unite_dette: null
+guide:
+  region: null
+  compris: null
+  plus_tard: null
+spectacle:
+  passer: null
+  passer_les_deux: null
+  continuer: null
+  revoir: null
+  revoir_aide: null
+  une:
+    titre: null
+    resume: null

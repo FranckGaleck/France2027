@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-label="Une, contenus les plus longs">
+<rect width="1920" height="1080" fill="#ffffff"/>
+<rect width="1920" height="1080" fill="#f6f7f9"/>
+<rect x="0" y="20" width="1920" height="140" fill="#dde1e5"/>
+<rect x="0" y="200" width="1920" height="140" fill="#dde1e5"/>
+<rect x="0" y="380" width="1920" height="140" fill="#dde1e5"/>
+<rect x="0" y="560" width="1920" height="140" fill="#dde1e5"/>
+<rect x="0" y="740" width="1920" height="140" fill="#dde1e5"/>
+<rect x="0" y="920" width="1920" height="140" fill="#dde1e5"/>
+<rect width="1920" height="1080" fill="#14181d" opacity="0.55"/>
+<g transform="translate(960 540) rotate(0.0) scale(1.000) translate(-960 -540)">
+<rect x="168" y="50" width="1600" height="1000" fill="#dde1e5"/>
+<rect x="160" y="40" width="1600" height="1000" fill="#ffffff" stroke="#5b6673" stroke-width="2"/>
+<text x="960" y="142.2" font-family="Georgia, 'DejaVu Serif', 'Times New Roman', serif" font-size="84" font-weight="700" fill="#14181d" text-anchor="middle">LE COURRIER DES COULOIRS</text>
+<text x="960" y="195.2" font-family="Georgia, 'DejaVu Serif', 'Times New Roman', serif" font-size="28" font-weight="400" font-style="italic" fill="#444d57" text-anchor="middle">Tout ce qu'on se dit dans les couloirs, en pire.</text>
+<line x1="216" y1="214.16" x2="1704" y2="214.16" stroke="#14181d" stroke-width="4"/><line x1="216" y1="222.16" x2="1704" y2="222.16" stroke="#14181d" stroke-width="1.5"/>
+<text x="216" y="252.5" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="26" font-weight="400" fill="#14181d" text-anchor="start">Septembre 2027</text>
+<text x="1704" y="252.5" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="26" font-weight="400" fill="#444d57" text-anchor="end">Édition fictive</text>
+<line x1="216" y1="270.15999999999997" x2="1704" y2="270.15999999999997" stroke="#14181d" stroke-width="1.5"/>
+<text x="216" y="369.8" font-family="Georgia, 'DejaVu Serif', 'Times New Roman', serif" font-size="88" font-weight="700" fill="#14181d" text-anchor="start">Démission aux Comptes</text>
+<text x="216" y="463.1" font-family="Georgia, 'DejaVu Serif', 'Times New Roman', serif" font-size="88" font-weight="700" fill="#14181d" text-anchor="start">publics : la ministre</text>
+<text x="216" y="556.4" font-family="Georgia, 'DejaVu Serif', 'Times New Roman', serif" font-size="88" font-weight="700" fill="#14181d" text-anchor="start">claque la porte</text>
+<text x="216" y="625.2" font-family="Georgia, 'DejaVu Serif', 'Times New Roman', serif" font-size="34" font-weight="400" font-style="italic" fill="#14181d" text-anchor="start">Après trois mois de tensions avec ses</text>
+<text x="216" y="668.8" font-family="Georgia, 'DejaVu Serif', 'Times New Roman', serif" font-size="34" font-weight="400" font-style="italic" fill="#14181d" text-anchor="start">collègues, la ministre quitte le</text>
+<text x="216" y="712.3" font-family="Georgia, 'DejaVu Serif', 'Times New Roman', serif" font-size="34" font-weight="400" font-style="italic" fill="#14181d" text-anchor="start">gouvernement. Son successeur hérite</text>
+<text x="216" y="755.8" font-family="Georgia, 'DejaVu Serif', 'Times New Roman', serif" font-size="34" font-weight="400" font-style="italic" fill="#14181d" text-anchor="start">d'un budget à boucler et d'une majorité</text>
+<text x="216" y="799.3" font-family="Georgia, 'DejaVu Serif', 'Times New Roman', serif" font-size="34" font-weight="400" font-style="italic" fill="#14181d" text-anchor="start">introuvable.</text>
+<line x1="988.5600000000001" y1="596" x2="988.5600000000001" y2="896" stroke="#dde1e5" stroke-width="2"/>
+<rect x="1018.5600000000001" y="596" width="685.4399999999999" height="135.84" fill="#ece8f1"/><rect x="1018.5600000000001" y="596" width="8" height="135.84" fill="#4c276e"/>
+<text x="1042.56" y="632.6" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="24" font-weight="700" fill="#444d57" text-anchor="start">Le fait</text>
+<text x="1042.56" y="667.8" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="32" font-weight="700" fill="#14181d" text-anchor="start">Septembre · Démission de la</text>
+<text x="1042.56" y="705.6" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="32" font-weight="700" fill="#14181d" text-anchor="start">ministre des Comptes publics</text>
+<text x="1018.5600000000001" y="772.5" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="24" font-weight="700" fill="#444d57" text-anchor="start">Plus tôt dans l'année</text>
+<text x="1018.5600000000001" y="804.5" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="26" font-weight="400" fill="#14181d" text-anchor="start">Septembre · Tension sur la dette</text>
+<text x="1018.5600000000001" y="837.2" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="26" font-weight="400" fill="#14181d" text-anchor="start">Septembre · Texte de juillet adopté</text>
+<text x="216" y="990.4" font-family="system-ui, 'DejaVu Sans', 'Segoe UI', Roboto, Arial, sans-serif" font-size="26" font-weight="400" fill="#444d57" text-anchor="start">Journal fictif · ⟨Nom du jeu⟩, jeu de simulation</text>
+</g>
+</svg>

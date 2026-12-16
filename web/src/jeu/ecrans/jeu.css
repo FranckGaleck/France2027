@@ -1,0 +1,598 @@
+/* Écrans de jeu de la boucle v0 (J1-B4b). Couleurs et polices : jetons du thème passés en propriétés CSS
+   (theme.ts). Mise en page en flux, grilles et flex avec retour à la ligne : aucun bloc ne se superpose à un autre
+   (R-C9), y compris le panneau « Pourquoi ce chiffre ? », qui a sa colonne. Les états d'un chiffre se lisent par
+   l'icône et le libellé, jamais par la seule couleur. Animations : dev-ux. */
+
+.jeu-racine {
+  box-sizing: border-box;
+  min-height: 100vh;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--famille);
+  line-height: 1.4;
+}
+
+.jeu-racine *,
+.jeu-racine *::before,
+.jeu-racine *::after {
+  box-sizing: border-box;
+}
+
+.jeu-racine button {
+  font: inherit;
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--texte);
+  cursor: pointer;
+}
+
+.jeu-racine button:hover:not(:disabled) {
+  background: var(--survol);
+}
+
+.jeu-racine button:disabled {
+  color: var(--desactive);
+  border-color: var(--desactive);
+  cursor: not-allowed;
+}
+
+.jeu-racine button.principal:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--sur-accent);
+}
+
+.jeu-racine :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.jeu-racine button[aria-checked="true"],
+.jeu-racine button[aria-current="page"],
+.jeu-racine button[aria-pressed="true"] {
+  border-width: 2px;
+  border-color: var(--accent);
+  font-weight: 600;
+  background: var(--selection);
+}
+
+.secondaire {
+  color: var(--texte-2);
+  font-size: 0.9rem;
+}
+
+.attente,
+.emplacement {
+  color: var(--texte-2);
+  font-style: italic;
+  border-left: 3px dashed var(--bordure);
+  padding-left: 8px;
+  margin: 4px 0;
+}
+
+.alerte,
+.refus {
+  color: var(--attention);
+  background: var(--attention-fond);
+  padding: 8px;
+  border-radius: 4px;
+}
+
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Écran titre et fin */
+.jeu-titre {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.jeu-titre .promesse {
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.actions-titre,
+.actions,
+.actions-atelier {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.actions-titre button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Lancement */
+.lancement {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.familles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.jeu-racine .famille {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px;
+  text-align: left;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.options label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.raison {
+  color: var(--texte-2);
+  font-size: 0.9rem;
+}
+
+/* Barre permanente */
+.barre {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  padding: 8px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--bordure-legere);
+}
+
+.barre .date b::first-letter {
+  text-transform: uppercase;
+}
+
+.barre .date {
+  display: flex;
+  flex-direction: column;
+  min-width: 140px;
+}
+
+.barre .ressource {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: center;
+}
+
+.barre .avancer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.barre .etat-avance {
+  flex-basis: 100%;
+  margin: 0;
+  min-height: 1.4em;
+  font-size: 0.9rem;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--bordure-legere);
+}
+
+.message {
+  margin: 0;
+  padding: 4px 16px;
+  font-size: 0.9rem;
+  color: var(--texte-2);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 16px;
+}
+
+/* Page : contenu et colonne « Pourquoi » */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 0 16px 24px;
+}
+
+.page.avec-pourquoi {
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .page.avec-pourquoi {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.contenu {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.zone,
+.pourquoi,
+.pause,
+.pause-auto {
+  background: var(--surface);
+  border: 1px solid var(--bordure-legere);
+  border-radius: 6px;
+  padding: 12px 16px;
+}
+
+.zone h2,
+.pourquoi h2,
+.pourquoi h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.pause-auto {
+  border: 2px solid var(--accent);
+}
+
+.resume {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.tableau,
+.atelier {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.grille3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.grille4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.tuile,
+.annee-chiffre {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--bordure-legere);
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+
+.tuile[data-hors-bande="true"] {
+  outline: 2px solid var(--accent);
+}
+
+.tuile .nom,
+.annee-chiffre .nom {
+  font-weight: 600;
+}
+
+.tuile .pied {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Chiffre et état */
+.chiffre {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: baseline;
+}
+
+.chiffre .valeur {
+  font-family: var(--famille-chiffres);
+  font-variant-numeric: tabular-nums;
+}
+
+.chiffre .etat,
+.chiffre .periode {
+  font-size: 0.85rem;
+  color: var(--texte-2);
+}
+
+.etiquette-mecanique {
+  border: 1px dashed var(--bordure);
+  border-radius: 10px;
+  padding: 0 6px;
+}
+
+.etiquette-levier {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--texte-2);
+  border: 1px solid var(--bordure-legere);
+  border-radius: 10px;
+  padding: 0 6px;
+}
+
+.perime {
+  font-style: italic;
+  color: var(--texte-2);
+}
+
+/* Atelier */
+.textes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.atelier-corps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .atelier-corps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.atelier-effets {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.levier {
+  border: 1px solid var(--bordure-legere);
+  border-radius: 4px;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  min-width: 0;
+}
+
+.levier legend {
+  font-weight: 600;
+}
+
+.biais {
+  font-size: 0.9rem;
+  color: var(--texte-2);
+}
+
+.parametre {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--bordure-legere);
+}
+
+.parametre.modifie label::before {
+  content: "\25cf  ";
+}
+
+.saisie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.saisie input {
+  width: 9rem;
+  font: inherit;
+  font-family: var(--famille-chiffres);
+  padding: 4px;
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+}
+
+.jeu-racine button.lien {
+  border: none;
+  text-decoration: underline;
+  background: none;
+}
+
+dl.effets,
+.bandeau dl {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+
+dl.effets div,
+.bandeau dl div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+}
+
+dl dt {
+  font-weight: 600;
+}
+
+dl dd {
+  margin: 0;
+}
+
+.bandeau {
+  border: 2px solid var(--bordure);
+}
+
+.points-tirages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
+  padding: 0;
+  margin: 4px 0;
+}
+
+.points-tirages li {
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--bordure);
+  border-radius: 50%;
+}
+
+.points-tirages li.recu {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.serie table {
+  border-collapse: collapse;
+}
+
+.serie th,
+.serie td {
+  text-align: left;
+  padding: 2px 8px 2px 0;
+  font-weight: 400;
+}
+
+/* « Pourquoi ce chiffre ? » */
+.pourquoi {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pourquoi-tete {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+}
+
+.pourquoi-nom {
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Bulle de première rencontre : dans le flux, jamais par-dessus un autre bloc. */
+.bulle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  border: 2px dashed var(--accent);
+  border-radius: 6px;
+  padding: 8px 12px;
+  background: var(--surface);
+}
+
+.bulle p {
+  margin: 0;
+  flex: 1 1 240px;
+}
+
+.succes {
+  border-left: 3px solid var(--accent);
+  padding-left: 8px;
+}
+
+/* Parcours B : pastille « Cap », paire de juillet, session extraordinaire, ministre. */
+.barre .cap {
+  display: flex;
+  flex-direction: column;
+  max-width: 220px;
+  padding: 4px 8px;
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+}
+
+.barre .cap .emplacement {
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.grille2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.carte-texte {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--bordure-legere);
+  border-radius: 4px;
+}
+
+.carte-texte h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.session {
+  border: 2px solid var(--accent);
+}
+
+.session,
+.ministre {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

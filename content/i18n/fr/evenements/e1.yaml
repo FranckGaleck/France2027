@@ -1,0 +1,7 @@
+# Textes fr de la carte e1 (ADR 0008, point 6 ; clés evenements.e1.*).
+# Auteur : narrative-designer (version du prompt 2), tâche J1-N10, 2026-12-15. Statut : proposition, à relire par neutralite (par lot).
+titre: "Rapport de la Cour des comptes"
+options:
+  etude: "Commander une étude sur les finances publiques"
+  brouillon: "Ouvrir le brouillon du texte budgétaire"
+  prendre_acte: "Prendre acte du rapport et poursuivre l'année"

@@ -1,0 +1,143 @@
+# Voix G6 — deux voix partisanes à l'entrée en vigueur d'une mesure : sans choix, sans effet.
+# designer-evenements (version du prompt 1), tâche J1-EV3, 2026-12-15. Statut : proposition (relecture neutralite,
+# revue hebdomadaire ; textes par narrative-designer, tâche J1-N11 ; forme à l'écran par ux-designer, J1-UX4, « fil des
+# voix » de « Ce qui a changé » ; contrat par architecte).
+# Cadrage : docs/spec/design-annexes/j1-perimetre-demo.md §13.2, point 5 (décision J1-DJ5) et §13.4 (registres) ;
+# règle G6 de docs/experience/retours-par-decision.md. Spécification : docs/evenements/systeme.md, §17.
+#
+# CE N'EST PAS UNE CARTE. Aucune pause, aucun choix, aucun effet, aucune place dans le plafond d'un événement à choix
+# par mois. Le fichier n'entre pas dans evenements.json ni dans l'empreinte du paquet : la règle ne change aucun
+# état, elle choisit seulement qui parle. Elle est servie avec les fragments (ADR 0008, point 3.2 : hors empreinte),
+# par occasions_texte, qui ne lit que la vue publique. Aucune valeur numérique ici.
+format: france2027.voix
+version_format: 1
+id: g6_entree_en_vigueur
+regle: G6
+statut: proposition
+valide_par: null
+intention: >-
+  La rue et l'hémicycle ont une voix, sans que le jeu prenne parti : quand une mesure entre en vigueur, une voix s'en
+  félicite et une voix grince, choisies par la même règle pour toutes les mesures, dans les deux sens. Elles disent
+  pourquoi elles approuvent ou grincent (Democracy 4), avec humour et mauvaise foi permis, entre guillemets et
+  attribuées (registre partisan, J1-DJ5 §13.4), et ne portent aucun nombre.
+
+declencheur:
+  # Fait public daté du moteur, type 10 de VueJoueur.faits, à ajouter en fin de la liste fermée d'ADR 0003-A5,
+  # point 8 (besoin B18, docs/evenements/systeme.md §13). Un fait par mesure qui entre en vigueur ce mois : texte
+  # (budgétaire, ordinaire, rectificatif, de juillet), décret signé, retrait. C'est un fait « signé » au sens de G6 :
+  # il porte un mouvement de leviers, dont le sens n'est jamais lu comme condition.
+  fait_public: mesure.entree_en_vigueur
+  une_paire_par: mesure
+  plafond: hors_plafond_des_cartes
+  pause: aucune
+  effets: aucun
+
+# Qui peut parler. Le premier cas dont la condition est vraie s'applique.
+cas:
+  - id: decret_negocie
+    # Décret dont les parties de la négociation et leurs demandes sont déclarées et sourcées avec le décret
+    # (content/decrets/ ; pour D1, organisations de salariés et d'employeurs ; D2 seulement quand politologue aura
+    # sourcé ses parties, revue J1-N8, EV6). Mêmes parties qu'E9.
+    si: {nature: decret, parties_declarees: true}
+    candidats: parties_du_decret
+    position_des_candidats: demande_declaree
+    genre_entite: institution
+  - id: mesure
+    # Tout le reste : textes de loi, retraits, décrets sans parties déclarées. Candidats : tous les groupes de
+    # l'Assemblée, groupe du joueur compris, bloc divers compris s'il a une position (POL-003, phase C). Aucune
+    # exclusion, aucune table « mesure → camp ».
+    si: {}
+    candidats: groupes_parlementaires
+    position_des_candidats: position_pol003
+    genre_entite: parti
+
+# Comment le moteur choisit la paire. Une seule règle, sans paramètre, la même pour tous les cas et les deux sens.
+selection:
+  # Pour chaque candidat c, sur les seuls leviers de la mesure : delta(c) = d(c, après) − d(c, avant), où d est la
+  # distance de POL-003 entre la position du candidat et les valeurs des leviers (celle du ralliement), et, pour un
+  # décret négocié, l'écart entre la demande déclarée et la valeur retenue. delta < 0 : la mesure rapproche le
+  # candidat de sa position ; delta > 0 : elle l'en éloigne.
+  regle: variation_de_distance
+  voix_pour: delta_minimal        # celle qui s'en félicite
+  voix_contre: delta_maximal      # celle qui grince
+  # Égalité : tirage indexé uniforme parmi les candidats à égalité, triés par id ASCII (même règle qu'E6, revue J1-N8,
+  # EV8 : jamais l'id seul). Tirage du flux des textes d'ADR 0008 (point 3.2), hors des quatre flux de l'état : clé
+  # (textes, mois, « voix.entree_en_vigueur/<objet> », rang), rang 0 pour la voix_pour, 1 pour la voix_contre. Un
+  # même candidat ne tient jamais les deux voix ; avec un seul candidat, aucune paire.
+  egalite: tirage_flux_textes
+  # contraste = net si delta_minimal < 0 < delta_maximal (la mesure rapproche l'un et éloigne l'autre) ; faible sinon
+  # (par exemple un mouvement au-delà de toutes les positions) : les deux voix parlent alors en registre réservé.
+  contraste: [net, faible]
+
+# Ce que les voix lisent : ce qui est déjà affiché, rien d'autre (J1-DJ5 §13.2, point 5).
+contexte:
+  - {nom: cas, type: variable, valeurs: [decret_negocie, mesure], source: voix.cas}
+  - {nom: contraste, type: variable, valeurs: [net, faible], source: voix.contraste}
+  - {nom: voix_pour, type: entite, genre_entite: parti, source: voix.pour, note: "genre institution dans le cas decret_negocie ; le fragment le sait par la variable cas"}
+  - {nom: voix_contre, type: entite, genre_entite: parti, source: voix.contre, note: "idem"}
+  - {nom: leviers, type: entites, genre_entite: levier, source: mesure.leviers}
+  - {nom: nature, type: variable, valeurs: [texte_budgetaire, texte_ordinaire, texte_rectificatif, retrait, decret], source: mesure.nature}
+  # Effet mécanique sur le solde, tel que le bandeau du dépôt (ou la carte du décret) l'a affiché, gardé avec la
+  # mesure (besoin B19) : son sens seulement, jamais son montant.
+  - {nom: sens_solde, type: variable, valeurs: [ameliore, degrade, inchange], source: mesure.effet_mecanique_solde_sens}
+  # Effet mécanique par segment, tel qu'affiché au dépôt : le segment qui y gagne le plus et celui qui y perd le plus
+  # (règle sans paramètre). Absent s'il n'y a pas de gagnant (ou pas de perdant) mécanique.
+  - {nom: gagnants, type: variable, valeurs: [presents, absents], source: mesure.gagnants_mecaniques}
+  - {nom: perdants, type: variable, valeurs: [presents, absents], source: mesure.perdants_mecaniques}
+  - {nom: segment_gagnant, type: entite, genre_entite: segment, source: mesure.segment_gain_mecanique_max}
+  - {nom: segment_perdant, type: entite, genre_entite: segment, source: mesure.segment_perte_mecanique_max}
+
+# Lectures interdites, contrôlées par le test d'aveuglement d'occasions_texte (ADR 0008, point 3.2) et par neutralite.
+interdits:
+  - rejet prévu (bandeau, composante R, conversion), ni aucun substitut (part de perdants comme seuil, coût en capital)
+  - famille du joueur, voie, arbre d'origine d'un instrument
+  - sens de la mesure comme condition de qui parle (le sens ne joue que par la distance, la même dans les deux sens)
+  - monde caché, opinion réelle, popularité réelle
+  - tout nombre dans le texte d'une voix
+
+textes:
+  occasion: voix.entree_en_vigueur
+  variables: [cas, contraste, nature, sens_solde, gagnants, perdants]
+  emplacements: [voix_pour, voix_contre, leviers, segment_gagnant, segment_perdant]
+  # Règles d'écriture (J1-DJ5 §13.2 point 5 et §13.4), pour narrative-designer :
+  #   - deux fragments par occasion : rang 1 la voix_pour, rang 2 la voix_contre ; une ligne chacun ;
+  #   - registre partisan, entre guillemets et attribué ; humour et mauvaise foi permis ; jamais dans un titre ;
+  #   - « grève », « manifestation » : seulement comme APPEL d'une organisation fictive (« ⟨organisation⟩ appelle à
+  #     manifester »), jamais comme un fait que le jeu constate ;
+  #   - chaque mot chargé d'un camp a son pendant chargé de l'autre camp dans le corpus (équilibre global, vérifié
+  #     par neutralite) ; un fragment par candidat possible et par rôle (pour, contre), de même longueur ;
+  #   - aucun nombre, aucun montant, aucun taux.
+
+symetrie:
+  type: deux_sens_dans_l_evenement
+  justification: >-
+    Une hausse et une baisse du même levier, de même ampleur, donnent la même règle : les rôles s'échangent entre les
+    candidats selon leurs positions, jamais selon le sens. Chaque entrée en vigueur a ses deux voix ; aucun camp n'a
+    la voix_pour ou la voix_contre par construction. Le groupe du joueur est un candidat comme un autre.
+
+emprunt_au_genre: >-
+  Democracy 4 : les groupes disent pourquoi ils approuvent ou grincent, de façon prévisible une fois compris. Suzerain :
+  l'organisation à qui l'on avait promis s'en souvient (cas decret_negocie après E9).
+
+fil_des_voix:
+  # Articulation avec la maquette d'ux-designer (J1-UX4) : à l'écran, rien d'autre que ce contrat.
+  - une entrée par fait mesure.entree_en_vigueur, dans « Ce qui a changé » du mois où le fait devient public, puis au journal
+  - l'entrée cite la mesure (leviers), puis les deux voix dans l'ordre fixe voix_pour, voix_contre (même rang visuel, même style)
+  - bulle non modale de 4 s près du nom ou du portrait (G6), au plus une par mesure ; jamais de pause
+  - "ordre des entrées d'un même mois : celui de VueJoueur.faits (mois, type, objet)"
+  - le fil se recalcule depuis VueJoueur.faits et les positions publiques (sauvegarde rechargée = mêmes voix)
+  - texte dans le DOM et lisible au lecteur d'écran à t = 0 (G3) ; aucune couleur selon la voix ni selon le sens (G2)
+
+lecture_publique:
+  - fait public mesure.entree_en_vigueur (VueJoueur.faits)
+  - positions publiques des groupes (POL-003, phase C) et demandes déclarées des parties d'un décret (content/decrets/)
+  - effet mécanique sur le solde et par segment, tel qu'affiché au dépôt (sens et segments seulement)
+  - tirage du flux des textes (ADR 0008), seulement en cas d'égalité
+
+limites:
+  - >-
+    Sans positions des groupes (POL-003, phase C, J1-C3), le cas « mesure » n'a pas de candidats : seules les voix du
+    cas decret_negocie existent. Aucune voix de remplacement n'est inventée.
+  - >-
+    Les voix n'ont aucun effet sur l'opinion, le capital ou le Parlement : ce sont des répliques. « Pourquoi ce
+    chiffre ? » ne les cite jamais comme une cause.

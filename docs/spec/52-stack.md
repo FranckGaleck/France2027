@@ -34,7 +34,7 @@ Rester sur le web, mais pas sur le JavaScript du dépôt pour le moteur : interf
 | Calibrage et validation | Python : pytest, statsmodels, le moteur via PyO3 | Rapports en Markdown et graphiques |
 | Fichiers de contenu | YAML validés par schémas JSON | Paramètres, règles, événements, textes |
 | Tests navigateur | Playwright (Chromium, Firefox, WebKit) | Déterminisme et fumée |
-| Bureau (plus tard) | Tauri | Même application web |
+| Bureau | Tauri, ou Electron en repli, selon l'étude de l'ADR 0007, point 8, tranchée par l'ADR 0009 | Même application web derrière l'interface `Hote` (ADR 0007) |
 
 ### Point de décision
 

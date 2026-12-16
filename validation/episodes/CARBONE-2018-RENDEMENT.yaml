@@ -1,0 +1,53 @@
+id: CARBONE-2018-RENDEMENT
+titre: Rendement mécanique de la hausse de la composante carbone de 30,5 à 44,6 €/tCO2 en 2018
+reforme: >-
+  Hausse de la composante carbone des accises sur les énergies fossiles de 30,5 à 44,6 €/tCO2 au 1er janvier 2018 (loi
+  de finances pour 2018), hors convergence de la fiscalité du gazole et de l'essence.
+annee_depart: 2017
+grandeur: >-
+  Recettes supplémentaires ex ante, en année pleine, de la seule hausse de la composante carbone (+14,1 €/tCO2),
+  prévision du PLF pour 2018, en Md€
+definition: >-
+  Effet mécanique (FIS-005, couche « mécanique ») de +14,1 €/tCO2 sur fiscal.energie.carbone.taux appliqué à la
+  législation de départ du paquet du jeu (millésime 2024), à émissions taxables constantes, accise seule (sans la
+  TVA induite) ; cible transportée de 2018 à 2024 (règle du texte de la cible). Même grandeur que la source : prévision
+  ex ante, à assiette donnée, sans réaction des volumes. Hors champ : convergence gazole-essence, TVA induite,
+  réaction des émissions (biais affiché du levier, qui reste affiché même si l'épisode est vert).
+millesime: 2024
+cible:
+  statut: a_extraire
+  unite: Md€ (année pleine, millésime 2024 après transport)
+  texte: >-
+    Valeur proposée par eco-fiscalite : 2,7 Md€ (i4ce-point-climat-56-2018, p. 3, prévision du PLF 2018), à relever
+    et à faire vérifier avant le premier calcul. Règle fixée le 2026-12-15, avant tout calcul : transport de 2018 à
+    2024 par l'évolution des volumes d'énergies fossiles taxées g dans [−0,03 ; 0] par an (même hypothèse que
+    RDT-CARBONE), n = 6, facteurs (1 + g)^6 (le plus petit sur la borne basse) ; marge de méthode de 10 % (assiette
+    de 2018 et exonérations changées depuis, dont la fin du gazole non routier). Fourchette = [V × 0,97^6 × 0,90 ;
+    V × 1,10], soit [2,02 ; 2,97] Md€ avec V = 2,7. Verdict : règle de 60-validation.md appliquée à la valeur unique.
+usage: validation
+jalon: 1
+bloquant_des: J1-C2
+sources:
+- id: i4ce-point-climat-56-2018
+  page: p. 3 (rendement de la hausse de 2018 prévu par le PLF 2018 ; 2,7 Md€ pour +14,1 €/tCO2)
+temoins:
+- id: execution_2018
+  grandeur: Recettes de TICPE et des accises énergétiques exécutées en 2018 contre 2017 (voies et moyens)
+  source:
+    id: mte-guide-fiscalite-energies-2024
+    page: tableau des recettes par accise (à relever ; un document d'exécution des voies et moyens le remplace s'il est inscrit au registre)
+  note: >-
+    Réalisé, donc comportements et conjoncture compris : grandeur différente de la cible (ex ante). Rapporté sans
+    verdict.
+gele_le: '2026-12-15'
+mecanismes:
+- FIS-005
+- FIN-001
+note: >-
+  Créé le 2026-12-15 par econometre (J1-C1-R1), sans aucun calcul du modèle, sur proposition d'eco-fiscalite
+  (FIS-005). Place de l'épisode fixée par econometre (annexe du périmètre de la démo, §2.1) : validation, bloquant à
+  J1-C2, épisode de la condition d'ouverture du levier accises_energie_carbone. Vert, il valide le rendement à
+  assiette donnée, pas l'absence de réaction des émissions : la mention du biais reste affichée. Circularité à
+  surveiller : la borne haute de l'assiette E dans FIS-005 (191 Mt) est déduite de la même page p. 3 que la cible.
+  E est une donnée de macro.json et n'est pas tirée, mais sa centrale (178 Mt) ne doit venir ni être révisée à partir
+  de cette page (sinon l'épisode devient circulaire et passe en témoin).

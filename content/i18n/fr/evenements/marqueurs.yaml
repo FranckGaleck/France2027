@@ -1,0 +1,18 @@
+# Textes fr de la carte marqueurs (ADR 0008, point 6 ; clés evenements.marqueurs.*).
+# Auteur : narrative-designer (version du prompt 2), tâche J1-N10, 2026-12-15. Statut : proposition, à relire par neutralite (par lot).
+affaire_ouverte:
+  libelle: "Affaire ouverte"
+  echeance: "Une suite est possible chaque mois jusqu'en {fin}, avec une probabilité de {probabilite} par mois."
+enquete_en_cours:
+  libelle: "Enquête en cours"
+  echeance: "L'issue est connue en {fin}."
+depart_annonce:
+  libelle: "Départ annoncé"
+  echeance: "Le successeur est nommé en {fin}."
+engagement_amendement:
+  libelle: "Engagement d'amender"
+  echeance: "Un texte qui ramène la mesure sous le seuil doit être déposé avant {fin}. Sans lui, le coût de tenir la mesure, de {cout, plural, one {# point} other {# points}} de capital politique, est débité."
+engagement:
+  libelle: "Engagement avant décret"
+  echeance: "Engagement consigné jusqu'au décret de {fin}."
+  echeance_avec_rupture: "Engagement consigné jusqu'au décret de {fin}. Retenir une autre option au décret coûte {cout, plural, one {# point} other {# points}} de capital politique."

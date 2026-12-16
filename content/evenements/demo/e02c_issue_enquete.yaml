@@ -1,0 +1,99 @@
+# E2c — Issue de l'enquête interne (un mois après le choix « enquête » de E2 ou de E2b). Chaîne « ministre ».
+# designer-evenements, J1-EV1, 2026-12-14. Cadrage : j1-perimetre-demo.md §11.3, E2 (choix 3).
+format: france2027.evenement
+version_format: 1
+id: e2c
+etiquette: E2c
+categorie: evenement
+statut: proposition
+valide_par: null
+chaine: ministre
+intention: >-
+  Résoudre le pari de l'enquête. L'issue est tirée par le flux du moteur : sans suite (l'affaire est close sans
+  coût), ou reprise (le joueur choisit entre soutien renouvelé et remplacement).
+
+entree:
+  exige: [socle.evenements, personnage.ministre_comptes_publics]
+
+declencheur:
+  type: suite
+  occurrences: une_par_objet
+  objet: occurrence_amont
+  report: si_condition_tient
+
+issues:
+  cle_tirage: e2c/issue
+  liste:
+    - {id: sans_suite, probabilite: jeu.evenements.ministre.probabilite_enquete_sans_suite}
+    - {id: reprise, probabilite: complement}
+
+contexte:
+  - {nom: ministre, type: entite, genre_entite: personnage, source: ministre.personnage}
+  - {nom: trait, type: variable, valeurs: [prudente, volontariste], source: ministre.trait}
+  - {nom: sujet, type: variable, valeurs: [conflit_interets, usage_fonds_publics, declaration_patrimoine_incomplete, cumul_fonctions], source: origine.sujet, note: "copié de l'instance d'origine (e2 ou e2b, qui le tient d'e2), sans nouveau tirage"}
+  - {nom: secteur, type: variable, valeurs: [entreprise, banque, syndicat, association, collectivite, fondation, cabinet_conseil], source: origine.secteur, note: "copié de l'instance d'origine, sans nouveau tirage (J1-EV3)"}
+  - {nom: issue, type: variable, valeurs: [sans_suite, reprise], source: tirage.issue, cle_tirage: e2c/issue}
+
+textes:
+  titre: evenements.e2c.titre
+  corps:
+    occasion: evenement.e2c.corps
+    variables: [issue, sujet, secteur, trait]
+  emplacements: [ministre]
+  simplification_de_jeu: evenements.e2.simplification
+
+options:
+  - id: prendre_acte
+    texte: evenements.e2c.options.prendre_acte
+    si_issue: [sans_suite]
+    cout: {}
+    effets:
+      - {type: etat.marqueur.fermer, marqueur: enquete_en_cours}
+    recit: false
+  - id: soutenir
+    texte: evenements.e2c.options.soutenir
+    si_issue: [reprise]
+    cout: {capital_politique: jeu.evenements.ministre.cout_soutien_renouvele}
+    effets:
+      - {type: etat.marqueur.fermer, marqueur: enquete_en_cours}
+    recit: false
+  - id: remplacer
+    texte: evenements.e2c.options.remplacer
+    si_issue: [reprise]
+    cout: {capital_politique: jeu.capital_politique.cout_remaniement}
+    repli: true
+    effets:
+      - {type: etat.marqueur.fermer, marqueur: enquete_en_cours}
+      - {type: etat.ministre.annoncer_depart}
+      - {type: etat.marqueur.ouvrir, marqueur: depart_annonce, duree_mois: jeu.evenements.ministre.delai_depart_mois}
+    suites:
+      - {evenement: e3, delai_mois: jeu.evenements.ministre.delai_depart_mois}
+    recit: false
+
+ordre_options: fixe
+# Politique « statu quo » (ADR 0003-A5, point 7 ; robots et tests, jamais un choix par défaut du joueur) :
+# Sans suite : prendre acte. Reprise : garder la ministre en poste (soutenir), le seul choix qui ne change pas le gouvernement ; le robot du statu quo n'a rien dépensé, il peut le payer.
+statu_quo:
+  sans_suite: prendre_acte
+  reprise: soutenir
+
+symetrie:
+  type: independance
+  justification: >-
+    L'issue est tirée avec une probabilité commune, par une clé indexée qui ne dépend que du mois : elle ne lit ni
+    la famille, ni la voie, ni le trait, ni la politique. Mêmes options et mêmes coûts pour tous.
+
+emprunt_au_genre: >-
+  Crusader Kings : l'enquête dont l'issue est tirée et qui laisse planer le risque jusqu'à son terme.
+
+lecture_publique:
+  - marqueur enquete_en_cours (avec sa date de fin)
+  - tirage indexé e2c/issue du flux evenements
+
+limites:
+  - >-
+    Issue « sans suite » : une seule option. C'est voulu (aucun faux choix, §11.3, E3). L'événement reste une
+    pause qui compte dans le plafond mensuel.
+  - >-
+    Vocabulaire (revue J1-N8, EV5) : l'issue « sans suite » ne dit ni « blanchie » ni « classée faute de preuves » ;
+    l'issue « reprise » ne dit pas que les faits sont établis. Mêmes règles que e2.

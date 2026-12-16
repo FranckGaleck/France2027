@@ -7,9 +7,19 @@ rust-version.workspace = true
 license.workspace = true
 publish.workspace = true
 
+[features]
+# Accès de test au monde caché et à l'économie réelle (ADR 0003-A4a, point 4). Jamais activé par la liaison
+# WASM ; activé par la liaison Python (configuration maturin) et par les tests de cette crate.
+acces-test = []
+
 [dependencies]
 f27-core.workspace = true
 f27-econ.workspace = true
+f27-conseil.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 miniz_oxide.workspace = true
+
+[dev-dependencies]
+# Les tests d'intégration voient la crate avec l'accès de test (aveuglement de bout en bout).
+f27-api = { path = ".", features = ["acces-test"] }

@@ -1,0 +1,13 @@
+/* Bulle du guide : dans le flux, sous l'élément visé, flèche vers lui ; jamais par-dessus un bouton d'action. */
+.ux-bulle {
+  position: relative; max-width: 26rem; margin: 10px 0; padding: 8px 12px; border: 2px solid var(--accent, #4c276e);
+  border-radius: 6px; background: var(--surface, #ffffff); color: var(--texte, #14181d); font-size: 0.92rem;
+}
+.ux-bulle::before {
+  content: ""; position: absolute; top: -9px; left: 18px; width: 14px; height: 14px; background: inherit;
+  border-left: 2px solid var(--accent, #4c276e); border-top: 2px solid var(--accent, #4c276e); transform: rotate(45deg);
+}
+.ux-bulle p { margin: 0 0 6px; }
+.ux-bulle-aide { color: var(--texte-2, #444d57); }
+.ux-bulle-boutons { display: flex; gap: 8px; flex-wrap: wrap; margin: 0; }
+.ux-cible-bulle { outline: 2px dashed var(--accent, #4c276e); outline-offset: 3px; }

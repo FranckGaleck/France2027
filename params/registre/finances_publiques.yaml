@@ -1,0 +1,321 @@
+# Paramètres des finances publiques (fiche docs/mecanismes/FIN-001.md).
+# Proposés par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14). Statuts a_verifier ou hypothese_de_jeu.
+# Les montants des comptes nationaux (dépenses par type, dette, taux apparent, recettes observées) sont des données
+# de macro.json (ADR 0003-A4b, point 15), pas des paramètres : les sources sont citées dans la fiche.
+# Champs indexation, question_etude et localisation_c2 (A4b, points 22 et 23) : pas encore dans le schéma ; leurs
+# valeurs sont dans FIN-001 (sections « Indexation » et « Questions d'étude »).
+- id: fin.depense.remunerations.facteur_volume
+  libelle: Facteur de volume des rémunérations publiques (emploi public)
+  unite: sans_dimension
+  centrale: 1
+  basse: 1
+  haute: 1
+  distribution: fixe
+  domaine_validite: 'Réel ≥ 0 ; pas : 0,001 ; 1 = volume de l''état de départ ; bornes du levier et validité dans FIN-001'
+  statut: source
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: insee-comptes-apu-2025
+    page: 't_3201_fr.xlsx, APU (S13), colonne 2025 : Rémunération des salariés (D1) 370,0 Md€'
+  mecanismes:
+  - FIN-001
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Normalisation : la dépense nominale du
+    type est le montant de départ de macro.json × ce facteur × l'indice de prix (FIN-001, section Dépense typée).
+    Montant 2025 de référence : 370,0 Md€. Millésime 2024, celui du paquet (ADR 0003, D1 et D8 ; ADR 0005) : le
+    facteur, neutre à 1, multiplie les montants de départ du paquet ; le passage aux montants de 2027 et la
+    législation de départ relèvent du scénario de macro.json (B3b), pas d'un millésime légal différent (J1-C2b,
+    2026-12-14). Indexation (A4b, point 22) : aucune, car l'indexation sur les prix est dans l'équation. Statut
+    source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4),
+    valeur retrouvée à la page citée. La valeur 1 est une normalisation (volume de l'état de départ) ; la source
+    porte le montant de référence.
+- id: fin.depense.achats.facteur_volume
+  libelle: Facteur de volume des achats courants publics (consommation intermédiaire et prestations en nature achetées)
+  unite: sans_dimension
+  centrale: 1
+  basse: 1
+  haute: 1
+  distribution: fixe
+  domaine_validite: 'Réel ≥ 0 ; pas : 0,001 ; 1 = volume de l''état de départ ; bornes du levier et validité dans FIN-001'
+  statut: source
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: insee-comptes-apu-2025
+    page: 't_3201_fr.xlsx, APU (S13), colonne 2025 : P2 163,5 + D632 190,1 Md€'
+  mecanismes:
+  - FIN-001
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Normalisation : la dépense nominale du
+    type est le montant de départ de macro.json × ce facteur × l'indice de prix (FIN-001, section Dépense typée).
+    Montant 2025 de référence : 353,6 Md€. Millésime 2024, celui du paquet (ADR 0003, D1 et D8 ; ADR 0005) : le
+    facteur, neutre à 1, multiplie les montants de départ du paquet ; le passage aux montants de 2027 et la
+    législation de départ relèvent du scénario de macro.json (B3b), pas d'un millésime légal différent (J1-C2b,
+    2026-12-14). Indexation (A4b, point 22) : aucune, car l'indexation sur les prix est dans l'équation. Statut
+    source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4),
+    valeur retrouvée à la page citée. La valeur 1 est une normalisation (volume de l'état de départ) ; la source
+    porte le montant de référence.
+- id: fin.depense.investissement.facteur_volume
+  libelle: Facteur de volume de l'investissement public
+  unite: sans_dimension
+  centrale: 1
+  basse: 1
+  haute: 1
+  distribution: fixe
+  domaine_validite: 'Réel ≥ 0 ; pas : 0,001 ; 1 = volume de l''état de départ ; bornes du levier et validité dans FIN-001'
+  statut: source
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: insee-comptes-apu-2025
+    page: 't_3201_fr.xlsx, APU (S13), colonne 2025 : P51g 132,2 + autres acquisitions d''actifs non financiers 5,5 Md€'
+  mecanismes:
+  - FIN-001
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Normalisation : la dépense nominale du
+    type est le montant de départ de macro.json × ce facteur × l'indice de prix (FIN-001, section Dépense typée).
+    Montant 2025 de référence : 137,7 Md€. Millésime 2024, celui du paquet (ADR 0003, D1 et D8 ; ADR 0005) : le
+    facteur, neutre à 1, multiplie les montants de départ du paquet ; le passage aux montants de 2027 et la
+    législation de départ relèvent du scénario de macro.json (B3b), pas d'un millésime légal différent (J1-C2b,
+    2026-12-14). Indexation (A4b, point 22) : aucune, car l'indexation sur les prix est dans l'équation. Statut
+    source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4),
+    valeur retrouvée à la page citée. La valeur 1 est une normalisation (volume de l'état de départ) ; la source
+    porte le montant de référence.
+- id: fin.depense.pensions.facteur_volume
+  libelle: Facteur de volume des pensions (vieillesse et survivants, en espèces)
+  unite: sans_dimension
+  centrale: 1
+  basse: 1
+  haute: 1
+  distribution: fixe
+  domaine_validite: 'Réel ≥ 0 ; pas : 0,001 ; 1 = volume de l''état de départ ; bornes du levier et validité dans FIN-001'
+  statut: source
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: insee-comptes-apu-2025
+    page: 't_3201_fr.xlsx, APU (S13), colonne 2025 : D62 580,9 Md€'
+  - id: insee-depenses-fonction-2025
+    page: 't_3301_fr.xlsx, lignes D62, colonne 2025 : GF1002 Vieillesse 374,7 + GF1003 Survivants 41,1 Md€'
+  mecanismes:
+  - FIN-001
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Normalisation : la dépense nominale du
+    type est le montant de départ de macro.json × ce facteur × l'indice de prix (FIN-001, section Dépense typée).
+    Montant 2025 de référence : 415,9 Md€. Millésime 2024, celui du paquet (ADR 0003, D1 et D8 ; ADR 0005) : le
+    facteur, neutre à 1, multiplie les montants de départ du paquet ; le passage aux montants de 2027 et la
+    législation de départ relèvent du scénario de macro.json (B3b), pas d'un millésime légal différent (J1-C2b,
+    2026-12-14). Indexation (A4b, point 22) : aucune, car l'indexation sur les prix est dans l'équation. Statut
+    source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4),
+    valeur retrouvée à la page citée. La valeur 1 est une normalisation (volume de l'état de départ) ; la source
+    porte le montant de référence.
+- id: fin.depense.transferts_actifs.facteur_volume
+  libelle: Facteur de volume des transferts en espèces aux actifs (chômage, famille, minima, logement, maladie)
+  unite: sans_dimension
+  centrale: 1
+  basse: 1
+  haute: 1
+  distribution: fixe
+  domaine_validite: 'Réel ≥ 0 ; pas : 0,001 ; 1 = volume de l''état de départ ; bornes du levier et validité dans FIN-001'
+  statut: source
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: insee-comptes-apu-2025
+    page: 't_3201_fr.xlsx, APU (S13), colonne 2025 : D62 580,9 − pensions 415,9 Md€'
+  - id: insee-depenses-fonction-2025
+    page: 't_3301_fr.xlsx, lignes D62, colonne 2025 : GF1002 374,7 et GF1003 41,1 Md€ (pensions retranchées)'
+  mecanismes:
+  - FIN-001
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Normalisation : la dépense nominale du
+    type est le montant de départ de macro.json × ce facteur × l'indice de prix (FIN-001, section Dépense typée).
+    Montant 2025 de référence : 165,0 Md€. Millésime 2024, celui du paquet (ADR 0003, D1 et D8 ; ADR 0005) : le
+    facteur, neutre à 1, multiplie les montants de départ du paquet ; le passage aux montants de 2027 et la
+    législation de départ relèvent du scénario de macro.json (B3b), pas d'un millésime légal différent (J1-C2b,
+    2026-12-14). Indexation (A4b, point 22) : aucune, car l'indexation sur les prix est dans l'équation. Statut
+    source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4),
+    valeur retrouvée à la page citée. La valeur 1 est une normalisation (volume de l'état de départ) ; la source
+    porte le montant de référence.
+- id: fin.depense.autres.facteur_volume
+  libelle: Facteur de volume des autres dépenses (subventions, autres transferts courants et en capital, impôts payés)
+  unite: sans_dimension
+  centrale: 1
+  basse: 1
+  haute: 1
+  distribution: fixe
+  domaine_validite: 'Réel ≥ 0 ; pas : 0,001 ; 1 = volume de l''état de départ ; bornes du levier et validité dans FIN-001'
+  statut: source
+  nature: legal
+  millesime: 2024
+  sources:
+  - id: insee-comptes-apu-2025
+    page: 't_3201_fr.xlsx, APU (S13), colonne 2025 : D3 56,5 + D7 94,0 + D9 41,5 + D29 13,9 + D4 hors intérêts 0,1 + D5 0,2
+      Md€'
+  mecanismes:
+  - FIN-001
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Normalisation : la dépense nominale du
+    type est le montant de départ de macro.json × ce facteur × l'indice de prix (FIN-001, section Dépense typée).
+    Montant 2025 de référence : 206,1 Md€. Millésime 2024, celui du paquet (ADR 0003, D1 et D8 ; ADR 0005) : le
+    facteur, neutre à 1, multiplie les montants de départ du paquet ; le passage aux montants de 2027 et la
+    législation de départ relèvent du scénario de macro.json (B3b), pas d'un millésime légal différent (J1-C2b,
+    2026-12-14). Indexation (A4b, point 22) : aucune, car l'indexation sur les prix est dans l'équation. Statut
+    source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par verificateur-sources le 2026-12-15 (J1-VS4),
+    valeur retrouvée à la page citée. La valeur 1 est une normalisation (volume de l'état de départ) ; la source
+    porte le montant de référence.
+- id: fin.dette.maturite_moyenne
+  libelle: Durée de vie moyenne de la dette publique (renouvellement des titres)
+  unite: annees
+  centrale: 8.5
+  basse: 8.0
+  haute: 9.0
+  distribution: fixe
+  domaine_validite: Années > 0 ; s'applique à toute la dette des administrations (simplification de FIN-001)
+  statut: a_verifier
+  nature: monde
+  sources:
+  - id: aft-bulletin-mensuel-2026-07
+    page: 'tableau de la dette négociable de l''État : 8 ans et 172 jours fin 2024, 8 ans et 184 jours fin 2025 (à relever,
+      site fermé aux agents)'
+  mecanismes:
+  - FIN-001
+  verifie_par: null
+  verifie_le: null
+  note: 'Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Réglage (part de comptes, A4b point 14),
+    distribution fixe. Centrale : dette négociable de l''État fin 2025 (8,50 ans). Fourchette : hypothèse qui couvre la dette
+    plus courte des ASSO et des APUL et les BTF.'
+- id: fin.prime.sensibilite_dette
+  libelle: Sensibilité de l'écart de taux OAT-Bund au ratio de dette publique
+  unite: sans_dimension
+  centrale: 0.03
+  basse: 0.01
+  haute: 0.06
+  distribution: triangulaire
+  domaine_validite: Dette entre 60 % et 150 % du PIB, hors crise de liquidité ; 0,03 = 3 points de base par point de PIB de
+    dette
+  statut: hypothese_de_jeu
+  nature: monde
+  sources:
+  - id: imf-wp-10-184-baldacci-kumar
+    page: 'p. 16 (PDF 17) : 3 à 5 points de base par point de dette ; p. 17 (PDF 18) : 3 à 4 en simulation'
+  mecanismes:
+  - FIN-001
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Paramètre de P (étudiable). Fourchette
+    de la spécification 02-elasticites-et-sources (1 à 6 points de base, ligne « Sensibilité de l'écart de taux à la
+    dette »), centrale à 3. Élasticité estimée sur les taux à 10 ans de 31 pays (1980-2008), appliquée à l'écart
+    France-Allemagne avec un facteur de transposition de 1 : hypothèse de jeu, explicite dans FIN-001. Statut
+    hypothese_de_jeu le 2026-12-15 (econometre, J1-C1-R3) : centrale de 3 points de base dans la fourchette publiée
+    (p. 16 : 3 à 5 ; p. 17 : 2 à 4 par cohérence avec l'élasticité au déficit, 3 à 4 en simulation ; source
+    vérifiée) ; bornes 1 et 6 de la spécification 02, non lues dans la source ; la source estime le niveau des taux
+    nominaux ou réels à 10 ans d'un panel de 31 pays avancés et émergents, pas l'écart avec l'Allemagne : le facteur
+    de transposition de 1 est une hypothèse (verificateur-sources, J1-VS4).
+- id: fin.prime.sensibilite_solde
+  libelle: Sensibilité de l'écart de taux OAT-Bund au déficit public (4 derniers trimestres)
+  unite: sans_dimension
+  centrale: 0.05
+  basse: 0.0
+  haute: 0.17
+  distribution: triangulaire
+  domaine_validite: Déficit entre 0 et 10 % du PIB ; 0,05 = 5 points de base par point de PIB de déficit
+  statut: hypothese_de_jeu
+  nature: monde
+  sources:
+  - id: imf-wp-10-184-baldacci-kumar
+    page: 'p. 13 (PDF 14), tableau 2, colonne 1 : 17 points de base par point de déficit ; p. 16-17 (PDF 17-18) : l''effet
+      du déficit est celui de la dette future'
+  mecanismes:
+  - FIN-001
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Paramètre de P (étudiable). Haute :
+    estimation directe (17 pb). Basse : 0, lecture où le déficit n'agit que par la dette, déjà comptée par
+    fin.prime.sensibilite_dette. Centrale à 5 : choix de jeu pour limiter le double compte. Facteur de transposition
+    de 1 (hypothèse). Sources vérifiées le 2026-12-15 (J1-VS4). Règle conditionnelle de la revue J1-C1-R1 (§ 3) : la
+    vérification n'établit pas que le coefficient du déficit (p. 13, tableau 2, colonne 1, dette initiale en
+    contrôle) et l'élasticité à la dette retenue pour fin.prime.sensibilite_dette (p. 16-17) viennent d'une même
+    spécification ; le mode reste 0,05. Les +14 et +6 points de base de la p. 17 (et non p. 7) portent sur le niveau
+    des taux quand le déficit initial dépasse 2 % du PIB et la dette initiale 60 % : ils n'entrent pas dans la pente
+    (econometre, J1-C1-R3).
+- id: fin.prime.sensibilite_instabilite
+  libelle: Effet de l'indice d'instabilité politique sur l'écart de taux OAT-Bund
+  unite: part
+  centrale: 0.0002
+  basse: 0.0
+  haute: 0.0008
+  distribution: triangulaire
+  domaine_validite: Indice d'instabilité dans [0, 1] (POL-) ; 0,0002 = 2 points de base pour un indice de 1
+  statut: hypothese_de_jeu
+  nature: monde
+  sources: []
+  mecanismes:
+  - FIN-001
+  verifie_par: null
+  verifie_le: null
+  note: Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Forme et fourchette proposées par eco-macro
+    (MAC-001, section Interface avec FIN-001), d'après les écarts mensuels OAT-Bund de la BCE autour des censures et lois
+    spéciales de 2024-2026, qui bornent l'ordre de grandeur sans l'identifier. Calage à reprendre sur OAT-2024 (J5). L'entrée
+    vaut 0 tant que POL- n'est pas implémentée.
+- id: fin.affectation.tva.part_apuc
+  libelle: Part de la TVA nette affectée à l'État et aux organismes d'administration centrale
+  unite: part
+  centrale: 0.479
+  basse: 0.479
+  haute: 0.479
+  distribution: fixe
+  domaine_validite: Part dans [0, 1] ; part_apuc + part_asso ≤ 1, le reste va aux APUL
+  statut: source
+  nature: monde
+  sources:
+  - id: igf-2025-e-067-03-tva
+    page: 'p. 1 (PDF 5) : État 97 Md€, audiovisuel public 4, ASSO 58, collectivités 52 (2024)'
+  mecanismes:
+  - FIN-001
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Réglage (part de comptes). (97 + 4) /
+    211 = 0,479. Les fractions affectées sont fixées en part de la TVA nette : une variation de taux se répartit
+    dans les mêmes proportions (hypothèse). Statut source le 2026-12-15 (econometre, J1-C1-R3) : source vérifiée par
+    verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Les parts se rapportent au total
+    budgétaire affecté de 211 Md€ (p. 1), pas aux 207,8 Md€ de la comptabilité nationale : cohérent pour une part
+    (verificateur-sources).
+- id: fin.affectation.tva.part_asso
+  libelle: Part de la TVA nette affectée aux administrations de sécurité sociale
+  unite: part
+  centrale: 0.275
+  basse: 0.275
+  haute: 0.275
+  distribution: fixe
+  domaine_validite: Part dans [0, 1] ; part_apuc + part_asso ≤ 1
+  statut: source
+  nature: monde
+  sources:
+  - id: igf-2025-e-067-03-tva
+    page: 'p. 1 (PDF 5) : ASSO 58 Md€ sur 211 (2024)'
+  mecanismes:
+  - FIN-001
+  verifie_par: verificateur-sources
+  verifie_le: '2026-12-15'
+  note: >-
+    Proposé par eco-fiscalite (tâche J1-C1, C1-2, 2026-12-14), fiche FIN-001. Réglage (part de comptes). 58 / 211 =
+    0,275 ; APUL : 52 / 211 = 0,246 par différence. Statut source le 2026-12-15 (econometre, J1-C1-R3) : source
+    vérifiée par verificateur-sources le 2026-12-15 (J1-VS4), valeur retrouvée à la page citée. Même dénominateur de
+    211 Md€ (p. 1).

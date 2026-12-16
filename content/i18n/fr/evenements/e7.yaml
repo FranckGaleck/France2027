@@ -1,0 +1,7 @@
+# Textes fr de la carte e7 (ADR 0008, point 6 ; clés evenements.e7.*).
+# Auteur : narrative-designer (version du prompt 2), tâche J1-N10, 2026-12-15. Statut : proposition, à relire par neutralite (par lot).
+titre: "Recettes publiées hors de la bande"
+options:
+  laisser_jouer: "Laisser jouer et poursuivre"
+  texte_rectificatif: "Préparer un texte rectificatif"
+  affecter: "Affecter l'écart par une règle d'affectation"

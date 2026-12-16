@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>33 Moment : la « une » de journal — maquette J1</title><link rel="stylesheet" href="maquettes.css"><link rel="stylesheet" href="diffusion.css"><link rel="stylesheet" href="moments.css"></head>
+<body class="large">
+<div class="maquette"><span>Maquette basse fidélité · J1-UX3 · 33 Moment spectaculaire : « une » de journal parodique</span><span>Valeurs et textes fictifs d'affichage : formes à écrire par narrative-designer</span></div>
+<div class="page-m">
+<h1>La « une » de journal, 3 secondes</h1>
+<p class="resume-m">Après un fait marquant (priorité 70 ou plus de <code>j1-carte-de-fin.md</code> §5.1), une page de journal parodique arrive en vrille, puis se pose. Titre et chapô tirés des fragments du journal ; l'encart « Le fait » et les brèves reprennent les libellés neutres de la carte de fin. Règles : <code>docs/ux/j1-moments.md</code> §5.</p>
+
+<h2>Images clés, ordinateur 16:9 <span class="repere">1</span></h2>
+<div class="planche">
+  <figure><img src="captures/33-une-169-0.1s.svg" alt="Voile sur le jeu"><figcaption><b>0 → 0,2 s</b> voile sur le jeu.</figcaption></figure>
+  <figure><img src="captures/33-une-169-0.6s.svg" alt="Page en vrille"><figcaption><b>0,2 → 1,0 s</b> la page arrive en vrille (1,5 tour, échelle 0,15 → 1,03, sortie amortie). Rien à lire pendant la vrille.</figcaption></figure>
+  <figure><img src="captures/33-une-169-3.0s.svg" alt="Arrivée, journal A"><figcaption><b>1,0 → 3,0 s</b> la page posée revient de 1,03 à 1 : deux secondes pour lire le titre. Journal A.</figcaption></figure>
+  <figure><img src="captures/33-une-169-3.0s-b.svg" alt="Même fait, journal B"><figcaption><b>même fait, journal B</b> : ton et mauvaise foi différents, même fait vrai, même encart. Chaque journal a ses outrances ; l'équilibre se vérifie sur l'ensemble des textes.</figcaption></figure>
+  <figure><img src="captures/33-une-169-limites.svg" alt="Contenus les plus longs permis"><figcaption><b>limites</b> journal de 24 caractères, devise de 48, titre de 60 (3 lignes), chapô de 160, brèves au libellé court quand le long ne tient pas.</figcaption></figure>
+</div>
+
+<h2>Téléphone <span class="repere">2</span></h2>
+<div class="telephones">
+  <div class="col-tel"><div class="titre-tel">a. Budget adopté par le 49.3, arrivée</div><div class="tel">
+    <div class="haut-m"><span>À la une</span><span class="btn">Passer ▸</span></div>
+    <div class="scene-tel"><img src="captures/33-une-916-3.0s.svg" alt="Une verticale, journal A"></div>
+    <div class="bas-m"><div class="suivant">Continuer</div><p>Revoir : onglet Journal, au mois du fait.</p></div>
+  </div></div>
+  <div class="col-tel"><div class="titre-tel">b. Contenus les plus longs</div><div class="tel">
+    <div class="haut-m"><span>À la une</span><span class="btn">Passer ▸</span></div>
+    <div class="scene-tel"><img src="captures/33-une-916-limites.svg" alt="Une verticale, contenus les plus longs"></div>
+    <div class="bas-m"><div class="suivant">Continuer</div><p>Revoir : onglet Journal, au mois du fait.</p></div>
+  </div></div>
+  <div class="zone" style="width:420px;align-self:stretch"><h3>Règles du format mobile</h3><ul class="petit" style="padding-left:16px;margin:0">
+    <li>Une colonne : bandeau du journal dans la zone haute (rien d'essentiel), titre jusqu'à 4 lignes à 76 px, chapô, encart, brèves, mention au-dessus de la zone basse.</li>
+    <li>Si le contenu ne tient pas, l'ordre de repli est : libellé court des brèves, une seule brève, aucune brève, puis titre au second palier (64 px). Jamais de coupure du titre ni du chapô.</li>
+    <li>La vrille est la même ; avec moins d'animations, la page est posée d'emblée.</li>
+  </ul></div>
+</div>
+
+<h2>Chronologie (3,0 s) <span class="repere">3</span></h2>
+<table class="chrono">
+  <thead><tr><th scope="col">Temps</th><th scope="col">Ce qui bouge</th><th scope="col">Moins d'animations</th></tr></thead>
+  <tbody>
+    <tr><td class="t">0 → 0,2 s</td><td>Voile sur le jeu (0 → 55 %).</td><td rowspan="3">Voile et page posée d'un coup, échelle 1, sans rotation. C'est aussi l'état des captures fixes.</td></tr>
+    <tr><td class="t">0,2 → 1,0 s</td><td>Vrille : rotation de −540° à 0°, échelle 0,15 → 1,03, sortie cubique. Contraste du papier constant : aucun éclair.</td></tr>
+    <tr><td class="t">1,0 → 3,0 s</td><td>Retour lent de l'échelle 1,03 → 1. Le texte est entier et immobile dès 1,0 s.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="notes"><b>Repères</b><ol>
+<li>Nom, devise et ton de chaque journal : <code>narrative-designer</code>, relus par <code>neutralite</code> (aucune ressemblance avec un titre réel). Les ⟨LE JOURNAL A⟩ et B sont des emplacements.</li>
+<li>Le titre peut être de mauvaise foi, jamais faux sur le fait : il ne prête au gouvernement aucune mesure, aucun sens de mesure ni aucun chiffre qu'il n'a pas. Aucun chiffre prévu ; un chiffre publié porte sa date.</li>
+<li>« Le fait » : libellé de la carte de fin (<code>fin.carte.evenement.&lt;type&gt;</code>), mois compris ; brèves : faits marquants antérieurs de l'année, mêmes libellés.</li>
+<li>Mention « Journal fictif · ⟨Nom du jeu⟩, jeu de simulation » dans la page : un clip sorti du jeu reste lisible comme une fiction.</li>
+</ol></div>
+</body>
+</html>

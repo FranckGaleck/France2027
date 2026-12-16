@@ -35,6 +35,10 @@ def _document(dossier: Path, nom: str) -> dict:
 
 # ------------------------------------------------------------------------------- complément de RFR
 
+# Cases des revenus du capital éligibles au PFU (contrôle du sommet pré-enregistré,
+# validation/preenregistrement/IR-REC-sommet.md, § 1) : dividendes, revenus fixes, plus-values mobilières.
+CASES_SOMMET = ("2DC", "2TR", "3VG", "3UA")
+
 
 @dataclass
 class Poste:
@@ -49,6 +53,14 @@ class Poste:
     foyers_national: float  # déclarations des cases de présence, non-résidents compris
     part_non_residents: float
     regle: dict  # règle de répartition (structure_a_priori.yaml)
+    # Montant déclaré des cases 2DC, 2TR, 3VG et 3UA parmi les groupes du poste (national) : numérateur de
+    # α_p du contrôle du sommet (validation/preenregistrement/IR-REC-sommet.md, § 5, point 6).
+    quatre_cases_national: float = 0.0
+
+    @property
+    def alpha(self) -> float:
+        """α_p : part des cases 2DC, 2TR, 3VG et 3UA dans le montant retenu du poste (IR-REC-sommet, § 5)."""
+        return self.quatre_cases_national / self.rfr_national if self.rfr_national > 0 else 0.0
 
     @property
     def rfr_residents(self) -> float:
@@ -97,6 +109,7 @@ def postes_complement(dossier: Path, structure: dict, m: Marges) -> list[Poste]:
         cases = [x for g in groupes for x in par_groupe[g]]
         declare = float(sum(x["montant"] for x in cases))
         rfr = float(sum(x["montant"] * _coefficient(coefs, x["groupe"], x["case"]) for x in cases))
+        quatre = float(sum(x["montant"] for x in cases if x["case"] in CASES_SOMMET))
         presence = regle.get("cases_presence")
         if presence == "groupes":
             foyers = float(sum(x["nombre"] for x in cases))
@@ -118,6 +131,7 @@ def postes_complement(dossier: Path, structure: dict, m: Marges) -> list[Poste]:
                 foyers_national=foyers,
                 part_non_residents=nr[regle["nature"]],
                 regle=regle,
+                quatre_cases_national=quatre,
             )
         )
     if vus != annexe:
@@ -179,6 +193,8 @@ class Controle:
     tolerance: str
     dans_tolerance: bool
     unite: str  # « Md€ », « % », « k€ », « parts »
+    basse: float  # fourchette de la tolérance, dans l'unité du modèle (règle de verdict sur l'ensemble)
+    haute: float
 
 
 def mesurer(
@@ -213,6 +229,8 @@ def mesurer(
             "± 2 %",
             abs(ec) <= 0.02,
             "Md€",
+            0.98 * releve / 1e9,
+            1.02 * releve / 1e9,
         )
     )
     pire = 0.0
@@ -230,6 +248,8 @@ def mesurer(
             f"± {100 * tol4:.0f} %",
             abs(pire) <= tol4,
             "%",
+            -100.0 * tol4,
+            100.0 * tol4,
         )
     )
 
@@ -251,6 +271,8 @@ def mesurer(
                 "10 % ± 1 point",
                 abs(part - 0.10) <= 0.01,
                 "%",
+                9.0,
+                11.0,
             )
         )
     dec = _deciles_effectif_egal(rpp, w)
@@ -267,6 +289,8 @@ def mesurer(
                 "± 3 %",
                 abs(v / d.rfr_par_part - 1.0) <= 0.03,
                 "k€",
+                0.97 * d.rfr_par_part / 1e3,
+                1.03 * d.rfr_par_part / 1e3,
             )
         )
 
@@ -284,6 +308,8 @@ def mesurer(
                 "± 5 %",
                 abs(v / d.parts - 1.0) <= 0.05,
                 "parts",
+                0.95 * d.parts,
+                1.05 * d.parts,
             )
         )
     return out
@@ -312,3 +338,56 @@ def informations(
     out["foyers à RFR nul (%)"] = 100.0 * float(w[rfr == 0].sum()) / sw
     out["foyers à RFR inférieur à 1 000 € (%)"] = 100.0 * float(w[rfr < 1000].sum()) / sw
     return out
+
+
+# ------------------------------------------------------------------------- contrôle du sommet (S)
+
+
+@dataclass
+class Sommet:
+    """Part S des cases 2DC, 2TR, 3VG, 3UA dans le RFR du groupe G1 (IR-REC-sommet.md, § 5)."""
+
+    s: float  # numérateur / dénominateur
+    alpha_moyen: float  # ᾱ : numérateur / Σ_G1 f w Σ_{p : α_p > 0} m_p (fixe la borne basse, § 4)
+    foyers: int  # foyers synthétiques de G1 (le dernier compté même s'il n'entre que pour une fraction)
+    foyers_representes: float  # Σ_G1 f w
+
+
+def part_sommet(
+    w: np.ndarray,
+    rfr: np.ndarray,
+    quarts: np.ndarray,
+    ids: np.ndarray,
+    montants: dict[str, np.ndarray],
+    alphas: dict[str, float],
+    seuil: float = 0.001,
+) -> Sommet:
+    """Règle de mesure du § 5 de validation/preenregistrement/IR-REC-sommet.md, points 4 à 8.
+
+    Classement par RFR par part décroissant, puis identifiant croissant ; G1 = premiers foyers jusqu'à ce que
+    Σ w N atteigne `seuil` × Σ w N, le foyer qui franchit le seuil n'entrant que pour la fraction de parts
+    qui manque. Numérateur Σ f w Σ_p α_p m_p ; dénominateur Σ f w RFR. Aucune grandeur d'impôt n'est lue.
+    """
+    w = np.asarray(w, dtype=np.float64)
+    rfr = np.asarray(rfr, dtype=np.float64)
+    parts = np.asarray(quarts, dtype=np.float64) / 4.0
+    q = rfr / parts
+    ordre = np.lexsort((np.asarray(ids), -q))
+    wn = (w * parts)[ordre]
+    seuil_abs = seuil * float(wn.sum())
+    avant = np.cumsum(wn) - wn
+    f_ord = np.clip((seuil_abs - avant) / wn, 0.0, 1.0)
+    f = np.zeros(len(w))
+    f[ordre] = f_ord
+    fw = f * w
+    a = sum((alphas.get(k, 0.0) * np.asarray(v, dtype=np.float64) for k, v in montants.items()), np.zeros(len(w)))
+    m_pos = sum(
+        (np.asarray(v, dtype=np.float64) for k, v in montants.items() if alphas.get(k, 0.0) > 0), np.zeros(len(w))
+    )
+    num = float(fw @ a)
+    return Sommet(
+        s=num / float(fw @ rfr),
+        alpha_moyen=num / float(fw @ m_pos) if float(fw @ m_pos) > 0 else 0.0,
+        foyers=int(np.count_nonzero(f > 0)),
+        foyers_representes=float(fw.sum()),
+    )

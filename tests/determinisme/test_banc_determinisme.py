@@ -65,7 +65,9 @@ def test_issues_conformes_au_protocole():
     actions = BANC["actions"]
     assert ATTENDU["issues"] == [a.get("refus", "OK") for a in actions]
     acceptees = [{"mois": a["mois"], "commande": a["commande"]} for a in actions if "refus" not in a]
-    assert ATTENDU["journal"] == acceptees
+    # Journal v2 (ADR 0003-A4a, point 15) : chaque ligne porte en plus le prix payé, comparé entre hôtes avec `attendu`.
+    assert [{"mois": ligne["mois"], "commande": ligne["commande"]} for ligne in ATTENDU["journal"]] == acceptees
+    assert all(set(ligne) == {"mois", "commande", "prix"} for ligne in ATTENDU["journal"])
     assert ATTENDU["refus_sauvegarde"] == BANC["refus_sauvegarde"]
 
 

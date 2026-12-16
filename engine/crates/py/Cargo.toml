@@ -15,6 +15,10 @@ crate-type = ["cdylib"]
 test = false
 doctest = false
 
+[features]
+# Accès de test au monde caché (A4a, point 4) : activé par maturin pour les tests Python, jamais en WASM.
+acces-test = ["f27-api/acces-test"]
+
 [dependencies]
 f27-api.workspace = true
 # La fonction `extension-module` est activée par maturin (pyproject.toml), jamais ici (D13).

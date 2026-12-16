@@ -5,7 +5,7 @@
 
 use core::ops::Add;
 
-use crate::unites::{Euros, Personnes, Poids};
+use crate::unites::{Euros, Personnes, Poids, Ratio};
 
 /// Grandeur additive dont le zéro est connu.
 pub trait Sommable: Copy + Add<Output = Self> {
@@ -21,6 +21,12 @@ impl Sommable for Poids {
 }
 impl Sommable for Personnes {
     const ZERO_SOMME: Self = Personnes::ZERO;
+}
+impl Sommable for Ratio {
+    const ZERO_SOMME: Self = Ratio::ZERO;
+}
+impl Sommable for f64 {
+    const ZERO_SOMME: Self = 0.0;
 }
 
 /// Somme séquentielle dans l'ordre de l'itérateur, à partir de zéro. Seule façon de sommer dans le moteur.

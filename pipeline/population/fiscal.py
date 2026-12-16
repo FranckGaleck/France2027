@@ -72,6 +72,8 @@ class Legislation:
     m3: int
     m_t: int
     m_l: int
+    # Seuils du barème (euros entiers, tranche 1 à K), pour `tranche_marginale` (marges C-B10-b).
+    seuils: tuple[int, ...] = ()
 
     @classmethod
     def depuis_params(cls, parametres: list[dict]) -> Legislation:
@@ -83,7 +85,12 @@ class Legislation:
                 raise KeyError(f"paramètre {pid} absent de params.json")
             q = {"euros": 1, "part": 10_000, "parts_fiscales": 4}[p["unite"]]
             valeurs[cle] = _quantifier(float(p["centrale"]), q, pid)
-        return cls(**valeurs)
+        seuils = []
+        while (p := par_id.get(f"fiscal.ir.bareme.tranche_{len(seuils) + 1}.seuil")) is not None:
+            if p["unite"] != "euros":
+                raise ValueError(f"{p['id']} : unité {p['unite']}, euros attendus")
+            seuils.append(_quantifier(float(p["centrale"]), 1, p["id"]))
+        return cls(**valeurs, seuils=tuple(seuils))
 
     @classmethod
     def depuis_fichier(cls, chemin: Path) -> Legislation:
@@ -126,6 +133,22 @@ def revenus(
     aa = nb65 * np.where(rng <= leg.g1, leg.m1, np.where(rng <= leg.g2, leg.m2, 0))
     r = np.maximum(0, rng - aa)
     return r, r + complement
+
+
+def tranche_marginale(r: np.ndarray, quarts: np.ndarray, seuils: tuple[int, ...]) -> np.ndarray:
+    """Sortie `tranche_marginale` de FIS-001 : max {k : k = 1 ou R > N σ_k}, indice 1 à K (1 = première tranche).
+
+    Même règle entière que le moteur (`engine/crates/econ/src/fis001.rs`, `tranche_marginale`) : 4 R > quarts × σ_k.
+    Ce n'est pas un impôt : seulement la position du quotient R / N dans les seuils du barème.
+    """
+    if not seuils:
+        raise ValueError("seuils du barème absents de la législation (params.json)")
+    r4 = 4 * np.asarray(r, dtype=np.int64)
+    q = np.asarray(quarts, dtype=np.int64)
+    k = np.ones(len(r4), dtype=np.int64)
+    for i, s in enumerate(seuils[1:], start=2):
+        k = np.where(r4 > q * int(s), i, k)
+    return k
 
 
 def parts_en_quarts(

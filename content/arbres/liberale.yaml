@@ -1,0 +1,99 @@
+# Voie partielle libérale du J1 (design.md §9.2, §9.2 bis, §9.3).
+# Auteur : game-designer-systemes (J1-B2b ; corrections N2 et N3 de neutralite, J1-B2c). Statut : proposition, à valider par directeur-jeu.
+# Forme commune : voir l'en-tête de content/arbres/sociale_democrate.yaml. Aucun chiffre dans ce fichier.
+arbre: liberale
+nom_affiche: Voie libérale
+ligne_sous_nom: demo.arbre.ouvert_a_toutes
+intention:
+  texte: >-
+    Réduire les prélèvements et la réglementation sur l'investissement, l'activité et les prix, en finançant la
+    baisse par une baisse ou un ralentissement de la dépense.
+  cas_compares:
+    texte: null                              # phrase de même forme que celle de la voie sociale-démocrate, à écrire avec eco-comparee
+    references: [Irlande, Suisse, réformes allemandes des années 2000]   # spec 10
+    statut: a_documenter                     # eco-comparee ; affiché seulement si les deux voies ont un cas documenté
+statut: proposition
+noeuds:
+  - id: L1
+    nom: Trajectoire pluriannuelle de l'impôt sur les sociétés
+    rang: racine
+    prerequis: {tous: []}
+    debloque: {type: instrument, id: trajectoire_impot_societes}
+    leviers_requis: [impot_societes]
+    fiches: [{famille: FIS, etat_design: prevue}, {famille: OUV, etat_design: prevue}]
+    texte: budgetaire
+    places_ordre_du_jour: 0
+    critere_capacite_mise_en_oeuvre: reglage
+    reserve: null
+    risques: [recettes, effet sur l'investissement selon le monde caché]
+
+  - id: L2
+    nom: Ouverture à la concurrence des services réglementés
+    rang: racine
+    prerequis: {tous: []}
+    debloque: {type: instrument, id: reglementation_services}
+    leviers_requis: [reglementation_services]
+    fiches: [{famille: MAC, etat_design: prevue}, {famille: MAC, etat_design: nouvelle}]
+    texte: ordinaire
+    places_ordre_du_jour: 0
+    critere_capacite_mise_en_oeuvre: regle_nouvelle
+    reserve: {instrument: trajectoire_allegements_cotisations, leviers_requis: [allegements_cotisations_patronales]}
+    risques: [pertes concentrées chez les indépendants des branches visées, effet lent et incertain sur les prix]
+
+  - id: L3
+    nom: Régime des impatriés
+    rang: intermediaire
+    prerequis: {tous: [L1]}
+    debloque: {type: instrument, id: regime_impatries}
+    leviers_requis: [regime_impatries]
+    fiches: [{famille: OUV, etat_design: prevue}, {famille: OUV, etat_design: nouvelle}]
+    texte: budgetaire
+    places_ordre_du_jour: 0
+    critere_capacite_mise_en_oeuvre: reglage
+    reserve: {instrument: trajectoire_pfu, leviers_requis: [pfu]}
+    reserve_demo: {instrument: trajectoire_csg, leviers_requis: [csg]}
+    note_version_demo: >-
+      La réserve du design de L3, la trajectoire du PFU, est hors de la démo (R1). Si le régime des impatriés n'est
+      pas ouvert, L3 ouvre sa réserve de démo, la trajectoire pluriannuelle de la CSG. Si la mesure de la règle 4 de
+      D2 place la CSG sous R1, la réserve est fermée jusqu'à B10 avec elle : L3 est alors fermé et l'écart est
+      publié, sans autre réserve pour le compenser.
+    risques: [recettes, effet faible si la mobilité tirée est basse, perte perçue]
+
+  - id: L5
+    nom: Revue des dépenses
+    rang: intermediaire
+    prerequis: {tous: [C7]}
+    debloque: {type: instrument, id: norme_consommation_publique}
+    leviers_requis: [norme_consommation_publique]
+    fiches: [{famille: FIN, etat_design: prevue}, {famille: MAC, etat_design: prevue}]
+    texte: budgetaire
+    places_ordre_du_jour: 0
+    critere_capacite_mise_en_oeuvre: reglage
+    reserve: null
+    risques: [demande plus faible à court terme, baisse du PIB par convention comptable dans le sens d'une baisse, rejet, qualité des services]
+
+  - id: L4
+    nom: Impôts de production
+    rang: profond
+    prerequis: {tous: [L3, L2]}
+    debloque: {type: instrument, id: impots_production}
+    leviers_requis: [impots_production]
+    fiches: [{famille: MAC, etat_design: prevue}, {famille: FIS, etat_design: nouvelle}]
+    texte: budgetaire
+    places_ordre_du_jour: 0
+    critere_capacite_mise_en_oeuvre: reglage
+    reserve: {instrument: trajectoire_droits_succession, leviers_requis: [droits_succession]}
+    risques: ["recettes, notamment des collectivités", effet sur les prix et l'investissement selon le monde caché]
+
+  - id: L6
+    nom: Réforme du marché du travail
+    rang: profond
+    prerequis: {tous: [L5, L2]}
+    debloque: {type: instrument, id: licenciement_indemnisation}
+    leviers_requis: [licenciement_indemnisation]
+    fiches: [{famille: TRA, etat_design: nouvelle}]
+    texte: ordinaire
+    places_ordre_du_jour: 0
+    critere_capacite_mise_en_oeuvre: regle_nouvelle
+    reserve: {instrument: trajectoire_emploi_public, leviers_requis: [emploi_public]}
+    risques: ["voir design §9.2 bis : identiques pour SD5 et L6"]

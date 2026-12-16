@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Catalogue de traduction",
+  "description": "interface.yaml, parametres.yaml, textes/<domaine>.yaml et evenements/<domaine>.yaml (ADR 0008, points 1.2 et 2). Dictionnaire YAML imbriqué ; la clé complète est le chemin pointé. Une feuille est un message (sous-ensemble ICU, contrôlé par tools/check_i18n.py) ou null (à traduire, langue en_cours seulement).",
+  "type": "object",
+  "propertyNames": {"$ref": "#/$defs/segment"},
+  "additionalProperties": {"$ref": "#/$defs/noeud"},
+  "$defs": {
+    "segment": {
+      "description": "Segment de clé : [a-z][a-z0-9_]*. Exception : codes d'erreur et de refus du moteur, en majuscules.",
+      "type": "string",
+      "pattern": "^([a-z][a-z0-9_]*|[A-Z][A-Z0-9_]*)$"
+    },
+    "noeud": {
+      "oneOf": [
+        {"type": ["string", "null"]},
+        {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {"$ref": "#/$defs/segment"},
+          "additionalProperties": {"$ref": "#/$defs/noeud"}
+        }
+      ]
+    }
+  }
+}

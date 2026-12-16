@@ -5,14 +5,18 @@ Fichiers (validation/donnees/, format : docs/DATA_CONTRACTS.md, « Données de v
   « tranche »), marges 4 et 5 (foyers salariés ou pensionnés et montants, niveau « total ») ;
 - ircom_national.json : marge 3 (18 tranches fines au-delà de 100 000 €, rangs 8 à 25), non-résidents de la
   ligne ET « + de 100 000 » retirés au prorata de chaque tranche (règle gelée dans IR-REC.yaml) ;
-- par003_parts_dixiemes.json : marge 6 (parts moyennes des dixièmes 2 à 10 de RFR par part, bornes publiées).
-Tolérances : celles d'IR-REC.yaml. La composition des tranches fines et la répartition des foyers d'outre-mer
-entre départements, hors marges, viennent de structure_a_priori.yaml (releves_ircom).
+- par003_parts_dixiemes.json : marge 6 (parts moyennes des dixièmes 2 à 10 de RFR par part, bornes publiées) ;
+- taux_marginal_<millésime>.json : marges 7 et 8 (correction C-B10-b), si `plan.marges_tranches_quotient` est vrai
+  dans la structure a priori (voir `charger_tranches_quotient`).
+Tolérances : celles d'IR-REC.yaml (marges 1 à 6) et celles du pré-enregistrement B10, § 4 (marges 7 et 8). La
+composition des tranches fines et la répartition des foyers d'outre-mer entre départements, hors marges, viennent
+de structure_a_priori.yaml (releves_ircom).
 """
 
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -27,6 +31,12 @@ IDS_MARGES = [
     "pensions_territoire",
     "parts_par_dixieme_rfr_par_part",
 ]
+# Correction C-B10-b (validation/preenregistrement/B10-sommet-ir.md, § 4 ; décision de l'humain du 2026-12-14,
+# validation/decisions.yaml, ADR 0006 point 32) : foyers par tranche de quotient (revenu net imposable / parts) du
+# tableau DGFiP du taux marginal. Une seule marge, écrite en deux groupes parce que le pré-enregistrement lui donne
+# deux tolérances : 2 % pour les tranches 1 à 3 (0, 11 et 30 %), 5 % pour les tranches 4 et 5 (41 et 45 %).
+MARGES_TRANCHES_QUOTIENT = {7: (1, 2, 3), 8: (4, 5)}
+TOLERANCES_TRANCHES_QUOTIENT = {7: 0.02, 8: 0.05}
 
 
 @dataclass
@@ -52,14 +62,55 @@ class Marges:
     totaux: list[Cellule]  # ligne total par territoire
     bornes_parts: list[int]  # euros de RFR par part, entre dixièmes successifs
     parts_moyennes: dict[int, float]  # dixièmes 2 à 10
-    tolerances: dict[int, float]  # marge (1 à 6) → tolérance gelée
+    tolerances: dict[int, float]  # marge (1 à 6 d'IR-REC, 7 et 8 de C-B10-b) → tolérance
     zone_dom: list[list[float]]  # [k][zone 0..2] foyers d'outre-mer par zone de réfaction
     non_residents: Cellule | None = None  # ligne « Total » de la zone ET d'IRCOM (hors marges)
+    tranches_quotient: TranchesQuotient | None = None  # marges 7 et 8 (C-B10-b), None si non appliquées
 
     def part_non_residents(self, grandeur: str) -> float:
         """Part des non-résidents dans le total national IRCOM (résidents + ET) de `grandeur`."""
         et = float(getattr(self.non_residents, grandeur))
         return et / (et + sum(float(getattr(t, grandeur)) for t in self.totaux))
+
+
+@dataclass
+class TranchesQuotient:
+    """Foyers par tranche de quotient du tableau du taux marginal (C-B10-b), tranche 1 à 5 dans l'ordre."""
+
+    publies: list[float]  # foyers publiés, non-résidents en partie compris
+    cibles: list[float]  # foyers résidents : publiés × total résident (IRCOM) / total publié (prorata)
+    seuils: list[int]  # seuils du quotient lus dans les libellés (tranches 2 à 5), contrôlés contre params.json
+    source: str  # fichier de validation/donnees/
+
+    def tranches(self, marge: int) -> tuple[int, ...]:
+        return MARGES_TRANCHES_QUOTIENT[marge]
+
+
+def _euros_libelle(libelle: str) -> list[int]:
+    """Montants en euros d'un libellé du tableau (« Supérieur à 11 497 € et inférieur ou égal à 29 315 € »)."""
+    return [int(re.sub(r"\D", "", x)) for x in re.findall(r"(\d[\d\s\u202f\u00a0]*)\s*€", libelle)]
+
+
+def charger_tranches_quotient(dossier: Path, millesime: int, foyers_residents: float) -> TranchesQuotient:
+    """Marges 7 et 8 (C-B10-b) : foyers par tranche de quotient, ramenés au champ des résidents.
+
+    Le tableau du taux marginal garde environ 89 000 foyers non-résidents (41 426 564 publiés en 2024 contre
+    41 337 236 résidents d'IRCOM, note du témoin foyers_taux_marginal_0 d'IR-REC.yaml) que la DGFiP ne ventile pas
+    par tranche. Règle de construction fixée avant tout calcul, sur le modèle de la marge 3 d'IR-REC (non-résidents
+    retirés au prorata) : chaque tranche est multipliée par total résident / total publié (− 0,22 % en 2024). Sans
+    elle, la somme des marges 7 et 8 contredirait le total des marges 1 (aucune solution exacte du calage).
+    """
+    nom = f"taux_marginal_{millesime}"
+    lignes = sorted(_lignes(dossier, nom), key=lambda x: x["tranche_marginale"])
+    if [x["tranche_marginale"] for x in lignes] != [1, 2, 3, 4, 5]:
+        raise ValueError(f"{nom}.json : tranches 1 à 5 attendues")
+    publies = [1000.0 * float(x["nb_foyers_milliers"]) for x in lignes]
+    seuils = [_euros_libelle(x["quotient_libelle"])[-1] for x in lignes[:-1]]
+    for x, s in zip(lignes[1:], seuils, strict=True):  # borne basse d'une tranche = borne haute de la précédente
+        if _euros_libelle(x["quotient_libelle"])[0] != s:
+            raise ValueError(f"{nom}.json : libellés de tranches non contigus")
+    f = foyers_residents / sum(publies)
+    return TranchesQuotient(publies=publies, cibles=[v * f for v in publies], seuils=seuils, source=f"{nom}.json")
 
 
 def _borne_basse(ligne: dict) -> int:
@@ -159,6 +210,15 @@ def charger(dossier: Path, episode: Path, territoires: list[dict], structure: di
         for k, v in enumerate(valeurs):
             zone_dom[k][DOM_ZONE[str(dep)]] += float(v)
 
+    tq = None
+    if structure.get("plan", {}).get("marges_tranches_quotient", False):
+        tq = charger_tranches_quotient(
+            Path(dossier), int(structure["millesime"]), sum(float(t.nb_foyers) for t in totaux)
+        )
+    tolerances = tolerances_gelees(episode)
+    if tq is not None:
+        tolerances.update(TOLERANCES_TRANCHES_QUOTIENT)
+
     return Marges(
         territoires=ids,
         outre_mer=[bool(t["outre_mer"]) for t in territoires],
@@ -167,7 +227,8 @@ def charger(dossier: Path, episode: Path, territoires: list[dict], structure: di
         totaux=totaux,
         bornes_parts=bornes,
         parts_moyennes=parts,
-        tolerances=tolerances_gelees(episode),
+        tolerances=tolerances,
         zone_dom=zone_dom,
         non_residents=_cellule(et_total[0]),
+        tranches_quotient=tq,
     )

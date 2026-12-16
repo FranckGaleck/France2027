@@ -1,0 +1,59 @@
+id: CSG-2018
+titre: Rendement de la hausse de 1,7 point de la CSG au 1er janvier 2018
+reforme: >-
+  Hausse de 1,7 point de la CSG au 1er janvier 2018 (LFSS pour 2018) : revenus d'activité de 7,5 % à 9,2 % ; pensions
+  au taux normal de 6,6 % à 8,3 % ; revenus du patrimoine et des placements de 8,2 % à 9,9 %. Inchangés : taux réduit
+  des pensions (3,8 %), exonération, allocations chômage et indemnités journalières (6,2 %). Les taux exacts et la
+  liste des assiettes touchées (jeux compris ou non) sont à confirmer sur l'étude d'impact avant le calcul.
+annee_depart: 2017
+grandeur: >-
+  Rendement brut ex ante en année pleine de la hausse de 1,7 point, avant toute mesure de compensation (baisse des
+  cotisations salariales, compensation des fonctionnaires, exonération de la taxe d'habitation), en Md€
+definition: >-
+  Effet mécanique (FIS-002, couche « mécanique ») de la même hausse appliquée à la législation de départ du paquet du
+  jeu (millésime 2024) : +0,017 sur fiscal.csg.taux.activite, sur fiscal.csg.taux.remplacement.pension_normal seul et
+  sur fiscal.csg.taux.patrimoine_placements, autres taux inchangés, sur les assiettes annuelles de départ ; puis, pour
+  le comparer à la source, la cible est transportée du millésime de la source au millésime 2024 (règle du texte de
+  la cible, même forme que validation/specifications/rendement-d-un-point.yaml). Même grandeur que l'étude
+  d'impact : rendement brut, statique, en année pleine, hors compensations. Hors champ : effet sur l'IR de la part
+  déductible (FIS-002 fait porter la variation sur la part non déductible), comportements.
+millesime: 2024
+cible:
+  statut: a_extraire
+  unite: Md€ (année pleine, millésime 2024 après transport)
+  texte: >-
+    Valeur V à relever dans l'étude d'impact de l'article du PLFSS pour 2018 qui porte la hausse (rendement brut en
+    année pleine, page ou tableau), millésime m de son chiffrage (2017 ou 2018). Règle fixée le 2026-12-15, avant tout
+    calcul : transport de m à 2024 par la croissance nominale annuelle des assiettes g dans [0,02 ; 0,045] (masse
+    salariale, pensions et revenus du capital nominaux ; hypothèse de contrôle écrite ici), n = 2024 − m, facteurs
+    (1 + g)^n, le plus petit sur la borne basse et le plus grand sur la borne haute ; marge de méthode de 5 % après
+    transport. Fourchette = [V × 1,02^n × 0,95 ; V × 1,045^n × 1,05]. Verdict : règle de 60-validation.md ; effet
+    mécanique identique dans tous les membres : la règle s'applique à la valeur unique. Asymétrie : l'effet de −1,7
+    point doit être l'opposé exact (FIS-002, linéarité).
+usage: validation
+jalon: 1
+bloquant_des: J1-C2
+sources: []
+temoins:
+- id: valeur_du_point_2018
+  grandeur: Valeur d'un point de CSG en 2018, toutes assiettes (indicateur 1.4.1 du REPSS de l'édition correspondante)
+  source:
+    id: dss-repss-financement-placss-2024
+    page: p. 31, indicateur 1.4.1 (série publiée ; l'édition de 2018 ou 2019, si elle est inscrite au registre, la remplace pour l'année 2018)
+  note: >-
+    Contrôle de concept : 1,7 × (valeur du point hors remplacement à taux réduit et chômage) doit majorer V, puisque
+    la valeur du point de la DSS réintègre les exonérations (FIS-002, « Assiettes »). Rapport de l'écart, sans
+    verdict.
+gele_le: '2026-12-15'
+mecanismes:
+- FIS-002
+- FIN-001
+note: >-
+  Créé le 2026-12-15 par econometre (J1-C1-R1), sans aucun calcul, sur proposition d'eco-fiscalite (FIS-002). Usage
+  validation ; seul contrôle indépendant du rendement de FIS-002 (RDT-CSG est circulaire : l'assiette du modèle vient
+  du même tableau que la référence). Source de la cible absente du registre : à inscrire par verificateur-sources
+  (étude d'impact du PLFSS pour 2018, article de la hausse de la CSG ; relevé humain, Légifrance et les sites des
+  assemblées refusant parfois les agents). Préalable du calcul : FIS-002 doit pouvoir appliquer la hausse au seul
+  taux normal des pensions (assiette du remplacement ventilée par taux, voir la revue d'econometre), sinon
+  l'épisode est évalué sans la composante des pensions et la cible est réduite d'autant, d'après la ventilation de
+  la même étude d'impact. Bloquant à J1-C2 (leviers du budget).

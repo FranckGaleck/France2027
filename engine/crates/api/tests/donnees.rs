@@ -47,7 +47,7 @@ fn fixtures_lues() {
     let d = donnees();
     assert_eq!(d.millesime(), 2024);
     assert_eq!(d.territoires().len(), 3);
-    assert_eq!(d.parametres().len(), 39);
+    assert_eq!(d.parametres().len(), 41);
     assert_eq!(d.population().nb_foyers(), 7);
     let noms: Vec<&str> = d
         .population()
@@ -291,4 +291,102 @@ fn territoires_refuses() {
     );
     let e = Donnees::depuis_octets(b"{", PARAMS, TERRITOIRES).unwrap_err();
     assert_eq!(e.code(), "DONNEES_INVALIDES");
+}
+
+/// Ajoute deux paramètres de `P` (`test.a.haut`, `test.a.bas`) et une contrainte `haut ≥ bas` (A6, point 1).
+fn avec_contrainte(p: &mut Value) {
+    let modele = p["parametres"][indice(p, "test.comportement.elasticite")].clone();
+    let ps = p["parametres"].as_array_mut().unwrap();
+    for (id, a, c, b) in [("test.a.bas", 0.1, 0.3, 0.5), ("test.a.haut", 0.2, 0.6, 1.0)] {
+        let mut x = modele.clone();
+        x["id"] = json!(id);
+        x["basse"] = json!(a);
+        x["centrale"] = json!(c);
+        x["haute"] = json!(b);
+        ps.push(x);
+    }
+    ps.sort_by(|x, y| x["id"].as_str().unwrap().cmp(y["id"].as_str().unwrap()));
+    p["contraintes_tirage"] = json!([
+        {"id": "test.r1", "a": "test.a.haut", "relation": "superieur_ou_egal", "b": "test.a.bas"}
+    ]);
+}
+
+fn donnees_de(p: &Value) -> Donnees {
+    Donnees::depuis_octets(MENAGES, &octets(p), TERRITOIRES).unwrap()
+}
+
+/// A6, points 1, 2 et 6 : lecture de `contraintes_tirage` et des champs d'étude ; refus au chargement.
+#[test]
+fn contraintes_et_champs_d_etude() {
+    let mut p = json(PARAMS);
+    avec_contrainte(&mut p);
+    let d = donnees_de(&p);
+    assert_eq!(d.contraintes().len(), 1);
+    assert_eq!(d.contraintes()[0].a, "test.a.haut");
+    // Les contraintes entrent dans la forme canonique hachée.
+    assert_ne!(d.empreinte(), donnees().empreinte());
+
+    // Refus : relation inconnue, identifiant hors de P, paramètre légal, centrales qui violent, a = b, tri.
+    for (champ, valeur) in [
+        ("relation", json!("inferieur")),
+        ("a", json!("test.absent")),
+        ("b", json!("fiscal.ir.decote.taux")),
+        ("b", json!("test.a.haut")),
+    ] {
+        let mut q = p.clone();
+        q["contraintes_tirage"][0][champ] = valeur;
+        let m = refus(&json(MENAGES), &q, &json(TERRITOIRES));
+        assert!(m.contains("contraintes_tirage"), "{m}");
+    }
+    let mut q = p.clone();
+    q["contraintes_tirage"][0]["a"] = json!("test.a.bas");
+    q["contraintes_tirage"][0]["b"] = json!("test.a.haut");
+    assert!(refus(&json(MENAGES), &q, &json(TERRITOIRES)).contains("centrales"));
+    let mut q = p.clone();
+    let c = q["contraintes_tirage"][0].clone();
+    q["contraintes_tirage"] = json!([c.clone(), c]);
+    assert!(refus(&json(MENAGES), &q, &json(TERRITOIRES)).contains("triées"));
+
+    // Champs d'étude : lus sur P, triés ; refusés ailleurs ou mal formés.
+    let i = indice(&p, "test.a.bas");
+    let mut q = p.clone();
+    q["parametres"][i]["question_etude"] = json!("elasticites_emploi");
+    q["parametres"][i]["localisation_c2"] = json!(["prix.inflation", "chomage.taux"]);
+    let d = donnees_de(&q);
+    let x = d.parametres().iter().find(|x| x.id == "test.a.bas").unwrap();
+    assert_eq!(x.question_etude.as_deref(), Some("elasticites_emploi"));
+    assert_eq!(x.localisation_c2, vec!["chomage.taux", "prix.inflation"]);
+    assert_ne!(d.empreinte(), donnees_de(&p).empreinte());
+    for (champ, valeur) in [
+        ("question_etude", json!("Q")),
+        ("question_etude", json!("1abc")),
+        ("localisation_c2", json!([])),
+        ("localisation_c2", json!(["pib.croissance_annuelle"])),
+        ("localisation_c2", json!(["chomage.taux", "chomage.taux"])),
+        ("indexation", json!("prix")),
+    ] {
+        let mut q = p.clone();
+        q["parametres"][i][champ] = valeur;
+        refus(&json(MENAGES), &q, &json(TERRITOIRES));
+    }
+    let legal = indice(&p, "fiscal.ir.decote.taux");
+    for (champ, valeur) in [
+        ("question_etude", json!("decote")),
+        ("localisation_c2", json!(["chomage.taux"])),
+        ("indexation", json!("smic")),
+        ("indexation", json!("salaires")),
+    ] {
+        let mut q = p.clone();
+        q["parametres"][legal][champ] = valeur;
+        refus(&json(MENAGES), &q, &json(TERRITOIRES));
+    }
+    let mut q = p.clone();
+    q["parametres"][legal]["indexation"] = json!("prix");
+    let d = donnees_de(&q);
+    let x = d
+        .parametres()
+        .iter()
+        .find(|x| x.id == "fiscal.ir.decote.taux")
+        .unwrap();
+    assert_eq!(x.indexation, f27_api::parametres::Indexation::Prix);
 }

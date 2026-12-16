@@ -1,0 +1,32 @@
+{
+ "format": "france2027.validation.taux_marginal_2020",
+ "version_format": 1,
+ "titre": "Nombre de foyers par taux marginal du barème, revenus 2020 (onglet 2020)",
+ "episode": "IR-2020",
+ "usage": "témoins",
+ "provenance": [
+  {
+   "registre": "dgfip-ir-taux-marginal",
+   "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/1_impots_particuliers/ir/nid_25519_ir_taux_marginal.xlsx",
+   "sha256": "2fb279cf8d89e6737a0d1afe9b2dffd7719477944e09e69b442f50f653261f17",
+   "octets": 36224,
+   "fichier": "nid_25519_ir_taux_marginal.xlsx",
+   "onglet": "2020"
+  }
+ ],
+ "extraction": "Classeur nid_25519 (le même fichier que pour 2024, data/cache/dgfip_ir_stats/), onglet 2020, les 5 lignes « tranche » (ligne TOTAL, 39714.0 milliers, et colonne d'impôt net retirées ; somme des tranches = TOTAL, contrôlé à la construction). Les foyers au taux minimum (non-résidents) sont exclus par la DGFiP (note 1 du tableau).",
+ "colonnes": {
+  "rang": "rang de la ligne (0 à 4)",
+  "tranche_marginale": "1 à 5, comme la sortie tranche_marginale de FIS-001",
+  "quotient_libelle": "libellé exact (quotient = revenu net imposable / parts)",
+  "taux_marginal": "fraction",
+  "nb_foyers_milliers": "milliers de foyers"
+ },
+ "lignes": [
+  {"rang": 0, "tranche_marginale": 1, "quotient_libelle": "Inférieur ou égal à 10 084 €", "taux_marginal": 0.0, "nb_foyers_milliers": 13111.0},
+  {"rang": 1, "tranche_marginale": 2, "quotient_libelle": "Supérieur à 10 084 € et inférieur ou égal à 25 710 €", "taux_marginal": 0.11, "nb_foyers_milliers": 19753.0},
+  {"rang": 2, "tranche_marginale": 3, "quotient_libelle": "Supérieur à 25 710 € et inférieur ou égal à 73 516 €", "taux_marginal": 0.30000000000000004, "nb_foyers_milliers": 6361.0},
+  {"rang": 3, "tranche_marginale": 4, "quotient_libelle": "Supérieur à 73 516 € et inférieur ou égal à 158 122 €", "taux_marginal": 0.41, "nb_foyers_milliers": 426.0},
+  {"rang": 4, "tranche_marginale": 5, "quotient_libelle": "Supérieur à 158 122 €", "taux_marginal": 0.45, "nb_foyers_milliers": 63.0}
+ ]
+}

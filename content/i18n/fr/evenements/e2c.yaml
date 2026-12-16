@@ -1,0 +1,7 @@
+# Textes fr de la carte e2c (ADR 0008, point 6 ; clés evenements.e2c.*).
+# Auteur : narrative-designer (version du prompt 2), tâche J1-N10, 2026-12-15. Statut : proposition, à relire par neutralite (par lot).
+titre: "Issue de l'enquête interne"
+options:
+  prendre_acte: "Prendre acte : l'affaire est close"
+  soutenir: "Maintenir votre soutien à {ministre_genre, select, f {la ministre} other {le ministre}}"
+  remplacer: "Annoncer le remplacement {ministre_genre, select, f {de la ministre} other {du ministre}}"

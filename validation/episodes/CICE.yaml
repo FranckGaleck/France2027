@@ -1,14 +1,165 @@
 id: CICE
 titre: Crédit d'impôt pour la compétitivité et l'emploi
-reforme: Crédit de 4 puis 6 % de la masse salariale sous 2,5 SMIC
-grandeur: Emplois créés ou sauvegardés 2013-2016
+reforme: >-
+  Création du CICE au 1er janvier 2013 : crédit d'impôt sur les sociétés (ou sur le revenu) égal à 4 % des
+  rémunérations de l'année 2013 inférieures à 2,5 SMIC, porté à 6 % au 1er janvier 2014, versé en année A+1
+  (bdf-bulletin-231-6, p. 3, encadré 1, 1er paragraphe). Le script de l'épisode fixe le taux du crédit à 0
+  (référence) ou à 4 % puis 6 % (variante) sur l'assiette des salaires inférieurs à 2,5 SMIC, et applique dans la
+  variante le financement partiel de l'évaluation retenue (ofce-wp-2018-30-ducoudre-yol, variante « PO et DP »,
+  tableau 5, p. 14) : hausse de la TVA de 6 Md€ dès 2014 et de la fiscalité écologique, soit 8,5 Md€ de
+  prélèvements en 2014 et 10 Md€ en 2015 ; économies de dépenses de 2,7 Md€ en 2015 seulement. L'OFCE simule un
+  CICE de 11,4, 17,6 et 18 Md€ de 2013 à 2015 (note 15, p. 15). La hausse de 2017 (7 %) et la baisse de 2018 (6 %)
+  sont hors de l'horizon testé.
+annee_depart: 2012
+millesime: 2012
+grandeur: Emplois salariés marchands créés ou sauvegardés par le CICE, niveau de l'année 2015, évaluation macroéconomique avec financement partiel
+definition: >-
+  Écart d'emploi salarié marchand en France (nombre d'emplois, niveau moyen de l'année 2015) entre l'économie
+  simulée avec le CICE et son financement partiel et la même économie sans le CICE ni ce financement, toutes
+  choses égales par ailleurs. C'est la grandeur de l'évaluation de Ducoudré et Yol (OFCE, document de travail
+  2018-30), méthode « hybride » : simulation du modèle macroéconométrique e-mod.fr (bouclage compris), calée sur les
+  estimations basse et haute du TEPP (85 000 ou 255 000 emplois en 2014, tableau 13, annexe), le CICE étant
+  simulé comme une baisse de cotisations patronales des branches marchandes. Horizon : écart au compte central
+  dans la colonne de l'année 2015 (le document ne parle pas de fin d'année). Champ : emploi salarié marchand ;
+  l'emploi total moyen de 2015 (106 000 dans le scénario bas, 298 000 dans le haut) n'est pas la grandeur
+  comparée. Contrefactuel : même moteur, même graine, même monde, sans le crédit d'impôt ni son financement ;
+  l'écart variante moins référence est calculé membre par membre de l'ensemble (nombres aléatoires communs).
+  Hors champ : les estimations micro-économétriques (équilibre partiel, entreprises pérennes, quatrième quartile
+  comparé au premier), qui ne mesurent pas la même grandeur et ne sont que des témoins.
 cible:
   statut: extraite
-  basse: 50000
-  haute: 250000
-  unite: emplois
+  basse: 111000
+  haute: 281000
+  unite: emplois salariés marchands
+  texte: >-
+    Fourchette publiée reprise telle quelle, sans resserrement : 111 000 emplois (scénario bas) à 281 000 emplois
+    (scénario haut) créés ou sauvegardés de 2013 à 2015, emploi salarié marchand, effet du CICE avec financement
+    partiel (ofce-wp-2018-30-ducoudre-yol : tableau 12, p. 26, total cumulé de 111 et 281 milliers, note
+    « Emplois salariés marchands » ; mêmes valeurs aux tableaux 6, p. 19, et 9, p. 23, ligne « Effectifs salariés
+    marchands (en milliers) », colonne 2015 ; résumé et conclusion, p. 27). La Banque de France (bulletin 231/6,
+    p. 3) cite « de l'ordre de 110 000 » : arrondi de la borne basse, non retenu (ADR 0004, partie 3, point 10).
+    Règle de verdict de 60-validation.md sans changement.
 usage: calibrage
 jalon: 1
+bloquant_des: J1-C1
 sources:
-- france-strategie-cice-2020
-- bdf-bulletin-231-6
+- id: ofce-wp-2018-30-ducoudre-yol
+  tableau: tableau 12, p. 26 (décomposition, total cumulé de 2013 à 2015, emplois salariés marchands) ; tableaux 6, p. 19 (scénario bas), et 9, p. 23 (scénario haut), ligne « Effectifs salariés marchands (en milliers) », colonne 2015 ; pages imprimées (page du PDF = page imprimée + 4)
+- id: bdf-bulletin-231-6
+  page: p. 3, encadré 1, « Les évaluations de l'impact du CICE », 3e paragraphe (relais ; arrondit la borne basse à 110 000)
+marges_calage:
+- id: montant_cice
+  grandeur: Montant annuel du CICE (créance des entreprises)
+  niveau: plus de 10 Md€ en 2013 ; près de 20 Md€ par an en 2014 et 2015
+  source:
+    id: tepp-2020-cice-rapport-vi
+    page: p. 4, introduction, 1er paragraphe
+  tolerance: 0.15
+  note: >-
+    Taille du choc mécanique : le crédit simulé sur l'assiette des salaires inférieurs à 2,5 SMIC de la population
+    et du bloc entreprises doit retrouver ces montants avant toute lecture de l'effet sur l'emploi. Lecture : 2013
+    au moins égal à 10 Md€ × (1 − 0,15) = 8,5 Md€ ; 2014 et 2015 entre 17 et 23 Md€ (20 Md€ ± 15 %). Tolérance portée
+    de 10 % à 15 % le 2026-12-14 (tâche J1-A3e), avant tout calibrage, pour la raison suivante : la source publie
+    un ordre de grandeur arrondi (« près de 20 milliards »), et le scénario qui a produit la cible simule 17,6 Md€
+    en 2014 et 18 Md€ en 2015 (ofce-wp-2018-30-ducoudre-yol, note 15, p. 15), soit 12 % et 10 % sous 20 Md€ ; une
+    tolérance de 10 % rejetterait le choc de la source même de la cible. L'autre option, caler sur des montants
+    annuels publiés par le TEPP, n'existe pas : le rapport VI ne donne que cette phrase (aucun tableau de montants
+    par année). Les montants de l'OFCE ne servent pas de marge : ils viennent du document de la cible (ADR 0002,
+    décision 3). Document de la marge distinct de celui de la cible : pas de circularité.
+temoins:
+- id: emploi_ofce_2020_avec_financement
+  grandeur: Emplois créés par le CICE, évaluation macroéconométrique de l'OFCE pour France Stratégie, après financement, 2013-2017
+  source:
+    id: france-strategie-cice-2020-cp
+    page: p. 2, dernier paragraphe
+  cible:
+    basse: 160000
+    haute: 160000
+    unite: emplois
+  note: >-
+    Valeur centrale publiée sans intervalle (« de l'ordre de 160 000 »). Le communiqué ne donne pas d'horizon :
+    la période 2013-2017 vient de bdf-bulletin-231-6, p. 3, encadré 1, 4e paragraphe. Horizon différent de la
+    cible : comparaison informative. Le communiqué juge les évaluations macroéconométriques « particulièrement
+    fragiles statistiquement » (p. 1).
+- id: emploi_ofce_2020_sans_financement
+  grandeur: Emplois créés par le CICE, même évaluation, hors effets du financement, 2013-2017
+  source:
+    id: france-strategie-cice-2020-cp
+    page: p. 2, dernier paragraphe
+  cible:
+    basse: 400000
+    haute: 400000
+    unite: emplois
+  note: >-
+    Variante du moteur sans financement (déficit) ; valeur centrale publiée sans intervalle. Horizon 2013-2017 lu
+    dans bdf-bulletin-231-6, p. 3, encadré 1, 4e paragraphe (le communiqué n'en donne pas).
+- id: emploi_micro_tepp
+  grandeur: Emplois créés ou sauvegardés, estimation micro-économétrique, entreprises les plus bénéficiaires (quatrième quartile) comparées aux moins bénéficiaires, 2014-2016
+  source:
+    id: tepp-2020-cice-rapport-vi
+    page: p. 24, tableau 3, ligne « 2014-2016 »
+  cible:
+    basse: 99195
+    haute: 99195
+    unite: emplois
+  note: >-
+    Équilibre partiel, sans bouclage ni démographie des entreprises : grandeur différente de la cible, attendue
+    en dessous de l'effet bouclé. Sert à lire l'effet direct de la demande de travail du bloc entreprises.
+- id: salaires_qualitatif
+  grandeur: Effet du CICE sur les salaires
+  source:
+    id: bdf-bulletin-231-6
+    page: p. 3, encadré 1, 2e paragraphe (synthèse du comité de suivi)
+  note: >-
+    Qualitatif : « robustesse d'un effet à la hausse du CICE sur les salaires ». Le moteur doit produire un effet
+    positif sur les salaires des branches traitées.
+- id: investissement_qualitatif
+  grandeur: Effet du CICE sur l'investissement
+  source:
+    id: bdf-bulletin-231-6
+    page: p. 3, encadré 1, 2e paragraphe
+  note: >-
+    Qualitatif : « difficulté à trouver un effet significatif sur l'investissement ». Pas de fourchette publiée ;
+    règle de lecture à fixer par le manager (par exemple : l'intervalle à 80 % du moteur contient 0 à l'horizon
+    2015), sans quoi le témoin est seulement rapporté.
+- id: taux_de_marge_snf_2015
+  grandeur: Écart du taux de marge des sociétés non financières en 2015, scénarios bas et haut de l'évaluation retenue
+  source:
+    id: ofce-wp-2018-30-ducoudre-yol
+    tableau: tableau 6, p. 19 (scénario bas, + 0,4 point) et tableau 9, p. 23 (scénario haut, − 0,2 point), colonne 2015 ; commentaire p. 23
+  cible:
+    basse: -0.2
+    haute: 0.4
+    unite: points de taux de marge
+  note: >-
+    Taux de marge des SNF en 2015, en écart au compte central : + 0,4 point dans le scénario bas, − 0,2 point dans
+    le scénario haut. P. 23 : la dégradation rapide du taux de marge dans le scénario haut peut signaler un effet
+    sur l'emploi surestimé, le CICE visant à reconstituer les marges. Lecture : la médiane du moteur dans
+    [− 0,2 ; + 0,4] ; un effet sur l'emploi proche de la borne haute avec un taux de marge en baisse est à
+    signaler. Même document et mêmes tableaux que la cible : témoin de cohérence interne au scénario, pas témoin
+    indépendant. Remplace le témoin qualitatif taux_de_marge_qualitatif (« à relever ») du gel du 2026-12-14.
+gele_le: '2026-12-14'
+note: >-
+  Gel J1-A3c (econometre, 2026-12-14), avant tout calibrage et sans aucun calcul du modèle. Corrections J1-A3e
+  (econometre, 2026-12-14), toutes faites avant tout calibrage et sans calcul du modèle, après vérification des
+  sources par verificateur-sources (J1-A3d) et selon l'ADR 0004, partie 3, point 10 : (1) cible portée à
+  l'emploi salarié marchand en niveau 2015, de 111 000 à 281 000, tableaux réels du document de l'OFCE (12, 6
+  et 9) à la place de « à relever » ; la Banque de France reste citée comme relais ; (2) témoin du taux de marge
+  réécrit d'après les tableaux 6 et 9 et la p. 23 ; (3) horizon 2013-2017 des chiffres de 160 000 et 400 000
+  attribué au bulletin de la Banque de France, p. 3, et non au communiqué ; (4) assiette « inférieures à 2,5 SMIC »
+  au lieu de « inférieures ou égales » (texte du bulletin) ; (5) tolérance de la marge montant_cice portée de
+  10 % à 15 %, raison écrite dans la marge. Financement partiel et montants simulés recopiés du document de
+  l'OFCE dans reforme. Blocs dont dépend l'épisode : cœur macro stock-flux avec bouclage et emploi salarié par
+  branche marchande (MAC-), coût du travail et demande de travail près du SMIC (TRA-, allègements de la paire de
+  juillet), finances publiques, TVA et fiscalité écologique du financement (FIN-, FIS-), crédit d'impôt (FIS-) ;
+  population : salaires par niveau relatif au SMIC. Devient bloquant à la livraison J1-C1 (champ bloquant_des ;
+  ADR 0004, partie 3, point 7). Usage calibrage conservé (60-validation.md) : la répartition entre calibrage et
+  validation ne change pas. Ajouts du 2026-12-15 (econometre, J1-C1-R1), avant tout calcul, sans changement de la cible, des marges, des
+  témoins ni de l'usage, après la revue de TRA-001 par eco-travail (R3 et R4) : (6) la hiérarchie ε_bas ≥ ε_haut
+  vient des évaluations des exonérations générales, pas du CICE ; l'épisode ne sert pas à l'identifier ; (7) la
+  cible vient d'un modèle calé sur des estimations micro-économétriques : le verdict est un test de plausibilité de
+  la chaîne TRA-001 et MAC-001, pas une validation des élasticités ; (8) le rapport donne aussi l'effet pour
+  ρ_bas dans {1,4 ; 1,6 ; 1,8} SMIC (ρ_haut = ρ_bas + 0,9), sans verdict sur ces variantes : le verdict reste celui
+  des seuils du registre ; (9) ordre des calculs : contrôle de l'agrégat et des seuils, puis recalage de λ_P, puis
+  CICE (validation/preenregistrement/C1-recalage-et-tirages.md, § 1, § 2 et § 4, dont l'écart de verdict qui exige
+  une population de 2012).
