@@ -39,6 +39,17 @@ Besoins entre agents à créer en tâches. Cocher en supprimant la ligne une foi
 - Décisions : flottants de calage sans arrondi (repr f64 la plus courte, contrôle de relecture) ; `mu_G_achats` ≈ 0,242 converti par data-engineer selon M3 ; `taux_epargne_reference` (s̄^2017) dans `macro.json` avec sa source (econometre peut contester).
 - Manques v1 pour data-engineer : `mu_p`, `taux_epargne_reference`, `part_transferts`.
 
+### J1-C1-4 intégré (2026-12-16) — cœur macro MAC-001 et TRA-001
+- Références régénérées une fois (partie_j0, banc_j0, sauvegarde v2, vecteurs d'alea) ; version_format 2 ; make test, lint et valider verts sur l'arbre intégré (IR-REC couvert par décision).
+- Décision confirmée : `vue_joueur.leviers` = `null` quand la clé est absente (repli de l'atelier gardé pour la démo interne), `[]` = tous fermés.
+- Le cœur ne tourne sur le vrai paquet qu'avec `macro.json` v2 (data-engineer) ; aujourd'hui seulement sur la fixture `engine/tests/fixtures/macro_v2.json`.
+- data-engineer : `macro.json` v2 du jeu (bloc `coeur`, flottants les plus courts, `mu_G_achats`, s̄^2017, `mu_p`, `part_transferts`, parts des tranches normalisées) ; `nature` (observe/scenario) dans l'historique initial.
+- eco-macro : définition de E^EBE (−187 Md€ sur la fixture) avant le vrai `macro.json`.
+- devops et qa : empreinte de prévision et partie avec `macro.json` dans le banc multi-hôtes (A4b point 25) ; `tools/leviers.py`.
+- dev-perf : `perf/mesurer.py` avec `macro.json`.
+- dev-interface : fondre `vue-a-venir.ts` dans `moteur/types.ts` ; brancher les composants de dev-ux.
+- CICE non mesurable tant que FIN-001 n'est pas branché et FIS-006 pas `validee`.
+
 ### J1-C1-P5 (2026-12-16) — lot fix(params) prêt, intégré par dev-moteur dans sa branche
 - Commit 3efc507 sur la branche locale `worktree-agent-a7d997c1544a2e455` (worktree à garder jusqu'à l'intégration de C1-4 ; ne pas le pousser seul : unité CO2 inconnue du moteur actuel).
 - eco-fiscalite : mettre à jour la table de FIS-005 (taux carbone `source`, plus en commentaire ; page du guide 2026 p. 8-9 ; pas de 0,01 €/tCO2).
