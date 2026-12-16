@@ -35,7 +35,7 @@ describe("rendu provisoire des fragments", () => {
     expect(tx.fragment("textes.voix_ministre.cloture.terme.prudente")).toMatch(/^Les comptes sont clos/);
     expect(tx.entite("journal_echo")).toBe("Écho du Peuple");
     expect(tx.genre("vantrenne")).toBe("f");
-    expect(tx.parametre("macro.multiplicateur.depense.an1")).toBe("Multiplicateur de dépense publique, première année, France");
+    expect(tx.parametre("travail.cout.elasticite_emploi_bas_salaires")).toBe("Élasticité (en valeur absolue) de l'emploi au coût réel du travail, salaires jusqu'au seuil bas");
   });
 
   it("rend tous les fragments de presse avec des arguments plausibles", () => {

@@ -73,7 +73,7 @@ describe("modèle de la révélation (fixture : champs d'A7 et D9 pas encore pub
     const miroir = (quart: "bas" | "haut") =>
       modeleRevelation(
         entree({
-          parametres_determinants: [{ id: "macro.multiplicateur.depense.an1", score: 1, theta: 1, mediane_conseillers: 0, quart }],
+          parametres_determinants: [{ id: "travail.cout.elasticite_emploi_bas_salaires", score: 1, theta: 1, mediane_conseillers: 0, quart }],
           erreurs_de_prevision: [],
         }),
         tx,

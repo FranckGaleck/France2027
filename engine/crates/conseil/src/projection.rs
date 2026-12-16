@@ -3,7 +3,7 @@
 //! `ensemble`, clé des conseillers) et l'état publié de départ. La productivité tendancielle `ln A` est latente :
 //! chaque membre la reconstruit depuis `t0` avec ses propres `g_A` et chocs de productivité.
 //!
-//! N'utilise ni la graine ni `tirage_indexe` (aveuglement, A4a, point 4).
+//! Seule source d'aléa : `tirage_conseillers` sur la clé des conseillers (aveuglement, A4a, point 4).
 
 use f27_core::calendrier::TrimestreCivil;
 use f27_core::flux::ENSEMBLE;

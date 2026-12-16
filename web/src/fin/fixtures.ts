@@ -21,7 +21,7 @@ const AVIS = [
 
 export const FIXTURE_PARAMETRES: readonly ParametreDeterminant[] = [
   {
-    id: "macro.multiplicateur.depense.an1",
+    id: "travail.cout.elasticite_emploi_bas_salaires",
     score: 0.8,
     theta: 1.1,
     mediane_conseillers: 0.8,
@@ -84,7 +84,7 @@ export const FIXTURE_REVELATION: RevelationA7 = {
 /** Révélation sans les champs D9 : l'axe se replie sur la médiane et la vraie valeur. */
 export const FIXTURE_REVELATION_SANS_D9: RevelationA7 = {
   parametres_determinants: [
-    { id: "macro.multiplicateur.depense.an1", score: 0.8, theta: 1.1, mediane_conseillers: 0.8, quart: "haut" },
+    { id: "travail.cout.elasticite_emploi_bas_salaires", score: 0.8, theta: 1.1, mediane_conseillers: 0.8, quart: "haut" },
   ],
   erreurs_de_prevision: [],
 };
