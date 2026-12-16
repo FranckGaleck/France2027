@@ -1,63 +1,30 @@
-// Champs de `VueJoueur` prévus par les contrats mais absents du moteur du J0 : leviers exposés (ADR 0003-A4b,
-// point 19), bande prévue et position des publications, variation « depuis le lancement » (ADR 0003-A7, points 1
-// et 2, livrés avec C1-4), nature de l'historique initial (`macro.json`).
+// Seul champ de `VueJoueur` encore à venir : la nature (`observe` ou `scenario`) des valeurs de l'historique initial,
+// que `macro.json` porte (`docs/DATA_CONTRACTS.md`, « historique_initial ») mais que la vue du joueur ne rend pas.
 //
-// Ils ne sont pas dans `moteur/types.ts`, dont `formes.test.ts` vérifie les clés exactes sur le moteur réel : ils y
-// entreront avec la livraison du moteur. D'ici là, l'interface les lit s'ils sont présents, par ce seul module, et
-// affiche un emplacement marqué sinon. Rien n'est calculé ici : ce sont des formes, pas des valeurs.
+// Les champs livrés par le moteur avec C1-4 (leviers exposés, bande prévue et position des publications, variation
+// « depuis le lancement », textes préparés) sont dans `moteur/types.ts`, dont `formes.test.ts` vérifie les clés
+// exactes sur le moteur réel. Rien n'est calculé ici : ce sont des formes, pas des valeurs.
 
-import type { Publication, TrimestreCivil, VueJoueur } from "../moteur/client";
+import type { Publication, PublicationPubliee, VueJoueur } from "../moteur/types";
 
-/** Bande que les conseillers prévoyaient pour un trimestre publié (ADR 0003-A7, point 2). */
-export interface BandePrevue {
-  readonly mediane: number;
-  readonly bas: number;
-  readonly haut: number;
-}
+// Transitoire : `fin/types-attendus.ts` (périmètre de dev-ux) importe encore ces deux noms d'ici. Une seule
+// définition, celle de `moteur/types.ts`.
+export type { PositionPublie, VariationDepuisLancement as DepuisLancement } from "../moteur/types";
 
-/** Position du publié par rapport à la bande prévue (bornes incluses dans `dans`). */
-export type PositionPublie = "dans" | "au_dessus" | "au_dessous";
-
-/** Publication enrichie par C1-4 (champs absents avant). */
-export interface PublicationEtendue extends Publication {
+/** Nature d'une valeur de l'historique initial ; absente tant que la vue ne la rend pas. */
+export interface NaturePublication {
   readonly nature?: "observe" | "scenario";
-  readonly prevu?: BandePrevue | null;
-  readonly position?: PositionPublie | null;
 }
 
-/** Variation « depuis le lancement » (ADR 0003-A7, point 1) : une seule définition, rendue par le moteur. */
-export interface DepuisLancement {
-  readonly id: string;
-  readonly unite: string;
-  readonly reference: { readonly valeur: number; readonly trimestre: TrimestreCivil };
-  readonly derniere: {
-    readonly valeur: number;
-    readonly trimestre: TrimestreCivil;
-    readonly mois_publication: number;
-  } | null;
-  readonly variation: number | null;
-}
+/** Publication lue par le tableau de bord : historique initial (sans bande) ou publication de la partie. */
+export type PublicationLue = (Publication | PublicationPubliee) & NaturePublication;
 
-export type EtiquetteLevier = "valide" | "calibre_non_valide" | "effet_mecanique" | "simplification_de_jeu";
-
-/** Levier exposé (ADR 0003-A4b, point 19) : un levier fermé est absent de la liste. */
-export interface LevierExpose {
-  readonly id: string;
-  readonly parametres: readonly string[];
-  readonly etiquette: EtiquetteLevier;
-}
-
-/** Vue du joueur avec les champs à venir, tous facultatifs. */
-export type VueEtendue = Omit<VueJoueur, "publications" | "leviers"> & {
-  readonly publications: {
-    readonly historique_initial: readonly PublicationEtendue[];
-    readonly publiees: readonly PublicationEtendue[];
-    readonly provisoires: VueJoueur["publications"]["provisoires"];
-    readonly depuis_lancement?: readonly DepuisLancement[];
+/** Vue du joueur dont l'historique initial peut porter sa nature. */
+export type VueEtendue = Omit<VueJoueur, "publications"> & {
+  readonly publications: Omit<VueJoueur["publications"], "historique_initial"> & {
+    readonly historique_initial: readonly (Publication & NaturePublication)[];
   };
-  /** `null` ou absent : le paquet n'a pas de liste de leviers (comportement du J0). */
-  readonly leviers?: readonly LevierExpose[] | null;
 };
 
-/** Lecture de la vue avec ses champs à venir (aucune copie, aucune transformation). */
+/** Lecture de la vue avec son champ à venir (aucune copie, aucune transformation). */
 export const etendre = (vue: VueJoueur): VueEtendue => vue;

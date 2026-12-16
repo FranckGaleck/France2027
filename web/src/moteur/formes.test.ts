@@ -12,6 +12,7 @@ import type { ModuleMoteur } from "./executeur";
 import { chargerModule, clientMoteur, erreurDe, FIXTURES_ENSEMBLE, groupeEnMemoire, moteurConstruit, paquetDuJeu } from "./outils-test";
 import type {
   Admissible,
+  BandePrevue,
   Bornes,
   ContextePrevision,
   ContrainteBorne,
@@ -19,12 +20,18 @@ import type {
   EcartStatuQuo,
   EffetMecanique,
   EntreeJournal,
+  EstimationProvisoire,
   Immediat,
+  LevierExpose,
   Lot,
+  LotPrepare,
+  Millesime,
   PointPrevision,
   Prevision,
   PrevisionAPreparer,
   Prix,
+  Publication,
+  PublicationPubliee,
   Refus,
   RegleImmediat,
   ResumeMembre,
@@ -32,9 +39,11 @@ import type {
   SeriePrevision,
   TexteParlement,
   TrimestreCivil,
+  VariationDepuisLancement,
   VueJoueur,
 } from "./types";
 import { HORIZONS, LOT_BASE, NATURES_LOT, MOTIFS_REFUS } from "./types";
+import type { EtiquetteLevier, PositionPublie } from "./types";
 
 type Cles<T> = { readonly [K in keyof T]-?: true };
 
@@ -142,6 +151,20 @@ const PUBLICATIONS = { historique_initial: true, publiees: true, provisoires: tr
   VueJoueur["publications"]
 >;
 const CONSEILLERS = { membres: true, revision: true } as const satisfies Cles<VueJoueur["conseillers"]>;
+const PUBLICATION = { variable: true, trimestre: true, y1: true, y2: true } as const satisfies Cles<Publication>;
+const PUBLICATION_PUBLIEE = { ...PUBLICATION, prevu: true, position: true } as const satisfies Cles<PublicationPubliee>;
+const MILLESIME = { valeur: true, publie_a: true } as const satisfies Cles<Millesime>;
+const BANDE = { mediane: true, bas: true, haut: true } as const satisfies Cles<BandePrevue>;
+const PROVISOIRE = { variable: true, trimestre: true, n: true, valeur: true } as const satisfies Cles<EstimationProvisoire>;
+const DEPUIS = { id: true, unite: true, reference: true, derniere: true, variation: true } as const satisfies Cles<VariationDepuisLancement>;
+const DEPUIS_REFERENCE = { valeur: true, trimestre: true } as const satisfies Cles<VariationDepuisLancement["reference"]>;
+const DEPUIS_DERNIERE = { valeur: true, trimestre: true, mois_publication: true } as const satisfies Cles<
+  NonNullable<VariationDepuisLancement["derniere"]>
+>;
+const LEVIER = { id: true, parametres: true, etiquette: true } as const satisfies Cles<LevierExpose>;
+const ETIQUETTES = ["valide", "calibre_non_valide", "effet_mecanique", "simplification_de_jeu"] as const satisfies readonly EtiquetteLevier[];
+const POSITIONS = ["dans", "au_dessus", "au_dessous"] as const satisfies readonly PositionPublie[];
+const LOT_PREPARE = { texte: true, sens: true, lot: true } as const satisfies Cles<LotPrepare>;
 const AGREGAT = {
   foyers_synthetiques: true,
   foyers_representes: true,
@@ -236,8 +259,44 @@ function verifierVue(v: VueJoueur, ou: string): void {
   }
   forme(v.etudes, ETUDES, `${ou}.etudes`);
   forme(v.publications, PUBLICATIONS, `${ou}.publications`);
+  const millesimes = (p: Publication, o: string): void => {
+    forme(p.trimestre, TRIMESTRE, `${o}.trimestre`);
+    if (p.y1 !== null) forme(p.y1, MILLESIME, `${o}.y1`);
+    if (p.y2 !== null) forme(p.y2, MILLESIME, `${o}.y2`);
+  };
+  for (const p of v.publications.historique_initial) {
+    forme(p, PUBLICATION, `${ou}.publications.historique_initial`);
+    millesimes(p, `${ou}.publications.historique_initial`);
+  }
+  for (const p of v.publications.publiees) {
+    forme(p, PUBLICATION_PUBLIEE, `${ou}.publications.publiees`);
+    millesimes(p, `${ou}.publications.publiees`);
+    if (p.prevu !== null) forme(p.prevu, BANDE, `${ou}.publications.publiees.prevu`);
+    if (p.position !== null) expect(POSITIONS).toContain(p.position);
+  }
+  for (const e of v.publications.provisoires) {
+    forme(e, PROVISOIRE, `${ou}.publications.provisoires`);
+    forme(e.trimestre, TRIMESTRE, `${ou}.publications.provisoires.trimestre`);
+  }
+  for (const d of v.publications.depuis_lancement) {
+    forme(d, DEPUIS, `${ou}.publications.depuis_lancement`);
+    forme(d.reference, DEPUIS_REFERENCE, `${ou}.publications.depuis_lancement.reference`);
+    if (d.derniere !== null) forme(d.derniere, DEPUIS_DERNIERE, `${ou}.publications.depuis_lancement.derniere`);
+  }
   forme(v.conseillers, CONSEILLERS, `${ou}.conseillers`);
   forme(v.agregat_national, AGREGAT, `${ou}.agregat_national`);
+  if (v.leviers !== null) {
+    for (const l of v.leviers) {
+      forme(l, LEVIER, `${ou}.leviers`);
+      expect(ETIQUETTES).toContain(l.etiquette);
+    }
+  }
+  expect(typeof v.banc).toBe("boolean");
+  for (const t of v.textes_prepares) {
+    forme(t, LOT_PREPARE, `${ou}.textes_prepares`);
+    expect(["baisse", "hausse"]).toContain(t.sens);
+    verifierLot(t.lot, `${ou}.textes_prepares.lot`);
+  }
 }
 
 /** Parcourt une partie de 12 mois et vérifie chaque forme du contrat. */
