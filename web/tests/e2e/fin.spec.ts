@@ -25,6 +25,23 @@ async function chevauchements(page: Page, selecteur: string): Promise<string[]> 
   }, selecteur);
 }
 
+/**
+ * Ramène la page en haut et attend qu'elle y reste : WebKit fait défiler jusqu'à l'élément qui prend le focus au rendu
+ * suivant, parfois après un `scrollTo(0, 0)` lancé trop tôt ; le bandeau collant passe alors par-dessus le contenu
+ * défilé, ce qui n'est pas un chevauchement de mise en page.
+ */
+async function enHaut(page: Page): Promise<void> {
+  await expect
+    .poll(() =>
+      page.evaluate(async () => {
+        scrollTo(0, 0);
+        for (let i = 0; i < 2; i++) await new Promise((r) => requestAnimationFrame(r));
+        return scrollY;
+      }),
+    )
+    .toBe(0);
+}
+
 test.describe("révélation en temps successifs", () => {
   test("les avis d'abord, la valeur tombe après 3 s, puis le quart en mots", async ({ page }) => {
     await page.goto("/vitrine-fin.html#revelation");
@@ -86,10 +103,11 @@ test.describe("révélation en temps successifs", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/vitrine-fin.html#revelation");
     for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "Continuer" }).click();
-    // Le bandeau collant passe par-dessus le contenu défilé, par construction : mesure en haut de page.
-    await page.evaluate(() => {
-      scrollTo(0, 0);
-    });
+    // Dernier temps affiché et focus posé (le défilement vers lui est fait), puis mesure en haut de page : le bandeau
+    // collant passe par-dessus le contenu défilé, par construction.
+    await expect(page.locator("[data-temps=cloture] .rv-replique")).toBeFocused();
+    await expect(page.getByRole("button", { name: "Voir l'écran de fin" })).toBeVisible();
+    await enHaut(page);
     expect(await chevauchements(page, ".rv-rejeu, .rv-temps, .rv-suite, .rv-temps > *")).toEqual([]);
   });
 });
@@ -104,13 +122,16 @@ test.describe("écran de fin et carte de fin", () => {
     const boutons = page.locator("main.ef button");
     await expect(boutons.nth(0)).toHaveText("Rejouer ce monde");
     await expect(boutons.nth(1)).toHaveText("Autre monde");
+    // Dimensions lues une fois l'image chargée (`data-etat="pret"`, posé à l'événement load) : avant, Chromium donne
+    // 0 × 0 sur les machines plus lentes de la CI.
     const image = page.locator(".cf-apercu img");
     await expect(image).toBeVisible({ timeout: 10_000 });
     await expect(image).toHaveAttribute("alt", /Carte de fin de partie/);
+    await expect(page.locator(".cf-apercu img[data-format=carre][data-etat=pret]")).toBeVisible();
     const taille = await image.evaluate((i: HTMLImageElement) => [i.naturalWidth, i.naturalHeight]);
     expect(taille).toEqual([1080, 1080]);
     await page.getByLabel("Vertical").check();
-    await expect(page.locator(".cf-apercu img")).toHaveAttribute("data-format", "vertical");
+    await expect(page.locator(".cf-apercu img[data-format=vertical][data-etat=pret]")).toBeVisible();
     const v = await page.locator(".cf-apercu img").evaluate((i: HTMLImageElement) => [i.naturalWidth, i.naturalHeight]);
     expect(v).toEqual([1080, 1920]);
     const steam = page.getByRole("link", { name: "Voir la page Steam" });

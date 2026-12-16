@@ -3,6 +3,9 @@
 //
 // - Les deux PNG sont générés dès l'ouverture (Safari n'accepte partage et copie que dans le geste du joueur) ; avant,
 //   une boîte grise de même proportion, « Carte en préparation », sans animation.
+// - Aperçu : un élément `<img>` par format (clé), marqué `data-etat="pret"` à son événement `load` seulement ; avant,
+//   ses dimensions peuvent valoir 0 × 0 (observé sous Chromium en CI au changement de format). Une image qui ne se
+//   décode pas bascule sur le repli texte.
 // - Actions selon les capacités de `Hote.partage` : un bouton dont la capacité manque n'est pas affiché.
 // - Retours annoncés (région polie), visibles 5 s au moins. Rien n'est envoyé : l'image est créée sur l'appareil.
 // - Repli (police ou canvas refusés) : contenu de la carte en texte, et « Copier le texte ».
@@ -55,6 +58,8 @@ export function BlocCarte(props: ProprietesBlocCarte) {
   const [format, setFormat] = useState<FormatCarte>("carre");
   const [etat, setEtat] = useState<Etat>("preparation");
   const [apercus, setApercus] = useState<Partial<Record<FormatCarte, string>>>({});
+  /** URL de l'aperçu dont l'événement `load` est arrivé. */
+  const [charge, setCharge] = useState<string | null>(null);
   const [retour, setRetour] = useState("");
   const [joindre, setJoindre] = useState(true);
   const images = useRef<Partial<Record<FormatCarte, Promise<Blob>>>>({});
@@ -67,6 +72,10 @@ export function BlocCarte(props: ProprietesBlocCarte) {
     const vie = { vivant: true };
     const urls: string[] = [];
     const dessiner = props.dessiner ?? dessinerCarte;
+    // Nouveau modèle : les aperçus du précédent sont révoqués au nettoyage, ils ne doivent plus être affichés.
+    setApercus({});
+    setCharge(null);
+    setEtat("preparation");
     void (async () => {
       if (!(await policesPretes())) {
         if (vie.vivant) setEtat("echec");
@@ -129,7 +138,19 @@ export function BlocCarte(props: ProprietesBlocCarte) {
               {t("fin_demo.carte.preparation")}
             </div>
           ) : (
-            <img src={apercu} alt={modele.alt} data-etat="pret" data-format={format} />
+            <img
+              key={format}
+              src={apercu}
+              alt={modele.alt}
+              data-etat={charge === apercu ? "pret" : "chargement"}
+              data-format={format}
+              onLoad={() => {
+                setCharge(apercu);
+              }}
+              onError={() => {
+                setEtat("echec");
+              }}
+            />
           )}
         </div>
         <div class="cf-actions">
