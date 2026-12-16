@@ -1135,6 +1135,10 @@ WASM : message `REFUS: ` suivi de ce JSON ; Python : attribut `refus` (un `dict`
 * **A4b, point 24 (J1-C1)** : chaque point porte en plus `"reference": {"mediane": …, "bas": …, "haut": …}`, qui
   sont les **niveaux** de la référence (lot de base) sur les membres. Les champs d'effet sont inchangés. Les séries
   macro (identifiants du tableau des variables publiées ci-dessous) portent `nature: "prevision_ensemble"`.
+* Livré par J1-C1-4 : avec un paquet qui a `macro.json`, `Ans3` et `Ans10` rendent `recettes_ir_euros` puis les
+  sept variables publiées, dans l'ordre de `VariablesPubliees`, unité `part`. Chaque membre projette depuis l'état
+  publié de départ avec `θ_m` et ses chocs `ChocMembre` ; le lot s'applique à la législation en vigueur sur tout
+  l'horizon (dates d'effet avec la procédure parlementaire). `BilanAnnee` ne rend encore que `recettes_ir_euros`.
 * `previsionEnCache` rend `null` si la prévision n'est pas en cache.
 * Résultat par membre : octets opaques ; `resumeMembre(octets)` rend
   `{"m": 1, "empreinte_contexte": "…", "empreinte_lot": "…", "horizon": "Ans3"}`.

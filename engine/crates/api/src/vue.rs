@@ -77,6 +77,7 @@ pub fn contexte_prevision(etat: &Etat, donnees: &Donnees) -> Result<ContextePrev
         theta_membres,
         etudes_rendues: etat.etudes.rendues.clone(),
         contraintes: donnees.contraintes().to_vec(),
+        coeur: donnees.coeur().cloned(),
     })
 }
 

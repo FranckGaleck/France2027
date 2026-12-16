@@ -93,6 +93,8 @@ pub struct DonneesContexte {
     // Ajouts de C1-4, en fin.
     /// Contraintes de tirage du paquet (A6, point 1) : données publiques, comme les lois marginales.
     pub contraintes: Vec<f27_econ::contraintes::Contrainte>,
+    /// Données publiques du cœur macro (`macro.json` résolu, A4b, point 14) ; `None` sans cœur.
+    pub coeur: Option<f27_econ::coeur::DonneesMacro>,
 }
 
 impl DonneesContexte {

@@ -21,13 +21,19 @@ use f27_econ::parametres::TableParametres;
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 
+use f27_econ::coeur::menages::PopulationCoeur;
+use f27_econ::coeur::variables::{UNITE_VARIABLES, VARIABLES_PUBLIEES};
+
 use crate::contexte::{ContextePrevision, Horizon};
 use crate::lot::{Lot, NatureLot};
+use crate::projection::projeter;
 
 /// Variable prévue en phase B.
 pub const VARIABLE_RECETTES_IR: &str = "recettes_ir_euros";
 /// Étiquette des grandeurs mécaniques (sans comportements).
 pub const NATURE_MECANIQUE: &str = "mecanique_avant_comportements";
+/// Étiquette des variables publiées prévues par l'ensemble (cœur macro, J1-C1-4).
+pub const NATURE_ENSEMBLE: &str = "prevision_ensemble";
 /// Paramètres de jeu des quantiles de bande (JEU-001).
 pub const QUANTILE_BAS: &str = "jeu.conseillers.quantile_bas";
 /// Paramètres de jeu des quantiles de bande (JEU-001).
@@ -78,13 +84,22 @@ impl ResultatMembre {
     }
 }
 
-/// Point d'une série prévue.
+/// Niveaux de la référence (lot de base) sur les membres : médiane et quantiles de bande (A7, J1-C1-4).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct NiveauxReference {
+    pub mediane: f64,
+    pub bas: f64,
+    pub haut: f64,
+}
+
+/// Point d'une série prévue : effet (variante moins référence), et niveaux de la référence.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PointPrevision {
     pub trimestre: TrimestreCivil,
     pub mediane: f64,
     pub bas: f64,
     pub haut: f64,
+    pub reference: NiveauxReference,
 }
 
 /// Série prévue : effet (variante moins référence) par trimestre.
@@ -127,6 +142,8 @@ impl Prevision {
                     "points": s.points.iter().map(|p| json!({
                         "trimestre": {"annee": p.trimestre.annee, "trimestre": p.trimestre.trimestre},
                         "mediane": p.mediane, "bas": p.bas, "haut": p.haut,
+                        "reference": {"mediane": p.reference.mediane, "bas": p.reference.bas,
+                                      "haut": p.reference.haut},
                     })).collect::<Vec<_>>(),
                 })
             })
@@ -213,6 +230,7 @@ pub fn prevoir_membre(
     let d = ctx.donnees();
     let lot = lot.canonique(&d.legislation)?;
     let trimestres = ctx.trimestres(horizon);
+    let mut macro_series = Vec::new();
     let valeurs = match horizon {
         Horizon::Ans3 | Horizon::Ans10 => {
             if lot.nature == NatureLot::Historique {
@@ -222,6 +240,21 @@ pub fn prevoir_membre(
             }
             let legislation = lot.appliquer_a(&d.legislation)?;
             let r = recettes_ir(ctx, &legislation)?.valeur();
+            if let Some(coeur) = &d.coeur {
+                let population = PopulationCoeur::depuis(&d.population, &d.territoires)
+                    .map_err(|e| ErreurMoteur::donnees("menages.json", e))?;
+                let projection = projeter(ctx, coeur, &population, m, &trimestres, &|_| {
+                    Ok(legislation.clone())
+                })?;
+                for (j, id) in VARIABLES_PUBLIEES.iter().enumerate() {
+                    macro_series.push(SerieMembre {
+                        variable: (*id).to_owned(),
+                        unite: UNITE_VARIABLES.to_owned(),
+                        nature: NATURE_ENSEMBLE.to_owned(),
+                        valeurs: projection.iter().map(|v| v.valeurs[j].valeur()).collect(),
+                    });
+                }
+            }
             vec![r; trimestres.len()]
         }
         Horizon::BilanAnnee => {
@@ -243,12 +276,14 @@ pub fn prevoir_membre(
         empreinte_lot: lot.empreinte()?,
         horizon,
         trimestres,
-        series: vec![SerieMembre {
+        series: core::iter::once(SerieMembre {
             variable: VARIABLE_RECETTES_IR.to_owned(),
             unite: "euros".to_owned(),
             nature: NATURE_MECANIQUE.to_owned(),
             valeurs,
-        }],
+        })
+        .chain(macro_series)
+        .collect(),
     })
 }
 
@@ -369,12 +404,19 @@ pub fn agreger(
                     Ok(sv.valeurs[t] - sr.valeurs[t])
                 })
                 .collect::<Result<_, _>>()?;
+            let niveaux: Vec<f64> = references.iter().map(|r| r.series[s].valeurs[t]).collect();
             let q = |p: f64| quantile_type7(&effets, p).ok_or_else(|| incoherente("quantile impossible"));
+            let qr = |p: f64| quantile_type7(&niveaux, p).ok_or_else(|| incoherente("quantile impossible"));
             points.push(PointPrevision {
                 trimestre: *trimestre,
                 mediane: q(0.5)?,
                 bas: q(q_bas)?,
                 haut: q(q_haut)?,
+                reference: NiveauxReference {
+                    mediane: qr(0.5)?,
+                    bas: qr(q_bas)?,
+                    haut: qr(q_haut)?,
+                },
             });
         }
         series.push(SeriePrevision {

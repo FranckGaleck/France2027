@@ -93,3 +93,68 @@ fn deterministe_et_rejouable() {
     }
     assert_ne!(a.etat().publications.publiees, c.etat().publications.publiees);
 }
+
+mod commun;
+
+/// Paquet de jeu avec cœur et un petit ensemble (valeurs de repli des tests, JEU-001 en brouillon).
+fn donnees_ensemble() -> Donnees {
+    static PAQUET: OnceLock<Donnees> = OnceLock::new();
+    PAQUET
+        .get_or_init(|| {
+            let params = commun::avec_parametres_jeu(
+                PARAMS,
+                &[
+                    ("jeu.conseillers.nb_membres", "entier", 4.0),
+                    ("jeu.conseillers.quantile_bas", "part", 0.1),
+                    ("jeu.conseillers.quantile_haut", "part", 0.9),
+                ],
+            );
+            Donnees::depuis_octets_paquet(MENAGES, &params, TERRITOIRES, Some(MACRO_V2)).unwrap()
+        })
+        .clone()
+}
+
+/// Prévision d'ensemble des variables publiées (Ans3) : même fonction `trimestre` par membre, niveaux de la
+/// référence, effet nul du lot de base, effet d'une hausse de l'IR de même signe pour tous les membres.
+#[test]
+fn prevision_macro_par_membre() {
+    use f27_api::{Horizon, Lot};
+    use f27_conseil::{Changement, NatureLot};
+    let mut p = Partie::creer(donnees_ensemble(), Graine::depuis_u64(5).unwrap()).unwrap();
+    let base = p.prevoir(&Lot::base(), Horizon::Ans3).unwrap();
+    let ids: Vec<&str> = base.series.iter().map(|s| s.variable.as_str()).collect();
+    assert_eq!(ids[0], "recettes_ir_euros");
+    assert_eq!(&ids[1..], VARIABLES_PUBLIEES);
+    for s in &base.series[1..] {
+        assert_eq!(s.nature, "prevision_ensemble");
+        assert_eq!(s.points.len(), 12);
+        for pt in &s.points {
+            assert_eq!((pt.mediane, pt.bas, pt.haut), (0.0, 0.0, 0.0));
+            assert!(pt.reference.bas <= pt.reference.mediane && pt.reference.mediane <= pt.reference.haut);
+        }
+    }
+    let chomage = &base.series[2].points;
+    assert!(
+        (0.02..0.2).contains(&chomage[0].reference.mediane),
+        "{:?}",
+        chomage[0]
+    );
+    let hausse = Lot {
+        nature: NatureLot::TexteOrdinaire,
+        changements: vec![Changement {
+            id: "fiscal.ir.bareme.tranche_2.taux".to_owned(),
+            valeur: 0.13,
+        }],
+    };
+    let v = p.prevoir(&hausse, Horizon::Ans3).unwrap();
+    // Plus d'impôt direct : revenu disponible et consommation plus bas, donc PIB plus bas au bout d'un an.
+    let pib = &v.series[1].points;
+    assert!(pib[0].mediane < 0.0, "{:?}", pib[0]);
+    assert!(pib[0].haut < 0.0, "{:?}", pib[0]);
+    // Après un trimestre réel, la projection part du nouvel état publié.
+    for _ in 0..1 {
+        p.avancer_mois().unwrap();
+    }
+    let apres = p.prevoir(&Lot::base(), Horizon::Ans3).unwrap();
+    assert_eq!(apres.series[1].points[0].trimestre.trimestre, 3);
+}

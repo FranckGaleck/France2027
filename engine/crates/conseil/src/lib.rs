@@ -18,6 +18,7 @@ pub mod contexte;
 pub mod ensemble;
 pub mod lot;
 pub mod prevision;
+pub mod projection;
 pub mod sections;
 
 pub use contexte::{ContextePrevision, DonneesContexte, Horizon};
